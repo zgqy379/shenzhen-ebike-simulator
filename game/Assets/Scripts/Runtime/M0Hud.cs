@@ -1,0 +1,90 @@
+using UnityEngine;
+
+/// <summary>
+/// M0 最小 HUD（需求 13.2：HUD 只做速度与电量；这里额外把倾角与电机主频也放出来，便于现场标定）。
+///
+/// 故意用 OnGUI 而不是 uGUI / UI Toolkit：
+///   1. 工程 UI 框架还没定型（技术架构设计里"UI 框架"仍是未决项），现在建 Canvas 会先污染结构；
+///   2. OnGUI 不需要字体与图集资产，也不改任何美术资源，M0 阶段只是给人看的临时仪表；
+///   3. 正式 HUD 在 UI 框架定了之后重做，这个脚本到时整份删掉即可（独立文件，不牵连别的脚本）。
+/// </summary>
+public class M0Hud : MonoBehaviour
+{
+    [Header("引用")]
+    public RiderController rider;
+    public MotorSound motor;
+    public M0TrafficPool traffic;
+
+    [Header("显示")]
+    public bool visible = true;
+
+    [Tooltip("HUD 显示开关按键提示，实际按键在 M0Input 里统一处理（F1）。")]
+    public string toggleHint = "F1";
+
+    private GUIStyle _title;
+    private GUIStyle _line;
+    private Texture2D _panel;
+
+    private void Awake()
+    {
+        _panel = new Texture2D(1, 1);
+        _panel.SetPixel(0, 0, new Color(0f, 0f, 0f, 0.55f));
+        _panel.Apply();
+    }
+
+    private void Update()
+    {
+        if (M0Input.HudTogglePressed) visible = !visible;
+    }
+
+    private void OnGUI()
+    {
+        if (!visible || rider == null) return;
+
+        if (_title == null)
+        {
+            _title = new GUIStyle(GUI.skin.label);
+            _title.fontSize = Mathf.RoundToInt(16f * (Screen.height / 720f));
+            _title.fontStyle = FontStyle.Bold;
+            _title.normal.textColor = new Color(0.95f, 0.95f, 0.92f);
+
+            _line = new GUIStyle(GUI.skin.label);
+            _line.fontSize = Mathf.RoundToInt(14f * (Screen.height / 720f));
+            _line.normal.textColor = new Color(0.86f, 0.90f, 0.92f);
+        }
+
+        float s = Screen.height / 720f;
+        float x = 18f * s;
+        float y = 16f * s;
+        float w = 250f * s;
+        float h = 150f * s;
+
+        GUI.DrawTexture(new Rect(x - 8f * s, y - 8f * s, w, h), _panel);
+
+        GUI.Label(new Rect(x, y, w, 22f * s), "深圳电鸡模拟器 · M0 技术 Demo", _title);
+        y += 26f * s;
+
+        float speed = rider.SpeedKmh;
+        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("速度  {0,5:F1} / {1:F0} km/h", speed, rider.maxSpeedKmh), _line);
+        y += 20f * s;
+
+        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("倾角  {0,5:F1}°  (上限 {1:F0}°)", rider.LeanAngleDeg, rider.maxLeanDeg), _line);
+        y += 20f * s;
+
+        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("电量  {0,5:F1}%   里程 {1:F0} m", rider.BatteryPercent, rider.DistanceMeters), _line);
+        y += 20f * s;
+
+        float whine = motor != null ? motor.CurrentWhineHz : MotorSound.KWhine * speed;
+        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("电机主频  {0,6:F0} Hz", whine), _line);
+        y += 20f * s;
+
+        string poolText = traffic != null
+            ? string.Format("AI  {0} / 池 {1}", traffic.ActiveCount, traffic.Capacity)
+            : "AI  -";
+        GUI.Label(new Rect(x, y, w, 20f * s), poolText, _line);
+
+        // 操作提示放右下角，别和仪表挤在一起。
+        string hint = "W 加速   S / 空格 刹车   A D 转向   鼠标右键 环视   F1 隐藏";
+        GUI.Label(new Rect(18f * s, Screen.height - 30f * s, Screen.width - 36f * s, 22f * s), hint, _line);
+    }
+}

@@ -1,0 +1,940 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// M0 技术 Demo 场景的程序化生成器（需求 13.2；M0-启动清单"Demo 场景"一节）。
+///
+/// 为什么用脚本生成而不是手工搭场景：
+///   1. 场景是 200m 道路 + 路灯 + 20 栋建筑 + 10 个 AI 的重复结构，手工摆无法复现，也经不起重做；
+///   2. 验收要求"每一步改动有可执行证据"，脚本生成意味着场景能一条命令重建，
+///      改路面宽度只需要改这里的常量，不用手工挪几百个物体；
+///   3. 批处理可跑（-executeMethod），后续接 CI 做每次提交的场景冒烟检查。
+///
+/// 批处理用法（在工程根目录，即 game/ 下执行）：
+///   Unity.exe -batchmode -quit -projectPath &lt;工程路径&gt; -executeMethod M0SceneBuilder.BuildFromBatch -logFile &lt;日志路径&gt;
+/// 成功退出码 0，失败 1，并往 Logs/m0-scene-build.json 写一份摘要。
+///
+/// 副作用声明（这份脚本会写盘，先说清楚）：
+///   1. 新建/覆盖 Assets/Scenes/M0Demo.unity；
+///   2. 写 Assets/Materials/M0/*.mat 与 Assets/Meshes/M0/*.asset（同名覆盖）；
+///   3. 把 M0Demo.unity 插到 Build Settings 第 0 位；
+///   4. 写 Logs/m0-scene-build.json 摘要。
+///   不会改动任何既有脚本、既有场景、既有材质与美术资产；不新建 SampleScene 以外的场景引用。
+/// </summary>
+public static class M0SceneBuilder
+{
+    // ---------------- 资产路径 ----------------
+
+    private const string SceneAssetPath = "Assets/Scenes/M0Demo.unity";
+    private const string MaterialFolder = "Assets/Materials/M0";
+    private const string MeshFolder = "Assets/Meshes/M0";
+
+    // ---------------- 道路骨架尺寸（改这里等于改整个 Demo 的几何） ----------------
+
+    /// <summary>道路总长，米。需求 13.2 指定 200m。</summary>
+    private const float RoadLengthM = 200f;
+
+    /// <summary>机动车道总宽，米（双向各一条 3.5m 车道）。</summary>
+    private const float MotorLaneWidthM = 7f;
+
+    /// <summary>非机动车道中心 X，米。需求要求 1.5–2m 宽，取 1.8。</summary>
+    private const float NonMotorLaneCenterX = 4.4f;
+
+    /// <summary>非机动车道宽度，米。</summary>
+    private const float NonMotorLaneWidthM = 1.8f;
+
+    /// <summary>机动车道与非机动车道之间的路缘 X，米。</summary>
+    private const float CurbX = 3.5f;
+
+    /// <summary>人行道中心 X，米。</summary>
+    private const float SidewalkCenterX = 6.8f;
+
+    /// <summary>人行道宽度，米。</summary>
+    private const float SidewalkWidthM = 3f;
+
+    /// <summary>路口中心 Z，米。需求 13.2 是"一条 200m 道路 + 一个路口"。</summary>
+    private const float IntersectionZ = 100f;
+
+    /// <summary>路口沿 Z 的宽度，米。</summary>
+    private const float IntersectionWidthM = 12f;
+
+    // ---------------- 规模 ----------------
+
+    private const int AiActiveCount = 10;
+    private const int AiPoolSpare = 4;
+    private const int LampCount = 8;
+    private const int BuildingCount = 20;
+    private const int ProbeCount = 4;
+
+    /// <summary>固定随机种子：同一份脚本在任何人机器上生成同一套建筑与车流。</summary>
+    private const int Seed = 20261213;
+
+    // ======================================================================
+    // 入口
+    // ======================================================================
+
+    /// <summary>菜单入口：Tools/M0/生成 M0 Demo 场景。</summary>
+    [MenuItem("Tools/M0/生成 M0 Demo 场景", false, 20)]
+    public static void BuildFromMenu()
+    {
+        try
+        {
+            Build(true);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[M0] 场景生成失败：" + e);
+            EditorUtility.DisplayDialog("M0 场景生成失败", e.Message + "\n\n详见 Console。", "好");
+        }
+    }
+
+    /// <summary>
+    /// 批处理入口。用 -executeMethod M0SceneBuilder.BuildFromBatch 调用。
+    /// 会显式 Exit，避免 batchmode 下挂住。
+    /// </summary>
+    public static void BuildFromBatch()
+    {
+        int exitCode = 0;
+        try
+        {
+            if (!Build(false)) exitCode = 1;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[M0] 场景生成异常：" + e);
+            exitCode = 1;
+        }
+
+        Debug.Log("[M0] 批处理结束，退出码 " + exitCode);
+        EditorApplication.Exit(exitCode);
+    }
+
+    // ======================================================================
+    // 主流程
+    // ======================================================================
+
+    private static bool Build(bool interactive)
+    {
+        System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+        StringBuilder log = new StringBuilder();
+        System.Random rng = new System.Random(Seed);
+
+        // ---- 0. 渲染管线确认：走 URP 就用 URP/Lit，没启用 URP 就退回 Standard，别生成粉色材质 ----
+        bool srpActive = GraphicsSettings.currentRenderPipeline != null;
+        string litShadeName = srpActive ? "Universal Render Pipeline/Lit" : "Standard";
+        if (Shader.Find(litShadeName) == null)
+        {
+            litShadeName = "Standard";
+            Debug.LogWarning("[M0] 找不到 URP/Lit，已退回 Standard shader。材质观感会与 URP 有差异。");
+        }
+        Debug.Log(string.Format("[M0] 渲染管线：{0}；shader：{1}", srpActive ? "SRP(URP)" : "内置管线", litShadeName));
+
+        // ---- 1. 目录与材质（幂等） ----
+        EnsureFolder("Assets/Scenes");
+        EnsureFolder(MaterialFolder);
+        EnsureFolder(MeshFolder);
+
+        // 湿地面：低粗糙度 + 清漆，配合反射探针做出水面感。这是 M0 画面质感的第一优先级。
+        Material mRoad = GetOrCreateLit(litShadeName, "M0_RoadWet", new Color(0.050f, 0.052f, 0.058f), 0.05f, 0.93f);
+        ApplyClearCoat(mRoad, 0.70f, 0.97f);
+
+        Material mSidewalk = GetOrCreateLit(litShadeName, "M0_Sidewalk", new Color(0.105f, 0.108f, 0.115f), 0.02f, 0.55f);
+        Material mMarkingWhite = GetOrCreateLit(litShadeName, "M0_MarkingWhite", new Color(0.820f, 0.820f, 0.790f), 0.00f, 0.62f);
+        Material mMarkingYellow = GetOrCreateLit(litShadeName, "M0_MarkingYellow", new Color(0.780f, 0.640f, 0.190f), 0.00f, 0.58f);
+        Material mMetal = GetOrCreateLit(litShadeName, "M0_GuardrailMetal", new Color(0.215f, 0.225f, 0.235f), 0.85f, 0.62f);
+        Material mPole = GetOrCreateLit(litShadeName, "M0_LampPole", new Color(0.150f, 0.158f, 0.168f), 0.80f, 0.50f);
+        Material mBuildingA = GetOrCreateLit(litShadeName, "M0_BuildingA", new Color(0.130f, 0.132f, 0.140f), 0.05f, 0.42f);
+        Material mBuildingB = GetOrCreateLit(litShadeName, "M0_BuildingB", new Color(0.175f, 0.168f, 0.160f), 0.05f, 0.38f);
+        Material mBuildingC = GetOrCreateLit(litShadeName, "M0_BuildingC", new Color(0.098f, 0.104f, 0.118f), 0.05f, 0.46f);
+        Material mScooterBody = GetOrCreateLit(litShadeName, "M0_ScooterBody", new Color(0.090f, 0.260f, 0.520f), 0.55f, 0.78f);
+        Material mScooterDark = GetOrCreateLit(litShadeName, "M0_ScooterDark", new Color(0.052f, 0.052f, 0.058f), 0.30f, 0.45f);
+        Material mRiderBody = GetOrCreateLit(litShadeName, "M0_RiderBody", new Color(0.300f, 0.320f, 0.360f), 0.02f, 0.35f);
+        Material mAiBodyA = GetOrCreateLit(litShadeName, "M0_AiBodyA", new Color(0.520f, 0.140f, 0.120f), 0.55f, 0.72f);
+        Material mAiBodyB = GetOrCreateLit(litShadeName, "M0_AiBodyB", new Color(0.180f, 0.180f, 0.190f), 0.55f, 0.72f);
+        Material mLampHead = GetOrCreateLit(litShadeName, "M0_LampHead", new Color(1.000f, 0.930f, 0.800f), 0.00f, 0.40f);
+        SetEmission(mLampHead, new Color(3.20f, 2.55f, 1.75f));
+        Material mHeadLight = GetOrCreateLit(litShadeName, "M0_HeadLight", new Color(0.900f, 0.930f, 1.000f), 0.00f, 0.50f);
+        SetEmission(mHeadLight, new Color(2.40f, 2.55f, 3.10f));
+
+        AssetDatabase.SaveAssets();
+
+        // ---- 2. 新建场景 ----
+        // 先让用户处理未保存场景，避免"生成 Demo 把正在改的场景丢了"。
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+        {
+            Debug.LogWarning("[M0] 当前场景未保存且用户取消，已中止生成。");
+            return false;
+        }
+
+        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        SetupEnvironment();
+
+        Transform staticRoot = new GameObject("M0_StaticGeometry").transform;
+
+        // ---- 3. 静态几何（每个材质合并成一个网格，降低 draw call） ----
+        BuildRoadSurface(staticRoot, mRoad, mSidewalk, log);
+        BuildMarkings(staticRoot, mMarkingWhite, mMarkingYellow, log);
+        BuildGuardrail(staticRoot, mMetal, log);
+        BuildLamps(staticRoot, mPole, mLampHead, log);
+        BuildBuildings(staticRoot, mBuildingA, mBuildingB, mBuildingC, rng, log);
+
+        // ---- 4. 反射探针（湿地面反射的来源；M0 明确不用实时点光） ----
+        BuildReflectionProbes(staticRoot, log);
+
+        // ---- 5. 主角电鸡 + 追尾镜头 + HUD ----
+        GameObject player = BuildPlayer(mScooterBody, mScooterDark, mRiderBody, mHeadLight, out RiderController rider, out MotorSound motor);
+
+        // ---- 6. AI 车流 + 对象池 ----
+        M0TrafficPool pool = BuildTraffic(mScooterBody, mScooterDark, mRiderBody, mHeadLight, mAiBodyA, mAiBodyB, rng, log);
+
+        // HUD 要在 player 与 pool 都建好之后挂，才能一次接好引用。
+        GameObject hudGo = new GameObject("M0_Hud");
+        hudGo.transform.SetParent(player.transform.parent, false);
+        M0Hud hud = hudGo.AddComponent<M0Hud>();
+        hud.rider = rider;
+        hud.motor = motor;
+        hud.traffic = pool;
+
+        // ---- 7. 保存场景 + 资产 ----
+        EditorSceneManager.MarkSceneDirty(scene);
+        bool saved = EditorSceneManager.SaveScene(scene, SceneAssetPath);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+
+        RegisterInBuildSettings();
+
+        sw.Stop();
+
+        int staticObjects = CountChildren(staticRoot);
+        Debug.Log(string.Format(
+            "[M0] 场景生成完成：{0}（{1:F1}s）；静态对象 {2} 个（合并后 {3} 个网格）；AI {4} 活跃 / 池 {5}；反射探针 {6}",
+            SceneAssetPath, sw.Elapsed.TotalSeconds, staticObjects, staticRoot.childCount, AiActiveCount, AiActiveCount + AiPoolSpare, ProbeCount));
+
+        WriteBuildReport(log, sw, saved, srpActive);
+
+        if (interactive)
+        {
+            EditorUtility.DisplayDialog("M0 场景生成完成",
+                string.Format("{0}\n\nAI：{1} 活跃 + {2} 备用\n反射探针：{3}\n用时 {4:F1}s\n\n打开该场景按 Play，W 加速 / S 刹车 / A D 转向 / 右键环视。",
+                    SceneAssetPath, AiActiveCount, AiPoolSpare, ProbeCount, sw.Elapsed.TotalSeconds), "好");
+        }
+
+        return saved;
+    }
+
+    // ======================================================================
+    // 环境与光照
+    // ======================================================================
+
+    /// <summary>
+    /// 黄昏 + 湿路面。刻意走"低环境光 + 暖色主光 + 雾"的组合：
+    /// 湿地面反射需要暗环境才有对比，全亮的中午会让反光看不出来（这也是写实度验证图要的时段）。
+    /// </summary>
+    private static void SetupEnvironment()
+    {
+        RenderSettings.skybox = null;
+        RenderSettings.ambientMode = AmbientMode.Flat;
+        RenderSettings.ambientLight = new Color(0.105f, 0.118f, 0.148f);
+        RenderSettings.ambientIntensity = 1f;
+
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogDensity = 0.0135f;
+        RenderSettings.fogColor = new Color(0.185f, 0.180f, 0.205f);
+
+        // 主光：低角度暖色，给湿地面留出长反光与长阴影。
+        GameObject sunGo = new GameObject("M0_Sun_Dusk");
+        sunGo.transform.rotation = Quaternion.Euler(13f, -42f, 0f);
+        Light sun = sunGo.AddComponent<Light>();
+        sun.type = LightType.Directional;
+        sun.color = new Color(1.00f, 0.735f, 0.545f);
+        sun.intensity = 1.18f;
+        sun.shadows = LightShadows.Soft;
+        sun.shadowStrength = 0.85f;
+        sun.shadowBias = 0.05f;
+        sun.shadowNormalBias = 0.35f;
+        // URP 的阴影距离、级联数在 URP Asset 里（Assets/Settings），本脚本不改那份既有配置。
+
+        // 补一盏很弱的反向天光，避免车底与背光面全黑。
+        GameObject fillGo = new GameObject("M0_Fill_Cool");
+        fillGo.transform.rotation = Quaternion.Euler(28f, 140f, 0f);
+        Light fill = fillGo.AddComponent<Light>();
+        fill.type = LightType.Directional;
+        fill.color = new Color(0.62f, 0.72f, 0.95f);
+        fill.intensity = 0.22f;
+        fill.shadows = LightShadows.None;
+
+        // 反射探针抓景前给一个底色，避免天空盒为 null 时反射全黑。
+        RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
+        RenderSettings.customReflectionTexture = null;
+    }
+
+    // ======================================================================
+    // 路面
+    // ======================================================================
+
+    private static void BuildRoadSurface(Transform root, Material mRoad, Material mSidewalk, StringBuilder log)
+    {
+        Transform gRoad = MakeTempGroup(root, "tmp_Road");
+        Transform gWalk = MakeTempGroup(root, "tmp_Sidewalk");
+
+        // 机动车道：整段铺过路口，路口横向路面会叠在上面（略低 5mm，避免 z-fighting）。
+        CreateBox(gRoad, "MotorLane", new Vector3(0f, -0.10f, RoadLengthM * 0.5f),
+            new Vector3(MotorLaneWidthM, 0.20f, RoadLengthM), mRoad, false);
+
+        // 路口横向路面：宽 12m（沿 Z），纵向 60m（沿 X），让路口看起来通向两侧街区。
+        CreateBox(gRoad, "Intersection", new Vector3(0f, -0.105f, IntersectionZ),
+            new Vector3(60f, 0.20f, IntersectionWidthM), mRoad, false);
+
+        // 非机动车道被路口断开，分两段。
+        float half = IntersectionWidthM * 0.5f;
+        AddSegments(gRoad, "NonMotorLane", new Vector3(NonMotorLaneCenterX, -0.096f, 0f),
+            new Vector3(NonMotorLaneWidthM, 0.20f, 0f), mRoad, half);
+
+        // 两侧人行道（右侧是与非机动车道相邻的主人行道，左侧给对向街区）。
+        AddSegments(gWalk, "SidewalkRight", new Vector3(SidewalkCenterX, -0.045f, 0f),
+            new Vector3(SidewalkWidthM, 0.30f, 0f), mSidewalk, half);
+        AddSegments(gWalk, "SidewalkLeft", new Vector3(-SidewalkCenterX, -0.045f, 0f),
+            new Vector3(SidewalkWidthM, 0.30f, 0f), mSidewalk, half);
+
+        // 路缘石：机动车道与非机动车道之间，高 14cm，是"电鸡专用道"的边界依据。
+        AddSegments(gWalk, "Curb", new Vector3(CurbX, -0.03f, 0f), new Vector3(0.16f, 0.34f, 0f), mSidewalk, half);
+        AddSegments(gWalk, "CurbLeft", new Vector3(-CurbX, -0.03f, 0f), new Vector3(0.16f, 0.34f, 0f), mSidewalk, half);
+
+        CombineGroup("M0_Road_Surface", gRoad, root, mRoad, false, log);
+        CombineGroup("M0_Sidewalk", gWalk, root, mSidewalk, false, log);
+    }
+
+    /// <summary>按路口把一条长条切成两段。sizeZ 留 0 表示由本方法按段长填。</summary>
+    private static void AddSegments(Transform parent, string name, Vector3 centerBase, Vector3 size, Material mat, float halfGap)
+    {
+        float segLen = RoadLengthM * 0.5f - halfGap;
+        float zA = segLen * 0.5f;
+        float zB = RoadLengthM - segLen * 0.5f;
+
+        Vector3 s = size;
+        if (s.z <= 0f) s.z = segLen;
+
+        CreateBox(parent, name + "_A", new Vector3(centerBase.x, centerBase.y, zA), s, mat, false);
+        CreateBox(parent, name + "_B", new Vector3(centerBase.x, centerBase.y, zB), s, mat, false);
+    }
+
+    // ======================================================================
+    // 标线
+    // ======================================================================
+
+    private static void BuildMarkings(Transform root, Material mWhite, Material mYellow, StringBuilder log)
+    {
+        Transform gWhite = MakeTempGroup(root, "tmp_MarkingWhite");
+        Transform gYellow = MakeTempGroup(root, "tmp_MarkingYellow");
+
+        float half = IntersectionWidthM * 0.5f;
+        float segLen = RoadLengthM * 0.5f - half;
+        float y = 0.004f; // 略高于路面，避免 z-fighting
+
+        // 中心双黄实线，路口处断开。
+        for (int side = 0; side < 2; side++)
+        {
+            float x = side == 0 ? -0.09f : 0.09f;
+            CreateBox(gYellow, "CenterYellow_" + side + "_A", new Vector3(x, y, segLen * 0.5f), new Vector3(0.12f, 0.008f, segLen), mYellow, false);
+            CreateBox(gYellow, "CenterYellow_" + side + "_B", new Vector3(x, y, RoadLengthM - segLen * 0.5f), new Vector3(0.12f, 0.008f, segLen), mYellow, false);
+        }
+
+        // 非机动车道两条边线（白），让人一眼看出电鸡道范围。
+        float laneHalf = NonMotorLaneWidthM * 0.5f;
+        for (int side = 0; side < 2; side++)
+        {
+            float x = NonMotorLaneCenterX + (side == 0 ? -laneHalf : laneHalf);
+            CreateBox(gWhite, "BikeLaneEdge_" + side + "_A", new Vector3(x, y, segLen * 0.5f), new Vector3(0.08f, 0.008f, segLen), mWhite, false);
+            CreateBox(gWhite, "BikeLaneEdge_" + side + "_B", new Vector3(x, y, RoadLengthM - segLen * 0.5f), new Vector3(0.08f, 0.008f, segLen), mWhite, false);
+        }
+
+        // 路口停止线：两段各一条，给 AI 与主角一个"停这里"的视觉锚点。
+        CreateBox(gWhite, "StopLine_A", new Vector3(0f, y, half + 0.35f), new Vector3(MotorLaneWidthM, 0.008f, 0.45f), mWhite, false);
+        CreateBox(gWhite, "StopLine_B", new Vector3(0f, y, RoadLengthM - half - 0.35f), new Vector3(MotorLaneWidthM, 0.008f, 0.45f), mWhite, false);
+
+        CombineGroup("M0_MarkingWhite", gWhite, root, mWhite, false, log);
+        CombineGroup("M0_MarkingYellow", gYellow, root, mYellow, false, log);
+    }
+
+    // ======================================================================
+    // 矮护栏（需求 13.2：矮护栏把机动车道与非机动车道分开）
+    // ======================================================================
+
+    private static void BuildGuardrail(Transform root, Material mMetal, StringBuilder log)
+    {
+        Transform g = MakeTempGroup(root, "tmp_Guardrail");
+
+        float half = IntersectionWidthM * 0.5f;
+        float[] segStarts = { 0f, half + IntersectionWidthM * 0.5f };
+        int idx = 0;
+
+        for (int s = 0; s < 2; s++)
+        {
+            float start = s == 0 ? 0f : IntersectionZ + half;
+            float end = s == 0 ? IntersectionZ - half : RoadLengthM;
+            float len = end - start;
+            if (len <= 0.5f) continue;
+            float cz = start + len * 0.5f;
+
+            // 两道横杆：h = 0.62 与 0.34，方钢 5cm。
+            CreateBox(g, "Rail_Top_" + idx, new Vector3(CurbX, 0.62f, cz), new Vector3(0.05f, 0.05f, len), mMetal, false);
+            CreateBox(g, "Rail_Mid_" + idx, new Vector3(CurbX, 0.34f, cz), new Vector3(0.05f, 0.05f, len), mMetal, false);
+
+            // 立柱每 4m 一根。
+            int posts = Mathf.FloorToInt(len / 4f);
+            for (int p = 0; p <= posts; p++)
+            {
+                float z = start + p * 4f;
+                if (z > end) break;
+                CreateBox(g, "Post_" + idx + "_" + p, new Vector3(CurbX, 0.35f, z), new Vector3(0.06f, 0.70f, 0.06f), mMetal, false);
+            }
+            idx++;
+        }
+
+        CombineGroup("M0_Guardrail", g, root, mMetal, false, log);
+    }
+
+    // ======================================================================
+    // 路灯（需求 13.2：路灯 + 湿地面反射；不用实时点光，灯头只做自发光+探针反射）
+    // ======================================================================
+
+    private static void BuildLamps(Transform root, Material mPole, Material mHead, StringBuilder log)
+    {
+        Transform gPole = MakeTempGroup(root, "tmp_LampPole");
+        Transform gHead = MakeTempGroup(root, "tmp_LampHead");
+
+        float spacing = RoadLengthM / (LampCount + 1);
+        for (int i = 0; i < LampCount; i++)
+        {
+            float z = spacing * (i + 1);
+            // 路口附近不放灯杆，避免灯杆插在路口里。
+            if (Mathf.Abs(z - IntersectionZ) < IntersectionWidthM * 0.5f + 2f) z += 6f;
+
+            // 灯杆 8m，落在人行道上。
+            CreateCylinder(gPole, "Pole_" + i, new Vector3(5.90f, 4.00f, z), 0.16f, 8.00f, Quaternion.identity, mPole, false);
+            // 灯臂伸向非机动车道上方。
+            CreateBox(gPole, "Arm_" + i, new Vector3(5.45f, 7.94f, z), new Vector3(1.10f, 0.09f, 0.09f), mPole, false);
+            // 灯头：自发光，靠反射探针在地面留出一条竖向亮带。
+            CreateBox(gHead, "Head_" + i, new Vector3(4.95f, 7.84f, z), new Vector3(0.72f, 0.12f, 0.30f), mHead, false);
+        }
+
+        CombineGroup("M0_LampPoles", gPole, root, mPole, false, log);
+        CombineGroup("M0_LampHeads", gHead, root, mHead, false, log);
+    }
+
+    // ======================================================================
+    // 建筑体块（只为提供"近景掠过"的参照物与反射内容，不做立面细节）
+    // ======================================================================
+
+    private static void BuildBuildings(Transform root, Material a, Material b, Material c, System.Random rng, StringBuilder log)
+    {
+        Transform gA = MakeTempGroup(root, "tmp_BuildingA");
+        Transform gB = MakeTempGroup(root, "tmp_BuildingB");
+        Transform gC = MakeTempGroup(root, "tmp_BuildingC");
+
+        int placed = 0;
+        float z = 8f;
+        while (placed < BuildingCount && z < RoadLengthM - 6f)
+        {
+            for (int side = 0; side < 2 && placed < BuildingCount; side++)
+            {
+                float w = 7f + (float)rng.NextDouble() * 6f;    // 沿 X 的进深
+                float d = 10f + (float)rng.NextDouble() * 7f;   // 沿 Z 的面宽
+                float h = 12f + (float)rng.NextDouble() * 22f;  // 高度
+
+                // 左右两侧各自贴人行道外沿摆放。
+                float cx = side == 0 ? 8.80f + w * 0.5f : -8.80f - w * 0.5f;
+                float cz = z + d * 0.5f;
+                if (cz > RoadLengthM - 4f) break;
+
+                Transform target = placed % 3 == 0 ? gA : (placed % 3 == 1 ? gB : gC);
+                Material mat = placed % 3 == 0 ? a : (placed % 3 == 1 ? b : c);
+
+                GameObject box = CreateBox(target, "Building_" + placed, new Vector3(cx, h * 0.5f, cz),
+                    new Vector3(w, h, d), mat, true);
+
+                // 楼顶加一层挑檐，让天际线不是纯方块。
+                CreateBox(target, "Cornice_" + placed, new Vector3(cx, h + 0.35f, cz),
+                    new Vector3(w + 0.5f, 0.7f, d + 0.5f), mat, true);
+
+                if (box != null) placed++;
+            }
+            z += 18f;
+        }
+
+        CombineGroup("M0_Buildings_A", gA, root, a, true, log);
+        CombineGroup("M0_Buildings_B", gB, root, b, true, log);
+        CombineGroup("M0_Buildings_C", gC, root, c, true, log);
+    }
+
+    // ======================================================================
+    // 反射探针
+    // ======================================================================
+
+    private static void BuildReflectionProbes(Transform root, StringBuilder log)
+    {
+        GameObject holder = new GameObject("M0_ReflectionProbes");
+        holder.transform.SetParent(root, false);
+
+        for (int i = 0; i < ProbeCount; i++)
+        {
+            float z = (RoadLengthM / ProbeCount) * (i + 0.5f);
+            GameObject pgo = new GameObject("ReflectionProbe_" + i);
+            pgo.transform.SetParent(holder.transform, false);
+            pgo.transform.localPosition = new Vector3(1.0f, 3.2f, z);
+
+            ReflectionProbe probe = pgo.AddComponent<ReflectionProbe>();
+            probe.mode = ReflectionProbeMode.Realtime;
+            probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
+            probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+            probe.resolution = 128;
+            probe.hdr = true;
+            probe.boxProjection = true;
+            probe.importance = 1;
+            probe.intensity = 1f;
+            probe.blendDistance = 6f;
+            probe.size = new Vector3(28f, 10f, RoadLengthM / ProbeCount);
+            probe.center = Vector3.zero;
+            probe.clearFlags = ReflectionProbeClearFlags.SolidColor;
+            probe.backgroundColor = new Color(0.115f, 0.110f, 0.135f);
+            probe.cullingMask = ~0;
+        }
+
+        log.AppendLine("  \"reflectionProbes\": " + ProbeCount + ",");
+        Debug.Log(string.Format("[M0] 反射探针 {0} 个（Realtime / OnAwake / 128px / BoxProjection）", ProbeCount));
+    }
+
+    // ======================================================================
+    // 主角
+    // ======================================================================
+
+    private static GameObject BuildPlayer(Material body, Material dark, Material riderMat, Material headLightMat,
+        out RiderController rider, out MotorSound motor)
+    {
+        GameObject player = new GameObject("PlayerDianji");
+        player.transform.position = new Vector3(NonMotorLaneCenterX, 0f, 4f);
+        player.transform.rotation = Quaternion.identity;
+
+        Rigidbody rb = player.AddComponent<Rigidbody>();
+        rb.mass = 95f;
+        rb.isKinematic = false;
+
+        // 碰撞体：一个胶囊括住人与车，M0 不做逐部件碰撞。底部对齐 y=0，与路面接触。
+        CapsuleCollider col = player.AddComponent<CapsuleCollider>();
+        col.height = 1.70f;
+        col.radius = 0.33f;
+        col.center = new Vector3(0f, 0.85f, 0f);
+        col.direction = 1;
+
+        Transform visual = CreateScooterVisual(player.transform, "PlayerVisual", body, dark, riderMat, headLightMat, true, 1f);
+
+        rider = player.AddComponent<RiderController>();
+        rider.visualRoot = visual;
+        rider.maxSpeedKmh = 25f;
+        rider.zeroTo20Seconds = 4.5f;
+        rider.brakeDistance20DryM = 3.2f;
+        rider.minTurnRadiusM = 1.8f;
+        rider.maxLeanDeg = 18f;
+        rider.wetnessFactor = 1f;
+
+        AudioSource audio = player.AddComponent<AudioSource>();
+        audio.playOnAwake = false;
+        audio.loop = true;
+        audio.spatialBlend = 0f; // 电机声是第一人称贴身音，M0 不做空间化
+        audio.volume = 1f;
+
+        motor = player.AddComponent<MotorSound>();
+        motor.rider = rider;
+
+        // 追尾相机 + 唯一 AudioListener
+        GameObject camGo = new GameObject("ChaseCamera");
+        camGo.transform.position = new Vector3(NonMotorLaneCenterX, 2.05f, 4f - 4.6f);
+        camGo.transform.rotation = Quaternion.Euler(8f, 0f, 0f);
+        camGo.tag = "MainCamera";
+
+        Camera cam = camGo.AddComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = new Color(0.115f, 0.110f, 0.135f);
+        cam.nearClipPlane = 0.15f;
+        cam.farClipPlane = 240f;
+        cam.fieldOfView = 62f;
+        cam.allowHDR = true;
+        cam.allowMSAA = true;
+
+        camGo.AddComponent<AudioListener>();
+
+        ChaseCamera chase = camGo.AddComponent<ChaseCamera>();
+        chase.target = player.transform;
+        chase.maxSpeedKmh = 25f;
+
+        Debug.Log("[M0] 主角已创建：PlayerDianji（RiderController + MotorSound）/ ChaseCamera（ChaseCamera + AudioListener）");
+        return player;
+    }
+
+    /// <summary>
+    /// 电鸡视觉体：车身、踏板、立管、车把、前后轮、前灯，可选骑手。
+    /// 尺寸按 1.85m 车长、0.40m 轮径搭（与电机声用的 WHEEL_DIAMETER_M 一致，方便后面接轮速）。
+    /// </summary>
+    private static Transform CreateScooterVisual(Transform parent, string name, Material body, Material dark, Material riderMat,
+        Material headLightMat, bool withRider, float scale)
+    {
+        GameObject visualGo = new GameObject(name);
+        visualGo.transform.SetParent(parent, false);
+        Transform v = visualGo.transform;
+
+        CreateBox(v, "Body", new Vector3(0f, 0.58f, 0.02f), new Vector3(0.30f, 0.28f, 1.20f) * scale, body, true);
+        CreateBox(v, "Deck", new Vector3(0f, 0.34f, -0.06f), new Vector3(0.28f, 0.12f, 0.62f) * scale, dark, true);
+        CreateBox(v, "Stem", new Vector3(0f, 0.84f, 0.50f), new Vector3(0.08f, 0.52f, 0.08f) * scale, dark, true);
+        CreateBox(v, "Handlebar", new Vector3(0f, 1.08f, 0.50f), new Vector3(0.54f, 0.04f, 0.04f) * scale, dark, true);
+        CreateBox(v, "HeadLight", new Vector3(0f, 0.80f, 0.60f), new Vector3(0.13f, 0.07f, 0.05f) * scale, headLightMat, false);
+        CreateBox(v, "Tail", new Vector3(0f, 0.60f, -0.60f), new Vector3(0.18f, 0.10f, 0.04f) * scale, dark, true);
+
+        CreateCylinder(v, "WheelFront", new Vector3(0f, 0.20f, 0.52f) * scale, 0.40f * scale, 0.10f * scale,
+            Quaternion.Euler(0f, 0f, 90f), dark, true);
+        CreateCylinder(v, "WheelRear", new Vector3(0f, 0.20f, -0.48f) * scale, 0.40f * scale, 0.10f * scale,
+            Quaternion.Euler(0f, 0f, 90f), dark, true);
+
+        if (withRider)
+        {
+            GameObject torso = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            torso.name = "RiderTorso";
+            Collider tc = torso.GetComponent<Collider>();
+            if (tc != null) UnityEngine.Object.DestroyImmediate(tc);
+            torso.transform.SetParent(v, false);
+            torso.transform.localPosition = new Vector3(0f, 1.16f, -0.10f) * scale;
+            torso.transform.localScale = new Vector3(0.34f, 0.30f, 0.30f) * scale;
+            ApplyMaterial(torso, riderMat, true);
+
+            GameObject head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            head.name = "RiderHead";
+            Collider hc = head.GetComponent<Collider>();
+            if (hc != null) UnityEngine.Object.DestroyImmediate(hc);
+            head.transform.SetParent(v, false);
+            head.transform.localPosition = new Vector3(0f, 1.53f, -0.04f) * scale;
+            head.transform.localScale = new Vector3(0.20f, 0.22f, 0.20f) * scale;
+            ApplyMaterial(head, riderMat, true);
+        }
+
+        return v;
+    }
+
+    // ======================================================================
+    // AI 车流与对象池
+    // ======================================================================
+
+    private static M0TrafficPool BuildTraffic(Material body, Material dark, Material riderMat, Material headLightMat,
+        Material aiA, Material aiB, System.Random rng, StringBuilder log)
+    {
+        GameObject poolGo = new GameObject("M0_TrafficPool");
+        M0TrafficPool pool = poolGo.AddComponent<M0TrafficPool>();
+        pool.targetActive = AiActiveCount;
+        pool.randomSeed = Seed;
+        pool.spawnZ = -6f;
+        pool.spawnSpeedRangeKmh = new Vector2(12f, 22f);
+        pool.laneCenterX = new float[] { NonMotorLaneCenterX, NonMotorLaneCenterX, 1.75f, -1.75f };
+
+        // 出生车道分布：非机动车道为主（6 辆），机动车道各 2 辆 —— 还原深圳电鸡真实混行状态。
+        float[] lanes = new float[]
+        {
+            NonMotorLaneCenterX, NonMotorLaneCenterX, NonMotorLaneCenterX, NonMotorLaneCenterX,
+            NonMotorLaneCenterX, NonMotorLaneCenterX, 1.75f, 1.75f, -1.75f, -1.75f
+        };
+
+        int total = AiActiveCount + AiPoolSpare;
+        for (int i = 0; i < total; i++)
+        {
+            bool active = i < AiActiveCount;
+            float laneX = i < lanes.Length ? lanes[i] : NonMotorLaneCenterX;
+            float z = 18f + i * 18f + (float)rng.NextDouble() * 6f;
+            float speed = Mathf.Lerp(12f, 22f, (float)rng.NextDouble());
+
+            GameObject aiGo = new GameObject("AI_Cruiser_" + i);
+            aiGo.transform.position = new Vector3(laneX, 0f, z);
+            aiGo.transform.rotation = Quaternion.identity;
+
+            Rigidbody rb = aiGo.AddComponent<Rigidbody>();
+            rb.isKinematic = true;
+            rb.useGravity = false;
+
+            BoxCollider bc = aiGo.AddComponent<BoxCollider>();
+            bc.center = new Vector3(0f, 0.70f, 0f);
+            bc.size = new Vector3(0.72f, 1.40f, 1.90f);
+
+            AICruiser cruiser = aiGo.AddComponent<AICruiser>();
+            cruiser.laneCenterX = laneX;
+            cruiser.cruiseSpeedKmh = speed;
+            cruiser.roadLengthM = RoadLengthM;
+            cruiser.recycleZ = RoadLengthM + 5f;
+            cruiser.pool = pool;
+
+            // 车身配色：主角蓝，AI 用红/灰/蓝三色轮换，避免一队同色像克隆。
+            Material bodyMat = i % 3 == 0 ? aiA : (i % 3 == 1 ? aiB : body);
+            CreateScooterVisual(aiGo.transform, "Visual", bodyMat, dark, riderMat, headLightMat, true, 0.95f);
+
+            pool.Register(cruiser, active);
+        }
+
+        log.AppendLine("  \"aiActive\": " + AiActiveCount + ",");
+        log.AppendLine("  \"aiPoolTotal\": " + total + ",");
+        Debug.Log(string.Format("[M0] AI 已完成：{0} 活跃 + {1} 备用，对象池容量 {2}，布局在 X={3:F1}(非机动车道)、±1.75(机动车道)",
+            AiActiveCount, AiPoolSpare, pool.Capacity, NonMotorLaneCenterX));
+
+        return pool;
+    }
+
+    // ======================================================================
+    // 几何工具
+    // ======================================================================
+
+    private static Transform MakeTempGroup(Transform root, string name)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(root, false);
+        return go.transform;
+    }
+
+    private static int CountChildren(Transform t)
+    {
+        int n = 0;
+        for (int i = 0; i < t.childCount; i++)
+        {
+            Transform c = t.GetChild(i);
+            n += 1 + CountChildren(c);
+        }
+        return n;
+    }
+
+    private static GameObject CreateBox(Transform parent, string name, Vector3 localPos, Vector3 size, Material mat, bool castShadow)
+    {
+        GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = name;
+        StripCollider(go);
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localScale = size;
+        ApplyMaterial(go, mat, castShadow);
+        return go;
+    }
+
+    private static GameObject CreateCylinder(Transform parent, string name, Vector3 localPos, float diameter, float height,
+        Quaternion localRot, Material mat, bool castShadow)
+    {
+        GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        go.name = name;
+        StripCollider(go);
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localRotation = localRot;
+        // Cylinder 原始高 2、直径 1：Y 轴缩放取一半高度。
+        go.transform.localScale = new Vector3(diameter, height * 0.5f, diameter);
+        ApplyMaterial(go, mat, castShadow);
+        return go;
+    }
+
+    /// <summary>去掉内置 Collider：M0 的装饰几何不参与物理，省掉一堆无用的碰撞体。</summary>
+    private static void StripCollider(GameObject go)
+    {
+        Collider c = go.GetComponent<Collider>();
+        if (c != null) UnityEngine.Object.DestroyImmediate(c);
+    }
+
+    private static void ApplyMaterial(GameObject go, Material mat, bool castShadow)
+    {
+        MeshRenderer mr = go.GetComponent<MeshRenderer>();
+        if (mr == null) return;
+        mr.sharedMaterial = mat;
+        mr.shadowCastingMode = castShadow ? ShadowCastingMode.On : ShadowCastingMode.Off;
+        mr.receiveShadows = true;
+    }
+
+    /// <summary>
+    /// 把一个临时分组下的所有子网格合并成一个 Mesh 资产。
+    /// 合并的意义：200m 道路的标线/护栏立柱加起来近两百个物体，不合并就是两百个 draw call。
+    /// </summary>
+    private static void CombineGroup(string name, Transform tempGroup, Transform finalParent, Material mat, bool castShadow, StringBuilder log)
+    {
+        int n = tempGroup.childCount;
+        if (n == 0)
+        {
+            UnityEngine.Object.DestroyImmediate(tempGroup.gameObject);
+            return;
+        }
+
+        CombineInstance[] combines = new CombineInstance[n];
+        int valid = 0;
+        for (int i = 0; i < n; i++)
+        {
+            Transform c = tempGroup.GetChild(i);
+            MeshFilter mf = c.GetComponent<MeshFilter>();
+            if (mf == null || mf.sharedMesh == null) continue;
+            combines[valid].mesh = mf.sharedMesh;
+            combines[valid].transform = c.localToWorldMatrix;
+            valid++;
+        }
+
+        if (valid == 0)
+        {
+            UnityEngine.Object.DestroyImmediate(tempGroup.gameObject);
+            return;
+        }
+
+        if (valid != n) Array.Resize(ref combines, valid);
+
+        Mesh mesh = new Mesh();
+        mesh.name = name;
+        mesh.indexFormat = IndexFormat.UInt32;
+        mesh.CombineMeshes(combines, true, true);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+
+        string assetPath = MeshFolder + "/" + name + ".asset";
+        if (AssetDatabase.LoadAssetAtPath<Mesh>(assetPath) != null) AssetDatabase.DeleteAsset(assetPath);
+        AssetDatabase.CreateAsset(mesh, assetPath);
+
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(finalParent, false);
+        MeshFilter filter = go.AddComponent<MeshFilter>();
+        filter.sharedMesh = mesh;
+        MeshRenderer mr = go.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = mat;
+        mr.shadowCastingMode = castShadow ? ShadowCastingMode.On : ShadowCastingMode.Off;
+        mr.receiveShadows = true;
+
+        UnityEngine.Object.DestroyImmediate(tempGroup.gameObject);
+
+        log.AppendLine(string.Format("  \"merged_{0}\": {1},", name, valid));
+    }
+
+    // ======================================================================
+    // 材质工具
+    // ======================================================================
+
+    private static void EnsureFolder(string path)
+    {
+        if (AssetDatabase.IsValidFolder(path)) return;
+        string parent = Path.GetDirectoryName(path);
+        if (string.IsNullOrEmpty(parent)) return;
+        parent = parent.Replace("\\", "/");
+        if (!AssetDatabase.IsValidFolder(parent)) EnsureFolder(parent);
+        string leaf = Path.GetFileName(path);
+        AssetDatabase.CreateFolder(parent, leaf);
+    }
+
+    private static Material GetOrCreateLit(string shaderName, string name, Color baseColor, float metallic, float smoothness)
+    {
+        string path = MaterialFolder + "/" + name + ".mat";
+        Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (m == null)
+        {
+            Shader sh = Shader.Find(shaderName);
+            if (sh == null) sh = Shader.Find("Standard");
+            m = new Material(sh);
+            m.name = name;
+            AssetDatabase.CreateAsset(m, path);
+        }
+
+        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", baseColor);
+        if (m.HasProperty("_Color")) m.SetColor("_Color", baseColor);
+        if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", metallic);
+        if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smoothness);
+        if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", smoothness);
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    /// <summary>URP Lit 的清漆层：湿沥青的"水膜"观感主要靠它 + 反射探针，而不是靠一张贴图。</summary>
+    private static void ApplyClearCoat(Material m, float mask, float smoothness)
+    {
+        if (m == null || !m.HasProperty("_ClearCoatMask")) return;
+        m.SetFloat("_ClearCoatMask", mask);
+        if (m.HasProperty("_ClearCoatSmoothness")) m.SetFloat("_ClearCoatSmoothness", smoothness);
+        m.EnableKeyword("_CLEARCOAT");
+        EditorUtility.SetDirty(m);
+    }
+
+    private static void SetEmission(Material m, Color hdr)
+    {
+        if (m == null || !m.HasProperty("_EmissionColor")) return;
+        m.EnableKeyword("_EMISSION");
+        m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        m.SetColor("_EmissionColor", hdr);
+        EditorUtility.SetDirty(m);
+    }
+
+    // ======================================================================
+    // Build Settings 与构建摘要
+    // ======================================================================
+
+    private static void RegisterInBuildSettings()
+    {
+        List<EditorBuildSettingsScene> scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        bool found = false;
+        for (int i = 0; i < scenes.Count; i++)
+        {
+            if (scenes[i].path == SceneAssetPath)
+            {
+                // 已存在就确保它是启用状态并移到第 0 位。
+                scenes[i] = new EditorBuildSettingsScene(SceneAssetPath, true);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) scenes.Insert(0, new EditorBuildSettingsScene(SceneAssetPath, true));
+        else
+        {
+            EditorBuildSettingsScene first = scenes[0];
+            scenes[0] = new EditorBuildSettingsScene(SceneAssetPath, true);
+            for (int i = 1; i < scenes.Count; i++)
+            {
+                if (scenes[i].path == SceneAssetPath)
+                {
+                    scenes[i] = new EditorBuildSettingsScene(first.path, first.enabled);
+                    break;
+                }
+            }
+        }
+
+        EditorBuildSettings.scenes = scenes.ToArray();
+        Debug.Log("[M0] 已把 " + SceneAssetPath + " 设为 Build Settings 第 0 个场景。");
+    }
+
+    private static void WriteBuildReport(StringBuilder log, System.Diagnostics.Stopwatch sw, bool saved, bool srpActive)
+    {
+        try
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("{");
+            sb.AppendLine("  \"generatedAtUtc\": \"" + DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ") + "\",");
+            sb.AppendLine("  \"sceneAsset\": \"" + SceneAssetPath + "\",");
+            sb.AppendLine("  \"saved\": " + (saved ? "true" : "false") + ",");
+            sb.AppendLine("  \"srpActive\": " + (srpActive ? "true" : "false") + ",");
+            sb.AppendLine("  \"roadLengthM\": " + RoadLengthM + ",");
+            sb.AppendLine("  \"motorLaneWidthM\": " + MotorLaneWidthM + ",");
+            sb.AppendLine("  \"nonMotorLaneWidthM\": " + NonMotorLaneWidthM + ",");
+            sb.AppendLine("  \"intersectionZ\": " + IntersectionZ + ",");
+            sb.AppendLine("  \"lampCount\": " + LampCount + ",");
+            sb.Append(log);
+            sb.AppendLine("  \"elapsedSeconds\": " + sw.Elapsed.TotalSeconds.ToString("F2"));
+            sb.AppendLine("}");
+
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs"));
+            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+            string file = Path.Combine(dir, "m0-scene-build.json");
+            File.WriteAllText(file, sb.ToString(), new UTF8Encoding(false));
+            Debug.Log("[M0] 构建摘要已写入 " + file);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[M0] 写构建摘要失败（不影响场景）：" + e.Message);
+        }
+    }
+}

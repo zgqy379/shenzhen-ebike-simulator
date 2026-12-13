@@ -1,0 +1,317 @@
+using UnityEngine;
+
+/// <summary>
+/// AI 电动车巡航（M0 范围：10 个 AI，初版行为直行 / 跟车 / 避让 / 临停，需求 13.2）。
+///
+/// M0 不做行为树框架（技术架构设计里"行为树具体实现方式"还是未决项），
+/// 这里用状态机把四种行为跑通，M1 换成正式行为树时这四种状态直接映射成节点，不用重写逻辑。
+///
+/// 感知用 SphereCast 而不是 OnTriggerEnter：M0 只有直路，前方锥形探测足够，
+/// 而且不依赖碰撞体触发配置，自动化跑场景时行为可复现。
+/// </summary>
+[RequireComponent(typeof(Rigidbody))]
+public class AICruiser : MonoBehaviour
+{
+    /// <summary>AI 巡航状态。数字与直觉一致，方便日志比对。</summary>
+    public enum CruiseState
+    {
+        /// <summary>直行：前方无阻挡，按巡航速度走。</summary>
+        Cruise = 0,
+        /// <summary>跟车：前方有车，降到前车速度并保持车距。</summary>
+        Follow = 1,
+        /// <summary>避让：前方阻挡且相邻车道空，横向偏移让行。</summary>
+        Avoid = 2,
+        /// <summary>临停：路边短停（M0 用随机触发模拟临停/等客）。</summary>
+        Stop = 3
+    }
+
+    [Header("车道")]
+    [Tooltip("本车道中心的世界 X 坐标。")]
+    public float laneCenterX = 4.4f;
+
+    [Tooltip("车道可用半宽，米。AI 在这个范围内微调横向位置。")]
+    public float laneHalfWidth = 0.75f;
+
+    [Tooltip("避让时横向偏移的幅度，米。正值向 +X（右）偏。")]
+    public float avoidShiftM = 1.30f;
+
+    [Header("速度")]
+    [Tooltip("巡航速度，km/h。M0 不超过 25（与主角同一物理上限）。")]
+    public float cruiseSpeedKmh = 18f;
+
+    [Tooltip("加速能力，m/s²。")]
+    public float accelMps2 = 2.0f;
+
+    [Tooltip("减速能力，m/s²。")]
+    public float brakeMps2 = 4.0f;
+
+    [Header("感知")]
+    [Tooltip("前方探测距离，米。")]
+    public float detectDistanceM = 9f;
+
+    [Tooltip("跟车时想保持的净车距，米。")]
+    public float followGapM = 3.5f;
+
+    [Tooltip("探测节流间隔，秒。10 个 AI 每帧都 SphereCast 不值得。")]
+    public float senseInterval = 0.08f;
+
+    [Header("临停")]
+    [Tooltip("每秒进入临停的概率。0 表示从不临停。")]
+    [Range(0f, 1f)]
+    public float stopChancePerSecond = 0.02f;
+
+    public float stopDurationMinS = 1.5f;
+    public float stopDurationMaxS = 3.0f;
+
+    [Header("道路与回收")]
+    [Tooltip("道路长度，米。超过回收点就交给对象池重生。")]
+    public float roadLengthM = 200f;
+
+    [Tooltip("超过这个 Z 就回收。")]
+    public float recycleZ = 205f;
+
+    [Tooltip("所属对象池。留空则由场景生成器注入。")]
+    public M0TrafficPool pool;
+
+    // ---------------- 运行时状态 ----------------
+
+    private float _speedMs;
+    private float _targetSpeedMs;
+    private float _lateralOffset;
+    private float _avoidHoldTimer;
+    private float _followTimer;
+    private float _stopTimer;
+    private float _senseTimer;
+    private int _avoidDir = 1;
+    private CruiseState _state = CruiseState.Cruise;
+    private System.Random _rng;
+    private Rigidbody _rb;
+    private Quaternion _baseRotation = Quaternion.identity;
+
+    private static readonly RaycastHit[] HitBuffer = new RaycastHit[16];
+
+    // ---------------- 对外只读状态（HUD 与验收日志读这里） ----------------
+
+    public CruiseState State
+    {
+        get { return _state; }
+    }
+
+    public float SpeedKmh
+    {
+        get { return _speedMs * 3.6f; }
+    }
+
+    public float TargetSpeedKmh
+    {
+        get { return _targetSpeedMs * 3.6f; }
+    }
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody>();
+        if (_rb != null)
+        {
+            // AI 用运动学刚体：位置由脚本推，物理只负责让射线能打到、不参与求解。
+            _rb.isKinematic = true;
+            _rb.useGravity = false;
+        }
+
+        if (_rng == null) _rng = new System.Random(GetInstanceID());
+        _baseRotation = transform.rotation;
+        if (pool == null) pool = GetComponentInParent<M0TrafficPool>();
+    }
+
+    /// <summary>对象池重生时调用：重置车道、位置、速度与状态机。</summary>
+    public void ResetForSpawn(float laneX, float z, float speedKmh, int seed)
+    {
+        laneCenterX = laneX;
+        transform.position = new Vector3(laneX, transform.position.y, z);
+        _speedMs = Mathf.Clamp(speedKmh, 0f, 25f) / 3.6f;
+        _targetSpeedMs = _speedMs;
+        _lateralOffset = 0f;
+        _avoidHoldTimer = 0f;
+        _followTimer = 0f;
+        _stopTimer = 0f;
+        _senseTimer = 0f;
+        _state = CruiseState.Cruise;
+        _rng = new System.Random(seed);
+        _baseRotation = Quaternion.Euler(0f, 0f, 0f);
+        transform.rotation = _baseRotation;
+    }
+
+    /// <summary>供对象池判断是否该回收。</summary>
+    public bool NeedsRecycle
+    {
+        get { return transform.position.z >= recycleZ; }
+    }
+
+    private void Update()
+    {
+        float dt = Time.deltaTime;
+        if (dt <= 0f) return;
+
+        _senseTimer -= dt;
+        if (_senseTimer <= 0f)
+        {
+            _senseTimer = senseInterval;
+            Sense(dt);
+        }
+
+        StepState(dt);
+        Drive(dt);
+    }
+
+    // ---------------- 感知 ----------------
+
+    private void Sense(float dt)
+    {
+        Vector3 origin = transform.position + Vector3.up * 0.6f;
+        Vector3 dir = transform.forward;
+
+        int count = Physics.SphereCastNonAlloc(origin, 0.35f, dir, HitBuffer, detectDistanceM, ~0, QueryTriggerInteraction.Ignore);
+
+        float nearest = float.MaxValue;
+        float nearestSpeedMs = 0f;
+        bool blocked = false;
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider col = HitBuffer[i].collider;
+            if (col == null) continue;
+            if (col.transform.IsChildOf(transform)) continue;
+
+            // 只把"别的车"当阻挡物：墙面、护栏、路灯不算需要跟车/避让的对象。
+            AICruiser otherAi = col.GetComponentInParent<AICruiser>();
+            RiderController otherRider = col.GetComponentInParent<RiderController>();
+            if (otherAi == null && otherRider == null) continue;
+
+            float d = HitBuffer[i].distance;
+            if (d < nearest)
+            {
+                nearest = d;
+                blocked = true;
+                if (otherAi != null) nearestSpeedMs = otherAi.SpeedKmh / 3.6f;
+                else if (otherRider != null) nearestSpeedMs = otherRider.SpeedKmh / 3.6f;
+            }
+        }
+
+        if (!blocked)
+        {
+            _followTimer = 0f;
+            if (_state == CruiseState.Follow)
+            {
+                _state = CruiseState.Cruise;
+                _targetSpeedMs = cruiseSpeedKmh / 3.6f;
+            }
+            return;
+        }
+
+        // 太近就进跟车，跟车久了且旁道空就避让。
+        if (nearest < detectDistanceM * 0.75f)
+        {
+            _followTimer += senseInterval;
+            _state = _followTimer > 1.2f ? CruiseState.Avoid : CruiseState.Follow;
+
+            if (_state == CruiseState.Avoid)
+            {
+                if (_avoidHoldTimer <= 0f)
+                {
+                    // 选一侧：优先向车道外侧让，再考虑内侧；两侧都挤就退回跟车。
+                    _avoidDir = ChooseAvoidSide();
+                    _avoidHoldTimer = 2.5f;
+                }
+
+                _targetSpeedMs = Mathf.Min(cruiseSpeedKmh / 3.6f, nearestSpeedMs * 1.05f);
+            }
+            else
+            {
+                // 跟车：比前车略慢，留出净车距；前车在停就停。
+                float gapSpeed = nearestSpeedMs * 0.85f;
+                if (nearest < followGapM) gapSpeed = 0f;
+                _targetSpeedMs = Mathf.Max(0f, gapSpeed);
+            }
+        }
+    }
+
+    private int ChooseAvoidSide()
+    {
+        // M0 简化：先试外侧（+X），被占则用内侧。
+        Vector3 right = transform.right;
+        Vector3 origin = transform.position + Vector3.up * 0.6f;
+        bool outsideFree = !Physics.SphereCast(origin, 0.35f, right, out RaycastHit _, avoidShiftM + 0.8f, ~0, QueryTriggerInteraction.Ignore);
+        if (outsideFree) return 1;
+
+        bool insideFree = !Physics.SphereCast(origin, 0.35f, -right, out RaycastHit _, avoidShiftM + 0.8f, ~0, QueryTriggerInteraction.Ignore);
+        if (insideFree) return -1;
+
+        return 0;
+    }
+
+    // ---------------- 状态推进 ----------------
+
+    private void StepState(float dt)
+    {
+        if (_avoidHoldTimer > 0f)
+        {
+            _avoidHoldTimer -= dt;
+            _lateralOffset = Mathf.MoveTowards(_lateralOffset, _avoidDir * avoidShiftM, 1.6f * dt);
+        }
+        else
+        {
+            // 让完回正，再叠加一点车道内微抖，避免 10 个 AI 像轨道车一样整齐。
+            float wobble = Mathf.Sin((Time.time + GetInstanceID() % 7) * 0.7f) * 0.08f;
+            _lateralOffset = Mathf.MoveTowards(_lateralOffset, wobble, 1.2f * dt);
+        }
+
+        if (_state == CruiseState.Stop)
+        {
+            _stopTimer -= dt;
+            _targetSpeedMs = 0f;
+            if (_stopTimer <= 0f)
+            {
+                _state = CruiseState.Cruise;
+                _targetSpeedMs = cruiseSpeedKmh / 3.6f;
+            }
+            return;
+        }
+
+        // 临停只在直行时触发，且概率按秒折算，帧率变化不影响平均频率。
+        if (_state == CruiseState.Cruise && stopChancePerSecond > 0f)
+        {
+            if (_rng.NextDouble() < stopChancePerSecond * dt)
+            {
+                _state = CruiseState.Stop;
+                _stopTimer = Mathf.Lerp(stopDurationMinS, stopDurationMaxS, (float)_rng.NextDouble());
+                _targetSpeedMs = 0f;
+            }
+        }
+    }
+
+    // ---------------- 位移 ----------------
+
+    private void Drive(float dt)
+    {
+        float vMax = 25f / 3.6f;
+        _targetSpeedMs = Mathf.Clamp(_targetSpeedMs, 0f, vMax);
+
+        if (_targetSpeedMs > _speedMs) _speedMs = Mathf.MoveTowards(_speedMs, _targetSpeedMs, accelMps2 * dt);
+        else _speedMs = Mathf.MoveTowards(_speedMs, _targetSpeedMs, brakeMps2 * dt);
+
+        // 横向：朝"车道中心 + 偏移"靠，速度方向保持车头。
+        float targetX = laneCenterX + Mathf.Clamp(_lateralOffset, -laneHalfWidth - avoidShiftM, laneHalfWidth + avoidShiftM);
+        Vector3 pos = transform.position;
+        float newX = Mathf.MoveTowards(pos.x, targetX, 2.2f * dt);
+        float newZ = pos.z + _speedMs * dt;
+        transform.position = new Vector3(newX, pos.y, newZ);
+
+        // 车头朝向随横向移动轻微偏一点，看起来像在变道而不是横着平移。
+        float dx = newX - pos.x;
+        float yaw = _speedMs > 0.05f ? Mathf.Atan2(dx, Mathf.Max(0.0001f, newZ - pos.z)) * Mathf.Rad2Deg : 0f;
+        yaw = Mathf.Clamp(yaw, -25f, 25f);
+        Quaternion targetRot = Quaternion.Euler(0f, yaw, 0f);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 1f - Mathf.Exp(-6f * dt));
+
+        if (NeedsRecycle && pool != null) pool.Recycle(this);
+    }
+}
