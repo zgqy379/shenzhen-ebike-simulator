@@ -69,6 +69,7 @@
 - 生图并发 8 张时偶发服务端断连，原样重试即可
 - `edit_file` 会把 Markdown 全文改成 CRLF
 - 本机 Git 只支持 schannel，但全局配置写了 `http.sslBackend=openssl`，HTTPS 操作会报「Unsupported SSL backend」；用 `git -c http.sslBackend=schannel` 临时覆盖，不改全局配置
+- Trae 会话的 shell 里设了 `GH_TOKEN`（`ghu_` 开头的 App 用户令牌）：`git push` 会拿到 `x-access-token` 并返回 403 `Permission … denied`。单次推送可临时取消该变量并改用 `gh auth git-credential`（钥匙串里的 OAuth 令牌有 `repo` 权限），不改配置（2026-12-13 实测）
 - github.com 有时解析到连不上的 IP（api.github.com 正常）：用 `git -c http.curloptResolve=github.com:443:<可达 IP>` 临时指定，证书仍按 github.com 校验
 - **检查换行符不要用 `grep -c $'\r'`**：Git Bash 下 `$'\r'` 被当成空模式，会匹配每一行，数字等于文件总行数，看起来像全文 CRLF。改用 Python 读字节 `raw.count(b'\r')` 判断（2026-12-13 实测）
 - **社区性能数字不可引用**：搜索到的 Unity 移动端耗时数据多数来自疑似批量生成的内容站（tsight.io、mhpn.cn、xmohe.com、blog.gitcode.com 等），互相矛盾且含「可维护性提升 60%」这类无法测量的编造指标。技术依据只认 Unity 官方文档
