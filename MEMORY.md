@@ -28,7 +28,7 @@
 - 代码仓库：https://github.com/zgqy379/shenzhen-ebike-simulator （公开，2026-12-12 建立并推送）
 - Colab：用户自行打开过标签页，登录状态未核验
 - 本机：无独立显卡、无 macOS、无苹果设备
-- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；**Hub 实际未安装**（无 exe、无卸载项，只剩配置目录与日志）；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 批处理与 GUI 均实测停在许可检查：退出码 1，`No valid Unity Editor license found` / `No ULF license found`；需安装 Hub 并由用户登录激活个人版后才能建工程或构建。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消，用户选择暂缓
+- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；**Hub 实际未安装**（无 exe、无卸载项，只剩配置目录与日志）；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 上午批处理与 GUI 均停在许可检查（退出码 1，`No valid Unity Editor license found` / `No ULF license found`），**同日下午已激活**：Windows 构建日志出现 `Successfully updated license`、`Build succeeded`、`isNoWatermarkBuild=1`、退出码 0；`licenseExpirationTime='1797320348'`（UTC 2026-12-15 07:39:08），为个人版 2 天试用，**到期前必须由人工处理授权**。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消
 - 已安装（2026-12-12 只读核对）：DevEco Studio 26.0.0.851 与 OpenHarmony SDK API 26（26.0.0.105），SDK 路径由环境变量 `DEVECO_SDK_HOME` 指向；Android SDK 与 NDK（build-tools 34 / 36 / 37、platforms android-31 至 36.1、NDK 27 / 28，无 cmdline-tools）；系统 `JAVA_HOME` 是 JDK 25；鸿蒙与 Android 的构建都还没验证过
 - 构建以模块自带的工具链为准（2026-12-13 装好）：Android 用模块里的 SDK（platforms 33 / 34 / 35、build-tools 34.0.0、NDK r23b）与 OpenJDK 17.0.17；鸿蒙用模块里的 SDK 26.0.0.38、Node 24.14.1、OpenJDK 17.0.17。系统里的 Android SDK / JDK 25 不参与引擎构建
 - 团结引擎鸿蒙的官方要求（2026-12-12 查手册 1.11）：DevEco Studio ≥ 5.1.0 Release、OpenHarmony ≥ 5.0.1（API 13）；鸿蒙构建支持模块自带 OpenHarmony SDK、Node.js 与 OpenJDK；模拟器需 1.7.1 及以上
