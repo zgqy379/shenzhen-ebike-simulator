@@ -42,6 +42,20 @@ GitHub 托管的 Actions Runner **无法直接构建本项目**，原因有两�
 4. 把 `runs-on` 替换为控制台给出的、与工程引擎版本 **团结 1.11.3 / 2022.3.62t20** 匹配的 mobile 标签。官方文档示例值为 `windows-server-2022-tuanjie-1.2.0-mobile-8c-16g`，版本号需以控制台实际清单为准。
 5. 手动触发一次构建，在「构建记录」里下载 APK。
 
+## 四点五、本机侧新发现（2026-12-13 编译校验日志）
+
+用 `Tuanjie.exe -batchmode` 启动本机编辑器做脚本校验时，日志出现：
+
+```
+Native extension for Android target not found
+Native extension for OpenHarmony target not found
+Native extension for WindowsStandalone target not found
+```
+
+即**本机编辑器当前未安装 Android Build Support 模块**。这意味着即使解决了 Gradle 下载与非 ASCII 路径，本机也无法直接出 APK，必须先在 Tuanjie Hub 补装 Android 模块。这条更坐实了走云构建的判断——云构建机器自带 Android 工具链，不需要本地模块。
+
+顺带修正：同一个 batchmode 进程（PID 28924）已终止，工程不会被锁。
+
 ## 五、已知风险与验收口径
 
 - **首轮耗时长**：`game/Library` 未入库（`.gitignore` 已排除），云端首次导入工程需要完整资源导入，可能十几分钟到数十分钟，属正常现象。
