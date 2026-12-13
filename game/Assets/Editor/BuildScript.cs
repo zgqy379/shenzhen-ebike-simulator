@@ -98,6 +98,11 @@ public static class BuildScript
         var data = EditorApplication.applicationContentsPath; // Windows 上为 …/Editor/Data
         var ap = Path.Combine(data, "PlaybackEngines", "AndroidPlayer");
         var sdk = Path.Combine(ap, "SDK");
+        if (!Directory.Exists(sdk))
+        {
+            Debug.LogWarning($"[BUILD] 编辑器未内置 Android 模块（{ap} 不存在），跳过工具链覆盖，沿用环境变量 ANDROID_SDK_ROOT / ANDROID_NDK_ROOT / JAVA_HOME 或平台默认工具链。");
+            return;
+        }
         var ndkRoot = Path.Combine(ap, "NDK");
         var ndk = Directory.Exists(ndkRoot) && Directory.GetDirectories(ndkRoot, "android-ndk-*").Length > 0
             ? Directory.GetDirectories(ndkRoot, "android-ndk-*")[0] : ndkRoot;
@@ -126,6 +131,10 @@ public static class BuildScript
         ConfigureAndroidTools();
         Build("Android", ResolveTarget("Android"), Path.Combine(BuildRoot, "Android", "ShenzhenEbikeSim.apk"));
     }
+
+    // CI 入口：不覆盖工具链路径，直接用云构建 / runner 提供的 SDK、NDK、JDK。
+    public static void BuildAndroidCI()
+        => Build("Android-CI", ResolveTarget("Android"), Path.Combine(BuildRoot, "Android", "ShenzhenEbikeSim.apk"));
 
     [MenuItem("Build/OpenHarmony")]
     public static void BuildOpenHarmony()

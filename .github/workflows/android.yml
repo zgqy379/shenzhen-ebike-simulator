@@ -1,0 +1,62 @@
+# M0 Android 出包流水线（GitHub Actions 语法，运行于团结云开发自动构建）
+#
+# 为什么不是 GitHub 公用 Runner：
+#   团结引擎未安装在 GitHub 托管 Runner 上，且引擎构建必须持有已激活的团结 License。
+#   因此本工作流按团结云开发（https://devops.unity.cn）的扩展规范编写：
+#   语法与 GitHub Actions 一致，Runner 由团结云提供，已预装团结引擎 1.x 与自带的
+#   JDK / Android SDK / Android NDK，无需在本机或 Runner 上拉取 Gradle 依赖之外的东西。
+#
+# 使用方式见 CI/README-Android-CI.md
+
+name: Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build-android:
+    name: Build Android (Tuanjie)
+    # 团结云开发控制台会给出一份可用 Runner 标签清单；请替换为与本工程
+    # 团结引擎版本（1.11.3 / 2022.3.62t20）匹配的 mobile 标签。
+    # 官方文档示例值：windows-server-2022-tuanjie-1.2.0-mobile-8c-16g
+    runs-on: windows-server-2022-tuanjie-1.2.0-mobile-8c-16g
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Show engine project
+        shell: pwsh
+        run: |
+          Get-Content game\ProjectSettings\ProjectVersion.txt
+
+      - name: Build Android APK
+        id: build-action
+        uses: actions/tj-builder@v3
+        with:
+          targetPlatform: Android
+          projectPath: ./game
+          # 不走 BuildScript.BuildAndroid：那个入口会按编辑器安装目录推导
+          # SDK/NDK/JDK，云构建的工具链不在该目录下。CI 入口直接用平台工具链。
+          buildMethod: BuildScript.BuildAndroidCI
+          buildName: ShenzhenEbikeSim
+          # 云构建会为 Android 自动准备推荐版本的 JDK / Android SDK / Android NDK
+          customParameters: -quit -batchmode -nographics
+
+      - name: Check build output
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse ${{ steps.build-action.outputs.buildsPath }}
+
+      - name: Upload APK
+        uses: actions/tj-upload-artifact@v2
+        with:
+          name: ShenzhenEbikeSim-Android-${{ steps.build-action.outputs.buildVersion }}
+          path: ${{ steps.build-action.outputs.buildsPath }}
