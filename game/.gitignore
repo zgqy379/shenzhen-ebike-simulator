@@ -33,3 +33,7 @@
 *.app
 sysinfo.txt
 crashlytics-build.properties
+
+# Python 工具缓存（离线资产生成器）
+__pycache__/
+*.pyc

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-14",
+  "assets": [
+    {
+      "id": "vehicle_protagonist_ebike",
+      "name": "主角电鸡（新国标电动自行车）",
+      "category": "vehicle",
+      "source": "自制程序化几何（本项目自有代码生成）",
+      "sourceTool": "game/Tools/Ebike/generate_ebike.py（Python 3，自有脚本）",
+      "generatedAt": "2026-12-14",
+      "license": "本仓库自有授权，可商用；无第三方素材、无 AI 生成素材、无地域限制",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "originalFilePath": "game/Tools/Ebike/generate_ebike.py",
+      "importedPath": "game/Assets/Models/Ebike/*.obj",
+      "prefabPath": "game/Assets/Models/Ebike/EB_主角电鸡.prefab",
+      "status": "已进引擎并渲染截图（2026-12-14）"
+    }
+  ]
+}

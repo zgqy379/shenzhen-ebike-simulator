@@ -1,0 +1,291 @@
+{
+  "asset": "EB_主角电鸡",
+  "kind": "vehicle_scooter",
+  "source": "自制程序化几何（本项目自有代码）",
+  "license": "本仓库自有授权，可商用；无第三方素材、无 AI 生成素材、无附加限制",
+  "generator": "game/Tools/Ebike/generate_ebike.py",
+  "units": "meter",
+  "forward": "-Z",
+  "origin": "底部中心（y=0）",
+  "materials": {
+    "Body": {
+      "color": [
+        0.42,
+        0.44,
+        0.46
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.35
+    },
+    "Frame": {
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "metallic": 0.85,
+      "smoothness": 0.55
+    },
+    "Seat": {
+      "color": [
+        0.035,
+        0.035,
+        0.04
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.45
+    },
+    "Tire": {
+      "color": [
+        0.028,
+        0.028,
+        0.03
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2
+    },
+    "Rim": {
+      "color": [
+        0.7,
+        0.71,
+        0.73
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.65
+    },
+    "LightFront": {
+      "color": [
+        1.0,
+        0.94,
+        0.82
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.8,
+      "emission": [
+        1.0,
+        0.92,
+        0.78
+      ],
+      "emissionIntensity": 3.0
+    },
+    "LightRear": {
+      "color": [
+        0.55,
+        0.05,
+        0.04
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "emission": [
+        1.0,
+        0.1,
+        0.06
+      ],
+      "emissionIntensity": 2.0
+    },
+    "Pedal": {
+      "color": [
+        0.18,
+        0.18,
+        0.2
+      ],
+      "metallic": 0.6,
+      "smoothness": 0.4
+    }
+  },
+  "parts": {
+    "EB_Body": {
+      "material": "Body",
+      "vertices": 144,
+      "triangles": 36,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.155,
+        0.285,
+        -0.54
+      ],
+      "bbox_max": [
+        0.155,
+        0.87,
+        0.64
+      ]
+    },
+    "EB_Frame": {
+      "material": "Frame",
+      "vertices": 128,
+      "triangles": 180,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.0315,
+        0.2147,
+        -0.6
+      ],
+      "bbox_max": [
+        0.0315,
+        1.0003,
+        0.6
+      ]
+    },
+    "EB_Steer": {
+      "material": "Frame",
+      "vertices": 316,
+      "triangles": 330,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.285,
+        0.2369,
+        -0.6157
+      ],
+      "bbox_max": [
+        0.285,
+        1.1625,
+        -0.475
+      ]
+    },
+    "EB_Seat": {
+      "material": "Seat",
+      "vertices": 24,
+      "triangles": 6,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.15,
+        0.765,
+        0.27
+      ],
+      "bbox_max": [
+        0.15,
+        0.835,
+        0.61
+      ]
+    },
+    "EB_Tire_F": {
+      "material": "Tire",
+      "vertices": 450,
+      "triangles": 440,
+      "flipped_faces_repaired": 440,
+      "bbox_min": [
+        -0.0266,
+        -0.0,
+        -0.84
+      ],
+      "bbox_max": [
+        0.0266,
+        0.48,
+        -0.36
+      ]
+    },
+    "EB_Rim_F": {
+      "material": "Rim",
+      "vertices": 478,
+      "triangles": 518,
+      "flipped_faces_repaired": 320,
+      "bbox_min": [
+        -0.05,
+        0.033,
+        -0.807
+      ],
+      "bbox_max": [
+        0.05,
+        0.447,
+        -0.393
+      ]
+    },
+    "EB_Tire_R": {
+      "material": "Tire",
+      "vertices": 450,
+      "triangles": 440,
+      "flipped_faces_repaired": 440,
+      "bbox_min": [
+        -0.0266,
+        -0.0,
+        0.36
+      ],
+      "bbox_max": [
+        0.0266,
+        0.48,
+        0.84
+      ]
+    },
+    "EB_Rim_R": {
+      "material": "Rim",
+      "vertices": 478,
+      "triangles": 518,
+      "flipped_faces_repaired": 320,
+      "bbox_min": [
+        -0.05,
+        0.033,
+        0.393
+      ],
+      "bbox_max": [
+        0.05,
+        0.447,
+        0.807
+      ]
+    },
+    "EB_Light_Front": {
+      "material": "LightFront",
+      "vertices": 24,
+      "triangles": 6,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.06,
+        0.8625,
+        -0.62
+      ],
+      "bbox_max": [
+        0.06,
+        0.9475,
+        -0.55
+      ]
+    },
+    "EB_Light_Rear": {
+      "material": "LightRear",
+      "vertices": 24,
+      "triangles": 6,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.045,
+        0.6075,
+        0.625
+      ],
+      "bbox_max": [
+        0.045,
+        0.6525,
+        0.655
+      ]
+    },
+    "EB_Pedal": {
+      "material": "Pedal",
+      "vertices": 126,
+      "triangles": 66,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.23,
+        0.135,
+        0.3925
+      ],
+      "bbox_max": [
+        0.23,
+        0.295,
+        0.4675
+      ]
+    },
+    "EB_Fender": {
+      "material": "Body",
+      "vertices": 496,
+      "triangles": 480,
+      "flipped_faces_repaired": 480,
+      "bbox_min": [
+        -0.016,
+        0.0364,
+        -0.8879
+      ],
+      "bbox_max": [
+        0.016,
+        0.528,
+        0.8878
+      ]
+    }
+  },
+  "total_triangles": 3026
+}
