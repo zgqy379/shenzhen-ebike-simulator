@@ -1,6 +1,10 @@
 # agent 运行时状态与临时目录（含本机路径与用户信息，不进公开仓库）
 .box-agent/
 .box-agent-scratch/
+.autoclaw-scratch/
+.workbuddy/
+.arts/
+.security/
 
 # 系统与编辑器临时文件
 Thumbs.db
@@ -8,3 +12,6 @@ Desktop.ini
 .DS_Store
 ~$*
 *.tmp
+
+# WorkBuddy 媒体元数据与运行时文件
+*.miora

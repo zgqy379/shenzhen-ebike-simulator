@@ -27,11 +27,12 @@
 - 代码仓库：https://github.com/zgqy379/shenzhen-ebike-simulator （公开，2026-12-12 建立并推送）
 - Colab：用户自行打开过标签页，登录状态未核验
 - 本机：无独立显卡、无 macOS、无苹果设备
-- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；**Hub 实际未安装**（无 exe、无卸载项，只剩配置目录与日志）；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；未找到许可文件，编辑器能否启动未验证
+- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；**Hub 实际未安装**（无 exe、无卸载项，只剩配置目录与日志）；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 批处理与 GUI 均实测停在许可检查：退出码 1，`No valid Unity Editor license found` / `No ULF license found`；需安装 Hub 并由用户登录激活个人版后才能建工程或构建。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消，用户选择暂缓
 - 已安装（2026-12-12 只读核对）：DevEco Studio 26.0.0.851 与 OpenHarmony SDK API 26（26.0.0.105），SDK 路径由环境变量 `DEVECO_SDK_HOME` 指向；Android SDK 与 NDK（build-tools 34 / 36 / 37、platforms android-31 至 36.1、NDK 27 / 28，无 cmdline-tools）；系统 `JAVA_HOME` 是 JDK 25；鸿蒙与 Android 的构建都还没验证过
 - 构建以模块自带的工具链为准（2026-12-13 装好）：Android 用模块里的 SDK（platforms 33 / 34 / 35、build-tools 34.0.0、NDK r23b）与 OpenJDK 17.0.17；鸿蒙用模块里的 SDK 26.0.0.38、Node 24.14.1、OpenJDK 17.0.17。系统里的 Android SDK / JDK 25 不参与引擎构建
 - 团结引擎鸿蒙的官方要求（2026-12-12 查手册 1.11）：DevEco Studio ≥ 5.1.0 Release、OpenHarmony ≥ 5.0.1（API 13）；鸿蒙构建支持模块自带 OpenHarmony SDK、Node.js 与 OpenJDK；模拟器需 1.7.1 及以上
-- 本环境可用：内置 AI 生图、Playwright 自动化测试
+- 本环境可用：内置 AI 生图、Playwright 自动化测试。2026-12-13 实测当前 PATH 的 Python 没有 Playwright；可用解释器是 DoubaoWork 沙箱运行时 `sandbox_runtime/bases/ca52cca8393ceb2a8741a52854fa7fa0/python/python.exe`（位于本机应用数据目录，不写入交付文档），已装 playwright、pillow、fonttools、brotli，并用 `channel="msedge"` 驱动 Edge。**另可直接用 `~/.workbuddy/binaries/python/versions/3.13.12/python`（已装 pillow 13.0.0）做图片合成**，不依赖上述沙箱解释器
+- **内置生图服务凭据已恢复**（2026-12-13 13:20 实测 6 次调用全部成功）。同日上午记录的「三次 `Invalid credential`」是临时故障，结论已过期，不要再据此判断生图不可用。接手时若又遇到失败，先实跑一次再下结论
 
 ## 渠道约定
 
@@ -67,3 +68,5 @@
 - `edit_file` 会把 Markdown 全文改成 CRLF
 - 本机 Git 只支持 schannel，但全局配置写了 `http.sslBackend=openssl`，HTTPS 操作会报「Unsupported SSL backend」；用 `git -c http.sslBackend=schannel` 临时覆盖，不改全局配置
 - github.com 有时解析到连不上的 IP（api.github.com 正常）：用 `git -c http.curloptResolve=github.com:443:<可达 IP>` 临时指定，证书仍按 github.com 校验
+- **检查换行符不要用 `grep -c $'\r'`**：Git Bash 下 `$'\r'` 被当成空模式，会匹配每一行，数字等于文件总行数，看起来像全文 CRLF。改用 Python 读字节 `raw.count(b'\r')` 判断（2026-12-13 实测）
+- **社区性能数字不可引用**：搜索到的 Unity 移动端耗时数据多数来自疑似批量生成的内容站（tsight.io、mhpn.cn、xmohe.com、blog.gitcode.com 等），互相矛盾且含「可维护性提升 60%」这类无法测量的编造指标。技术依据只认 Unity 官方文档
