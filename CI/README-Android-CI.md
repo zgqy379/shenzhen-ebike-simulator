@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 0318fdbb00196b734d2da6db32d25afd_188992a9f6fb11f1b4df52540072b1e8
+    ReservedCode1: jYdjJ1nhrzavTNe8+HJtPhFCw6AaA6L8hzoePvpdPkTiQdj+wwc2qPdKQa3582jVjcxekOK9WE0qi924sLCRv/FXb4NUkQLPQJFKHTKz3MILZJuAn67nmj2o0t7vNrEB+08megHsrzBoP3jQS2OEmhOA632ayDxNOsL8mDRCNHCZ3il1O+SaTlRtdpQ=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 0318fdbb00196b734d2da6db32d25afd_188992a9f6fb11f1b4df52540072b1e8
+    ReservedCode2: jYdjJ1nhrzavTNe8+HJtPhFCw6AaA6L8hzoePvpdPkTiQdj+wwc2qPdKQa3582jVjcxekOK9WE0qi924sLCRv/FXb4NUkQLPQJFKHTKz3MILZJuAn67nmj2o0t7vNrEB+08megHsrzBoP3jQS2OEmhOA632ayDxNOsL8mDRCNHCZ3il1O+SaTlRtdpQ=
+---
+
 # Android 出包 CI 接入说明（方案 C）
 
 ## 一、结论先说
@@ -42,7 +53,7 @@ GitHub 托管的 Actions Runner **无法直接构建本项目**，原因有两�
 4. 把 `runs-on` 替换为控制台给出的、与工程引擎版本 **团结 1.11.3 / 2022.3.62t20** 匹配的 mobile 标签。官方文档示例值为 `windows-server-2022-tuanjie-1.2.0-mobile-8c-16g`，版本号需以控制台实际清单为准。
 5. 手动触发一次构建，在「构建记录」里下载 APK。
 
-## 四点五、本机侧新发现（2026-12-13 编译校验日志）
+## 四点五、本机侧新发现（2026-12-13 编译校验日志）——结论已于同日 23:56 纠正
 
 用 `Tuanjie.exe -batchmode` 启动本机编辑器做脚本校验时，日志出现：
 
@@ -52,7 +63,13 @@ Native extension for OpenHarmony target not found
 Native extension for WindowsStandalone target not found
 ```
 
-即**本机编辑器当前未安装 Android Build Support 模块**。这意味着即使解决了 Gradle 下载与非 ASCII 路径，本机也无法直接出 APK，必须先在 Tuanjie Hub 补装 Android 模块。这条更坐实了走云构建的判断——云构建机器自带 Android 工具链，不需要本地模块。
+**纠正（2026-12-13 23:56，本会话 agent 实测）**：这段日志**不能**说明本机缺 Android 模块。原先据此写下的「本机编辑器当前未安装 Android Build Support 模块」「本机也无法直接出 APK，必须先在 Tuanjie Hub 补装」是错误结论，已作废。证据：
+
+1. 三个 target 同时报 not found，而本机 `Editor/Data/PlaybackEngines/` 下 `AndroidPlayer/`、`OpenHarmonyPlayer/`、`windowsstandalonesupport/` 三个目录**都存在**（AndroidPlayer 内 NDK、OpenJDK、SDK、`UnityEditor.Android.Extensions.dll` 齐全）。若真是缺模块，不可能三个同时缺又同时装着。
+2. **本机已于 2026-12-13 22:07 成功产出 APK**：`game/Build/Android/ShenzhenEbikeSim.apk`，26,968,024 字节（25.72 MB）。独立验证：zip 184 条目、无损坏文件；`aapt2 dump badging` 读出包名 `com.szdq.shenzhenebike`、versionName 0.1.0、targetSdk 35、label「深圳电鸡模拟器」；含 `AndroidManifest.xml` / `classes.dex` / `resources.arsc` 与 `lib/armeabi-v7a/` 原生库。
+3. 该记录写于 21:42，APK 产出在 22:07 —— 相差 25 分钟。`Native extension ... not found` 更可能是脚本校验所在的 batchmode 进程未能加载 native 扩展（探针进程环境），而非本机安装状态。
+
+**走云构建的理由仍然成立**（零预算下免本机工具链、runner 路径为 ASCII、不受本机网络影响），但**不是因为本机缺模块**。本机 Android 构建链路已打通，见 `任务看板.md` Android 构建链路行。
 
 顺带修正：同一个 batchmode 进程（PID 28924）已终止，工程不会被锁。
 
@@ -66,3 +83,4 @@ Native extension for WindowsStandalone target not found
 ## 六、若必须留在 GitHub 托管 Runner
 
 唯一可行做法是自托管 Runner：把本机注册为 Runner，由 GitHub 派发任务到本机执行。但这样构建仍跑在本机，`dl.google.com` 不可达的问题原样存在，等于退回路线 B，不具备方案 C 的意义。
+*（内容由AI生成，仅供参考）*
