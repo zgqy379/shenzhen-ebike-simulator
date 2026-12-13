@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://szdq.local/schema/route-segment.schema.json",
+  "title": "SZDQ 路段描述",
+  "description": "一段路的全部可调参数。生成器只允许从这里取数，代码里不得再出现路段魔数。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "road",
+    "intersection",
+    "markings",
+    "guardrail",
+    "lamps",
+    "buildings",
+    "reflectionProbes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+
+    "road": {
+      "type": "object",
+      "required": [
+        "lengthM",
+        "motorLaneWidthM",
+        "nonMotorLaneCenterX",
+        "nonMotorLaneWidthM",
+        "curbX",
+        "sidewalkCenterX",
+        "sidewalkWidthM",
+        "thicknessM",
+        "motorLaneY",
+        "intersectionY",
+        "nonMotorLaneY",
+        "sidewalkY",
+        "sidewalkThicknessM",
+        "curbY",
+        "curbHeightM",
+        "curbThicknessM"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lengthM": { "type": "number", "minimum": 1 },
+        "motorLaneWidthM": { "type": "number", "minimum": 1 },
+        "nonMotorLaneCenterX": { "type": "number" },
+        "nonMotorLaneWidthM": { "type": "number", "minimum": 0.5 },
+        "curbX": { "type": "number" },
+        "sidewalkCenterX": { "type": "number" },
+        "sidewalkWidthM": { "type": "number", "minimum": 0.5 },
+        "thicknessM": { "type": "number", "minimum": 0.001 },
+        "motorLaneY": { "type": "number" },
+        "intersectionY": { "type": "number" },
+        "nonMotorLaneY": { "type": "number" },
+        "sidewalkY": { "type": "number" },
+        "sidewalkThicknessM": { "type": "number", "minimum": 0.001 },
+        "curbY": { "type": "number" },
+        "curbHeightM": { "type": "number", "minimum": 0.001 },
+        "curbThicknessM": { "type": "number", "minimum": 0.001 }
+      }
+    },
+
+    "intersection": {
+      "type": "object",
+      "required": ["centerZ", "widthM", "crossLengthM"],
+      "additionalProperties": false,
+      "properties": {
+        "centerZ": { "type": "number" },
+        "widthM": { "type": "number", "minimum": 1 },
+        "crossLengthM": { "type": "number", "minimum": 1 }
+      }
+    },
+
+    "markings": {
+      "type": "object",
+      "required": [
+        "y",
+        "thicknessM",
+        "centerLineOffsetX",
+        "centerLineWidthM",
+        "bikeEdgeWidthM",
+        "stopLineDepthM",
+        "stopLineOffsetM"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "y": { "type": "number" },
+        "thicknessM": { "type": "number", "minimum": 0.001 },
+        "centerLineOffsetX": { "type": "number" },
+        "centerLineWidthM": { "type": "number", "minimum": 0.001 },
+        "bikeEdgeWidthM": { "type": "number", "minimum": 0.001 },
+        "stopLineDepthM": { "type": "number", "minimum": 0.001 },
+        "stopLineOffsetM": { "type": "number", "minimum": 0 }
+      }
+    },
+
+    "guardrail": {
+      "type": "object",
+      "required": [
+        "railHeightsM",
+        "railThicknessM",
+        "postSpacingM",
+        "postHeightM",
+        "postThicknessM",
+        "postY"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "railHeightsM": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "number" }
+        },
+        "railThicknessM": { "type": "number", "minimum": 0.001 },
+        "postSpacingM": { "type": "number", "minimum": 0.5 },
+        "postHeightM": { "type": "number", "minimum": 0.001 },
+        "postThicknessM": { "type": "number", "minimum": 0.001 },
+        "postY": { "type": "number" }
+      }
+    },
+
+    "lamps": {
+      "type": "object",
+      "required": [
+        "count",
+        "avoidIntersectionExtraM",
+        "intersectionAvoidOffsetM",
+        "poleX",
+        "poleY",
+        "poleHeightM",
+        "poleDiameterM",
+        "armX",
+        "armY",
+        "armLengthM",
+        "armThicknessM",
+        "headX",
+        "headY",
+        "headSizeX",
+        "headSizeY",
+        "headSizeZ"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "avoidIntersectionExtraM": { "type": "number", "minimum": 0 },
+        "intersectionAvoidOffsetM": { "type": "number" },
+        "poleX": { "type": "number" },
+        "poleY": { "type": "number" },
+        "poleHeightM": { "type": "number", "minimum": 0.001 },
+        "poleDiameterM": { "type": "number", "minimum": 0.001 },
+        "armX": { "type": "number" },
+        "armY": { "type": "number" },
+        "armLengthM": { "type": "number", "minimum": 0.001 },
+        "armThicknessM": { "type": "number", "minimum": 0.001 },
+        "headX": { "type": "number" },
+        "headY": { "type": "number" },
+        "headSizeX": { "type": "number", "minimum": 0.001 },
+        "headSizeY": { "type": "number", "minimum": 0.001 },
+        "headSizeZ": { "type": "number", "minimum": 0.001 }
+      }
+    },
+
+    "buildings": {
+      "type": "object",
+      "required": ["count", "seed"],
+      "additionalProperties": false,
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "integer" }
+      }
+    },
+
+    "reflectionProbes": {
+      "type": "object",
+      "required": ["count", "x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    }
+  }
+}
