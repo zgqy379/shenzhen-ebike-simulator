@@ -20,6 +20,7 @@
 - UI 风格：手机系统风格；材质为全面玻璃（自适应着色：场景压暗 35%，面板按背后亮度逐处加深；不做实时折射；2026-12-12 用户选定）
 - 显示字体：得意黑 Smiley Sans（OFL 1.1，带保留字体名；子集改名 SZDQ Display，许可文本在 `UI设计/字体/`）；2026-12-13 用户确认维持；数字单独用 Barlow SemiBold（OFL 1.1）；繁体版整包换思源黑体 Heavy
 - 仓库公开；全程 agent 开发，人工只验收
+- 电机声：啸叫主频 = 6 × 电气频率（30.505 Hz × km/h，25 km/h 时 763 Hz）；负载只改响度与音色，不改音高；离线参考合成与验证在 `音频/电机声/`（2026-12-13）
 
 ## 账号与环境（2026-12-12 核对）
 
@@ -33,6 +34,7 @@
 - 团结引擎鸿蒙的官方要求（2026-12-12 查手册 1.11）：DevEco Studio ≥ 5.1.0 Release、OpenHarmony ≥ 5.0.1（API 13）；鸿蒙构建支持模块自带 OpenHarmony SDK、Node.js 与 OpenJDK；模拟器需 1.7.1 及以上
 - 本环境可用：内置 AI 生图、Playwright 自动化测试。2026-12-13 实测当前 PATH 的 Python 没有 Playwright；可用解释器是 DoubaoWork 沙箱运行时 `sandbox_runtime/bases/ca52cca8393ceb2a8741a52854fa7fa0/python/python.exe`（位于本机应用数据目录，不写入交付文档），已装 playwright、pillow、fonttools、brotli，并用 `channel="msedge"` 驱动 Edge。**另可直接用 `~/.workbuddy/binaries/python/versions/3.13.12/python`（已装 pillow 13.0.0）做图片合成**，不依赖上述沙箱解释器
 - **内置生图服务凭据已恢复**（2026-12-13 13:20 实测 6 次调用全部成功）。同日上午记录的「三次 `Invalid credential`」是临时故障，结论已过期，不要再据此判断生图不可用。接手时若又遇到失败，先实跑一次再下结论
+- 沙箱 Python 没有 numpy（2026-12-13 实测）；脚本尽量只用标准库
 
 ## 渠道约定
 
