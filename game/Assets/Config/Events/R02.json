@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "R02",
+  "name": "铁骑拦停",
+  "category": "rule",
+  "categoryLabel": "规则类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "触发方：S3 随机 + 违规后（可由 R01 逃离分支引发）",
+    "conditions": [
+      "玩家处于被拦停判定范围（前方铁骑出现）",
+      "或玩家刚被判定违规且未靠边处理"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "铁骑（事件专用 NPC）",
+    "警用摩托"
+  ],
+  "feedback": {
+    "subtitle": "前面有铁骑。",
+    "sfx": "事件层 ev_r02_police_stop_2p6s + 载具层刹车声",
+    "haptics": "强震 250 ms ×1（M1 呈现设定，待引擎实测）",
+    "uiPrompt": "事件横幅 danger 级，常驻至处理",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_r02_police_stop_2p6s",
+    "ledgerAssetId": "aud_m1_ev_r02_police_stop_2p6s",
+    "durationSeconds": 2.6,
+    "path": "音频/M1五层/04_事件/ev_r02_police_stop_2p6s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏 + 路口警灯以贴花表现（无实时点光）",
+    "cameraHint": "追尾镜头降低机位，表现被拦停的压迫感",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 6.0,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [
+    {
+      "id": "R02-C1",
+      "label": "配合",
+      "consequence": "罚款 50–300 元（视违规）",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R02"
+    },
+    {
+      "id": "R02-C2",
+      "label": "解释",
+      "consequence": "视解释结果，可能免罚或减轻（M1 呈现设定：罚款落在 50–300 区间下沿）",
+      "origin": "derived_from_anchor", "requirementRef": "需求原文 7.3 R02 的解释分支，M1 呈现细化待引擎侧实现"
+    },
+    {
+      "id": "R02-C3",
+      "label": "争执",
+      "consequence": "罚款加倍 + 状态扣更多",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R02"
+    }
+  ],
+  "choicesNote": "需求原文的玩家选择（照抄第 7 章）",
+  "microResponses": [],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "R02-ORIGIN",
+      "text": "配合：罚款 50–300 元（视违规）；争执：罚款加倍 + 状态扣更多",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R02"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_r02_police_stop",
+    "assertions": [
+      "事件可触发且 3 个玩家选择均可选",
+      "罚款数额落在需求原文的 50–300 元区间",
+      "争执分支罚款为配合分支的 2 倍"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.3 R02",
+    "需求文档 4.2 钱包（起始 50 元；<0 只能推车回家）",
+    "需求文档 14.3（政策变化做成数据驱动，见 Rules/penalties.json）"
+  ]
+}

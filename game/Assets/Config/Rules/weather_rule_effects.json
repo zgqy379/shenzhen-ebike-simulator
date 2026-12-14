@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "weather_rule_effects",
+  "title": "天气对规则的影响",
+  "description": "天气预设对刹车距离、可见度、行人 / 车辆行为的影响条目。M1 只做晴 + 暴雨两套天气预设。",
+  "items": [
+    {
+      "id": "WT-001",
+      "scope": "M1",
+      "weather": "clear",
+      "brakeDistanceMultiplier": 1.0,
+      "rule": "晴为基准状态，无手感影响。",
+      "source": "需求文档 4.3 天气表「晴 | 基准状态」",
+      "linkedEvents": []
+    },
+    {
+      "id": "WT-002",
+      "scope": "M2",
+      "weather": "overcast",
+      "brakeDistanceMultiplier": 1.0,
+      "rule": "阴：视觉偏灰，无手感影响。",
+      "source": "需求文档 4.3 天气表",
+      "linkedEvents": []
+    },
+    {
+      "id": "WT-003",
+      "scope": "M2",
+      "weather": "light_rain",
+      "brakeDistanceMultiplier": 1.2,
+      "rule": "小雨：抓地力下降、刹车距离 ×1.2、行人撑伞占道。",
+      "source": "需求文档 4.3 天气表",
+      "linkedEvents": [],
+      "linkedTuning": "weather.json#light_rain.brakeDistanceMultiplier"
+    },
+    {
+      "id": "WT-004",
+      "scope": "M1",
+      "weather": "heavy_rain",
+      "brakeDistanceMultiplier": 1.4,
+      "rule": "暴雨：刹车距离 ×1.4、视线受限、积水路段、行人涌入地铁口、骑行需穿雨衣（视野再降）。",
+      "source": "需求文档 4.3 天气表；需求文档 7.4 W01",
+      "linkedEvents": [
+        "W01",
+        "A05"
+      ],
+      "linkedTuning": "weather.json#heavy_rain.brakeDistanceMultiplier"
+    },
+    {
+      "id": "WT-005",
+      "scope": "M2",
+      "weather": "pre_typhoon",
+      "brakeDistanceMultiplier": null,
+      "rule": "台风前：侧风推车、招牌 / 树枝掉落、积水深、部分路段封闭。",
+      "source": "需求文档 4.3 天气表",
+      "linkedEvents": []
+    },
+    {
+      "id": "WT-006",
+      "scope": "M2",
+      "weather": "return_south",
+      "brakeDistanceMultiplier": null,
+      "rule": "回南天：地面湿滑、雾气、墙面返潮。",
+      "source": "需求文档 4.3 天气表",
+      "linkedEvents": []
+    },
+    {
+      "id": "WT-007",
+      "scope": "M1",
+      "weather": "heavy_rain",
+      "brakeDistanceMultiplier": 1.4,
+      "rule": "暴雨时行人向地铁口聚集、机动车开双闪慢行、电动车穿雨衣（部分不穿）。",
+      "source": "需求文档 8.4 调度与生成（天气）",
+      "linkedEvents": [
+        "W01"
+      ]
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 4.3 天气表",
+    "深圳电鸡模拟器-需求文档.md 7.4 W01",
+    "深圳电鸡模拟器-需求文档.md 8.4 调度与生成（天气）",
+    "深圳电鸡模拟器-需求文档.md 9.4 天气视觉",
+    "规划/M1-内容型垂直切片-设计方案.md §2.4 天气与光照"
+  ],
+  "pendingNote": "刹车距离倍数是需求锚点；雨量 / 湿度 / 雾远端等画面参数需求文档未给，属 Tuning/weather.json 的待实测假设值。",
+  "linkedTuning": "weather.json"
+}

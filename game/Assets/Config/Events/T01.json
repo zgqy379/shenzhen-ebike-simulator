@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "T01",
+  "name": "外卖骑手从机动车道飞驰而过",
+  "category": "traffic",
+  "categoryLabel": "交通类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "路段随机（M1 仅 S3 子段）",
+    "conditions": [
+      "玩家位于 S3 主干道或三分离路段的非机动车道",
+      "同向机动车道出现外卖骑手 Agent（车型可为合规车或改装车）",
+      "该骑手与玩家横向距离 ≤ 3 m 且相对速度不为 0"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "外卖骑手 Agent（需求 8.3 四参数驱动）",
+    "同向机动车车流"
+  ],
+  "feedback": {
+    "subtitle": "从机动车道过去，风比这边大。",
+    "sfx": "载具层 3D 定位的风压与电机啸叫 + 事件层 ev_t01_rider_pass_1p6s",
+    "haptics": "轻震 60 ms ×1（M1 呈现设定，强度待引擎实测）",
+    "uiPrompt": "事件横幅 info 级，底部居中，3.6 s 后淡出",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_t01_rider_pass_1p6s",
+    "ledgerAssetId": "aud_m1_ev_t01_rider_pass_1p6s",
+    "durationSeconds": 1.6,
+    "path": "音频/M1五层/04_事件/ev_t01_rider_pass_1p6s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏暖橙 + 冷影（需求 9.3 时段表 17:30）",
+    "cameraHint": "追尾镜头轻微侧移，注视来车方向，不切电影镜头",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 3.6,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": true,
+  "choices": [],
+  "choicesNote": "需求第 7 章原文无玩家选择（观察类/执法类/风景类）；M1 按 W4 补微应对，见 microResponses，需求原文不改",
+  "microResponses": [
+    {
+      "id": "MR-T01-01",
+      "action": "减速观察",
+      "text": "减速观察（松油门、保持车道并把视线转向骑手）",
+      "subtitleMonologue": "从机动车道过去，风比这边大。",
+      "cameraFeedback": "视线随骑手移动，镜头轻微侧移",
+      "sfxFeedback": "不加新音效，只保留风压与电机声",
+      "affectsOutcome": false
+    },
+    {
+      "id": "MR-T01-02",
+      "action": "鸣笛示警",
+      "text": "鸣笛示警（按鸣笛键，提醒对方注意来车）",
+      "subtitleMonologue": "按了下喇叭，提醒一声。",
+      "cameraFeedback": "镜头不变",
+      "sfxFeedback": "触发载具层 veh_horn_0p65s",
+      "affectsOutcome": false
+    },
+    {
+      "id": "MR-T01-03",
+      "action": "靠边避让",
+      "text": "靠边避让（向非机动车道内侧靠，让出通过空间）",
+      "subtitleMonologue": "往里让了半米。",
+      "cameraFeedback": "镜头随横向位移轻移",
+      "sfxFeedback": "胎噪随横移增强（载具层）",
+      "affectsOutcome": false
+    }
+  ],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "T01-ORIGIN",
+      "text": "擦身而过时产生风压与声音；可能带起水花。解锁见闻录「机动车道上的骑手」",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.2 T01"
+    }
+  ],
+  "chronicleUnlock": "机动车道上的骑手",
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_t01_observe_pass_by",
+    "assertions": [
+      "事件可触发且触发后无玩家选择也不阻塞骑行",
+      "微应对 3 条均可触发，且不改变事件结果状态（不罚款、不改数值、不解锁额外见闻录）",
+      "见闻录解锁条目仅「机动车道上的骑手」一条"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.2 T01",
+    "需求文档 8.3 外卖骑手 AI 特写（呈现原则 4 条：不贴标签、不做骑手特权）",
+    "音频/M1五层/manifest.json（事件层 ev_t01_rider_pass_1p6s）"
+  ]
+}

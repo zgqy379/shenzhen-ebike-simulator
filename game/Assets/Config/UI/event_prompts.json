@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "event_prompts",
+  "title": "事件提示与微应对文本的呈现",
+  "description": "事件横幅四级与文案来源；微应对文本的呈现方式（不进事件横幅选项区，只改当次即时反馈与字幕独白）。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.6 UI 自适应规则",
+    "深圳电鸡模拟器-需求文档.md 5.1 输入抽象",
+    "深圳电鸡模拟器-需求文档.md 5.2 镜头",
+    "深圳电鸡模拟器-需求文档.md 5.5 输入设备自适应",
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（语音层字幕必配、可关）",
+    "美术方向/HUD设计-v0.2.md §1–§4",
+    "规划/M1-内容型垂直切片-设计方案.md §2.5、§3.5"
+  ],
+  "levels": [
+    {
+      "id": "info",
+      "usage": "交通观察 / 天气类",
+      "colorBar": "级别色条 4 px",
+      "durationSeconds": 3.6
+    },
+    {
+      "id": "warn",
+      "usage": "需要做选择但不致祸",
+      "colorBar": "级别色条 4 px",
+      "durationSeconds": 3.6
+    },
+    {
+      "id": "danger",
+      "usage": "执法 / 冲突类",
+      "colorBar": "级别色条 4 px",
+      "durationSeconds": null,
+      "persistent": true
+    },
+    {
+      "id": "story",
+      "usage": "风景类",
+      "colorBar": "级别色条 4 px",
+      "durationSeconds": 3.6
+    }
+  ],
+  "textSource": "事件横幅与选项文案取自 game/Assets/Config/Events/<ID>.json 的 name / feedback.uiPrompt / choices[].label",
+  "microResponsePresentation": {
+    "rule": "微应对不在事件横幅的选项区出现（玩家不需要在选项之间做取舍）",
+    "presentation": [
+      "触发行：Toast（2.8 s，success 类型）显示微应对文案",
+      "同时：底部字幕独白显示 microResponses[].subtitleMonologue",
+      "镜头 / 音效：按 microResponses[].cameraFeedback / sfxFeedback 执行"
+    ],
+    "constraint": "不产生罚款、不改状态数值、不解锁额外见闻录、不影响事件触发与结算",
+    "source": "规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明与 W4"
+  },
+  "queueing": {
+    "maxOnScreen": 2,
+    "overflow": "排队",
+    "dangerPriority": true
+  },
+  "accessibility": {
+    "role": "status",
+    "dangerRole": "assertive"
+  }
+}

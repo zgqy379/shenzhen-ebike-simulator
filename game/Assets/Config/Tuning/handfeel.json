@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "handfeel",
+  "title": "手感参数（需求 5.3）",
+  "description": "把需求 5.3 的手感基准集中到一处，并显式区分「需求锚点」与「待引擎实测标定的假设值」。验收阈值取 验收标准.md 2.5 手感。",
+  "items": [
+    {
+      "key": "maxSpeedKmh",
+      "label": "最高速度",
+      "value": 25,
+      "unit": "km/h",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 最高速度",
+      "docPattern": "\\|\\s*最高速度\\s*\\|\\s*25 km/h\\s*\\|",
+      "hardLimit": true,
+      "note": "任何输入下不可超，引擎侧需硬断言"
+    },
+    {
+      "key": "accelTime0to20s",
+      "label": "0 → 20 km/h 加速",
+      "value": 4.5,
+      "unit": "s",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 0→20 km/h 加速",
+      "docPattern": "0 → 20 km/h 加速 \\| 4\\.5 s"
+    },
+    {
+      "key": "brakeDistance20DryM",
+      "label": "刹车距离（20 km/h 干地）",
+      "value": 3.2,
+      "unit": "m",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 刹车距离（20 km/h 干地）",
+      "docPattern": "刹车距离（20 km/h 干地） \\| 3\\.2 m"
+    },
+    {
+      "key": "minTurnRadiusM",
+      "label": "最小转弯半径",
+      "value": 1.8,
+      "unit": "m",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 最小转弯半径",
+      "docPattern": "最小转弯半径 \\| 1\\.8 m"
+    },
+    {
+      "key": "maxLeanDeg",
+      "label": "车身最大倾角",
+      "value": 18,
+      "unit": "°",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 车身最大倾角",
+      "docPattern": "车身最大倾角 \\| 18°"
+    },
+    {
+      "key": "scrapeStunSeconds",
+      "label": "轻微剐蹭硬直",
+      "value": 0.6,
+      "unit": "s",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 轻微剐蹭硬直",
+      "docPattern": "轻微剐蹭硬直 \\| 0\\.6 s"
+    },
+    {
+      "key": "batteryPer100mPercent",
+      "label": "电量消耗（20 km/h）",
+      "value": 1,
+      "unit": "%/100 m",
+      "origin": "requirement_anchor",
+      "source": "需求文档 5.3 电量消耗（20 km/h）",
+      "docPattern": "电量消耗（20 km/h） \\| 约 1%/100 m"
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.3 手感参数（初始值，需实测调优）",
+    "验收标准.md 2.5 手感",
+    "web/src/params.js（手感参数在 web 侧的单一数据源，命名可参考，数值以需求文档为准）"
+  ],
+  "derived": [
+    {
+      "key": "accelMps2",
+      "label": "0→20 km/h 等效加速度",
+      "value": 1.2345679012345678,
+      "unit": "m/s²",
+      "formula": "(20 / 3.6) / accelTime0to20s",
+      "origin": "derived_from_anchor",
+      "note": "由需求锚点推导，非独立基准"
+    },
+    {
+      "key": "brakeDecelMps2Dry",
+      "label": "干地等效减速度（20 km/h）",
+      "value": 2.4253472222222223,
+      "unit": "m/s²",
+      "formula": "(20 / 3.6)^2 / (2 × brakeDistance20DryM)",
+      "origin": "derived_from_anchor"
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "turnRadiusGainPerSpeed",
+      "label": "转弯半径速度系数",
+      "value": 0.45,
+      "unit": "m/(m/s)",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧实测：在 10 / 15 / 20 / 25 km/h 下量实际转弯半径，回写本值",
+      "source": "web/src/params.js turnRadiusGain（原型实现值，需求文档未给）"
+    },
+    {
+      "key": "wheelRadiusM",
+      "label": "车轮半径",
+      "value": 0.31,
+      "unit": "m",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "以主角电鸡 3D 资产实际轮径标定（资产链已跑通，取模型实测值）",
+      "source": "web/src/params.js wheelRadius（原型几何值，需求文档未给）"
+    },
+    {
+      "key": "coastDragDecelMps2",
+      "label": "滑行阻力减速度（松油门）",
+      "value": 0.3,
+      "unit": "m/s²",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧实测：松油门滑行至停止的减速度曲线",
+      "source": "web/src/params.js drag（原型实现值，需求文档未给）"
+    }
+  ],
+  "acceptanceThresholds": {
+    "source": "验收标准.md 2.5 手感",
+    "maxSpeedKmh": {
+      "value": 25,
+      "rule": "不可超（硬门槛）"
+    },
+    "accelTime0to20s": {
+      "value": 4.5,
+      "tolerancePercent": 15
+    },
+    "brakeDistance20DryM": {
+      "value": 3.2,
+      "tolerancePercent": 15
+    },
+    "rainBrakeMultiplier": {
+      "values": [
+        1.2,
+        1.4
+      ],
+      "toleranceAbsolute": 0.1
+    },
+    "minTurnRadiusM": {
+      "value": 1.8,
+      "tolerancePercent": 10
+    },
+    "maxLeanDeg": {
+      "value": 18,
+      "toleranceAbsolute": 2
+    }
+  },
+  "webComparison": {
+    "source": "web/src/params.js",
+    "note": "web 侧同一批锚点数值与需求文档一致（maxSpeed 25 / accelTime 4.5 / brakeDistance 3.2 / minTurnRadius 1.8 / maxLean 18 / scrapeStun 0.6 / batteryPer100m 1 / 小雨 1.2 / 暴雨 1.4）；差异只在 web 独有、需求文档未给值的实现参数（turnRadiusGain / wheelRadius / drag / rainAmount / wetness / fogFar / lampBoost / ambientBoost），这些在本文件里已列为假设值。"
+  }
+}

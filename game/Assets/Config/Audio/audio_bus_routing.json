@@ -1,0 +1,3255 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 音频引擎接入 · 总线路由表（2026-12-14，agent 生成）",
+  "generatorNote": "本表是「音频资产 → 引擎」之间的接线契约：把 音频/M1五层/manifest.json 的 36 条素材按层分到 5 条 AudioMixer 分组，给出循环 / 导入 / 空间化 / 衰减 / 音量参数建议，并落到 game/Assets/Config/Events/ 的 12 个事件上。只落数据与校验脚本，不含任何引擎侧接线，音频也还没导入工程。每条建议值都带 origin 标记：requirement_anchor / measured / measured_unity 是已定口径，suggested 是待引擎实测标定的建议值，pending_engine_calibration 是必须实测后才能定的项。本表不改写需求文档与 manifest 的任何结论。",
+  "id": "m1_audio_bus_routing",
+  "title": "M1 五层音频总线路由表",
+  "description": "底噪 / 环境 / 载具 / 事件 / 配乐五层的总线拓扑、导入设置、空间化参数与 12 个 M1 事件的音频挂载关系。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（层的划分与混音策略）",
+    "深圳电鸡模拟器-需求文档.md 10.2 关键声音清单（各路段 / 事件该有的声源）",
+    "深圳电鸡模拟器-需求文档.md 10.3 动态配乐（分层素材 + 运行时编排）",
+    "深圳电鸡模拟器-需求文档.md 10.4 语音与方言（语音层口径）",
+    "深圳电鸡模拟器-需求文档.md 10.5 混音与移动端限制（采样率 / 整体 −16 LUFS / 通道分档 / 语音独立通道）",
+    "音频/M1五层/manifest.json（36 条素材的层、用途、实测响度、峰值、循环与许可）",
+    "音频/M1五层/manifest.json 混音参考（分层目标响度、unity 总线 −15.1 LUFS、主总线配平 −0.9 dB、配平后 −16.0 LUFS）",
+    "game/Assets/Config/Events/*.json（12 个事件的 audio.primaryId 与 feedback.sfx）",
+    "规划/M1-内容型垂直切片-设计方案.md §4.3 音频（引擎原生音频系统，不引 Wwise / FMOD）",
+    "决策记录.md 2026-12-13（电机声啸叫主频 30.5047 Hz 每 km/h）",
+    "经验沉淀/2026-12-14-M1音频资产合成.md（资产侧口径与已知不足）",
+    "经验沉淀/2026-12-14-M1音频引擎接入规范.md（本表的文字版）"
+  ],
+  "conventions": {
+    "originLegend": {
+      "requirement_anchor": "需求文档原话直接规定的值，已定口径。",
+      "measured": "来自 音频/M1五层/manifest.json 的实测值，已定口径。",
+      "measured_unity": "来自 混音参考 的实测总线关系（各层 unity 相加 + 主总线配平），已定口径。",
+      "manifest_measured_target": "manifest 的分层目标响度，已定口径（需求 10.5 只给整体 −16 LUFS）。",
+      "suggested": "本表给出的建议值，引擎侧尚未实测标定，可直接改。",
+      "pending_engine_calibration": "必须实测后才能定的项，已列在 assumptions 里。"
+    },
+    "dbReference": "dB 一律为相对满刻度（dBFS）或相对该分组的 fader（dB），字段名里已标明。",
+    "loudnessBasis": "持续 / 循环素材按整体响度 I 判定，短瞬时事件按瞬时最大值 M 判定（manifest 判定口径），两者不可互换。",
+    "eventAudioField": "game/Assets/Config/Events/*.json 的事件音字段名是 audio.primaryId（单条主音），跨层伴随音写在 feedback.sfx 文字里；本表把两者都归到 routes[].events。"
+  },
+  "mixer": {
+    "mixerAssetName": "AudioMixer_M1",
+    "master": {
+      "group": "Master",
+      "volumeParam": "master.volumeDb",
+      "defaultDb": -0.9,
+      "origin": "measured",
+      "evidence": "音频/M1五层/manifest.json 混音参考：主总线配平增益 −0.9 dB，四层 unity 相加实测 −15.1 LUFS，配平后实测 −16.0 LUFS。",
+      "effects": [
+        {
+          "type": "BrickwallLimiter",
+          "ceilingDb": -0.5,
+          "thresholdDb": -0.5,
+          "attackMs": 0.1,
+          "releaseMs": 60.0,
+          "origin": "suggested",
+          "note": "天花板 −0.5 dBFS 取自 manifest 的事件层峰值上限；unity 混音的实测峰值是 −2.98 dBFS，所以限幅器正常不动作，只是安全网。attack / release 待实测。"
+        }
+      ],
+      "requirements": [
+        "整体响度 −16 LUFS（验收容差 ±1 LU，需求 10.5 / 验收标准 2.6）",
+        "同时发声通道 高档 32 / 中档 16 / 低档 8（需求 10.5）",
+        "手机来电 / 切后台自动暂停（需求 10.5）：引擎侧行为，由 AudioDirector 处理，不在本表范围"
+      ]
+    },
+    "groups": [
+      {
+        "group": "Bed",
+        "layer": "底噪",
+        "volumeParam": "bed.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "measured_unity",
+        "role": "常驻城市底噪、远处车流、空调外机群；音量随路段变化（需求 10.1）。",
+        "effects": [
+          {
+            "type": "Compressor",
+            "thresholdDb": -20.0,
+            "ratio": 2.0,
+            "attackMs": 50.0,
+            "releaseMs": 300.0,
+            "origin": "suggested",
+            "note": "只做轻微整平，床声本身的动态必须留着。"
+          }
+        ],
+        "channelBudget": {
+          "low": 1,
+          "mid": 1,
+          "high": 2
+        }
+      },
+      {
+        "group": "Ambience",
+        "layer": "环境",
+        "volumeParam": "ambience.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "measured_unity",
+        "role": "路段特征声（园区 / 辅道 / 主干道 / 步行街 / 城中村 / 深巷），交叉淡入淡出（需求 10.1）。",
+        "effects": [
+          {
+            "type": "Compressor",
+            "thresholdDb": -20.0,
+            "ratio": 2.0,
+            "attackMs": 50.0,
+            "releaseMs": 300.0,
+            "origin": "suggested"
+          }
+        ],
+        "channelBudget": {
+          "low": 1,
+          "mid": 2,
+          "high": 4
+        }
+      },
+      {
+        "group": "Vehicle",
+        "layer": "载具",
+        "volumeParam": "vehicle.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "measured_unity",
+        "role": "电机啸叫、胎噪、刹车、喇叭、链条；3D 定位 + 距离衰减（需求 10.1）。",
+        "effects": [
+          {
+            "type": "Compressor",
+            "thresholdDb": -18.0,
+            "ratio": 3.0,
+            "attackMs": 10.0,
+            "releaseMs": 150.0,
+            "origin": "suggested",
+            "note": "短 attack 压住电机连续音的泵感，避免长音被限幅器咬住。"
+          }
+        ],
+        "channelBudget": {
+          "low": 1,
+          "mid": 3,
+          "high": 8
+        }
+      },
+      {
+        "group": "SFX",
+        "layer": "事件",
+        "volumeParam": "sfx.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "measured_unity",
+        "role": "碰撞、罚款提示、支付成功、换电、无人机螺旋桨、喊话器；高优先级、可打断（需求 10.1）。",
+        "effects": [
+          {
+            "type": "Compressor",
+            "thresholdDb": -12.0,
+            "ratio": 4.0,
+            "attackMs": 3.0,
+            "releaseMs": 120.0,
+            "origin": "suggested",
+            "note": "事件层按瞬时最大值 M 判定（manifest），压缩器要把峰值差压住，但不能改变短音的起音手感。"
+          }
+        ],
+        "channelBudget": {
+          "low": 2,
+          "mid": 4,
+          "high": 8
+        }
+      },
+      {
+        "group": "Music",
+        "layer": "配乐",
+        "volumeParam": "music.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "measured_unity",
+        "role": "动态配乐；M1 只做基础层，运行时重排属 M2/M3（需求 10.3）。",
+        "effects": [
+          {
+            "type": "Compressor",
+            "thresholdDb": -15.0,
+            "ratio": 3.0,
+            "attackMs": 20.0,
+            "releaseMs": 250.0,
+            "origin": "suggested"
+          }
+        ],
+        "channelBudget": {
+          "low": 1,
+          "mid": 2,
+          "high": 4
+        }
+      },
+      {
+        "group": "Voice",
+        "layer": "语音",
+        "volumeParam": "voice.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "suggested",
+        "role": "预留位：主角独白、导航语音、NPC 对白、路人碎片；字幕必配、可单独关闭（需求 10.1 / 10.5）。",
+        "effects": [],
+        "channelBudget": {
+          "low": 1,
+          "mid": 2,
+          "high": 2
+        }
+      },
+      {
+        "group": "Reserve",
+        "layer": null,
+        "volumeParam": "reserve.volumeDb",
+        "defaultDb": 0.0,
+        "origin": "suggested",
+        "role": "预留通道位：把低 / 中 / 高档的通道分档凑成需求 10.5 的 8 / 16 / 32。",
+        "effects": [],
+        "channelBudget": {
+          "low": 1,
+          "mid": 2,
+          "high": 4
+        }
+      }
+    ],
+    "ducking": {
+      "trigger": "SFX 组有事件音起播时",
+      "targets": [
+        "music.volumeDb",
+        "ambience.volumeDb"
+      ],
+      "depthDb": -6.0,
+      "attackMs": 50.0,
+      "releaseMs": 300.0,
+      "origin": "suggested",
+      "note": "需求 10.1 要求事件层高优先级、配乐要能给事件让位；深度与时间常数待引擎实测。"
+    }
+  },
+  "layers": [
+    {
+      "layer": "底噪",
+      "bus": "Bed",
+      "volumeParam": "bed.volumeDb",
+      "targetLufs": -33.0,
+      "targetBasis": "整体响度 I",
+      "targetOrigin": "manifest_measured_target",
+      "targetEvidence": "音频/M1五层/manifest.json 响度口径.分层目标LUFS.底噪 = −33.0",
+      "mixingStrategy": "常驻，音量随路段变化（需求 10.1）",
+      "spatialDefault": "2D",
+      "clipCount": 3
+    },
+    {
+      "layer": "环境",
+      "bus": "Ambience",
+      "volumeParam": "ambience.volumeDb",
+      "targetLufs": -26.0,
+      "targetBasis": "整体响度 I",
+      "targetOrigin": "manifest_measured_target",
+      "targetEvidence": "音频/M1五层/manifest.json 响度口径.分层目标LUFS.环境 = −26.0",
+      "mixingStrategy": "路段特征声，交叉淡入淡出（需求 10.1）",
+      "spatialDefault": "2D",
+      "clipCount": 5
+    },
+    {
+      "layer": "载具",
+      "bus": "Vehicle",
+      "volumeParam": "vehicle.volumeDb",
+      "targetLufs": -20.0,
+      "targetBasis": "整体响度 I",
+      "targetOrigin": "manifest_measured_target",
+      "targetEvidence": "音频/M1五层/manifest.json 响度口径.分层目标LUFS.载具 = −20.0",
+      "mixingStrategy": "3D 定位 + 距离衰减（需求 10.1）",
+      "spatialDefault": "3D",
+      "clipCount": 5
+    },
+    {
+      "layer": "事件",
+      "bus": "SFX",
+      "volumeParam": "sfx.volumeDb",
+      "targetLufs": -16.0,
+      "targetBasis": "瞬时最大值 M",
+      "targetOrigin": "manifest_measured_target",
+      "targetEvidence": "音频/M1五层/manifest.json 响度口径.分层目标LUFS.事件 = −16.0；判定口径为瞬时最大值 M",
+      "mixingStrategy": "高优先级，可打断（需求 10.1）；整体 −16 LUFS 允许事件音效短暂超出（需求 10.5）",
+      "spatialDefault": "3D（提示类元事件音例外，见 routes[].spatial）",
+      "clipCount": 21
+    },
+    {
+      "layer": "配乐",
+      "bus": "Music",
+      "volumeParam": "music.volumeDb",
+      "targetLufs": -21.0,
+      "targetBasis": "整体响度 I",
+      "targetOrigin": "manifest_measured_target",
+      "targetEvidence": "音频/M1五层/manifest.json 响度口径.分层目标LUFS.配乐 = −21.0",
+      "mixingStrategy": "分层素材 + 运行时编排（需求 10.3）；M1 只用基础层",
+      "spatialDefault": "2D",
+      "clipCount": 2
+    }
+  ],
+  "voiceLayer": {
+    "bus": "Voice",
+    "volumeParam": "voice.volumeDb",
+    "status": "reserved",
+    "clipCount": 0,
+    "origin": "requirement_anchor",
+    "evidence": "需求 10.1 语音层「字幕必配，可关」；需求 10.5 语音「单独通道，可调音量、可关闭」。",
+    "note": "M1 没有任何语音素材（来源待 W9 定案），但总线、独立音量与独立开关必须在引擎侧一次建好，否则后续补语音要改主链路。"
+  },
+  "volumeParams": [
+    {
+      "key": "master.volumeDb",
+      "defaultDb": -0.9,
+      "origin": "measured",
+      "evidence": "manifest 混音参考：主总线配平增益 −0.9 dB，配平后实测 −16.0 LUFS",
+      "note": "需求 10.5 的整体 −16 LUFS 由这一档实现。"
+    },
+    {
+      "key": "bed.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "measured_unity",
+      "evidence": "manifest 混音参考：底噪层对齐增益 0.0 dB",
+      "note": ""
+    },
+    {
+      "key": "ambience.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "measured_unity",
+      "evidence": "manifest 混音参考：环境层对齐增益 0.0 dB",
+      "note": ""
+    },
+    {
+      "key": "vehicle.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "measured_unity",
+      "evidence": "manifest 混音参考：载具层对齐增益 −3.3 dB（对 ride_40s.wav 实测 −16.7 LUFS → 层目标 −20.0 LUFS）",
+      "note": "引擎内实时合成的电机声要相对 ride_40s.wav 补 −3.3 dB，见 vehicle.motorTrimDb。"
+    },
+    {
+      "key": "sfx.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "measured_unity",
+      "evidence": "manifest 混音参考：事件层对齐增益 0.0 dB（按 LUFS-M max 判定）",
+      "note": ""
+    },
+    {
+      "key": "music.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "measured_unity",
+      "evidence": "manifest 混音参考：配乐层对齐增益 0.0 dB",
+      "note": ""
+    },
+    {
+      "key": "voice.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "suggested",
+      "evidence": "",
+      "note": "语音层没有素材，初始电平待引擎实测。"
+    },
+    {
+      "key": "reserve.volumeDb",
+      "defaultDb": 0.0,
+      "origin": "suggested",
+      "evidence": "",
+      "note": "预留通道位音量，待引擎实测。"
+    },
+    {
+      "key": "vehicle.motorTrimDb",
+      "defaultDb": -3.3,
+      "origin": "measured",
+      "evidence": "manifest 混音参考：载具层 对齐增益 −3.3 dB",
+      "note": "只作用于引擎内实时合成的电机声（需求 10.2：电机声必须是连续音高 + 负载变化的合成音，不能是循环录音）。"
+    }
+  ],
+  "routes": [
+    {
+      "clipId": "bed_ac_outdoor_units_30s",
+      "fileName": "bed_ac_outdoor_units_30s.wav",
+      "sourcePath": "音频/M1五层/01_底噪/bed_ac_outdoor_units_30s.wav",
+      "layer": "底噪",
+      "bus": "Bed",
+      "busVolumeParam": "bed.volumeDb",
+      "purpose": "需求 10.1 底噪层：空调外机群（需求 10.2 的 S5 空调外机）",
+      "note": "需求 10.2 的 S5 空调外机，作为底噪层的分量随路段音量联动，不并进混音基准。",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部，无缝循环"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "bed.volumeDb",
+        "trimParam": "clip.bed_ac_outdoor_units_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -33.0,
+        "loudnessMMax": -30.099,
+        "peakDbfs": -20.95,
+        "rmsDbfs": -35.71,
+        "lraLu": 3.9,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -33.0,
+        "normalizationGainDb": -15.4,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=bed_ac_outdoor_units_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_bed_ac_outdoor_units_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "bed_city_low_30s",
+      "fileName": "bed_city_low_30s.wav",
+      "sourcePath": "音频/M1五层/01_底噪/bed_city_low_30s.wav",
+      "layer": "底噪",
+      "bus": "Bed",
+      "busVolumeParam": "bed.volumeDb",
+      "purpose": "需求 10.1 底噪层：城市低频底噪、远处车流",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部，无缝循环"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "bed.volumeDb",
+        "trimParam": "clip.bed_city_low_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -33.0,
+        "loudnessMMax": -31.62,
+        "peakDbfs": -21.9,
+        "rmsDbfs": -36.05,
+        "lraLu": 0.9,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -33.0,
+        "normalizationGainDb": -15.2,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=bed_city_low_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_bed_city_low_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "bed_distant_traffic_30s",
+      "fileName": "bed_distant_traffic_30s.wav",
+      "sourcePath": "音频/M1五层/01_底噪/bed_distant_traffic_30s.wav",
+      "layer": "底噪",
+      "bus": "Bed",
+      "busVolumeParam": "bed.volumeDb",
+      "purpose": "底噪层的车流分量，可单独与场景音量联动",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "bed.volumeDb",
+        "trimParam": "clip.bed_distant_traffic_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -33.0,
+        "loudnessMMax": -31.907,
+        "peakDbfs": -23.09,
+        "rmsDbfs": -38.16,
+        "lraLu": 1.1,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -33.0,
+        "normalizationGainDb": -13.0,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=bed_distant_traffic_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_bed_distant_traffic_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "amb_bridge_30s",
+      "fileName": "amb_bridge_30s.wav",
+      "sourcePath": "音频/M1五层/02_环境/amb_bridge_30s.wav",
+      "layer": "环境",
+      "bus": "Ambience",
+      "busVolumeParam": "ambience.volumeDb",
+      "purpose": "跨线桥段环境（开阔、风大、视野高）",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "ambience.volumeDb",
+        "trimParam": "clip.amb_bridge_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -26.0,
+        "loudnessMMax": -24.394,
+        "peakDbfs": -15.86,
+        "rmsDbfs": -30.61,
+        "lraLu": 0.8,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -26.0,
+        "normalizationGainDb": -8.7,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=amb_bridge_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_amb_bridge_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "amb_distant_construction_30s",
+      "fileName": "amb_distant_construction_30s.wav",
+      "sourcePath": "音频/M1五层/02_环境/amb_distant_construction_30s.wav",
+      "layer": "环境",
+      "bus": "Ambience",
+      "busVolumeParam": "ambience.volumeDb",
+      "purpose": "S3 路段的远处工地（需求 10.1 环境层、需求 10.2 的 S3 远处工地）",
+      "note": "需求 10.2 的 S3 远处工地，作为环境层的分量随路段音量联动，不并进混音基准。",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "ambience.volumeDb",
+        "trimParam": "clip.amb_distant_construction_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -26.0,
+        "loudnessMMax": -24.601,
+        "peakDbfs": -12.84,
+        "rmsDbfs": -30.3,
+        "lraLu": 0.3,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -26.0,
+        "normalizationGainDb": -8.4,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=amb_distant_construction_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_amb_distant_construction_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "amb_heavy_rain_30s",
+      "fileName": "amb_heavy_rain_30s.wav",
+      "sourcePath": "音频/M1五层/02_环境/amb_heavy_rain_30s.wav",
+      "layer": "环境",
+      "bus": "Ambience",
+      "busVolumeParam": "ambience.volumeDb",
+      "purpose": "暴雨环境层；雨夜版本可复用作夜间暴雨场景环境层",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "ambience.volumeDb",
+        "trimParam": "clip.amb_heavy_rain_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "A05",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/A05.json feedback.sfx = 「事件层 ev_a05_splash_1s + 环境层雨声」",
+          "mappingOrigin": "inferred"
+        },
+        {
+          "eventId": "W01",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/W01.json feedback.sfx = 「环境层 amb_heavy_rain_30s 淡入 + 事件层 ev_w01_rain_surge_4s」",
+          "mappingOrigin": "stated"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -26.0,
+        "loudnessMMax": -25.783,
+        "peakDbfs": -17.48,
+        "rmsDbfs": -31.77,
+        "lraLu": 0.0,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -26.0,
+        "normalizationGainDb": -13.0,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=amb_heavy_rain_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_amb_heavy_rain_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "amb_main_road_day_30s",
+      "fileName": "amb_main_road_day_30s.wav",
+      "sourcePath": "音频/M1五层/02_环境/amb_main_road_day_30s.wav",
+      "layer": "环境",
+      "bus": "Ambience",
+      "busVolumeParam": "ambience.volumeDb",
+      "purpose": "S3 主干道白天/黄昏环境（需求 10.1 环境层）",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "ambience.volumeDb",
+        "trimParam": "clip.amb_main_road_day_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "F01",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/F01.json feedback.sfx = 「事件层 ev_f01_sunset_4s + 环境层 amb_main_road_day_30s」",
+          "mappingOrigin": "stated"
+        },
+        {
+          "eventId": "T04",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/T04.json feedback.sfx = 「环境层车流 + 事件层 ev_t04_parked_block_2p4s」",
+          "mappingOrigin": "inferred"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -26.0,
+        "loudnessMMax": -24.996,
+        "peakDbfs": -15.6,
+        "rmsDbfs": -30.2,
+        "lraLu": 1.6,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -26.0,
+        "normalizationGainDb": -10.6,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=amb_main_road_day_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_amb_main_road_day_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "amb_night_street_30s",
+      "fileName": "amb_night_street_30s.wav",
+      "sourcePath": "音频/M1五层/02_环境/amb_night_street_30s.wav",
+      "layer": "环境",
+      "bus": "Ambience",
+      "busVolumeParam": "ambience.volumeDb",
+      "purpose": "夜间街区环境层",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 30.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "交叉淡入淡出期间新旧两段要同时在场，必须 Load In Background；Vorbis 质量与接缝需引擎实测。"
+      },
+      "volume": {
+        "param": "ambience.volumeDb",
+        "trimParam": "clip.amb_night_street_30s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "F02",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/F02.json feedback.sfx = 「事件层 ev_f02_lights_show_3p2s + 环境层 amb_night_street_30s」",
+          "mappingOrigin": "stated"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 30.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -26.0,
+        "loudnessMMax": -24.602,
+        "peakDbfs": -16.62,
+        "rmsDbfs": -30.75,
+        "lraLu": 0.4,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -26.0,
+        "normalizationGainDb": -7.2,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=amb_night_street_30s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_amb_night_street_30s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "veh_accel_1p6s",
+      "fileName": "veh_accel_1p6s.wav",
+      "sourcePath": "音频/M1五层/03_载具/veh_accel_1p6s.wav",
+      "layer": "载具",
+      "bus": "Vehicle",
+      "busVolumeParam": "vehicle.volumeDb",
+      "purpose": "载具层：加速短音（与电机声基素材同一物理口径）",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 2.0,
+          "maxDistanceM": 25.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在主角电鸡上跟随；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 载具层要求「3D 定位 + 距离衰减」；主角电鸡是跟随声源，走 3D 便于其它载具按同一组参数复用。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "vehicle.volumeDb",
+        "trimParam": "clip.veh_accel_1p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "T01",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/T01.json feedback.sfx = 「载具层 3D 定位的风压与电机啸叫 + 事件层 ev_t01_rider_pass_1p6s」",
+          "mappingOrigin": "inferred"
+        },
+        {
+          "eventId": "T02",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/T02.json feedback.sfx = 「载具层电机群 + 事件层 ev_t02_group_start_2p6s」",
+          "mappingOrigin": "inferred"
+        },
+        {
+          "eventId": "T03",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/T03.json feedback.sfx = 「载具层对向电机啸叫 + 事件层 ev_t03_headon_1p8s」",
+          "mappingOrigin": "inferred"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -20.0,
+        "loudnessMMax": -19.398,
+        "peakDbfs": -9.83,
+        "rmsDbfs": -19.77,
+        "lraLu": 0.0,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -20.0,
+        "normalizationGainDb": -4.0,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=veh_accel_1p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_veh_accel_1p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "veh_brake_1p5s",
+      "fileName": "veh_brake_1p5s.wav",
+      "sourcePath": "音频/M1五层/03_载具/veh_brake_1p5s.wav",
+      "layer": "载具",
+      "bus": "Vehicle",
+      "busVolumeParam": "vehicle.volumeDb",
+      "purpose": "载具层：制动短音",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 2.0,
+          "maxDistanceM": 25.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在主角电鸡上跟随；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 载具层要求「3D 定位 + 距离衰减」；主角电鸡是跟随声源，走 3D 便于其它载具按同一组参数复用。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "vehicle.volumeDb",
+        "trimParam": "clip.veh_brake_1p5s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R02",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/R02.json feedback.sfx = 「事件层 ev_r02_police_stop_2p6s + 载具层刹车声」",
+          "mappingOrigin": "stated"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.5,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -20.0,
+        "loudnessMMax": -15.503,
+        "peakDbfs": -2.71,
+        "rmsDbfs": -21.44,
+        "lraLu": 0.0,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -20.0,
+        "normalizationGainDb": 10.8,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=veh_brake_1p5s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_veh_brake_1p5s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "veh_chain_1p6s",
+      "fileName": "veh_chain_1p6s.wav",
+      "sourcePath": "音频/M1五层/03_载具/veh_chain_1p6s.wav",
+      "layer": "载具",
+      "bus": "Vehicle",
+      "busVolumeParam": "vehicle.volumeDb",
+      "purpose": "载具层：链条/齿轮声",
+      "note": "manifest 判定口径是瞬时最大值 M（整体响度 I 实测 −24.3 LUFS），引擎侧归一与限幅要按 M 判定，别拿 I 做归一。",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 2.0,
+          "maxDistanceM": 25.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在主角电鸡上跟随；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 载具层要求「3D 定位 + 距离衰减」；主角电鸡是跟随声源，走 3D 便于其它载具按同一组参数复用。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "vehicle.volumeDb",
+        "trimParam": "clip.veh_chain_1p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 1.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -24.3,
+        "loudnessMMax": -20.001,
+        "peakDbfs": -8.7,
+        "rmsDbfs": -25.8,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -20.0,
+        "normalizationGainDb": 29.92,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=veh_chain_1p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_veh_chain_1p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "veh_horn_0p65s",
+      "fileName": "veh_horn_0p65s.wav",
+      "sourcePath": "音频/M1五层/03_载具/veh_horn_0p65s.wav",
+      "layer": "载具",
+      "bus": "Vehicle",
+      "busVolumeParam": "vehicle.volumeDb",
+      "purpose": "载具层：新国标电鸡尖锐喇叭",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 2.0,
+          "maxDistanceM": 25.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在主角电鸡上跟随；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 载具层要求「3D 定位 + 距离衰减」；主角电鸡是跟随声源，走 3D 便于其它载具按同一组参数复用。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "vehicle.volumeDb",
+        "trimParam": "clip.veh_horn_0p65s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 0.65,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -20.0,
+        "loudnessMMax": -19.992,
+        "peakDbfs": -18.42,
+        "rmsDbfs": -21.77,
+        "lraLu": 0.0,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -20.0,
+        "normalizationGainDb": -9.3,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=veh_horn_0p65s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_veh_horn_0p65s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "veh_turn_0p7s",
+      "fileName": "veh_turn_0p7s.wav",
+      "sourcePath": "音频/M1五层/03_载具/veh_turn_0p7s.wav",
+      "layer": "载具",
+      "bus": "Vehicle",
+      "busVolumeParam": "vehicle.volumeDb",
+      "purpose": "载具层：转向短音",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 2.0,
+          "maxDistanceM": 25.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在主角电鸡上跟随；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 载具层要求「3D 定位 + 距离衰减」；主角电鸡是跟随声源，走 3D 便于其它载具按同一组参数复用。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "vehicle.volumeDb",
+        "trimParam": "clip.veh_turn_0p7s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 0.7,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -20.0,
+        "loudnessMMax": -19.323,
+        "peakDbfs": -9.23,
+        "rmsDbfs": -23.16,
+        "lraLu": 0.0,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -20.0,
+        "normalizationGainDb": 8.8,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=veh_turn_0p7s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_veh_turn_0p7s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_a05_splash_1s",
+      "fileName": "ev_a05_splash_1s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_a05_splash_1s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 A05 被溅水",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_a05_splash_1s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "A05",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/A05.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -20.4,
+        "loudnessMMax": -16.002,
+        "peakDbfs": -3.84,
+        "rmsDbfs": -22.57,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 9.41,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_a05_splash_1s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_a05_splash_1s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_battery_swap_2p4s",
+      "fileName": "ev_battery_swap_2p4s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_battery_swap_2p4s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件层通用：换电（需求 10.2）",
+      "note": "换电站在世界里，走 3D 定位到换电柜；换电柜是场景道具，引擎接线时要给它留 AudioSource。",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_battery_swap_2p4s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 2.4,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.0,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -1.72,
+        "rmsDbfs": -17.49,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 12.9,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_battery_swap_2p4s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_battery_swap_2p4s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_collision_1p4s",
+      "fileName": "ev_collision_1p4s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_collision_1p4s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件层通用：碰撞（需求 10.2）",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_collision_1p4s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 1.4,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -21.4,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -3.25,
+        "rmsDbfs": -22.81,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 3.03,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_collision_1p4s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_collision_1p4s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_f01_sunset_4s",
+      "fileName": "ev_f01_sunset_4s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_f01_sunset_4s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 F01 晚霞黄金时刻",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_f01_sunset_4s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "F01",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/F01.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 4.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -17.7,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -6.94,
+        "rmsDbfs": -17.47,
+        "lraLu": 0.4,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 2.75,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_f01_sunset_4s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_f01_sunset_4s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_f02_lights_show_3p2s",
+      "fileName": "ev_f02_lights_show_3p2s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_f02_lights_show_3p2s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 F02 大厦亮灯 / 灯光秀",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_f02_lights_show_3p2s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "F02",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/F02.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 3.2,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.3,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -5.57,
+        "rmsDbfs": -18.52,
+        "lraLu": 20.3,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 10.21,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_f02_lights_show_3p2s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_f02_lights_show_3p2s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_fall_1p6s",
+      "fileName": "ev_fall_1p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_fall_1p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件层通用：摔倒",
+      "note": "峰值 −0.86 dBFS，接近事件层峰值上限 −0.5 dBFS，叠加时优先压 SFX 组增益而不是压单条。",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_fall_1p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 1.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -23.1,
+        "loudnessMMax": -16.016,
+        "peakDbfs": -0.86,
+        "rmsDbfs": -23.42,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 11.71,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_fall_1p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_fall_1p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_guardrail_impact_1p2s",
+      "fileName": "ev_guardrail_impact_1p2s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_guardrail_impact_1p2s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "需求 10.2 的 S3：车 / 电鸡刮到护栏的金属碰撞声",
+      "note": "需求 10.2 的 S3 护栏金属碰撞；Events/R05.json 的 feedback.sfx 把它写成「环境层」，manifest 归在事件层，本表按 manifest 的事件层挂载，文字口径差异见 discrepancies。",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_guardrail_impact_1p2s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R05",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/R05.json feedback.sfx = 「事件层 ev_r05_wrong_lane_1s + 环境层护栏金属碰撞声 ev_guardrail_impact_1p2s」",
+          "mappingOrigin": "stated"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.2,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.8,
+        "loudnessMMax": -16.002,
+        "peakDbfs": -1.72,
+        "rmsDbfs": -20.51,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 3.79,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_guardrail_impact_1p2s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_guardrail_impact_1p2s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_high_beam_horn_0p9s",
+      "fileName": "ev_high_beam_horn_0p9s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_high_beam_horn_0p9s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "需求 10.2 的 S3：对向大车打远光时的喇叭提醒（自车喇叭是载具层 veh_horn_0p65s）",
+      "note": "需求 10.2 的 S3 关键声音「远光喇叭」：本条按「对向来车打远光并鸣笛」实现（口径体检 REF-04 已拍板 M1 补一条，见 经验沉淀/2026-12-14-M1口径一致性体检.md）。它既可作为 T03 的伴随音，也可作为 S3 三分离路段/主干道上对向大车的随机场景音，由引擎侧按本表触发；Events/*.json 本轮未改，主音仍是 ev_t03_headon_1p8s。",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 8.0,
+          "maxDistanceM": 80.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "声源是对向车道的大车，天然在几十米外；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的 S3 世界内声源走 3D，才有「从对面压过来」的方位感；这条是 S3 里少见的对向威胁音。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_high_beam_horn_0p9s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "T03",
+          "role": "companion",
+          "evidence": "需求文档 10.2 的 S3 行点名「远光喇叭」；T03 是 12 个 M1 事件里唯一的「对向车辆迎面而来」（需求 7.2 T03 触发 S2/S3/S5 非机动车道，玩家选择含鸣笛），对向大车打远光并鸣笛属同一场景。本条为场景伴随音，非事件主音。",
+          "mappingOrigin": "inferred"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 0.9,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -19.6,
+        "loudnessMMax": -16.003,
+        "peakDbfs": -1.99,
+        "rmsDbfs": -19.12,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 3.55,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_high_beam_horn_0p9s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_high_beam_horn_0p9s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_lost_navigation_1p6s",
+      "fileName": "ev_lost_navigation_1p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_lost_navigation_1p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件层补充：迷路 / 偏航提示",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_lost_navigation_1p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 1.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -16.4,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -2.65,
+        "rmsDbfs": -17.29,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 15.73,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_lost_navigation_1p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_lost_navigation_1p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_megaphone_announce_1p6s",
+      "fileName": "ev_megaphone_announce_1p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_megaphone_announce_1p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "需求 10.1 事件层的「喊话器」独立素材（从 R01 拆出）",
+      "note": "需求 10.1 事件层的「喊话器」独立素材；只有质感、没有具体内容（需求 10.4 语音层另计）。",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_megaphone_announce_1p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R01",
+          "role": "companion",
+          "evidence": "game/Assets/Config/Events/R01.json feedback.sfx = 「事件层 ev_r01_drone_megaphone_2p6s + 喊话器 ev_megaphone_announce_1p6s」",
+          "mappingOrigin": "stated"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -16.7,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -6.24,
+        "rmsDbfs": -17.14,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": -6.23,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_megaphone_announce_1p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_megaphone_announce_1p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_misidentified_2p2s",
+      "fileName": "ev_misidentified_2p2s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_misidentified_2p2s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件层补充：被认错",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_misidentified_2p2s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 2.2,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -19.4,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -5.54,
+        "rmsDbfs": -19.27,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 12.6,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_misidentified_2p2s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_misidentified_2p2s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_payment_success_0p9s",
+      "fileName": "ev_payment_success_0p9s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_payment_success_0p9s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件层通用：支付成功（需求 10.2）",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_payment_success_0p9s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 0.9,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.1,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -8.26,
+        "rmsDbfs": -19.95,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 5.98,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_payment_success_0p9s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_payment_success_0p9s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_r01_drone_megaphone_2p6s",
+      "fileName": "ev_r01_drone_megaphone_2p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_r01_drone_megaphone_2p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 R01 无人机空中喊话（只留旋翼与飞行感；喊话质感见 ev_megaphone_announce_1p6s）",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_r01_drone_megaphone_2p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R01",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/R01.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 2.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -16.5,
+        "loudnessMMax": -16.002,
+        "peakDbfs": -2.19,
+        "rmsDbfs": -10.74,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 14.32,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_r01_drone_megaphone_2p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_r01_drone_megaphone_2p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_r02_police_stop_2p6s",
+      "fileName": "ev_r02_police_stop_2p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_r02_police_stop_2p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 R02 铁骑拦停",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_r02_police_stop_2p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R02",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/R02.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 2.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.6,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -10.11,
+        "rmsDbfs": -19.28,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 4.28,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_r02_police_stop_2p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_r02_police_stop_2p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_r05_wrong_lane_1s",
+      "fileName": "ev_r05_wrong_lane_1s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_r05_wrong_lane_1s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 R05 三分离路段走错道",
+      "note": "实测 M = −15.856 LUFS，是唯一比 −16.0 目标高 0.14 LU 的事件素材（manifest 判定为通过），引擎侧不要额外加增益。",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_r05_wrong_lane_1s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R05",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/R05.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -16.7,
+        "loudnessMMax": -15.856,
+        "peakDbfs": -15.92,
+        "rmsDbfs": -17.47,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 0.0,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_r05_wrong_lane_1s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_r05_wrong_lane_1s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_r06_fine_1p5s",
+      "fileName": "ev_r06_fine_1p5s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_r06_fine_1p5s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 R06 逆行被罚（罚款提示）",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_r06_fine_1p5s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "R06",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/R06.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.5,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.9,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -4.98,
+        "rmsDbfs": -22.46,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 9.94,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_r06_fine_1p5s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_r06_fine_1p5s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_t01_rider_pass_1p6s",
+      "fileName": "ev_t01_rider_pass_1p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_t01_rider_pass_1p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 T01 外卖骑手从机动车道飞驰而过",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_t01_rider_pass_1p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "T01",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/T01.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -18.9,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -6.72,
+        "rmsDbfs": -19.32,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 4.01,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_t01_rider_pass_1p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_t01_rider_pass_1p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_t02_group_start_2p6s",
+      "fileName": "ev_t02_group_start_2p6s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_t02_group_start_2p6s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 T02 路口电动车大军集团冲锋",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_t02_group_start_2p6s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "T02",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/T02.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 2.6,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -16.7,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -6.91,
+        "rmsDbfs": -16.4,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": -6.9,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_t02_group_start_2p6s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_t02_group_start_2p6s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_t03_headon_1p8s",
+      "fileName": "ev_t03_headon_1p8s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_t03_headon_1p8s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 T03 逆行电动车迎面而来",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_t03_headon_1p8s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "T03",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/T03.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 1.8,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -19.7,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -10.56,
+        "rmsDbfs": -19.38,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 4.84,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_t03_headon_1p8s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_t03_headon_1p8s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_t04_parked_block_2p4s",
+      "fileName": "ev_t04_parked_block_2p4s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_t04_parked_block_2p4s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 T04 机动车违停占道",
+      "note": "",
+      "spatial": {
+        "mode": "3D",
+        "spatialBlend": 1.0,
+        "attenuation": {
+          "rolloffMode": "Logarithmic",
+          "minDistanceM": 3.0,
+          "maxDistanceM": 40.0,
+          "rolloffFactor": 1.0,
+          "origin": "suggested",
+          "note": "挂在事件对象 / 撞击点的 AudioSource 上；距离参数需引擎实测标定。"
+        },
+        "rationale": "需求 10.1 事件层与 10.2 的「无人机螺旋桨 / 喊话器 / 护栏金属碰撞」都发生在世界里，走 3D 才有方位信息。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_t04_parked_block_2p4s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "T04",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/T04.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 2.4,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -20.3,
+        "loudnessMMax": -16.0,
+        "peakDbfs": -3.58,
+        "rmsDbfs": -20.69,
+        "lraLu": 0.0,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": 9.65,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_t04_parked_block_2p4s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_t04_parked_block_2p4s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "ev_w01_rain_surge_4s",
+      "fileName": "ev_w01_rain_surge_4s.wav",
+      "sourcePath": "音频/M1五层/04_事件/ev_w01_rain_surge_4s.wav",
+      "layer": "事件",
+      "bus": "SFX",
+      "busVolumeParam": "sfx.volumeDb",
+      "purpose": "事件 W01 突降暴雨",
+      "note": "",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "该音效是提示 / 元事件音，没有对应的世界内声源位置；走 2D 保证在手机上任何位置都听得清。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": false,
+        "engineLoop": false,
+        "loopStartSec": 0.0,
+        "loopEndSec": null,
+        "crossfadeSec": null,
+        "origin": "measured",
+        "note": "一次性短音，首尾淡入淡出"
+      },
+      "importer": {
+        "loadType": "DecompressOnLoad",
+        "compressionFormat": "PCM",
+        "quality": 1.0,
+        "forceToMono": false,
+        "loadInBackground": false,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "短音要即时触发、不能有解码延迟；PCM 保持 16-bit 原始数据，manifest 的实测响度口径继续成立。"
+      },
+      "volume": {
+        "param": "sfx.volumeDb",
+        "trimParam": "clip.ev_w01_rain_surge_4s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [
+        {
+          "eventId": "W01",
+          "role": "primary",
+          "evidence": "game/Assets/Config/Events/W01.json audio.primaryId"
+        }
+      ],
+      "measured": {
+        "durationSeconds": 4.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 1,
+        "loudnessI": -17.1,
+        "loudnessMMax": -16.001,
+        "peakDbfs": -6.33,
+        "rmsDbfs": -20.76,
+        "lraLu": 1.7,
+        "judgementBasis": "瞬时最大值 M",
+        "targetLufs": -16.0,
+        "normalizationGainDb": -1.1,
+        "peakCeilingDbfs": -0.5,
+        "source": "音频/M1五层/manifest.json#文件[id=ev_w01_rain_surge_4s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_ev_w01_rain_surge_4s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "music_main_loop_32s",
+      "fileName": "music_main_loop_32s.wav",
+      "sourcePath": "音频/M1五层/05_配乐/music_main_loop_32s.wav",
+      "layer": "配乐",
+      "bus": "Music",
+      "busVolumeParam": "music.volumeDb",
+      "purpose": "M1 基础配乐（非动态分层，需求 10.3 的 M1 落地形态）",
+      "note": "与 music_tension_loop_32s 同为 90 BPM / 12 小节 / 32.0 s，满足需求 10.3 的同调同速，M1 只播基础层。",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 32.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "不用 Streaming：Vorbis 编码填充会让循环接缝错位；无缝循环优先保接缝，内存代价待实测。"
+      },
+      "volume": {
+        "param": "music.volumeDb",
+        "trimParam": "clip.music_main_loop_32s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 32.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -21.0,
+        "loudnessMMax": -18.404,
+        "peakDbfs": -10.69,
+        "rmsDbfs": -23.36,
+        "lraLu": 0.7,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -21.0,
+        "normalizationGainDb": -9.0,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=music_main_loop_32s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_music_main_loop_32s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    },
+    {
+      "clipId": "music_tension_loop_32s",
+      "fileName": "music_tension_loop_32s.wav",
+      "sourcePath": "音频/M1五层/05_配乐/music_tension_loop_32s.wav",
+      "layer": "配乐",
+      "bus": "Music",
+      "busVolumeParam": "music.volumeDb",
+      "purpose": "基础配乐的紧张层素材，与主循环同速同调",
+      "note": "需求 10.3 的紧张层素材，M1 不做运行时重排，先作为独立层备用。",
+      "spatial": {
+        "mode": "2D",
+        "spatialBlend": 0.0,
+        "attenuation": null,
+        "rationale": "没有世界内声源，随主角移动必须保持听感恒定（需求 10.1 该层为常驻 / 交叉淡入淡出层）。",
+        "origin": "suggested"
+      },
+      "loop": {
+        "loopable": true,
+        "engineLoop": true,
+        "loopStartSec": 0.0,
+        "loopEndSec": 32.0,
+        "crossfadeSec": 1.0,
+        "origin": "measured",
+        "note": "尾部 1.0 s 交叉淡入头部"
+      },
+      "importer": {
+        "loadType": "CompressedInMemory",
+        "compressionFormat": "Vorbis",
+        "quality": 0.7,
+        "forceToMono": false,
+        "loadInBackground": true,
+        "preloadAudioData": true,
+        "sampleRateSetting": "PreserveSampleRate",
+        "origin": "suggested",
+        "note": "不用 Streaming：Vorbis 编码填充会让循环接缝错位；无缝循环优先保接缝，内存代价待实测。"
+      },
+      "volume": {
+        "param": "music.volumeDb",
+        "trimParam": "clip.music_tension_loop_32s.trimDb",
+        "trimDb": 0.0,
+        "trimOrigin": "suggested"
+      },
+      "events": [],
+      "measured": {
+        "durationSeconds": 32.0,
+        "sampleRateHz": 44100,
+        "bitDepth": 16,
+        "channels": 2,
+        "loudnessI": -21.0,
+        "loudnessMMax": -20.117,
+        "peakDbfs": -11.5,
+        "rmsDbfs": -20.48,
+        "lraLu": 0.8,
+        "judgementBasis": "整体响度 I",
+        "targetLufs": -21.0,
+        "normalizationGainDb": -3.5,
+        "peakCeilingDbfs": -1.0,
+        "source": "音频/M1五层/manifest.json#文件[id=music_tension_loop_32s]",
+        "rawMeasurement": "音频/M1五层/测量/ebur128_music_tension_loop_32s.txt"
+      },
+      "license": "自制（原创程序化合成，可商用，免署名）"
+    }
+  ],
+  "events": [
+    {
+      "eventId": "A05",
+      "eventName": "被溅水",
+      "eventFile": "game/Assets/Config/Events/A05.json",
+      "interruptible": true,
+      "primaryClipId": "ev_a05_splash_1s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "amb_heavy_rain_30s",
+          "role": "环境层雨声",
+          "evidence": "game/Assets/Config/Events/A05.json feedback.sfx = 「事件层 ev_a05_splash_1s + 环境层雨声」",
+          "mappingOrigin": "inferred",
+          "note": "事件定义只写了声源层与文字描述，没给具体 clip id；本表的映射按文字描述推断，待引擎接线时确认。"
+        }
+      ],
+      "note": "事件层 ev_a05_splash_1s + 环境层雨声"
+    },
+    {
+      "eventId": "F01",
+      "eventName": "晚霞黄金时刻",
+      "eventFile": "game/Assets/Config/Events/F01.json",
+      "interruptible": false,
+      "primaryClipId": "ev_f01_sunset_4s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "amb_main_road_day_30s",
+          "role": "环境层路段环境",
+          "evidence": "game/Assets/Config/Events/F01.json feedback.sfx = 「事件层 ev_f01_sunset_4s + 环境层 amb_main_road_day_30s」",
+          "mappingOrigin": "stated",
+          "note": "clip id 在事件定义的 feedback.sfx 里被直接点名。"
+        }
+      ],
+      "note": "事件层 ev_f01_sunset_4s + 环境层 amb_main_road_day_30s"
+    },
+    {
+      "eventId": "F02",
+      "eventName": "大厦亮灯 / 灯光秀",
+      "eventFile": "game/Assets/Config/Events/F02.json",
+      "interruptible": true,
+      "primaryClipId": "ev_f02_lights_show_3p2s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "amb_night_street_30s",
+          "role": "环境层夜间街区",
+          "evidence": "game/Assets/Config/Events/F02.json feedback.sfx = 「事件层 ev_f02_lights_show_3p2s + 环境层 amb_night_street_30s」",
+          "mappingOrigin": "stated",
+          "note": "clip id 在事件定义的 feedback.sfx 里被直接点名。"
+        }
+      ],
+      "note": "事件层 ev_f02_lights_show_3p2s + 环境层 amb_night_street_30s"
+    },
+    {
+      "eventId": "R01",
+      "eventName": "无人机空中喊话",
+      "eventFile": "game/Assets/Config/Events/R01.json",
+      "interruptible": false,
+      "primaryClipId": "ev_r01_drone_megaphone_2p6s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "ev_megaphone_announce_1p6s",
+          "role": "事件层喊话器",
+          "evidence": "game/Assets/Config/Events/R01.json feedback.sfx = 「事件层 ev_r01_drone_megaphone_2p6s + 喊话器 ev_megaphone_announce_1p6s」",
+          "mappingOrigin": "stated",
+          "note": "clip id 在事件定义的 feedback.sfx 里被直接点名。"
+        }
+      ],
+      "note": "事件层 ev_r01_drone_megaphone_2p6s + 喊话器 ev_megaphone_announce_1p6s"
+    },
+    {
+      "eventId": "R02",
+      "eventName": "铁骑拦停",
+      "eventFile": "game/Assets/Config/Events/R02.json",
+      "interruptible": false,
+      "primaryClipId": "ev_r02_police_stop_2p6s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "veh_brake_1p5s",
+          "role": "载具层刹车声",
+          "evidence": "game/Assets/Config/Events/R02.json feedback.sfx = 「事件层 ev_r02_police_stop_2p6s + 载具层刹车声」",
+          "mappingOrigin": "stated",
+          "note": "clip id 在事件定义的 feedback.sfx 里被直接点名。"
+        }
+      ],
+      "note": "事件层 ev_r02_police_stop_2p6s + 载具层刹车声"
+    },
+    {
+      "eventId": "R05",
+      "eventName": "三分离路段走错道",
+      "eventFile": "game/Assets/Config/Events/R05.json",
+      "interruptible": false,
+      "primaryClipId": "ev_r05_wrong_lane_1s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "ev_guardrail_impact_1p2s",
+          "role": "护栏金属碰撞",
+          "evidence": "game/Assets/Config/Events/R05.json feedback.sfx = 「事件层 ev_r05_wrong_lane_1s + 环境层护栏金属碰撞声 ev_guardrail_impact_1p2s」",
+          "mappingOrigin": "stated",
+          "note": "clip id 在事件定义的 feedback.sfx 里被直接点名。"
+        }
+      ],
+      "note": "事件层 ev_r05_wrong_lane_1s + 环境层护栏金属碰撞声 ev_guardrail_impact_1p2s"
+    },
+    {
+      "eventId": "R06",
+      "eventName": "逆行被罚",
+      "eventFile": "game/Assets/Config/Events/R06.json",
+      "interruptible": false,
+      "primaryClipId": "ev_r06_fine_1p5s",
+      "primaryBus": "SFX",
+      "companionRoutes": [],
+      "note": "事件层 ev_r06_fine_1p5s（罚款提示）"
+    },
+    {
+      "eventId": "T01",
+      "eventName": "外卖骑手从机动车道飞驰而过",
+      "eventFile": "game/Assets/Config/Events/T01.json",
+      "interruptible": true,
+      "primaryClipId": "ev_t01_rider_pass_1p6s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "veh_accel_1p6s",
+          "role": "载具层风压与电机啸叫",
+          "evidence": "game/Assets/Config/Events/T01.json feedback.sfx = 「载具层 3D 定位的风压与电机啸叫 + 事件层 ev_t01_rider_pass_1p6s」",
+          "mappingOrigin": "inferred",
+          "note": "事件定义只写了声源层与文字描述，没给具体 clip id；本表的映射按文字描述推断，待引擎接线时确认。"
+        }
+      ],
+      "note": "载具层 3D 定位的风压与电机啸叫 + 事件层 ev_t01_rider_pass_1p6s"
+    },
+    {
+      "eventId": "T02",
+      "eventName": "路口电动车大军集团冲锋",
+      "eventFile": "game/Assets/Config/Events/T02.json",
+      "interruptible": false,
+      "primaryClipId": "ev_t02_group_start_2p6s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "veh_accel_1p6s",
+          "role": "载具层电机群",
+          "evidence": "game/Assets/Config/Events/T02.json feedback.sfx = 「载具层电机群 + 事件层 ev_t02_group_start_2p6s」",
+          "mappingOrigin": "inferred",
+          "note": "事件定义只写了声源层与文字描述，没给具体 clip id；本表的映射按文字描述推断，待引擎接线时确认。"
+        }
+      ],
+      "note": "载具层电机群 + 事件层 ev_t02_group_start_2p6s"
+    },
+    {
+      "eventId": "T03",
+      "eventName": "逆行电动车迎面而来",
+      "eventFile": "game/Assets/Config/Events/T03.json",
+      "interruptible": false,
+      "primaryClipId": "ev_t03_headon_1p8s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "veh_accel_1p6s",
+          "role": "载具层对向电机啸叫",
+          "evidence": "game/Assets/Config/Events/T03.json feedback.sfx = 「载具层对向电机啸叫 + 事件层 ev_t03_headon_1p8s」",
+          "mappingOrigin": "inferred",
+          "note": "事件定义只写了声源层与文字描述，没给具体 clip id；本表的映射按文字描述推断，待引擎接线时确认。"
+        },
+        {
+          "clipId": "ev_high_beam_horn_0p9s",
+          "role": "事件层对向大车远光提醒喇叭",
+          "evidence": "需求文档 10.2 的 S3 行点名「远光喇叭」；T03 是 12 个 M1 事件里唯一的「对向车辆迎面而来」（需求 7.2 T03 触发 S2/S3/S5 非机动车道），对向大车打远光并鸣笛属同一场景。",
+          "mappingOrigin": "inferred",
+          "note": "需求 10.2 点名但 Events/*.json 没点名的事件音；按场景推断挂载，主音仍是 ev_t03_headon_1p8s。Events 目录本轮不改。"
+        }
+      ],
+      "note": "载具层对向电机啸叫 + 事件层 ev_t03_headon_1p8s + 事件层 ev_high_beam_horn_0p9s（需求 10.2 的 S3 远光喇叭）"
+    },
+    {
+      "eventId": "T04",
+      "eventName": "机动车违停占道",
+      "eventFile": "game/Assets/Config/Events/T04.json",
+      "interruptible": false,
+      "primaryClipId": "ev_t04_parked_block_2p4s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "amb_main_road_day_30s",
+          "role": "环境层车流",
+          "evidence": "game/Assets/Config/Events/T04.json feedback.sfx = 「环境层车流 + 事件层 ev_t04_parked_block_2p4s」",
+          "mappingOrigin": "inferred",
+          "note": "事件定义只写了声源层与文字描述，没给具体 clip id；本表的映射按文字描述推断，待引擎接线时确认。"
+        }
+      ],
+      "note": "环境层车流 + 事件层 ev_t04_parked_block_2p4s"
+    },
+    {
+      "eventId": "W01",
+      "eventName": "突降暴雨",
+      "eventFile": "game/Assets/Config/Events/W01.json",
+      "interruptible": false,
+      "primaryClipId": "ev_w01_rain_surge_4s",
+      "primaryBus": "SFX",
+      "companionRoutes": [
+        {
+          "clipId": "amb_heavy_rain_30s",
+          "role": "环境层暴雨淡入",
+          "evidence": "game/Assets/Config/Events/W01.json feedback.sfx = 「环境层 amb_heavy_rain_30s 淡入 + 事件层 ev_w01_rain_surge_4s」",
+          "mappingOrigin": "stated",
+          "note": "clip id 在事件定义的 feedback.sfx 里被直接点名。"
+        }
+      ],
+      "note": "环境层 amb_heavy_rain_30s 淡入 + 事件层 ev_w01_rain_surge_4s"
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "mixer.compressor.Bed",
+      "value": "threshold −20 dB / ratio 2 / attack 50 ms / release 300 ms",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "在引擎里放同一条底噪实录，用 AudioMixer 面板与频谱对比压缩前后动态。",
+      "note": "压缩器参数都是建议值。"
+    },
+    {
+      "key": "mixer.compressor.Ambience",
+      "value": "threshold −20 dB / ratio 2 / attack 50 ms / release 300 ms",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "同上，对环境层单独标定。",
+      "note": "建议值。"
+    },
+    {
+      "key": "mixer.compressor.Vehicle",
+      "value": "threshold −18 dB / ratio 3 / attack 10 ms / release 150 ms",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "真人耳听连续电机啸叫在 0–25 km/h 区间有没有被咬住。",
+      "note": "建议值。"
+    },
+    {
+      "key": "mixer.compressor.SFX",
+      "value": "threshold −12 dB / ratio 4 / attack 3 ms / release 120 ms",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "用 ev_collision_1p4s 等冲击音看起音是否被压平。",
+      "note": "建议值。"
+    },
+    {
+      "key": "mixer.compressor.Music",
+      "value": "threshold −15 dB / ratio 3 / attack 20 ms / release 250 ms",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "与 ducking 一起标定。",
+      "note": "建议值。"
+    },
+    {
+      "key": "mixer.master.limiter",
+      "value": "ceiling −0.5 dBFS / attack 0.1 ms / release 60 ms",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "天花板 −0.5 dBFS 取自 manifest 事件层峰值上限（已定口径）；attack / release 待实测。",
+      "note": "阈值有依据，时间常数是建议值。"
+    },
+    {
+      "key": "mixer.ducking",
+      "value": "深度 −6 dB / attack 50 ms / release 300 ms，作用于配乐与环境",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "事件音起播时录总线输出，看配乐被压多少、多久回来。",
+      "note": "建议值。"
+    },
+    {
+      "key": "spatial.vehicle.attenuation",
+      "value": "Logarithmic / min 2 m / max 25 m / rolloff 1.0",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "把载具声源放在 2 / 5 / 10 / 20 m 录衰减曲线。",
+      "note": "建议值。"
+    },
+    {
+      "key": "spatial.event.attenuation",
+      "value": "Logarithmic / min 3 m / max 40 m / rolloff 1.0",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "同上，对事件声源。",
+      "note": "建议值。"
+    },
+    {
+      "key": "spatial.spatialBlend",
+      "value": "载具与 3D 事件 = 1.0；底噪 / 环境 / 配乐 = 0.0；提示类事件音 = 0.0",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "真机试听确认方位感是否过强。",
+      "note": "建议值；2D / 3D 的划分本身来自需求 10.1。"
+    },
+    {
+      "key": "importer.compression",
+      "value": "底噪 / 环境 / 配乐 = Compressed In Memory + Vorbis q0.7；载具 / 事件 = Decompress On Load + PCM",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "量包体与内存占用，并检查 Vorbis 后循环接缝与短音起音。",
+      "note": "建议值；PCM 是为了保住 manifest 的实测响度口径。"
+    },
+    {
+      "key": "importer.loadInBackground",
+      "value": "底噪 / 环境 / 配乐 = true；载具 / 事件 = false",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "确认交叉淡入期间无爆音、事件触发无延迟。",
+      "note": "建议值。"
+    },
+    {
+      "key": "clip.<id>.trimDb",
+      "value": "全部 0 dB",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "逐条实测微调，优先调事件层（最容易被察觉）。",
+      "note": "建议值。"
+    },
+    {
+      "key": "channelBudget.allocation",
+      "value": "低 8 / 中 16 / 高 32 按层分配到 6 组 + 1 个预留组",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "在引擎里统计同时发声声源数，确认高档 32 够用。",
+      "note": "通道总数 8 / 16 / 32 是需求 10.5 的已定口径；分到各层是建议值。"
+    },
+    {
+      "key": "voice.assets",
+      "value": "M1 无语音素材",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "W9 定案语音来源后补素材与实测。",
+      "note": "总线与独立开关现在就要建好。"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "D1",
+      "where": "game/Assets/Config/Events/R05.json feedback.sfx",
+      "issue": "文字写「环境层护栏金属碰撞声 ev_guardrail_impact_1p2s」，但 manifest 把这条素材归在事件层。",
+      "resolution": "本路由表按 manifest 的层（事件层 → SFX 总线）挂载；Events 目录本轮不改，差异记录在此待后续统一口径。"
+    },
+    {
+      "id": "D2",
+      "where": "任务描述里的「audioIds」字段",
+      "issue": "Events/*.json 实际字段名是 audio.primaryId（单条主音），跨层伴随音只写在 feedback.sfx 文字里，没有结构化字段。",
+      "resolution": "本表把 primaryId 与 feedback.sfx 里能唯一确定的 clip 一并归到 routes[].events，并在 events[].companionRoutes 里标明 mappingOrigin（stated / inferred）。"
+    },
+    {
+      "id": "D3",
+      "where": "T01 / T02 / T03 / T04 / A05 的伴随音",
+      "issue": "事件定义只写了声源层与文字描述（如「载具层电机群」「环境层车流」），没有给 clip id。",
+      "resolution": "按文字描述推断映射，标 mappingOrigin=inferred；引擎接线时逐条确认。"
+    },
+    {
+      "id": "D4",
+      "where": "veh_chain_1p6s",
+      "issue": "该素材的判定口径是瞬时最大值 M（整体响度 I 实测 −24.3 LUFS，低于载具层目标 −20.0）。",
+      "resolution": "引擎侧归一与限幅按 M 判定，不要用 I 做归一；见 manifest 同名字段。"
+    }
+  ],
+  "stats": {
+    "routes": 36,
+    "byLayer": {
+      "底噪": 3,
+      "环境": 5,
+      "载具": 5,
+      "事件": 21,
+      "配乐": 2
+    },
+    "byBus": {
+      "Bed": 3,
+      "Ambience": 5,
+      "Vehicle": 5,
+      "SFX": 21,
+      "Music": 2,
+      "Voice": 0,
+      "Reserve": 0
+    },
+    "loopable": 10,
+    "oneShot": 26,
+    "spatial2D": 18,
+    "spatial3D": 18,
+    "events": 12,
+    "eventPrimaryRoutes": 12,
+    "companionLinks": 12,
+    "assumptions": 15,
+    "discrepancies": 4,
+    "sourceManifest": "音频/M1五层/manifest.json",
+    "sourceManifestFileCount": 36,
+    "mixReference": {
+      "unityBusLufs": -15.1,
+      "masterTrimDb": -0.9,
+      "finalLufs": -16.0,
+      "finalPeakDbfs": -2.98
+    }
+  }
+}

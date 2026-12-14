@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "R01",
+  "name": "无人机空中喊话",
+  "category": "rule",
+  "categoryLabel": "规则类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "触发方：违规检测（走机动车道或逆行）",
+    "conditions": [
+      "玩家进入机动车道，或在非机动车道内逆行",
+      "S3 路段处于无人机巡查范围",
+      "违规持续时间超过判定阈值（阈值见 Rules/event_spawn_rules.json）"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "无人机（事件专用 NPC，不走常规 AI）",
+    "铁骑（逃离分支的后续拦截方）"
+  ],
+  "feedback": {
+    "subtitle": "上面那个在喊你靠边。",
+    "sfx": "事件层 ev_r01_drone_megaphone_2p6s + 喊话器 ev_megaphone_announce_1p6s",
+    "haptics": "中震 150 ms ×2（M1 呈现设定，待引擎实测）",
+    "uiPrompt": "事件横幅 danger 级，常驻至处理",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_r01_drone_megaphone_2p6s",
+    "ledgerAssetId": "aud_m1_ev_r01_drone_megaphone_2p6s",
+    "durationSeconds": 2.6,
+    "path": "音频/M1五层/04_事件/ev_r01_drone_megaphone_2p6s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏 + 天空高对比，主体为剪影",
+    "cameraHint": "无人机俯拍电影镜头（需求 5.2 电影镜头 ≤3 s、可跳过）",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 6.0,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [
+    {
+      "id": "R01-C1",
+      "label": "靠边接受检查",
+      "consequence": "靠边：可能被罚 50 元",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R01"
+    },
+    {
+      "id": "R01-C2",
+      "label": "加速逃离",
+      "consequence": "逃离：无人机跟踪，铁骑在前方拦截，罚款 + 状态大扣",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R01"
+    }
+  ],
+  "choicesNote": "需求原文的玩家选择（照抄第 7 章）",
+  "microResponses": [],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "R01-ORIGIN",
+      "text": "靠边：可能被罚 50 元；逃离：无人机跟踪，铁骑在前方拦截，罚款 + 状态大扣",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R01"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_r01_drone_call",
+    "assertions": [
+      "事件可触发且 2 个玩家选择均可选",
+      "逃离分支能触发 R02 铁骑拦停",
+      "两个分支的罚款与状态后果与需求原文一致"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.3 R01",
+    "需求文档 10.2 S3 声音（无人机螺旋桨、喊话器）",
+    "需求文档 5.2 镜头（电影镜头最长 3 秒、可跳过）"
+  ]
+}

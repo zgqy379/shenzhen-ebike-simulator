@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "traffic_rules",
+  "title": "交通规则（分道 / 限行 / 禁行）",
+  "description": "M1 段（S3 子段 800 m）生效的交通规则条目；每条可追溯到需求文档条款。scope 标 M1 / M2 / M0。",
+  "items": [
+    {
+      "id": "TR-001",
+      "scope": "M1",
+      "title": "三分离路段方向固定",
+      "rule": "三分离路段非机动车道与机动车道硬隔离（护栏 / 花箱），非机动车道方向固定；在该路段逆行会被拦。",
+      "source": "需求文档 6.2 S3 规则",
+      "enforcement": "位置 + 朝向判定，命中即触发 R05 / R06",
+      "linkedEvents": [
+        "R05",
+        "R06"
+      ],
+      "penaltyRef": "penalties.json#P-R06"
+    },
+    {
+      "id": "TR-002",
+      "scope": "M1",
+      "title": "一级限行区（局部路段）",
+      "rule": "S3 局部路段（180–260 m）标为一级限行区，用于 R05 走错道与 R06 逆行被罚的判定。",
+      "source": "规划/M1-内容型垂直切片-设计方案.md §2.1（规则区 rz_001，180–260 m）；需求文档 6.2 S3 规则",
+      "enforcement": "规则区 id rz_001，level 1",
+      "linkedEvents": [
+        "R05",
+        "R06"
+      ],
+      "penaltyRef": null,
+      "pending": "W7 之外不影响本条；但限行区具体位置需在引擎侧由 Route 段描述 JSON 落地（Phase 2 才产出 S3 段描述）。"
+    },
+    {
+      "id": "TR-003",
+      "scope": "M1",
+      "title": "非机动车道被占用时方可借道",
+      "rule": "非机动车道被违停占用时，借道机动车道属违规，会被无人机巡查判定。",
+      "source": "需求文档 6.2 S2 规则（辅道与机动车道之间是虚线，可合法借道超车）+ 需求文档 7.3 R01",
+      "enforcement": "R04 选择「绕行到机动车道」后进入违规判定",
+      "linkedEvents": [
+        "T04",
+        "R01"
+      ],
+      "penaltyRef": "penalties.json#P-R01"
+    },
+    {
+      "id": "TR-004",
+      "scope": "M1",
+      "title": "最高速度 25 km/h 为硬上限",
+      "rule": "任何输入下速度不超过 25 km/h；不提供破解限速的改装车（世界观底色）。",
+      "source": "需求文档 5.3 最高速度；需求文档 4.3 车辆表「明确不提供：破解限速的改装车」",
+      "enforcement": "引擎侧硬断言（引擎侧接线留待后续一轮）",
+      "linkedEvents": [],
+      "penaltyRef": null
+    },
+    {
+      "id": "TR-005",
+      "scope": "M1",
+      "title": "新国标电鸡为合规车型",
+      "rule": "默认车型为新国标电鸡（25 km/h、400 W、合规）；骑手中的改装车可达 45 km/h 且无骑手特权。",
+      "source": "需求文档 4.3 车辆表；需求文档 8.3 车辆类型",
+      "enforcement": "Agent 车型参数",
+      "linkedEvents": [],
+      "penaltyRef": null
+    },
+    {
+      "id": "TR-006",
+      "scope": "M2",
+      "title": "步行街一级限行区，电动自行车全天禁行",
+      "rule": "S4 步行街为一级限行区，电动自行车全天禁行，需绕行侧巷或下车推行。",
+      "source": "需求文档 6.2 S4 规则；需求文档 7.3 R04",
+      "enforcement": "M2 实现",
+      "linkedEvents": [],
+      "penaltyRef": null
+    },
+    {
+      "id": "TR-007",
+      "scope": "M2",
+      "title": "村内主巷限速 10 km/h、停车需停在划线区",
+      "rule": "S5 村内主巷限速 10 km/h；停车需停在划线区。",
+      "source": "需求文档 6.2 S5 规则",
+      "enforcement": "M2 实现",
+      "linkedEvents": [],
+      "penaltyRef": null
+    },
+    {
+      "id": "TR-008",
+      "scope": "M2",
+      "title": "园区内限速 10 km/h",
+      "rule": "S1 园区内限速 10 km/h；车库出口需刷卡。",
+      "source": "需求文档 6.2 S1 规则",
+      "enforcement": "M2 实现",
+      "linkedEvents": [],
+      "penaltyRef": null
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 6.2 S3 规则",
+    "深圳电鸡模拟器-需求文档.md 6.2 S2 / S4 / S5 规则",
+    "深圳电鸡模拟器-需求文档.md 4.3 路线选择与车辆",
+    "深圳电鸡模拟器-需求文档.md 7.2 / 7.3 相关事件",
+    "规划/M1-内容型垂直切片-设计方案.md §2.1 子段划分"
+  ]
+}

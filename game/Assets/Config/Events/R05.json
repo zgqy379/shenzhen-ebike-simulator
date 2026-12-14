@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "R05",
+  "name": "三分离路段走错道",
+  "category": "rule",
+  "categoryLabel": "规则类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "触发方：位置 + 车道判定（三分离直行段 0–300 m）",
+    "conditions": [
+      "玩家在硬隔离三分离路段的非机动车道内反向行驶",
+      "或玩家骑上与行车方向相反的非机动车道",
+      "路段包含黄线 / 蓝线方向指示与隔离护栏 / 花箱"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "护栏 / 花箱 / 蓝色标牌",
+    "方向指示（黄线 / 蓝线）"
+  ],
+  "feedback": {
+    "subtitle": "走反了，这边是单向的。",
+    "sfx": "事件层 ev_r05_wrong_lane_1s + 环境层护栏金属碰撞声 ev_guardrail_impact_1p2s",
+    "haptics": "轻震 80 ms ×1",
+    "uiPrompt": "事件横幅 warn 级，底部居中，3.6 s",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_r05_wrong_lane_1s",
+    "ledgerAssetId": "aud_m1_ev_r05_wrong_lane_1s",
+    "durationSeconds": 1.0,
+    "path": "音频/M1五层/04_事件/ev_r05_wrong_lane_1s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏 + 硬隔离三分离的护栏 / 花箱轮廓",
+    "cameraHint": "追尾镜头后拉，露出方向指示牌",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 5.0,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [
+    {
+      "id": "R05-C1",
+      "label": "掉头",
+      "consequence": "掉头安全",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R05"
+    },
+    {
+      "id": "R05-C2",
+      "label": "继续",
+      "consequence": "继续会被拦（黄线 / 蓝线、方向指示）",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R05"
+    }
+  ],
+  "choicesNote": "需求原文的玩家选择（照抄第 7 章）",
+  "microResponses": [],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "R05-ORIGIN",
+      "text": "继续会被拦（黄线 / 蓝线、方向指示）；掉头安全",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.3 R05"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_r05_wrong_lane",
+    "assertions": [
+      "事件可触发且 2 个玩家选择均可选",
+      "继续分支可触发被拦判定",
+      "掉头分支不产生罚款"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.3 R05",
+    "需求文档 6.2 S3 规则（三分离路段方向固定，逆行会被拦）",
+    "规划/M1-内容型垂直切片-设计方案.md §2.1（子段①三分离直行段 300 m）"
+  ]
+}

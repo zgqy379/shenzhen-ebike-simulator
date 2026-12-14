@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "menu.settings",
+  "title": "设置页页面描述",
+  "description": "设置页分组与控件；其中「显示」「音频」「输入」「辅助」为已定项，语音来源等属待拍板项。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.6 UI 自适应规则",
+    "深圳电鸡模拟器-需求文档.md 5.1 输入抽象",
+    "深圳电鸡模拟器-需求文档.md 5.2 镜头",
+    "深圳电鸡模拟器-需求文档.md 5.5 输入设备自适应",
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（语音层字幕必配、可关）",
+    "美术方向/HUD设计-v0.2.md §1–§4",
+    "规划/M1-内容型垂直切片-设计方案.md §2.5、§3.5"
+  ],
+  "groups": [
+    {
+      "id": "display",
+      "label": "显示",
+      "items": [
+        {
+          "control": "Theme",
+          "type": "Segmented",
+          "options": [
+            "深色",
+            "浅色",
+            "跟随系统"
+          ],
+          "status": "已定",
+          "source": "决策记录 2026-12-13 浅色主题立项（双主题，默认跟随系统）"
+        },
+        {
+          "control": "界面材质",
+          "type": "Segmented",
+          "options": [
+            "全面玻璃",
+            "均匀着色"
+          ],
+          "status": "已定",
+          "note": "低性能档可去模糊、提 floor",
+          "source": "美术方向/HUD设计-v0.2.md §2"
+        },
+        {
+          "control": "界面透明度",
+          "type": "Slider",
+          "status": "已定",
+          "source": "决策记录 2026-12-12"
+        },
+        {
+          "control": "画面质量",
+          "type": "Segmented",
+          "options": [
+            "高",
+            "中",
+            "低"
+          ],
+          "status": "已定",
+          "source": "需求文档 11.6 三档预算"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "音频",
+      "items": [
+        {
+          "control": "主音量",
+          "type": "Slider",
+          "status": "已定"
+        },
+        {
+          "control": "语音开关",
+          "type": "Toggle",
+          "status": "已定",
+          "hardRequirement": true,
+          "note": "语音可单独关闭（需求 10.5）"
+        },
+        {
+          "control": "语音包",
+          "type": "Dropdown",
+          "status": "待拍板占位",
+          "pending": "W9：零预算下的语音来源未定（M1 语音层 0 条），选项先留占位"
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "label": "输入",
+      "items": [
+        {
+          "control": "键位映射",
+          "type": "ButtonList",
+          "status": "已定",
+          "note": "9 动作 × 3 映射全部可自定义"
+        },
+        {
+          "control": "转向灵敏度",
+          "type": "Segmented",
+          "options": [
+            "低",
+            "中",
+            "高"
+          ],
+          "status": "已定"
+        },
+        {
+          "control": "重力感应转向",
+          "type": "Toggle",
+          "default": false,
+          "status": "已定"
+        },
+        {
+          "control": "自动巡航 / 自动回正",
+          "type": "Toggle",
+          "status": "已定"
+        },
+        {
+          "control": "镜头晃动强度",
+          "type": "Segmented",
+          "options": [
+            "低",
+            "中",
+            "高"
+          ],
+          "status": "已定"
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "辅助",
+      "items": [
+        {
+          "control": "字幕开关",
+          "type": "Toggle",
+          "status": "已定"
+        },
+        {
+          "control": "镜头水珠",
+          "type": "Toggle",
+          "status": "已定",
+          "source": "需求文档 5.2（雨天镜头带水珠，可关）"
+        }
+      ]
+    }
+  ],
+  "breakpoints": [
+    {
+      "id": "small",
+      "label": "小屏（手机）",
+      "shortSideDp": "<480",
+      "minFontDp": 14,
+      "bodyFontDp": 14,
+      "touchTargetDp": 56,
+      "hud": "精简：只留速度、电量、时间"
+    },
+    {
+      "id": "medium",
+      "label": "中屏（折叠展开 / 小平板）",
+      "shortSideDp": "480-720",
+      "minFontDp": 16,
+      "bodyFontDp": 16,
+      "touchTargetDp": 56,
+      "hud": "可显示小地图与事件提示"
+    },
+    {
+      "id": "large",
+      "label": "大屏（平板 / PC）",
+      "shortSideDp": ">720",
+      "minFontDp": 18,
+      "bodyFontDp": 18,
+      "touchTargetDp": 48,
+      "hud": "完整 HUD；键盘提示面板；拍照入口"
+    }
+  ],
+  "safeArea": "避开安全区；触控目标 ≥48 dp",
+  "pendingDecisions": [
+    "W9（语音来源）",
+    "W7（拍照入口是否保留）"
+  ]
+}

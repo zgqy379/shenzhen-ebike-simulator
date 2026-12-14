@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "hud.ride",
+  "title": "骑行 HUD 页面描述",
+  "description": "11 件 HUD 元素的三档布局与状态。生成器目标：game/Assets/Editor/UiViewBuilder.cs（引擎侧接线留待后续一轮）。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.6 UI 自适应规则",
+    "深圳电鸡模拟器-需求文档.md 5.1 输入抽象",
+    "深圳电鸡模拟器-需求文档.md 5.2 镜头",
+    "深圳电鸡模拟器-需求文档.md 5.5 输入设备自适应",
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（语音层字幕必配、可关）",
+    "美术方向/HUD设计-v0.2.md §1–§4",
+    "规划/M1-内容型垂直切片-设计方案.md §2.5、§3.5",
+    "验收标准.md 5.2 屏幕与输入（界面三档、触控目标 ≥48 dp）"
+  ],
+  "breakpoints": [
+    {
+      "id": "small",
+      "label": "小屏（手机）",
+      "shortSideDp": "<480",
+      "minFontDp": 14,
+      "bodyFontDp": 14,
+      "touchTargetDp": 56,
+      "hud": "精简：只留速度、电量、时间"
+    },
+    {
+      "id": "medium",
+      "label": "中屏（折叠展开 / 小平板）",
+      "shortSideDp": "480-720",
+      "minFontDp": 16,
+      "bodyFontDp": 16,
+      "touchTargetDp": 56,
+      "hud": "可显示小地图与事件提示"
+    },
+    {
+      "id": "large",
+      "label": "大屏（平板 / PC）",
+      "shortSideDp": ">720",
+      "minFontDp": 18,
+      "bodyFontDp": 18,
+      "touchTargetDp": 48,
+      "hud": "完整 HUD；键盘提示面板；拍照入口"
+    }
+  ],
+  "redLines": [
+    "触控目标不小于 48 dp（推荐 56 dp）",
+    "不靠缩小字号换信息量",
+    "安全区（刘海、挖孔、圆角、手势条）必须避开",
+    "事件提示底部居中，不遮挡关键视野",
+    "禁用 emoji；图标为单色线性 SVG（viewBox 24、描边 1.8、currentColor）"
+  ],
+  "materials": {
+    "style": "全面玻璃 + 自适应着色",
+    "sceneDim": 0.35,
+    "edgeStroke": "rgba(15,23,32,.16)",
+    "source": "美术方向/HUD设计-v0.2.md §2；决策记录 2026-12-12 / 2026-12-13"
+  },
+  "fonts": {
+    "display": "SZDQ Display（得意黑子集，OFL 1.1）",
+    "digit": "SZDQ Digit（Barlow SemiBold 子集，OFL 1.1）"
+  },
+  "elements": [
+    {
+      "id": "GaugeSpeed",
+      "label": "速度表",
+      "anchor": "bottom-left",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "arcRangeKmh": [
+          0,
+          40
+        ],
+        "normalColor": "teal",
+        "overspeedThresholdKmh": 25,
+        "overspeedColor": "amber→red",
+        "overspeedIndicator": "顶部三角",
+        "ecoMode": "电量 <15% 强制 15 km/h：弧顶红色刻度 + 超限红闪",
+        "digits": "tabular（font-digit）"
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 GaugeSpeed；需求文档 4.2 省电模式"
+    },
+    {
+      "id": "BatteryArc",
+      "label": "电量弧",
+      "anchor": "bottom-left",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "normal": "≥20 energy",
+        "warn": "≤20 呼吸 1.2 s",
+        "danger": "≤8 快闪 0.6 s + 首次 Toast",
+        "charging": "闪电 shimmer",
+        "label": "端点恒带百分比文字（不唯图形）"
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 BatteryArc"
+    },
+    {
+      "id": "TimeChip",
+      "label": "时间 chip",
+      "anchor": "top-center",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "shows": "游戏内时间（18:00 起，需求 4.2）"
+      },
+      "source": "美术方向/HUD设计-v0.2.md §3"
+    },
+    {
+      "id": "EventBanner",
+      "label": "事件横幅",
+      "anchor": "bottom-center",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "levels": [
+          "info",
+          "warn",
+          "danger",
+          "story"
+        ],
+        "maxOnScreen": 2,
+        "overflow": "排队",
+        "normalDurationSeconds": 3.6,
+        "dangerPersistent": true,
+        "levelBarWidthPx": 4,
+        "accessibility": {
+          "role": "status",
+          "dangerAssertive": true
+        }
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 EventBanner"
+    },
+    {
+      "id": "Toast",
+      "label": "Toast",
+      "anchor": "bottom-center",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "types": [
+          "success",
+          "error"
+        ],
+        "offsetAboveControlsPx": 24,
+        "durationSeconds": 2.8,
+        "errorDurationSeconds": 4.0
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 Toast"
+    },
+    {
+      "id": "ContextKey",
+      "label": "上下文交互键",
+      "anchor": "bottom-right",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "style": "ghost",
+        "dynamicLabel": true,
+        "pressedScale": 0.97,
+        "touchVariant": "纯文字 chip"
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 ContextKey"
+    },
+    {
+      "id": "Minimap",
+      "label": "小地图",
+      "anchor": "top-left",
+      "tiers": [
+        "medium",
+        "large"
+      ],
+      "state": {
+        "pins": {
+          "充电": "energy",
+          "铁骑热点": "danger",
+          "地标": "accent",
+          "美食": "warn"
+        },
+        "routeStyle": "accent 实线",
+        "clickToZoom": true
+      },
+      "source": "美术方向/HUD设计-v0.2.md §3 / §4 Minimap"
+    },
+    {
+      "id": "RouteLine",
+      "label": "导航路线",
+      "anchor": "world",
+      "tiers": [
+        "medium",
+        "large"
+      ],
+      "state": {
+        "flow": "人字箭头流动",
+        "reroute": "虚线行进"
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 RouteLine"
+    },
+    {
+      "id": "CinematicBadge",
+      "label": "电影镜头角标",
+      "anchor": "top-right",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "countdownSeconds": 3,
+        "skippable": true,
+        "fadeOutMs": 200
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 CinematicBadge；需求文档 5.2"
+    },
+    {
+      "id": "PhonePauseKey",
+      "label": "手机 / 暂停键",
+      "anchor": "top-right",
+      "tiers": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "state": {
+        "keycaps": {
+          "键鼠": [
+            "Tab",
+            "Esc"
+          ],
+          "手柄": [
+            "Back",
+            "View"
+          ],
+          "触屏": "纯图标"
+        }
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 手机／暂停键"
+    },
+    {
+      "id": "PhotoEntry",
+      "label": "拍照入口",
+      "anchor": "top-right",
+      "tiers": [
+        "large"
+      ],
+      "status": "待拍板占位",
+      "pending": "W7：HUD 设计含拍照入口，但 13.3 范围无拍照模式。本轮按 W7 暂定口径保留入口占位，不实现拍照模式（拍照模式归 M2）。用户拍板后按拍板结果改本条。",
+      "state": {
+        "onEnter": "隐藏全部 HUD（唯一允许隐藏 HUD 的场景）"
+      },
+      "source": "美术方向/HUD设计-v0.2.md §4 PhotoEntry；规划/M1-内容型垂直切片-设计方案.md §7 W7"
+    }
+  ]
+}

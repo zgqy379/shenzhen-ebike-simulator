@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "W01",
+  "name": "突降暴雨",
+  "category": "weather",
+  "categoryLabel": "天气类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "随机（M1 段内高发）",
+    "conditions": [
+      "S3 段内随机时刻触发",
+      "触发时无正在处理的 danger 级事件",
+      "触发后天气预设切到暴雨（heavy_rain）"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "行人与电动车（穿雨衣）",
+    "机动车（开双闪慢行）",
+    "路面 / 积水"
+  ],
+  "feedback": {
+    "subtitle": "雨一下就下来了。",
+    "sfx": "环境层 amb_heavy_rain_30s 淡入 + 事件层 ev_w01_rain_surge_4s",
+    "haptics": "轻震 60 ms ×1",
+    "uiPrompt": "事件横幅 info 级，底部居中；暴雨为持续状态，横幅 3.6 s 后转为天气状态指示",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_w01_rain_surge_4s",
+    "ledgerAssetId": "aud_m1_ev_w01_rain_surge_4s",
+    "durationSeconds": 4.0,
+    "path": "音频/M1五层/04_事件/ev_w01_rain_surge_4s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "heavy_rain",
+    "lightingState": "暴雨叠加层：雨幕 + 湿地面反射 + 镜头水珠（需求 9.4）",
+    "cameraHint": "追尾镜头 FOV 不变，雨幕在镜头前叠加",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 5.0,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [],
+  "choicesNote": "需求第 7 章原文无玩家选择（观察类/执法类/风景类）；M1 按 W4 补微应对，见 microResponses，需求原文不改",
+  "microResponses": [
+    {
+      "id": "MR-W01-01",
+      "action": "靠边避让",
+      "text": "靠边避让（靠到路缘或雨棚下减速）",
+      "subtitleMonologue": "靠到雨棚下面，等雨小一点。",
+      "cameraFeedback": "镜头随靠边横移",
+      "sfxFeedback": "雨声占比抬高，环境层不动",
+      "affectsOutcome": false
+    },
+    {
+      "id": "MR-W01-02",
+      "action": "减速观察",
+      "text": "减速观察（降速确认视线与积水再继续）",
+      "subtitleMonologue": "看不清积水，先降速。",
+      "cameraFeedback": "镜头随速度降低而回拉",
+      "sfxFeedback": "电机声随速度下降（载具层连续映射）",
+      "affectsOutcome": false
+    },
+    {
+      "id": "MR-W01-03",
+      "action": "鸣笛示警",
+      "text": "鸣笛示警（提醒前方车辆注意雨幕）",
+      "subtitleMonologue": "按了下喇叭，前面的车没听见。",
+      "cameraFeedback": "镜头不变",
+      "sfxFeedback": "触发载具层 veh_horn_0p65s",
+      "affectsOutcome": false
+    }
+  ],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "W01-ORIGIN",
+      "text": "视线下降、刹车距离 ×1.4、行人涌入地铁口、路面反光",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.4 W01"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_w01_rain_surge",
+    "assertions": [
+      "事件可触发且触发后天气预设切到暴雨",
+      "刹车距离倍数变为 ×1.4（需求 4.3 / 5.3）",
+      "微应对 3 条均可触发且不改变暴雨强度与刹车倍数"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.4 W01",
+    "需求文档 4.3 天气表（暴雨：刹车距离 ×1.4）",
+    "需求文档 9.4 天气视觉"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "T02",
+  "name": "路口电动车大军集团冲锋",
+  "category": "traffic",
+  "categoryLabel": "交通类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "信号十字路口红灯转绿（路口子段 300–420 m）",
+    "conditions": [
+      "玩家停在停止线后等待红灯",
+      "红灯转绿，绿灯时长足够让队列起步",
+      "同向排队 Agent ≥ 6 辆"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "普通电动车 Agent 群（需求 8.2 成群等红灯）",
+    "信号灯与停止线"
+  ],
+  "feedback": {
+    "subtitle": "绿灯了，一窝蜂都冲上去了。",
+    "sfx": "载具层电机群 + 事件层 ev_t02_group_start_2p6s",
+    "haptics": "无震动（群体事件，靠画面与声音表达）",
+    "uiPrompt": "事件横幅 warn 级，底部居中，3.6 s；路口处不给提示音以外的信息",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_t02_group_start_2p6s",
+    "ledgerAssetId": "aud_m1_ev_t02_group_start_2p6s",
+    "durationSeconds": 2.6,
+    "path": "音频/M1五层/04_事件/ev_t02_group_start_2p6s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏 + 路口信号灯（无实时点光，信号灯以烘焙/贴花表达）",
+    "cameraHint": "追尾镜头后拉，容纳路口队列",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 3.6,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [
+    {
+      "id": "T02-C1",
+      "label": "起步",
+      "consequence": "随队列起步，20+ 辆车同时挤在一起",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.2 T02"
+    },
+    {
+      "id": "T02-C2",
+      "label": "观望",
+      "consequence": "留在停止线后等队列走完，损失一点时间",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.2 T02"
+    },
+    {
+      "id": "T02-C3",
+      "label": "抢行",
+      "consequence": "抢行容易被夹",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.2 T02"
+    }
+  ],
+  "choicesNote": "需求原文的玩家选择（照抄第 7 章）",
+  "microResponses": [],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "T02-ORIGIN",
+      "text": "20+ 辆车同时起步，挤在一起；抢行容易被夹",
+      "origin": "requirement_anchor", "requirementRef": "需求原文 7.2 T02"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_t02_group_start",
+    "assertions": [
+      "事件可触发且 3 个玩家选择均可选",
+      "每个选择都有 ≥1 条后果分支",
+      "抢行分支可产生被夹结果"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.2 T02",
+    "需求文档 8.2 跟车与排队（抢跑偏移 0.3–0.8 s 形成集团冲锋）"
+  ]
+}

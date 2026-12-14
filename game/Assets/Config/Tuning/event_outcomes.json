@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "event_outcomes",
+  "title": "事件后果数值",
+  "description": "12 个事件的后果数值汇总（状态 / 钱包 / 时间 / 见闻录）；与 Rules/penalties.json 对齐。",
+  "items": [
+    {
+      "event": "T01", "id": "T01",
+      "statusDelta": 0,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": "机动车道上的骑手",
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.2 T01",
+      "docToken": "机动车道上的骑手"
+    },
+    {
+      "event": "T02", "id": "T02",
+      "statusDelta": 0,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": null,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.2 T02",
+      "note": "抢行容易被夹（被夹后果数值需求未给，待补）",
+      "docToken": "20+ 辆车同时起步"
+    },
+    {
+      "event": "T03", "id": "T03",
+      "statusDelta": null,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.2 T03",
+      "note": "对冲则摔车；摔车的状态/时间损失需求未给（4.4 只写「损失时间 + 状态 + 可能修车费」）",
+      "docToken": "让行安全"
+    },
+    {
+      "event": "T04", "id": "T04",
+      "statusDelta": null,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": null,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.2 T04",
+      "docToken": "绕行有被拍风险"
+    },
+    {
+      "event": "R01", "id": "R01",
+      "statusDelta": null,
+      "walletDeltaYuan": -50,
+      "timeCostSeconds": null,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.3 R01",
+      "linkedPenalty": "penalties.json#P-R01",
+      "docToken": "可能被罚 50 元"
+    },
+    {
+      "event": "R02", "id": "R02",
+      "statusDelta": null,
+      "walletDeltaYuan": "-50..-300",
+      "timeCostSeconds": null,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.3 R02",
+      "linkedPenalty": "penalties.json#P-R02",
+      "docToken": "罚款 50–300 元（视违规）"
+    },
+    {
+      "event": "R05", "id": "R05",
+      "statusDelta": 0,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": null,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.3 R05",
+      "docToken": "继续会被拦"
+    },
+    {
+      "event": "R06", "id": "R06",
+      "statusDelta": 0,
+      "walletDeltaYuan": -50,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.3 R06",
+      "linkedPenalty": "penalties.json#P-R06",
+      "docToken": "罚款 50 元"
+    },
+    {
+      "event": "W01", "id": "W01",
+      "statusDelta": 0,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.4 W01",
+      "note": "视线下降、刹车距离 ×1.4、行人涌入地铁口、路面反光",
+      "docToken": "刹车距离 ×1.4"
+    },
+    {
+      "event": "A05", "id": "A05",
+      "statusDelta": -10,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.6 A05",
+      "linkedPenalty": "penalties.json#P-A05",
+      "docToken": "状态 −10，可选择鸣笛 / 忍"
+    },
+    {
+      "event": "F01", "id": "F01",
+      "statusDelta": 5,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.7 F01",
+      "linkedPenalty": "penalties.json#P-F01",
+      "docToken": "自动触发电影镜头；状态 +5"
+    },
+    {
+      "event": "F02", "id": "F02",
+      "statusDelta": 3,
+      "walletDeltaYuan": 0,
+      "timeCostSeconds": 0,
+      "chronicleUnlock": "大厦亮灯（条目名待内容侧确认）",
+      "origin": "requirement_anchor",
+      "source": "需求文档 7.7 F02",
+      "linkedPenalty": "penalties.json#P-F02",
+      "docToken": "状态 +3；解锁见闻录"
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 7.2 / 7.3 / 7.4 / 7.6 / 7.7",
+    "深圳电鸡模拟器-需求文档.md 4.2 四条核心数值",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2"
+  ],
+  "assumptions": [
+    {
+      "key": "crashStatusLoss",
+      "label": "摔车状态损失",
+      "value": -15,
+      "unit": null,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧实跑摔车分支，定状态/时间/修车费三项数值",
+      "source": "需求文档 4.4（摔车：损失时间 + 状态 + 可能修车费；不扣血、不留永久伤）——需求未给数值"
+    },
+    {
+      "key": "crashRepairCostYuan",
+      "label": "摔车修车费",
+      "value": 30,
+      "unit": "元",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "同 crashStatusLoss 一并实测",
+      "source": "需求文档 4.4 —— 需求未给数值"
+    }
+  ],
+  "note": "null 表示需求原文未给该项数值，不得由引擎侧自行编造；需先补需求口径或拍板。"
+}
