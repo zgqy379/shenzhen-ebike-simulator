@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.2585464">
+  <test-suite type="TestSuite" id="1015" name="深圳电鸡模拟器" fullname="深圳电鸡模拟器" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.258546" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1022" name="SZDQ.Tests.EditMode.dll" fullname="E:/sz-ebike-df/game/Library/ScriptAssemblies/SZDQ.Tests.EditMode.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.230672" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="55580" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1023" name="SZDQ" fullname="SZDQ" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.229843" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1024" name="Tests" fullname="SZDQ.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.225899" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1025" name="EditMode" fullname="SZDQ.Tests.EditMode" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.222061" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1016" name="DataFoundationTests" fullname="SZDQ.Tests.EditMode.DataFoundationTests" classname="SZDQ.Tests.EditMode.DataFoundationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.210893" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1018" name="存档旧版本能迁移" fullname="SZDQ.Tests.EditMode.DataFoundationTests.存档旧版本能迁移" methodname="存档旧版本能迁移" classname="SZDQ.Tests.EditMode.DataFoundationTests" runstate="Runnable" seed="1508388612" result="Passed" start-time="2026-12-14 00:42:26Z" end-time="2026-12-14 00:42:27Z" duration="0.138676" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1017" name="数据底座自检全过" fullname="SZDQ.Tests.EditMode.DataFoundationTests.数据底座自检全过" methodname="数据底座自检全过" classname="SZDQ.Tests.EditMode.DataFoundationTests" runstate="Runnable" seed="82356700" result="Passed" start-time="2026-12-14 00:42:27Z" end-time="2026-12-14 00:42:27Z" duration="0.048780" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1019" name="LegacyRandomTests" fullname="SZDQ.Tests.EditMode.LegacyRandomTests" classname="SZDQ.Tests.EditMode.LegacyRandomTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-14 00:42:27Z" end-time="2026-12-14 00:42:27Z" duration="0.004280" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1020" name="LegacyRandom与SystemRandom同序列" fullname="SZDQ.Tests.EditMode.LegacyRandomTests.LegacyRandom与SystemRandom同序列" methodname="LegacyRandom与SystemRandom同序列" classname="SZDQ.Tests.EditMode.LegacyRandomTests" runstate="Runnable" seed="1417157803" result="Passed" start-time="2026-12-14 00:42:27Z" end-time="2026-12-14 00:42:27Z" duration="0.001125" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1021" name="LegacyRandom与SystemRandom整数序列同序列" fullname="SZDQ.Tests.EditMode.LegacyRandomTests.LegacyRandom与SystemRandom整数序列同序列" methodname="LegacyRandom与SystemRandom整数序列同序列" classname="SZDQ.Tests.EditMode.LegacyRandomTests" runstate="Runnable" seed="1200622997" result="Passed" start-time="2026-12-14 00:42:27Z" end-time="2026-12-14 00:42:27Z" duration="0.000810" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "m0_equivalent",
+  "description": "M0 技术 Demo 的 200m 路段（一条街 + 一个路口）。数值与 M0SceneBuilder 的硬编码常量逐项一致，用于验证「JSON 驱动 == 硬编码」。",
+
+  "road": {
+    "lengthM": 200,
+    "motorLaneWidthM": 7,
+    "nonMotorLaneCenterX": 4.4,
+    "nonMotorLaneWidthM": 1.8,
+    "curbX": 3.5,
+    "sidewalkCenterX": 6.8,
+    "sidewalkWidthM": 3,
+    "thicknessM": 0.2,
+    "motorLaneY": -0.1,
+    "intersectionY": -0.105,
+    "nonMotorLaneY": -0.096,
+    "sidewalkY": -0.045,
+    "sidewalkThicknessM": 0.3,
+    "curbY": -0.03,
+    "curbHeightM": 0.34,
+    "curbThicknessM": 0.16
+  },
+
+  "intersection": {
+    "centerZ": 100,
+    "widthM": 12,
+    "crossLengthM": 60
+  },
+
+  "markings": {
+    "y": 0.004,
+    "thicknessM": 0.008,
+    "centerLineOffsetX": 0.09,
+    "centerLineWidthM": 0.12,
+    "bikeEdgeWidthM": 0.08,
+    "stopLineDepthM": 0.45,
+    "stopLineOffsetM": 0.35
+  },
+
+  "guardrail": {
+    "railHeightsM": [0.62, 0.34],
+    "railThicknessM": 0.05,
+    "postSpacingM": 4,
+    "postHeightM": 0.7,
+    "postThicknessM": 0.06,
+    "postY": 0.35
+  },
+
+  "lamps": {
+    "count": 8,
+    "avoidIntersectionExtraM": 2,
+    "intersectionAvoidOffsetM": 6,
+    "poleX": 5.9,
+    "poleY": 4,
+    "poleHeightM": 8,
+    "poleDiameterM": 0.16,
+    "armX": 5.45,
+    "armY": 7.94,
+    "armLengthM": 1.1,
+    "armThicknessM": 0.09,
+    "headX": 4.95,
+    "headY": 7.84,
+    "headSizeX": 0.72,
+    "headSizeY": 0.12,
+    "headSizeZ": 0.3
+  },
+
+  "buildings": {
+    "count": 20,
+    "seed": 20261213,
+    "edgeX": 8.8,
+    "widthMinM": 7,
+    "widthRangeM": 6,
+    "depthMinM": 10,
+    "depthRangeM": 7,
+    "heightMinM": 12,
+    "heightRangeM": 22,
+    "zStartM": 8,
+    "zStepM": 18,
+    "zEndMarginM": 6,
+    "czEndMarginM": 4,
+    "corniceExpandM": 0.5,
+    "corniceHeightM": 0.7,
+    "corniceYOffsetM": 0.35
+  },
+
+  "reflectionProbes": {
+    "count": 4,
+    "x": 1,
+    "y": 3.2,
+    "sizeX": 28,
+    "sizeY": 10
+  }
+}

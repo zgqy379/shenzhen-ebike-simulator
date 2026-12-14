@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 六模块骨架 · 样例配置集（非权威）",
+  "generatorNote": "样例，非权威配置。字段形状照 主目录 game/Assets/Config/Tuning/*.json 的真实 schema 写，仅用于验证 JSON 加载与解析链路；真实配置到位后需要回归。",
+  "id": "sample_vehicle",
+  "title": "样例车辆参数",
+  "description": "样例：Tuning 的条目数组是 items[]，条目 id 落在 key 字段上。",
+  "items": [
+    {
+      "key": "playerVehicleId",
+      "label": "玩家默认车型",
+      "value": "ebike_standard_400w",
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "样例：需求文档 4.3 车辆表"
+    },
+    {
+      "key": "standardEbikeMaxSpeedKmh",
+      "label": "新国标电鸡最高速度",
+      "value": 25,
+      "unit": "km/h",
+      "origin": "requirement_anchor",
+      "source": "样例：需求文档 4.3 车辆表"
+    },
+    {
+      "key": "heavyRainBrakeDistanceMultiplier",
+      "label": "暴雨 刹车距离倍数",
+      "value": 1.4,
+      "unit": "×",
+      "origin": "requirement_anchor",
+      "source": "样例：需求文档 4.3 天气表",
+      "linkedRule": "weather_rule_effects.json#WT-003"
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "sampleFollowDistanceM",
+      "label": "样例 跟车距离",
+      "value": 2.5,
+      "unit": "m",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧跟车距离实测",
+      "source": "样例"
+    }
+  ],
+  "sources": ["样例：字段形状照主目录 game/Assets/Config/Tuning/*.json"]
+}

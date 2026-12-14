@@ -15,6 +15,8 @@
 /ExportedObj/
 *.csproj
 *.sln
+# 例外：命令行自检入口的 csproj 是手写的工程文件，必须入库（上面的 *.csproj 是给引擎自动生成的 csproj 用的）
+!/Tools/selfcheck/SelfCheck.csproj
 *.suo
 *.user
 *.userprefs
