@@ -86,6 +86,8 @@ namespace SZDQ.Tests.Shared
                 RunEvent(report, catalog, def, seed, triggered);
             }
 
+            EventPresentationChecks.Run(report, config, catalog, LastCases);
+
             Check(report, "summary", "all_12_triggered", triggered.Count == ExpectedEvents.Length,
                 "已触发 " + triggered.Count + " / " + ExpectedEvents.Length);
 

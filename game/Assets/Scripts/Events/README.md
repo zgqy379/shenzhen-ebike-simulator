@@ -24,6 +24,7 @@
 | `EventCatalog.cs` | 目录装配：12 个事件 + 罚款 + 后果数值；对接口径 |
 | `EventDirectorCore.cs` | 纯 C# 调度核心：单事件、冷却、密度、微应对不改走向、见闻录去重、日志 |
 | `Unity/EventDirectorModule.cs` | `IGameModule` 适配：接收快照与信号，结算写 `game/Logs/m1-events.json` |
+| `EventPresentation.cs` | 呈现解析：事件 → HUD 横幅级别/字幕/音效/触感/应对；三档 HUD 与同屏队列（danger 优先） |
 
 核心不引用 UnityEngine，可离线跑；Unity 适配层只在 `Unity/` 子目录。
 
