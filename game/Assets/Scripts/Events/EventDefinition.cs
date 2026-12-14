@@ -17,6 +17,12 @@ namespace SZDQ.Events
         public double DurationSeconds;
         public bool Interruptible;
         public string AudioId;
+        public string AudioPath;
+        public string FeedbackSubtitle;
+        public string FeedbackUiPrompt;
+        public string FeedbackHaptics;
+        public string FeedbackSfx;
+        public string FeedbackVoiceTrack;
         public string AcceptanceCaseId;
         public string[] Assertions = new string[0];
         public string ChronicleUnlock;
@@ -78,8 +84,22 @@ namespace SZDQ.Events
                 ? root["chronicleUnlock"].StringValue
                 : null;
 
+            JsonValue feedback = root["feedback"];
+            if (feedback != null)
+            {
+                def.FeedbackSubtitle = feedback.StringOr("subtitle", null);
+                def.FeedbackUiPrompt = feedback.StringOr("uiPrompt", null);
+                def.FeedbackHaptics = feedback.StringOr("haptics", null);
+                def.FeedbackSfx = feedback.StringOr("sfx", null);
+                def.FeedbackVoiceTrack = feedback.StringOr("voiceTrack", null);
+            }
+
             JsonValue audio = root["audio"];
-            if (audio != null) def.AudioId = audio.StringOr("primaryId", null);
+            if (audio != null)
+            {
+                def.AudioId = audio.StringOr("primaryId", null);
+                def.AudioPath = audio.StringOr("path", null);
+            }
 
             JsonValue acceptance = root["acceptance"];
             if (acceptance != null)
