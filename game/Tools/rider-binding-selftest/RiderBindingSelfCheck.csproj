@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>szdq-rider-binding-selftest</AssemblyName>
+    <RootNamespace>SZDQ.RiderBindingSelfCheck</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!--
+    输入帧→手感接线：编入 Core / Config / Input/Core / Rider 与接线断言（全部纯 C#）。
+  -->
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Input/Core/*.cs" />
+    <Compile Include="../../Assets/Scripts/Rider/*.cs" />
+    <Compile Include="../../Assets/Tests/Shared/DataFoundationChecks.cs" />
+    <Compile Include="../../Assets/Tests/Shared/RiderBindingChecks.cs" />
+  </ItemGroup>
+
+</Project>

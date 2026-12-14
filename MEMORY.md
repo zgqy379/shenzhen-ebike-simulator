@@ -111,3 +111,5 @@
 - `HasActivity` 必须是「本帧新输入事件」：按住不放不产生事件，否则触屏每帧抢设备、键鼠切不过来
 - 辅助口径（假设值待实测）：灵敏度 0.7/1.0/1.3；自动回正 2.5/s；自动巡航油门 `(目标−当前)/4`；刹车优先、手动油门不被覆盖；重力感应默认关、死区 0.1
 - 自检：`dotnet run --project game/Tools/input-selftest/InputSelfCheck.csproj`（42 项），证据 `game/Logs/m1-input.json`（本地）
+- 输入帧→手感接线 `game/Assets/Scripts/Rider/RiderInputBinding.cs`：油门/刹车/|转向| 进 `RiderDynamics`，倾角按 |转向| 缩放（满舵 18°）；过弯自动减速用 `a=tan18°·g≈3.19`、`v=min(25,√(a·r))`，超限按 `(v−limit)/limit×2` 补刹并清油门、玩家刹车优先；20 km/h 满舵上限约 12.3 km/h、5 km/h 满舵 8.6 km/h 不触发
+- 接线自检：`dotnet run --project game/Tools/rider-binding-selftest/RiderBindingSelfCheck.csproj`（16 项），证据 `game/Logs/m1-rider-binding.json`（本地）。**踩坑**：倾角断言必须 20 km/h 单帧取样，跑几秒后已被自动减速到约 14 km/h，倾角只有 14.19°
