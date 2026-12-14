@@ -56,13 +56,25 @@ namespace SZDQ.EditorTools
             }
         }
 
-        /// <summary>批处理入口：生成后写摘要并退出。</summary>
+        /// <summary>
+        /// 批处理入口：生成后写摘要并退出。
+        /// 可用命令行参数覆盖输入输出（便于 CI dry-run 复用同一入口）：
+        ///   -segment=&lt;相对 game/&gt;   默认 Config/Route/m0_equivalent.segment.json
+        ///   -scene=&lt;Assets 下路径&gt;    默认 Assets/Scenes/M1_Segment.unity
+        /// </summary>
         public static void BuildFromBatch()
         {
             int exitCode = 0;
             try
             {
-                BuildDefault();
+                string segment = EnvOrArg("SZDQ_SEGMENT", "-segment=", DefaultSegmentRelative);
+                string scene = EnvOrArg("SZDQ_SCENE", "-scene=", SceneAssetPath);
+                Debug.Log("[M1] 段文件=" + segment + " | 场景=" + scene);
+                foreach (string a in Environment.GetCommandLineArgs())
+                {
+                    Debug.Log("[M1][arg] " + a);
+                }
+                Build(segment, scene);
             }
             catch (Exception e)
             {
@@ -71,14 +83,42 @@ namespace SZDQ.EditorTools
             }
 
             Debug.Log("[M1] 批处理结束，退出码 " + exitCode);
-            EditorApplication.Exit(exitCode);
+            if (Application.isBatchMode) EditorApplication.Exit(exitCode);
         }
 
-        /// <summary>生成默认样例路段并存成场景。</summary>
+        /// <summary>取命令行参数值（-engin 风格），缺省回退。</summary>
+        private static string ArgValue(string prefix, string fallback)
+        {
+            foreach (string a in Environment.GetCommandLineArgs())
+            {
+                if (a.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    string v = a.Substring(prefix.Length).Trim();
+                    if (v.Length > 0) return v;
+                }
+            }
+            return fallback;
+        }
+
+        /// <summary>环境变量优先，其次命令行参数，最后默认。</summary>
+        private static string EnvOrArg(string envName, string argPrefix, string fallback)
+        {
+            string ev = Environment.GetEnvironmentVariable(envName);
+            if (!string.IsNullOrEmpty(ev)) return ev.Trim();
+            return ArgValue(argPrefix, fallback);
+        }
+
+        /// <summary>生成默认样例路段并存成场景（菜单入口沿用）。</summary>
         public static GameObject BuildDefault()
         {
+            return Build(DefaultSegmentRelative, SceneAssetPath);
+        }
+
+        /// <summary>按指定段描述生成场景。segmentRelative 相对工程根 game/；sceneAssetPath 为 Assets 下的场景资产路径。</summary>
+        public static GameObject Build(string segmentRelative, string sceneAssetPath)
+        {
             string gameDir = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            string segmentPath = Path.Combine(gameDir, DefaultSegmentRelative.Replace('/', Path.DirectorySeparatorChar));
+            string segmentPath = Path.Combine(gameDir, segmentRelative.Replace('/', Path.DirectorySeparatorChar));
             string schemaPath = Path.Combine(gameDir, DefaultSchemaRelative.Replace('/', Path.DirectorySeparatorChar));
 
             List<string> errors;
@@ -100,14 +140,14 @@ namespace SZDQ.EditorTools
             {
                 Apply(plan, root.transform, dump);
                 EditorSceneManager.MarkSceneDirty(scene);
-                bool saved = EditorSceneManager.SaveScene(scene, SceneAssetPath);
-                if (!saved) throw new Exception("场景保存失败：" + SceneAssetPath);
+                bool saved = EditorSceneManager.SaveScene(scene, sceneAssetPath);
+                if (!saved) throw new Exception("场景保存失败：" + sceneAssetPath);
                 AssetDatabase.Refresh();
 
                 WriteReport(spec, plan, gameDir);
                 WriteObjectsDump(gameDir, dump, plan);
                 Debug.Log(string.Format("[M1] 路段场景已生成：{0}（物体 {1} 个 + 探针 {2} 个）",
-                    SceneAssetPath, plan.Objects.Count, plan.Probes.Count));
+                    sceneAssetPath, plan.Objects.Count, plan.Probes.Count));
             }
             catch (Exception)
             {
