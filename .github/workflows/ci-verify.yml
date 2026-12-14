@@ -71,6 +71,7 @@ jobs:
           set -euo pipefail
           mkdir -p .build-logs
           python3 CI/verify_project.py --root . | tee .build-logs/ci-verify.txt
+          python3 tools/verify_m1_config.py --root . | tee .build-logs/verify_m1_config.txt
 
       - name: Upload verification log
         if: always()
