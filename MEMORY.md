@@ -81,3 +81,11 @@
 - 离线自检：`dotnet run --project game/Tools/events-selftest/EventsSelfCheck.csproj`（261 项，无编辑器、无许可）；证据 `game/Logs/m1-events.json`（本地不入库）；配置快照在 `game/Tools/events-selftest/fixtures/`
 - 口径：微应对不改结果（affectsOutcome 必须 false）；罚款区间取金额绝对值最小一端；danger 超时按未发生后果；见闻录只解锁一次；事件间隔取 densityIntervalSeconds（S3 8–12 s）
 - ConfigLoader 对现有配置报 54 条诊断（Events origin 散文、event_outcomes/UI 缺 id、weather 引用悬空），属数据侧待收敛，不影响框架直接读原始 JSON
+
+## M1 Agent 框架（2026-12-14）
+
+- 四类 Agent + 数据驱动行为树在 `game/Assets/Scripts/Agents/`：黑board、10 类节点（Sequence/Selector/Parallel/Inverter/Repeat/Cooldown/Condition/Action/Wait）、`BehaviorTreeLoader`、`DrivenAgent`、`AgentScheduler`、`BehaviorStats`
+- 行为树与参数全部来自 `Config/AI/*.bt.json`、`agent_params.json`、`scheduler.json`；速度锚点：骑手 25–45 / 电动车 15–25 / 机动车 30–60 km/h、行人 1.2–1.5 m/s
+- 信号出口 `AgentSignalKind`（RiderPass/HeadOn/ParkedBlock），不依赖 `SZDQ.Events`，由上层映射；离线已验证 → T01 / T03 / T04
+- 调度口径：S3 峰值系数 1.0（19:00 0.6 / 21:00 0.4 / 23:00 0.15）；同屏预算 250（高档）、骑手上限 40；分频 60/15/5 Hz（W8 未拍板）；±100/300 m 视野外回收
+- 自检：`dotnet run --project game/Tools/agents-selftest/AgentsSelfCheck.csproj`（82 项），证据 `game/Logs/m1-agents.json`（本地）
