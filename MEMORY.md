@@ -22,6 +22,7 @@
 - 仓库公开；全程 agent 开发，人工只验收
 - 电机声：啸叫主频 = 6 × 电气频率（30.505 Hz × km/h，25 km/h 时 763 Hz）；负载只改响度与音色，不改音高；离线参考合成与验证在 `音频/电机声/`（2026-12-13）
 - 电机声实现收敛（2026-12-14）：参数单一事实源 `音频/电机声/motor_params.json`，权威核心 `motor_synth.py::synthesize()`（纯标准库），`tools/audio/synth_m1_audio.py` 薄封装复用，`MotorSound.cs` 为受控副本；一致性由 `tools/audio/verify_motor_parity.py` 机器校验（30 项）。此前 synth_m1_audio 的 motor_sound() 是近似重写（速度门线性裁剪、无微抖、齿轮与胎噪口径不同），已废弃。
+- M1 分支接线（2026-12-14）：main 已并入 data-foundation（Core/Config/Save/Game/Agents/World/Input/UI/Platform 九模块＋asmdef＋Tests）与 events-framework（BT 运行时＋四类 Agent＋事件框架 386 项）；改动前需知：feature/* 分支可能已有同类成果，先查 `.dumate/task-*.md` 与各 worktree，避免重写。
 - M1 五层音频资产：全部程序化自研（自制、可商用免署名、无第三方录音），脚本 `tools/audio/synth_m1_audio.py`（numpy 合成 + ffmpeg ebur128 实测），产物 `音频/M1五层/`（底噪 3 / 环境 5 / 载具 5 / 事件 20 / 配乐 2，共 35 个 44.1 kHz 16-bit WAV）；响度口径＝分层目标 底噪 −33 / 环境 −26 / 载具 −20 / 事件 −16 / 配乐 −21 LUFS，混音总线实测 −16.0 LUFS（2026-12-14，含第二轮补缺口：护栏碰撞、远处工地、空调外机群、喊话器独立素材）
 - 响度测量口径（2026-12-14 定）：持续/循环类用 LUFS-I，短瞬时事件用 LUFS-M max（瞬时值）；本机 ffmpeg 9.0.2 的 ebur128 不打 framelog，瞬时值要用 `ffprobe -f lavfi amovie=...,ebur128=metadata=1` 读 `lavfi.r128.M`，且 lavfi 解析不了 Windows 绝对路径（盘符冒号会被截断），必须用相对仓库根目录的路径 ＋ `cwd`
 
@@ -109,3 +110,9 @@
 - 信号出口 `AgentSignalKind`（RiderPass/HeadOn/ParkedBlock），不依赖 `SZDQ.Events`，由上层映射；离线已验证 → T01 / T03 / T04
 - 调度口径：S3 峰值系数 1.0（19:00 0.6 / 21:00 0.4 / 23:00 0.15）；同屏预算 250（高档）、骑手上限 40；分频 60/15/5 Hz（W8 未拍板）；±100/300 m 视野外回收
 - 自检：`dotnet run --project game/Tools/agents-selftest/AgentsSelfCheck.csproj`（82 项），证据 `game/Logs/m1-agents.json`（本地）
+
+## Web 时段连续推进实验台（2026-12-14）
+- `web/experiments/time-advance/`：16:00→21:00 五关键帧线性插值（18:30 蓝调独立锚点），路面三态正交；17:30/19:30 数值与 light-road-matrix 的 dusk/night 一致，两台可互对照；1x = 1 游戏分钟/真实秒
+- 检查 `node web/checks/time-advance-checks.cjs`（18 项）；取证 `node web/checks/capture-time-advance.cjs`（6 张 + 天空带像素分析，结果在 screenshots/result.json 的 skyTransition）
+- **视觉模型的主观观感判断要用参数/像素证据核对**：18:00 中间态被判「像蓝调终态」，但曝光 1.16 恰为中点、天空带亮度 19.0 远高于蓝调终态 7.8；成因是天顶色先转冷、暖色余韵在地平线窄带，属线性插值观感特性，列待标定不改代码
+- 抄写 shader 易丢括号（hash21 少一个 `)` 导致编译失败 + 满屏 useProgram warning）：用 Compare-Object diff 原版可快速定位
