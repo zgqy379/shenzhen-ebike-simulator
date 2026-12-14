@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 六模块骨架 · 样例配置集（非权威）",
+  "generatorNote": "样例，非权威配置。字段形状照 主目录 game/Assets/Config/Rules/weather_rule_effects.json 的真实 schema 写；本文件同时给 Tuning 的 linkedRule 提供可解析的引用目标。",
+  "id": "weather_rule_effects",
+  "title": "样例天气规则影响",
+  "description": "样例：天气对抓地与刹车的影响条目。",
+  "items": [
+    {
+      "id": "WT-003",
+      "scope": "M1",
+      "effect": "小雨：抓地力下降、刹车距离 ×1.2、行人撑伞占道",
+      "source": "样例：需求文档 4.3 天气表",
+      "origin": "requirement_anchor",
+      "linkedEvents": []
+    }
+  ],
+  "sources": ["样例：字段形状照主目录 game/Assets/Config/Rules/weather_rule_effects.json"]
+}

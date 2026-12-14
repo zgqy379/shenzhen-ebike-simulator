@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 六模块骨架 · 样例配置集（非权威）",
+  "generatorNote": "样例，非权威配置。字段形状照 主目录 game/Assets/Config/UI/hud.ride.json 的真实 schema 写，仅用于验证 JSON 加载与解析链路；真实配置到位后需要回归。",
+  "id": "sample_hud_ride",
+  "title": "样例骑行 HUD 描述",
+  "description": "样例：UI 的条目数组是 elements[]（HUD 元素）与 breakpoints[]（三档布局）。",
+  "breakpoints": [
+    {
+      "id": "small",
+      "label": "小屏（手机）",
+      "shortSideDp": "<480",
+      "minFontDp": 14,
+      "bodyFontDp": 14,
+      "touchTargetDp": 56,
+      "hud": "精简：只留速度、电量、时间"
+    },
+    {
+      "id": "medium",
+      "label": "中屏（折叠展开 / 小平板）",
+      "shortSideDp": "480-720",
+      "minFontDp": 16,
+      "bodyFontDp": 16,
+      "touchTargetDp": 56,
+      "hud": "可显示小地图与事件提示"
+    },
+    {
+      "id": "large",
+      "label": "大屏（平板 / PC）",
+      "shortSideDp": ">720",
+      "minFontDp": 18,
+      "bodyFontDp": 18,
+      "touchTargetDp": 48,
+      "hud": "完整 HUD；键盘提示面板；拍照入口"
+    }
+  ],
+  "elements": [
+    {
+      "id": "GaugeSpeed",
+      "label": "速度表",
+      "anchor": "bottom-left",
+      "tiers": ["small", "medium", "large"],
+      "state": {
+        "arcRangeKmh": [0, 40],
+        "normalColor": "teal",
+        "overspeedThresholdKmh": 25
+      },
+      "source": "样例"
+    },
+    {
+      "id": "BatteryArc",
+      "label": "电量弧",
+      "anchor": "bottom-left",
+      "tiers": ["small", "medium", "large"],
+      "state": {
+        "normal": "≥20 energy",
+        "danger": "≤8 快闪 0.6 s + 首次 Toast"
+      },
+      "source": "样例"
+    },
+    {
+      "id": "TimeChip",
+      "label": "时间 chip",
+      "anchor": "top-center",
+      "tiers": ["small", "medium", "large"],
+      "state": {
+        "shows": "游戏内时间（18:00 起）"
+      },
+      "source": "样例"
+    }
+  ],
+  "sources": ["样例：字段形状照主目录 game/Assets/Config/UI/hud.ride.json"]
+}

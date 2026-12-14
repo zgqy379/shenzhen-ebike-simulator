@@ -1,4 +1,5 @@
 using System;
+using SZDQ.Platform;
 using Unity.Profiling;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ public struct M1PerfSample
 ///     "Draw Calls Count" / "Triangles Count" 计数器（编辑器与 Development Build 可用）；
 ///   - FPS：本组件自己按帧计数在采样窗口内求平均，不依赖 Unity 的 fps 统计。
 /// </summary>
-public class M1PerfStats : MonoBehaviour
+public class M1PerfStats : MonoBehaviour, IPerformanceSource
 {
     /// <summary>采样间隔（秒）。</summary>
     public float intervalSeconds = 3f;
@@ -87,12 +88,29 @@ public class M1PerfStats : MonoBehaviour
 
     private void OnDestroy()
     {
+        PerformanceHub.Unregister(this);
         if (_recorderOk)
         {
             _drawCalls.Dispose();
             _triangles.Dispose();
             _recorderOk = false;
         }
+    }
+
+    /// <summary>
+    /// 平台性能采样接口的实现：把本组件的采样结果按平台无关的形式交出去。
+    /// 上层（HUD、采样脚本）只认 <see cref="IPerformanceSource"/>，
+    /// 换掉这个组件（换自研采样、换厂商 SDK）时上层不用改。
+    /// </summary>
+    public bool TryGetSnapshot(out PerformanceSnapshot snapshot)
+    {
+        snapshot = new PerformanceSnapshot();
+        if (!_running) return false;
+        snapshot.Fps = Latest.fps;
+        snapshot.FrameMs = Latest.frameMs;
+        snapshot.DrawCalls = Latest.drawCalls;
+        snapshot.Triangles = Latest.triangles;
+        return true;
     }
 
     /// <summary>开始采样（幂等）。</summary>
@@ -115,6 +133,9 @@ public class M1PerfStats : MonoBehaviour
 
         _frames = 0;
         _windowStart = Time.unscaledTime;
+
+        // 注册到平台性能注册表：上层从这里取数据，不直接依赖本组件。
+        PerformanceHub.Register(this);
     }
 
     /// <summary>停止采样。</summary>

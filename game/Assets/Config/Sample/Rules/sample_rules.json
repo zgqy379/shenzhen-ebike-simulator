@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 六模块骨架 · 样例配置集（非权威）",
+  "generatorNote": "样例，非权威配置。字段形状照 主目录 game/Assets/Config/Rules/*.json 的真实 schema 写，仅用于验证 JSON 加载与解析链路；真实配置到位后需要回归。",
+  "id": "sample_rules",
+  "title": "样例规则条目",
+  "description": "样例：限速规则（真实 schema 的 items[] 结构）。",
+  "items": [
+    {
+      "id": "SL-SAMPLE-001",
+      "scope": "M1",
+      "limitKmh": 25,
+      "appliesTo": "所有路段、所有车型、玩家载具",
+      "rule": "最高速度硬上限 25 km/h。",
+      "source": "样例：需求文档 5.3",
+      "isHardLimit": true,
+      "linkedEvents": []
+    },
+    {
+      "id": "SL-SAMPLE-002",
+      "scope": "M1",
+      "limitKmh": 15,
+      "appliesTo": "玩家载具（电量 < 15% 时）",
+      "rule": "电量低于 15% 进入省电模式，限速 15 km/h。",
+      "source": "样例：需求文档 4.2",
+      "isHardLimit": true,
+      "linkedEvents": ["SAMPLE-E01"]
+    }
+  ],
+  "sources": ["样例：字段形状照主目录 game/Assets/Config/Rules/*.json"]
+}

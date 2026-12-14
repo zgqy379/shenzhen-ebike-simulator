@@ -17,7 +17,7 @@ namespace SZDQ.Tests.EditMode
     public class DataFoundationTests
     {
         /// <summary>定位 game/ 目录：Unity 的当前工作目录就是工程根（game/）。</summary>
-        private static string GameDir
+        public static string GameDir
         {
             get
             {

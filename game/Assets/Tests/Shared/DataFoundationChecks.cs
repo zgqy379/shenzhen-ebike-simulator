@@ -108,6 +108,7 @@ namespace SZDQ.Tests.Shared
             CheckConfig(report, gameDir);
             CheckRouteEquivalence(report, gameDir);
             CheckBuildingsAndProbes(report, gameDir);
+            CheckGameConfig(report, gameDir);
             CheckSave(report);
             return report;
         }
@@ -513,6 +514,300 @@ namespace SZDQ.Tests.Shared
                 r.ExpectEq("Route/探针 盒 X", plan.Probes[0].SX, 28.0);
                 r.ExpectEq("Route/探针 盒 Y", plan.Probes[0].SY, 10.0);
                 r.ExpectEq("Route/探针 盒 Z", plan.Probes[0].SZ, 50.0);
+            }
+        }
+
+        // ==================================================================
+        // Game：五类 JSON 配置的加载与容错
+        // ==================================================================
+
+        /// <summary>
+        /// 配置加载的四个场景：合法 / 缺字段 / schema 版本不符 / 非法 JSON。
+        /// 断言写在这里，命令行自检与 EditMode 单测共用同一套口径。
+        /// </summary>
+        public static void CheckGameConfig(CheckReport r, string gameDir)
+        {
+            CheckConfigValid(r);
+            CheckConfigMissingField(r);
+            CheckConfigSchemaVersionMismatch(r);
+            CheckConfigInvalidJson(r);
+            CheckConfigDanglingLink(r);
+            CheckConfigSampleSet(r, gameDir);
+        }
+
+        /// <summary>合法配置：五类都能读到值，且没有错误。</summary>
+        public static void CheckConfigValid(CheckReport r)
+        {
+            string dir = NewCategoryDir("szdq-cfg-valid");
+            try
+            {
+                WriteFile(dir, "Events/F01.json",
+                    "{\"schemaVersion\":1,\"id\":\"F01\",\"name\":\"样例事件\",\"sources\":[]}");
+                WriteFile(dir, "Rules/speed_limits.json",
+                    "{\"schemaVersion\":1,\"id\":\"speed_limits\",\"title\":\"限速规则\",\"items\":[{\"id\":\"SL-001\",\"limitKmh\":25,\"source\":\"样例\"}]}");
+                WriteFile(dir, "Tuning/vehicle.json",
+                    "{\"schemaVersion\":1,\"id\":\"vehicle\",\"title\":\"车辆参数\",\"items\":["
+                    + "{\"key\":\"playerVehicleId\",\"label\":\"玩家默认车型\",\"value\":\"ebike_standard_400w\",\"origin\":\"requirement_anchor\"},"
+                    + "{\"key\":\"standardEbikeMaxSpeedKmh\",\"label\":\"最高速度\",\"value\":25,\"unit\":\"km/h\",\"origin\":\"requirement_anchor\"}]}");
+                WriteFile(dir, "AI/agent_params.json",
+                    "{\"schemaVersion\":1,\"id\":\"agent_params\",\"title\":\"Agent 参数\",\"types\":[{\"id\":\"courier\",\"label\":\"外卖骑手\"}]}");
+                WriteFile(dir, "UI/hud.ride.json",
+                    "{\"schemaVersion\":1,\"id\":\"hud.ride\",\"title\":\"HUD\",\"elements\":[{\"id\":\"GaugeSpeed\"},{\"id\":\"BatteryArc\"}]}");
+
+                ConfigCatalog catalog = ConfigLoader.Load(dir);
+                r.Expect("Config/合法配置 无错误", !catalog.HasErrors, ErrorsText(catalog));
+                r.ExpectEq("Config/合法配置 五类文档都载入", catalog.Documents.Count, 5);
+
+                ConfigEntry entry;
+                r.Expect("Config/合法配置 事件条目可取",
+                    catalog.TryGetEntry(ConfigCategory.Events, "F01", out entry), "取不到 F01");
+                r.Expect("Config/合法配置 规则条目可取",
+                    catalog.TryGetEntry(ConfigCategory.Rules, "SL-001", out entry), "取不到 SL-001");
+                r.Expect("Config/合法配置 Agent 类型可取",
+                    catalog.TryGetEntry(ConfigCategory.AI, "courier", out entry), "取不到 courier");
+                r.Expect("Config/合法配置 HUD 元素可取",
+                    catalog.TryGetEntry(ConfigCategory.UI, "GaugeSpeed", out entry), "取不到 GaugeSpeed");
+
+                double speed;
+                r.Expect("Config/合法配置 数值条目可读",
+                    catalog.TryGetNumber(ConfigCategory.Tuning, "standardEbikeMaxSpeedKmh", out speed) && speed == 25.0,
+                    "读不到 25");
+                string vehicleId;
+                r.Expect("Config/合法配置 文本条目可读",
+                    catalog.TryGetText(ConfigCategory.Tuning, "playerVehicleId", out vehicleId)
+                    && vehicleId == "ebike_standard_400w",
+                    "读不到 ebike_standard_400w");
+            }
+            finally
+            {
+                DeleteTempDir(dir);
+            }
+        }
+
+        /// <summary>缺必填字段：记错 + 跳过坏条目/坏文件，其它文件照常加载。</summary>
+        public static void CheckConfigMissingField(CheckReport r)
+        {
+            string dir = NewCategoryDir("szdq-cfg-missing");
+            try
+            {
+                // Rules：一条正常条目 + 一条没有 id/key 的条目。
+                WriteFile(dir, "Rules/speed_limits.json",
+                    "{\"schemaVersion\":1,\"id\":\"speed_limits\",\"title\":\"限速规则\",\"items\":["
+                    + "{\"id\":\"SL-001\",\"limitKmh\":25},"
+                    + "{\"limitKmh\":15}]}");
+                // Events：文件级缺 id（文档 id 是必填）。
+                WriteFile(dir, "Events/F01.json",
+                    "{\"schemaVersion\":1,\"name\":\"缺 id 的事件\"}");
+                // Tuning：完好，用来验证「一处坏不拖累其它类别」。
+                WriteFile(dir, "Tuning/vehicle.json",
+                    "{\"schemaVersion\":1,\"id\":\"vehicle\",\"title\":\"车辆参数\",\"items\":["
+                    + "{\"key\":\"standardEbikeMaxSpeedKmh\",\"value\":25}]}");
+
+                ConfigCatalog catalog = ConfigLoader.Load(dir);
+                r.Expect("Config/缺字段 有错误记录", catalog.HasErrors, "应记录错误");
+                r.Expect("Config/缺字段 错误提到缺 id 或 key",
+                    Contains(catalog.Errors, "缺 id 或 key"), ErrorsText(catalog));
+
+                ConfigEntry entry;
+                r.Expect("Config/缺字段 正常条目仍然载入",
+                    catalog.TryGetEntry(ConfigCategory.Rules, "SL-001", out entry), "SL-001 丢了");
+                r.ExpectEq("Config/缺字段 坏条目被跳过", catalog.EntriesOf(ConfigCategory.Rules).Count, 2);
+                r.Expect("Config/缺字段 缺 id 的文件被跳过",
+                    !catalog.TryGetEntry(ConfigCategory.Events, "F01", out entry), "缺 id 的文件不该被载入");
+
+                double speed;
+                r.Expect("Config/缺字段 其它类别不受影响",
+                    catalog.TryGetNumber(ConfigCategory.Tuning, "standardEbikeMaxSpeedKmh", out speed) && speed == 25.0,
+                    "Tuning 的值读不到");
+            }
+            finally
+            {
+                DeleteTempDir(dir);
+            }
+        }
+
+        /// <summary>schema 版本不符：整个文件跳过并记错，其它文件照常。</summary>
+        public static void CheckConfigSchemaVersionMismatch(CheckReport r)
+        {
+            string dir = NewCategoryDir("szdq-cfg-version");
+            try
+            {
+                WriteFile(dir, "Rules/speed_limits.json",
+                    "{\"schemaVersion\":99,\"id\":\"speed_limits\",\"items\":[{\"id\":\"SL-001\"}]}");
+                WriteFile(dir, "Tuning/vehicle.json",
+                    "{\"schemaVersion\":1,\"id\":\"vehicle\",\"items\":[{\"key\":\"standardEbikeMaxSpeedKmh\",\"value\":25}]}");
+
+                ConfigCatalog catalog = ConfigLoader.Load(dir);
+                r.Expect("Config/版本不符 有错误记录", catalog.HasErrors, "应记录错误");
+                r.Expect("Config/版本不符 错误提到 schema 版本",
+                    Contains(catalog.Errors, "schema 版本不符"), ErrorsText(catalog));
+                r.ExpectEq("Config/版本不符 该文件被跳过", catalog.EntriesOf(ConfigCategory.Rules).Count, 0);
+
+                double speed;
+                r.Expect("Config/版本不符 其它类别不受影响",
+                    catalog.TryGetNumber(ConfigCategory.Tuning, "standardEbikeMaxSpeedKmh", out speed) && speed == 25.0,
+                    "Tuning 的值读不到");
+            }
+            finally
+            {
+                DeleteTempDir(dir);
+            }
+        }
+
+        /// <summary>非法 JSON：记错 + 跳过该文件，不抛异常。</summary>
+        public static void CheckConfigInvalidJson(CheckReport r)
+        {
+            string dir = NewCategoryDir("szdq-cfg-broken");
+            try
+            {
+                WriteFile(dir, "Rules/speed_limits.json", "{ \"items\": ");
+                WriteFile(dir, "Tuning/vehicle.json",
+                    "{\"schemaVersion\":1,\"id\":\"vehicle\",\"items\":[{\"key\":\"standardEbikeMaxSpeedKmh\",\"value\":25}]}");
+
+                ConfigCatalog catalog = null;
+                bool threw = false;
+                try
+                {
+                    catalog = ConfigLoader.Load(dir);
+                }
+                catch (Exception)
+                {
+                    threw = true;
+                }
+                r.Expect("Config/非法JSON 不抛异常", !threw, "加载器抛异常了");
+                if (catalog == null) return;
+
+                r.Expect("Config/非法JSON 有错误记录", catalog.HasErrors, "应记录错误");
+                r.Expect("Config/非法JSON 错误提到解析失败",
+                    Contains(catalog.Errors, "JSON 解析失败"), ErrorsText(catalog));
+                r.ExpectEq("Config/非法JSON 该文件被跳过", catalog.EntriesOf(ConfigCategory.Rules).Count, 0);
+
+                double speed;
+                r.Expect("Config/非法JSON 其它类别不受影响",
+                    catalog.TryGetNumber(ConfigCategory.Tuning, "standardEbikeMaxSpeedKmh", out speed) && speed == 25.0,
+                    "Tuning 的值读不到");
+            }
+            finally
+            {
+                DeleteTempDir(dir);
+            }
+        }
+
+        /// <summary>跨文件引用悬空：条目保留、标记未解析、记一条错。</summary>
+        public static void CheckConfigDanglingLink(CheckReport r)
+        {
+            string dir = NewCategoryDir("szdq-cfg-link");
+            try
+            {
+                WriteFile(dir, "Tuning/weather.json",
+                    "{\"schemaVersion\":1,\"id\":\"weather\",\"items\":["
+                    + "{\"key\":\"heavyRainBrakeDistanceMultiplier\",\"value\":1.4,\"linkedRule\":\"missing_rules.json#WT-003\"}]}");
+
+                ConfigCatalog catalog = ConfigLoader.Load(dir);
+                r.Expect("Config/悬空引用 有错误记录", catalog.HasErrors, "应记录错误");
+                r.Expect("Config/悬空引用 错误提到跨文件引用",
+                    Contains(catalog.Errors, "跨文件引用"), ErrorsText(catalog));
+
+                ConfigEntry entry;
+                bool found = catalog.TryGetEntry(ConfigCategory.Tuning, "heavyRainBrakeDistanceMultiplier", out entry);
+                r.Expect("Config/悬空引用 条目仍然保留", found, "条目不该被丢掉");
+                if (found)
+                {
+                    r.Expect("Config/悬空引用 标记为未解析", !entry.LinkedRefResolved, "LinkedRefResolved 应为 false");
+                }
+            }
+            finally
+            {
+                DeleteTempDir(dir);
+            }
+        }
+
+        /// <summary>工作树自带的样例配置集能完整加载（验证消费链路的真实入口）。</summary>
+        public static void CheckConfigSampleSet(CheckReport r, string gameDir)
+        {
+            string configRoot = Path.Combine(gameDir, "Assets", "Config");
+            string sampleRoot = Path.Combine(configRoot, "Sample");
+            if (!Directory.Exists(sampleRoot))
+            {
+                r.Fail("Config/样例集 目录不存在", sampleRoot);
+                return;
+            }
+
+            ConfigCatalog catalog = ConfigLoader.Load(configRoot, "Sample");
+            r.Expect("Config/样例集 加载无错误", !catalog.HasErrors, ErrorsText(catalog));
+            r.ExpectEq("Config/样例集 五类六份文档", catalog.Documents.Count, 6);
+
+            ConfigEntry entry;
+            r.Expect("Config/样例集 事件条目可取",
+                catalog.TryGetEntry(ConfigCategory.Events, "SAMPLE-E01", out entry), "取不到 SAMPLE-E01");
+            r.Expect("Config/样例集 规则条目可取",
+                catalog.TryGetEntry(ConfigCategory.Rules, "SL-SAMPLE-001", out entry), "取不到 SL-SAMPLE-001");
+            r.Expect("Config/样例集 Agent 类型可取",
+                catalog.TryGetEntry(ConfigCategory.AI, "courier", out entry), "取不到 courier");
+            r.Expect("Config/样例集 HUD 元素可取",
+                catalog.TryGetEntry(ConfigCategory.UI, "GaugeSpeed", out entry), "取不到 GaugeSpeed");
+
+            double speed;
+            r.Expect("Config/样例集 数值条目可读",
+                catalog.TryGetNumber(ConfigCategory.Tuning, "standardEbikeMaxSpeedKmh", out speed) && speed == 25.0,
+                "读不到 25");
+
+            // 样例集里的跨文件引用必须能解析（Tuning → Rules 的 WT-003）。
+            bool linkFound = false;
+            bool linkResolved = false;
+            IReadOnlyList<ConfigEntry> entries = catalog.Entries;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i].Id != "heavyRainBrakeDistanceMultiplier") continue;
+                linkFound = true;
+                linkResolved = entries[i].LinkedRefResolved;
+            }
+            r.Expect("Config/样例集 跨文件引用条目存在", linkFound, "没找到 heavyRainBrakeDistanceMultiplier");
+            r.Expect("Config/样例集 跨文件引用能解析", linkResolved, "linkedRule 没有解析成功");
+        }
+
+        /// <summary>问题清单拼成一段文本。</summary>
+        private static string ErrorsText(ConfigCatalog catalog)
+        {
+            if (catalog == null) return "";
+            List<string> list = new List<string>(catalog.Errors);
+            return string.Join("；", list.ToArray());
+        }
+
+        /// <summary>建一个带五个类别子目录的临时配置根目录。</summary>
+        private static string NewCategoryDir(string prefix)
+        {
+            string root = Path.Combine(Path.GetTempPath(), prefix + "-" + Guid.NewGuid().ToString("N"));
+            for (int i = 0; i < ConfigLoader.CategoryNames.Length; i++)
+            {
+                Directory.CreateDirectory(Path.Combine(root, ConfigLoader.CategoryNames[i]));
+            }
+            return root;
+        }
+
+        private static bool Contains(IReadOnlyList<string> list, string text)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null && list[i].Contains(text)) return true;
+            }
+            return false;
+        }
+
+        private static void WriteFile(string dir, string name, string content)
+        {
+            File.WriteAllText(Path.Combine(dir, name), content);
+        }
+
+        private static void DeleteTempDir(string dir)
+        {
+            try
+            {
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
+            catch (Exception)
+            {
+                // 临时目录删不掉不影响结论。
             }
         }
 

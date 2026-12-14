@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 六模块骨架 · 样例配置集（非权威）",
+  "generatorNote": "样例，非权威配置。字段形状照 主目录 game/Assets/Config/AI/*.json 的真实 schema 写，仅用于验证 JSON 加载与解析链路；真实配置到位后需要回归。",
+  "id": "sample_agent_params",
+  "title": "样例 Agent 参数",
+  "description": "样例：AI 的条目数组是 types[]，条目 id 是 Agent 类型名；行为参数以子对象给出。",
+  "types": [
+    {
+      "id": "courier",
+      "label": "外卖骑手",
+      "onScreenCap": {
+        "high": 40,
+        "mid": 25,
+        "low": 15,
+        "origin": "m1_derived",
+        "source": "样例"
+      },
+      "cruiseSpeedKmh": {
+        "min": 25,
+        "max": 45,
+        "origin": "requirement_anchor",
+        "source": "样例"
+      },
+      "followDistanceM": {
+        "value": 2.5,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "引擎侧跟车距离实测",
+        "source": "样例"
+      }
+    },
+    {
+      "id": "ebike",
+      "label": "普通电动车",
+      "onScreenCap": {
+        "high": 20,
+        "mid": 12,
+        "low": 8,
+        "origin": "m1_derived",
+        "source": "样例"
+      },
+      "cruiseSpeedKmh": {
+        "min": 15,
+        "max": 25,
+        "origin": "requirement_anchor",
+        "source": "样例"
+      }
+    }
+  ],
+  "sharedBehaviors": [],
+  "sources": ["样例：字段形状照主目录 game/Assets/Config/AI/agent_params.json"]
+}
