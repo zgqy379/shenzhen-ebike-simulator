@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "agent_params",
+  "title": "四类 Agent 行为参数",
+  "description": "四类 Agent（需求 8.1 的 M1 范围：外卖骑手、普通电动车、机动车、行人）的行为参数入口。数值分需求锚点与待实测假设值两类；待实测值集中在各类型的 assumptions 段。",
+  "types": [
+    {
+      "id": "courier",
+      "label": "外卖骑手",
+      "onScreenCap": {
+        "high": 40,
+        "mid": 25,
+        "low": 15,
+        "origin": "m1_derived",
+        "source": "规划/M1-内容型垂直切片-设计方案.md §2.3；受 W5 影响"
+      },
+      "segmentDensity": {
+        "min": 15,
+        "max": 40,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "cruiseSpeedKmh": {
+        "min": 25,
+        "max": 45,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "followDistanceM": {
+        "value": 2.5,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "引擎侧跟车距离实测",
+        "source": "需求文档 8.2"
+      },
+      "laneChangeWillingness": {
+        "value": 0.8,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "路口 60 秒行为序列里变道频次统计",
+        "source": "需求文档 8.1（抢道、逆行、穿插、频繁变道）"
+      },
+      "intersectionBehavior": {
+        "red": "排队于停止线后",
+        "green": "依次起步，抢跑偏移 0.3–0.8 s",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.2"
+      },
+      "eventResponse": {
+        "playerViolating": "鸣笛 / 教育（语音碎片）",
+        "riskPreferenceThreshold": 0.7,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.2 抢行与穿插、避让与反应"
+      },
+      "special": [
+        "逆行 / 抢道 / 穿插（高风险偏好）",
+        "违规同样被无人机喊话与铁骑拦停（无骑手特权）",
+        "正面时刻：歇脚吃饭、换电"
+      ]
+    },
+    {
+      "id": "ebike",
+      "label": "普通电动车",
+      "onScreenCap": {
+        "high": 80,
+        "mid": 50,
+        "low": 30,
+        "origin": "m1_derived",
+        "source": "规划/M1-内容型垂直切片-设计方案.md §2.3；受 W5 影响"
+      },
+      "segmentDensity": {
+        "min": 30,
+        "max": 80,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "cruiseSpeedKmh": {
+        "min": 15,
+        "max": 25,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "followDistanceM": {
+        "value": 3.5,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "引擎侧跟车距离实测",
+        "source": "需求文档 8.2"
+      },
+      "laneChangeWillingness": {
+        "value": 0.3,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "超车横向偏移统计",
+        "source": "需求文档 8.2 超车"
+      },
+      "intersectionBehavior": {
+        "red": "成群等红灯",
+        "green": "依次起步，抢跑偏移 0.3–0.8 s",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1 / 8.2"
+      },
+      "eventResponse": {
+        "playerViolating": "偶有鸣笛或教育",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.2 避让与反应"
+      },
+      "special": [
+        "守规矩为主，偶有逆行、抢行",
+        "超车时横向偏移"
+      ]
+    },
+    {
+      "id": "car",
+      "label": "机动车",
+      "onScreenCap": {
+        "high": 60,
+        "mid": 40,
+        "low": 20,
+        "origin": "m1_derived",
+        "source": "规划/M1-内容型垂直切片-设计方案.md §2.3；受 W5 影响"
+      },
+      "segmentDensity": {
+        "min": 20,
+        "max": 60,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "cruiseSpeedKmh": {
+        "min": 30,
+        "max": 60,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "followDistanceM": {
+        "value": 6.0,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "引擎侧跟车距离实测",
+        "source": "需求文档 8.2"
+      },
+      "laneChangeWillingness": {
+        "value": 0.5,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "变道频次统计",
+        "source": "需求文档 8.1"
+      },
+      "intersectionBehavior": {
+        "red": "排队",
+        "green": "依次通过",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.2"
+      },
+      "eventResponse": {
+        "playerViolating": "鸣笛 / 闪灯（暴雨时开双闪慢行）",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.2 / 8.4"
+      },
+      "special": [
+        "违停占道",
+        "临停开门（概率与玩家横向距离相关）",
+        "公交进站"
+      ]
+    },
+    {
+      "id": "pedestrian",
+      "label": "行人",
+      "onScreenCap": {
+        "high": 120,
+        "mid": 70,
+        "low": 40,
+        "origin": "m1_derived",
+        "source": "规划/M1-内容型垂直切片-设计方案.md §2.3；受 W5 影响"
+      },
+      "segmentDensity": {
+        "min": 40,
+        "max": 120,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "cruiseSpeedMps": {
+        "min": 1.2,
+        "max": 1.5,
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "followDistanceM": {
+        "value": 1.0,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "行人间距观感实测",
+        "source": "需求文档 8.1"
+      },
+      "laneChangeWillingness": {
+        "value": 0.1,
+        "origin": "pending_engine_calibration",
+        "pendingMeasurement": "横穿频次统计",
+        "source": "需求文档 8.1"
+      },
+      "intersectionBehavior": {
+        "red": "路口等灯",
+        "green": "偶尔横穿",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.1"
+      },
+      "eventResponse": {
+        "playerViolating": "避让",
+        "origin": "requirement_anchor",
+        "source": "需求文档 8.2 避让与反应"
+      },
+      "special": [
+        "雨天撑伞占道",
+        "鬼探头 0.4–0.8 s 预兆"
+      ]
+    }
+  ],
+  "sharedBehaviors": [
+    {
+      "id": "SH-001",
+      "name": "抢跑偏移",
+      "value": {
+        "min": 0.3,
+        "max": 0.8,
+        "unit": "s"
+      },
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.2 跟车与排队"
+    },
+    {
+      "id": "SH-002",
+      "name": "鬼探头预兆",
+      "value": {
+        "min": 0.4,
+        "max": 0.8,
+        "unit": "s"
+      },
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.2 鬼探头"
+    },
+    {
+      "id": "SH-003",
+      "name": "风险偏好阈值（安全距离不足仍会切入）",
+      "value": 0.7,
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.2 抢行与穿插"
+    },
+    {
+      "id": "SH-004",
+      "name": "被玩家鸣笛时让行概率",
+      "value": 0.4,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "让行比例实测",
+      "source": "需求文档 8.2 避让与反应（有概率让行，未给数值）"
+    },
+    {
+      "id": "SH-005",
+      "name": "逆行概率（按路段类型）",
+      "value": {
+        "三分离": 0.02,
+        "主干道": 0.08,
+        "老城区辅道": 0.15
+      },
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "逆行占比统计实测",
+      "source": "需求文档 8.2 逆行（三分离路段低，老城区辅道高）"
+    }
+  ],
+  "pendingDecisions": [
+    "W5（Agent 数量级 8.1 vs 同屏预算 11.6 的口径差）"
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 8.1 Agent 类型与核心参数",
+    "深圳电鸡模拟器-需求文档.md 8.2 行为规则",
+    "深圳电鸡模拟器-需求文档.md 8.3 外卖骑手 AI 特写",
+    "深圳电鸡模拟器-需求文档.md 8.4 调度与生成",
+    "深圳电鸡模拟器-需求文档.md 8.5 性能预算（AI 部分）",
+    "规划/M1-内容型垂直切片-设计方案.md §3.4 数据驱动行为树、§2.3 Agent 与生态",
+    "规划/M1-内容型垂直切片-设计方案.md §2.3 Agent 与生态",
+    "规划/M1-内容型垂直切片-设计方案.md §7 W5 / W8"
+  ]
+}

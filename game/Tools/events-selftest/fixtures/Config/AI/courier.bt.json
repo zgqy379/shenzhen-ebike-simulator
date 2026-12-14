@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "courier",
+  "title": "外卖骑手行为树",
+  "nodeTypes": [
+    "Sequence",
+    "Selector",
+    "Parallel",
+    "Inverter",
+    "Repeat",
+    "Cooldown",
+    "Condition",
+    "Action",
+    "Wait"
+  ],
+  "nodeTypeNote": "节点集沿技术架构 6.3 / 方案 §3.4：装饰器 Inverter / Repeat / Cooldown，叶节点 Condition / Action / Wait。",
+  "blackboard": [
+    "desiredSpeed",
+    "riskPreference",
+    "orderCountdown",
+    "hasFood",
+    "routePreference",
+    "vehicleType",
+    "laneOffset",
+    "signalState",
+    "startOffsetSeconds",
+    "obstacleAhead",
+    "playerViolating",
+    "restTimer"
+  ],
+  "parameters": {
+    "desiredSpeedRangeKmh": {
+      "min": 25,
+      "max": 45,
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.1（外卖骑手 25–45 km/h，部分为改装车）"
+    },
+    "orderCountdownTimeoutSeconds": {
+      "value": 300,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧按「超时前风险偏好抬升曲线」实测调参",
+      "source": "需求文档 8.3 派单倒计时（需求未给秒数）"
+    },
+    "riskPreference": {
+      "value": 0.85,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "风险偏好 > 0.7 的 Agent 在安全距离不足时仍会切入（需求 8.2）；骑手档位值待实测标定",
+      "source": "需求文档 8.2 抢行与穿插"
+    },
+    "cutQueueThresholdSeconds": {
+      "value": 8,
+      "origin": "m1_derived",
+      "source": "规划/M1-内容型垂直切片-设计方案.md §3.4 示例树（orderCountdown < 8）"
+    },
+    "followDistanceM": {
+      "value": 2.5,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧跟车距离实测（骑手取更近）",
+      "source": "需求文档 8.2 跟车与排队（需求未给米数）"
+    },
+    "vehicleTypeWeights": {
+      "compliant": 0.7,
+      "modified": 0.3,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "路口 60 秒统计里合规 / 改装配比实测",
+      "source": "需求文档 8.3 车辆类型"
+    }
+  },
+  "root": {
+    "type": "Selector",
+    "children": [
+      {
+        "type": "Sequence",
+        "children": [
+          {
+            "type": "Condition",
+            "key": "orderCountdown",
+            "op": "<",
+            "value": 8
+          },
+          {
+            "type": "Action",
+            "key": "CutQueue"
+          }
+        ]
+      },
+      {
+        "type": "Selector",
+        "children": [
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "signalState",
+                "op": "==",
+                "value": "red"
+              },
+              {
+                "type": "Action",
+                "key": "QueueAtStopLine"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "signalState",
+                "op": "==",
+                "value": "green"
+              },
+              {
+                "type": "Condition",
+                "key": "startOffsetSeconds",
+                "op": ">=",
+                "value": 0.3
+              },
+              {
+                "type": "Condition",
+                "key": "startOffsetSeconds",
+                "op": "<=",
+                "value": 0.8
+              },
+              {
+                "type": "Action",
+                "key": "SprintStart"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "obstacleAhead",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "type": "Action",
+                "key": "FollowWithSafeDistance"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "playerViolating",
+                "op": "==",
+                "value": true
+              },
+              {
+                "type": "Action",
+                "key": "HonkAndEducate"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "hasFood",
+                "op": "==",
+                "value": false
+              },
+              {
+                "type": "Action",
+                "key": "RestAndEat"
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "key": "CruiseAlongSpline"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "呈现原则（需求 8.3）全部保留：①给原因 ②给视角 ③不贴标签 ④后果真实（骑手违规同样被无人机喊话、被铁骑拦停，不做骑手特权）⑤有正面时刻（歇脚吃饭、换电）。",
+    "四参数（派单倒计时 / 餐箱状态 / 路线偏好 / 车辆类型）落在 blackboard，不落在行为树结构里。"
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 8.1 Agent 类型与核心参数",
+    "深圳电鸡模拟器-需求文档.md 8.2 行为规则",
+    "深圳电鸡模拟器-需求文档.md 8.3 外卖骑手 AI 特写",
+    "深圳电鸡模拟器-需求文档.md 8.4 调度与生成",
+    "深圳电鸡模拟器-需求文档.md 8.5 性能预算（AI 部分）",
+    "规划/M1-内容型垂直切片-设计方案.md §3.4 数据驱动行为树、§2.3 Agent 与生态",
+    "需求文档 8.3 四参数驱动模型与呈现原则 5 条"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "weather",
+  "title": "天气调参",
+  "description": "刹车距离倍数是需求锚点；雨量 / 湿度 / 雾远端 / 灯光 / 环境光是画面参数，需求文档未给数值，全部标为待引擎实测的假设值（初值取自 web/src/params.js 的实验台预设，仅作起点）。",
+  "items": [
+    {
+      "key": "clear.brakeDistanceMultiplier",
+      "label": "晴 刹车距离倍数",
+      "value": 1.0,
+      "unit": "×",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 天气表（晴：基准状态）",
+      "docToken": "晴 | 基准状态"
+    },
+    {
+      "key": "light_rain.brakeDistanceMultiplier",
+      "label": "小雨 刹车距离倍数",
+      "value": 1.2,
+      "unit": "×",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 天气表",
+      "docPattern": "小雨 \\| 抓地力下降、刹车距离 ×1\\.2、行人撑伞占道",
+      "linkedRule": "weather_rule_effects.json#WT-003"
+    },
+    {
+      "key": "heavy_rain.brakeDistanceMultiplier",
+      "label": "暴雨 刹车距离倍数",
+      "value": 1.4,
+      "unit": "×",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 天气表",
+      "docPattern": "暴雨 \\| 刹车距离 ×1\\.4、视线受限、积水路段、行人涌入地铁口、骑行需穿雨衣（视野再降）",
+      "linkedRule": "weather_rule_effects.json#WT-004"
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 4.3 天气表",
+    "深圳电鸡模拟器-需求文档.md 9.4 天气视觉",
+    "深圳电鸡模拟器-需求文档.md 7.4 W01",
+    "web/src/params.js WEATHER_PRESETS",
+    "规划/M1-内容型垂直切片-设计方案.md §2.4 天气与光照"
+  ],
+  "assumptions": [
+    {
+      "key": "clear.rainAmount",
+      "label": "晴 雨量",
+      "value": 0.0,
+      "unit": "强度",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎内实测粒子密度与屏幕观感",
+      "source": "web/src/params.js WEATHER_PRESETS.clear"
+    },
+    {
+      "key": "clear.wetness",
+      "label": "晴 路面湿度",
+      "value": 0.15,
+      "unit": "湿度",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎内湿区材质对比度实测",
+      "source": "web/src/params.js WEATHER_PRESETS.clear"
+    },
+    {
+      "key": "clear.fogFarM",
+      "label": "晴 能见度（雾远端）",
+      "value": 190,
+      "unit": "m",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "三态截图与盲判后回写",
+      "source": "web/src/params.js WEATHER_PRESETS.clear"
+    },
+    {
+      "key": "heavy_rain.rainAmount",
+      "label": "暴雨 雨量",
+      "value": 1.0,
+      "unit": "强度",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎内雨幕密度实测 + 性能采样",
+      "source": "web/src/params.js WEATHER_PRESETS.storm"
+    },
+    {
+      "key": "heavy_rain.wetness",
+      "label": "暴雨 路面湿度",
+      "value": 1.0,
+      "unit": "湿度",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "湿滑材质派生后实测",
+      "source": "web/src/params.js WEATHER_PRESETS.storm"
+    },
+    {
+      "key": "heavy_rain.fogFarM",
+      "label": "暴雨 能见度（雾远端）",
+      "value": 75,
+      "unit": "m",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "暴雨录屏中能见度实测",
+      "source": "web/src/params.js WEATHER_PRESETS.storm"
+    },
+    {
+      "key": "heavy_rain.lampBoost",
+      "label": "暴雨 路灯/店招亮度系数",
+      "value": 1.7,
+      "unit": "×",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "烘焙光照图定稿后回写",
+      "source": "web/src/params.js WEATHER_PRESETS.storm"
+    },
+    {
+      "key": "heavy_rain.ambientBoost",
+      "label": "暴雨 环境光/太阳光系数",
+      "value": 0.5,
+      "unit": "×",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "三态亮度统计后回写",
+      "source": "web/src/params.js WEATHER_PRESETS.storm"
+    }
+  ],
+  "m1Presets": [
+    "clear",
+    "heavy_rain"
+  ],
+  "m1PresetNote": "M1 只做晴 + 暴雨两套天气预设（需求 13.3 天气行）；阴 / 小雨 / 台风前 / 回南天归 M2。"
+}

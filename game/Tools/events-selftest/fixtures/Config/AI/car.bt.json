@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "car",
+  "title": "机动车行为树",
+  "nodeTypes": [
+    "Sequence",
+    "Selector",
+    "Parallel",
+    "Inverter",
+    "Repeat",
+    "Cooldown",
+    "Condition",
+    "Action",
+    "Wait"
+  ],
+  "nodeTypeNote": "节点集沿技术架构 6.3 / 方案 §3.4：装饰器 Inverter / Repeat / Cooldown，叶节点 Condition / Action / Wait。",
+  "blackboard": [
+    "desiredSpeed",
+    "laneIndex",
+    "obstacleAhead",
+    "playerLateralDistance",
+    "signalState",
+    "isBus",
+    "busStopAhead",
+    "parkingTimer",
+    "doorOpenChance",
+    "playerViolating"
+  ],
+  "parameters": {
+    "desiredSpeedRangeKmh": {
+      "min": 30,
+      "max": 60,
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.1（机动车 30–60 km/h）"
+    },
+    "followDistanceM": {
+      "value": 6.0,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧跟车距离实测",
+      "source": "需求文档 8.2 跟车与排队（需求未给米数）"
+    },
+    "laneChangeCooldownSeconds": {
+      "value": 3.0,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "变道频率统计实测",
+      "source": "需求文档 8.1 机动车行为特征（跟车、变道、违停、开门）"
+    },
+    "doorOpenLateralTriggerM": {
+      "value": 1.5,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "开门概率函数：与玩家横向距离的关系实测",
+      "source": "需求文档 8.2 临停与开门"
+    },
+    "illegalParkingChance": {
+      "value": 0.2,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "违停车辆占位统计实测",
+      "source": "需求文档 6.2 S3（机动车违停堵死非机动车道）"
+    }
+  },
+  "root": {
+    "type": "Selector",
+    "children": [
+      {
+        "type": "Selector",
+        "children": [
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "isBus",
+                "op": "==",
+                "value": true
+              },
+              {
+                "type": "Condition",
+                "key": "busStopAhead",
+                "op": "==",
+                "value": true
+              },
+              {
+                "type": "Action",
+                "key": "PullIntoBusStop"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "obstacleAhead",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "type": "Action",
+                "key": "FollowWithSafeDistance"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "parkingTimer",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "type": "Action",
+                "key": "StopAndMaybeOpenDoor"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "playerLateralDistance",
+                "op": "<",
+                "value": 1.5
+              },
+              {
+                "type": "Action",
+                "key": "MaybeOpenDoor"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "playerViolating",
+                "op": "==",
+                "value": true
+              },
+              {
+                "type": "Action",
+                "key": "HonkAndEducate"
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "key": "CruiseAlongSpline"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "跟车、变道、违停、开门；公交进站；开门概率与玩家横向距离相关（需求 8.1 / 8.2）。",
+    "M1 段内违停位 3 处（子段 620–800 m），与 Events/T04.json 联动。"
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 8.1 Agent 类型与核心参数",
+    "深圳电鸡模拟器-需求文档.md 8.2 行为规则",
+    "深圳电鸡模拟器-需求文档.md 8.3 外卖骑手 AI 特写",
+    "深圳电鸡模拟器-需求文档.md 8.4 调度与生成",
+    "深圳电鸡模拟器-需求文档.md 8.5 性能预算（AI 部分）",
+    "规划/M1-内容型垂直切片-设计方案.md §3.4 数据驱动行为树、§2.3 Agent 与生态",
+    "需求文档 8.1 机动车行",
+    "需求文档 8.2 临停与开门",
+    "规划/M1-内容型垂直切片-设计方案.md §2.1 子段④"
+  ]
+}

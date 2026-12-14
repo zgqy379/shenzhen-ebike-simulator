@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "subtitles",
+  "title": "字幕样式与语音开关",
+  "description": "字幕为硬门槛：所有语音必配字幕且可单独关闭。位置底部居中（事件提示下方），不遮挡关键视野。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.6 UI 自适应规则",
+    "深圳电鸡模拟器-需求文档.md 5.1 输入抽象",
+    "深圳电鸡模拟器-需求文档.md 5.2 镜头",
+    "深圳电鸡模拟器-需求文档.md 5.5 输入设备自适应",
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（语音层字幕必配、可关）",
+    "美术方向/HUD设计-v0.2.md §1–§4",
+    "规划/M1-内容型垂直切片-设计方案.md §2.5、§3.5"
+  ],
+  "hardRequirements": [
+    "所有语音有字幕且可关闭（硬门槛）",
+    "语音层独立通道，可调音量、可关闭（需求 10.5）",
+    "有具体内容的方言对白须经母语者审校（需求 10.4，硬门槛）"
+  ],
+  "style": {
+    "anchor": "bottom-center",
+    "maxLines": 2,
+    "fontDpByTier": {
+      "small": 14,
+      "medium": 16,
+      "large": 18
+    },
+    "digitsFont": "font-digit",
+    "displayFont": "font-display",
+    "background": "浅色玻璃（与 HUD 同材质规范）"
+  },
+  "timing": {
+    "defaultDurationSeconds": 2.8,
+    "errorDurationSeconds": 4.0,
+    "note": "与 Toast 时长一致；事件独白按事件时长（见 Events/*.json）"
+  },
+  "voice": {
+    "bus": "独立 voice 通道",
+    "canDisable": true,
+    "canAdjustVolume": true,
+    "currentContent": "M1 语音层 0 条（需求 10.4 的 TTS 来源未定，属 W9 待人工拍板）",
+    "fallback": "字幕兜底：M1 事件独白全部走字幕"
+  },
+  "pendingDecisions": [
+    "W9（零预算下的语音 TTS 商用来源未定）"
+  ]
+}

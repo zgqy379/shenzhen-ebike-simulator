@@ -73,3 +73,11 @@
 - github.com 有时解析到连不上的 IP（api.github.com 正常）：用 `git -c http.curloptResolve=github.com:443:<可达 IP>` 临时指定，证书仍按 github.com 校验
 - **检查换行符不要用 `grep -c $'\r'`**：Git Bash 下 `$'\r'` 被当成空模式，会匹配每一行，数字等于文件总行数，看起来像全文 CRLF。改用 Python 读字节 `raw.count(b'\r')` 判断（2026-12-13 实测）
 - **社区性能数字不可引用**：搜索到的 Unity 移动端耗时数据多数来自疑似批量生成的内容站（tsight.io、mhpn.cn、xmohe.com、blog.gitcode.com 等），互相矛盾且含「可维护性提升 60%」这类无法测量的编造指标。技术依据只认 Unity 官方文档
+
+## M1 事件框架（2026-12-14）
+
+- 12 事件框架在 `game/Assets/Scripts/Events/`（纯 C# 核心）+ `game/Assets/Scripts/Events/Unity/EventDirectorModule.cs`（IGameModule）；数据仍以 `Config/Events` 为唯一来源，罚款取 `Rules/penalties.json`，后果取 `Tuning/event_outcomes.json`
+- 事件 JSON 目前**没有机器可读的 `trigger.rule`**，用 `M1TriggerTable` 内置映射兜底；数据侧补 `trigger.rule` 后配置优先（结构见 `game/Assets/Scripts/Events/README.md`）
+- 离线自检：`dotnet run --project game/Tools/events-selftest/EventsSelfCheck.csproj`（261 项，无编辑器、无许可）；证据 `game/Logs/m1-events.json`（本地不入库）；配置快照在 `game/Tools/events-selftest/fixtures/`
+- 口径：微应对不改结果（affectsOutcome 必须 false）；罚款区间取金额绝对值最小一端；danger 超时按未发生后果；见闻录只解锁一次；事件间隔取 densityIntervalSeconds（S3 8–12 s）
+- ConfigLoader 对现有配置报 54 条诊断（Events origin 散文、event_outcomes/UI 缺 id、weather 引用悬空），属数据侧待收敛，不影响框架直接读原始 JSON

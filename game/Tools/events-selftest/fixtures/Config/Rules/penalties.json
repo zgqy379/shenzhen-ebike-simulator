@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "penalties",
+  "title": "罚款与后果数额（版本化）",
+  "description": "罚款数额与状态 / 钱包后果。政策变化做成数据驱动：规则集带版本号与生效日期（需求 14.3）。",
+  "items": [
+    {
+      "id": "P-R01",
+      "event": "R01",
+      "choice": "靠边接受检查",
+      "walletDeltaYuan": -50,
+      "statusDelta": 0,
+      "note": "可能被罚 50 元（需求原文「可能」，具体是否罚由判定决定）",
+      "source": "需求文档 7.3 R01"
+    },
+    {
+      "id": "P-R01-E",
+      "event": "R01",
+      "choice": "加速逃离",
+      "walletDeltaYuan": -50,
+      "statusDelta": -15,
+      "note": "需求原文：罚款 + 状态大扣。金额沿用 50 元；状态 −15 为 M1 呈现设定（需求未给数值），待实测",
+      "source": "需求文档 7.3 R01",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧实测：逃离分支的罚款额与状态扣减幅度"
+    },
+    {
+      "id": "P-R02",
+      "event": "R02",
+      "choice": "配合",
+      "walletDeltaYuan": "-50..-300",
+      "statusDelta": 0,
+      "note": "罚款 50–300 元（视违规）",
+      "source": "需求文档 7.3 R02"
+    },
+    {
+      "id": "P-R02-E",
+      "event": "R02",
+      "choice": "解释",
+      "walletDeltaYuan": "-50..-300",
+      "statusDelta": 0,
+      "note": "需求原文只写「解释」，未给数额；M1 落在配合分支的同一区间下沿",
+      "source": "需求文档 7.3 R02",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧实测：解释分支的罚款落点与状态影响"
+    },
+    {
+      "id": "P-R02-F",
+      "event": "R02",
+      "choice": "争执",
+      "walletDeltaYuan": "×2",
+      "statusDelta": -20,
+      "note": "罚款加倍 + 状态扣更多；状态 −20 为 M1 呈现设定（需求未给数值），待实测",
+      "source": "需求文档 7.3 R02",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧实测：争执分支的加倍倍数与状态扣减幅度"
+    },
+    {
+      "id": "P-R03",
+      "event": "R03",
+      "choice": null,
+      "walletDeltaYuan": -300,
+      "statusDelta": 0,
+      "note": "闯红灯被电子警察抓拍：罚款 300 元（参考深圳经济特区条例，待核）。R03 不在 M1 的 12 事件名单内",
+      "source": "需求文档 7.3 R03"
+    },
+    {
+      "id": "P-R06",
+      "event": "R06",
+      "choice": null,
+      "walletDeltaYuan": -50,
+      "statusDelta": 0,
+      "note": "逆行被罚：罚款 50 元",
+      "source": "需求文档 7.3 R06"
+    },
+    {
+      "id": "P-A05",
+      "event": "A05",
+      "choice": null,
+      "walletDeltaYuan": 0,
+      "statusDelta": -10,
+      "note": "被溅水：状态 −10（鸣笛 / 忍 两个选择后果相同）",
+      "source": "需求文档 7.6 A05"
+    },
+    {
+      "id": "P-F01",
+      "event": "F01",
+      "choice": null,
+      "walletDeltaYuan": 0,
+      "statusDelta": 5,
+      "note": "晚霞黄金时刻：状态 +5",
+      "source": "需求文档 7.7 F01"
+    },
+    {
+      "id": "P-F02",
+      "event": "F02",
+      "choice": null,
+      "walletDeltaYuan": 0,
+      "statusDelta": 3,
+      "note": "大厦亮灯：状态 +3",
+      "source": "需求文档 7.7 F02"
+    },
+    {
+      "id": "P-END-CLEAN",
+      "event": null,
+      "choice": null,
+      "walletDeltaYuan": 0,
+      "statusDelta": 0,
+      "note": "结局「体面的一天」：状态 ≥70、准点到家、未被罚；「狼狈的一天」：状态 <30；「罚款单」：被罚 ≥2 次",
+      "source": "需求文档 4.4 失败与结局"
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 7.3 R01 / R02 / R03 / R06",
+    "深圳电鸡模拟器-需求文档.md 4.2 钱包与状态",
+    "深圳电鸡模拟器-需求文档.md 7.6 A05",
+    "深圳电鸡模拟器-需求文档.md 7.7 F01 / F02",
+    "深圳电鸡模拟器-需求文档.md 14.3 进度与商业风险（政策变化做成数据驱动）",
+    "规划/M1-内容型垂直切片-设计方案.md §3.6 配置目录总表（规则带版本号与生效日期）"
+  ],
+  "policyVersion": "m1-rules-2026-12-14",
+  "effectiveFrom": "2026-12-14",
+  "policyNote": "需求 14.3 政策变化做成数据驱动：修改本文件并提升 policyVersion 即可，不需要改代码。",
+  "pending": "R03 的 300 元罚款原文注明「参考深圳经济特区条例，待核」；核实前不得当作定稿数值使用。"
+}

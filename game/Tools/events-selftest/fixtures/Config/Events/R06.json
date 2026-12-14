@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "R06",
+  "name": "逆行被罚",
+  "category": "rule",
+  "categoryLabel": "规则类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "触发方：违规检测（逆行被拍或被拦）",
+    "conditions": [
+      "玩家在非机动车道内逆行",
+      "被电子警察抓拍或被执法拦下"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "电子警察 / 执法人员"
+  ],
+  "feedback": {
+    "subtitle": "被拍了。",
+    "sfx": "事件层 ev_r06_fine_1p5s（罚款提示）",
+    "haptics": "中震 150 ms ×1",
+    "uiPrompt": "事件横幅 danger 级，常驻至处理；罚款提示以 Toast + 字幕呈现",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_r06_fine_1p5s",
+    "ledgerAssetId": "aud_m1_ev_r06_fine_1p5s",
+    "durationSeconds": 1.5,
+    "path": "音频/M1五层/04_事件/ev_r06_fine_1p5s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏，无额外光照变化",
+    "cameraHint": "追尾镜头保持，不打断骑行节奏",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 4.0,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [],
+  "choicesNote": "需求第 7 章原文无玩家选择（观察类/执法类/风景类）；M1 按 W4 补微应对，见 microResponses，需求原文不改",
+  "microResponses": [
+    {
+      "id": "MR-R06-01",
+      "action": "靠边停稳",
+      "text": "靠边停稳（把车停到非机动车道内侧，等待执法人员靠近）",
+      "subtitleMonologue": "先把车停稳。",
+      "cameraFeedback": "镜头随停稳轻微下沉",
+      "sfxFeedback": "载具层刹车短音 veh_brake_1p5s",
+      "affectsOutcome": false
+    },
+    {
+      "id": "MR-R06-02",
+      "action": "鸣笛示警",
+      "text": "鸣笛示警（提示后方来车注意）",
+      "subtitleMonologue": "按了下喇叭，提醒后面来车。",
+      "cameraFeedback": "镜头不变",
+      "sfxFeedback": "触发载具层 veh_horn_0p65s",
+      "affectsOutcome": false
+    }
+  ],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "R06-ORIGIN",
+      "text": "罚款 50 元",
+      "origin": "需求原文 7.3 R06"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_r06_fine",
+    "assertions": [
+      "事件可触发",
+      "罚款数额 50 元与需求原文一致",
+      "微应对 2 条均可触发且不改变是否被罚与罚金"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.3 R06",
+    "需求文档 4.2 钱包（罚款 50 / 300 元）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（W4 微应对）"
+  ]
+}

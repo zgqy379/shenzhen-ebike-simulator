@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "vehicle",
+  "title": "车辆参数（需求 4.3 车辆表）",
+  "description": "车型速度、功率与特性。玩家默认车型为新国标电鸡。",
+  "items": [
+    {
+      "key": "playerVehicleId",
+      "label": "玩家默认车型",
+      "value": "ebike_standard_400w",
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 车辆表（新国标电鸡为初始车辆）",
+      "docToken": "新国标电鸡（默认）"
+    },
+    {
+      "key": "standardEbikeMaxSpeedKmh",
+      "label": "新国标电鸡最高速度",
+      "value": 25,
+      "unit": "km/h",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 车辆表",
+      "docPattern": "新国标电鸡（默认） \\| 25 km/h、400 W、合规"
+    },
+    {
+      "key": "standardEbikePowerW",
+      "label": "新国标电鸡功率",
+      "value": 400,
+      "unit": "W",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 车辆表",
+      "docPattern": "新国标电鸡（默认） \\| 25 km/h、400 W、合规"
+    },
+    {
+      "key": "usedEbikeRangeFactor",
+      "label": "二手电鸡续航系数",
+      "value": 0.7,
+      "unit": "×",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 车辆表（电池老化：续航 −30%）",
+      "docToken": "续航 −30%"
+    },
+    {
+      "key": "longRangeEbikeRangeFactor",
+      "label": "长续航车续航系数",
+      "value": 1.5,
+      "unit": "×",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 车辆表（续航 +50%）",
+      "docToken": "续航 +50%"
+    },
+    {
+      "key": "modifiedCourierMaxSpeedKmh",
+      "label": "骑手改装车可达速度",
+      "value": 45,
+      "unit": "km/h",
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.3 车辆类型（改装车可达 45 km/h）",
+      "docToken": "45 km/h"
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 4.3 派生系统·车辆",
+    "深圳电鸡模拟器-需求文档.md 4.3「明确不提供：破解限速的改装车」",
+    "深圳电鸡模拟器-需求文档.md 3.2 主角（下班状态：电动车电量 40%）"
+  ],
+  "assumptions": [
+    {
+      "key": "rainCanopyVisibilityFactor",
+      "label": "带雨棚车雨天视野系数",
+      "value": 0.85,
+      "unit": "×",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧以镜头水珠/雨衣遮挡参数实测后回写",
+      "source": "需求文档 4.3 车辆表（带雨棚的车：雨天视线差、侧风更明显）——需求未给数值"
+    },
+    {
+      "key": "longRangeEbikeMassFactor",
+      "label": "长续航车车身重量系数",
+      "value": 1.15,
+      "unit": "×",
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧以加速 / 刹车实测回写",
+      "source": "需求文档 4.3 车辆表（车身更重）——需求未给数值"
+    },
+    {
+      "key": "foldingBikeCanEnterMetro",
+      "label": "折叠车可进地铁",
+      "value": true,
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.3 车辆表（折叠车：可推进地铁）",
+      "docToken": "可推进地铁"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "破解限速的改装车（玩家侧）",
+      "source": "需求文档 4.3「明确不提供」",
+      "note": "骑手的改装车只作为 Agent 存在，不给玩家"
+    }
+  ]
+}

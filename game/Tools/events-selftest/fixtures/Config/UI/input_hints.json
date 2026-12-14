@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "input_hints",
+  "title": "输入提示与设备自适应",
+  "description": "9 动作 × 3 套映射（可自定义）、设备自动切换规则、辅助选项与键位提示面板。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.6 UI 自适应规则",
+    "深圳电鸡模拟器-需求文档.md 5.1 输入抽象",
+    "深圳电鸡模拟器-需求文档.md 5.2 镜头",
+    "深圳电鸡模拟器-需求文档.md 5.5 输入设备自适应",
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（语音层字幕必配、可关）",
+    "美术方向/HUD设计-v0.2.md §1–§4",
+    "规划/M1-内容型垂直切片-设计方案.md §2.5、§3.5"
+  ],
+  "actions": [
+    {
+      "action": "转向",
+      "touch": "左半屏虚拟摇杆（水平）",
+      "kb": "A / D 或 ← / →",
+      "gamepad": "左摇杆"
+    },
+    {
+      "action": "油门",
+      "touch": "右下油门键（按住加速）",
+      "kb": "W 或 ↑",
+      "gamepad": "RT"
+    },
+    {
+      "action": "刹车",
+      "touch": "右下刹车键",
+      "kb": "S 或 ↓ 或空格",
+      "gamepad": "LT"
+    },
+    {
+      "action": "鸣笛",
+      "touch": "独立按钮",
+      "kb": "F",
+      "gamepad": "X"
+    },
+    {
+      "action": "回头看",
+      "touch": "按钮 / 双指滑动",
+      "kb": "鼠标右键或 Q",
+      "gamepad": "右摇杆下"
+    },
+    {
+      "action": "视角切换",
+      "touch": "按钮",
+      "kb": "V",
+      "gamepad": "Y"
+    },
+    {
+      "action": "交互（买 / 换电 / 对话）",
+      "touch": "屏幕按钮",
+      "kb": "E",
+      "gamepad": "A"
+    },
+    {
+      "action": "手机（导航 / 消息）",
+      "touch": "右上角图标",
+      "kb": "Tab",
+      "gamepad": "Back"
+    },
+    {
+      "action": "拍照",
+      "touch": "按钮（占位，见 W7）",
+      "kb": "P",
+      "gamepad": "—"
+    }
+  ],
+  "actionsSource": "需求文档 5.1 输入抽象表",
+  "deviceSwitch": {
+    "rule": "以最近一次输入设备为准，实时切换",
+    "reflectInUiMs": 200,
+    "source": "需求文档 5.5（200 ms 内反映到 UI，且不打断游戏）"
+  },
+  "gamepad": {
+    "supported": [
+      "Xbox",
+      "PlayStation",
+      "通用 HID"
+    ],
+    "vibration": true,
+    "keycapPanel": true,
+    "harmonyMinVersion": "团结引擎 1.8.0 及以上",
+    "source": "需求文档 5.5"
+  },
+  "assistOptions": [
+    "自动巡航（定速）",
+    "自动回正",
+    "转向灵敏度三档",
+    "镜头晃动强度三档",
+    "重力感应转向（默认关闭）"
+  ],
+  "assistOptionsSource": "需求文档 5.1 辅助选项、5.5 触屏辅助",
+  "touchTargets": {
+    "minDp": 48,
+    "recommendedDp": 56,
+    "source": "需求文档 5.6 红线"
+  },
+  "keycapPanel": {
+    "tiers": [
+      "large"
+    ],
+    "crossFadeMs": 200,
+    "source": "美术方向/HUD设计-v0.2.md §4"
+  }
+}
