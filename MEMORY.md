@@ -97,3 +97,15 @@
 - **模拟器出包必须 IL2CPP + arm64-v8a + x86_64**：API 37 的 x86_64 模拟器 `abilist32` 为空，armeabi-v7a 包报 `INSTALL_FAILED_NO_MATCHING_ABIS`；x86_64 又不允许 Mono 后端。本机 AVD `sz_ebike_api37`（`C:\Users\dqy\.android\avd\`，手写 config.ini）能跑通
 - **Unity 的帧率在模拟器上要从引擎侧取**：`dumpsys gfxinfo` 与 `dumpsys SurfaceFlinger --latency` 都拿不到 Unity 帧统计（Unity 用自己的 SurfaceView 直出），只能引擎内实测后打 logcat
 - **仓库里三个既有缺陷**（编辑器 Play 也复现）：`M0TrafficPool._all` 不序列化 → 运行时池恒空、HUD 显 `AI 0 / 池 0`；`AICruiser` 巡航初值只在 `ResetForSpawn` 里设 → 初始摆放的 AI 站着不动；路面只有 200 m，开出去是虚空
+## M1 事件框架（2026-12-14）
+- 12 事件框架在 `game/Assets/Scripts/Events/`（纯 C# 核心）+ `game/Assets/Scripts/Events/Unity/EventDirectorModule.cs`（IGameModule）；数据仍以 `Config/Events` 为唯一来源，罚款取 `Rules/penalties.json`，后果取 `Tuning/event_outcomes.json`
+- 事件 JSON 目前**没有机器可读的 `trigger.rule`**，用 `M1TriggerTable` 内置映射兜底；数据侧补 `trigger.rule` 后配置优先（结构见 `game/Assets/Scripts/Events/README.md`）
+- 离线自检：`dotnet run --project game/Tools/events-selftest/EventsSelfCheck.csproj`（261 项，无编辑器、无许可）；证据 `game/Logs/m1-events.json`（本地不入库）；配置快照在 `game/Tools/events-selftest/fixtures/`
+- 口径：微应对不改结果（affectsOutcome 必须 false）；罚款区间取金额绝对值最小一端；danger 超时按未发生后果；见闻录只解锁一次；事件间隔取 densityIntervalSeconds（S3 8–12 s）
+- ConfigLoader 对现有配置报 54 条诊断（Events origin 散文、event_outcomes/UI 缺 id、weather 引用悬空），属数据侧待收敛，不影响框架直接读原始 JSON
+## M1 Agent 框架（2026-12-14）
+- 四类 Agent + 数据驱动行为树在 `game/Assets/Scripts/Agents/`：黑board、10 类节点（Sequence/Selector/Parallel/Inverter/Repeat/Cooldown/Condition/Action/Wait）、`BehaviorTreeLoader`、`DrivenAgent`、`AgentScheduler`、`BehaviorStats`
+- 行为树与参数全部来自 `Config/AI/*.bt.json`、`agent_params.json`、`scheduler.json`；速度锚点：骑手 25–45 / 电动车 15–25 / 机动车 30–60 km/h、行人 1.2–1.5 m/s
+- 信号出口 `AgentSignalKind`（RiderPass/HeadOn/ParkedBlock），不依赖 `SZDQ.Events`，由上层映射；离线已验证 → T01 / T03 / T04
+- 调度口径：S3 峰值系数 1.0（19:00 0.6 / 21:00 0.4 / 23:00 0.15）；同屏预算 250（高档）、骑手上限 40；分频 60/15/5 Hz（W8 未拍板）；±100/300 m 视野外回收
+- 自检：`dotnet run --project game/Tools/agents-selftest/AgentsSelfCheck.csproj`（82 项），证据 `game/Logs/m1-agents.json`（本地）

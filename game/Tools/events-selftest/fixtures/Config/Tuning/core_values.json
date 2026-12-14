@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "core_values",
+  "title": "四条核心数值（需求 4.2 / 4.4 / 3.2）",
+  "description": "时间、电量、状态、钱包四条核心数值的范围、消耗、恢复与结局阈值。",
+  "items": [
+    {
+      "key": "clockStart",
+      "label": "时间起点",
+      "value": "18:00",
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 时间行",
+      "docPattern": "\\*\\*时间\\*\\* \\| 18:00 起，游戏内实时推进"
+    },
+    {
+      "key": "batteryMin",
+      "label": "电量下限",
+      "value": 0,
+      "unit": "%",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 电量行",
+      "docPattern": "\\*\\*电量\\*\\* \\| 0–100%"
+    },
+    {
+      "key": "batteryMax",
+      "label": "电量上限",
+      "value": 100,
+      "unit": "%",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 电量行",
+      "docPattern": "\\*\\*电量\\*\\* \\| 0–100%"
+    },
+    {
+      "key": "batteryStartPercent",
+      "label": "主角初始电量",
+      "value": 40,
+      "unit": "%",
+      "origin": "requirement_anchor",
+      "source": "需求文档 3.2 主角（下班状态：电动车电量 40%）",
+      "docPattern": "电动车电量 40%"
+    },
+    {
+      "key": "batteryEcoModeThreshold",
+      "label": "省电模式阈值",
+      "value": 15,
+      "unit": "%",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 电量行（<15% 进入省电模式，限速 15 km/h）",
+      "docPattern": "<15% 进入省电模式（限速 15 km/h）"
+    },
+    {
+      "key": "batteryEcoModeSpeedLimitKmh",
+      "label": "省电模式限速",
+      "value": 15,
+      "unit": "km/h",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 电量行",
+      "docPattern": "<15% 进入省电模式（限速 15 km/h）",
+      "linkedRule": "speed_limits.json#SL-002"
+    },
+    {
+      "key": "statusMin",
+      "label": "状态下限",
+      "value": 0,
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 状态行",
+      "docToken": "0–100"
+    },
+    {
+      "key": "statusMax",
+      "label": "状态上限",
+      "value": 100,
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 状态行",
+      "docToken": "0–100"
+    },
+    {
+      "key": "walletStartYuan",
+      "label": "钱包起始",
+      "value": 50,
+      "unit": "元",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.2 钱包行",
+      "docPattern": "\\*\\*钱包\\*\\* \\| 起始 50 元"
+    },
+    {
+      "key": "runDurationMinMinutes",
+      "label": "单局时长下界",
+      "value": 20,
+      "unit": "min",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.1 单局循环",
+      "docPattern": "单局时长目标：\\*\\*20–35 分钟\\*\\*"
+    },
+    {
+      "key": "runDurationMaxMinutes",
+      "label": "单局时长上界",
+      "value": 35,
+      "unit": "min",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.1 单局循环",
+      "docPattern": "单局时长目标：\\*\\*20–35 分钟\\*\\*"
+    },
+    {
+      "key": "endingDecentStatusMin",
+      "label": "结局「体面的一天」状态阈值",
+      "value": 70,
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.4 结局表",
+      "docPattern": "体面的一天 \\| 状态 ≥70"
+    },
+    {
+      "key": "endingRaggedStatusMax",
+      "label": "结局「狼狈的一天」状态阈值",
+      "value": 30,
+      "unit": null,
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.4 结局表",
+      "docPattern": "狼狈的一天 \\| 状态 <30"
+    },
+    {
+      "key": "endingFineCountMin",
+      "label": "结局「罚款单」被罚次数阈值",
+      "value": 2,
+      "unit": "次",
+      "origin": "requirement_anchor",
+      "source": "需求文档 4.4 结局表",
+      "docPattern": "罚款单 \\| 被罚 ≥2 次"
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 4.2 四条核心数值",
+    "深圳电鸡模拟器-需求文档.md 4.3 派生系统",
+    "深圳电鸡模拟器-需求文档.md 4.4 失败与结局",
+    "深圳电鸡模拟器-需求文档.md 4.1 单局循环",
+    "深圳电鸡模拟器-需求文档.md 3.2 主角"
+  ],
+  "assumptions": [
+    {
+      "key": "statusRecoveryPerSceneryEvent",
+      "label": "风景事件状态恢复量",
+      "value": "见 event_outcomes.json",
+      "unit": null,
+      "origin": "derived_from_anchor",
+      "source": "需求文档 7.6 / 7.7（F01 +5、F02 +3）",
+      "pendingMeasurement": "无需实测（需求已给值）；其它事件的数值待补需求口径"
+    }
+  ],
+  "derived": [
+    {
+      "key": "estimatedM1RunSeconds",
+      "label": "M1 单局预计时长",
+      "value": 190,
+      "unit": "s",
+      "formula": "800 m ÷ 均速 15 km/h（4.2 m/s）≈ 190 s ＋ 等灯与事件停留",
+      "origin": "derived_from_anchor",
+      "source": "规划/M1-内容型垂直切片-设计方案.md §2.1（单局时长约 3–5 分钟，派生）"
+    }
+  ]
+}

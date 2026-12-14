@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>szdq-events-selftest</AssemblyName>
+    <RootNamespace>SZDQ.EventsSelfCheck</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    M1 Phase 6 事件框架离线自检：把 Core / Config / Events 核心与共享断言编成命令行程序，
+    不开编辑器、不需要 Unity 许可、不依赖第三方包。
+    Unity/ 适配层不编（依赖 UnityEngine），只编纯 C# 核心。
+  -->
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Events/*.cs" />
+    <Compile Include="../../Assets/Tests/Shared/**/*.cs" Exclude="../../Assets/Tests/Shared/AgentFrameworkChecks.cs" />
+  </ItemGroup>
+
+</Project>

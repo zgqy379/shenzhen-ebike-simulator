@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 规则与调参（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。规则条目逐条带来源引用；数值分「需求锚点」与「待引擎实测标定的假设值」两类，假设值一律标 pending_engine_calibration 并给出待测项。与 web/src/params.js 冲突时以深圳电鸡模拟器-需求文档.md 为准。",
+  "id": "speed_limits",
+  "title": "限速规则",
+  "description": "各路段限速与动态限速条目；限速数值带来源引用。",
+  "items": [
+    {
+      "id": "SL-001",
+      "scope": "M1",
+      "limitKmh": 25,
+      "appliesTo": "所有路段、所有车型、玩家载具",
+      "rule": "最高速度硬上限 25 km/h。",
+      "source": "需求文档 5.3",
+      "isHardLimit": true,
+      "linkedEvents": []
+    },
+    {
+      "id": "SL-002",
+      "scope": "M1",
+      "limitKmh": 15,
+      "appliesTo": "玩家载具（电量 < 15% 时）",
+      "rule": "电量低于 15% 进入省电模式，限速 15 km/h。",
+      "source": "需求文档 4.2 电量行",
+      "isHardLimit": true,
+      "linkedEvents": []
+    },
+    {
+      "id": "SL-003",
+      "scope": "M1",
+      "limitKmh": 25,
+      "appliesTo": "普通电动车 Agent",
+      "rule": "普通电动车速度区间 15–25 km/h。",
+      "source": "需求文档 8.1 Agent 类型与核心参数",
+      "isHardLimit": false,
+      "linkedEvents": []
+    },
+    {
+      "id": "SL-004",
+      "scope": "M1",
+      "limitKmh": 45,
+      "appliesTo": "外卖骑手中的改装车",
+      "rule": "骑手车辆类型分合规车（25 km/h）与改装车（可达 45 km/h，超速、声音更大）；骑手违规同样被罚。",
+      "source": "需求文档 8.3 车辆类型；需求文档 8.1 外卖骑手 25–45 km/h",
+      "isHardLimit": false,
+      "linkedEvents": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "SL-005",
+      "scope": "M1",
+      "limitKmh": 10,
+      "appliesTo": "玩家载具（S5 村内主巷，M2 实现）",
+      "rule": "村内主巷限速 10 km/h。",
+      "source": "需求文档 6.2 S5 规则",
+      "isHardLimit": true,
+      "linkedEvents": []
+    },
+    {
+      "id": "SL-006",
+      "scope": "M2",
+      "limitKmh": 20,
+      "appliesTo": "玩家载具（烈日高温 W05）",
+      "rule": "电池过热限功率，极速降至 20 km/h。",
+      "source": "需求文档 7.4 W05",
+      "isHardLimit": true,
+      "linkedEvents": []
+    }
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.3 最高速度",
+    "深圳电鸡模拟器-需求文档.md 4.2 电量（省电模式）",
+    "深圳电鸡模拟器-需求文档.md 6.2 各段规则",
+    "深圳电鸡模拟器-需求文档.md 7.4 W05 烈日高温"
+  ]
+}

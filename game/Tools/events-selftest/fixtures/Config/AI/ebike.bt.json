@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "ebike",
+  "title": "普通电动车行为树",
+  "nodeTypes": [
+    "Sequence",
+    "Selector",
+    "Parallel",
+    "Inverter",
+    "Repeat",
+    "Cooldown",
+    "Condition",
+    "Action",
+    "Wait"
+  ],
+  "nodeTypeNote": "节点集沿技术架构 6.3 / 方案 §3.4：装饰器 Inverter / Repeat / Cooldown，叶节点 Condition / Action / Wait。",
+  "blackboard": [
+    "desiredSpeed",
+    "signalState",
+    "startOffsetSeconds",
+    "obstacleAhead",
+    "laneOffset",
+    "overtakeSpace",
+    "wrongWay",
+    "playerViolating"
+  ],
+  "parameters": {
+    "desiredSpeedRangeKmh": {
+      "min": 15,
+      "max": 25,
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.1（普通电动车 15–25 km/h）"
+    },
+    "followDistanceM": {
+      "value": 3.5,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "引擎侧跟车距离实测",
+      "source": "需求文档 8.2 跟车与排队（需求未给米数）"
+    },
+    "lateralOvertakeOffsetM": {
+      "value": 0.6,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "横向偏移超车的实际偏移量实测",
+      "source": "需求文档 8.2 超车（相邻有空间时横向偏移超车）"
+    },
+    "wrongWayProbability": {
+      "value": 0.05,
+      "origin": "pending_engine_calibration",
+      "pendingMeasurement": "逆行占比统计：路段类型不同需分别标定（三分离低、老城区辅道高）",
+      "source": "需求文档 8.2 逆行"
+    },
+    "startOffsetSecondsRange": {
+      "min": 0.3,
+      "max": 0.8,
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.2 抢跑偏移"
+    }
+  },
+  "root": {
+    "type": "Selector",
+    "children": [
+      {
+        "type": "Selector",
+        "children": [
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "signalState",
+                "op": "==",
+                "value": "red"
+              },
+              {
+                "type": "Action",
+                "key": "QueueAtStopLine"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "signalState",
+                "op": "==",
+                "value": "green"
+              },
+              {
+                "type": "Condition",
+                "key": "startOffsetSeconds",
+                "op": ">=",
+                "value": 0.3
+              },
+              {
+                "type": "Condition",
+                "key": "startOffsetSeconds",
+                "op": "<=",
+                "value": 0.8
+              },
+              {
+                "type": "Action",
+                "key": "SprintStart"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "obstacleAhead",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "type": "Action",
+                "key": "FollowWithSafeDistance"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "overtakeSpace",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "type": "Action",
+                "key": "OvertakeWithLateralOffset"
+              }
+            ]
+          },
+          {
+            "type": "Sequence",
+            "children": [
+              {
+                "type": "Condition",
+                "key": "playerViolating",
+                "op": "==",
+                "value": true
+              },
+              {
+                "type": "Action",
+                "key": "HonkAndEducate"
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "key": "CruiseAlongSpline"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "守规矩为主，偶有逆行、抢行；成群等红灯；超车时横向偏移（需求 8.1 / 8.2）。"
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 8.1 Agent 类型与核心参数",
+    "深圳电鸡模拟器-需求文档.md 8.2 行为规则",
+    "深圳电鸡模拟器-需求文档.md 8.3 外卖骑手 AI 特写",
+    "深圳电鸡模拟器-需求文档.md 8.4 调度与生成",
+    "深圳电鸡模拟器-需求文档.md 8.5 性能预算（AI 部分）",
+    "规划/M1-内容型垂直切片-设计方案.md §3.4 数据驱动行为树、§2.3 Agent 与生态",
+    "需求文档 8.1 普通电动车行",
+    "需求文档 8.2 抢行与穿插、超车、逆行"
+  ]
+}

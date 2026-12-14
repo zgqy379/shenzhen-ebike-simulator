@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "menu.pause",
+  "title": "暂停页页面描述",
+  "description": "暂停页区块与控件描述（数据驱动生成的输入，非手改 prefab YAML）。",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 5.6 UI 自适应规则",
+    "深圳电鸡模拟器-需求文档.md 5.1 输入抽象",
+    "深圳电鸡模拟器-需求文档.md 5.2 镜头",
+    "深圳电鸡模拟器-需求文档.md 5.5 输入设备自适应",
+    "深圳电鸡模拟器-需求文档.md 10.1 声音分层（语音层字幕必配、可关）",
+    "美术方向/HUD设计-v0.2.md §1–§4",
+    "规划/M1-内容型垂直切片-设计方案.md §2.5、§3.5"
+  ],
+  "blocks": [
+    {
+      "id": "title",
+      "type": "Text",
+      "text": "暂停",
+      "font": "font-display"
+    },
+    {
+      "id": "stats",
+      "type": "StatRow",
+      "binds": [
+        "gameClockMinutes",
+        "batteryPercent",
+        "status",
+        "wallet"
+      ],
+      "note": "四条核心数值（需求 4.2）；小屏档状态与钱包进手机界面，不在此页常驻"
+    },
+    {
+      "id": "actions",
+      "type": "ButtonList",
+      "items": [
+        "继续",
+        "重新开始",
+        "设置",
+        "返回主菜单"
+      ]
+    },
+    {
+      "id": "keyboardHints",
+      "type": "KeycapPanel",
+      "tiers": [
+        "large"
+      ]
+    }
+  ],
+  "breakpoints": [
+    {
+      "id": "small",
+      "label": "小屏（手机）",
+      "shortSideDp": "<480",
+      "minFontDp": 14,
+      "bodyFontDp": 14,
+      "touchTargetDp": 56,
+      "hud": "精简：只留速度、电量、时间"
+    },
+    {
+      "id": "medium",
+      "label": "中屏（折叠展开 / 小平板）",
+      "shortSideDp": "480-720",
+      "minFontDp": 16,
+      "bodyFontDp": 16,
+      "touchTargetDp": 56,
+      "hud": "可显示小地图与事件提示"
+    },
+    {
+      "id": "large",
+      "label": "大屏（平板 / PC）",
+      "shortSideDp": ">720",
+      "minFontDp": 18,
+      "bodyFontDp": 18,
+      "touchTargetDp": 48,
+      "hud": "完整 HUD；键盘提示面板；拍照入口"
+    }
+  ],
+  "safeArea": "避开刘海 / 挖孔 / 圆角 / 手势条",
+  "material": "全面玻璃 + 自适应着色（同 HUD）",
+  "pendingDecisions": []
+}

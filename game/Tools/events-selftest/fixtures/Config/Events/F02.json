@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "F02",
+  "name": "大厦亮灯 / 灯光秀",
+  "category": "scenery",
+  "categoryLabel": "风景类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "触发方：时间 + 位置（19:00 后特定路段）",
+    "conditions": [
+      "游戏时钟在 19:00 之后",
+      "玩家位于大厦亮灯路段（跨线桥段与桥下段可见大厦立面）"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）"
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "大厦立面灯光",
+    "远处海湾与桥"
+  ],
+  "feedback": {
+    "subtitle": "整栋楼亮起来了。",
+    "sfx": "事件层 ev_f02_lights_show_3p2s + 环境层 amb_night_street_30s",
+    "haptics": "无震动（风景类）",
+    "uiPrompt": "事件横幅 story 级，底部居中，3.6 s",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_f02_lights_show_3p2s",
+    "ledgerAssetId": "aud_m1_ev_f02_lights_show_3p2s",
+    "durationSeconds": 3.2,
+    "path": "音频/M1五层/04_事件/ev_f02_lights_show_3p2s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "blue_hour",
+    "weatherPreset": "clear",
+    "lightingState": "蓝调时刻：青橙对比最强（需求 9.3 19:00）",
+    "cameraHint": "追尾镜头微侧移带出大厦立面",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 3.6,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": true,
+  "choices": [],
+  "choicesNote": "需求第 7 章原文无玩家选择（观察类/执法类/风景类）；M1 按 W4 补微应对，见 microResponses，需求原文不改",
+  "microResponses": [
+    {
+      "id": "MR-F02-01",
+      "action": "减速观察",
+      "text": "减速观察（降速看大厦亮灯）",
+      "subtitleMonologue": "大厦的灯全亮了。",
+      "cameraFeedback": "镜头侧移带出立面",
+      "sfxFeedback": "电机声随速度下降",
+      "affectsOutcome": false
+    },
+    {
+      "id": "MR-F02-02",
+      "action": "鸣笛",
+      "text": "鸣笛（对突然亮起的灯阵应一声）",
+      "subtitleMonologue": "对着一排灯按了下喇叭。",
+      "cameraFeedback": "镜头不变",
+      "sfxFeedback": "触发载具层 veh_horn_0p65s",
+      "affectsOutcome": false
+    }
+  ],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "F02-ORIGIN",
+      "text": "状态 +3；解锁见闻录",
+      "origin": "需求原文 7.7 F02"
+    }
+  ],
+  "chronicleUnlock": "大厦亮灯（见闻录条目名待内容侧确认，见闻录正式系统归 M2）",
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_f02_lights_show",
+    "assertions": [
+      "事件可触发且状态 +3 与需求原文一致",
+      "见闻录解锁条目唯一",
+      "微应对 2 条均可触发且不改变状态数值与解锁"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.7 F02",
+    "需求文档 13.4 见闻录系统归 M2",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（W4 微应对）"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · Agent 与界面（2026-12-14，agent 生成）",
+  "generatorNote": "只落数据与校验脚本，不含引擎侧接线。行为树节点与参数入口按规划/M1-内容型垂直切片-设计方案.md §3.4 的自研 JSON 驱动方案写；界面元素按 美术方向/HUD设计-v0.2.md 与需求文档 5.6。",
+  "id": "scheduler",
+  "title": "调度、密度与 AI 更新频率",
+  "description": "沿样条按需生成 / 回收的调度参数、密度曲线与 AI 预算。AI 更新频率按需求 8.5 写入，但与 技术架构设计.md 6.3 不一致，属 W8 待拍板项。",
+  "density": {
+    "bySegment": {
+      "S1": "low",
+      "S2": "medium",
+      "S3": "high",
+      "S4": "medium_high",
+      "S5": "high_slow",
+      "S6": "low"
+    },
+    "bySegmentSource": "需求文档 8.4 路段密度（S1 低 → S2 中 → S3 高 → S4 中高 → S5 高（但低速）→ S6 低）",
+    "byTime": [
+      {
+        "range": "17:30-19:00",
+        "factor": 1.0,
+        "label": "峰值"
+      },
+      {
+        "range": "19:00-21:00",
+        "factor": 0.6,
+        "label": "回落"
+      },
+      {
+        "range": "21:00-23:00",
+        "factor": 0.4,
+        "label": "降到 40%"
+      },
+      {
+        "range": "23:00-",
+        "factor": 0.15,
+        "label": "降到 15%"
+      }
+    ],
+    "byTimeSource": "需求文档 8.4 时段（17:30–19:00 峰值；21:00 后降到 40%；23:00 后 15%）",
+    "byWeather": [
+      {
+        "weather": "heavy_rain",
+        "pedestrianToMetroEntrance": 0.6,
+        "carHazardLights": true,
+        "ebikeRaincoatRatio": 0.7,
+        "origin": "m1_derived",
+        "pendingMeasurement": "暴雨时段实跑统计人数与配比",
+        "source": "需求文档 8.4 天气（定性描述，未给比例）"
+      }
+    ]
+  },
+  "spawn": {
+    "method": "沿道路样条（spline）按需生成 / 回收，视野外回收，视野内预生成",
+    "source": "需求文档 8.4 生成方式",
+    "pooling": "对象池不销毁重建（需求 11.6 纪律）",
+    "splineId": "s3_spline_main",
+    "splineNote": "S3 样条 JSON 属 Phase 2 产出，本轮只留引用"
+  },
+  "updateFrequencyHz": {
+    "near": 60,
+    "far": 15,
+    "farther": 5,
+    "origin": "provisional_pending_W8",
+    "pending": "按需求 8.5（玩家附近 60 Hz / 远处 15 Hz / 更远 5 Hz）写入；技术架构设计.md 6.3 写的是近 20 / 中 10 / 远 5 Hz，两者不一致，属方案 §7 W8 待人工拍板。拍板后只改本文件。",
+    "source": "需求文档 8.5 AI 更新频率；规划/M1-内容型垂直切片-设计方案.md §3.4、§7 W8"
+  },
+  "budgets": {
+    "onScreenAgents": {
+      "high": 250,
+      "mid": 150,
+      "low": 90,
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.5（高档 ≤250、低档 ≤90）；中档 150 取自 验收标准.md 4.1"
+    },
+    "perAgentAiMsPerFrame": {
+      "value": 0.05,
+      "unit": "ms",
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.5 每 Agent 每帧 AI 耗时 ≤ 0.05 ms（高档）"
+    },
+    "collisionScope": {
+      "value": "仅与玩家 + 附近 Agent，简化包围体",
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.5 碰撞检测"
+    },
+    "pathfinding": {
+      "value": "沿样条移动，不做全局寻路",
+      "origin": "requirement_anchor",
+      "source": "需求文档 8.5 寻路"
+    },
+    "behaviorTreeLayers": [
+      "底层移动",
+      "中层避障",
+      "顶层决策（抢道 / 停车 / 事件）"
+    ],
+    "behaviorTreeLayersSource": "需求文档 8.4 行为树分层"
+  },
+  "collector": {
+    "outputs": [
+      "序列类型",
+      "最长连续重复长度",
+      "抢道 / 逆行占比",
+      "卡死（速度 0 超 10 s 且不在排队）",
+      "Agent 间碰撞"
+    ],
+    "acceptanceThresholds": {
+      "sameTypeSequenceKinds": 8,
+      "maxConsecutiveRepeat": 3,
+      "courierViolationRatio": {
+        "min": 0.1,
+        "max": 0.4
+      },
+      "stuckCount": 0,
+      "agentCollisionPerMinute": 1
+    },
+    "acceptanceSource": "验收标准.md 2.4 生态动态（建议阈值）与 13.3 验收·生态（骑手抢道/逆行占比 10%–40% 不可降）",
+    "outputPath": "game/Logs/m1-behavior-stats.json"
+  },
+  "pendingDecisions": [
+    "W5（数量级 vs 同屏预算）",
+    "W8（AI 更新频率）"
+  ],
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 8.1 Agent 类型与核心参数",
+    "深圳电鸡模拟器-需求文档.md 8.2 行为规则",
+    "深圳电鸡模拟器-需求文档.md 8.3 外卖骑手 AI 特写",
+    "深圳电鸡模拟器-需求文档.md 8.4 调度与生成",
+    "深圳电鸡模拟器-需求文档.md 8.5 性能预算（AI 部分）",
+    "规划/M1-内容型垂直切片-设计方案.md §3.4 数据驱动行为树、§2.3 Agent 与生态",
+    "验收标准.md 2.4 生态动态",
+    "验收标准.md 4.1 性能预算"
+  ]
+}
