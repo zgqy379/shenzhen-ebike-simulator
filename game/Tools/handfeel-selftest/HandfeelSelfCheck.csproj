@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>szdq-handfeel-selftest</AssemblyName>
+    <RootNamespace>SZDQ.HandfeelSelfCheck</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    M1 Phase 4 手感脚本化测量：只编 Core / Config / Rider 与手感断言；
+    不依赖编辑器、许可或第三方包。
+  -->
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Rider/*.cs" />
+    <Compile Include="../../Assets/Tests/Shared/RiderHandfeelChecks.cs" />
+    <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
+    <Compile Include="../../Assets/Tests/Shared/DataFoundationChecks.cs" />
+  </ItemGroup>
+
+</Project>

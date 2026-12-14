@@ -89,3 +89,10 @@
 - 信号出口 `AgentSignalKind`（RiderPass/HeadOn/ParkedBlock），不依赖 `SZDQ.Events`，由上层映射；离线已验证 → T01 / T03 / T04
 - 调度口径：S3 峰值系数 1.0（19:00 0.6 / 21:00 0.4 / 23:00 0.15）；同屏预算 250（高档）、骑手上限 40；分频 60/15/5 Hz（W8 未拍板）；±100/300 m 视野外回收
 - 自检：`dotnet run --project game/Tools/agents-selftest/AgentsSelfCheck.csproj`（82 项），证据 `game/Logs/m1-agents.json`（本地）
+
+## M1 手感模型（2026-12-14）
+
+- 六参数手感模型在 `game/Assets/Scripts/Rider/`（`HandfeelProfile` / `RiderDynamics` / `HandfeelMeasure`），纯 C#、固定 1/120 s 步长，数据只读 `Tuning/handfeel.json`
+- 实测（离线）：0→20 km/h 4.508 s；20 km/h 干地刹车 3.177 m；小雨/暴雨 ×1.202/×1.403；低速转弯半径 1.80 m（20 km/h 3.68 m）；倾角 18.0°；120 s 峰值 25.00 km/h（硬上限）；电量 1.000%/100 m；剐蹭硬直 0.6 s
+- 口径：需求锚点为真——`derived.brakeDecelMps2Dry=2.425` 与 3.2 m 不自洽（应为 4.82），加载时按锚点反推并记上游诊断；电量测量须固定 20 km/h 跑满 100 m，滑行测会得 0.51%
+- 自检：`dotnet run --project game/Tools/handfeel-selftest/HandfeelSelfCheck.csproj`（21 项），证据 `game/Logs/m1-handfeel.json`（本地）
