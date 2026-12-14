@@ -40,3 +40,13 @@ game/Assets/Scripts/Runtime/M0HudSnapshotSource.cs   ← 实现 IHudSnapshotSour
   `GaugeSpeed` → `ShowSpeed`、`BatteryArc` → `ShowBattery`；
   `TimeChip` / `EventBanner` / `Minimap` 等还没有对应快照字段，本轮不接。
   裁剪逻辑在 `HudPresenterRouter.Filter`。
+
+## HudSpec（2026-12-14 追加）
+
+- `HudSpec`：读 `UI/hud.ride.json` 做结构校验（元素/锚点/档位/来源）、断点区间校验、跨文件一致性
+  （EventBanner 同屏数/时长/danger 常驻/色条 与 `event_prompts`；Toast 2.8/4.0 与 `subtitles`）。
+- **需求优先**：`VisibleFor("small")` 只返回 `GaugeSpeed` / `BatteryArc` / `TimeChip`；
+  配置多出的元素进 `Conflicts`（只记录不静默删）。中屏含小地图与事件提示；大屏完整。
+- 已知冲突：小屏 tier 配了 7 个元素（与需求 5.6 不一致）；`bottom-center` 与 `top-right` 多元素无叠放顺序；
+  `PhotoEntry` 属 W7 待拍板（`Pending`）。
+- 验证：`dotnet run --project game/Tools/ui-selftest/UiSelfCheck.csproj`，产物 `game/Logs/m1-ui-checks.json`。

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>szdq-ui-selftest</AssemblyName>
+    <RootNamespace>SZDQ.UiSelfCheck</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!--
+    界面检查：UI/HudSpec + Config/Core + Events（验证事件呈现与 HUD 配置一致）+ 界面断言。
+  -->
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/UI/*.cs" />
+    <Compile Include="../../Assets/Scripts/Events/*.cs" />
+    <Compile Include="../../Assets/Tests/Shared/DataFoundationChecks.cs" />
+    <Compile Include="../../Assets/Tests/Shared/HudSpecChecks.cs" />
+  </ItemGroup>
+
+</Project>

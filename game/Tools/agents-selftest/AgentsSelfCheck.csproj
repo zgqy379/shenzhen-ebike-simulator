@@ -24,7 +24,7 @@
     <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
     <Compile Include="../../Assets/Scripts/Agents/*.cs" />
     <Compile Include="../../Assets/Scripts/Events/*.cs" />
-    <Compile Include="../../Assets/Tests/Shared/**/*.cs" />
+    <Compile Include="../../Assets/Tests/Shared/**/*.cs" Exclude="../../Assets/Tests/Shared/HudSpecChecks.cs;../../Assets/Tests/Shared/RiderHandfeelChecks.cs" />
   </ItemGroup>
 
 </Project>

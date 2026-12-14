@@ -220,12 +220,19 @@ namespace SZDQ.Events
                 {
                     if (tiers[t] == name)
                     {
+                        // 需求 5.6：小屏只留速度、电量、时间（与 SZDQ.UI.HudSpec.VisibleFor 一致）。
+                        if (tier == HudTier.Small && !IsRequiredSmall(_elements[i].Key)) break;
                         result.Add(_elements[i].Key);
                         break;
                     }
                 }
             }
             return result;
+        }
+
+        private static bool IsRequiredSmall(string id)
+        {
+            return id == "GaugeSpeed" || id == "BatteryArc" || id == "TimeChip";
         }
 
         public static string TierName(HudTier tier)

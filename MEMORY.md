@@ -97,3 +97,10 @@
 - 口径：需求锚点为真——`derived.brakeDecelMps2Dry=2.425` 与 3.2 m 不自洽（应为 4.82），加载时按锚点反推并记上游诊断；电量测量须固定 20 km/h 跑满 100 m，滑行测会得 0.51%
 - 自检：`dotnet run --project game/Tools/handfeel-selftest/HandfeelSelfCheck.csproj`（21 项），证据 `game/Logs/m1-handfeel.json`（本地）
 - trigger.rule 补丁：`game/Tools/trigger-rule-patch/` 生成 12/12 配置可解析的 `trigger.rule`（`out/Events/*.json`，未采用）；数据会话评审后复制回 `Config/Events`，`trigger_source` 应全变配置自带
+
+## M1 界面检查与三档 HUD（2026-12-14）
+
+- `game/Assets/Scripts/UI/HudSpec.cs`：读 `UI/hud.ride.json`，断点 0–479/480–720/721+、字号 14/16/18、触控 ≥48；`VisibleFor(tier)` 按需求 5.6 过滤（小屏只 GaugeSpeed/BatteryArc/TimeChip）
+- 跨文件一致：横幅同屏 2/3.6 s/danger 常驻/色条 4 px 与 event_prompts 一致；Toast 2.8/4.0 与 subtitles 一致
+- **已知冲突（未改数据）**：hud.ride 的 small tier 多出 EventBanner/Toast/ContextKey/CinematicBadge/PhonePauseKey（需求只留速度/电量/时间）；bottom-center 与 top-right 多元素无叠放顺序；PhotoEntry 属 W7
+- 自检：`dotnet run --project game/Tools/ui-selftest/UiSelfCheck.csproj`（65 项，conflicts 8 / pending 1），证据 `game/Logs/m1-ui-checks.json`（本地）
