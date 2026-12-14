@@ -16,6 +16,12 @@ namespace SZDQ.Config
     /// </summary>
     public sealed class RouteSpec
     {
+        /// <summary>按 S3 契约校验的段 id；其它段（如 m0_equivalent 的 200 m / 1.8 m）不受这些数字约束。</summary>
+        public const string S3SegmentId = "s3_main_road";
+
+        /// <summary>S3 四子段长度（m），顺序固定：直行 / 路口 / 跨线桥 / 出段。</summary>
+        public static readonly double[] S3SegmentLengthsM = { 300.0, 120.0, 200.0, 180.0 };
+
         /// <summary>配置根 JSON。</summary>
         public JsonValue Root { get; private set; }
 
@@ -52,7 +58,94 @@ namespace SZDQ.Config
             errors.AddRange(JsonSchema.Validate(root, schema));
             if (errors.Count > 0) return null;
 
+            // schema 只覆盖单字段约束；S3 的总长/四段/连续性是跨字段契约，
+            // 必须在这里（生产加载路径）拦住，不能只靠离线自检兜底。
+            List<string> contractErrors;
+            if (!ValidateSegmentContract(root, out contractErrors))
+            {
+                errors.AddRange(contractErrors);
+                return null;
+            }
+
             return new RouteSpec(root);
+        }
+
+        /// <summary>
+        /// per-segment 契约校验：只对 <see cref="S3SegmentId"/> 生效。
+        ///
+        /// 自写的 draft-07 子集不支持跨字段约束（startM 连续性、子段总和），
+        /// 也不支持按 id 分支的 if/then，所以这部分放在生产加载代码里。
+        /// 数值只对本段生效，m0_equivalent 等其它段照旧通过。
+        /// </summary>
+        public static bool ValidateSegmentContract(JsonValue root, out List<string> errors)
+        {
+            errors = new List<string>();
+            if (root == null)
+            {
+                errors.Add("契约校验：路段根节点为空");
+                return false;
+            }
+
+            if (!string.Equals(root.StringOr("id", string.Empty), S3SegmentId, StringComparison.Ordinal))
+                return true;
+
+            JsonValue road = root["road"];
+            double length = road == null ? 0.0 : road.NumberOr("lengthM", 0.0);
+            if (Math.Abs(length - 800.0) > 1e-4)
+                errors.Add("S3 契约：road.lengthM 必须为 800 m（实际 " + F(length) + "）");
+
+            double nonMotorWidth = road == null ? 0.0 : road.NumberOr("nonMotorLaneWidthM", 0.0);
+            if (Math.Abs(nonMotorWidth - 1.9) > 1e-4)
+                errors.Add("S3 契约：road.nonMotorLaneWidthM 必须为 1.9 m（实际 " + F(nonMotorWidth) + "）");
+
+            JsonValue profile = root["roadProfile"];
+            if (profile == null || profile.Kind != JsonKind.Object)
+            {
+                errors.Add("S3 契约：缺少 roadProfile 对象");
+            }
+            else
+            {
+                double profileBikeWidth = profile.NumberOr("bikeLaneWidthM", 0.0);
+                if (Math.Abs(profileBikeWidth - 1.9) > 1e-4)
+                    errors.Add("S3 契约：roadProfile.bikeLaneWidthM 必须为 1.9 m（实际 " + F(profileBikeWidth) + "）");
+            }
+
+            JsonValue subs = root["subSegments"];
+            if (subs == null || subs.Kind != JsonKind.Array || subs.Items.Count != S3SegmentLengthsM.Length)
+            {
+                errors.Add("S3 契约：subSegments 必须恰好 " + S3SegmentLengthsM.Length + " 段");
+                return errors.Count == 0;
+            }
+
+            double cursor = 0.0;
+            for (int i = 0; i < S3SegmentLengthsM.Length; i++)
+            {
+                JsonValue sub = subs.Items[i];
+                if (sub == null || sub.Kind != JsonKind.Object)
+                {
+                    errors.Add("S3 契约：第 " + i + " 段不是对象");
+                    continue;
+                }
+
+                double start = sub.NumberOr("startM", -1.0);
+                double segmentLength = sub.NumberOr("lengthM", -1.0);
+                if (Math.Abs(start - cursor) > 1e-4)
+                    errors.Add("S3 契约：第 " + i + " 段 startM 应承接上一段末尾 " + F(cursor) + "（实际 " + F(start) + "）");
+                if (Math.Abs(segmentLength - S3SegmentLengthsM[i]) > 1e-4)
+                    errors.Add("S3 契约：第 " + i + " 段 lengthM 应为 " + F(S3SegmentLengthsM[i]) + "（实际 " + F(segmentLength) + "）");
+
+                cursor += segmentLength;
+            }
+
+            if (Math.Abs(cursor - 800.0) > 1e-4)
+                errors.Add("S3 契约：四子段合计必须为 800 m（实际 " + F(cursor) + "）");
+
+            return errors.Count == 0;
+        }
+
+        private static string F(double value)
+        {
+            return value.ToString("0.####", CultureInfo.InvariantCulture);
         }
 
         // ---------------- 顶层 ----------------
