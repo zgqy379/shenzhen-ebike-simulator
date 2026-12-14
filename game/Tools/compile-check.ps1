@@ -71,6 +71,20 @@ $refs = $refs | Sort-Object -Unique
 $runtime = Get-ChildItem (Join-Path $Project 'Assets\Scripts') -Recurse -Filter '*.cs' -ErrorAction SilentlyContinue
 $editor  = Get-ChildItem (Join-Path $Project 'Assets\Editor') -Recurse -Filter '*.cs' -ErrorAction SilentlyContinue
 
+# 只把「无 asmdef 祖先」的脚本当作预定义程序集（Assembly-CSharp / Editor）源文件；
+# 带 asmdef 的模块目录由 Unity 分别编译，其产物已作为引用从 Library\ScriptAssemblies 取，
+# 同名类型若再编入预定义程序集会触发 CS0433。
+function Test-HasAsmdefAncestor([string]$file) {
+    $dir = Split-Path -Parent $file
+    while ($dir -and $dir.StartsWith((Join-Path $Project 'Assets'))) {
+        if (Test-Path (Join-Path $dir '*.asmdef')) { return $true }
+        $dir = Split-Path -Parent $dir
+    }
+    return $false
+}
+$runtime = $runtime | Where-Object { -not (Test-HasAsmdefAncestor $_.FullName) }
+$editor  = $editor  | Where-Object { -not (Test-HasAsmdefAncestor $_.FullName) }
+
 if ($Only.Count -gt 0) {
     $runtime = $runtime | Where-Object { $Only -contains 'runtime' }
     $editor  = $editor  | Where-Object { $Only -contains 'editor' }
