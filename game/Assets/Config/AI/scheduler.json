@@ -6,6 +6,7 @@
   "title": "调度、密度与 AI 更新频率",
   "description": "沿样条按需生成 / 回收的调度参数、密度曲线与 AI 预算。AI 更新频率按需求 8.5 写入，但与 技术架构设计.md 6.3 不一致，属 W8 待拍板项。",
   "density": {
+    "interpretation": "需求 8.1 的 112–333 指路段密度上限口径；需求 11.6 的同屏预算（≤250/150/90）为硬约束，调度按同屏预算执行（2026-12-14 人工拍板，W5）。",
     "bySegment": {
       "S1": "low",
       "S2": "medium",
@@ -61,8 +62,7 @@
     "near": 60,
     "far": 15,
     "farther": 5,
-    "origin": "provisional_pending_W8",
-    "pending": "按需求 8.5（玩家附近 60 Hz / 远处 15 Hz / 更远 5 Hz）写入；技术架构设计.md 6.3 写的是近 20 / 中 10 / 远 5 Hz，两者不一致，属方案 §7 W8 待人工拍板。拍板后只改本文件。",
+    "origin": "requirement_anchor",
     "source": "需求文档 8.5 AI 更新频率；规划/M1-内容型垂直切片-设计方案.md §3.4、§7 W8"
   },
   "budgets": {
@@ -71,6 +71,7 @@
       "mid": 150,
       "low": 90,
       "origin": "requirement_anchor",
+      "interpretation": "同屏硬预算；与 density.interpretation 的路段密度口径并存不冲突（2026-12-14 拍板，W5）",
       "source": "需求文档 8.5（高档 ≤250、低档 ≤90）；中档 150 取自 验收标准.md 4.1"
     },
     "perAgentAiMsPerFrame": {
@@ -117,9 +118,9 @@
     "acceptanceSource": "验收标准.md 2.4 生态动态（建议阈值）与 13.3 验收·生态（骑手抢道/逆行占比 10%–40% 不可降）",
     "outputPath": "game/Logs/m1-behavior-stats.json"
   },
-  "pendingDecisions": [
-    "W5（数量级 vs 同屏预算）",
-    "W8（AI 更新频率）"
+  "decidedDecisions": [
+    "W5（2026-12-14）：8.1 路段密度为上限口径，11.6 同屏预算为硬约束，并存按同屏预算执行",
+    "W8（2026-12-14）：按需求 8.5 执行，更新频率 60/15/5 Hz；技术架构 6.3 已是同值"
   ],
   "sources": [
     "深圳电鸡模拟器-需求文档.md 8.1 Agent 类型与核心参数",

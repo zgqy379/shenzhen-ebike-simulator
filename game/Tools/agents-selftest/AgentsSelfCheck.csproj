@@ -22,6 +22,8 @@
     <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
     <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
     <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/World/IWorldSegmentProvider.cs" />
+    <Compile Include="../../Assets/Scripts/World/RouteSegmentLoader.cs" />
     <Compile Include="../../Assets/Scripts/Agents/*.cs" />
     <Compile Include="../../Assets/Scripts/Events/*.cs" />
     <Compile Include="../../Assets/Tests/Shared/**/*.cs" />
