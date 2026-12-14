@@ -104,3 +104,10 @@
 - 跨文件一致：横幅同屏 2/3.6 s/danger 常驻/色条 4 px 与 event_prompts 一致；Toast 2.8/4.0 与 subtitles 一致
 - **已知冲突（未改数据）**：hud.ride 的 small tier 多出 EventBanner/Toast/ContextKey/CinematicBadge/PhonePauseKey（需求只留速度/电量/时间）；bottom-center 与 top-right 多元素无叠放顺序；PhotoEntry 属 W7
 - 自检：`dotnet run --project game/Tools/ui-selftest/UiSelfCheck.csproj`（65 项，conflicts 8 / pending 1），证据 `game/Logs/m1-ui-checks.json`（本地）
+
+## M1 输入抽象（2026-12-14）
+
+- `game/Assets/Scripts/Input/Core/`：`InputPipeline`（多设备→最近活动→死区/灵敏度/回正/巡航）+ `InputSpec`（读 `UI/input_hints.json`：9 动作、200 ms、48/56 dp、5 辅助、手柄 3 类）
+- `HasActivity` 必须是「本帧新输入事件」：按住不放不产生事件，否则触屏每帧抢设备、键鼠切不过来
+- 辅助口径（假设值待实测）：灵敏度 0.7/1.0/1.3；自动回正 2.5/s；自动巡航油门 `(目标−当前)/4`；刹车优先、手动油门不被覆盖；重力感应默认关、死区 0.1
+- 自检：`dotnet run --project game/Tools/input-selftest/InputSelfCheck.csproj`（42 项），证据 `game/Logs/m1-input.json`（本地）
