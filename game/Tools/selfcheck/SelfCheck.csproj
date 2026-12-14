@@ -23,6 +23,11 @@
     <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
     <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
     <Compile Include="../../Assets/Scripts/Save/**/*.cs" />
+    <!-- Shared 断言已覆盖 Agent/Event/World：这些是纯 C# 核心，Unity 适配层不编。 -->
+    <Compile Include="../../Assets/Scripts/Agents/*.cs" />
+    <Compile Include="../../Assets/Scripts/Events/*.cs" />
+    <Compile Include="../../Assets/Scripts/World/IWorldSegmentProvider.cs" />
+    <Compile Include="../../Assets/Scripts/World/RouteSegmentLoader.cs" />
     <Compile Include="../../Assets/Tests/Shared/**/*.cs" />
   </ItemGroup>
 
