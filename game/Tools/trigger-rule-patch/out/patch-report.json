@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 事件框架 · trigger.rule 补丁生成（2026-12-14）",
+  "note": "补丁文件不是运行时配置：评审通过后复制到 game/Assets/Config/Events/ 对应文件，再跑事件自检。",
+  "sourceConfig": "E:\\深圳电鸡模拟器\\.worktrees\\events-20261214\\game\\Tools\\events-selftest\\fixtures\\Config",
+  "summary": { "expected": 12, "patched": 12, "allConfigDriven": true },
+  "events": [
+    { "id": "T01", "kind": "Signal", "signals": ["riderPass"], "configDriven": true, "file": "out/Events/T01.json" },
+    { "id": "T02", "kind": "Signal", "signals": ["junctionGreen"], "configDriven": true, "file": "out/Events/T02.json" },
+    { "id": "T03", "kind": "Signal", "signals": ["headOn"], "configDriven": true, "file": "out/Events/T03.json" },
+    { "id": "T04", "kind": "Signal", "signals": ["parkedBlock"], "configDriven": true, "file": "out/Events/T04.json" },
+    { "id": "R01", "kind": "Violation", "signals": [], "configDriven": true, "file": "out/Events/R01.json" },
+    { "id": "R02", "kind": "Signal", "signals": ["policeStop"], "configDriven": true, "file": "out/Events/R02.json" },
+    { "id": "R05", "kind": "Signal", "signals": ["wrongLane"], "configDriven": true, "file": "out/Events/R05.json" },
+    { "id": "R06", "kind": "Signal", "signals": ["reverseFined"], "configDriven": true, "file": "out/Events/R06.json" },
+    { "id": "W01", "kind": "Random", "signals": [], "configDriven": true, "file": "out/Events/W01.json" },
+    { "id": "A05", "kind": "Signal", "signals": ["puddleSplash"], "configDriven": true, "file": "out/Events/A05.json" },
+    { "id": "F01", "kind": "TimeWindow", "signals": [], "configDriven": true, "file": "out/Events/F01.json" },
+    { "id": "F02", "kind": "TimeWindow", "signals": [], "configDriven": true, "file": "out/Events/F02.json" }
+  ]
+}

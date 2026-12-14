@@ -96,3 +96,4 @@
 - 实测（离线）：0→20 km/h 4.508 s；20 km/h 干地刹车 3.177 m；小雨/暴雨 ×1.202/×1.403；低速转弯半径 1.80 m（20 km/h 3.68 m）；倾角 18.0°；120 s 峰值 25.00 km/h（硬上限）；电量 1.000%/100 m；剐蹭硬直 0.6 s
 - 口径：需求锚点为真——`derived.brakeDecelMps2Dry=2.425` 与 3.2 m 不自洽（应为 4.82），加载时按锚点反推并记上游诊断；电量测量须固定 20 km/h 跑满 100 m，滑行测会得 0.51%
 - 自检：`dotnet run --project game/Tools/handfeel-selftest/HandfeelSelfCheck.csproj`（21 项），证据 `game/Logs/m1-handfeel.json`（本地）
+- trigger.rule 补丁：`game/Tools/trigger-rule-patch/` 生成 12/12 配置可解析的 `trigger.rule`（`out/Events/*.json`，未采用）；数据会话评审后复制回 `Config/Events`，`trigger_source` 应全变配置自带

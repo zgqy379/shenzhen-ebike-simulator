@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "T04",
+  "name": "机动车违停占道",
+  "category": "traffic",
+  "categoryLabel": "交通类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "桥下 / 出段违停占用非机动车道（子段 620–800 m，含 3 处违停位）",
+    "conditions": [
+      "玩家沿非机动车道前进",
+      "前方违停车辆占用非机动车道净宽",
+      "违停车辆处于静止状态"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）",
+    "rule": {
+      "kind": "signal",
+      "segments": [
+        "S3"
+      ],
+      "distanceM": [
+        620,
+        800
+      ],
+      "signals": [
+        "parkedBlock"
+      ]
+    }
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "违停机动车",
+    "非机动车道",
+    "可能的行人（人行道分支）"
+  ],
+  "feedback": {
+    "subtitle": "这车停这儿，非机动车道过不去了。",
+    "sfx": "环境层车流 + 事件层 ev_t04_parked_block_2p4s",
+    "haptics": "无震动（静态阻碍，靠空间关系表达）",
+    "uiPrompt": "事件横幅 warn 级，底部居中，3.6 s",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_t04_parked_block_2p4s",
+    "ledgerAssetId": "aud_m1_ev_t04_parked_block_2p4s",
+    "durationSeconds": 2.4,
+    "path": "音频/M1五层/04_事件/ev_t04_parked_block_2p4s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏 + 桥下阴影（烘焙阴影）",
+    "cameraHint": "追尾镜头随玩家减速，保持违停车在画面内",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 5,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [
+    {
+      "id": "T04-C1",
+      "label": "绕行到机动车道",
+      "consequence": "绕行有被拍风险（可触发 R01 无人机喊话）",
+      "origin": "需求原文 7.2 T04"
+    },
+    {
+      "id": "T04-C2",
+      "label": "等待",
+      "consequence": "原地等待，损失时间",
+      "origin": "需求原文 7.2 T04"
+    },
+    {
+      "id": "T04-C3",
+      "label": "从人行道挤过",
+      "consequence": "人行道挤过可能撞到行人",
+      "origin": "需求原文 7.2 T04"
+    }
+  ],
+  "choicesNote": "需求原文的玩家选择（照抄第 7 章）",
+  "microResponses": [],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "T04-ORIGIN",
+      "text": "绕行有被拍风险；人行道挤过可能撞到行人",
+      "origin": "需求原文 7.2 T04"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_t04_parked_block",
+    "assertions": [
+      "事件可触发且 3 个玩家选择均可选",
+      "绕行分支可被 R01 规则检测到（走机动车道）",
+      "人行道分支可产生与行人碰撞"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.2 T04",
+    "规划/M1-内容型垂直切片-设计方案.md §2.1（子段④桥下/出段 180 m，违停占用非机动车道）",
+    "需求文档 8.2 临停与开门"
+  ]
+}

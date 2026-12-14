@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 配置数据底座 · 事件库（2026-12-14，agent 生成）",
+  "generatorNote": "本轮只落数据与校验脚本，不含任何引擎侧接线。事件名单、微应对文本、字段口径全部来自 深圳电鸡模拟器-需求文档.md 第 7 章与 规划/M1-内容型垂直切片-设计方案.md 表 2.2；需求原文一律不改写，微应对只存在于本目录的 microResponses 字段。",
+  "id": "T03",
+  "name": "逆行电动车迎面而来",
+  "category": "traffic",
+  "categoryLabel": "交通类",
+  "segments": [
+    "S3"
+  ],
+  "trigger": {
+    "by": "非机动车道内对向出现逆行电动车",
+    "conditions": [
+      "玩家位于非机动车道",
+      "对向 Agent 处于逆行状态（三分离路段概率低，见 AI/agent_params.json）",
+      "双方相对接近"
+    ],
+    "densityIntervalSeconds": {
+      "min": 8,
+      "max": 12
+    },
+    "densitySource": "需求文档 7.8：S3 为 8–12 s 间隔（高压段）",
+    "rule": {
+      "kind": "signal",
+      "segments": [
+        "S3"
+      ],
+      "signals": [
+        "headOn"
+      ]
+    }
+  },
+  "involvedObjects": [
+    "玩家主角与电鸡",
+    "逆行电动车 Agent",
+    "非机动车道护栏 / 花箱"
+  ],
+  "feedback": {
+    "subtitle": "有车逆着开过来了。",
+    "sfx": "载具层对向电机啸叫 + 事件层 ev_t03_headon_1p8s",
+    "haptics": "中震 120 ms ×1（M1 呈现设定，待引擎实测）",
+    "uiPrompt": "事件横幅 danger 级，常驻至处理（美术方向/HUD设计-v0.2.md §4）",
+    "voiceTrack": "字幕必配、语音可单独关闭（需求 10.1 语音层、验收标准 2.7 硬门槛）"
+  },
+  "audio": {
+    "layer": "事件",
+    "primaryId": "ev_t03_headon_1p8s",
+    "ledgerAssetId": "aud_m1_ev_t03_headon_1p8s",
+    "durationSeconds": 1.8,
+    "path": "音频/M1五层/04_事件/ev_t03_headon_1p8s.wav",
+    "layerPolicy": "需求 10.1：事件层高优先级、可打断"
+  },
+  "visualState": {
+    "timePreset": "dusk",
+    "weatherPreset": "clear",
+    "lightingState": "黄昏 + 冷影侧压",
+    "cameraHint": "追尾镜头微前推，强调对向来车",
+    "realtimePointLights": 0,
+    "lightPolicy": "需求 9.3 / 11.6 纪律 3：实时点光恒为 0，路灯与店招一律烘焙或贴花"
+  },
+  "durationSeconds": 4,
+  "durationOrigin": "M1 呈现设定（事件横幅常规 3.6 s、danger 常驻至处理，见 美术方向/HUD设计-v0.2.md §4）；需求文档未给事件时长",
+  "interruptible": false,
+  "choices": [
+    {
+      "id": "T03-C1",
+      "label": "靠右让行",
+      "consequence": "让行安全",
+      "origin": "需求原文 7.2 T03"
+    },
+    {
+      "id": "T03-C2",
+      "label": "鸣笛",
+      "consequence": "可能让对方减速",
+      "origin": "需求原文 7.2 T03"
+    },
+    {
+      "id": "T03-C3",
+      "label": "对冲",
+      "consequence": "对冲则摔车",
+      "origin": "需求原文 7.2 T03"
+    }
+  ],
+  "choicesNote": "需求原文的玩家选择（照抄第 7 章）",
+  "microResponses": [],
+  "microResponsePolicy": "微应对不影响事件走向：不产生罚款、不改状态数值、不解锁额外见闻录、不影响触发与结算（规划/M1-内容型垂直切片-设计方案.md 表 2.2 说明、W4）",
+  "consequences": [
+    {
+      "id": "T03-ORIGIN",
+      "text": "让行安全；鸣笛可能让对方减速；撞上则摔车",
+      "origin": "需求原文 7.2 T03"
+    }
+  ],
+  "chronicleUnlock": null,
+  "acceptance": {
+    "items": [
+      "A5",
+      "A15",
+      "B4"
+    ],
+    "automationCaseId": "case_t03_headon",
+    "assertions": [
+      "事件可触发且 3 个玩家选择均可选",
+      "对冲分支可触发摔车（事件层通用音 ev_fall_1p6s）",
+      "让行分支不产生摔车"
+    ]
+  },
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库",
+    "规划/M1-内容型垂直切片-设计方案.md 表 2.2（M1 事件 12 个与微应对）",
+    "规划/M1-内容型垂直切片-设计方案.md 表 A5 / A15、B4（13.3 事件行与验收事件行）",
+    "需求文档 7.2 T03",
+    "需求文档 8.2 逆行（部分 Agent 在非机动车道内逆行）"
+  ]
+}
