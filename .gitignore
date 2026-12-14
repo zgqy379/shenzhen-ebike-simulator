@@ -5,6 +5,28 @@
 .workbuddy/
 .arts/
 .security/
+.codeartsdoer/
+.mimocode/
+.zcode/
+.zwork/
+.worktrees/
+
+# 误在仓库根目录打开团结工程时生成的本地缓存与工程配置空壳；正式工程只放 game/
+# 只锚定仓库根，game/ 下的同名目录照常入库
+/Library/
+/Packages/
+/ProjectSettings/
+/UserSettings/
+/Logs/
+/Temp/
+/Obj/
+/MemoryCaptures/
+/Build/
+
+# 构建日志：本地产物，含本机绝对路径与机器信息，不入库；
+# 关键证据（命令、退出码、关键日志片段、jstack）已抄进 经验沉淀/2026-12-13-Android构建.md
+# 与 经验沉淀/2026-12-13-引擎工程与构建.md，入库即可追溯。目录本地保留。
+.build-logs/
 
 # 系统与编辑器临时文件
 Thumbs.db
@@ -15,3 +37,14 @@ Desktop.ini
 
 # WorkBuddy 媒体元数据与运行时文件
 *.miora
+
+# Python 字节码缓存
+__pycache__/
+*.py[cod]
+
+# Unity 目录监控临时文件（编辑器运行时生成，不入库）
+~UnityDirMonSyncFile~*
+
+# 多 agent 临时任务空间
+.dumate/
+trash/

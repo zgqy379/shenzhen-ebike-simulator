@@ -21,6 +21,9 @@
 - 显示字体：得意黑 Smiley Sans（OFL 1.1，带保留字体名；子集改名 SZDQ Display，许可文本在 `UI设计/字体/`）；2026-12-13 用户确认维持；数字单独用 Barlow SemiBold（OFL 1.1）；繁体版整包换思源黑体 Heavy
 - 仓库公开；全程 agent 开发，人工只验收
 - 电机声：啸叫主频 = 6 × 电气频率（30.505 Hz × km/h，25 km/h 时 763 Hz）；负载只改响度与音色，不改音高；离线参考合成与验证在 `音频/电机声/`（2026-12-13）
+- 电机声实现收敛（2026-12-14）：参数单一事实源 `音频/电机声/motor_params.json`，权威核心 `motor_synth.py::synthesize()`（纯标准库），`tools/audio/synth_m1_audio.py` 薄封装复用，`MotorSound.cs` 为受控副本；一致性由 `tools/audio/verify_motor_parity.py` 机器校验（30 项）。此前 synth_m1_audio 的 motor_sound() 是近似重写（速度门线性裁剪、无微抖、齿轮与胎噪口径不同），已废弃。
+- M1 五层音频资产：全部程序化自研（自制、可商用免署名、无第三方录音），脚本 `tools/audio/synth_m1_audio.py`（numpy 合成 + ffmpeg ebur128 实测），产物 `音频/M1五层/`（底噪 3 / 环境 5 / 载具 5 / 事件 20 / 配乐 2，共 35 个 44.1 kHz 16-bit WAV）；响度口径＝分层目标 底噪 −33 / 环境 −26 / 载具 −20 / 事件 −16 / 配乐 −21 LUFS，混音总线实测 −16.0 LUFS（2026-12-14，含第二轮补缺口：护栏碰撞、远处工地、空调外机群、喊话器独立素材）
+- 响度测量口径（2026-12-14 定）：持续/循环类用 LUFS-I，短瞬时事件用 LUFS-M max（瞬时值）；本机 ffmpeg 9.0.2 的 ebur128 不打 framelog，瞬时值要用 `ffprobe -f lavfi amovie=...,ebur128=metadata=1` 读 `lavfi.r128.M`，且 lavfi 解析不了 Windows 绝对路径（盘符冒号会被截断），必须用相对仓库根目录的路径 ＋ `cwd`
 
 ## 账号与环境（2026-12-12 核对）
 
@@ -28,11 +31,15 @@
 - 代码仓库：https://github.com/zgqy379/shenzhen-ebike-simulator （公开，2026-12-12 建立并推送）
 - Colab：用户自行打开过标签页，登录状态未核验
 - 本机：无独立显卡、无 macOS、无苹果设备
-- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；**Hub 实际未安装**（无 exe、无卸载项，只剩配置目录与日志）；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 上午批处理与 GUI 均停在许可检查（退出码 1，`No valid Unity Editor license found` / `No ULF license found`），**同日下午已激活**：Windows 构建日志出现 `Successfully updated license`、`Build succeeded`、`isNoWatermarkBuild=1`、退出码 0；`licenseExpirationTime='1797320348'`（UTC 2026-12-15 07:39:08），为个人版 2 天试用，**到期前必须由人工处理授权**。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消
-- 已安装（2026-12-12 只读核对）：DevEco Studio 26.0.0.851 与 OpenHarmony SDK API 26（26.0.0.105），SDK 路径由环境变量 `DEVECO_SDK_HOME` 指向；Android SDK 与 NDK（build-tools 34 / 36 / 37、platforms android-31 至 36.1、NDK 27 / 28，无 cmdline-tools）；系统 `JAVA_HOME` 是 JDK 25；鸿蒙与 Android 的构建都还没验证过
+- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；2026-12-12 核对时 Hub 未安装（只剩配置目录与日志）；**2026-12-13 下午 Hub 已安装并运行**，许可也已激活，见下文；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 上午批处理与 GUI 均停在许可检查（退出码 1，`No valid Unity Editor license found` / `No ULF license found`），**同日下午已激活**：Windows 构建日志出现 `Successfully updated license`、`Build succeeded`、`isNoWatermarkBuild=1`、退出码 0；`licenseExpirationTime='1797320348'`（UTC 2026-12-15 07:39:08），为个人版 2 天试用，**到期前必须由人工处理授权**。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消
+- 引擎工程（2026-12-13）：`game/` 用编辑器自带 3D 模板创建；URP 已挂载（manifest 写 14.0.6，实际解析为团结定制版 14.2.0-t1），GraphicsSettings 与六档质量均引用 `Assets/Settings/UniversalRP.asset`；`BuildTarget.OpenHarmony` = 48；URP 基线 Windows 构建成功（约 98 MB）。Android 构建要求工程路径为 ASCII，而仓库路径含中文，需用 ASCII 盘符别名（subst）或 CI 构建；模板自带的 collab-proxy 1.13.5 与编辑器不兼容，已从 manifest 移除
+- 已安装（2026-12-12 只读核对）：DevEco Studio 26.0.0.851 与 OpenHarmony SDK API 26（26.0.0.105），SDK 路径由环境变量 `DEVECO_SDK_HOME` 指向；Android SDK 与 NDK（build-tools 34 / 36 / 37、platforms android-31 至 36.1、NDK 27 / 28，无 cmdline-tools）；系统 `JAVA_HOME` 是 JDK 25；鸿蒙与 Android 的构建结果分别以 `M0-启动清单.md` 第 10 节和 `任务看板.md` 为准，本行只记录 SDK 安装事实
 - 构建以模块自带的工具链为准（2026-12-13 装好）：Android 用模块里的 SDK（platforms 33 / 34 / 35、build-tools 34.0.0、NDK r23b）与 OpenJDK 17.0.17；鸿蒙用模块里的 SDK 26.0.0.38、Node 24.14.1、OpenJDK 17.0.17。系统里的 Android SDK / JDK 25 不参与引擎构建
+- **JVM 不走 Windows 系统代理**（2026-12-13 22:00 实测）：本机系统代理是 Clash Verge `127.0.0.1:7890`（`ProxyEnable=1`），.NET 直连 `dl.google.com` 正常，但编辑器自带 OpenJDK 17 默认不走 WinINET 代理，直连会卡在 socket read 且无超时。症状是批处理停在 `DisplayProgressbar: Detecting Android SDK` 十分钟无进展（`sdkmanager --list` 卡死，jstack 见 `DownloadCache.openUrl` → `SocketInputStream.read`）。做法：构建前设 `JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=7890 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=7890"`，并在 `~/.gradle/gradle.properties` 写同样的 `systemProp.*`。这两处在工程之外，换机器或换代理端口要重设，CI 不要照抄
+- **Android APK 已产出**（2026-12-13 22:07）：`game/Build/Android/ShenzhenEbikeSim.apk`，26,968,024 字节（25.72 MB），包名 `com.szdq.shenzhenebike`，Unity debug keystore 签名，只含 `armeabi-v7a`；工程路径走 junction `E:\sz-ebike-build\game`（ASCII），Gradle 工程因此落在全 ASCII 路径。完整过程见 `经验沉淀/2026-12-13-Android构建.md`
 - 团结引擎鸿蒙的官方要求（2026-12-12 查手册 1.11）：DevEco Studio ≥ 5.1.0 Release、OpenHarmony ≥ 5.0.1（API 13）；鸿蒙构建支持模块自带 OpenHarmony SDK、Node.js 与 OpenJDK；模拟器需 1.7.1 及以上
-- 本环境可用：内置 AI 生图、Playwright 自动化测试。2026-12-13 实测当前 PATH 的 Python 没有 Playwright；可用解释器是 DoubaoWork 沙箱运行时 `sandbox_runtime/bases/ca52cca8393ceb2a8741a52854fa7fa0/python/python.exe`（位于本机应用数据目录，不写入交付文档），已装 playwright、pillow、fonttools、brotli，并用 `channel="msedge"` 驱动 Edge。**另可直接用 `~/.workbuddy/binaries/python/versions/3.13.12/python`（已装 pillow 13.0.0）做图片合成**，不依赖上述沙箱解释器
+- **鸿蒙命令行出包已跑通**（2026-12-14，三次增量构建 83–86 秒、0 错误）：工程必须放在**物理 ASCII 目录**，junction / subst 会被 Hvigor 解析回中文真实路径；SDK 采用 `<OH_SDK_ROOT>/26.0.0/{ets,js,native,toolchains,previewer}`，Unity 设置指向 `26.0.0`，`local.properties` 的 `sdk.dir` 才是 `<OH_SDK_ROOT>`；缺 `previewer` 会触发联网下载与许可错误，已用 DevEco 同 API 26 组件补上。构建脚本优先读 `SZDQ_OH_SDK_ROOT`，否则复用编辑器已保存的有效目录。**最终 `.app` 内 HAP 验签失败（无签名块），真机安装/运行未验证**；详见 `经验沉淀/2026-12-13-引擎工程与构建.md` 与 `验收/M0/OpenHarmony-20261214/`
+- 本环境可用：内置 AI 生图、Playwright 自动化测试。2026-12-13 实测当前 PATH 的 Python 没有 Playwright；可用解释器是本机沙箱运行时里已装依赖的 `python.exe`（具体绝对路径只留在临时 QA 脚本，不写入公开文档），已装 playwright、pillow、fonttools、brotli，并用 `channel="msedge"` 驱动 Edge。**另可直接用 `~/.workbuddy/binaries/python/versions/3.13.12/python`（已装 pillow 13.0.0）做图片合成**，不依赖上述沙箱解释器
 - **内置生图服务凭据已恢复**（2026-12-13 13:20 实测 6 次调用全部成功）。同日上午记录的「三次 `Invalid credential`」是临时故障，结论已过期，不要再据此判断生图不可用。接手时若又遇到失败，先实跑一次再下结论
 - 沙箱 Python 没有 numpy（2026-12-13 实测）；脚本尽量只用标准库
 
@@ -48,6 +55,8 @@
 - 非机动车道按真实宽度画：约 1.5–2 m
 - 概念图不带 HUD；HUD 单独设计后叠加
 - 远景不出现形似真实地标的高楼；不出现可读品牌名、真实商标、警用标识
+- UI/HUD 图标一律单色线性 SVG（viewBox 0 0 24 24、描边 1.8、圆角端点、`currentColor`），禁用 emoji；事件级别用左侧 4px 色条表达（2026-12-13）
+- 浅色玻璃边缘定稿：描边 `rgba(15,23,32,.16)` ＋ 顶部内高光 ＋ 投影；深色对应 `rgba(255,255,255,.14)` ＋ 内高光 ＋ `0 4px 14px rgba(0,0,0,.35)`（`UI设计/09` §3.2）
 
 ## 字体许可（2026-12-12 核实）
 
@@ -73,3 +82,18 @@
 - github.com 有时解析到连不上的 IP（api.github.com 正常）：用 `git -c http.curloptResolve=github.com:443:<可达 IP>` 临时指定，证书仍按 github.com 校验
 - **检查换行符不要用 `grep -c $'\r'`**：Git Bash 下 `$'\r'` 被当成空模式，会匹配每一行，数字等于文件总行数，看起来像全文 CRLF。改用 Python 读字节 `raw.count(b'\r')` 判断（2026-12-13 实测）
 - **社区性能数字不可引用**：搜索到的 Unity 移动端耗时数据多数来自疑似批量生成的内容站（tsight.io、mhpn.cn、xmohe.com、blog.gitcode.com 等），互相矛盾且含「可维护性提升 60%」这类无法测量的编造指标。技术依据只认 Unity 官方文档
+- ego-browser（新版 0.6.4）的 `task.page(label)` 只引用已存在的 Page，需先 `await task.newPage()`；旧脚本里的 `task.page('p1')` 是沿用了残留页面。脚本用文件方式（write 工具写盘）可安全含中文路径，命令行 `-e` 里只放编码后的 `file:///` URL（2026-12-13 实测）
+
+## 3D 资产链（2026-12-14 实测，Phase 0 ① / R1）
+
+- **本机跑不了 TRELLIS.2**：显卡是 AMD 核显 512 MB，无 CUDA、无独显（需求 11.14）。云端免费 GPU 只能靠 Kaggle；用户 Kaggle 账号已注册，但**本机 kaggle MCP 凭据未配置**（kaggle_auth_status → configured: false），要跑 TRELLIS.2 得由人工提供 token，agent 不碰
+- **CC0 库里没有踏板式电动车**：Quaternius / 100 Avatars / Kenney 有车但没有电鸡；Quaternius 现行许可是「可商用免署名但禁止再分发资产包」（旧页面仍写 CC0），引用时要按实际条款记，别一律写 CC0
+- **已走通的路**：自制程序化几何 → OBJ → 团结引擎 ModelImporter → 材质 → 刚体 rig → 场景 → 渲染截图，零预算零账号。生成器 game/Tools/Ebike/generate_ebike.py，引擎管线 game/Assets/Editor/EbikeAssetPipeline.cs，证据见 经验沉淀/2026-12-14-3D资产链与主角电鸡.md
+- **编辑器批处理三个坑**（2026-12-14 实测）：① -logFile 的目录不能以点开头（.build-logs/ 会被拒），日志要写到 %TEMP% 再拷回；② 同一台机上同时有多个编辑器实例时，Unity 项目锁按**工程真实路径**算，用 worktree / 工程副本即可并行；③ 别人未提交的 .cs 若编码损坏（非 UTF-8），会让**整个工程编译失败**、连带阻塞你的批处理——遇到这种就切到自己的 worktree 跑，不要改别人的文件
+
+## Android 模拟器验证（2026-12-14 实测）
+
+- **团结 2022.3 不认 Unity 6 的 `.meta` guid**：仓库里 51 个 `.meta` 的 guid 是 56 字符 base64，在团结 2022.3 里全部解析失败，连锁出「脚本丢失 / `[URP] No URP Asset collected` / 3D 黑屏」三种症状。修法是重写为 32 位小写 hex 并同步改引用点，**改完必须清空该 worktree 的 `game/Library`**，否则 AssetDatabase 缓存旧映射，场景会写出 `m_Script: {fileID: N}` 本地引用 → 运行时 `level0 is corrupted!` SIGTRAP。场景重建与打包必须同一进程（`-executeMethod BuildScript.BuildAndroidWithScene`）。详见 `经验沉淀/2026-12-14-模拟器验证.md`
+- **模拟器出包必须 IL2CPP + arm64-v8a + x86_64**：API 37 的 x86_64 模拟器 `abilist32` 为空，armeabi-v7a 包报 `INSTALL_FAILED_NO_MATCHING_ABIS`；x86_64 又不允许 Mono 后端。本机 AVD `sz_ebike_api37`（`C:\Users\dqy\.android\avd\`，手写 config.ini）能跑通
+- **Unity 的帧率在模拟器上要从引擎侧取**：`dumpsys gfxinfo` 与 `dumpsys SurfaceFlinger --latency` 都拿不到 Unity 帧统计（Unity 用自己的 SurfaceView 直出），只能引擎内实测后打 logcat
+- **仓库里三个既有缺陷**（编辑器 Play 也复现）：`M0TrafficPool._all` 不序列化 → 运行时池恒空、HUD 显 `AI 0 / 池 0`；`AICruiser` 巡航初值只在 `ResetForSpawn` 里设 → 初始摆放的 AI 站着不动；路面只有 200 m，开出去是虚空

@@ -637,23 +637,41 @@ public static class M0SceneBuilder
         M0TrafficPool pool = poolGo.AddComponent<M0TrafficPool>();
         pool.targetActive = AiActiveCount;
         pool.randomSeed = Seed;
-        pool.spawnZ = -6f;
+        pool.spawnZ = -10f;
         pool.spawnSpeedRangeKmh = new Vector2(12f, 22f);
-        pool.laneCenterX = new float[] { NonMotorLaneCenterX, NonMotorLaneCenterX, 1.75f, -1.75f };
+        pool.laneCenterX = new float[] { NonMotorLaneCenterX - 0.45f, NonMotorLaneCenterX + 0.45f, 1.75f, -1.75f };
 
-        // 出生车道分布：非机动车道为主（6 辆），机动车道各 2 辆 —— 还原深圳电鸡真实混行状态。
+        // 出生车道分布（2026-12-14 调整）：原布局把 6 辆排在非机动车道同一条中心线上、间距固定 18 m，
+        // 最近的 AI 在 z=18（距相机 18.6 m），62° FOV 下只占画面高度约 6.26%，显得又小又远。
+        // 调整后非机动车道 6 辆（题材上电鸡主要走非机动车道），左右错开 ±0.45 m 还原并排混行，
+        // 机动车道各 2 辆在画面两侧。
+        // 需求 13.2 只要求「10 个 AI 电动车」，不限定车道配比。
         float[] lanes = new float[]
         {
-            NonMotorLaneCenterX, NonMotorLaneCenterX, NonMotorLaneCenterX, NonMotorLaneCenterX,
-            NonMotorLaneCenterX, NonMotorLaneCenterX, 1.75f, 1.75f, -1.75f, -1.75f
+            NonMotorLaneCenterX - 0.45f, NonMotorLaneCenterX + 0.45f,
+            NonMotorLaneCenterX - 0.45f, NonMotorLaneCenterX + 0.45f,
+            NonMotorLaneCenterX - 0.45f, NonMotorLaneCenterX + 0.45f,
+            1.75f, 1.75f, -1.75f, -1.75f
         };
+
+        // 纵向位置（2026-12-14 按可见性计算定）：主角在 z=4、相机在 z=-0.6、高 2.05 m，主角高 1.40 m。
+        // 相机比主角头顶高 0.65 m，是越过头顶往下看，所以同车道 AI 并非被完全遮挡：
+        //   距相机  6 m → 车身只露出 14%（离太近反而被挡）
+        //   距相机 10 m → 露出 55%，占画面高 11.65%
+        //   距相机 12 m → 露出 75%
+        //   距相机 15 m 外 → 100% 可见
+        // 所以最佳区间是距相机 10–20 m（z≈10–20），既不被主角挡住，又足够大。
+        // 前 4 辆放在 z=11–19（距相机 11.6–19.6 m），其余沿路铺开到路口（z=100）之后。
+        float[] zStarts = new float[] { 11f, 14f, 17f, 19f, 30f, 44f, 26f, 58f, 76f, 96f };
 
         int total = AiActiveCount + AiPoolSpare;
         for (int i = 0; i < total; i++)
         {
             bool active = i < AiActiveCount;
             float laneX = i < lanes.Length ? lanes[i] : NonMotorLaneCenterX;
-            float z = 18f + i * 18f + (float)rng.NextDouble() * 6f;
+            float z = i < zStarts.Length
+                ? zStarts[i] + (float)rng.NextDouble() * 2f
+                : 18f + i * 18f + (float)rng.NextDouble() * 6f;
             float speed = Mathf.Lerp(12f, 22f, (float)rng.NextDouble());
 
             GameObject aiGo = new GameObject("AI_Cruiser_" + i);
