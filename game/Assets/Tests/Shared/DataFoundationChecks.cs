@@ -107,6 +107,7 @@ namespace SZDQ.Tests.Shared
             CheckCore(report);
             CheckConfig(report, gameDir);
             CheckRouteEquivalence(report, gameDir);
+            CheckBuildingsAndProbes(report, gameDir);
             CheckSave(report);
             return report;
         }
@@ -443,6 +444,76 @@ namespace SZDQ.Tests.Shared
         private static void rExpectEq(CheckReport r, string name, double actual, double expected)
         {
             r.ExpectEq(name, actual, expected);
+        }
+
+        // ==================================================================
+        // Route：建筑体块与反射探针（JSON 化的新增覆盖）
+        // ==================================================================
+
+        private static void CheckBuildingsAndProbes(CheckReport r, string gameDir)
+        {
+            string segmentPath = Path.Combine(gameDir, "Config", "Route", "m0_equivalent.segment.json");
+            string schemaPath = Path.Combine(gameDir, "Config", "Schema", "route-segment.schema.json");
+
+            List<string> errors;
+            RouteSpec spec = RouteSpec.Load(segmentPath, schemaPath, out errors);
+            if (!r.Expect("Route/建筑与探针 路段按 schema 载入", spec != null,
+                errors.Count == 0 ? "载入失败" : string.Join("；", errors.ToArray())))
+            {
+                return;
+            }
+
+            RoutePlan plan = RoutePlanBuilder.Build(spec);
+
+            int buildingObjects = plan.CountOf(RoutePlanBuilder.GroupBuildingA)
+                               + plan.CountOf(RoutePlanBuilder.GroupBuildingB)
+                               + plan.CountOf(RoutePlanBuilder.GroupBuildingC);
+            r.ExpectEq("Route/建筑 物体数（体块 + 挑檐）", buildingObjects, 40);
+            r.ExpectEq("Route/建筑 A 组物体数", plan.CountOf(RoutePlanBuilder.GroupBuildingA), 14);
+            r.ExpectEq("Route/建筑 B 组物体数", plan.CountOf(RoutePlanBuilder.GroupBuildingB), 14);
+            r.ExpectEq("Route/建筑 C 组物体数", plan.CountOf(RoutePlanBuilder.GroupBuildingC), 12);
+
+            // 材质轮换：placed % 3 → A / B / C，所以第 0 栋在 A 组、第 1 栋在 B 组、第 2 栋在 C 组。
+            RouteObject b0 = plan.Find("Building_0");
+            RouteObject c0 = plan.Find("Cornice_0");
+            if (b0 != null && c0 != null)
+            {
+                r.Expect("Route/建筑 体块中心高度 = 高度一半", Math.Abs(b0.Y - b0.SY * 0.5) < 1e-4,
+                    "centerY=" + b0.Y + " height=" + b0.SY);
+                r.Expect("Route/建筑 体块贴人行道外沿", Math.Abs(Math.Abs(b0.X) - (8.8 + b0.SX * 0.5)) < 1e-4,
+                    "X=" + b0.X + " 宽=" + b0.SX);
+                r.Expect("Route/建筑 挑檐比体块外扩 0.5m", Math.Abs(c0.SX - (b0.SX + 0.5)) < 1e-4,
+                    "corniceX=" + c0.SX + " bodyX=" + b0.SX);
+                r.ExpectEq("Route/建筑 挑檐高 0.7m", c0.SY, 0.7);
+                r.Expect("Route/建筑 挑檐抬高 0.35m", Math.Abs(c0.Y - (b0.SY + 0.35)) < 1e-4,
+                    "corniceY=" + c0.Y + " bodyH=" + b0.SY);
+                r.Expect("Route/建筑 体块与挑檐同 Z", Math.Abs(c0.Z - b0.Z) < 1e-4, "Z 不一致");
+            }
+
+            // 随机尺寸必须落在 M0 的取值区间里。
+            bool inRange = true;
+            for (int i = 0; i < spec.BuildingCount; i++)
+            {
+                RouteObject b = plan.Find("Building_" + i);
+                if (b == null) { inRange = false; break; }
+                if (b.SX < 7.0 || b.SX > 13.0) inRange = false;
+                if (b.SZ < 10.0 || b.SZ > 17.0) inRange = false;
+                if (b.SY < 12.0 || b.SY > 34.0) inRange = false;
+            }
+            r.Expect("Route/建筑 随机尺寸落在 M0 的取值区间", inRange, "有体块尺寸越界");
+
+            // 反射探针：沿 Z 均分，盒尺寸 28 × 10 × 50。
+            r.ExpectEq("Route/探针 数量", plan.Probes.Count, 4);
+            if (plan.Probes.Count == 4)
+            {
+                r.ExpectEq("Route/探针 首探针 Z", plan.Probes[0].Z, 25.0);
+                r.ExpectEq("Route/探针 末探针 Z", plan.Probes[3].Z, 175.0);
+                r.ExpectEq("Route/探针 X", plan.Probes[0].X, 1.0);
+                r.ExpectEq("Route/探针 Y", plan.Probes[0].Y, 3.2);
+                r.ExpectEq("Route/探针 盒 X", plan.Probes[0].SX, 28.0);
+                r.ExpectEq("Route/探针 盒 Y", plan.Probes[0].SY, 10.0);
+                r.ExpectEq("Route/探针 盒 Z", plan.Probes[0].SZ, 50.0);
+            }
         }
 
         // ==================================================================

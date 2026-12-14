@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SZDQ.Core;
 
 namespace SZDQ.Config
 {
@@ -8,6 +9,22 @@ namespace SZDQ.Config
     {
         Box,
         Cylinder
+    }
+
+    /// <summary>
+    /// 反射探针：没有网格的空物体，只带一个 <c>ReflectionProbe</c> 组件。
+    /// </summary>
+    public sealed class RouteProbe
+    {
+        public string Name;
+        public float X, Y, Z;
+        public float SX, SY, SZ;
+
+        public override string ToString()
+        {
+            return string.Format("{0} pos=({1:F3},{2:F3},{3:F3}) size=({4:F3},{5:F3},{6:F3})",
+                Name, X, Y, Z, SX, SY, SZ);
+        }
     }
 
     /// <summary>
@@ -41,10 +58,17 @@ namespace SZDQ.Config
     public sealed class RoutePlan
     {
         private readonly List<RouteObject> _objects = new List<RouteObject>();
+        private readonly List<RouteProbe> _probes = new List<RouteProbe>();
 
         public IReadOnlyList<RouteObject> Objects
         {
             get { return _objects; }
+        }
+
+        /// <summary>反射探针（无网格物体）。</summary>
+        public IReadOnlyList<RouteProbe> Probes
+        {
+            get { return _probes; }
         }
 
         /// <summary>按名字取物体；取不到返回 null。</summary>
@@ -72,6 +96,11 @@ namespace SZDQ.Config
         {
             _objects.Add(o);
         }
+
+        internal void AddProbe(RouteProbe p)
+        {
+            _probes.Add(p);
+        }
     }
 
     /// <summary>
@@ -79,8 +108,12 @@ namespace SZDQ.Config
     ///
     /// 公式与 M0 的硬编码生成器（game/Assets/Editor/M0SceneBuilder.cs）逐条对齐，
     /// 差别只有「常量来自 JSON 而不是 C#」。
-    /// 覆盖范围：路面、路口路面、非机动车道、人行道、路缘、标线、护栏、路灯。
-    /// 不覆盖（仍由 M0 生成器负责，本轮不迁）：建筑体块、反射探针、主角电鸡、AI 车流、HUD。
+    /// 覆盖范围：路面、路口路面、非机动车道、人行道、路缘、标线、护栏、路灯、建筑体块、反射探针。
+    /// 不覆盖（仍由 M0 生成器负责）：主角电鸡、AI 车流、HUD。
+    ///
+    /// 建筑体块用 <see cref="LegacyRandom"/> 而不是 <see cref="System.Random"/>：
+    /// 后者在 .NET 6 与 Unity Mono 上序列不同，会让「离线自检」与「引擎实跑」给出两套街景，
+    /// 也和 M0 现有的街景对不上。LegacyRandom 复刻 Mono 的经典算法，序列逐位相同，街景不变。
     /// </summary>
     public static class RoutePlanBuilder
     {
@@ -92,6 +125,9 @@ namespace SZDQ.Config
         public const string GroupMetal = "Metal";
         public const string GroupPole = "Pole";
         public const string GroupLampHead = "LampHead";
+        public const string GroupBuildingA = "BuildingA";
+        public const string GroupBuildingB = "BuildingB";
+        public const string GroupBuildingC = "BuildingC";
 
         public static RoutePlan Build(RouteSpec spec)
         {
@@ -102,6 +138,8 @@ namespace SZDQ.Config
             BuildMarkings(plan, spec);
             BuildGuardrail(plan, spec);
             BuildLamps(plan, spec);
+            BuildBuildings(plan, spec);
+            BuildProbes(plan, spec);
             return plan;
         }
 
@@ -261,6 +299,77 @@ namespace SZDQ.Config
                 Add(plan, GroupLampHead, "Head_" + i, RouteShape.Box,
                     spec.LampHeadX, spec.LampHeadY, z,
                     spec.LampHeadSizeX, spec.LampHeadSizeY, spec.LampHeadSizeZ);
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 建筑体块（近景掠过参照物 + 反射内容）
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// 复刻 M0 的建筑摆放：沿 Z 每 <c>zStepM</c> 一排，每排左右各一栋，
+        /// 尺寸由种子随机给出，M0 用的是 <c>System.Random(Seed)</c>。
+        ///
+        /// 调用顺序必须与 M0 完全一致（每次都取三个随机数再判断是否越界），
+        /// 否则随机序列会错位、街景会变。
+        /// </summary>
+        private static void BuildBuildings(RoutePlan plan, RouteSpec spec)
+        {
+            int count = spec.BuildingCount;
+            LegacyRandom rng = new LegacyRandom(spec.Seed);
+
+            int placed = 0;
+            float z = spec.BuildingZStartM;
+            while (placed < count && z < spec.LengthM - spec.BuildingZEndMarginM)
+            {
+                for (int side = 0; side < 2 && placed < count; side++)
+                {
+                    float w = spec.BuildingWidthMinM + (float)rng.NextDouble() * spec.BuildingWidthRangeM;
+                    float d = spec.BuildingDepthMinM + (float)rng.NextDouble() * spec.BuildingDepthRangeM;
+                    float h = spec.BuildingHeightMinM + (float)rng.NextDouble() * spec.BuildingHeightRangeM;
+
+                    // 左右两侧各自贴人行道外沿摆放。
+                    float cx = side == 0 ? spec.BuildingEdgeX + w * 0.5f : -spec.BuildingEdgeX - w * 0.5f;
+                    float cz = z + d * 0.5f;
+                    if (cz > spec.LengthM - spec.BuildingCzEndMarginM) break;
+
+                    string group = placed % 3 == 0 ? GroupBuildingA : (placed % 3 == 1 ? GroupBuildingB : GroupBuildingC);
+
+                    Add(plan, group, "Building_" + placed, RouteShape.Box,
+                        cx, h * 0.5f, cz, w, h, d);
+
+                    // 楼顶挑檐，让天际线不是纯方块。
+                    Add(plan, group, "Cornice_" + placed, RouteShape.Box,
+                        cx, h + spec.BuildingCorniceYOffsetM, cz,
+                        w + spec.BuildingCorniceExpandM, spec.BuildingCorniceHeightM, d + spec.BuildingCorniceExpandM);
+
+                    placed++;
+                }
+                z += spec.BuildingZStepM;
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 反射探针（湿地面反射的来源）
+        // ------------------------------------------------------------------
+
+        private static void BuildProbes(RoutePlan plan, RouteSpec spec)
+        {
+            int count = spec.ProbeCount;
+            if (count <= 0) return;
+
+            float sizeZ = spec.LengthM / count;
+            for (int i = 0; i < count; i++)
+            {
+                RouteProbe p = new RouteProbe();
+                p.Name = "ReflectionProbe_" + i;
+                p.X = spec.ProbeX;
+                p.Y = spec.ProbeY;
+                p.Z = sizeZ * (i + 0.5f);
+                p.SX = spec.ProbeSizeX;
+                p.SY = spec.ProbeSizeY;
+                p.SZ = sizeZ;
+                plan.AddProbe(p);
             }
         }
 

@@ -164,22 +164,55 @@
 
     "buildings": {
       "type": "object",
-      "required": ["count", "seed"],
+      "required": [
+        "count",
+        "seed",
+        "edgeX",
+        "widthMinM",
+        "widthRangeM",
+        "depthMinM",
+        "depthRangeM",
+        "heightMinM",
+        "heightRangeM",
+        "zStartM",
+        "zStepM",
+        "zEndMarginM",
+        "czEndMarginM",
+        "corniceExpandM",
+        "corniceHeightM",
+        "corniceYOffsetM"
+      ],
       "additionalProperties": false,
       "properties": {
         "count": { "type": "integer", "minimum": 0 },
-        "seed": { "type": "integer" }
+        "seed": { "type": "integer" },
+        "edgeX": { "type": "number" },
+        "widthMinM": { "type": "number", "minimum": 0.1 },
+        "widthRangeM": { "type": "number", "minimum": 0 },
+        "depthMinM": { "type": "number", "minimum": 0.1 },
+        "depthRangeM": { "type": "number", "minimum": 0 },
+        "heightMinM": { "type": "number", "minimum": 0.1 },
+        "heightRangeM": { "type": "number", "minimum": 0 },
+        "zStartM": { "type": "number" },
+        "zStepM": { "type": "number", "minimum": 0.1 },
+        "zEndMarginM": { "type": "number" },
+        "czEndMarginM": { "type": "number" },
+        "corniceExpandM": { "type": "number", "minimum": 0 },
+        "corniceHeightM": { "type": "number", "minimum": 0.001 },
+        "corniceYOffsetM": { "type": "number" }
       }
     },
 
     "reflectionProbes": {
       "type": "object",
-      "required": ["count", "x", "y"],
+      "required": ["count", "x", "y", "sizeX", "sizeY"],
       "additionalProperties": false,
       "properties": {
         "count": { "type": "integer", "minimum": 0 },
         "x": { "type": "number" },
-        "y": { "type": "number" }
+        "y": { "type": "number" },
+        "sizeX": { "type": "number", "minimum": 0.1 },
+        "sizeY": { "type": "number", "minimum": 0.1 }
       }
     }
   }

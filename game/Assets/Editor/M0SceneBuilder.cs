@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEditor;
@@ -120,7 +121,8 @@ public static class M0SceneBuilder
     // 主流程
     // ======================================================================
 
-    private static bool Build(bool interactive)
+    /// <summary>生成 M0 场景。公开出来是为了让出包脚本能在同一进程里「重建场景 + 打包」。</summary>
+    public static bool Build(bool interactive)
     {
         System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
         StringBuilder log = new StringBuilder();
@@ -218,6 +220,7 @@ public static class M0SceneBuilder
             SceneAssetPath, sw.Elapsed.TotalSeconds, staticObjects, staticRoot.childCount, AiActiveCount, AiActiveCount + AiPoolSpare, ProbeCount));
 
         WriteBuildReport(log, sw, saved, srpActive);
+        WriteObjectsDump();
 
         if (interactive)
         {
@@ -506,6 +509,13 @@ public static class M0SceneBuilder
             probe.clearFlags = ReflectionProbeClearFlags.SolidColor;
             probe.backgroundColor = new Color(0.115f, 0.110f, 0.135f);
             probe.cullingMask = ~0;
+
+            // 逐物体清单：探针没有网格，用探针盒尺寸代表大小。
+            Vector3 pp = pgo.transform.position;
+            Vector3 ps = probe.size;
+            StaticObjectDump.Add(string.Format(CultureInfo.InvariantCulture,
+                "    {{\"name\": \"{0}\", \"group\": \"Probes\", \"pos\": [{1}, {2}, {3}], \"scale\": [{4}, {5}, {6}], \"rot\": [0, 0, 0]}}",
+                pgo.name, F(pp.x), F(pp.y), F(pp.z), F(ps.x), F(ps.y), F(ps.z)));
         }
 
         log.AppendLine("  \"reflectionProbes\": " + ProbeCount + ",");
@@ -721,6 +731,7 @@ public static class M0SceneBuilder
         go.transform.localPosition = localPos;
         go.transform.localScale = size;
         ApplyMaterial(go, mat, castShadow);
+        RecordStaticObject(go, parent);
         return go;
     }
 
@@ -736,6 +747,7 @@ public static class M0SceneBuilder
         // Cylinder 原始高 2、直径 1：Y 轴缩放取一半高度。
         go.transform.localScale = new Vector3(diameter, height * 0.5f, diameter);
         ApplyMaterial(go, mat, castShadow);
+        RecordStaticObject(go, parent);
         return go;
     }
 
@@ -867,6 +879,83 @@ public static class M0SceneBuilder
         m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         m.SetColor("_EmissionColor", hdr);
         EditorUtility.SetDirty(m);
+    }
+
+    // ======================================================================
+    // 逐物体清单（供与 JSON 驱动的路段场景做逐项比对）
+    // ======================================================================
+
+    /// <summary>静态几何的逐物体记录（合并前的原始物体，合并后就没法逐个比了）。</summary>
+    private static readonly List<string> StaticObjectDump = new List<string>();
+
+    /// <summary>
+    /// 记录一个静态物体。只有挂在 tmp_* 临时组下的才算静态几何；
+    /// 主角与 AI 车流的零件也在同一个 CreateBox 里建，靠临时组名把它们排除掉。
+    /// </summary>
+    private static void RecordStaticObject(GameObject go, Transform parent)
+    {
+        if (parent == null) return;
+        if (!parent.name.StartsWith("tmp_")) return;
+
+        Vector3 p = go.transform.position;
+        Vector3 s = go.transform.localScale;
+        Vector3 r = go.transform.localEulerAngles;
+        StaticObjectDump.Add(string.Format(CultureInfo.InvariantCulture,
+            "    {{\"name\": \"{0}\", \"group\": \"{1}\", \"pos\": [{2}, {3}, {4}], \"scale\": [{5}, {6}, {7}], \"rot\": [{8}, {9}, {10}]}}",
+            go.name, MapGroupName(parent.name), F(p.x), F(p.y), F(p.z), F(s.x), F(s.y), F(s.z), F(r.x), F(r.y), F(r.z)));
+    }
+
+    /// <summary>临时组名 → 材质组名（与 JSON 驱动的路段场景用同一套组名，便于逐项比对）。</summary>
+    private static string MapGroupName(string tmpName)
+    {
+        switch (tmpName)
+        {
+            case "tmp_Road": return "Road";
+            case "tmp_Sidewalk": return "Sidewalk";
+            case "tmp_MarkingWhite": return "MarkingWhite";
+            case "tmp_MarkingYellow": return "MarkingYellow";
+            case "tmp_Guardrail": return "Metal";
+            case "tmp_LampPole": return "Pole";
+            case "tmp_LampHead": return "LampHead";
+            case "tmp_BuildingA": return "BuildingA";
+            case "tmp_BuildingB": return "BuildingB";
+            case "tmp_BuildingC": return "BuildingC";
+            default: return tmpName;
+        }
+    }
+
+    private static string F(float v)
+    {
+        return v.ToString("0.####", CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>写逐物体清单到 Logs/m0-objects.json。</summary>
+    private static void WriteObjectsDump()
+    {
+        try
+        {
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs"));
+            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("{");
+            sb.AppendLine("  \"source\": \"m0\",");
+            sb.AppendLine("  \"objects\": [");
+            for (int i = 0; i < StaticObjectDump.Count; i++)
+            {
+                sb.AppendLine(StaticObjectDump[i] + (i < StaticObjectDump.Count - 1 ? "," : ""));
+            }
+            sb.AppendLine("  ]");
+            sb.AppendLine("}");
+
+            string file = Path.Combine(dir, "m0-objects.json");
+            File.WriteAllText(file, sb.ToString(), new UTF8Encoding(false));
+            Debug.Log("[M0] 逐物体清单已写入 " + file + "（" + StaticObjectDump.Count + " 个物体）");
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[M0] 写逐物体清单失败（不影响场景）：" + e.Message);
+        }
     }
 
     // ======================================================================

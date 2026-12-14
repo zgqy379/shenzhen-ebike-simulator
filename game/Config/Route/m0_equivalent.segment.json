@@ -68,12 +68,28 @@
 
   "buildings": {
     "count": 20,
-    "seed": 20261213
+    "seed": 20261213,
+    "edgeX": 8.8,
+    "widthMinM": 7,
+    "widthRangeM": 6,
+    "depthMinM": 10,
+    "depthRangeM": 7,
+    "heightMinM": 12,
+    "heightRangeM": 22,
+    "zStartM": 8,
+    "zStepM": 18,
+    "zEndMarginM": 6,
+    "czEndMarginM": 4,
+    "corniceExpandM": 0.5,
+    "corniceHeightM": 0.7,
+    "corniceYOffsetM": 0.35
   },
 
   "reflectionProbes": {
     "count": 4,
     "x": 1,
-    "y": 3.2
+    "y": 3.2,
+    "sizeX": 28,
+    "sizeY": 10
   }
 }

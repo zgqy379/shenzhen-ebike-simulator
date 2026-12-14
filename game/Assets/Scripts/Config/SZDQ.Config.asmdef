@@ -1,7 +1,9 @@
 {
     "name": "SZDQ.Config",
     "rootNamespace": "SZDQ.Config",
-    "references": [],
+    "references": [
+        "SZDQ.Core"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

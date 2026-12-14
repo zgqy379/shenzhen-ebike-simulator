@@ -131,7 +131,7 @@ namespace SZDQ.Config
 
         private JsonValue Lamps { get { return Root["lamps"]; } }
 
-        public int LampCount { get { return (int)Num(Lamps, "count"); } }
+        public int LampCount { get { return (int)NumD(Lamps, "count"); } }
         public float LampAvoidExtraM { get { return Num(Lamps, "avoidIntersectionExtraM"); } }
         public float LampAvoidOffsetM { get { return Num(Lamps, "intersectionAvoidOffsetM"); } }
         public float LampPoleX { get { return Num(Lamps, "poleX"); } }
@@ -152,19 +152,61 @@ namespace SZDQ.Config
 
         private JsonValue Buildings { get { return Root["buildings"]; } }
 
-        public int BuildingCount { get { return (int)Num(Buildings, "count"); } }
-        public int Seed { get { return (int)Num(Buildings, "seed"); } }
+        public int BuildingCount { get { return (int)NumD(Buildings, "count"); } }
+
+        /// <summary>
+        /// 建筑随机种子。
+        ///
+        /// 这里必须走 double 通道，不能走 <see cref="Num"/> 的 float 通道：
+        /// float 只有 24 位尾数，20261213 这种量级会被舍入成 20261212，
+        /// 种子一变，街景就变了（这一条踩过：比对时 40 栋建筑全错位）。
+        /// </summary>
+        public int Seed { get { return (int)NumD(Buildings, "seed"); } }
+
+        /// <summary>建筑贴人行道外沿的横向基准（体块中心 = 基准 ± 半宽）。</summary>
+        public float BuildingEdgeX { get { return Num(Buildings, "edgeX"); } }
+        public float BuildingWidthMinM { get { return Num(Buildings, "widthMinM"); } }
+        public float BuildingWidthRangeM { get { return Num(Buildings, "widthRangeM"); } }
+        public float BuildingDepthMinM { get { return Num(Buildings, "depthMinM"); } }
+        public float BuildingDepthRangeM { get { return Num(Buildings, "depthRangeM"); } }
+        public float BuildingHeightMinM { get { return Num(Buildings, "heightMinM"); } }
+        public float BuildingHeightRangeM { get { return Num(Buildings, "heightRangeM"); } }
+        /// <summary>第一排建筑的 Z 起点。</summary>
+        public float BuildingZStartM { get { return Num(Buildings, "zStartM"); } }
+        /// <summary>每排建筑沿 Z 的步进。</summary>
+        public float BuildingZStepM { get { return Num(Buildings, "zStepM"); } }
+        /// <summary>末排之前的 Z 余量（决定还要不要再摆一排）。</summary>
+        public float BuildingZEndMarginM { get { return Num(Buildings, "zEndMarginM"); } }
+        /// <summary>建筑中心 Z 的上界余量。</summary>
+        public float BuildingCzEndMarginM { get { return Num(Buildings, "czEndMarginM"); } }
+        /// <summary>楼顶挑檐相对体块的四周外扩。</summary>
+        public float BuildingCorniceExpandM { get { return Num(Buildings, "corniceExpandM"); } }
+        /// <summary>楼顶挑檐厚度。</summary>
+        public float BuildingCorniceHeightM { get { return Num(Buildings, "corniceHeightM"); } }
+        /// <summary>楼顶挑檐中心相对体块顶面的抬高。</summary>
+        public float BuildingCorniceYOffsetM { get { return Num(Buildings, "corniceYOffsetM"); } }
 
         private JsonValue Probes { get { return Root["reflectionProbes"]; } }
 
-        public int ProbeCount { get { return (int)Num(Probes, "count"); } }
+        public int ProbeCount { get { return (int)NumD(Probes, "count"); } }
         public float ProbeX { get { return Num(Probes, "x"); } }
         public float ProbeY { get { return Num(Probes, "y"); } }
+        /// <summary>探针盒的 X 尺寸。</summary>
+        public float ProbeSizeX { get { return Num(Probes, "sizeX"); } }
+        /// <summary>探针盒的 Y 尺寸。</summary>
+        public float ProbeSizeY { get { return Num(Probes, "sizeY"); } }
 
         private static float Num(JsonValue parent, string key)
         {
             if (parent == null) return 0f;
             return (float)parent.NumberOr(key, 0.0);
+        }
+
+        /// <summary>走 double 通道取数：整数种子等不能经过 float（会丢精度）。</summary>
+        private static double NumD(JsonValue parent, string key)
+        {
+            if (parent == null) return 0.0;
+            return parent.NumberOr(key, 0.0);
         }
 
         /// <summary>把整份描述转成 JSON 文本（回写用）。</summary>
