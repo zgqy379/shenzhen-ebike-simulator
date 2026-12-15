@@ -184,6 +184,7 @@ public static class M0SceneBuilder
         BuildRoadSurface(staticRoot, mRoad, mSidewalk, log);
         BuildMarkings(staticRoot, mMarkingWhite, mMarkingYellow, log);
         BuildGuardrail(staticRoot, mMetal, log);
+        BuildRoadBounds(staticRoot, mMetal, mMarkingYellow, log);
         BuildLamps(staticRoot, mPole, mLampHead, log);
         BuildBuildings(staticRoot, mBuildingA, mBuildingB, mBuildingC, rng, log);
 
@@ -209,6 +210,7 @@ public static class M0SceneBuilder
         bool saved = EditorSceneManager.SaveScene(scene, SceneAssetPath);
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
+        saved = saved && VerifySceneScriptRefs(log);
 
         RegisterInBuildSettings();
 
@@ -406,6 +408,36 @@ public static class M0SceneBuilder
     }
 
     // ======================================================================
+    // 路段边界（收口 200m 路段，避免开出去是虚空；物理钳制在 RiderController.clampToBounds）
+    // ======================================================================
+
+    private static void BuildRoadBounds(Transform root, Material mMetal, Material mMark, StringBuilder log)
+    {
+        Transform gWall = MakeTempGroup(root, "tmp_RoadBounds");
+        Transform gMark = MakeTempGroup(root, "tmp_RoadBoundsMark");
+
+        // 尽头（z = 200）横向围挡：盖住机动车道 + 非机动车道 + 两侧人行道，宽 17.4m（x = ±8.7）。
+        // 起点（z = 0）不设围挡：AI 从身后重生进入路段，玩家由 clamp 挡在 z = 0.4。
+        float endZ = RoadLengthM + 0.15f;
+        CreateBox(gWall, "EndWall", new Vector3(0f, 0.6f, endZ), new Vector3(17.4f, 1.2f, 0.3f), mMetal, false);
+        // 朝玩家一侧的黄色警示条（贴在围挡内表面，略高一点避免 z-fighting）。
+        CreateBox(gMark, "EndStripe", new Vector3(0f, 1.02f, RoadLengthM - 0.01f), new Vector3(17.4f, 0.14f, 0.02f), mMark, false);
+
+        // 两侧纵向围挡：x = ±8.55（建筑内沿在 ±8.8），高 1.2m，沿 z 从 0 到 200。
+        for (int side = 0; side < 2; side++)
+        {
+            float x = side == 0 ? 8.55f : -8.55f;
+            CreateBox(gWall, "SideWall_" + side, new Vector3(x, 0.6f, RoadLengthM * 0.5f),
+                new Vector3(0.3f, 1.2f, RoadLengthM), mMetal, false);
+            CreateBox(gMark, "SideStripe_" + side, new Vector3(x - (side == 0 ? 0.16f : -0.16f), 1.02f, RoadLengthM * 0.5f),
+                new Vector3(0.02f, 0.14f, RoadLengthM), mMark, false);
+        }
+
+        CombineGroup("M0_RoadBounds", gWall, root, mMetal, false, log);
+        CombineGroup("M0_RoadBoundsMark", gMark, root, mMark, false, log);
+    }
+
+    // ======================================================================
     // 路灯（需求 13.2：路灯 + 湿地面反射；不用实时点光，灯头只做自发光+探针反射）
     // ======================================================================
 
@@ -554,6 +586,10 @@ public static class M0SceneBuilder
         rider.minTurnRadiusM = 1.8f;
         rider.maxLeanDeg = 18f;
         rider.wetnessFactor = 1f;
+        // M0 路段边界：尽头围挡内沿 z=200，两侧围挡内沿 x=±8.4；留 0.4m 车长余量。
+        rider.clampToBounds = true;
+        rider.boundsMinXZ = new Vector2(-8.0f, 0.4f);
+        rider.boundsMaxXZ = new Vector2(8.0f, RoadLengthM - 0.4f);
 
         AudioSource audio = player.AddComponent<AudioSource>();
         audio.playOnAwake = false;
@@ -700,7 +736,8 @@ public static class M0SceneBuilder
             cruiser.laneCenterX = laneX;
             cruiser.cruiseSpeedKmh = speed;
             cruiser.roadLengthM = RoadLengthM;
-            cruiser.recycleZ = RoadLengthM + 5f;
+            // 在尽头围挡前 2m 回收，避免运动学 AI 穿过围挡；重生在 z=-10 附近从身后进入路段。
+            cruiser.recycleZ = RoadLengthM - 2f;
             cruiser.pool = pool;
 
             // 车身配色：主角蓝，AI 用红/灰/蓝三色轮换，避免一队同色像克隆。
@@ -828,6 +865,7 @@ public static class M0SceneBuilder
         string assetPath = MeshFolder + "/" + name + ".asset";
         if (AssetDatabase.LoadAssetAtPath<Mesh>(assetPath) != null) AssetDatabase.DeleteAsset(assetPath);
         AssetDatabase.CreateAsset(mesh, assetPath);
+        FixMetaGuid(assetPath);
 
         GameObject go = new GameObject(name);
         go.transform.SetParent(finalParent, false);
@@ -858,6 +896,28 @@ public static class M0SceneBuilder
         AssetDatabase.CreateFolder(parent, leaf);
     }
 
+    /// <summary>
+    /// 团结 2022.3 的 AssetDatabase.CreateAsset 会把 .asset.meta 的 guid 写成 44 字符 Base64，
+    /// 而场景里引用的是内存中的 32 位 hex（AssetDatabase.AssetPathToGUID）；重启编辑器后资产会断链
+    /// （2026-12-15 实测：每次重生成场景都有 10+ 个 mesh 引用丢失）。
+    /// 这里把 meta 的 guid 行改写成 AssetDatabase 给出的 hex，保证场景引用与 meta 一致。
+    /// </summary>
+    private static void FixMetaGuid(string assetPath)
+    {
+        string guid = AssetDatabase.AssetPathToGUID(assetPath);
+        if (string.IsNullOrEmpty(guid) || guid.Length != 32) return;
+        string metaPath = assetPath + ".meta";
+        if (!File.Exists(metaPath)) return;
+
+        string text = File.ReadAllText(metaPath);
+        string updated = System.Text.RegularExpressions.Regex.Replace(
+            text, @"^guid: .+$", "guid: " + guid, System.Text.RegularExpressions.RegexOptions.Multiline);
+        if (updated == text) return;
+
+        File.WriteAllText(metaPath, updated, new System.Text.UTF8Encoding(false));
+        AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+    }
+
     private static Material GetOrCreateLit(string shaderName, string name, Color baseColor, float metallic, float smoothness)
     {
         string path = MaterialFolder + "/" + name + ".mat";
@@ -869,6 +929,7 @@ public static class M0SceneBuilder
             m = new Material(sh);
             m.name = name;
             AssetDatabase.CreateAsset(m, path);
+            FixMetaGuid(path);
         }
 
         if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", baseColor);
@@ -979,6 +1040,34 @@ public static class M0SceneBuilder
     // ======================================================================
     // Build Settings 与构建摘要
     // ======================================================================
+
+    /// <summary>
+    /// 场景保存后自检：m_Script 必须是 guid 引用（fileID 11500000 + guid）。
+    /// Library 的 AssetDatabase 缓存脏时，AddComponent 保存会写出 {fileID: N} 本地引用，
+    /// 运行时脚本丢失（2026-12-15 实测：RiderController 变成本地引用，主角不可控）。
+    /// 发现本地引用返回 false，让批处理以失败退出。
+    /// </summary>
+    private static bool VerifySceneScriptRefs(StringBuilder log)
+    {
+        if (!File.Exists(SceneAssetPath))
+        {
+            log.AppendLine("  \"sceneLocalScriptRefs\": -1,");
+            Debug.LogError("[M0] 场景自检失败：找不到 " + SceneAssetPath);
+            return false;
+        }
+        string text = File.ReadAllText(SceneAssetPath);
+        int localRefs = 0;
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"m_Script: \{fileID: (\d+)\}"))
+        {
+            if (m.Groups[1].Value != "11500000") localRefs++;
+        }
+        log.AppendLine("  \"sceneLocalScriptRefs\": " + localRefs + ",");
+        if (localRefs > 0)
+        {
+            Debug.LogError("[M0] 场景自检失败：发现 " + localRefs + " 处本地 m_Script 引用（{fileID: N}），运行时会丢脚本；请清空 game/Library 后重建场景。");
+        }
+        return localRefs == 0;
+    }
 
     private static void RegisterInBuildSettings()
     {
