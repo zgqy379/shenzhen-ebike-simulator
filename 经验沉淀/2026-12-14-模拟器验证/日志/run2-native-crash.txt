@@ -1,0 +1,40 @@
+12-13 18:13:35.963 F/libc    ( 4878): Fatal signal 5 (SIGTRAP), code -1 (SI_QUEUE) in tid 4955 (Loading.Preload), pid 4878 (q.shenzhenebike)
+12-13 18:13:36.876 F/DEBUG   ( 4958): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-13 18:13:36.877 F/DEBUG   ( 4958): Build fingerprint: 'google/sdk_gphone16k_x86_64/emu64xa16k:17/CP21.260330.012/15545953:user/dev-keys'
+12-13 18:13:36.877 F/DEBUG   ( 4958): Kernel Release: '6.12.58-android16-6-gccafb60de224-ab14828483'
+12-13 18:13:36.877 F/DEBUG   ( 4958): Revision: '0'
+12-13 18:13:36.877 F/DEBUG   ( 4958): ABI: 'x86_64'
+12-13 18:13:36.877 F/DEBUG   ( 4958): Timestamp: 2026-12-13 18:13:36.352177700+0000
+12-13 18:13:36.877 F/DEBUG   ( 4958): Process uptime: 5s
+12-13 18:13:36.877 F/DEBUG   ( 4958): Page size: 16384 bytes
+12-13 18:13:36.877 F/DEBUG   ( 4958): Executable: /system/bin/app_process64
+12-13 18:13:36.877 F/DEBUG   ( 4958): Cmdline: com.szdq.shenzhenebike
+12-13 18:13:36.877 F/DEBUG   ( 4958): pid: 4878, ppid: 470, tid: 4955, name: Loading.Preload  >>> com.szdq.shenzhenebike <<<
+12-13 18:13:36.877 F/DEBUG   ( 4958): uid: 10226
+12-13 18:13:36.877 F/DEBUG   ( 4958): signal 5 (SIGTRAP), code -1 (SI_QUEUE), fault addr --------
+12-13 18:13:36.877 F/DEBUG   ( 4958):     rax 0000000000000000  rbx 0000000000000000  rcx 0000706f57997185  rdx 0000000000000005
+12-13 18:13:36.877 F/DEBUG   ( 4958):     r8  0000000000000001  r9  0000000000000001  r10 0000706b77fc5340  r11 0000000000000203
+12-13 18:13:36.877 F/DEBUG   ( 4958):     r12 000000000000130e  r13 000000000000135b  r14 0000000000000005  r15 0000706b77fc5340
+12-13 18:13:36.878 F/DEBUG   ( 4958):     rdi 000000000000130e  rsi 000000000000135b
+12-13 18:13:36.878 F/DEBUG   ( 4958):     rbp 0000706b77fc53f0  rsp 0000706b77fc5340  rip 0000706f57997185  err 0000000000000000
+12-13 18:13:36.878 F/DEBUG   ( 4958): 20 total frames
+12-13 18:13:36.878 F/DEBUG   ( 4958): backtrace:
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #00 pc 00000000000cb185  /apex/com.android.runtime/lib64/bionic/libc.so (raise+165) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #01 pc 00000000015dd6d4  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #02 pc 00000000015ddd38  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #03 pc 00000000008b5117  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #04 pc 00000000008b5358  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #05 pc 00000000009ccf97  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #06 pc 00000000009ebd0d  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #07 pc 00000000009c1027  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #08 pc 00000000009fa2b1  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #09 pc 00000000009f99bc  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #10 pc 0000000000a052e0  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #11 pc 00000000009fe924  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #12 pc 00000000009ff022  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.878 F/DEBUG   ( 4958):       #13 pc 00000000008a9c72  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.879 F/DEBUG   ( 4958):       #14 pc 00000000008ab4e2  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.879 F/DEBUG   ( 4958):       #15 pc 00000000008ab274  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.880 F/DEBUG   ( 4958):       #16 pc 00000000008ab1c5  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.880 F/DEBUG   ( 4958):       #17 pc 0000000000966a96  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+12-13 18:13:36.880 F/DEBUG   ( 4958):       #18 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4b

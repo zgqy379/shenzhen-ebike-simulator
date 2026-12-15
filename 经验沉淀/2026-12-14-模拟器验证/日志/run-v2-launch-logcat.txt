@@ -1,0 +1,556 @@
+--------- beginning of main
+12-13 19:15:14.025 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:14.033 D/CarrierSvcBindHelper( 1070): onHandleForceStop: [com.szdq.shenzhenebike]
+12-13 19:15:14.034 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:14.089 I/APM_AudioPolicyManager(  524): getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-13 19:15:14.117 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:14.118 D/WallpaperService(  941): onSurfaceChanged(android.service.wallpaper.WallpaperService$Engine$1@3f3cc0c, 2, 922, 1024): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@441b955
+12-13 19:15:14.118 D/WallpaperService(  941): onSurfaceRedrawNeeded(android.service.wallpaper.WallpaperService$Engine$1@3f3cc0c): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@441b955
+12-13 19:15:14.126 D/CarrierSvcBindHelper( 1070): No carrier app for: 0
+12-13 19:15:14.142 D/TFOManager( 1079): No activity in overlay, closing
+12-13 19:15:14.149 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:14.151 D/BaseActivity( 1079): Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[state_deferred_resumed]
+12-13 19:15:14.153 D/StatsLog( 1079): LAUNCHER_ONRESUME
+12-13 19:15:14.158 D/RecentTasksList( 1079): invalidateLoadedTasks - previous requestLoadId: -1
+--------- beginning of system
+12-13 19:15:14.177 V/WindowManager(  676): Continue transition id=23 for TaskFragmentTransaction=android.os.Binder@3ab8f10
+12-13 19:15:14.178 I/libprocessgroup(  676): Removed cgroup /sys/fs/cgroup/apps/uid_10226/pid_5242
+12-13 19:15:14.182 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:14.192 W/Looper  (  676): Slow dispatch took 157ms main app=system_server main=true group=FOREGROUND h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@97baaf7 m=0
+12-13 19:15:14.193 I/AiAiEcho( 1472): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-13 19:15:14.194 I/AiAiEcho( 1472): EchoTargets: 
+12-13 19:15:14.194 I/AiAiEcho( 1472): Filtered by AiAi flag check: 
+12-13 19:15:14.194 I/AiAiEcho( 1472): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-13 19:15:14.199 D/QuickstepModelDelegate( 1079): notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-13 19:15:14.235 V/WindowManagerShell(  941): onTransitionReady(transaction=2903397894735)
+12-13 19:15:14.239 V/WindowManagerShell(  941): onTransitionReady (#23) android.os.BinderProxy@85632e8: {id=23 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-13 19:15:14.239 V/WindowManagerShell(  941):         {m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x46df83d sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 endFixedRotation=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:14.239 V/WindowManagerShell(  941):         {m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=24#215)/@0xa37832 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:14.239 V/WindowManagerShell(  941):         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0xce59983 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0}
+12-13 19:15:14.239 V/WindowManagerShell(  941):     ]}
+12-13 19:15:14.241 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:14.241 V/WindowManagerShell(  941): Playing animation for (#23) android.os.BinderProxy@85632e8@0
+12-13 19:15:14.242 D/ShellSplitScreen(  941): startAnimation: transition=23 isSplitActive=false
+12-13 19:15:14.242 V/ShellRecents(  941): RecentsTransitionHandler.startAnimation: no controller found
+12-13 19:15:14.242 V/ShellDesktopMode(  941): DesktopMixedTransitionHandler: No pending desktop transition
+12-13 19:15:14.243 V/WindowManagerShell(  941): Transition doesn't have explicit remote, search filters for match for {id=23 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x46df83d sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 endFixedRotation=0 taskParent=-1 winMode=1 userId=0},{m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=24#215)/@0xa37832 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0xce59983 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0}]}
+12-13 19:15:14.243 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@4abee2c windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@1ce00f5, appThread = android.app.IApplicationThread$Stub$Proxy@b7f3e8a, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@4abee2c windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:14.245 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2f7dcfb, appThread = android.app.IApplicationThread$Stub$Proxy@dffc118, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:14.246 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@34ab771, appThread = android.app.IApplicationThread$Stub$Proxy@d1ab956, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+12-13 19:15:14.246 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@75d4dd7, appThread = android.app.IApplicationThread$Stub$Proxy@bbbd6c4, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:14.252 D/RemoteTransitionHandler(  941): Found filterPair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@75d4dd7, appThread = android.app.IApplicationThread$Stub$Proxy@bbbd6c4, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:14.253 V/WindowManagerShell(  941):  Delegate animation for (#23) to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@75d4dd7, appThread = android.app.IApplicationThread$Stub$Proxy@bbbd6c4, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }
+12-13 19:15:14.249 I/AiAiEcho( 1472): #remoteViewsTwiddler: feature disabled.
+12-13 19:15:14.281 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.305 V/WindowManager(  676): Sent Transition (#23) createdAt=12-13 19:15:13.786 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=24 effectiveUid=10226 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=1089559 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ac9424a Task{f5d322 #24 type=standard A=10226:com.szdq.shenzhenebike nonResizable}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 23 }
+12-13 19:15:14.305 V/WindowManager(  676):     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-13 19:15:14.306 V/WindowManager(  676):     info={id=23 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-13 19:15:14.306 V/WindowManager(  676):         {WCT{RemoteToken{3ac6c64 Task{4d62cca #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x551efcc sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 endFixedRotation=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:14.306 V/WindowManager(  676):         {WCT{RemoteToken{ac9424a Task{f5d322 #24 type=standard A=10226:com.szdq.shenzhenebike nonResizable}}} m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=24#215)/@0x94b88f9 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:14.306 V/WindowManager(  676):         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0x9c93d64 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0}
+12-13 19:15:14.306 V/WindowManager(  676):     ]}
+12-13 19:15:14.314 I/AiAiEcho( 1472): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 19:15:14.319 W/ActivityTaskManager(  676): setRunningRemoteTransition: no process for null
+12-13 19:15:14.324 V/WindowManagerShell(  941):  animated by com.android.wm.shell.transition.RemoteTransitionHandler@8f97a7d
+12-13 19:15:14.333 D/WallpaperService(  941): onSurfaceChanged(android.service.wallpaper.WallpaperService$Engine$1@3f3cc0c, 2, 922, 1024): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@441b955
+12-13 19:15:14.333 D/WallpaperService(  941): onSurfaceRedrawNeeded(android.service.wallpaper.WallpaperService$Engine$1@3f3cc0c): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@441b955
+12-13 19:15:14.387 D/LauncherStateManager( 1079): StateManager.cancelAnimation: animation ongoing: false, partial trace:
+12-13 19:15:14.387 D/LauncherStateManager( 1079): 	at com.android.launcher3.statemanager.StateManager.setCurrentAnimation(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:59)
+12-13 19:15:14.387 D/LauncherStateManager( 1079): 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:712)
+12-13 19:15:14.387 D/LauncherStateManager( 1079): 	at com.android.launcher3.QuickstepTransitionManager$WallpaperOpenLauncherAnimationRunner.onAnimationStart(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:135)
+12-13 19:15:14.387 D/LauncherStateManager( 1079): StateManager.createAtomicAnimation: fromState: Normal, toState: Normal, partial trace:
+12-13 19:15:14.387 D/LauncherStateManager( 1079): 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:19)
+12-13 19:15:14.387 D/LauncherStateManager( 1079): 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:10)
+12-13 19:15:14.387 D/LauncherStateManager( 1079): 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:753)
+12-13 19:15:14.389 D/AllAppsTransitionController( 1079): shouldProtectHeader: false skipScrim: true state: Normal stateManager.getState(): Normal
+12-13 19:15:14.390 D/KeyboardInsetsHandler( 1079): removePendingImeController: pendingImeController=null
+12-13 19:15:14.390 D/b/311077782( 1079): LauncherAnimationRunner.setAnimation
+12-13 19:15:14.392 D/BaseActivity( 1079): Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[state_window_focused]
+12-13 19:15:14.398 I/ImeTracker(  676): com.google.android.apps.nexuslauncher:e8a9b756: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-13 19:15:14.425 D/SsBaseTemplateCard( 1079): Passed-in item info is null
+12-13 19:15:14.425 D/SsBaseTemplateCard( 1079): Passed-in item info is null
+12-13 19:15:14.425 D/SsBaseTemplateCard( 1079): Passed-in item info is null
+12-13 19:15:14.425 D/SsBaseTemplateCard( 1079): Passed-in item info is null
+12-13 19:15:14.425 I/SsBaseTemplateCard( 1079): Secondary card pane is null
+12-13 19:15:14.427 I/GoogleInputMethodService( 3894): GoogleInputMethodService.onFinishInput():2259 
+12-13 19:15:14.431 I/Module  ( 3894): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-13 19:15:14.443 I/GoogleInputMethodService( 3894): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-13 19:15:14.445 W/AndroidIME( 3894): LatinIMEBase.updateInputViewCoverNavigation():327 Null input view, cannot update padding!
+12-13 19:15:14.448 I/Module  ( 3894): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-13 19:15:14.452 D/InsetsController( 1079): hide(ime())
+12-13 19:15:14.452 I/ImeTracker( 1079): com.google.android.apps.nexuslauncher:e8a9b756: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-13 19:15:14.455 I/RanchuHwc(  497): logCompositionFallbackIfChanged: layer 50 CompositionType fallback from 2 to 1
+12-13 19:15:14.455 I/RanchuHwc(  497): logCompositionFallbackIfChanged: layer 55 CompositionType fallback from 2 to 1
+12-13 19:15:14.455 I/RanchuHwc(  497): logCompositionFallbackIfChanged: layer 56 CompositionType fallback from 2 to 1
+12-13 19:15:14.458 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.458 I/ImeTracker(  676): system_server:8b2746f7: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-13 19:15:14.459 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.459 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.461 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.461 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.491 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.493 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.493 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.494 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.494 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.505 W/PackageConfigPersister(  676): App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-13 19:15:14.518 I/adbd    (  535): adbd service requested 'shell,v2,raw:am start -n com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity'
+12-13 19:15:14.522 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.523 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.524 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.525 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.525 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.539 W/InputChannel-JNI(  676): Channel already disposed.
+12-13 19:15:14.543 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.544 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.544 I/ImeTracker(  676): system_server:8b2746f7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 19:15:14.545 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.546 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.546 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.573 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.573 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.573 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.573 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.573 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.604 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.605 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.605 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.606 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.606 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:15:14.666 W/ActivityTaskManager(  676): callingPackage for (uid=2000, pid=5464) has no WPC
+12-13 19:15:14.670 V/GrammaticalInflectionUtils(  676): AttributionSource: android.content.AttributionSource@5fbc5587 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-13 19:15:14.678 D/RecentsView( 1079): onTaskDisplayChanged: 25, new displayId = 0
+12-13 19:15:14.711 I/ActivityTaskManager(  676): Add Task{f5d322 #24 type=standard A=10226:com.szdq.shenzhenebike nonResizable} to hidden list because adding Task{824423d #25 type=standard A=10226:com.szdq.shenzhenebike nonResizable}
+12-13 19:15:14.718 V/ActivityTaskManager(  676): TaskLaunchParamsModifier: phase=3 task=Task{824423d #25 type=standard A=10226:com.szdq.shenzhenebike nonResizable} activity=ActivityRecord{262719380 u0 com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@27818113 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@27818113 skip-bounds-fullscreen
+12-13 19:15:14.718 V/WindowManagerShell(  941): Transition requested (#24): android.os.BinderProxy@90ddb8a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=25 effectiveUid=10226 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity } baseActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} topActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} origActivity=null realActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=1241892 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@a86b5fb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(128, 0 - 0, 0) topActivityInfo=ActivityInfo{1f02618 com.unity3d.player.UnityPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2400, 1080) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 24 }
+12-13 19:15:14.718 W/DisconnectHandler(  941): No disconnect change found in the transition, not handling request.
+12-13 19:15:14.718 I/ActivityTaskManager(  676): START u0 {flg=0x10000000 xflg=0x5 cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+12-13 19:15:14.718 V/ShellDesktopMode(  941): DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-13 19:15:14.719 D/ShellSplitScreen(  941): logExit: no-op, mLoggerSessionId is null
+12-13 19:15:14.729 D/CompatChangeReporter(  676): Compat change id reported: 309578419; UID 10226; state: ENABLED
+12-13 19:15:14.747 V/GrammaticalInflectionUtils(  676): AttributionSource: android.content.AttributionSource@5fbc5587 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-13 19:15:14.751 D/BaseActivity( 1079): Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+12-13 19:15:14.772 D/BaseActivity( 1079): Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+12-13 19:15:14.773 D/BaseActivity( 1079): Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+12-13 19:15:14.778 W/InputChannel-JNI(  676): Channel already disposed.
+12-13 19:15:14.782 V/RecentTasksController(  941): Notify recent tasks changed
+12-13 19:15:14.790 D/Zygote  (  460): Forked child process 5467
+12-13 19:15:14.792 W/SplitSelectStateCtor( 1079): Missing session instanceIds
+12-13 19:15:14.792 D/StatsLog( 1079): LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-13 19:15:14.799 I/ActivityManager(  676): Start proc 5467:com.szdq.shenzhenebike/u0a226 for next-top-activity {com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity}
+12-13 19:15:14.806 I/libprocessgroup( 5467): Created cgroup /sys/fs/cgroup/apps/uid_10226/pid_5467
+12-13 19:15:14.814 V/WindowManager(  676): Defer transition id=24 for TaskFragmentTransaction=android.os.Binder@e7d752c
+12-13 19:15:14.820 D/ShellDesktopMode(  941): DesktopRepository(0): Removes freeform task: taskId=24
+12-13 19:15:14.820 I/Zygote  ( 5467): Process 5467 created for com.szdq.shenzhenebike
+12-13 19:15:14.821 I/q.shenzhenebike( 5467): Using generational CollectorTypeCMC GC.
+12-13 19:15:14.822 W/q.shenzhenebike( 5467): Unexpected CPU variant for x86: x86_64.
+12-13 19:15:14.822 W/q.shenzhenebike( 5467): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-13 19:15:14.823 W/ShellDesktopMode(  941): DesktopRepository(0): No display id found for task: taskId=24
+12-13 19:15:14.823 D/WorkspaceRevealAnim( 1079): onAnimationEnd: workspace alpha = 1.0
+12-13 19:15:14.824 D/WindowManagerShell(  941): setLauncherKeepClearAreaHeight: visible=false, height=495
+12-13 19:15:14.824 V/RecentTasksController(  941): Notify recent tasks changed
+12-13 19:15:14.832 D/WindowManager(  676): setClientSurface Surface(name=VRI-Splash Screen com.szdq.shenzhenebike#247)/@0xba59d8a for 84c877e Splash Screen com.szdq.shenzhenebike
+12-13 19:15:14.838 I/ImeTracker(  676): system_server:33f9b2aa: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-13 19:15:14.838 W/ActivityManager(  676): Slow operation: 79ms so far, now at startProcess: done updating pids map
+12-13 19:15:14.838 V/WindowManagerShell(  941): Received remote transition finished callback for (#23)
+12-13 19:15:14.841 I/Surface (  941): Creating surface for consumer unnamed-941-10 with slotExpansion=1 for 64 slots
+12-13 19:15:14.843 D/RecentTasksList( 1079): invalidateLoadedTasks - previous requestLoadId: -1
+12-13 19:15:14.845 I/Surface (  941): Creating surface for consumer VRI[shenzhenebike]#10(BLAST Consumer)10 with slotExpansion=1 for 64 slots
+12-13 19:15:14.867 V/WindowManagerShell(  941): Transition animation finished (aborted=false), notifying core (#23) android.os.BinderProxy@85632e8@0
+12-13 19:15:14.876 V/WindowManager(  676): Finish Transition (#23): created at 12-13 19:15:13.786 collect-started=0.095ms request-sent=0.202ms started=67.123ms ready=391.735ms sent=441.138ms commit=63.325ms finished=1088.243ms
+12-13 19:15:14.891 D/RecentTasksList( 1079): invalidateLoadedTasks - previous requestLoadId: -1
+12-13 19:15:14.934 D/nativeloader( 5467): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-13 19:15:14.965 I/ImeTracker(  676): system_server:33f9b2aa: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 19:15:14.977 D/BaseActivity( 1079): Launcher flags updated: [state_started] -[state_window_focused]
+12-13 19:15:14.982 E/libbinder.IPCThreadState(  676): Binder transaction failure. id: 454907, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+12-13 19:15:14.982 W/ActivityManager(  676): pid 676 system sent binder code 7 with flags 1 and got error -32
+12-13 19:15:14.988 W/WindowManager(  676): Exception thrown during dispatchAppVisibility Window{a25420c u0 com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity EXITING}
+12-13 19:15:14.988 W/WindowManager(  676): android.os.DeadObjectException
+12-13 19:15:14.988 W/WindowManager(  676): 	at android.os.BinderProxy.transactNative(Native Method)
+12-13 19:15:14.988 W/WindowManager(  676): 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-13 19:15:14.988 W/WindowManager(  676): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:602)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3388)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1245)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5654)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1629)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1220)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:533)
+12-13 19:15:14.988 W/WindowManager(  676): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:265)
+12-13 19:15:14.988 W/WindowManager(  676): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:239)
+12-13 19:15:14.988 W/WindowManager(  676): 	at android.os.Binder.execTransactInternal(Binder.java:1364)
+12-13 19:15:14.988 W/WindowManager(  676): 	at android.os.Binder.execTransact(Binder.java:1323)
+12-13 19:15:14.989 W/Process (  676): Unable to open /proc/5242/status
+12-13 19:15:15.021 V/WindowManagerShell(  941): Track 0 became idle
+12-13 19:15:15.022 V/RecentTasksController(  941): Notify recent tasks changed
+12-13 19:15:15.030 V/WindowManager(  676): Continue transition id=24 for TaskFragmentTransaction=android.os.Binder@e7d752c
+12-13 19:15:15.036 V/RecentTasksController(  941): generateList(getRecentTasks)
+12-13 19:15:15.036 V/RecentTasksController(  941): initializeDesksMap - allDeskIds: []
+12-13 19:15:15.037 V/RecentTasksController(  941): Task 25 is not an active desktop task
+12-13 19:15:15.037 V/RecentTasksController(  941): Added fullscreen task: 25
+12-13 19:15:15.040 V/RecentTasksController(  941): generateList - complete
+12-13 19:15:15.042 D/PreloadThumbnailUseCase( 1079): Preloading thumbnails for task ids: [[id=25 windowingMode=1 user=0 lastActiveTime=1241892] null]
+12-13 19:15:15.052 V/ShellTaskOrganizer(  941): Task vanished taskId=24
+12-13 19:15:15.052 V/ShellTaskOrganizer(  941): Fullscreen Task Vanished: #24
+12-13 19:15:15.052 V/ShellDesktopMode(  941): Task Vanished: #24 closed=true
+12-13 19:15:15.053 V/RecentTasksController(  941): Notify recent tasks changed
+12-13 19:15:15.054 D/ShellDesktopMode(  941): AppToWebRepository: Task 24 is vanishing. Removing task data from repository
+12-13 19:15:15.056 V/AppCompat(  941): SingleSurfaceLetterboxController: []
+12-13 19:15:15.056 V/AppCompat(  941): MultiSurfaceLetterboxController: []
+12-13 19:15:15.057 V/AppCompat(  941): LetterboxInputController: []
+12-13 19:15:15.057 V/AppCompat(  941): RoundedCornersLetterboxController: {}
+12-13 19:15:15.085 D/RecentsView( 1079): onTaskRemoved: 24, not handling task stack changes
+12-13 19:15:15.086 D/RecentTasksList( 1079): invalidateLoadedTasks - previous requestLoadId: -1
+12-13 19:15:15.088 D/RecentsView( 1079): onTaskRemoved: 24, not handling task stack changes
+12-13 19:15:15.089 D/RecentTasksList( 1079): invalidateLoadedTasks - previous requestLoadId: -1
+12-13 19:15:15.125 V/WindowManagerShell(  941): onTransitionReady(transaction=2903397894790)
+12-13 19:15:15.127 V/WindowManagerShell(  941): onTransitionReady (#24) android.os.BinderProxy@90ddb8a: {id=24 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[
+12-13 19:15:15.127 V/WindowManagerShell(  941):         {m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=25#244)/@0xc82d106 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:15.127 V/WindowManagerShell(  941):         {m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x703c7 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:15.127 V/WindowManagerShell(  941):         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0x90d6df4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 r=0->1:-1}
+12-13 19:15:15.127 V/WindowManagerShell(  941):     ]}
+12-13 19:15:15.131 V/WindowManagerShell(  941): Playing animation for (#24) android.os.BinderProxy@90ddb8a@1
+12-13 19:15:15.131 D/ShellSplitScreen(  941): startAnimation: transition=24 isSplitActive=false
+12-13 19:15:15.133 V/ShellRecents(  941): RecentsTransitionHandler.startAnimation: no controller found
+12-13 19:15:15.133 V/ShellDesktopMode(  941): DesktopMixedTransitionHandler: No pending desktop transition
+12-13 19:15:15.134 V/WindowManagerShell(  941): Transition doesn't have explicit remote, search filters for match for {id=24 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=25#244)/@0xc82d106 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x703c7 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0x90d6df4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 r=0->1:-1}]}
+12-13 19:15:15.136 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@4abee2c windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@1ce00f5, appThread = android.app.IApplicationThread$Stub$Proxy@b7f3e8a, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@4abee2c windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:15.136 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2f7dcfb, appThread = android.app.IApplicationThread$Stub$Proxy@dffc118, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:15.138 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@34ab771, appThread = android.app.IApplicationThread$Stub$Proxy@d1ab956, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+12-13 19:15:15.139 V/WindowManagerShell(  941):  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@75d4dd7, appThread = android.app.IApplicationThread$Stub$Proxy@bbbd6c4, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-13 19:15:15.141 V/WindowManagerShell(  941):  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a0259ad, appThread = null, debugName = DesktopWindowLimitUnminimize, filter = {types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} }}
+12-13 19:15:15.141 V/WindowManagerShell(  941):  Delegate animation for (#24) to null
+12-13 19:15:15.141 V/WindowManagerShell(  941): start default transition animation, info = {id=24 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=25#244)/@0xc82d106 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x703c7 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0x90d6df4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 r=0->1:-1}]}
+12-13 19:15:15.146 W/ActivityManager(  676): Slow operation: 146ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+12-13 19:15:15.147 V/WindowManagerShell(  941): loadAnimation: anim=android.view.animation.AnimationSet@a661563 animAttr=0x13 type=OPEN isEntrance=false
+12-13 19:15:15.149 V/WindowManagerShell(  941): loadAnimation: anim=android.view.animation.AnimationSet@61aa4bf animAttr=0x12 type=OPEN isEntrance=true
+12-13 19:15:15.162 V/WindowManager(  676): Sent Transition (#24) createdAt=12-13 19:15:14.674 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=25 effectiveUid=10226 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity } baseActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} topActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} origActivity=null realActivity=ComponentInfo{com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=1241892 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=false minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f113306 Task{824423d #25 type=standard A=10226:com.szdq.shenzhenebike nonResizable}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(128, 0 - 0, 0) topActivityInfo=ActivityInfo{482bdc7 com.unity3d.player.UnityPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2400, 1080) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 24 }
+12-13 19:15:15.165 V/WindowManager(  676):     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-13 19:15:15.167 V/WindowManagerShell(  941):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@b9f6954
+12-13 19:15:15.167 V/ShellTaskOrganizer(  941): Task appeared taskId=25 listener=FullscreenTaskListener
+12-13 19:15:15.176 V/ShellTaskOrganizer(  941): Fullscreen Task Appeared: #25
+12-13 19:15:15.178 V/RecentTasksController(  941): Notify recent tasks changed
+12-13 19:15:15.182 V/WindowManager(  676):     info={id=24 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[
+12-13 19:15:15.182 V/WindowManager(  676):         {WCT{RemoteToken{f113306 Task{824423d #25 type=standard A=10226:com.szdq.shenzhenebike nonResizable}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=25#244)/@0x467cc2e sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:15.182 V/WindowManager(  676):         {WCT{RemoteToken{3ac6c64 Task{4d62cca #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#33)/@0x551efcc sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 taskParent=-1 winMode=1 userId=0},
+12-13 19:15:15.182 V/WindowManager(  676):         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{447a0af}#52)/@0xfcd390f - rotation-leash#239)/@0x9c93d64 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) epz=Point(2400, 1080) d=0 r=0->1:-1}
+12-13 19:15:15.182 V/WindowManager(  676):     ]}
+12-13 19:15:15.185 W/Looper  (  676): Slow dispatch took 103ms android.ui app=system_server main=false group=TOP_APP h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c734b50 m=0
+12-13 19:15:15.232 D/RecentTasksList( 1079): invalidateLoadedTasks - previous requestLoadId: -1
+12-13 19:15:15.270 D/nativeloader( 5467): Configuring clns-9 for other apk /data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/lib/x86_64:/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.szdq.shenzhenebike
+12-13 19:15:15.275 D/CompatChangeReporter( 5467): Compat change id reported: 202956589; UID 10226; state: ENABLED
+12-13 19:15:15.329 V/GraphicsEnvironment( 5467): Currently set values for:
+12-13 19:15:15.333 V/GraphicsEnvironment( 5467):   angle_gl_driver_selection_pkgs=[]
+12-13 19:15:15.345 V/GraphicsEnvironment( 5467):   angle_gl_driver_selection_values=[]
+12-13 19:15:15.345 V/GraphicsEnvironment( 5467): com.szdq.shenzhenebike is not listed in per-application setting
+12-13 19:15:15.346 V/GraphicsEnvironment( 5467): No special selections for ANGLE, returning default driver choice
+12-13 19:15:15.354 V/GraphicsEnvironment( 5467): Neither updatable production driver nor prerelease driver is supported.
+12-13 19:15:15.374 D/CompatChangeReporter(  676): Compat change id reported: 324203798; UID 10226; state: ENABLED
+12-13 19:15:15.443 D/DesktopExperienceFlags( 5467): Toggle override initialized to: false
+12-13 19:15:15.522 V/WindowManagerShell(  941): Transition animation finished (aborted=false), notifying core (#24) android.os.BinderProxy@90ddb8a@1
+12-13 19:15:15.544 V/WindowManager(  676): Finish Transition (#24): created at 12-13 19:15:14.674 collect-started=0.074ms request-sent=38.612ms started=63.676ms ready=391.283ms sent=415.983ms commit=70.232ms finished=868.608ms
+12-13 19:15:15.569 D/WallpaperService(  941): onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@441b955
+12-13 19:15:15.570 E/BpTransactionCompletedListener(  528): Failed to transact (-32)
+12-13 19:15:15.571 E/BpTransactionCompletedListener(  528): Failed to transact (-32)
+12-13 19:15:15.578 V/WindowManagerShell(  941): Track 1 became idle
+12-13 19:15:15.579 V/WindowManagerShell(  941): All active transition animations finished
+12-13 19:15:15.623 D/VRI[NexusLauncherActivity]( 1079): visibilityChanged oldVisibility=true newVisibility=false
+12-13 19:15:15.633 D/SmartspaceInteractor( 1079): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-13 19:15:15.650 D/CompatChangeReporter( 5467): Compat change id reported: 309578419; UID 10226; state: ENABLED
+12-13 19:15:15.658 D/nativeloader( 5467): Load /data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/lib/x86_64/libmain.so using class loader ns clns-9 (caller=/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk): ok
+12-13 19:15:15.765 W/Looper  (  676): Slow dispatch took 1571ms main app=system_server main=true group=FOREGROUND h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@5d0a6b7 m=0
+12-13 19:15:15.771 W/Looper  (  676): Slow delivery took 1682ms main app=system_server main=true group=FOREGROUND h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@52cee24 m=0
+12-13 19:15:15.810 I/IL2CPP  ( 5467): JNI_OnLoad
+12-13 19:15:15.913 D/CompatChangeReporter( 5467): Compat change id reported: 349153669; UID 10226; state: ENABLED
+12-13 19:15:15.917 D/InsetsController( 5467): Setting requestedVisibleTypes to 496 (was 503)
+12-13 19:15:15.934 W/InputChannel-JNI(  676): Channel already disposed.
+12-13 19:15:15.990 D/WindowOnBackDispatcher( 5467): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@6d13bcf
+12-13 19:15:15.991 D/WindowOnBackDispatcher( 5467): setTopOnBackInvokedCallback (unwrapped): com.unity3d.player.d@4a62465
+12-13 19:15:15.993 D/CoreBackPreview(  676): Window{453fdcb u0 com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a2aba7, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-13 19:15:15.993 D/VRI[UnityPlayerActivity]( 5467): WindowInsets changed: 2400x1080 statusBars:[0,63,0,0] mandatorySystemGestures:[0,63,0,0] 
+12-13 19:15:16.005 D/CoreBackPreview(  676): Window{453fdcb u0 com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aba2854, mPriority=1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-13 19:15:16.013 D/WindowManager(  676): setClientSurface Surface(name=VRI-com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity#254)/@0xe84f3fd for 453fdcb com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity
+12-13 19:15:16.034 I/Surface ( 5467): Creating surface for consumer unnamed-5467-0 with slotExpansion=1 for 64 slots
+12-13 19:15:16.041 I/Surface ( 5467): Creating surface for consumer VRI[UnityPlayerActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-13 19:15:16.054 D/VRI[UnityPlayerActivity]( 5467): WindowInsets changed: statusBars:null 
+12-13 19:15:16.081 I/Surface ( 5467): Creating surface for consumer unnamed-5467-1 with slotExpansion=1 for 64 slots
+12-13 19:15:16.126 I/Surface ( 5467): Creating surface for consumer 4f2753a SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-13 19:15:16.174 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:16.269 I/ActivityTaskManager(  676): Displayed com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity for user 0: +1s616ms
+12-13 19:15:16.469 I/ImeTracker(  676): com.szdq.shenzhenebike:13052562: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-13 19:15:16.506 I/Tuanjie ( 5467): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-13 19:15:16.524 D/BaseActivity( 1079): Launcher flags updated: [] -[state_started]
+12-13 19:15:16.525 D/BaseDepthController( 1079): setSurface:
+12-13 19:15:16.525 D/BaseDepthController( 1079): 	mWaitingOnSurfaceValidity: false
+12-13 19:15:16.525 D/BaseDepthController( 1079): 	mBaseSurface: null
+12-13 19:15:16.525 D/BaseDepthController( 1079): mSurface is null and mCurrentBlur is: 0
+12-13 19:15:16.535 D/LauncherStateManager( 1079): StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-13 19:15:16.535 D/LauncherStateManager( 1079): 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:26)
+12-13 19:15:16.535 D/LauncherStateManager( 1079): 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:35)
+12-13 19:15:16.535 D/LauncherStateManager( 1079): 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 22065b4ee6d8a5c1e8f00fc955771da2bb4166deb60e4d8af05af693ca20e872:31)
+12-13 19:15:16.537 D/LauncherStateManager( 1079): StateManager.onRepeatStateSetAborted: state: Normal
+12-13 19:15:16.537 D/KeyboardStateManager( 1079): hideKeyboard
+12-13 19:15:16.537 D/KeyboardStateManager( 1079): isImeShown: false
+12-13 19:15:16.538 D/InputMethodManagerService(  676): Attach new input but force hide
+12-13 19:15:16.538 D/StatsLog( 1079): LAUNCHER_ONSTOP
+12-13 19:15:16.539 I/ImeTracker(  676): com.szdq.shenzhenebike:72ab94fe: onRequestHide at ORIGIN_SERVER reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+12-13 19:15:16.541 I/ImeTracker(  676): com.szdq.shenzhenebike:72ab94fe: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 19:15:16.543 W/InputChannel-JNI(  676): Channel already disposed.
+12-13 19:15:16.545 I/GoogleInputMethodService( 3894): GoogleInputMethodService.onFinishInput():2259 
+12-13 19:15:16.545 D/StatsLog( 1079): LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-13 19:15:16.550 I/Module  ( 3894): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-13 19:15:16.583 I/GoogleInputMethodService( 3894): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.szdq.shenzhenebike, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-13 19:15:16.594 W/AndroidIME( 3894): LatinIMEBase.updateInputViewCoverNavigation():327 Null input view, cannot update padding!
+12-13 19:15:16.601 I/Module  ( 3894): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-13 19:15:16.647 I/ImeTracker(  676): system_server:fc50fdf3: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-13 19:15:16.654 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.657 I/ImeTracker(  676): system_server:fc50fdf3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 19:15:16.674 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.676 W/Looper  (  676): Slow dispatch took 111ms android.ui app=system_server main=false group=TOP_APP h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@c734b50 m=0
+12-13 19:15:16.678 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.696 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.702 D/InsetsController( 5467): hide(ime())
+12-13 19:15:16.702 I/ImeTracker( 5467): com.szdq.shenzhenebike:13052562: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-13 19:15:16.705 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.710 W/PackageConfigPersister(  676): App-specific configuration not found for packageName: com.szdq.shenzhenebike and userId: 0
+12-13 19:15:16.735 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.757 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.762 I/ImeTracker(  676): system_server:fd03a1ac: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-13 19:15:16.771 I/ImeTracker(  676): system_server:fd03a1ac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 19:15:16.782 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.809 W/InteractionJankMonitor( 5467): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.szdq.shenzhenebike
+12-13 19:15:16.845 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.859 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:16.928 D/android.hardware.audio@7.1-impl.ranchu(  472): threadLoop: entering standby, frames: 53448000
+12-13 19:15:16.929 D/android.hardware.audio@7.1-impl.ranchu(  472): ~TinyalsaSink: joining consumeThread
+12-13 19:15:16.929 D/android.hardware.audio@7.1-impl.ranchu(  472): consumeThread: exiting
+12-13 19:15:16.929 D/android.hardware.audio@7.1-impl.ranchu(  472): ~TinyalsaSink: stopping PCM stream
+12-13 19:15:16.977 W/Looper  (  676): Slow dispatch took 975ms main app=system_server main=true group=FOREGROUND h=android.app.ActivityThread$H c=android.app.LoadedApk$ServiceDispatcher$RunConnection@177cef0 m=0
+12-13 19:15:16.984 D/CompatChangeReporter( 5467): Compat change id reported: 312399441; UID 10226; state: ENABLED
+12-13 19:15:16.990 W/Looper  (  676): Drained
+12-13 19:15:17.009 I/Tuanjie ( 5467): SystemInfo CPU = x86-64, Cores = 4, Memory = 3914mb
+12-13 19:15:17.010 I/Tuanjie ( 5467): ApplicationInfo com.szdq.shenzhenebike version 0.1.0
+12-13 19:15:17.010 I/Tuanjie ( 5467): Built from 'tuanjie/1.11/staging' branch, Version '2022.3.62t20 (cb1d03ff0a43)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'x86_64', Stripping 'Enabled'
+12-13 19:15:17.190 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.191 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.191 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.191 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.191 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.191 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.192 W/System  (  941): A resource failed to call release. 
+12-13 19:15:17.255 I/DisplayManager( 5467): Implicitly registering for refresh rate
+12-13 19:15:17.265 I/Tuanjie ( 5467): License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-13 19:15:17.266 I/Tuanjie ( 5467): Company Name: SZDQ Studio
+12-13 19:15:17.266 I/Tuanjie ( 5467): Product Name: 深圳电鸡模拟器
+12-13 19:15:17.271 W/Looper  (  676): Slow dispatch took 278ms main app=system_server main=true group=FOREGROUND h=android.app.job.JobServiceEngine$JobHandler c=null m=2
+12-13 19:15:17.273 W/Looper  (  676): Slow delivery took 270ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=null m=7
+12-13 19:15:17.273 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.273 W/libc    ( 5467): Access denied finding property "vendor.mesa.log"
+12-13 19:15:17.274 W/libc    ( 5467): Access denied finding property "vendor.mesa.log.level"
+12-13 19:15:17.274 W/libc    ( 5467): Access denied finding property "vendor.mesa.log.prefix"
+12-13 19:15:17.286 W/Looper  (  676): Drained
+12-13 19:15:17.288 W/libc    ( 5467): Access denied finding property "vendor.mesa.gallium.print.options"
+12-13 19:15:17.288 W/libc    ( 5467): Access denied finding property "vendor.mesa.log.file.auto"
+12-13 19:15:17.288 W/libc    ( 5467): Access denied finding property "vendor.mesa.log.file"
+12-13 19:15:17.288 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.289 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.289 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.289 D/vulkan  ( 5467): searching for layers in '/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/lib/x86_64'
+12-13 19:15:17.289 D/vulkan  ( 5467): searching for layers in '/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk!/lib/x86_64'
+12-13 19:15:17.289 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.290 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.290 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.290 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.290 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.290 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.290 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.290 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.290 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.290 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.290 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.290 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.290 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.291 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.291 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.291 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.291 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.292 E/MESA    ( 5467): Failed to open rendernode: No such file or directory
+12-13 19:15:17.323 I/GFXSTREAM( 5467): [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-13 19:15:17.323 I/GFXSTREAM( 5467): [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-13 19:15:17.324 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.336 E/GFXSTREAM( 5467): [egl.cpp(1800)] EGL_BAD_CONFIG: no ES 3.2 support
+12-13 19:15:17.336 E/GFXSTREAM( 5467): [egl.cpp(1801)] tid 5482: error 0x3005 (EGL_BAD_CONFIG)
+12-13 19:15:17.354 E/GFXSTREAM( 5467): [eglDisplay.cpp(453)] Bad attribute idx.
+12-13 19:15:17.354 E/GFXSTREAM( 5467): [egl.cpp(1220)] tid 5482: error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-13 19:15:17.434 D/Tuanjie ( 5467):  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored
+12-13 19:15:17.434 D/Tuanjie ( 5467): _handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-13 19:15:17.453 E/GFXSTREAM( 5467): [GLClientState.cpp(298)] set vao to self, no-op (2)
+12-13 19:15:17.455 E/GFXSTREAM( 5467): [GLClientState.cpp(298)] set vao to self, no-op (2)
+12-13 19:15:17.455 E/GFXSTREAM( 5467): [GLClientState.cpp(298)] set vao to self, no-op (2)
+12-13 19:15:17.459 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:17.486 D/AChoreographer( 5467): Attaching thread to JVM for AChoreographer
+12-13 19:15:17.527 D/AudioSystem( 5467): onNewServiceWithAdapter: media.audio_flinger service obtained 0x7f141ce626c0
+12-13 19:15:17.529 D/AudioFlinger(  524): onStateChanged: pid:5467  uid:10226  state:unfrozen - no freeze activity
+12-13 19:15:17.539 D/AudioSystem( 5467): getService: IAudioFlingerService retrieved: 0x7f12ccecf7b0  IAudioFlinger cached: 0x7f141ce626c0
+12-13 19:15:17.546 I/AAudio  ( 5467): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-13 19:15:17.546 I/AudioStreamBuilder( 5467): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+12-13 19:15:17.546 I/AudioStreamBuilder( 5467): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-13 19:15:17.546 I/AudioStreamBuilder( 5467): usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-13 19:15:17.547 I/AudioStreamBuilder( 5467): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-13 19:15:17.547 D/AudioStreamBuilder( 5467): build, global mmap policy is 0
+12-13 19:15:17.553 D/AudioSystem( 5467): onNewService: media.audio_policy service obtained 0x7f12ccece6d0
+12-13 19:15:17.559 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.561 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.562 D/AudioSystem( 5467): getService: IAudioPolicyService retrieved: 0x7f12ccece6d0  cached: 0x7f12ccece6d0
+12-13 19:15:17.565 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.567 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.568 D/AudioStreamBuilder( 5467): build, system mmap policy is 1
+12-13 19:15:17.569 D/AudioStreamBuilder( 5467): build, final mmap policy is 1
+12-13 19:15:17.573 D/AudioStreamBuilder( 5467): build, system mmap exclusive policy is 1
+12-13 19:15:17.573 D/AudioStreamBuilder( 5467): build, final mmap exclusive policy is 1
+12-13 19:15:17.573 D/q.shenzhenebike( 5467): PlayerBase::PlayerBase()
+12-13 19:15:17.573 D/AudioStreamTrack( 5467): open(), request notificationFrames = -8, frameCount = 0
+12-13 19:15:17.577 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.578 W/AudioFlinger(  524): createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-13 19:15:17.582 D/AudioFlinger(  524): Client defaulted notificationFrames to 960 for frameCount 4360
+12-13 19:15:17.587 I/AF::AfPlaybackCommon(  524): AfPlaybackCommon: creating track with enforcement level 1 reason TARGET_SDK shouldHarden 1
+12-13 19:15:17.590 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.598 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.609 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.621 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.630 D/AudioStreamTrack( 5467): open() flags changed from 0x00000104 to 0x00000000
+12-13 19:15:17.630 D/AudioStreamTrack( 5467): open() perfMode changed from 12 to 10
+12-13 19:15:17.630 D/AAudioStream( 5467): setState(s#1) from 0 to 2
+12-13 19:15:17.635 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.637 I/AAudio  ( 5467): AAudioStreamBuilder_openStream() got Legacy, devIds = [2], perf = NO, burst = 960
+12-13 19:15:17.638 I/AAudio  ( 5467): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-13 19:15:17.638 D/AAudio  ( 5467): AAudioStream_requestStart(s#1) called --------------
+12-13 19:15:17.638 D/AAudioStream( 5467): setState(s#1) from 2 to 3
+12-13 19:15:17.644 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.649 E/AppOps  (  676): attributionTag  not declared in manifest of com.szdq.shenzhenebike
+12-13 19:15:17.653 E/AppOps  (  676): attributionTag  not declared in manifest of com.szdq.shenzhenebike
+12-13 19:15:17.656 D/AAudio  ( 5467): AAudioStream_requestStart(s#1) returned 0 ---------
+12-13 19:15:17.657 D/AudioStreamLegacy( 5467): onAudioDeviceUpdate() devices 2 => 2
+12-13 19:15:17.657 D/AudioStreamLegacy( 5467): onAudioDeviceUpdate, ignore device update as it is the same as the old one
+12-13 19:15:17.669 D/AAudioStream( 5467): setState(s#1) from 3 to 4
+12-13 19:15:17.669 I/bluetooth( 1043): system/btif/avrcp/avrcp_service.cc:533 SendMediaUpdate: track_changed=false :  play_state=true :  queue=false
+12-13 19:15:17.670 E/MediaControlProfile( 1043): onCurrentPlayerStateUpdated: base actions not supported, player actions= 0, expected at least= 7f
+12-13 19:15:17.671 W/MediaControlGattService( 1043): Feature PLAYBACK_SPEED support: true
+12-13 19:15:17.672 W/MediaControlGattService( 1043): Feature PLAYBACK_SPEED support: true
+12-13 19:15:17.672 W/MediaControlGattService( 1043): Feature PLAYBACK_SPEED support: true
+12-13 19:15:17.672 W/MediaControlGattService( 1043): Feature PLAYBACK_SPEED_NOTIFY support: true
+12-13 19:15:17.676 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:15:17.677 W/MediaControlGattService( 1043): Feature TRACK_POSITION support: true
+12-13 19:15:17.677 W/MediaControlGattService( 1043): Feature TRACK_POSITION_NOTIFY support: true
+12-13 19:15:17.677 W/MediaControlGattService( 1043): Feature MEDIA_STATE support: true
+12-13 19:15:17.681 W/MediaControlGattService( 1043): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED support: true
+12-13 19:15:17.681 W/MediaControlGattService( 1043): Feature MEDIA_STATE support: true
+12-13 19:15:17.681 W/MediaControlGattService( 1043): Feature MEDIA_STATE support: true
+12-13 19:15:17.687 D/AF::Track(  524): interceptBuffer: took 512us to intercept 0 tracks
+12-13 19:15:17.688 W/MediaControlGattService( 1043): Feature MEDIA_STATE support: true
+12-13 19:15:17.688 W/MediaControlGattService( 1043): Feature SEEKING_SPEED support: true
+12-13 19:15:17.688 W/MediaControlGattService( 1043): Feature SEEKING_SPEED support: true
+12-13 19:15:17.689 W/MediaControlGattService( 1043): Feature SEEKING_SPEED support: true
+12-13 19:15:17.689 W/MediaControlProfile( 1043): MCS service state fields left unhandled: 
+12-13 19:15:17.689 W/MediaControlProfile( 1043):    > PLAYER_NAME
+12-13 19:15:17.689 W/MediaControlProfile( 1043):    > PLAYING_ORDER_SUPPORTED
+12-13 19:15:17.826 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(37)
+12-13 19:15:17.854 D/AF::Track(  524): interceptBuffer: took 1701us to intercept 0 tracks
+12-13 19:15:17.864 D/nativeloader( 5467): Load /data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/lib/x86_64/lib_burst_generated.so using class loader ns clns-9 (caller=/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk): ok
+12-13 19:15:17.866 D/nativeloader( 5467): Load liblib_burst_0_0.so using class loader ns clns-9 (caller=/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk): dlopen failed: library "liblib_burst_0_0.so" not found
+12-13 19:15:17.867 D/nativeloader( 5467): Load lib_burst_0_0.so using class loader ns clns-9 (caller=/data/app/~~QVDl9XmDcPzYJ06N_Mh6Sg==/com.szdq.shenzhenebike-CxKV_3LO7YcpoWqwat3u_A==/base.apk): dlopen failed: library "lib_burst_0_0.so" not found
+12-13 19:15:17.869 I/IL2CPP  ( 5467): Locale en-US
+12-13 19:15:17.876 I/Tuanjie ( 5467): License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-13 19:15:18.001 W/DisplayManagerService(  676): getWifiDisplayStatus called without CONFIGURE_WIFI_DISPLAY or ACCESS_FINE_LOCATION permission, and is not the system UID, uid=10226, device address will be hidden.
+12-13 19:15:18.024 V/MediaRouter( 5467): Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-13 19:15:18.031 I/MediaRouter( 5467): Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=true, BT route=null
+12-13 19:15:18.033 W/DisplayManagerService(  676): getWifiDisplayStatus called without CONFIGURE_WIFI_DISPLAY or ACCESS_FINE_LOCATION permission, and is not the system UID, uid=10226, device address will be hidden.
+12-13 19:15:18.251 W/libc    ( 5467): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:15:18.302 D/SurfaceFlinger(  528): setDesiredMode 4619827259835644672 {mode={fps=30.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=false, force=false}
+12-13 19:15:18.325 I/DisplayDeviceRepository(  676): Display device changed render timings: "Built-in Screen", renderFrameRate=30.000002, presentationDeadlineNanos=33333332, appVsyncOffsetNanos=1000000, frameRateOverrides=[{uid=10226 frameRateHz=30.000002}]
+12-13 19:15:18.459 I/ActivityTaskManager(  676): Fully drawn com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity: +3s800ms
+12-13 19:15:18.624 D/AF::Track(  524): interceptBuffer: took 1100us to intercept 0 tracks
+12-13 19:15:18.760 E/TaskPersister(  676): File error accessing recents directory (directory doesn't exist?).
+12-13 19:15:18.872 D/AF::Track(  524): interceptBuffer: took 582us to intercept 0 tracks
+12-13 19:15:19.086 D/AF::Track(  524): interceptBuffer: took 12524us to intercept 0 tracks
+12-13 19:15:19.090 D/SurfaceFlinger(  528): setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=false, force=false}
+12-13 19:15:19.110 I/DisplayDeviceRepository(  676): Display device changed render timings: "Built-in Screen", renderFrameRate=60.000004, presentationDeadlineNanos=16666666, appVsyncOffsetNanos=1000000, frameRateOverrides=[]
+12-13 19:15:19.722 D/SurfaceFlinger(  528): setDesiredMode 4619827259835644672 {mode={fps=30.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=false, force=false}
+12-13 19:15:19.751 I/DisplayDeviceRepository(  676): Display device changed render timings: "Built-in Screen", renderFrameRate=30.000002, presentationDeadlineNanos=33333332, appVsyncOffsetNanos=1000000, frameRateOverrides=[{uid=10226 frameRateHz=30.000002}]
+12-13 19:15:19.802 D/AF::Track(  524): interceptBuffer: took 3976us to intercept 0 tracks
+12-13 19:15:19.824 D/AF::Track(  524): interceptBuffer: took 1114us to intercept 0 tracks
+12-13 19:15:20.121 E/Tuanjie ( 5467): Unable to find type [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.Analytics.AnalyticsSessionInfo
+12-13 19:15:20.122 E/Tuanjie ( 5467): Unable to find method CallIdentityTokenChanged in [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.Analytics.AnalyticsSessionInfo
+12-13 19:15:20.127 E/Tuanjie ( 5467): Unable to find method CallSessionStateChanged in [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.Analytics.AnalyticsSessionInfo
+12-13 19:15:20.133 E/Tuanjie ( 5467): Unable to find type [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.Analytics.AnalyticsSessionState
+12-13 19:15:20.133 E/Tuanjie ( 5467): Unable to find type [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.Analytics.ContinuousEvent
+12-13 19:15:20.134 E/Tuanjie ( 5467): Unable to find method RemoteConfigSettingsUpdated in [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.RemoteConfigSettings
+12-13 19:15:20.144 E/Tuanjie ( 5467): Unable to find type [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.RemoteConfigSettingsHelper/Tag
+12-13 19:15:20.145 E/Tuanjie ( 5467): Unable to find method RemoteSettingsBeforeFetchFromServer in [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.RemoteSettings
+12-13 19:15:20.145 E/Tuanjie ( 5467): Unable to find method RemoteSettingsUpdateCompleted in [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.RemoteSettings
+12-13 19:15:20.147 E/Tuanjie ( 5467): Unable to find method RemoteSettingsUpdated in [UnityEngine.UnityAnalyticsModule.dll]UnityEngine.RemoteSettings
+12-13 19:15:20.209 E/GFXSTREAM( 5467): [GLClientState.cpp(298)] set vao to self, no-op (2)
+12-13 19:15:20.210 W/SensorService(  676): sensor 00000000 already enabled in connection 0x7f147ce87570 (ignoring)
+12-13 19:15:20.339 D/SurfaceFlinger(  528): setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=false, force=false}
+12-13 19:15:20.374 I/DisplayDeviceRepository(  676): Display device changed render timings: "Built-in Screen", renderFrameRate=60.000004, presentationDeadlineNanos=16666666, appVsyncOffsetNanos=1000000, frameRateOverrides=[]
+12-13 19:15:20.662 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:15:20.665 D/AudioTrackShared( 5467): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:15:21.028 D/AF::Track(  524): interceptBuffer: took 637us to intercept 0 tracks
+12-13 19:15:21.256 D/AF::Track(  524): interceptBuffer: took 2595us to intercept 0 tracks
+12-13 19:15:21.708 D/AF::Track(  524): interceptBuffer: took 741us to intercept 0 tracks
+12-13 19:15:21.728 D/AF::Track(  524): interceptBuffer: took 1112us to intercept 0 tracks
+12-13 19:15:21.751 I/Tuanjie ( 5467): [M0-FPS] 0.0 fps
+12-13 19:15:21.751 I/Tuanjie ( 5467): M0Hud:Update()
+12-13 19:15:21.751 I/Tuanjie ( 5467): 
+12-13 19:15:21.754 D/AF::Track(  524): interceptBuffer: took 759us to intercept 0 tracks
+12-13 19:15:21.772 D/AF::Track(  524): interceptBuffer: took 818us to intercept 0 tracks
+12-13 19:15:21.785 D/SurfaceFlinger(  528): setDesiredMode 4619827259835644672 {mode={fps=30.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=false, force=false}
+12-13 19:15:21.829 I/DisplayDeviceRepository(  676): Display device changed render timings: "Built-in Screen", renderFrameRate=30.000002, presentationDeadlineNanos=33333332, appVsyncOffsetNanos=1000000, frameRateOverrides=[{uid=10226 frameRateHz=30.000002}]
+12-13 19:15:21.888 D/AF::Track(  524): interceptBuffer: took 3006us to intercept 0 tracks
+12-13 19:15:22.088 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:15:22.454 D/AF::Track(  524): interceptBuffer: took 2541us to intercept 0 tracks
+12-13 19:15:22.544 D/AF::Track(  524): interceptBuffer: took 1342us to intercept 0 tracks
+12-13 19:15:22.952 D/AF::Track(  524): interceptBuffer: took 1198us to intercept 0 tracks
+12-13 19:15:23.409 D/AF::Track(  524): interceptBuffer: took 2275us to intercept 0 tracks
+12-13 19:15:23.456 D/AF::Track(  524): interceptBuffer: took 1358us to intercept 0 tracks
+12-13 19:15:23.482 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(9)
+12-13 19:15:23.582 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:15:23.582 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:15:23.582 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:15:23.582 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:15:23.583 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:15:23.611 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:15:23.611 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:15:23.611 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:15:23.611 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:15:23.611 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:15:23.613 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:15:23.613 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:15:23.613 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:15:23.615 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:15:23.617 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:15:23.618 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:15:23.618 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:15:23.618 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:15:23.621 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:15:23.621 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:15:23.621 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:15:23.621 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:15:23.621 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:15:23.622 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:15:23.622 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:15:23.622 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:15:23.622 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:15:23.686 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:15:24.141 D/AF::Track(  524): interceptBuffer: took 2210us to intercept 0 tracks
+12-13 19:15:24.325 D/AF::Track(  524): interceptBuffer: took 1777us to intercept 0 tracks
+12-13 19:15:24.550 D/AF::Track(  524): interceptBuffer: took 2012us to intercept 0 tracks
+12-13 19:15:24.593 D/AF::Track(  524): interceptBuffer: took 2112us to intercept 0 tracks
+12-13 19:15:24.908 I/Tuanjie ( 5467): [M0-FPS] 5.5 fps
+12-13 19:15:24.908 I/Tuanjie ( 5467): M0Hud:Update()
+12-13 19:15:24.908 I/Tuanjie ( 5467): 
+12-13 19:15:25.182 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:15:26.382 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:15:26.521 D/AF::Track(  524): interceptBuffer: took 2408us to intercept 0 tracks
+12-13 19:15:26.633 D/AF::Track(  524): interceptBuffer: took 2172us to intercept 0 tracks
+12-13 19:15:26.807 I/adbd    (  535): adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'time''

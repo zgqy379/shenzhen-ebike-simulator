@@ -32,7 +32,7 @@
 - 代码仓库：https://github.com/zgqy379/shenzhen-ebike-simulator （公开，2026-12-12 建立并推送）
 - Colab：用户自行打开过标签页，登录状态未核验
 - 本机：无独立显卡、无 macOS、无苹果设备
-- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；2026-12-12 核对时 Hub 未安装（只剩配置目录与日志）；**2026-12-13 下午 Hub 已安装并运行**，许可也已激活，见下文；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 上午批处理与 GUI 均停在许可检查（退出码 1，`No valid Unity Editor license found` / `No ULF license found`），**同日下午已激活**：Windows 构建日志出现 `Successfully updated license`、`Build succeeded`、`isNoWatermarkBuild=1`、退出码 0；`licenseExpirationTime='1797320348'`（UTC 2026-12-15 07:39:08），为个人版 2 天试用，**到期前必须由人工处理授权**。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消；**2026-12-14 产品发行认证已提交并通过**（标识符 `com.szdq.shenzhenebike`，Unity ID 页面显示「是否通过：是」），许可仍是短效滚动授权，到期需续
+- 团结引擎：编辑器已装，版本 2022.3.62t20 = 1.11.3（2026-12-12 只读核对，装在 D 盘；用户确认按已装版本改文档）；2026-12-12 核对时 Hub 未安装（只剩配置目录与日志）；**2026-12-13 下午 Hub 已安装并运行**，许可也已激活，见下文；2026-12-13 已装 Android 与鸿蒙构建支持模块（各约 6.8 GB，含 SDK / NDK / OpenJDK 17 / Node 24.14.1 / 鸿蒙 SDK 26.0.0.38），iOS 模块不装；2026-12-13 上午批处理与 GUI 均停在许可检查（退出码 1，`No valid Unity Editor license found` / `No ULF license found`），**同日下午已激活**：Windows 构建日志出现 `Successfully updated license`、`Build succeeded`、`isNoWatermarkBuild=1`、退出码 0；（2026-12-15 18:20 实测：`C:/ProgramData/Tuanjie/Tuanjie_lic.ulf` 已于 12-15 17:38 刷新，`StartDate 2026-12-13`、`UpdateDate 2026-12-16 09:38 UTC`、`StopDate 2026-12-18 10:38 UTC`＝北京 12-18 18:38，`AlwaysOnline=true`；权益 `UnityPersonal` 与项目白名单 `com.szdq.shenzhenebike`、`深圳电鸡模拟器` 的 ValidTo 均为 9999-12-31。此前记的 `licenseExpirationTime='1797320348'`（北京 12-16 22:44）已过时）。官方 Hub 1.4.9 安装包已下载到既有下载目录并校验 SHA-256，启动安装被系统取消；**2026-12-14 产品发行认证已提交并通过**（标识符 `com.szdq.shenzhenebike`，Unity ID 页面显示「是否通过：是」）。**个人版是短效滚动授权（2026-12-15 核实）**：官方社群口径为「个人许可证需每 3 天至少登录一次 Tuanjie Hub 保持激活，超过 3 天未登录需重新获取」；免费可反复续（Hub → 许可证 → 添加 → 个人版 → 同意），权益长期、滚动的只是激活态，不必买 Pro。续期约定见「渠道约定」
 - 引擎工程（2026-12-13）：`game/` 用编辑器自带 3D 模板创建；URP 已挂载（manifest 写 14.0.6，实际解析为团结定制版 14.2.0-t1），GraphicsSettings 与六档质量均引用 `Assets/Settings/UniversalRP.asset`；`BuildTarget.OpenHarmony` = 48；URP 基线 Windows 构建成功（约 98 MB）。Android 构建要求工程路径为 ASCII，而仓库路径含中文，需用 ASCII 盘符别名（subst）或 CI 构建；模板自带的 collab-proxy 1.13.5 与编辑器不兼容，已从 manifest 移除
 - 已安装（2026-12-12 只读核对）：DevEco Studio 26.0.0.851 与 OpenHarmony SDK API 26（26.0.0.105），SDK 路径由环境变量 `DEVECO_SDK_HOME` 指向；Android SDK 与 NDK（build-tools 34 / 36 / 37、platforms android-31 至 36.1、NDK 27 / 28，无 cmdline-tools）；系统 `JAVA_HOME` 是 JDK 25；鸿蒙与 Android 的构建结果分别以 `M0-启动清单.md` 第 10 节和 `任务看板.md` 为准，本行只记录 SDK 安装事实
 - 构建以模块自带的工具链为准（2026-12-13 装好）：Android 用模块里的 SDK（platforms 33 / 34 / 35、build-tools 34.0.0、NDK r23b）与 OpenJDK 17.0.17；鸿蒙用模块里的 SDK 26.0.0.38、Node 24.14.1、OpenJDK 17.0.17。系统里的 Android SDK / JDK 25 不参与引擎构建
@@ -49,6 +49,7 @@
 - 需要登录态、Cookie 或人工登录的真实站点操作，用本机 ego(lite) 真实浏览器；不用无头浏览器或临时 profile 替代
 - 浏览器里只导航和点入口，不填表、不提交；需要人操作时把控制权交还用户
 - 生图用内置生图服务，不切换到其它生图服务
+- 团结引擎个人版许可每 3 天至少登录一次 Tuanjie Hub 保持激活（2026-12-15 核实；超过 3 天需在 Hub 重新获取，免费）。约定：人工每 2–3 天打开一次 Hub 刷新；agent 在引擎任务前读 `C:/ProgramData/Tuanjie/Tuanjie_lic.ulf` 的 `StopDate` / `UpdateDate`，临近到期提醒人工；出包前确认许可有效，避免在过期窗口构建带回 trial 水印；不要多设备频繁切换登录
 
 ## 美术硬约束
 
@@ -97,7 +98,9 @@
 - **团结 2022.3 不认 Unity 6 的 `.meta` guid**：仓库里 51 个 `.meta` 的 guid 是 56 字符 base64，在团结 2022.3 里全部解析失败，连锁出「脚本丢失 / `[URP] No URP Asset collected` / 3D 黑屏」三种症状。修法是重写为 32 位小写 hex 并同步改引用点，**改完必须清空该 worktree 的 `game/Library`**，否则 AssetDatabase 缓存旧映射，场景会写出 `m_Script: {fileID: N}` 本地引用 → 运行时 `level0 is corrupted!` SIGTRAP。场景重建与打包必须同一进程（`-executeMethod BuildScript.BuildAndroidWithScene`）。详见 `经验沉淀/2026-12-14-模拟器验证.md`
 - **模拟器出包必须 IL2CPP + arm64-v8a + x86_64**：API 37 的 x86_64 模拟器 `abilist32` 为空，armeabi-v7a 包报 `INSTALL_FAILED_NO_MATCHING_ABIS`；x86_64 又不允许 Mono 后端。本机 AVD `sz_ebike_api37`（`C:\Users\dqy\.android\avd\`，手写 config.ini）能跑通
 - **Unity 的帧率在模拟器上要从引擎侧取**：`dumpsys gfxinfo` 与 `dumpsys SurfaceFlinger --latency` 都拿不到 Unity 帧统计（Unity 用自己的 SurfaceView 直出），只能引擎内实测后打 logcat
-- **仓库里三个既有缺陷**（编辑器 Play 也复现）：`M0TrafficPool._all` 不序列化 → 运行时池恒空、HUD 显 `AI 0 / 池 0`；`AICruiser` 巡航初值只在 `ResetForSpawn` 里设 → 初始摆放的 AI 站着不动；路面只有 200 m，开出去是虚空
+- **M0 既有缺陷（2026-12-15 更新）**：`M0TrafficPool._all` 不序列化 → 运行时池恒空、HUD 显 `AI 0 / 池 0` —— **已修**（`Awake` 从场景重建登记表，编辑器 Play 实测 `Capacity 14 / Active 10`、HUD `AI  10 / 池 14`）；`AICruiser` 初始摆放的 AI 站着不动 —— **已修**（`Awake` 用 `cruiseSpeedKmh` 初始化巡航速度，实测 10/10 前进，平均 14.5 km/h）；路面只有 200 m，开出去是虚空 —— **未修**。证据见 `经验沉淀/2026-12-15-M0场景引用修复与交通池修复.md`（Play 核验入口 `M0PlayVerify.Run`）
+- **HEAD 的 `M0Demo.unity` 是断链的**（2026-12-15 实测）：33 个 guid 引用全找不到对应 meta；工作区重生成的场景（引用当前资产）才是对的，别用 `git checkout HEAD --` 回退场景；`game/Assets/Meshes/M0/*.asset.meta` 曾被写成 44 字符 Base64 guid，已恢复 32 位 hex（全库 240 个 meta 均 hex32）
+- **团结批处理编译被代理变量大小写冲突打崩**（2026-12-15 实测）：环境同时有 `HTTP_PROXY` 与 `http_proxy` 时 Bee 报 `Item has already been added. Key: 'HTTP_PROXY'`，表现为 `Scripts have compiler errors` 但日志无 `error CS`；跑 `Tuanjie.exe` 前 `unset http_proxy https_proxy`
 ## M1 事件框架（2026-12-14）
 - 12 事件框架在 `game/Assets/Scripts/Events/`（纯 C# 核心）+ `game/Assets/Scripts/Events/Unity/EventDirectorModule.cs`（IGameModule）；数据仍以 `Config/Events` 为唯一来源，罚款取 `Rules/penalties.json`，后果取 `Tuning/event_outcomes.json`
 - 事件 JSON 目前**没有机器可读的 `trigger.rule`**，用 `M1TriggerTable` 内置映射兜底；数据侧补 `trigger.rule` 后配置优先（结构见 `game/Assets/Scripts/Events/README.md`）

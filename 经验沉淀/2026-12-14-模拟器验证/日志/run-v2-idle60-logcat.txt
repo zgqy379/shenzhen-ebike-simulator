@@ -1,0 +1,603 @@
+--------- beginning of main
+12-13 19:21:26.077 D/AF::Track(  524): interceptBuffer: took 706us to intercept 0 tracks
+12-13 19:21:26.281 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:21:26.420 D/AF::Track(  524): interceptBuffer: took 1042us to intercept 0 tracks
+12-13 19:21:26.533 D/AF::Track(  524): interceptBuffer: took 1639us to intercept 0 tracks
+12-13 19:21:27.261 D/AF::Track(  524): interceptBuffer: took 4425us to intercept 0 tracks
+12-13 19:21:27.414 D/AF::Track(  524): interceptBuffer: took 553us to intercept 0 tracks
+12-13 19:21:27.510 D/AF::Track(  524): interceptBuffer: took 768us to intercept 0 tracks
+12-13 19:21:27.621 D/AF::Track(  524): interceptBuffer: took 860us to intercept 0 tracks
+12-13 19:21:27.783 I/Tuanjie ( 8402): [M0-FPS] 17.6 fps
+12-13 19:21:27.783 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:27.783 I/Tuanjie ( 8402): 
+12-13 19:21:27.962 D/AF::Track(  524): interceptBuffer: took 2496us to intercept 0 tracks
+12-13 19:21:28.253 D/AF::Track(  524): interceptBuffer: took 608us to intercept 0 tracks
+12-13 19:21:28.346 D/AF::Track(  524): interceptBuffer: took 601us to intercept 0 tracks
+12-13 19:21:28.670 D/AF::Track(  524): interceptBuffer: took 6968us to intercept 0 tracks
+12-13 19:21:29.385 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:21:30.325 D/AF::Track(  524): interceptBuffer: took 1848us to intercept 0 tracks
+12-13 19:21:30.476 D/AF::Track(  524): interceptBuffer: took 926us to intercept 0 tracks
+12-13 19:21:30.544 D/AF::Track(  524): interceptBuffer: took 916us to intercept 0 tracks
+12-13 19:21:30.849 I/Tuanjie ( 8402): [M0-FPS] 20.0 fps
+12-13 19:21:30.849 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:30.849 I/Tuanjie ( 8402): 
+12-13 19:21:31.249 D/AF::Track(  524): interceptBuffer: took 2273us to intercept 0 tracks
+12-13 19:21:31.380 D/AF::Track(  524): interceptBuffer: took 960us to intercept 0 tracks
+12-13 19:21:31.665 D/AF::Track(  524): interceptBuffer: took 4297us to intercept 0 tracks
+12-13 19:21:31.702 D/AF::Track(  524): interceptBuffer: took 1749us to intercept 0 tracks
+12-13 19:21:32.016 D/AF::Track(  524): interceptBuffer: took 1111us to intercept 0 tracks
+12-13 19:21:32.244 D/AF::Track(  524): interceptBuffer: took 3935us to intercept 0 tracks
+12-13 19:21:32.287 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:21:32.294 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:21:32.455 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(23)
+12-13 19:21:32.906 D/AF::Track(  524): interceptBuffer: took 722us to intercept 0 tracks
+12-13 19:21:32.908 D/AF::Track(  524): interceptBuffer: took 1263us to intercept 0 tracks
+12-13 19:21:33.594 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:21:33.594 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:21:33.594 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:33.594 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:33.594 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:33.623 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:21:33.626 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:21:33.626 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:33.627 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:33.627 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:21:33.629 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:21:33.651 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:33.651 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:33.651 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:33.654 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:21:33.654 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:33.655 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:33.655 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:33.657 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:21:33.660 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:21:33.660 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:33.661 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:33.661 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:21:33.662 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:21:33.663 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:33.663 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:33.663 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:33.947 I/Tuanjie ( 8402): [M0-FPS] 16.1 fps
+12-13 19:21:33.947 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:33.947 I/Tuanjie ( 8402): 
+12-13 19:21:34.094 D/AF::Track(  524): interceptBuffer: took 1111us to intercept 0 tracks
+12-13 19:21:34.202 D/AF::Track(  524): interceptBuffer: took 4345us to intercept 0 tracks
+12-13 19:21:34.609 D/AF::Track(  524): interceptBuffer: took 1991us to intercept 0 tracks
+12-13 19:21:34.642 D/AF::Track(  524): interceptBuffer: took 2325us to intercept 0 tracks
+12-13 19:21:35.137 D/AF::Track(  524): interceptBuffer: took 2283us to intercept 0 tracks
+12-13 19:21:35.281 D/AF::Track(  524): interceptBuffer: took 2307us to intercept 0 tracks
+12-13 19:21:35.310 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:21:35.521 D/AF::Track(  524): interceptBuffer: took 1679us to intercept 0 tracks
+12-13 19:21:36.182 D/AF::Track(  524): interceptBuffer: took 1057us to intercept 0 tracks
+12-13 19:21:36.423 D/AF::Track(  524): interceptBuffer: took 523us to intercept 0 tracks
+12-13 19:21:36.555 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:21:36.716 D/AF::Track(  524): interceptBuffer: took 1194us to intercept 0 tracks
+12-13 19:21:36.783 D/AF::Track(  524): interceptBuffer: took 726us to intercept 0 tracks
+12-13 19:21:36.965 I/Tuanjie ( 8402): [M0-FPS] 14.8 fps
+12-13 19:21:36.965 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:36.965 I/Tuanjie ( 8402): 
+12-13 19:21:37.085 D/AF::Track(  524): interceptBuffer: took 1375us to intercept 0 tracks
+12-13 19:21:37.284 D/AF::Track(  524): interceptBuffer: took 1000us to intercept 0 tracks
+12-13 19:21:37.376 D/AF::Track(  524): interceptBuffer: took 1061us to intercept 0 tracks
+12-13 19:21:37.536 D/AF::Track(  524): interceptBuffer: took 1032us to intercept 0 tracks
+12-13 19:21:37.559 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:21:37.562 D/AudioTrackShared( 8402): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:21:37.714 D/AF::Track(  524): interceptBuffer: took 2512us to intercept 0 tracks
+12-13 19:21:37.824 E/Nl80211Native(  676): getChannelsMhzForBand: Wiphy index not recorded for band 8
+12-13 19:21:37.828 E/Nl80211Native(  676): getChannelsMhzForBand: Wiphy index not recorded for band 16
+12-13 19:21:37.829 D/Nl80211Native(  676): Ignoring unsupported scan type 2
+12-13 19:21:37.829 I/Nl80211Proxy(  676): Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{52}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-13 19:21:37.830 I/Nl80211Proxy(  676): Received NLMSG_ERROR with error 0 for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{52}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-13 19:21:37.859 D/AF::Track(  524): interceptBuffer: took 2530us to intercept 0 tracks
+12-13 19:21:39.209 D/AF::Track(  524): interceptBuffer: took 1324us to intercept 0 tracks
+12-13 19:21:39.379 D/AF::Track(  524): interceptBuffer: took 11516us to intercept 0 tracks
+12-13 19:21:40.014 I/Tuanjie ( 8402): [M0-FPS] 16.4 fps
+12-13 19:21:40.014 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:40.014 I/Tuanjie ( 8402): 
+12-13 19:21:40.072 D/AF::Track(  524): interceptBuffer: took 1048us to intercept 0 tracks
+12-13 19:21:40.140 D/AF::Track(  524): interceptBuffer: took 1062us to intercept 0 tracks
+12-13 19:21:40.305 D/AF::Track(  524): interceptBuffer: took 2192us to intercept 0 tracks
+12-13 19:21:40.483 D/AF::Track(  524): interceptBuffer: took 1093us to intercept 0 tracks
+12-13 19:21:40.549 D/AF::Track(  524): interceptBuffer: took 512us to intercept 0 tracks
+12-13 19:21:41.226 D/AF::Track(  524): interceptBuffer: took 914us to intercept 0 tracks
+12-13 19:21:41.631 D/WifiNative(  676): Scan result ready event
+12-13 19:21:41.634 I/Nl80211Proxy(  676): Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{53}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-13 19:21:41.641 I/Nl80211Proxy(  676): Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{53}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-13 19:21:41.642 W/Nl80211Utils(  676): Malformed NEW_INTERFACE response: missing attributes
+12-13 19:21:41.642 I/Nl80211Proxy(  676): Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{54}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+12-13 19:21:41.642 I/Nl80211Proxy(  676): Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{54}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+12-13 19:21:41.650 I/WifiScanner( 1256): onFullResults
+12-13 19:21:41.728 I/HalDevMgr(  676): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-13 19:21:41.750 D/AF::Track(  524): interceptBuffer: took 2460us to intercept 0 tracks
+12-13 19:21:41.999 D/AF::Track(  524): interceptBuffer: took 549us to intercept 0 tracks
+12-13 19:21:42.385 D/AF::Track(  524): interceptBuffer: took 1973us to intercept 0 tracks
+12-13 19:21:42.412 D/AF::Track(  524): interceptBuffer: took 1788us to intercept 0 tracks
+12-13 19:21:42.521 D/AF::Track(  524): interceptBuffer: took 1170us to intercept 0 tracks
+12-13 19:21:42.745 D/AF::Track(  524): interceptBuffer: took 1491us to intercept 0 tracks
+12-13 19:21:42.834 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:21:43.066 I/Tuanjie ( 8402): [M0-FPS] 17.3 fps
+12-13 19:21:43.066 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:43.066 I/Tuanjie ( 8402): 
+12-13 19:21:43.449 D/AF::Track(  524): interceptBuffer: took 1162us to intercept 0 tracks
+12-13 19:21:43.599 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:21:43.603 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:21:43.603 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:43.603 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:43.603 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:43.607 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:21:43.608 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:21:43.612 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:43.612 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:43.613 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:21:43.614 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:21:43.614 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:43.614 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:43.614 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:43.615 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:21:43.616 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:43.617 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:43.617 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:43.618 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:21:43.618 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:21:43.618 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:43.621 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:43.621 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:21:43.622 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:21:43.623 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:43.623 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:43.623 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:43.673 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:21:43.677 D/AudioTrackShared( 8402): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:21:43.877 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:21:43.905 D/AF::Track(  524): interceptBuffer: took 2794us to intercept 0 tracks
+12-13 19:21:44.173 D/AF::Track(  524): interceptBuffer: took 1465us to intercept 0 tracks
+12-13 19:21:44.653 D/AF::Track(  524): interceptBuffer: took 545us to intercept 0 tracks
+12-13 19:21:45.174 D/AF::Track(  524): interceptBuffer: took 2359us to intercept 0 tracks
+12-13 19:21:45.196 D/AF::Track(  524): interceptBuffer: took 656us to intercept 0 tracks
+12-13 19:21:45.456 D/AF::Track(  524): interceptBuffer: took 1914us to intercept 0 tracks
+12-13 19:21:45.697 D/AF::Track(  524): interceptBuffer: took 1450us to intercept 0 tracks
+12-13 19:21:45.701 D/AF::Track(  524): interceptBuffer: took 3546us to intercept 0 tracks
+12-13 19:21:45.986 D/AF::Track(  524): interceptBuffer: took 668us to intercept 0 tracks
+12-13 19:21:46.154 I/Tuanjie ( 8402): [M0-FPS] 20.0 fps
+12-13 19:21:46.154 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:46.154 I/Tuanjie ( 8402): 
+12-13 19:21:46.279 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:21:46.417 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:21:46.749 D/AF::Track(  524): interceptBuffer: took 2038us to intercept 0 tracks
+12-13 19:21:47.144 D/AF::Track(  524): interceptBuffer: took 1126us to intercept 0 tracks
+12-13 19:21:47.376 D/AF::Track(  524): interceptBuffer: took 837us to intercept 0 tracks
+12-13 19:21:47.572 D/AF::Track(  524): interceptBuffer: took 1119us to intercept 0 tracks
+12-13 19:21:47.714 D/AF::Track(  524): interceptBuffer: took 3158us to intercept 0 tracks
+12-13 19:21:48.324 D/AF::Track(  524): interceptBuffer: took 583us to intercept 0 tracks
+12-13 19:21:48.776 D/AF::Track(  524): interceptBuffer: took 514us to intercept 0 tracks
+12-13 19:21:48.893 D/AF::Track(  524): interceptBuffer: took 3465us to intercept 0 tracks
+12-13 19:21:49.162 I/Tuanjie ( 8402): [M0-FPS] 19.1 fps
+12-13 19:21:49.162 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:49.162 I/Tuanjie ( 8402): 
+12-13 19:21:49.636 D/AF::Track(  524): interceptBuffer: took 964us to intercept 0 tracks
+12-13 19:21:50.421 D/AF::Track(  524): interceptBuffer: took 622us to intercept 0 tracks
+12-13 19:21:50.776 D/AF::Track(  524): interceptBuffer: took 1288us to intercept 0 tracks
+12-13 19:21:50.820 D/AF::Track(  524): interceptBuffer: took 1068us to intercept 0 tracks
+12-13 19:21:51.035 D/AF::Track(  524): interceptBuffer: took 1954us to intercept 0 tracks
+12-13 19:21:51.630 D/AF::Track(  524): interceptBuffer: took 1390us to intercept 0 tracks
+12-13 19:21:51.793 D/AF::Track(  524): interceptBuffer: took 2055us to intercept 0 tracks
+12-13 19:21:51.946 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:21:52.128 D/AF::Track(  524): interceptBuffer: took 904us to intercept 0 tracks
+12-13 19:21:52.217 I/Tuanjie ( 8402): [M0-FPS] 18.0 fps
+12-13 19:21:52.217 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:52.217 I/Tuanjie ( 8402): 
+12-13 19:21:52.424 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:21:52.469 D/AF::Track(  524): interceptBuffer: took 1403us to intercept 0 tracks
+12-13 19:21:52.523 D/AF::Track(  524): interceptBuffer: took 943us to intercept 0 tracks
+12-13 19:21:52.744 D/AF::Track(  524): interceptBuffer: took 3262us to intercept 0 tracks
+12-13 19:21:53.016 D/AF::Track(  524): interceptBuffer: took 1227us to intercept 0 tracks
+12-13 19:21:53.219 D/AF::Track(  524): interceptBuffer: took 1028us to intercept 0 tracks
+12-13 19:21:53.339 D/AF::Track(  524): interceptBuffer: took 3380us to intercept 0 tracks
+12-13 19:21:53.579 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:21:53.612 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:21:53.613 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:21:53.613 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:53.613 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:53.613 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:53.619 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:21:53.621 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:21:53.621 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:53.621 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:53.625 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:21:53.642 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:21:53.643 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:53.643 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:53.643 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:53.646 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:21:53.646 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:53.646 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:53.646 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:53.648 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:21:53.648 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:21:53.648 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:53.648 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:53.648 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:21:53.651 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:21:53.658 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:21:53.658 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:21:53.659 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:21:53.895 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(12)
+12-13 19:21:53.897 D/AF::Track(  524): interceptBuffer: took 1968us to intercept 0 tracks
+12-13 19:21:53.945 D/AF::Track(  524): interceptBuffer: took 1931us to intercept 0 tracks
+12-13 19:21:54.466 D/AF::Track(  524): interceptBuffer: took 2224us to intercept 0 tracks
+12-13 19:21:54.647 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:21:54.757 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:21:55.281 I/Tuanjie ( 8402): [M0-FPS] 16.4 fps
+12-13 19:21:55.281 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:55.281 I/Tuanjie ( 8402): 
+12-13 19:21:55.914 D/AF::Track(  524): interceptBuffer: took 650us to intercept 0 tracks
+12-13 19:21:55.987 D/AF::Track(  524): interceptBuffer: took 932us to intercept 0 tracks
+12-13 19:21:56.117 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:21:56.257 D/AF::Track(  524): interceptBuffer: took 1566us to intercept 0 tracks
+12-13 19:21:56.442 D/AF::Track(  524): interceptBuffer: took 2192us to intercept 0 tracks
+12-13 19:21:56.755 D/AF::Track(  524): interceptBuffer: took 639us to intercept 0 tracks
+12-13 19:21:57.320 D/AF::Track(  524): interceptBuffer: took 1092us to intercept 0 tracks
+12-13 19:21:57.373 D/AF::Track(  524): interceptBuffer: took 4995us to intercept 0 tracks
+12-13 19:21:57.775 D/AF::Track(  524): interceptBuffer: took 2221us to intercept 0 tracks
+12-13 19:21:57.915 D/AF::Track(  524): interceptBuffer: took 3102us to intercept 0 tracks
+12-13 19:21:58.025 D/AF::Track(  524): interceptBuffer: took 1520us to intercept 0 tracks
+12-13 19:21:58.180 D/AF::Track(  524): interceptBuffer: took 785us to intercept 0 tracks
+12-13 19:21:58.277 I/Tuanjie ( 8402): [M0-FPS] 17.0 fps
+12-13 19:21:58.277 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:21:58.277 I/Tuanjie ( 8402): 
+12-13 19:21:58.300 D/AF::Track(  524): interceptBuffer: took 830us to intercept 0 tracks
+12-13 19:21:59.001 D/AF::Track(  524): interceptBuffer: took 527us to intercept 0 tracks
+12-13 19:21:59.155 D/AF::Track(  524): interceptBuffer: took 577us to intercept 0 tracks
+12-13 19:21:59.520 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:21:59.680 D/AF::Track(  524): interceptBuffer: took 1030us to intercept 0 tracks
+12-13 19:22:00.628 D/AF::Track(  524): interceptBuffer: took 812us to intercept 0 tracks
+12-13 19:22:00.901 D/AF::Track(  524): interceptBuffer: took 519us to intercept 0 tracks
+12-13 19:22:01.041 D/AF::Track(  524): interceptBuffer: took 1479us to intercept 0 tracks
+12-13 19:22:01.069 D/AF::Track(  524): interceptBuffer: took 1852us to intercept 0 tracks
+12-13 19:22:01.320 D/AF::Track(  524): interceptBuffer: took 698us to intercept 0 tracks
+12-13 19:22:01.353 I/Tuanjie ( 8402): [M0-FPS] 16.7 fps
+12-13 19:22:01.353 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:01.353 I/Tuanjie ( 8402): 
+12-13 19:22:01.650 D/AF::Track(  524): interceptBuffer: took 678us to intercept 0 tracks
+12-13 19:22:02.084 D/AF::Track(  524): interceptBuffer: took 858us to intercept 0 tracks
+12-13 19:22:02.510 D/AF::Track(  524): interceptBuffer: took 1538us to intercept 0 tracks
+12-13 19:22:02.535 D/AF::Track(  524): interceptBuffer: took 661us to intercept 0 tracks
+12-13 19:22:03.595 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:22:03.601 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:03.601 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:03.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:03.601 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:03.609 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:03.609 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:03.610 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:03.611 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:03.611 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:03.623 D/AF::Track(  524): interceptBuffer: took 2299us to intercept 0 tracks
+12-13 19:22:03.626 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:03.627 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:03.627 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:03.627 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:03.629 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:03.629 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:03.629 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:03.629 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:03.651 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:03.651 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:03.651 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:03.651 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:03.653 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:03.655 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:03.655 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:03.655 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:03.655 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:03.962 D/AF::Track(  524): interceptBuffer: took 689us to intercept 0 tracks
+12-13 19:22:04.214 D/AF::Track(  524): interceptBuffer: took 3373us to intercept 0 tracks
+12-13 19:22:04.385 D/AF::Track(  524): interceptBuffer: took 1978us to intercept 0 tracks
+12-13 19:22:04.406 I/Tuanjie ( 8402): [M0-FPS] 16.7 fps
+12-13 19:22:04.406 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:04.406 I/Tuanjie ( 8402): 
+12-13 19:22:04.850 D/AF::Track(  524): interceptBuffer: took 2940us to intercept 0 tracks
+12-13 19:22:04.965 D/AF::Track(  524): interceptBuffer: took 1718us to intercept 0 tracks
+12-13 19:22:05.148 D/AF::Track(  524): interceptBuffer: took 1204us to intercept 0 tracks
+12-13 19:22:05.189 D/AF::Track(  524): interceptBuffer: took 1374us to intercept 0 tracks
+12-13 19:22:05.323 D/AF::Track(  524): interceptBuffer: took 4111us to intercept 0 tracks
+12-13 19:22:05.870 D/AF::Track(  524): interceptBuffer: took 2359us to intercept 0 tracks
+--------- beginning of system
+12-13 19:22:05.898 D/ActivityManager(  676): sync unfroze 4604 com.android.keychain for 10
+12-13 19:22:05.918 D/ActivityManager(  676): sync unfroze 4232 com.android.settings for 10
+12-13 19:22:06.097 D/AF::Track(  524): interceptBuffer: took 1663us to intercept 0 tracks
+12-13 19:22:06.249 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(6)
+12-13 19:22:06.756 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:22:06.861 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:22:06.862 D/AF::Track(  524): interceptBuffer: took 696us to intercept 0 tracks
+12-13 19:22:07.024 D/AF::Track(  524): interceptBuffer: took 1137us to intercept 0 tracks
+12-13 19:22:07.450 I/Tuanjie ( 8402): [M0-FPS] 16.4 fps
+12-13 19:22:07.450 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:07.450 I/Tuanjie ( 8402): 
+12-13 19:22:07.589 D/AF::Track(  524): interceptBuffer: took 3399us to intercept 0 tracks
+12-13 19:22:07.934 D/AF::Track(  524): interceptBuffer: took 1264us to intercept 0 tracks
+12-13 19:22:08.004 D/AF::Track(  524): interceptBuffer: took 1150us to intercept 0 tracks
+12-13 19:22:08.206 D/AF::Track(  524): interceptBuffer: took 707us to intercept 0 tracks
+12-13 19:22:09.060 D/AF::Track(  524): interceptBuffer: took 1184us to intercept 0 tracks
+12-13 19:22:09.108 D/AF::Track(  524): interceptBuffer: took 913us to intercept 0 tracks
+12-13 19:22:09.630 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:22:09.670 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(9)
+12-13 19:22:10.286 D/AF::Track(  524): interceptBuffer: took 1349us to intercept 0 tracks
+12-13 19:22:10.476 I/Tuanjie ( 8402): [M0-FPS] 20.9 fps
+12-13 19:22:10.476 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:10.476 I/Tuanjie ( 8402): 
+12-13 19:22:11.216 D/AF::Track(  524): interceptBuffer: took 507us to intercept 0 tracks
+12-13 19:22:11.649 D/AF::Track(  524): interceptBuffer: took 2518us to intercept 0 tracks
+12-13 19:22:12.052 D/AF::Track(  524): interceptBuffer: took 874us to intercept 0 tracks
+12-13 19:22:12.386 D/AF::Track(  524): interceptBuffer: took 523us to intercept 0 tracks
+12-13 19:22:12.539 D/AF::Track(  524): interceptBuffer: took 2554us to intercept 0 tracks
+12-13 19:22:12.643 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:22:12.644 D/AudioTrackShared( 8402): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:22:12.898 D/AF::Track(  524): interceptBuffer: took 1449us to intercept 0 tracks
+12-13 19:22:13.413 D/AF::Track(  524): interceptBuffer: took 1165us to intercept 0 tracks
+12-13 19:22:13.493 I/Tuanjie ( 8402): [M0-FPS] 19.6 fps
+12-13 19:22:13.493 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:13.493 I/Tuanjie ( 8402): 
+12-13 19:22:13.599 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:22:13.599 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:13.605 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:13.606 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:13.606 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:13.609 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:13.609 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:13.609 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:13.609 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:13.609 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:13.610 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:13.610 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:13.610 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:13.610 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:13.613 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:13.613 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:13.613 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:13.614 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:13.617 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:13.619 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:13.619 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:13.619 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:13.619 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:13.623 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:13.623 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:13.624 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:13.624 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:13.806 D/AF::Track(  524): interceptBuffer: took 2847us to intercept 0 tracks
+12-13 19:22:13.827 D/AF::Track(  524): interceptBuffer: took 12425us to intercept 0 tracks
+12-13 19:22:13.887 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:22:13.987 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:22:14.040 D/AF::Track(  524): interceptBuffer: took 7398us to intercept 0 tracks
+12-13 19:22:14.047 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(21)
+12-13 19:22:14.318 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(8)
+12-13 19:22:14.549 D/AF::Track(  524): interceptBuffer: took 2237us to intercept 0 tracks
+12-13 19:22:14.845 D/AF::Track(  524): interceptBuffer: took 1891us to intercept 0 tracks
+12-13 19:22:15.362 D/AF::Track(  524): interceptBuffer: took 636us to intercept 0 tracks
+12-13 19:22:15.588 D/AF::Track(  524): interceptBuffer: took 842us to intercept 0 tracks
+12-13 19:22:15.882 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:22:16.585 I/Tuanjie ( 8402): [M0-FPS] 22.5 fps
+12-13 19:22:16.585 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:16.585 I/Tuanjie ( 8402): 
+12-13 19:22:17.088 D/AF::Track(  524): interceptBuffer: took 638us to intercept 0 tracks
+12-13 19:22:17.356 D/AF::Track(  524): interceptBuffer: took 870us to intercept 0 tracks
+12-13 19:22:17.496 D/AF::Track(  524): interceptBuffer: took 796us to intercept 0 tracks
+12-13 19:22:17.617 D/AF::Track(  524): interceptBuffer: took 1547us to intercept 0 tracks
+12-13 19:22:17.951 D/AF::Track(  524): interceptBuffer: took 1749us to intercept 0 tracks
+12-13 19:22:18.363 D/AF::Track(  524): interceptBuffer: took 7873us to intercept 0 tracks
+12-13 19:22:18.424 D/AF::Track(  524): interceptBuffer: took 952us to intercept 0 tracks
+12-13 19:22:18.900 D/AF::Track(  524): interceptBuffer: took 946us to intercept 0 tracks
+12-13 19:22:19.192 D/AF::Track(  524): interceptBuffer: took 1231us to intercept 0 tracks
+12-13 19:22:19.514 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:22:19.571 I/Tuanjie ( 8402): [M0-FPS] 20.0 fps
+12-13 19:22:19.571 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:19.571 I/Tuanjie ( 8402): 
+12-13 19:22:19.714 D/AF::Track(  524): interceptBuffer: took 869us to intercept 0 tracks
+12-13 19:22:19.781 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:22:20.145 D/AF::Track(  524): interceptBuffer: took 1775us to intercept 0 tracks
+12-13 19:22:20.213 D/AF::Track(  524): interceptBuffer: took 1355us to intercept 0 tracks
+12-13 19:22:20.236 D/AF::Track(  524): interceptBuffer: took 1178us to intercept 0 tracks
+12-13 19:22:20.549 D/AF::Track(  524): interceptBuffer: took 16551us to intercept 0 tracks
+12-13 19:22:20.559 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(23)
+12-13 19:22:20.586 D/AF::Track(  524): interceptBuffer: took 2304us to intercept 0 tracks
+12-13 19:22:20.593 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:22:20.690 D/AF::Track(  524): interceptBuffer: took 744us to intercept 0 tracks
+12-13 19:22:20.756 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(55)
+12-13 19:22:20.851 D/AF::Track(  524): interceptBuffer: took 1578us to intercept 0 tracks
+12-13 19:22:21.688 D/AF::Track(  524): interceptBuffer: took 995us to intercept 0 tracks
+12-13 19:22:21.782 D/AF::Track(  524): interceptBuffer: took 3145us to intercept 0 tracks
+12-13 19:22:22.077 D/AF::Track(  524): interceptBuffer: took 971us to intercept 0 tracks
+12-13 19:22:22.096 D/AF::Track(  524): interceptBuffer: took 2597us to intercept 0 tracks
+12-13 19:22:22.503 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:22:22.597 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:22:22.620 D/AF::Track(  524): interceptBuffer: took 1242us to intercept 0 tracks
+12-13 19:22:22.637 D/AF::Track(  524): interceptBuffer: took 630us to intercept 0 tracks
+12-13 19:22:22.666 I/Tuanjie ( 8402): [M0-FPS] 15.1 fps
+12-13 19:22:22.666 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:22.666 I/Tuanjie ( 8402): 
+12-13 19:22:23.000 D/AF::Track(  524): interceptBuffer: took 951us to intercept 0 tracks
+12-13 19:22:23.437 D/AF::Track(  524): interceptBuffer: took 3183us to intercept 0 tracks
+12-13 19:22:23.598 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:22:23.598 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:23.598 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:23.598 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:23.598 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:23.625 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:23.629 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:23.629 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:23.629 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:23.629 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:23.637 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:23.637 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:23.637 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:23.637 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:23.638 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:23.638 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:23.638 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:23.639 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:23.641 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:23.642 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:23.642 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:23.642 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:23.643 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:23.647 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:23.650 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:23.650 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:23.650 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:24.114 D/AF::Track(  524): interceptBuffer: took 1220us to intercept 0 tracks
+12-13 19:22:24.136 D/AF::Track(  524): interceptBuffer: took 869us to intercept 0 tracks
+12-13 19:22:24.500 D/AF::Track(  524): interceptBuffer: took 1057us to intercept 0 tracks
+12-13 19:22:24.838 D/AF::Track(  524): interceptBuffer: took 2588us to intercept 0 tracks
+12-13 19:22:25.160 D/AF::Track(  524): interceptBuffer: took 856us to intercept 0 tracks
+12-13 19:22:25.433 D/AF::Track(  524): interceptBuffer: took 1865us to intercept 0 tracks
+12-13 19:22:25.692 I/Tuanjie ( 8402): [M0-FPS] 18.4 fps
+12-13 19:22:25.692 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:25.692 I/Tuanjie ( 8402): 
+12-13 19:22:26.012 D/ActivityManager(  676): freezing 4604 com.android.keychain
+12-13 19:22:26.014 D/ActivityManager(  676): freezing 4232 com.android.settings
+12-13 19:22:27.468 D/AF::Track(  524): interceptBuffer: took 799us to intercept 0 tracks
+12-13 19:22:27.498 D/AF::Track(  524): interceptBuffer: took 609us to intercept 0 tracks
+12-13 19:22:28.033 D/AF::Track(  524): interceptBuffer: took 2586us to intercept 0 tracks
+12-13 19:22:28.168 D/AF::Track(  524): interceptBuffer: took 505us to intercept 0 tracks
+12-13 19:22:28.441 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(15)
+12-13 19:22:28.534 D/AF::Track(  524): interceptBuffer: took 1870us to intercept 0 tracks
+12-13 19:22:28.557 D/AF::Track(  524): interceptBuffer: took 1882us to intercept 0 tracks
+12-13 19:22:28.645 D/AF::Track(  524): interceptBuffer: took 1106us to intercept 0 tracks
+12-13 19:22:28.707 I/Tuanjie ( 8402): [M0-FPS] 20.0 fps
+12-13 19:22:28.707 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:28.707 I/Tuanjie ( 8402): 
+12-13 19:22:28.713 D/AF::Track(  524): interceptBuffer: took 1307us to intercept 0 tracks
+12-13 19:22:28.871 D/AF::Track(  524): interceptBuffer: took 551us to intercept 0 tracks
+12-13 19:22:29.060 D/AF::Track(  524): interceptBuffer: took 879us to intercept 0 tracks
+12-13 19:22:29.233 D/AF::Track(  524): interceptBuffer: took 511us to intercept 0 tracks
+12-13 19:22:29.509 D/AF::Track(  524): interceptBuffer: took 755us to intercept 0 tracks
+12-13 19:22:29.890 D/AF::Track(  524): interceptBuffer: took 595us to intercept 0 tracks
+12-13 19:22:29.913 D/AF::Track(  524): interceptBuffer: took 779us to intercept 0 tracks
+12-13 19:22:29.961 D/AF::Track(  524): interceptBuffer: took 701us to intercept 0 tracks
+12-13 19:22:30.417 D/AF::Track(  524): interceptBuffer: took 4491us to intercept 0 tracks
+12-13 19:22:30.598 D/AF::Track(  524): interceptBuffer: took 939us to intercept 0 tracks
+12-13 19:22:30.914 D/AF::Track(  524): interceptBuffer: took 2226us to intercept 0 tracks
+12-13 19:22:31.068 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:22:31.300 D/AF::Track(  524): interceptBuffer: took 635us to intercept 0 tracks
+12-13 19:22:31.684 D/AF::Track(  524): interceptBuffer: took 584us to intercept 0 tracks
+12-13 19:22:31.741 I/Tuanjie ( 8402): [M0-FPS] 20.5 fps
+12-13 19:22:31.741 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:31.741 I/Tuanjie ( 8402): 
+12-13 19:22:31.909 D/AF::Track(  524): interceptBuffer: took 517us to intercept 0 tracks
+12-13 19:22:32.250 D/AF::Track(  524): interceptBuffer: took 3089us to intercept 0 tracks
+12-13 19:22:32.750 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(36)
+12-13 19:22:32.982 D/AF::Track(  524): interceptBuffer: took 2181us to intercept 0 tracks
+12-13 19:22:33.163 D/AF::Track(  524): interceptBuffer: took 1358us to intercept 0 tracks
+12-13 19:22:33.593 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:22:33.593 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:33.593 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:33.593 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:33.594 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:33.601 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:33.601 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:33.601 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:33.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:33.601 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:33.604 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:33.605 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:33.605 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:33.605 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:33.607 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:33.608 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:33.608 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:33.609 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:33.610 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:33.610 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:33.610 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:33.610 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:33.610 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:33.611 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:33.612 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:33.612 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:33.612 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:33.953 D/AF::Track(  524): interceptBuffer: took 1539us to intercept 0 tracks
+12-13 19:22:34.040 D/AF::Track(  524): interceptBuffer: took 927us to intercept 0 tracks
+12-13 19:22:34.178 D/AF::Track(  524): interceptBuffer: took 3848us to intercept 0 tracks
+12-13 19:22:34.337 D/AF::Track(  524): interceptBuffer: took 2520us to intercept 0 tracks
+12-13 19:22:34.763 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:22:34.766 I/Tuanjie ( 8402): [M0-FPS] 18.0 fps
+12-13 19:22:34.766 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:34.766 I/Tuanjie ( 8402): 
+12-13 19:22:35.650 D/AF::Track(  524): interceptBuffer: took 1261us to intercept 0 tracks
+12-13 19:22:36.434 D/AF::Track(  524): interceptBuffer: took 1497us to intercept 0 tracks
+12-13 19:22:36.450 D/AF::Track(  524): interceptBuffer: took 5095us to intercept 0 tracks
+12-13 19:22:37.122 D/AF::Track(  524): interceptBuffer: took 612us to intercept 0 tracks
+12-13 19:22:37.240 D/AF::Track(  524): interceptBuffer: took 1236us to intercept 0 tracks
+12-13 19:22:37.760 D/AF::Track(  524): interceptBuffer: took 885us to intercept 0 tracks
+12-13 19:22:37.791 I/Tuanjie ( 8402): [M0-FPS] 21.4 fps
+12-13 19:22:37.791 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:37.791 I/Tuanjie ( 8402): 
+12-13 19:22:38.261 D/AF::Track(  524): interceptBuffer: took 768us to intercept 0 tracks
+12-13 19:22:38.821 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:22:38.832 D/AudioTrackShared( 8402): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:22:38.912 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:22:39.142 D/AF::Track(  524): interceptBuffer: took 1215us to intercept 0 tracks
+12-13 19:22:39.334 D/AF::Track(  524): interceptBuffer: took 2614us to intercept 0 tracks
+12-13 19:22:39.388 D/AF::Track(  524): interceptBuffer: took 994us to intercept 0 tracks
+12-13 19:22:39.966 D/AF::Track(  524): interceptBuffer: took 688us to intercept 0 tracks
+12-13 19:22:40.024 D/AF::Track(  524): interceptBuffer: took 953us to intercept 0 tracks
+12-13 19:22:40.480 D/AF::Track(  524): interceptBuffer: took 534us to intercept 0 tracks
+12-13 19:22:40.665 D/AF::Track(  524): interceptBuffer: took 3512us to intercept 0 tracks
+12-13 19:22:40.811 I/Tuanjie ( 8402): [M0-FPS] 21.4 fps
+12-13 19:22:40.811 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:40.811 I/Tuanjie ( 8402): 
+12-13 19:22:41.186 D/AF::Track(  524): interceptBuffer: took 809us to intercept 0 tracks
+12-13 19:22:41.869 D/AF::Track(  524): interceptBuffer: took 2008us to intercept 0 tracks
+12-13 19:22:42.744 D/AF::Track(  524): interceptBuffer: took 782us to intercept 0 tracks
+12-13 19:22:43.020 D/AF::Track(  524): interceptBuffer: took 1526us to intercept 0 tracks
+12-13 19:22:43.060 D/AF::Track(  524): interceptBuffer: took 993us to intercept 0 tracks
+12-13 19:22:43.313 D/AF::Track(  524): interceptBuffer: took 1651us to intercept 0 tracks
+12-13 19:22:43.565 D/AF::Track(  524): interceptBuffer: took 1324us to intercept 0 tracks
+12-13 19:22:43.599 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:22:43.600 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:43.600 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:43.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:43.601 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:43.601 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:43.601 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:43.601 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:43.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:43.601 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:43.650 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:43.650 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:43.650 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:43.650 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:43.665 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:22:43.665 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:43.665 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:43.665 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:43.666 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:22:43.667 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:22:43.667 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:43.667 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:43.667 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:22:43.670 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:22:43.670 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:22:43.670 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:22:43.671 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:22:43.697 D/AF::Track(  524): interceptBuffer: took 622us to intercept 0 tracks
+12-13 19:22:43.902 I/Tuanjie ( 8402): [M0-FPS] 20.9 fps
+12-13 19:22:43.902 I/Tuanjie ( 8402): M0Hud:Update()
+12-13 19:22:43.902 I/Tuanjie ( 8402): 
+12-13 19:22:43.946 D/AF::Track(  524): interceptBuffer: took 1096us to intercept 0 tracks
+12-13 19:22:44.853 D/BoundBrokerSvc( 2125): onBind: Intent { act=com.google.android.gms.droidguard.DroidGuardFastRefreshGmsTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.UnstableInternalBoundBrokerService }
+12-13 19:22:44.864 D/BoundBrokerSvc( 2125): Loading bound service for intent: Intent { act=com.google.android.gms.droidguard.DroidGuardFastRefreshGmsTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.UnstableInternalBoundBrokerService }
+12-13 19:22:44.890 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:22:44.903 D/AF::Track(  524): interceptBuffer: took 815us to intercept 0 tracks
+12-13 19:22:45.039 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:22:45.124 D/AF::Track(  524): interceptBuffer: took 951us to intercept 0 tracks
+12-13 19:22:45.190 D/AF::Track(  524): interceptBuffer: took 621us to intercept 0 tracks
+12-13 19:22:45.233 W/AppOps  (  676): Noting op not finished: uid 10199 pkg com.google.android.gms code 113 startTime of in progress event=1797188133596
+12-13 19:22:45.288 W/AppOps  (  676): Noting op not finished: uid 10199 pkg com.google.android.gms code 79 startTime of in progress event=1797188168035
+12-13 19:22:45.378 I/ActivityScheduler( 1256): nextTriggerTime: 1930658, in 238100ms, detectorType: 39, FULL_TYPE alarmWindowMillis: 80000
+12-13 19:22:45.435 D/ActivityManager(  676): sync unfroze 1745 com.google.android.gms for 10
+12-13 19:22:45.464 D/AF::Track(  524): interceptBuffer: took 975us to intercept 0 tracks
+12-13 19:22:45.872 I/adbd    (  535): adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'time''

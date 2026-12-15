@@ -1,0 +1,861 @@
+--------- beginning of main
+12-13 19:13:16.125 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:16.369 D/AF::Track(  524): interceptBuffer: took 1482us to intercept 0 tracks
+12-13 19:13:16.482 W/libbinder.BackendUnifiedServiceManager( 5368): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:16.486 W/libbinder.BpBinder( 5368): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:16.490 W/libbinder.ProcessState( 5368): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:16.541 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:16.667 W/libc    ( 5368): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:16.779 D/AF::Track(  524): interceptBuffer: took 771us to intercept 0 tracks
+12-13 19:13:16.957 D/AF::Track(  524): interceptBuffer: took 1626us to intercept 0 tracks
+12-13 19:13:16.983 D/AudioTrackShared( 5242): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:13:16.984 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:13:17.145 D/AF::Track(  524): interceptBuffer: took 1460us to intercept 0 tracks
+12-13 19:13:17.249 D/AF::Track(  524): interceptBuffer: took 608us to intercept 0 tracks
+12-13 19:13:17.458 D/AF::Track(  524): interceptBuffer: took 1968us to intercept 0 tracks
+12-13 19:13:17.829 D/AF::Track(  524): interceptBuffer: took 1249us to intercept 0 tracks
+12-13 19:13:18.361 D/AF::Track(  524): interceptBuffer: took 1656us to intercept 0 tracks
+12-13 19:13:18.407 D/AF::Track(  524): interceptBuffer: took 706us to intercept 0 tracks
+12-13 19:13:18.466 I/Tuanjie ( 5242): [M0-FPS] 15.8 fps
+12-13 19:13:18.466 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:18.466 I/Tuanjie ( 5242): 
+12-13 19:13:18.660 D/AF::Track(  524): interceptBuffer: took 4571us to intercept 0 tracks
+12-13 19:13:18.861 D/AF::Track(  524): interceptBuffer: took 574us to intercept 0 tracks
+12-13 19:13:19.018 D/AF::Track(  524): interceptBuffer: took 503us to intercept 0 tracks
+12-13 19:13:19.160 D/AF::Track(  524): interceptBuffer: took 3184us to intercept 0 tracks
+12-13 19:13:19.222 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:13:19.497 D/AF::Track(  524): interceptBuffer: took 4075us to intercept 0 tracks
+--------- beginning of system
+12-13 19:13:19.682 D/ActivityManager(  676): freezing 4604 com.android.keychain
+12-13 19:13:19.686 D/ActivityManager(  676): freezing 4232 com.android.settings
+12-13 19:13:19.760 D/AF::Track(  524): interceptBuffer: took 1187us to intercept 0 tracks
+12-13 19:13:19.787 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:13:20.086 D/AF::Track(  524): interceptBuffer: took 1157us to intercept 0 tracks
+12-13 19:13:20.154 D/AF::Track(  524): interceptBuffer: took 1230us to intercept 0 tracks
+12-13 19:13:20.177 D/AF::Track(  524): interceptBuffer: took 2871us to intercept 0 tracks
+12-13 19:13:20.425 D/AF::Track(  524): interceptBuffer: took 1681us to intercept 0 tracks
+12-13 19:13:20.492 D/AF::Track(  524): interceptBuffer: took 981us to intercept 0 tracks
+12-13 19:13:21.214 D/AF::Track(  524): interceptBuffer: took 539us to intercept 0 tracks
+12-13 19:13:21.333 D/AF::Track(  524): interceptBuffer: took 625us to intercept 0 tracks
+12-13 19:13:21.481 I/Tuanjie ( 5242): [M0-FPS] 12.5 fps
+12-13 19:13:21.481 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:21.481 I/Tuanjie ( 5242): 
+12-13 19:13:21.560 D/AF::Track(  524): interceptBuffer: took 917us to intercept 0 tracks
+12-13 19:13:21.790 D/AF::Track(  524): interceptBuffer: took 22021us to intercept 0 tracks
+12-13 19:13:21.827 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:13:22.056 D/AF::Track(  524): interceptBuffer: took 783us to intercept 0 tracks
+12-13 19:13:22.401 D/AF::Track(  524): interceptBuffer: took 6017us to intercept 0 tracks
+12-13 19:13:22.874 D/AF::Track(  524): interceptBuffer: took 2737us to intercept 0 tracks
+12-13 19:13:22.908 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:23.175 W/libbinder.BackendUnifiedServiceManager( 5372): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:23.177 W/libbinder.BpBinder( 5372): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:23.178 W/libbinder.ProcessState( 5372): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:23.193 D/AF::Track(  524): interceptBuffer: took 1903us to intercept 0 tracks
+12-13 19:13:23.226 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:23.300 D/AF::Track(  524): interceptBuffer: took 1167us to intercept 0 tracks
+12-13 19:13:23.341 W/libc    ( 5372): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:23.484 D/AF::Track(  524): interceptBuffer: took 882us to intercept 0 tracks
+12-13 19:13:23.579 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:13:23.579 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:23.579 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:23.580 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:23.580 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:23.582 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:23.582 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:23.582 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:23.583 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:23.583 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:23.587 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:23.588 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:23.588 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:23.588 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:23.589 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:23.591 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:23.591 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:23.591 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:23.594 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:23.594 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:23.595 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:23.595 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:23.595 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:23.600 D/AF::Track(  524): interceptBuffer: took 1701us to intercept 0 tracks
+12-13 19:13:23.600 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:23.601 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:23.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:23.603 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:23.617 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:23.871 D/AF::Track(  524): interceptBuffer: took 3424us to intercept 0 tracks
+12-13 19:13:23.937 D/AF::Track(  524): interceptBuffer: took 1480us to intercept 0 tracks
+12-13 19:13:24.489 I/Tuanjie ( 5242): [M0-FPS] 15.3 fps
+12-13 19:13:24.489 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:24.489 I/Tuanjie ( 5242): 
+12-13 19:13:24.753 D/AF::Track(  524): interceptBuffer: took 1446us to intercept 0 tracks
+12-13 19:13:25.344 D/AF::Track(  524): interceptBuffer: took 999us to intercept 0 tracks
+12-13 19:13:25.456 D/AF::Track(  524): interceptBuffer: took 955us to intercept 0 tracks
+12-13 19:13:25.753 D/AF::Track(  524): interceptBuffer: took 1191us to intercept 0 tracks
+12-13 19:13:25.771 D/AF::Track(  524): interceptBuffer: took 609us to intercept 0 tracks
+12-13 19:13:25.796 D/AF::Track(  524): interceptBuffer: took 1145us to intercept 0 tracks
+12-13 19:13:26.247 D/AF::Track(  524): interceptBuffer: took 889us to intercept 0 tracks
+12-13 19:13:26.463 D/AF::Track(  524): interceptBuffer: took 884us to intercept 0 tracks
+12-13 19:13:26.929 D/ActivityManager(  676): freezing 2151 com.google.android.apps.wellbeing
+12-13 19:13:26.955 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-13 19:13:26.967 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-13 19:13:26.968 D/InetDiagMessage(  676): Destroyed live tcp sockets for uids={10158} in 15ms
+12-13 19:13:27.002 D/AF::Track(  524): interceptBuffer: took 3048us to intercept 0 tracks
+12-13 19:13:27.044 D/AF::Track(  524): interceptBuffer: took 663us to intercept 0 tracks
+12-13 19:13:27.570 I/Tuanjie ( 5242): [M0-FPS] 20.0 fps
+12-13 19:13:27.570 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:27.570 I/Tuanjie ( 5242): 
+12-13 19:13:28.538 D/AF::Track(  524): interceptBuffer: took 569us to intercept 0 tracks
+12-13 19:13:28.881 D/AF::Track(  524): interceptBuffer: took 2113us to intercept 0 tracks
+12-13 19:13:28.965 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:29.353 W/libbinder.BackendUnifiedServiceManager( 5379): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:29.355 W/libbinder.BpBinder( 5379): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:29.360 W/libbinder.ProcessState( 5379): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:29.413 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:29.542 W/libc    ( 5379): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:29.556 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(19)
+12-13 19:13:29.821 D/AF::Track(  524): interceptBuffer: took 1484us to intercept 0 tracks
+12-13 19:13:29.851 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:13:30.060 D/AF::Track(  524): interceptBuffer: took 1425us to intercept 0 tracks
+12-13 19:13:30.616 D/AF::Track(  524): interceptBuffer: took 1266us to intercept 0 tracks
+12-13 19:13:30.626 D/AF::Track(  524): interceptBuffer: took 2157us to intercept 0 tracks
+12-13 19:13:30.650 I/Tuanjie ( 5242): [M0-FPS] 18.0 fps
+12-13 19:13:30.650 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:30.650 I/Tuanjie ( 5242): 
+12-13 19:13:30.676 D/AF::Track(  524): interceptBuffer: took 7967us to intercept 0 tracks
+12-13 19:13:30.741 D/AF::Track(  524): interceptBuffer: took 1717us to intercept 0 tracks
+12-13 19:13:30.761 D/AF::Track(  524): interceptBuffer: took 1689us to intercept 0 tracks
+12-13 19:13:31.100 D/AF::Track(  524): interceptBuffer: took 1349us to intercept 0 tracks
+12-13 19:13:31.784 D/AF::Track(  524): interceptBuffer: took 1938us to intercept 0 tracks
+12-13 19:13:31.913 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:32.028 D/AF::Track(  524): interceptBuffer: took 889us to intercept 0 tracks
+12-13 19:13:32.073 D/ActivityManager(  676): sync unfroze 5025 com.google.android.apps.photos for 6
+12-13 19:13:32.104 D/AF::Track(  524): interceptBuffer: took 1553us to intercept 0 tracks
+12-13 19:13:32.206 W/ProcessStats(  676): Tracking association SourceState{76b3100 system/1000 ImpBg #2128} whose proc state 6 is better than process ProcessState{933e928 com.google.android.apps.photos/10169 pkg=com.google.android.apps.photos} proc state 14 (7 skipped)
+12-13 19:13:32.322 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:32.324 D/AF::Track(  524): interceptBuffer: took 1345us to intercept 0 tracks
+12-13 19:13:32.483 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:13:32.489 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:13:32.498 I/TapAndPay( 1256): deviceSupportsHce has detected emulator [CONTEXT service_id=79 ]
+12-13 19:13:32.505 I/TapAndPay( 1256): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-13 19:13:32.561 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:13:32.653 D/ActivityManager(  676): sync unfroze 1745 com.google.android.gms for 6
+12-13 19:13:32.689 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-13 19:13:32.805 W/TapAndPay( 1256): No gcm id available, rescheduling [CONTEXT service_id=79 ]
+12-13 19:13:32.909 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-13 19:13:33.233 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:13:33.493 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:13:33.530 I/GCM-GMS ( 1745): Registering GMS 745476177629
+12-13 19:13:33.582 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:13:33.582 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:33.582 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:33.591 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:33.613 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:33.627 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:33.627 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:33.627 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:33.627 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:33.627 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:33.629 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:33.630 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:33.630 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:33.631 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:33.679 W/GCM-GMS ( 1745): Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+12-13 19:13:33.719 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:33.719 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:33.719 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:33.728 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:33.730 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:33.731 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:33.733 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:33.737 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-13 19:13:33.756 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:33.756 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:33.758 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:33.758 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:33.759 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:33.759 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:33.809 I/Tuanjie ( 5242): [M0-FPS] 13.2 fps
+12-13 19:13:33.809 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:33.809 I/Tuanjie ( 5242): 
+12-13 19:13:34.006 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(14)
+12-13 19:13:34.042 D/BoundBrokerSvc( 2125): onBind: Intent { act=com.google.android.gms.droidguard.DroidGuardFastRefreshGmsTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.UnstableInternalBoundBrokerService }
+12-13 19:13:34.042 D/BoundBrokerSvc( 2125): Loading bound service for intent: Intent { act=com.google.android.gms.droidguard.DroidGuardFastRefreshGmsTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.UnstableInternalBoundBrokerService }
+12-13 19:13:34.116 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:34.128 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:13:34.231 D/AF::Track(  524): interceptBuffer: took 3219us to intercept 0 tracks
+12-13 19:13:34.438 D/AF::Track(  524): interceptBuffer: took 3090us to intercept 0 tracks
+12-13 19:13:34.525 D/AF::Track(  524): interceptBuffer: took 1422us to intercept 0 tracks
+12-13 19:13:35.314 D/AF::Track(  524): interceptBuffer: took 1214us to intercept 0 tracks
+12-13 19:13:35.338 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:35.546 D/AF::Track(  524): interceptBuffer: took 1486us to intercept 0 tracks
+12-13 19:13:35.606 W/libbinder.BackendUnifiedServiceManager( 5393): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:35.608 W/libbinder.BpBinder( 5393): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:35.609 W/libbinder.ProcessState( 5393): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:35.661 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:35.683 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:13:35.755 W/libc    ( 5393): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:35.773 D/AF::Track(  524): interceptBuffer: took 6344us to intercept 0 tracks
+12-13 19:13:36.085 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(6)
+12-13 19:13:36.336 D/AF::Track(  524): interceptBuffer: took 1069us to intercept 0 tracks
+12-13 19:13:36.407 D/AF::Track(  524): interceptBuffer: took 1015us to intercept 0 tracks
+12-13 19:13:36.414 D/AF::Track(  524): interceptBuffer: took 3475us to intercept 0 tracks
+12-13 19:13:36.654 D/AF::Track(  524): interceptBuffer: took 545us to intercept 0 tracks
+12-13 19:13:36.791 I/Tuanjie ( 5242): [M0-FPS] 17.0 fps
+12-13 19:13:36.791 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:36.791 I/Tuanjie ( 5242): 
+12-13 19:13:37.422 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-13 19:13:37.425 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-13 19:13:37.425 D/InetDiagMessage(  676): Destroyed live tcp sockets for uids={10169} in 4ms
+12-13 19:13:37.429 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-13 19:13:37.430 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-13 19:13:37.430 D/InetDiagMessage(  676): Destroyed live tcp sockets for uids={20169} in 4ms
+12-13 19:13:37.582 D/AF::Track(  524): interceptBuffer: took 711us to intercept 0 tracks
+12-13 19:13:37.697 E/Nl80211Native(  676): getChannelsMhzForBand: Wiphy index not recorded for band 8
+12-13 19:13:37.698 E/Nl80211Native(  676): getChannelsMhzForBand: Wiphy index not recorded for band 16
+12-13 19:13:37.698 D/Nl80211Native(  676): Ignoring unsupported scan type 2
+12-13 19:13:37.715 I/Nl80211Proxy(  676): Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{43}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-13 19:13:37.738 I/Nl80211Proxy(  676): Received NLMSG_ERROR with error 0 for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{352}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{43}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{308}, nla_type{-32724}, nla_value{080000006C09000008000100710900000800020076090000080003007B09000008000400800900000800050085090000080006008A090000080007008F0900000800080094090000080009009909000008000A009E09000008000B00A309000008000C00A809000008000D00B409000008000E003C14000008000F005014000008001000641400000800110078140000080012008C14000008001300A014000008001400B414000008001500C8140000080016007C150000080017009015000008001800A415000008001900B815000008001A00CC15000008001B00E015000008001C00F415000008001D000816000008001E001C16000008001F0030160000080020004416000008002100711600000800220085160000080023009916000008002400AD16000008002500C1160000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{08000000}, }]} }
+12-13 19:13:37.781 D/AF::Track(  524): interceptBuffer: took 1183us to intercept 0 tracks
+12-13 19:13:37.790 D/AF::Track(  524): interceptBuffer: took 683us to intercept 0 tracks
+12-13 19:13:38.282 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:13:38.827 D/AF::Track(  524): interceptBuffer: took 802us to intercept 0 tracks
+12-13 19:13:39.620 D/AF::Track(  524): interceptBuffer: took 732us to intercept 0 tracks
+12-13 19:13:39.850 I/Tuanjie ( 5242): [M0-FPS] 19.1 fps
+12-13 19:13:39.850 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:39.850 I/Tuanjie ( 5242): 
+12-13 19:13:39.986 D/AF::Track(  524): interceptBuffer: took 528us to intercept 0 tracks
+12-13 19:13:40.256 D/AF::Track(  524): interceptBuffer: took 1413us to intercept 0 tracks
+12-13 19:13:40.349 D/AudioTrackShared( 5242): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:13:40.349 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:13:40.396 D/AF::Track(  524): interceptBuffer: took 3710us to intercept 0 tracks
+12-13 19:13:40.601 D/AF::Track(  524): interceptBuffer: took 1869us to intercept 0 tracks
+12-13 19:13:41.301 D/AF::Track(  524): interceptBuffer: took 1324us to intercept 0 tracks
+12-13 19:13:41.374 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:41.545 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(6)
+12-13 19:13:41.549 D/WifiNative(  676): Scan result ready event
+12-13 19:13:41.551 I/Nl80211Proxy(  676): Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{44}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-13 19:13:41.554 I/Nl80211Proxy(  676): Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{44}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-13 19:13:41.558 W/Nl80211Utils(  676): Malformed NEW_INTERFACE response: missing attributes
+12-13 19:13:41.558 I/Nl80211Proxy(  676): Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{45}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+12-13 19:13:41.559 I/Nl80211Proxy(  676): Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{45}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+12-13 19:13:41.570 I/WifiScanner( 1256): onFullResults
+12-13 19:13:41.613 I/HalDevMgr(  676): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-13 19:13:41.743 W/libbinder.BackendUnifiedServiceManager( 5397): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:41.747 W/libbinder.BpBinder( 5397): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:41.752 W/libbinder.ProcessState( 5397): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:41.794 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:41.899 W/libc    ( 5397): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:42.093 D/AF::Track(  524): interceptBuffer: took 568us to intercept 0 tracks
+12-13 19:13:42.433 D/ActivityManager(  676): freezing 5025 com.google.android.apps.photos
+12-13 19:13:42.445 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-13 19:13:42.446 D/InetDiagMessage(  676): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-13 19:13:42.446 D/InetDiagMessage(  676): Destroyed live tcp sockets for uids={10169} in 1ms
+12-13 19:13:42.570 D/AF::Track(  524): interceptBuffer: took 717us to intercept 0 tracks
+12-13 19:13:42.684 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:13:42.887 I/Tuanjie ( 5242): [M0-FPS] 16.4 fps
+12-13 19:13:42.887 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:42.887 I/Tuanjie ( 5242): 
+12-13 19:13:42.950 D/AF::Track(  524): interceptBuffer: took 16445us to intercept 0 tracks
+12-13 19:13:43.003 D/AF::Track(  524): interceptBuffer: took 5158us to intercept 0 tracks
+12-13 19:13:43.052 D/AF::Track(  524): interceptBuffer: took 1034us to intercept 0 tracks
+12-13 19:13:43.389 I/AppSearchIcing(  676): icing-search-engine.cc:2487: Persisting data to disk with mode 3
+12-13 19:13:43.408 D/AF::Track(  524): interceptBuffer: took 805us to intercept 0 tracks
+12-13 19:13:43.418 I/AppSearchIcing(  676): icing-search-engine.cc:2502: PersistToDisk completed.
+12-13 19:13:43.583 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:13:43.584 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:43.584 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:43.584 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:43.584 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:43.585 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:43.586 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:43.586 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:43.586 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:43.586 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:43.590 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:43.590 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:43.590 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:43.590 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:43.595 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:43.595 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:43.595 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:43.595 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:43.608 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:43.609 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:43.609 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:43.609 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:43.609 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:43.610 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:43.610 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:43.610 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:43.610 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:43.860 D/AF::Track(  524): interceptBuffer: took 1075us to intercept 0 tracks
+12-13 19:13:44.000 D/AF::Track(  524): interceptBuffer: took 1051us to intercept 0 tracks
+12-13 19:13:44.206 D/BoundBrokerSvc( 1745): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+12-13 19:13:44.635 D/AF::Track(  524): interceptBuffer: took 3608us to intercept 0 tracks
+12-13 19:13:44.924 D/AF::Track(  524): interceptBuffer: took 1122us to intercept 0 tracks
+12-13 19:13:44.948 D/AF::Track(  524): interceptBuffer: took 1761us to intercept 0 tracks
+12-13 19:13:44.996 D/AF::Track(  524): interceptBuffer: took 725us to intercept 0 tracks
+12-13 19:13:45.015 D/AF::Track(  524): interceptBuffer: took 858us to intercept 0 tracks
+12-13 19:13:45.038 D/AF::Track(  524): interceptBuffer: took 1308us to intercept 0 tracks
+12-13 19:13:45.585 D/AF::Track(  524): interceptBuffer: took 3144us to intercept 0 tracks
+12-13 19:13:45.653 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:13:45.656 D/AudioTrackShared( 5242): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:13:45.951 I/Tuanjie ( 5242): [M0-FPS] 23.1 fps
+12-13 19:13:45.951 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:45.951 I/Tuanjie ( 5242): 
+12-13 19:13:46.436 D/AF::Track(  524): interceptBuffer: took 1026us to intercept 0 tracks
+12-13 19:13:46.477 D/AF::Track(  524): interceptBuffer: took 2343us to intercept 0 tracks
+12-13 19:13:46.521 D/ActivityManager(  676): sync unfroze 4604 com.android.keychain for 10
+12-13 19:13:46.557 D/ActivityManager(  676): sync unfroze 4232 com.android.settings for 10
+12-13 19:13:46.908 D/AF::Track(  524): interceptBuffer: took 799us to intercept 0 tracks
+12-13 19:13:47.236 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:13:47.480 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:47.582 D/AF::Track(  524): interceptBuffer: took 3926us to intercept 0 tracks
+12-13 19:13:47.693 D/AF::Track(  524): interceptBuffer: took 2456us to intercept 0 tracks
+12-13 19:13:47.849 W/libbinder.BackendUnifiedServiceManager( 5401): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:47.854 D/AF::Track(  524): interceptBuffer: took 833us to intercept 0 tracks
+12-13 19:13:47.858 W/libbinder.BpBinder( 5401): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:47.861 W/libbinder.ProcessState( 5401): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:47.905 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:47.985 W/libc    ( 5401): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:48.802 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:48.869 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:13:48.962 I/Tuanjie ( 5242): [M0-FPS] 15.1 fps
+12-13 19:13:48.962 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:48.962 I/Tuanjie ( 5242): 
+12-13 19:13:48.988 D/AF::Track(  524): interceptBuffer: took 1018us to intercept 0 tracks
+12-13 19:13:49.008 D/AF::Track(  524): interceptBuffer: took 1002us to intercept 0 tracks
+12-13 19:13:49.383 D/AF::Track(  524): interceptBuffer: took 539us to intercept 0 tracks
+12-13 19:13:49.691 D/AF::Track(  524): interceptBuffer: took 636us to intercept 0 tracks
+12-13 19:13:49.914 D/AF::Track(  524): interceptBuffer: took 1973us to intercept 0 tracks
+12-13 19:13:50.070 D/AF::Track(  524): interceptBuffer: took 1018us to intercept 0 tracks
+12-13 19:13:50.416 D/AF::Track(  524): interceptBuffer: took 947us to intercept 0 tracks
+12-13 19:13:50.477 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:13:50.752 D/AF::Track(  524): interceptBuffer: took 1520us to intercept 0 tracks
+12-13 19:13:51.050 D/AF::Track(  524): interceptBuffer: took 1067us to intercept 0 tracks
+12-13 19:13:51.068 D/AF::Track(  524): interceptBuffer: took 719us to intercept 0 tracks
+12-13 19:13:51.929 D/AF::Track(  524): interceptBuffer: took 1548us to intercept 0 tracks
+12-13 19:13:52.022 I/Tuanjie ( 5242): [M0-FPS] 14.5 fps
+12-13 19:13:52.022 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:52.022 I/Tuanjie ( 5242): 
+12-13 19:13:52.745 D/AF::Track(  524): interceptBuffer: took 1730us to intercept 0 tracks
+12-13 19:13:53.157 D/AF::Track(  524): interceptBuffer: took 2401us to intercept 0 tracks
+12-13 19:13:53.424 D/AF::Track(  524): interceptBuffer: took 1161us to intercept 0 tracks
+12-13 19:13:53.474 D/AF::Track(  524): interceptBuffer: took 1356us to intercept 0 tracks
+12-13 19:13:53.477 D/AF::Track(  524): interceptBuffer: took 1463us to intercept 0 tracks
+12-13 19:13:53.569 D/AF::Track(  524): interceptBuffer: took 1198us to intercept 0 tracks
+12-13 19:13:53.587 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:13:53.591 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:53.598 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:53.599 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:53.599 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:53.606 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:53.610 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:53.612 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:53.613 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:53.613 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:53.613 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:53.621 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:53.622 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:53.622 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:53.622 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:53.633 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:13:53.634 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:53.634 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:53.634 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:53.647 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:13:53.647 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:13:53.647 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:53.647 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:53.659 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:13:53.662 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:13:53.662 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:13:53.662 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:13:53.663 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:13:54.069 W/libbinder.BackendUnifiedServiceManager( 5405): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:13:54.071 W/libbinder.BpBinder( 5405): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:13:54.074 W/libbinder.ProcessState( 5405): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:13:54.114 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:13:54.234 W/libc    ( 5405): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:13:54.268 D/ActivityManager(  676): freezing 1745 com.google.android.gms
+12-13 19:13:54.310 D/AF::Track(  524): interceptBuffer: took 1017us to intercept 0 tracks
+12-13 19:13:54.585 D/AF::Track(  524): interceptBuffer: took 4556us to intercept 0 tracks
+12-13 19:13:54.650 D/AF::Track(  524): interceptBuffer: took 577us to intercept 0 tracks
+12-13 19:13:55.078 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:55.178 I/Tuanjie ( 5242): [M0-FPS] 18.8 fps
+12-13 19:13:55.178 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:55.178 I/Tuanjie ( 5242): 
+12-13 19:13:55.214 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(21)
+12-13 19:13:55.271 D/AF::Track(  524): interceptBuffer: took 3873us to intercept 0 tracks
+12-13 19:13:56.008 D/AF::Track(  524): interceptBuffer: took 1176us to intercept 0 tracks
+12-13 19:13:56.562 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:13:56.564 D/AF::Track(  524): interceptBuffer: took 994us to intercept 0 tracks
+12-13 19:13:56.620 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(21)
+12-13 19:13:56.960 D/AF::Track(  524): interceptBuffer: took 625us to intercept 0 tracks
+12-13 19:13:57.785 D/AF::Track(  524): interceptBuffer: took 3516us to intercept 0 tracks
+12-13 19:13:57.868 D/AF::Track(  524): interceptBuffer: took 1230us to intercept 0 tracks
+12-13 19:13:57.937 D/AF::Track(  524): interceptBuffer: took 1533us to intercept 0 tracks
+12-13 19:13:58.055 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(15)
+12-13 19:13:58.162 I/Tuanjie ( 5242): [M0-FPS] 20.0 fps
+12-13 19:13:58.162 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:13:58.162 I/Tuanjie ( 5242): 
+12-13 19:13:58.235 D/AF::Track(  524): interceptBuffer: took 647us to intercept 0 tracks
+12-13 19:13:58.301 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:58.322 D/AF::Track(  524): interceptBuffer: took 529us to intercept 0 tracks
+12-13 19:13:59.397 D/AF::Track(  524): interceptBuffer: took 1339us to intercept 0 tracks
+12-13 19:13:59.408 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:13:59.713 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:13:59.726 D/AF::Track(  524): interceptBuffer: took 763us to intercept 0 tracks
+12-13 19:13:59.933 D/AF::Track(  524): interceptBuffer: took 1261us to intercept 0 tracks
+12-13 19:14:00.005 W/libbinder.BackendUnifiedServiceManager( 5411): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:14:00.005 W/libbinder.BpBinder( 5411): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:14:00.007 W/libbinder.ProcessState( 5411): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:14:00.054 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:14:00.129 D/AF::Track(  524): interceptBuffer: took 1573us to intercept 0 tracks
+12-13 19:14:00.135 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:14:00.291 W/libc    ( 5411): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:14:01.163 I/Tuanjie ( 5242): [M0-FPS] 20.9 fps
+12-13 19:14:01.163 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:01.163 I/Tuanjie ( 5242): 
+12-13 19:14:01.361 D/AF::Track(  524): interceptBuffer: took 3582us to intercept 0 tracks
+12-13 19:14:01.452 D/AF::Track(  524): interceptBuffer: took 2444us to intercept 0 tracks
+12-13 19:14:01.837 D/AF::Track(  524): interceptBuffer: took 1264us to intercept 0 tracks
+12-13 19:14:01.926 D/AF::Track(  524): interceptBuffer: took 2208us to intercept 0 tracks
+12-13 19:14:02.106 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:14:02.177 D/AF::Track(  524): interceptBuffer: took 3447us to intercept 0 tracks
+12-13 19:14:02.318 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:14:02.342 D/AF::Track(  524): interceptBuffer: took 778us to intercept 0 tracks
+12-13 19:14:02.382 D/AF::Track(  524): interceptBuffer: took 2377us to intercept 0 tracks
+12-13 19:14:02.449 D/AF::Track(  524): interceptBuffer: took 3121us to intercept 0 tracks
+12-13 19:14:02.921 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(10)
+12-13 19:14:03.071 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(8)
+12-13 19:14:03.174 D/AF::Track(  524): interceptBuffer: took 988us to intercept 0 tracks
+12-13 19:14:03.378 D/AF::Track(  524): interceptBuffer: took 1712us to intercept 0 tracks
+12-13 19:14:03.608 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:14:03.634 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(10)
+12-13 19:14:03.643 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:03.654 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:03.654 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:03.655 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:03.686 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(13)
+12-13 19:14:03.698 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:03.698 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:03.698 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:03.698 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:03.699 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:03.703 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:03.703 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:03.710 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:03.717 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:14:03.734 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:03.739 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:03.742 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:03.742 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:03.742 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:03.756 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:03.756 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:03.757 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:03.757 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:03.757 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:03.785 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:03.785 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:03.787 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:03.787 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:03.900 D/AF::Track(  524): interceptBuffer: took 3798us to intercept 0 tracks
+12-13 19:14:03.968 D/AF::Track(  524): interceptBuffer: took 1145us to intercept 0 tracks
+12-13 19:14:04.209 I/Tuanjie ( 5242): [M0-FPS] 14.5 fps
+12-13 19:14:04.209 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:04.209 I/Tuanjie ( 5242): 
+12-13 19:14:04.310 D/AF::Track(  524): interceptBuffer: took 1431us to intercept 0 tracks
+12-13 19:14:04.315 I/adbd    (  535): host-22: connection terminated: read failed
+12-13 19:14:04.401 D/AF::Track(  524): interceptBuffer: took 611us to intercept 0 tracks
+12-13 19:14:04.511 D/AF::Track(  524): interceptBuffer: took 828us to intercept 0 tracks
+12-13 19:14:04.602 D/AF::Track(  524): interceptBuffer: took 4129us to intercept 0 tracks
+12-13 19:14:04.784 D/AF::Track(  524): interceptBuffer: took 644us to intercept 0 tracks
+12-13 19:14:04.852 D/AF::Track(  524): interceptBuffer: took 969us to intercept 0 tracks
+12-13 19:14:05.085 D/AF::Track(  524): interceptBuffer: took 10257us to intercept 0 tracks
+12-13 19:14:05.238 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(29)
+12-13 19:14:05.305 D/AF::Track(  524): interceptBuffer: took 1237us to intercept 0 tracks
+12-13 19:14:05.351 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:14:05.356 D/AudioTrackShared( 5242): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:14:05.460 D/AF::Track(  524): interceptBuffer: took 1327us to intercept 0 tracks
+12-13 19:14:05.828 D/AF::Track(  524): interceptBuffer: took 983us to intercept 0 tracks
+12-13 19:14:06.074 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(8)
+12-13 19:14:06.513 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(9)
+12-13 19:14:06.515 D/AF::Track(  524): interceptBuffer: took 508us to intercept 0 tracks
+12-13 19:14:06.606 D/AF::Track(  524): interceptBuffer: took 675us to intercept 0 tracks
+12-13 19:14:06.622 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:14:06.663 D/ActivityManager(  676): freezing 4604 com.android.keychain
+12-13 19:14:06.683 D/ActivityManager(  676): freezing 4232 com.android.settings
+12-13 19:14:06.981 D/AF::Track(  524): interceptBuffer: took 2477us to intercept 0 tracks
+12-13 19:14:07.273 I/Tuanjie ( 5242): [M0-FPS] 12.0 fps
+12-13 19:14:07.273 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:07.273 I/Tuanjie ( 5242): 
+12-13 19:14:07.686 D/AF::Track(  524): interceptBuffer: took 729us to intercept 0 tracks
+12-13 19:14:08.157 D/AF::Track(  524): interceptBuffer: took 3644us to intercept 0 tracks
+12-13 19:14:08.166 I/adbd    (  535): adbd_auth: loading keys from /data/misc/adb/adb_keys
+12-13 19:14:08.226 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:14:08.525 D/AF::Track(  524): interceptBuffer: took 837us to intercept 0 tracks
+12-13 19:14:08.729 D/AF::Track(  524): interceptBuffer: took 1509us to intercept 0 tracks
+12-13 19:14:09.114 D/AF::Track(  524): interceptBuffer: took 823us to intercept 0 tracks
+12-13 19:14:09.378 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:14:09.405 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:14:09.780 D/AF::Track(  524): interceptBuffer: took 2229us to intercept 0 tracks
+12-13 19:14:09.815 D/AF::Track(  524): interceptBuffer: took 674us to intercept 0 tracks
+12-13 19:14:09.984 D/AF::Track(  524): interceptBuffer: took 826us to intercept 0 tracks
+12-13 19:14:10.262 I/Tuanjie ( 5242): [M0-FPS] 15.5 fps
+12-13 19:14:10.262 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:10.262 I/Tuanjie ( 5242): 
+12-13 19:14:10.548 D/AF::Track(  524): interceptBuffer: took 917us to intercept 0 tracks
+12-13 19:14:10.838 D/AF::Track(  524): interceptBuffer: took 508us to intercept 0 tracks
+12-13 19:14:11.016 D/AF::Track(  524): interceptBuffer: took 1119us to intercept 0 tracks
+12-13 19:14:11.241 D/AF::Track(  524): interceptBuffer: took 1606us to intercept 0 tracks
+12-13 19:14:11.417 D/AF::Track(  524): interceptBuffer: took 14496us to intercept 0 tracks
+12-13 19:14:11.425 D/AF::Track(  524): interceptBuffer: took 1083us to intercept 0 tracks
+12-13 19:14:11.652 D/AF::Track(  524): interceptBuffer: took 643us to intercept 0 tracks
+12-13 19:14:11.740 D/AF::Track(  524): interceptBuffer: took 2605us to intercept 0 tracks
+12-13 19:14:12.330 D/AF::Track(  524): interceptBuffer: took 1145us to intercept 0 tracks
+12-13 19:14:12.514 D/AF::Track(  524): interceptBuffer: took 1738us to intercept 0 tracks
+12-13 19:14:12.561 D/AF::Track(  524): interceptBuffer: took 1388us to intercept 0 tracks
+12-13 19:14:13.199 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:14:13.245 D/AF::Track(  524): interceptBuffer: took 10052us to intercept 0 tracks
+12-13 19:14:13.340 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-13 19:14:13.355 D/AF::Track(  524): interceptBuffer: took 778us to intercept 0 tracks
+12-13 19:14:13.416 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:14:13.433 I/Tuanjie ( 5242): [M0-FPS] 18.8 fps
+12-13 19:14:13.433 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:13.433 I/Tuanjie ( 5242): 
+12-13 19:14:13.535 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:14:13.617 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:14:13.617 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:13.629 W/libbinder.BackendUnifiedServiceManager( 5417): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:14:13.632 W/libbinder.BpBinder( 5417): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:14:13.633 W/libbinder.ProcessState( 5417): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:14:13.643 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:13.643 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:13.644 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:13.646 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:13.646 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:13.647 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:13.647 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:13.647 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:13.650 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:13.655 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:13.657 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:13.657 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:13.659 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:13.662 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:13.663 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:13.663 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:13.670 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:13.672 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:13.672 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:13.672 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:13.672 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:13.676 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:13.678 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:14:13.683 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:13.711 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(10)
+12-13 19:14:13.719 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:13.719 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:13.793 W/libc    ( 5417): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:14:14.074 D/AF::Track(  524): interceptBuffer: took 1155us to intercept 0 tracks
+12-13 19:14:14.870 D/AF::Track(  524): interceptBuffer: took 10238us to intercept 0 tracks
+12-13 19:14:14.939 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:14:15.037 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:14:15.082 D/AF::Track(  524): interceptBuffer: took 3148us to intercept 0 tracks
+12-13 19:14:15.184 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(8)
+12-13 19:14:15.231 D/AF::Track(  524): interceptBuffer: took 1033us to intercept 0 tracks
+12-13 19:14:15.735 D/AF::Track(  524): interceptBuffer: took 934us to intercept 0 tracks
+12-13 19:14:15.807 D/AF::Track(  524): interceptBuffer: took 3449us to intercept 0 tracks
+12-13 19:14:16.282 D/AF::Track(  524): interceptBuffer: took 3810us to intercept 0 tracks
+12-13 19:14:16.392 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(16)
+12-13 19:14:16.445 I/Tuanjie ( 5242): [M0-FPS] 13.7 fps
+12-13 19:14:16.445 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:16.445 I/Tuanjie ( 5242): 
+12-13 19:14:16.544 D/AF::Track(  524): interceptBuffer: took 880us to intercept 0 tracks
+12-13 19:14:16.589 D/AF::Track(  524): interceptBuffer: took 715us to intercept 0 tracks
+12-13 19:14:16.666 D/AF::Track(  524): interceptBuffer: took 2768us to intercept 0 tracks
+12-13 19:14:16.821 D/AF::Track(  524): interceptBuffer: took 1207us to intercept 0 tracks
+12-13 19:14:17.024 D/AF::Track(  524): interceptBuffer: took 694us to intercept 0 tracks
+12-13 19:14:17.142 D/AF::Track(  524): interceptBuffer: took 4044us to intercept 0 tracks
+12-13 19:14:17.201 D/AF::Track(  524): interceptBuffer: took 577us to intercept 0 tracks
+12-13 19:14:18.317 D/AF::Track(  524): interceptBuffer: took 531us to intercept 0 tracks
+12-13 19:14:18.452 D/AF::Track(  524): interceptBuffer: took 779us to intercept 0 tracks
+12-13 19:14:19.063 D/AF::Track(  524): interceptBuffer: took 648us to intercept 0 tracks
+12-13 19:14:19.403 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:14:19.453 I/Tuanjie ( 5242): [M0-FPS] 22.0 fps
+12-13 19:14:19.453 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:19.453 I/Tuanjie ( 5242): 
+12-13 19:14:19.632 D/AF::Track(  524): interceptBuffer: took 980us to intercept 0 tracks
+12-13 19:14:19.700 W/libbinder.BackendUnifiedServiceManager( 5422): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:14:19.702 W/libbinder.BpBinder( 5422): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:14:19.704 W/libbinder.ProcessState( 5422): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:14:19.741 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:14:19.745 D/AF::Track(  524): interceptBuffer: took 2148us to intercept 0 tracks
+12-13 19:14:19.786 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:14:19.863 W/libc    ( 5422): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:14:20.084 D/AF::Track(  524): interceptBuffer: took 3172us to intercept 0 tracks
+12-13 19:14:20.376 D/AF::Track(  524): interceptBuffer: took 608us to intercept 0 tracks
+12-13 19:14:20.466 D/AF::Track(  524): interceptBuffer: took 629us to intercept 0 tracks
+12-13 19:14:20.628 D/AF::Track(  524): interceptBuffer: took 1031us to intercept 0 tracks
+12-13 19:14:20.723 D/AF::Track(  524): interceptBuffer: took 775us to intercept 0 tracks
+12-13 19:14:21.396 D/AF::Track(  524): interceptBuffer: took 1021us to intercept 0 tracks
+12-13 19:14:21.440 D/AF::Track(  524): interceptBuffer: took 1102us to intercept 0 tracks
+12-13 19:14:21.695 D/AF::Track(  524): interceptBuffer: took 1103us to intercept 0 tracks
+12-13 19:14:22.348 D/AF::Track(  524): interceptBuffer: took 1238us to intercept 0 tracks
+12-13 19:14:22.507 I/Tuanjie ( 5242): [M0-FPS] 25.7 fps
+12-13 19:14:22.507 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:22.507 I/Tuanjie ( 5242): 
+12-13 19:14:23.004 D/AF::Track(  524): interceptBuffer: took 671us to intercept 0 tracks
+12-13 19:14:23.583 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:14:23.583 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:23.583 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:23.583 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:23.583 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:23.587 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:23.588 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:23.588 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:23.588 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:23.588 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:23.589 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:23.589 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:23.589 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:23.589 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:23.591 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:23.591 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:23.592 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:23.592 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:23.594 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:23.596 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:23.597 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:23.597 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:23.597 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:23.597 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:23.598 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:23.598 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:23.598 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:25.260 D/AF::Track(  524): interceptBuffer: took 1047us to intercept 0 tracks
+12-13 19:14:25.322 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:14:25.543 W/libbinder.BackendUnifiedServiceManager( 5426): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:14:25.546 I/Tuanjie ( 5242): [M0-FPS] 25.0 fps
+12-13 19:14:25.546 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:25.546 I/Tuanjie ( 5242): 
+12-13 19:14:25.546 W/libbinder.BpBinder( 5426): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:14:25.551 W/libbinder.ProcessState( 5426): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:14:25.590 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:14:25.674 W/libc    ( 5426): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:14:26.225 D/AF::Track(  524): interceptBuffer: took 643us to intercept 0 tracks
+12-13 19:14:26.337 D/AF::Track(  524): interceptBuffer: took 1665us to intercept 0 tracks
+12-13 19:14:27.990 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:14:28.021 D/AF::Track(  524): interceptBuffer: took 1520us to intercept 0 tracks
+12-13 19:14:28.037 D/AF::Track(  524): interceptBuffer: took 756us to intercept 0 tracks
+12-13 19:14:28.445 D/AF::Track(  524): interceptBuffer: took 1546us to intercept 0 tracks
+12-13 19:14:28.586 D/AF::Track(  524): interceptBuffer: took 5481us to intercept 0 tracks
+12-13 19:14:28.625 I/Tuanjie ( 5242): [M0-FPS] 17.6 fps
+12-13 19:14:28.625 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:28.625 I/Tuanjie ( 5242): 
+12-13 19:14:28.792 D/AF::Track(  524): interceptBuffer: took 2171us to intercept 0 tracks
+12-13 19:14:29.128 D/AF::Track(  524): interceptBuffer: took 1263us to intercept 0 tracks
+12-13 19:14:29.287 D/AF::Track(  524): interceptBuffer: took 1687us to intercept 0 tracks
+12-13 19:14:30.302 D/AF::Track(  524): interceptBuffer: took 513us to intercept 0 tracks
+12-13 19:14:30.416 D/AF::Track(  524): interceptBuffer: took 590us to intercept 0 tracks
+12-13 19:14:30.801 D/AF::Track(  524): interceptBuffer: took 581us to intercept 0 tracks
+12-13 19:14:31.098 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(2)
+12-13 19:14:31.236 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:14:31.254 I/adbd    (  535): adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'time''
+12-13 19:14:31.708 I/Tuanjie ( 5242): [M0-FPS] 17.0 fps
+12-13 19:14:31.708 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:31.708 I/Tuanjie ( 5242): 
+12-13 19:14:31.999 D/AF::Track(  524): interceptBuffer: took 11850us to intercept 0 tracks
+12-13 19:14:32.208 D/AF::Track(  524): interceptBuffer: took 1680us to intercept 0 tracks
+12-13 19:14:32.369 D/AF::Track(  524): interceptBuffer: took 2743us to intercept 0 tracks
+12-13 19:14:32.465 D/AF::Track(  524): interceptBuffer: took 2874us to intercept 0 tracks
+12-13 19:14:32.596 D/AF::Track(  524): interceptBuffer: took 916us to intercept 0 tracks
+12-13 19:14:32.844 D/AF::Track(  524): interceptBuffer: took 901us to intercept 0 tracks
+12-13 19:14:33.595 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:14:33.596 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:33.596 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:33.596 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:33.596 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:33.597 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:33.597 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:33.597 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:33.598 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:33.598 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:33.599 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:33.601 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:33.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:33.601 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:33.602 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:33.602 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:33.602 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:33.602 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:33.603 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:33.604 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:33.604 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:33.604 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:33.604 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:33.606 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:33.606 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:33.606 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:33.612 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:33.763 W/GLSUser ( 1256): [AppCertManager] Exception while requesting key: 
+12-13 19:14:33.763 W/GLSUser ( 1256): java.util.concurrent.ExecutionException: cwpt: Failed to process request
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at hggt.j(:com.google.android.gms@261136038@26.11.36 (260800-892401869):21)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at hghc.u(:com.google.android.gms@261136038@26.11.36 (260800-892401869):71)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at amch.b(:com.google.android.gms@261136038@26.11.36 (260800-892401869):439)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at amcf.b(:com.google.android.gms@261136038@26.11.36 (260800-892401869):29)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at amca.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):1)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at amcd.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):58)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at ahan.call(:com.google.android.gms@261136038@26.11.36 (260800-892401869):56)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at bikh.c(:com.google.android.gms@261136038@26.11.36 (260800-892401869):50)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at bikh.run(:com.google.android.gms@261136038@26.11.36 (260800-892401869):73)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at bipy.run(:com.google.android.gms@261136038@26.11.36 (260800-892401869):8)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at java.lang.Thread.run(Thread.java:1572)
+12-13 19:14:33.763 W/GLSUser ( 1256): Caused by: cwpt: Failed to process request
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at cwqa.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):23)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at cwtx.b(:com.google.android.gms@261136038@26.11.36 (260800-892401869):15)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at cwuo.onFailed(:com.google.android.gms@261136038@26.11.36 (260800-892401869):15)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at m1.nj.onFailed(:com.google.android.gms.dynamite_cronetdynamite@261136038@26.11.36 (260800-0):3)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at m1.mf.run(:com.google.android.gms.dynamite_cronetdynamite@261136038@26.11.36 (260800-0):16)
+12-13 19:14:33.763 W/GLSUser ( 1256): 	... 6 more
+12-13 19:14:33.763 W/GLSUser ( 1256): Caused by: m1.ms: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-13 19:14:33.763 W/GLSUser ( 1256): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@261136038@26.11.36 (260800-0):3)
+12-13 19:14:34.000 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(3)
+12-13 19:14:34.047 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:14:34.048 D/AudioTrackShared( 5242): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:14:34.164 E/DGFRR   ( 2125): FR error [CONTEXT service_id=25 ]
+12-13 19:14:34.164 E/DGFRR   ( 2125): java.io.IOException: Couldn't fetch response.
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bowe.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):136)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bouh.b(:com.google.android.gms@261136038@26.11.36 (260800-892401869):45)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bouh.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):2)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at botw.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):110)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at botr.f(:com.google.android.gms@261136038@26.11.36 (260800-892401869):217)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at com.google.android.gms.droidguard.DroidGuardFastRefreshGmsTaskBoundService.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):50)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at cwya.call(:com.google.android.gms@261136038@26.11.36 (260800-892401869):30)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bikh.c(:com.google.android.gms@261136038@26.11.36 (260800-892401869):50)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bikh.run(:com.google.android.gms@261136038@26.11.36 (260800-892401869):73)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bipy.run(:com.google.android.gms@261136038@26.11.36 (260800-892401869):8)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at java.lang.Thread.run(Thread.java:1572)
+12-13 19:14:34.164 E/DGFRR   ( 2125): Caused by: java.util.concurrent.TimeoutException: Waited 60000 milliseconds (plus 1 milliseconds, 649700 nanoseconds delay) for law@d7152cb[status=PENDING, info=[tag=[cwtl@47c4aa8]]]
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at las.get(:com.google.android.gms@261136038@26.11.36 (260800-892401869):351)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at lax.get(:com.google.android.gms@261136038@26.11.36 (260800-892401869):8)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	at bowe.a(:com.google.android.gms@261136038@26.11.36 (260800-892401869):119)
+12-13 19:14:34.164 E/DGFRR   ( 2125): 	... 13 more
+12-13 19:14:34.221 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-13 19:14:34.221 D/BoundBrokerSvc( 2125): onUnbind: Intent { act=com.google.android.gms.droidguard.DroidGuardFastRefreshGmsTaskBoundService.ACTION_TASK_READY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.UnstableInternalBoundBrokerService }
+12-13 19:14:34.477 D/ActivityManager(  676): sync unfroze 1745 com.google.android.gms for 6
+12-13 19:14:34.621 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-13 19:14:34.622 W/ProcessStats(  676): Tracking association SourceState{376bddf com.google.android.gms.persistent/10199 ImpBg #2155} whose proc state 6 is better than process ProcessState{3c43f9e com.google.android.gms/10199 pkg=com.google.android.gms} proc state 14 (0 skipped)
+12-13 19:14:34.643 I/GCM-GMS ( 1745): Registering GMS for direct boot.
+12-13 19:14:34.678 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(4)
+12-13 19:14:34.698 I/Tuanjie ( 5242): [M0-FPS] 18.4 fps
+12-13 19:14:34.698 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:34.698 I/Tuanjie ( 5242): 
+12-13 19:14:34.734 W/GCM-GMS ( 1745): Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+12-13 19:14:34.769 I/NetworkScheduler.Stats( 1256): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-13 19:14:34.773 D/AF::Track(  524): interceptBuffer: took 4620us to intercept 0 tracks
+12-13 19:14:35.065 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:14:35.116 D/AF::Track(  524): interceptBuffer: took 822us to intercept 0 tracks
+12-13 19:14:35.197 I/adbd    (  535): adbd service requested 'shell,v2,raw:getprop sys.boot_completed'
+12-13 19:14:35.309 I/adbd    (  535): adbd service requested 'shell,v2,raw:pidof com.szdq.shenzhenebike'
+12-13 19:14:35.452 D/AF::Track(  524): interceptBuffer: took 928us to intercept 0 tracks
+12-13 19:14:35.953 D/AF::Track(  524): interceptBuffer: took 584us to intercept 0 tracks
+12-13 19:14:36.726 D/AF::Track(  524): interceptBuffer: took 2311us to intercept 0 tracks
+12-13 19:14:37.430 D/AF::Track(  524): interceptBuffer: took 8996us to intercept 0 tracks
+12-13 19:14:37.761 I/Tuanjie ( 5242): [M0-FPS] 23.7 fps
+12-13 19:14:37.761 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:37.761 I/Tuanjie ( 5242): 
+12-13 19:14:38.968 D/AF::Track(  524): interceptBuffer: took 1380us to intercept 0 tracks
+12-13 19:14:39.281 D/AF::Track(  524): interceptBuffer: took 1734us to intercept 0 tracks
+12-13 19:14:39.489 D/AF::Track(  524): interceptBuffer: took 1433us to intercept 0 tracks
+12-13 19:14:39.665 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:14:39.830 D/AF::Track(  524): interceptBuffer: took 6326us to intercept 0 tracks
+12-13 19:14:39.964 D/AF::Track(  524): interceptBuffer: took 842us to intercept 0 tracks
+12-13 19:14:40.708 D/AF::Track(  524): interceptBuffer: took 736us to intercept 0 tracks
+12-13 19:14:40.815 I/Tuanjie ( 5242): [M0-FPS] 20.5 fps
+12-13 19:14:40.815 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:40.815 I/Tuanjie ( 5242): 
+12-13 19:14:41.189 D/AF::Track(  524): interceptBuffer: took 1570us to intercept 0 tracks
+12-13 19:14:41.234 D/AF::Track(  524): interceptBuffer: took 2704us to intercept 0 tracks
+12-13 19:14:41.348 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:14:41.402 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(7)
+12-13 19:14:41.438 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:14:41.443 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:14:41.886 D/AF::Track(  524): interceptBuffer: took 773us to intercept 0 tracks
+12-13 19:14:42.544 D/AF::Track(  524): interceptBuffer: took 615us to intercept 0 tracks
+12-13 19:14:42.663 D/AF::Track(  524): interceptBuffer: took 782us to intercept 0 tracks
+12-13 19:14:42.908 D/AF::Track(  524): interceptBuffer: took 1120us to intercept 0 tracks
+12-13 19:14:43.586 D/SatelliteController( 1070): isInCarrierRoamingNbIotNtn: satellite is disabled
+12-13 19:14:43.586 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:43.587 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:43.587 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:43.587 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:43.592 D/AF::Track(  524): interceptBuffer: took 1120us to intercept 0 tracks
+12-13 19:14:43.597 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:43.598 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:43.598 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:43.598 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:43.599 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:43.601 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:43.601 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:43.601 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:43.601 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:43.602 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-13 19:14:43.603 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:43.604 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:43.604 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:43.605 D/SatelliteController( 1070): getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-13 19:14:43.605 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: config: null
+12-13 19:14:43.605 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:43.605 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:43.605 D/SatelliteController( 1070): getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-13 19:14:43.606 D/SatelliteController( 1070): getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-13 19:14:43.607 D/TelephonyConfigUpdateInstallReceiver( 1070): getConfigParser: domain=satellite
+12-13 19:14:43.607 V/SatelliteController( 1070): satelliteConfigParser is not ready
+12-13 19:14:43.607 D/SatelliteController( 1070): isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-13 19:14:43.613 D/AF::Track(  524): interceptBuffer: took 646us to intercept 0 tracks
+12-13 19:14:43.814 I/Tuanjie ( 5242): [M0-FPS] 20.5 fps
+12-13 19:14:43.814 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:43.814 I/Tuanjie ( 5242): 
+12-13 19:14:44.093 D/AF::Track(  524): interceptBuffer: took 5957us to intercept 0 tracks
+12-13 19:14:44.315 W/AudioTrackShared(  524): releaseBuffer: dropped wake
+12-13 19:14:44.331 D/AudioTrackShared( 5242): obtainBuffer: benign status 'Try again' (recheck)
+12-13 19:14:44.593 D/AF::Track(  524): interceptBuffer: took 5450us to intercept 0 tracks
+12-13 19:14:44.864 D/ActivityManager(  676): freezing 1745 com.google.android.gms
+12-13 19:14:45.240 D/AF::Track(  524): interceptBuffer: took 678us to intercept 0 tracks
+12-13 19:14:45.410 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:14:45.418 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:14:45.439 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:14:45.447 D/android.hardware.audio@7.1-impl.ranchu(  472): 544 frames of silence written
+12-13 19:14:45.486 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(11)
+12-13 19:14:45.539 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:14:45.565 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(8)
+12-13 19:14:45.666 D/AF::Track(  524): interceptBuffer: took 3259us to intercept 0 tracks
+12-13 19:14:45.929 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:14:46.028 D/AF::Track(  524): interceptBuffer: took 765us to intercept 0 tracks
+12-13 19:14:46.201 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(1)
+12-13 19:14:46.326 D/AF::Track(  524): interceptBuffer: took 7273us to intercept 0 tracks
+12-13 19:14:46.464 I/adbd    (  535): adbd service requested 'exec:screencap '-p''
+12-13 19:14:46.653 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(5)
+12-13 19:14:46.772 D/AF::Track(  524): interceptBuffer: took 1127us to intercept 0 tracks
+12-13 19:14:46.777 W/libbinder.BackendUnifiedServiceManager( 5444): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-13 19:14:46.785 W/libbinder.BpBinder( 5444): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 19:14:46.787 W/libbinder.ProcessState( 5444): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 19:14:46.858 W/skia    (  528): AGTM parsing failed flags.readFromStream(s) at 159
+12-13 19:14:46.942 W/libc    ( 5444): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-13 19:14:46.976 I/Tuanjie ( 5242): [M0-FPS] 19.6 fps
+12-13 19:14:46.976 I/Tuanjie ( 5242): M0Hud:Update()
+12-13 19:14:46.976 I/Tuanjie ( 5242): 
+12-13 19:14:47.640 D/AF::Track(  524): interceptBuffer: took 1054us to intercept 0 tracks
+12-13 19:14:47.654 D/AudioFlinger(  524): mixer(0x7a0f42423790) throttle end: throttle time(8)
+12-13 19:14:47.910 I/adbd    (  535): adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-v' 'time''
