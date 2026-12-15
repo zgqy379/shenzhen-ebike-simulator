@@ -1,0 +1,206 @@
+# M1 五层音频 manifest / 响度实测 摘录（只读转写）
+生成脚本：tools/audio/synth_m1_audio.py
+采样率：44100 Hz；位深：16 bit
+响度口径：{"整体目标LUFS": -16.0, "分层目标LUFS": {"底噪": -33.0, "环境": -26.0, "载具": -20.0, "事件": -16.0, "配乐": -21.0}, "通道分档": {"高档": 32, "中档": 16, "低档": 8}, "峰值上限dBFS": -1.0, "测量工具": "ffmpeg ebur128（I 整体 / M 瞬时 / LRA / Peak）"}
+电机声口径：{"轮径m": 0.4, "极对数": 23, "啸叫主频Hz每kmh": 30.5047, "来源": "音频/电机声/motor_synth.py（未改动）"}
+许可：全部自制（原创程序化合成），可商用；不含第三方素材
+
+文件条目：35 条
+分层计数：{"底噪": 3, "环境": 5, "载具": 5, "事件": 20, "配乐": 2}
+
+逐条文件条目（id / 层 / 实测LUFS_I / 目标LUFS / 峰值dBFS / 时长s）：
+  - bed_ac_outdoor_units_30s | 底噪 | 实测 -33.0 | 目标 -33.0 | 峰值 -20.95 | 30.0s | 音频/M1五层/01_底噪/bed_ac_outdoor_units_30s.wav
+  - bed_city_low_30s | 底噪 | 实测 -33.0 | 目标 -33.0 | 峰值 -21.9 | 30.0s | 音频/M1五层/01_底噪/bed_city_low_30s.wav
+  - bed_distant_traffic_30s | 底噪 | 实测 -33.0 | 目标 -33.0 | 峰值 -23.09 | 30.0s | 音频/M1五层/01_底噪/bed_distant_traffic_30s.wav
+  - amb_bridge_30s | 环境 | 实测 -26.0 | 目标 -26.0 | 峰值 -15.86 | 30.0s | 音频/M1五层/02_环境/amb_bridge_30s.wav
+  - amb_distant_construction_30s | 环境 | 实测 -26.0 | 目标 -26.0 | 峰值 -12.84 | 30.0s | 音频/M1五层/02_环境/amb_distant_construction_30s.wav
+  - amb_heavy_rain_30s | 环境 | 实测 -26.0 | 目标 -26.0 | 峰值 -17.48 | 30.0s | 音频/M1五层/02_环境/amb_heavy_rain_30s.wav
+  - amb_main_road_day_30s | 环境 | 实测 -26.0 | 目标 -26.0 | 峰值 -15.6 | 30.0s | 音频/M1五层/02_环境/amb_main_road_day_30s.wav
+  - amb_night_street_30s | 环境 | 实测 -26.0 | 目标 -26.0 | 峰值 -16.62 | 30.0s | 音频/M1五层/02_环境/amb_night_street_30s.wav
+  - veh_accel_1p6s | 载具 | 实测 -20.0 | 目标 -20.0 | 峰值 -9.83 | 1.6s | 音频/M1五层/03_载具/veh_accel_1p6s.wav
+  - veh_brake_1p5s | 载具 | 实测 -20.0 | 目标 -20.0 | 峰值 -2.71 | 1.5s | 音频/M1五层/03_载具/veh_brake_1p5s.wav
+  - veh_chain_1p6s | 载具 | 实测 -24.3 | 目标 -20.0 | 峰值 -8.7 | 1.6s | 音频/M1五层/03_载具/veh_chain_1p6s.wav
+  - veh_horn_0p65s | 载具 | 实测 -20.0 | 目标 -20.0 | 峰值 -18.42 | 0.65s | 音频/M1五层/03_载具/veh_horn_0p65s.wav
+  - veh_turn_0p7s | 载具 | 实测 -20.0 | 目标 -20.0 | 峰值 -9.23 | 0.7s | 音频/M1五层/03_载具/veh_turn_0p7s.wav
+  - ev_a05_splash_1s | 事件 | 实测 -20.4 | 目标 -16.0 | 峰值 -3.84 | 1.0s | 音频/M1五层/04_事件/ev_a05_splash_1s.wav
+  - ev_battery_swap_2p4s | 事件 | 实测 -18.0 | 目标 -16.0 | 峰值 -1.72 | 2.4s | 音频/M1五层/04_事件/ev_battery_swap_2p4s.wav
+  - ev_collision_1p4s | 事件 | 实测 -21.4 | 目标 -16.0 | 峰值 -3.25 | 1.4s | 音频/M1五层/04_事件/ev_collision_1p4s.wav
+  - ev_f01_sunset_4s | 事件 | 实测 -17.7 | 目标 -16.0 | 峰值 -6.94 | 4.0s | 音频/M1五层/04_事件/ev_f01_sunset_4s.wav
+  - ev_f02_lights_show_3p2s | 事件 | 实测 -18.3 | 目标 -16.0 | 峰值 -5.57 | 3.2s | 音频/M1五层/04_事件/ev_f02_lights_show_3p2s.wav
+  - ev_fall_1p6s | 事件 | 实测 -23.1 | 目标 -16.0 | 峰值 -0.86 | 1.6s | 音频/M1五层/04_事件/ev_fall_1p6s.wav
+  - ev_guardrail_impact_1p2s | 事件 | 实测 -18.8 | 目标 -16.0 | 峰值 -1.72 | 1.2s | 音频/M1五层/04_事件/ev_guardrail_impact_1p2s.wav
+  - ev_lost_navigation_1p6s | 事件 | 实测 -16.4 | 目标 -16.0 | 峰值 -2.65 | 1.6s | 音频/M1五层/04_事件/ev_lost_navigation_1p6s.wav
+  - ev_megaphone_announce_1p6s | 事件 | 实测 -16.7 | 目标 -16.0 | 峰值 -6.24 | 1.6s | 音频/M1五层/04_事件/ev_megaphone_announce_1p6s.wav
+  - ev_misidentified_2p2s | 事件 | 实测 -19.4 | 目标 -16.0 | 峰值 -5.54 | 2.2s | 音频/M1五层/04_事件/ev_misidentified_2p2s.wav
+  - ev_payment_success_0p9s | 事件 | 实测 -18.1 | 目标 -16.0 | 峰值 -8.26 | 0.9s | 音频/M1五层/04_事件/ev_payment_success_0p9s.wav
+  - ev_r01_drone_megaphone_2p6s | 事件 | 实测 -16.5 | 目标 -16.0 | 峰值 -2.19 | 2.6s | 音频/M1五层/04_事件/ev_r01_drone_megaphone_2p6s.wav
+  - ev_r02_police_stop_2p6s | 事件 | 实测 -18.6 | 目标 -16.0 | 峰值 -10.11 | 2.6s | 音频/M1五层/04_事件/ev_r02_police_stop_2p6s.wav
+  - ev_r05_wrong_lane_1s | 事件 | 实测 -16.7 | 目标 -16.0 | 峰值 -15.92 | 1.0s | 音频/M1五层/04_事件/ev_r05_wrong_lane_1s.wav
+  - ev_r06_fine_1p5s | 事件 | 实测 -18.9 | 目标 -16.0 | 峰值 -4.98 | 1.5s | 音频/M1五层/04_事件/ev_r06_fine_1p5s.wav
+  - ev_t01_rider_pass_1p6s | 事件 | 实测 -18.9 | 目标 -16.0 | 峰值 -6.72 | 1.6s | 音频/M1五层/04_事件/ev_t01_rider_pass_1p6s.wav
+  - ev_t02_group_start_2p6s | 事件 | 实测 -16.7 | 目标 -16.0 | 峰值 -6.91 | 2.6s | 音频/M1五层/04_事件/ev_t02_group_start_2p6s.wav
+  - ev_t03_headon_1p8s | 事件 | 实测 -19.7 | 目标 -16.0 | 峰值 -10.56 | 1.8s | 音频/M1五层/04_事件/ev_t03_headon_1p8s.wav
+  - ev_t04_parked_block_2p4s | 事件 | 实测 -20.3 | 目标 -16.0 | 峰值 -3.58 | 2.4s | 音频/M1五层/04_事件/ev_t04_parked_block_2p4s.wav
+  - ev_w01_rain_surge_4s | 事件 | 实测 -17.1 | 目标 -16.0 | 峰值 -6.33 | 4.0s | 音频/M1五层/04_事件/ev_w01_rain_surge_4s.wav
+  - music_main_loop_32s | 配乐 | 实测 -21.0 | 目标 -21.0 | 峰值 -10.69 | 32.0s | 音频/M1五层/05_配乐/music_main_loop_32s.wav
+  - music_tension_loop_32s | 配乐 | 实测 -21.0 | 目标 -21.0 | 峰值 -11.5 | 32.0s | 音频/M1五层/05_配乐/music_tension_loop_32s.wav
+
+混音参考：
+{
+  "文件": "音频/M1五层/06_混音参考/mix_reference_m1.wav",
+  "说明": "四层常驻层按分层目标响度 unity 相加（含一次瞬时事件层），实测得到 unity 总线响度，再加主总线配平落到 −16 LUFS（需求 10.5）",
+  "时长s": 30.0,
+  "声道": 2,
+  "峰值dBFS": -2.98,
+  "RMS_dBFS": -18.69,
+  "unity总线实测LUFS_I": -15.1,
+  "unity总线实测LUFS_M_max": -10.64,
+  "配平后实测LUFS_I": -16.0,
+  "配平后实测LUFS_M_max": -11.541,
+  "LRA_LU": 6.8,
+  "目标LUFS": -16.0,
+  "主总线配平增益dB": -0.9,
+  "总线明细": [
+    {
+      "层": "底噪",
+      "源文件": "bed_city_low_30s.wav",
+      "判定口径": "LUFS-I",
+      "层目标LUFS": -33.0,
+      "源文件实测LUFS": -33.0,
+      "对齐增益dB": 0.0,
+      "对齐后RMS_dBFS": -36.05,
+      "入总线时长s": 30.0
+    },
+    {
+      "层": "环境",
+      "源文件": "amb_main_road_day_30s.wav",
+      "判定口径": "LUFS-I",
+      "层目标LUFS": -26.0,
+      "源文件实测LUFS": -26.0,
+      "对齐增益dB": 0.0,
+      "对齐后RMS_dBFS": -30.2,
+      "入总线时长s": 30.0
+    },
+    {
+      "层": "载具",
+      "源文件": "ride_40s.wav",
+      "判定口径": "LUFS-I",
+      "层目标LUFS": -20.0,
+      "源文件实测LUFS": -16.7,
+      "对齐增益dB": -3.3,
+      "对齐后RMS_dBFS": -20.48,
+      "入总线时长s": 30.0
+    },
+    {
+      "层": "配乐",
+      "源文件": "music_main_loop_32s.wav",
+      "判定口径": "LUFS-I",
+      "层目标LUFS": -21.0,
+      "源文件实测LUFS": -21.0,
+      "对齐增益dB": 0.0,
+      "对齐后RMS_dBFS": -23.36,
+      "入总线时长s": 30.0
+    },
+    {
+      "层": "事件（瞬时）",
+      "源文件": "ev_t02_group_start_2p6s.wav",
+      "判定口径": "LUFS-M max",
+      "层目标LUFS": -16.0,
+      "源文件实测LUFS": -16.001,
+      "对齐增益dB": 0.0,
+      "插入点s": 12.0,
+      "对齐后RMS_dBFS": -16.4,
+      "入总线时长s": 2.6
+    }
+  ]
+}
+
+电机声基素材（既有，未改动）：
+{
+  "相对路径": "音频/电机声/ride_40s.wav",
+  "时长s": 40.0,
+  "声道": 1,
+  "峰值dBFS": -4.77,
+  "RMS_dBFS": -17.18,
+  "实测LUFS_I": -16.7,
+  "实测LUFS_M_max": -13.454,
+  "说明": "已验证的电机声素材，web/src/audio.js 复用；本次只测不改，引擎侧载具层按同一 30.504 Hz/(km/h) 映射实时合成"
+}
+
+响度实测.csv：35 条数据行；表头：层,id,文件名,时长s,采样率Hz,位深bit,声道,峰值dBFS,RMS_dBFS,实测LUFS_I,实测LUFS_M_max,LRA_LU,目标LUFS,偏差LU,可循环,相对路径
+全部数据行（原样）：
+  底噪,bed_ac_outdoor_units_30s,bed_ac_outdoor_units_30s.wav,30.0,44100,16,2,-20.95,-35.71,-33.0,-30.099,3.9,-33.0,0.0,是,音频/M1五层/01_底噪/bed_ac_outdoor_units_30s.wav
+  底噪,bed_city_low_30s,bed_city_low_30s.wav,30.0,44100,16,2,-21.9,-36.05,-33.0,-31.62,0.9,-33.0,0.0,是,音频/M1五层/01_底噪/bed_city_low_30s.wav
+  底噪,bed_distant_traffic_30s,bed_distant_traffic_30s.wav,30.0,44100,16,2,-23.09,-38.16,-33.0,-31.907,1.1,-33.0,0.0,是,音频/M1五层/01_底噪/bed_distant_traffic_30s.wav
+  环境,amb_bridge_30s,amb_bridge_30s.wav,30.0,44100,16,2,-15.86,-30.61,-26.0,-24.394,0.8,-26.0,0.0,是,音频/M1五层/02_环境/amb_bridge_30s.wav
+  环境,amb_distant_construction_30s,amb_distant_construction_30s.wav,30.0,44100,16,2,-12.84,-30.3,-26.0,-24.601,0.3,-26.0,0.0,是,音频/M1五层/02_环境/amb_distant_construction_30s.wav
+  环境,amb_heavy_rain_30s,amb_heavy_rain_30s.wav,30.0,44100,16,2,-17.48,-31.77,-26.0,-25.783,0.0,-26.0,0.0,是,音频/M1五层/02_环境/amb_heavy_rain_30s.wav
+  环境,amb_main_road_day_30s,amb_main_road_day_30s.wav,30.0,44100,16,2,-15.6,-30.2,-26.0,-24.996,1.6,-26.0,0.0,是,音频/M1五层/02_环境/amb_main_road_day_30s.wav
+  环境,amb_night_street_30s,amb_night_street_30s.wav,30.0,44100,16,2,-16.62,-30.75,-26.0,-24.602,0.4,-26.0,0.0,是,音频/M1五层/02_环境/amb_night_street_30s.wav
+  载具,veh_accel_1p6s,veh_accel_1p6s.wav,1.6,44100,16,1,-9.83,-19.77,-20.0,-19.398,0.0,-20.0,0.0,否,音频/M1五层/03_载具/veh_accel_1p6s.wav
+  载具,veh_brake_1p5s,veh_brake_1p5s.wav,1.5,44100,16,1,-2.71,-21.44,-20.0,-15.503,0.0,-20.0,0.0,否,音频/M1五层/03_载具/veh_brake_1p5s.wav
+  载具,veh_chain_1p6s,veh_chain_1p6s.wav,1.6,44100,16,1,-8.7,-25.8,-24.3,-20.001,0.0,-20.0,-4.3,否,音频/M1五层/03_载具/veh_chain_1p6s.wav
+  载具,veh_horn_0p65s,veh_horn_0p65s.wav,0.65,44100,16,1,-18.42,-21.77,-20.0,-19.992,0.0,-20.0,0.0,否,音频/M1五层/03_载具/veh_horn_0p65s.wav
+  载具,veh_turn_0p7s,veh_turn_0p7s.wav,0.7,44100,16,1,-9.23,-23.16,-20.0,-19.323,0.0,-20.0,0.0,否,音频/M1五层/03_载具/veh_turn_0p7s.wav
+  事件,ev_a05_splash_1s,ev_a05_splash_1s.wav,1.0,44100,16,1,-3.84,-22.57,-20.4,-16.002,0.0,-16.0,-4.4,否,音频/M1五层/04_事件/ev_a05_splash_1s.wav
+  事件,ev_battery_swap_2p4s,ev_battery_swap_2p4s.wav,2.4,44100,16,1,-1.72,-17.49,-18.0,-16.001,0.0,-16.0,-2.0,否,音频/M1五层/04_事件/ev_battery_swap_2p4s.wav
+  事件,ev_collision_1p4s,ev_collision_1p4s.wav,1.4,44100,16,1,-3.25,-22.81,-21.4,-16.001,0.0,-16.0,-5.4,否,音频/M1五层/04_事件/ev_collision_1p4s.wav
+  事件,ev_f01_sunset_4s,ev_f01_sunset_4s.wav,4.0,44100,16,1,-6.94,-17.47,-17.7,-16.001,0.4,-16.0,-1.7,否,音频/M1五层/04_事件/ev_f01_sunset_4s.wav
+  事件,ev_f02_lights_show_3p2s,ev_f02_lights_show_3p2s.wav,3.2,44100,16,1,-5.57,-18.52,-18.3,-16.001,20.3,-16.0,-2.3,否,音频/M1五层/04_事件/ev_f02_lights_show_3p2s.wav
+  事件,ev_fall_1p6s,ev_fall_1p6s.wav,1.6,44100,16,1,-0.86,-23.42,-23.1,-16.016,0.0,-16.0,-7.1,否,音频/M1五层/04_事件/ev_fall_1p6s.wav
+  事件,ev_guardrail_impact_1p2s,ev_guardrail_impact_1p2s.wav,1.2,44100,16,1,-1.72,-20.51,-18.8,-16.002,0.0,-16.0,-2.8,否,音频/M1五层/04_事件/ev_guardrail_impact_1p2s.wav
+  事件,ev_lost_navigation_1p6s,ev_lost_navigation_1p6s.wav,1.6,44100,16,1,-2.65,-17.29,-16.4,-16.001,0.0,-16.0,-0.4,否,音频/M1五层/04_事件/ev_lost_navigation_1p6s.wav
+  事件,ev_megaphone_announce_1p6s,ev_megaphone_announce_1p6s.wav,1.6,44100,16,1,-6.24,-17.14,-16.7,-16.001,0.0,-16.0,-0.7,否,音频/M1五层/04_事件/ev_megaphone_announce_1p6s.wav
+  事件,ev_misidentified_2p2s,ev_misidentified_2p2s.wav,2.2,44100,16,1,-5.54,-19.27,-19.4,-16.001,0.0,-16.0,-3.4,否,音频/M1五层/04_事件/ev_misidentified_2p2s.wav
+  事件,ev_payment_success_0p9s,ev_payment_success_0p9s.wav,0.9,44100,16,1,-8.26,-19.95,-18.1,-16.001,0.0,-16.0,-2.1,否,音频/M1五层/04_事件/ev_payment_success_0p9s.wav
+  事件,ev_r01_drone_megaphone_2p6s,ev_r01_drone_megaphone_2p6s.wav,2.6,44100,16,1,-2.19,-10.74,-16.5,-16.002,0.0,-16.0,-0.5,否,音频/M1五层/04_事件/ev_r01_drone_megaphone_2p6s.wav
+  事件,ev_r02_police_stop_2p6s,ev_r02_police_stop_2p6s.wav,2.6,44100,16,1,-10.11,-19.28,-18.6,-16.001,0.0,-16.0,-2.6,否,音频/M1五层/04_事件/ev_r02_police_stop_2p6s.wav
+  事件,ev_r05_wrong_lane_1s,ev_r05_wrong_lane_1s.wav,1.0,44100,16,1,-15.92,-17.47,-16.7,-15.856,0.0,-16.0,-0.7,否,音频/M1五层/04_事件/ev_r05_wrong_lane_1s.wav
+  事件,ev_r06_fine_1p5s,ev_r06_fine_1p5s.wav,1.5,44100,16,1,-4.98,-22.46,-18.9,-16.001,0.0,-16.0,-2.9,否,音频/M1五层/04_事件/ev_r06_fine_1p5s.wav
+  事件,ev_t01_rider_pass_1p6s,ev_t01_rider_pass_1p6s.wav,1.6,44100,16,1,-6.72,-19.32,-18.9,-16.001,0.0,-16.0,-2.9,否,音频/M1五层/04_事件/ev_t01_rider_pass_1p6s.wav
+  事件,ev_t02_group_start_2p6s,ev_t02_group_start_2p6s.wav,2.6,44100,16,1,-6.91,-16.4,-16.7,-16.001,0.0,-16.0,-0.7,否,音频/M1五层/04_事件/ev_t02_group_start_2p6s.wav
+  事件,ev_t03_headon_1p8s,ev_t03_headon_1p8s.wav,1.8,44100,16,1,-10.56,-19.38,-19.7,-16.001,0.0,-16.0,-3.7,否,音频/M1五层/04_事件/ev_t03_headon_1p8s.wav
+  事件,ev_t04_parked_block_2p4s,ev_t04_parked_block_2p4s.wav,2.4,44100,16,1,-3.58,-20.69,-20.3,-16.0,0.0,-16.0,-4.3,否,音频/M1五层/04_事件/ev_t04_parked_block_2p4s.wav
+  事件,ev_w01_rain_surge_4s,ev_w01_rain_surge_4s.wav,4.0,44100,16,1,-6.33,-20.76,-17.1,-16.001,1.7,-16.0,-1.1,否,音频/M1五层/04_事件/ev_w01_rain_surge_4s.wav
+  配乐,music_main_loop_32s,music_main_loop_32s.wav,32.0,44100,16,2,-10.69,-23.36,-21.0,-18.404,0.7,-21.0,0.0,是,音频/M1五层/05_配乐/music_main_loop_32s.wav
+  配乐,music_tension_loop_32s,music_tension_loop_32s.wav,32.0,44100,16,2,-11.5,-20.48,-21.0,-20.117,0.8,-21.0,0.0,是,音频/M1五层/05_配乐/music_tension_loop_32s.wav
+
+逐文件 ebur128 原始输出 音频/M1五层/测量/：38 份
+  - 音频/M1五层/测量/ebur128_amb_bridge_30s.txt
+  - 音频/M1五层/测量/ebur128_amb_distant_construction_30s.txt
+  - 音频/M1五层/测量/ebur128_amb_heavy_rain_30s.txt
+  - 音频/M1五层/测量/ebur128_amb_main_road_day_30s.txt
+  - 音频/M1五层/测量/ebur128_amb_night_street_30s.txt
+  - 音频/M1五层/测量/ebur128_bed_ac_outdoor_units_30s.txt
+  - 音频/M1五层/测量/ebur128_bed_city_low_30s.txt
+  - 音频/M1五层/测量/ebur128_bed_distant_traffic_30s.txt
+  - 音频/M1五层/测量/ebur128_ev_a05_splash_1s.txt
+  - 音频/M1五层/测量/ebur128_ev_battery_swap_2p4s.txt
+  - 音频/M1五层/测量/ebur128_ev_collision_1p4s.txt
+  - 音频/M1五层/测量/ebur128_ev_f01_sunset_4s.txt
+  - 音频/M1五层/测量/ebur128_ev_f02_lights_show_3p2s.txt
+  - 音频/M1五层/测量/ebur128_ev_fall_1p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_guardrail_impact_1p2s.txt
+  - 音频/M1五层/测量/ebur128_ev_lost_navigation_1p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_megaphone_announce_1p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_misidentified_2p2s.txt
+  - 音频/M1五层/测量/ebur128_ev_payment_success_0p9s.txt
+  - 音频/M1五层/测量/ebur128_ev_r01_drone_megaphone_2p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_r02_police_stop_2p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_r05_wrong_lane_1s.txt
+  - 音频/M1五层/测量/ebur128_ev_r06_fine_1p5s.txt
+  - 音频/M1五层/测量/ebur128_ev_t01_rider_pass_1p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_t02_group_start_2p6s.txt
+  - 音频/M1五层/测量/ebur128_ev_t03_headon_1p8s.txt
+  - 音频/M1五层/测量/ebur128_ev_t04_parked_block_2p4s.txt
+  - 音频/M1五层/测量/ebur128_ev_w01_rain_surge_4s.txt
+  - 音频/M1五层/测量/ebur128_mix_reference.txt
+  - 音频/M1五层/测量/ebur128_mix_unity.txt
+  - 音频/M1五层/测量/ebur128_music_main_loop_32s.txt
+  - 音频/M1五层/测量/ebur128_music_tension_loop_32s.txt
+  - 音频/M1五层/测量/ebur128_ride_40s_电机声基素材.txt
+  - 音频/M1五层/测量/ebur128_veh_accel_1p6s.txt
+  - 音频/M1五层/测量/ebur128_veh_brake_1p5s.txt
+  - 音频/M1五层/测量/ebur128_veh_chain_1p6s.txt
+  - 音频/M1五层/测量/ebur128_veh_horn_0p65s.txt
+  - 音频/M1五层/测量/ebur128_veh_turn_0p7s.txt

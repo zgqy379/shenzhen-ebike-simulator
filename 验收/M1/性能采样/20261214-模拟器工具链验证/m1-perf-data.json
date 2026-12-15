@@ -1,0 +1,224 @@
+{
+  "tool": "tools/m1-verify/perf_sampler.py",
+  "generated_at": "2026-12-14T00:56:51",
+  "package": "com.android.chrome",
+  "device": {
+    "serial": "emulator-5554",
+    "model": "sdk_gphone16k_x86_64",
+    "manufacturer": "Google",
+    "android": "17",
+    "sdk": "37",
+    "abi": "x86_64",
+    "ro_hardware": "ranchu",
+    "ro_build_fingerprint": "google/sdk_gphone16k_x86_64/emu64xa16k:17/CP21.260330.012/15545953:user/dev-keys",
+    "is_emulator": true,
+    "avd": "emulator-5554"
+  },
+  "params": {
+    "serial": "emulator-5554",
+    "package": "com.android.chrome",
+    "activity": "com.google.android.apps.chrome.IntentDispatcher",
+    "apk": null,
+    "install": false,
+    "duration": 45.0,
+    "sessions": 1,
+    "mem_interval": 15.0,
+    "poll_interval": 2.0,
+    "hang_timeout": 10.0,
+    "first_frame_timeout": 30,
+    "first_frame_marker": "(first frame|首帧|scene loaded|start rendering)",
+    "clipping_marker": "(clipping|穿模|penetration|穿墙)",
+    "cruise_command": null,
+    "cruise_interval": 1.0,
+    "intent_url": "http://10.0.2.2:8765/frame-probe.html",
+    "intent_action": "android.intent.action.VIEW",
+    "tier": null,
+    "adb": "D:\\Androidsdk\\platform-tools\\adb.exe",
+    "outdir": "验收\\M1\\性能采样\\20261214-模拟器工具链验证",
+    "repo_root": null
+  },
+  "raw_dir": "验收\\M1\\性能采样\\20261214-模拟器工具链验证\\raw",
+  "repo_root": "E:\\深圳电鸡模拟器",
+  "sessions": [
+    {
+      "index": 1,
+      "started_at": "2026-12-14T00:56:51",
+      "duration_s": 45.0,
+      "first_frame": {
+        "layer": "VRI-com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity#197",
+        "sf_first_frame_s": 3.168,
+        "sf_present_times": 14,
+        "am_start_w": {
+          "total_time_ms": 2470,
+          "wait_time_ms": 2515
+        }
+      },
+      "frames": {
+        "frames": 752,
+        "avg_fps": 5.26,
+        "p1_low_fps": 0.49,
+        "min_fps": 0.49,
+        "max_fps": 134.54,
+        "avg_frame_ms": 190.29,
+        "p95_frame_ms": 742.83,
+        "p99_frame_ms": 2033.81,
+        "median_frame_ms": 78.85,
+        "jank_ratio": 0.246,
+        "source": "SurfaceFlinger --latency",
+        "gfxinfo": {
+          "total_frames_rendered": 51,
+          "janky_frames": 50
+        }
+      },
+      "memory_samples": [
+        {
+          "t_s": 0.0,
+          "memory": {
+            "pss_kb": 122027,
+            "rss_kb": 269420,
+            "java_kb": 3932,
+            "native_kb": 13500,
+            "code_kb": 81020,
+            "graphics_kb": 0,
+            "stack_kb": 1128
+          },
+          "battery": {
+            "level": 100,
+            "temperature": 250,
+            "voltage": 5000000,
+            "status": 2,
+            "health": 2,
+            "scale": 100,
+            "temp_c": 25.0,
+            "level_pct": 100.0
+          },
+          "thermal_c": []
+        },
+        {
+          "t_s": 17.4,
+          "memory": {
+            "pss_kb": 123822,
+            "rss_kb": 272408,
+            "java_kb": 5596,
+            "native_kb": 13500,
+            "code_kb": 80976,
+            "graphics_kb": 0,
+            "stack_kb": 1072
+          },
+          "battery": {
+            "level": 100,
+            "temperature": 250,
+            "voltage": 5000000,
+            "status": 2,
+            "health": 2,
+            "scale": 100,
+            "temp_c": 25.0,
+            "level_pct": 100.0
+          },
+          "thermal_c": []
+        },
+        {
+          "t_s": 34.9,
+          "memory": {
+            "pss_kb": 123289,
+            "rss_kb": 271300,
+            "java_kb": 5596,
+            "native_kb": 13484,
+            "code_kb": 80964,
+            "graphics_kb": 0,
+            "stack_kb": 1048
+          },
+          "battery": {
+            "level": 100,
+            "temperature": 250,
+            "voltage": 5000000,
+            "status": 2,
+            "health": 2,
+            "scale": 100,
+            "temp_c": 25.0,
+            "level_pct": 100.0
+          },
+          "thermal_c": []
+        }
+      ],
+      "battery": [
+        {
+          "t_s": 0.0,
+          "level": 100,
+          "temperature": 250,
+          "voltage": 5000000,
+          "status": 2,
+          "health": 2,
+          "scale": 100,
+          "temp_c": 25.0,
+          "level_pct": 100.0
+        },
+        {
+          "t_s": 17.4,
+          "level": 100,
+          "temperature": 250,
+          "voltage": 5000000,
+          "status": 2,
+          "health": 2,
+          "scale": 100,
+          "temp_c": 25.0,
+          "level_pct": 100.0
+        },
+        {
+          "t_s": 34.9,
+          "level": 100,
+          "temperature": 250,
+          "voltage": 5000000,
+          "status": 2,
+          "health": 2,
+          "scale": 100,
+          "temp_c": 25.0,
+          "level_pct": 100.0
+        }
+      ],
+      "thermal": [],
+      "events": {
+        "crashes": [],
+        "anrs": [],
+        "hangs": [],
+        "clipping": [],
+        "pid_alive": true
+      },
+      "unity_stats": {}
+    }
+  ],
+  "summary": {
+    "frames": {
+      "frames": 752,
+      "avg_fps": 5.26,
+      "p1_low_fps": 0.49,
+      "min_fps": 0.49,
+      "max_fps": 134.54,
+      "avg_frame_ms": 190.29,
+      "p95_frame_ms": 742.83,
+      "p99_frame_ms": 2033.81,
+      "median_frame_ms": 78.85,
+      "jank_ratio": 0.246,
+      "source": "SurfaceFlinger --latency"
+    },
+    "first_frame_s": 3.168,
+    "first_frame_source": "SurfaceFlinger 图层首帧",
+    "pid_alive": true,
+    "am_start_w": {
+      "total_time_ms": 2470,
+      "wait_time_ms": 2515
+    },
+    "first_frame_marker": null,
+    "peak_mem_mb": 120.9,
+    "draw_calls": null,
+    "triangles": null,
+    "crashes": 0,
+    "anrs": 0,
+    "hangs": 0,
+    "clipping": 0,
+    "event_total": 0,
+    "continuous_minutes": 0.8,
+    "is_emulator": true,
+    "tier": null
+  }
+}

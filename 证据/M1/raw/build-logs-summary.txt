@@ -1,0 +1,158 @@
+# 构建与跨端产物盘点（既有产出，只读转写）
+.build-logs/*.log：66 份
+能读到构建结论行且结论为成功：23 份
+能读到构建结论行但结论非成功：25 份
+读不到构建结论行（编辑器日志 / 中断 / 崩溃）：18 份
+
+== 结论为成功的日志（逐条）==
+  android-build-02.log :: Build Finished, Result: Success.
+  android-build-arm64-t7.log :: Build Finished, Result: Success.
+  android-build-final.log :: Build Finished, Result: Success.
+  android-build-final2.log :: Build Finished, Result: Success.
+  android-build-final3.log :: Build Finished, Result: Success.
+  android-build-final6.log :: Build Finished, Result: Success.
+  android-build-final7.log :: Build Finished, Result: Success.
+  android-build-final8.log :: Build Finished, Result: Success.
+  android-build-final9.log :: Build Finished, Result: Success.
+  arch-dump.log :: Exiting without the bug reporter. Application will terminate with return code 0
+  df-android-perf-01.log :: Build Finished, Result: Success.
+  ebike-asset-chain.log :: Exiting without the bug reporter. Application will terminate with return code 0
+  oh-il-dump-01.log :: Exiting without the bug reporter. Application will terminate with return code 0
+  oh-il-dump-02.log :: Exiting without the bug reporter. Application will terminate with return code 0
+  oh-il-dump-05.log :: Exiting without the bug reporter. Application will terminate with return code 0
+  oh-path-dump-O.log :: Exiting without the bug reporter. Application will terminate with return code 0
+  openharmony-build-11.log :: Build Finished, Result: Success.
+  openharmony-build-12.log :: Build Finished, Result: Success.
+  openharmony-build-13.log :: Build Finished, Result: Success.
+  web-build-05.log :: Build Finished, Result: Success.
+  web-build-06.log :: Build Finished, Result: Success.
+  web-build-07.log :: Build Finished, Result: Success.
+  web-build-09.log :: Build Finished, Result: Success.
+
+== 结论非成功的日志（逐条）==
+  android-build-01.log :: Build Finished, Result: Failure.
+  android-build-arm64-02.log :: Build Finished, Result: Failure.
+  android-build-arm64-t1.log :: Build Finished, Result: Failure.
+  android-build-arm64-t2.log :: Build Finished, Result: Failure.
+  android-build-arm64-t3.log :: Build Finished, Result: Failure.
+  android-build-arm64-t8.log :: Exiting without the bug reporter. Application will terminate with return code 1
+  android-build-final4.log :: Build Finished, Result: Failure.
+  android-build-final5.log :: Exiting without the bug reporter. Application will terminate with return code 1
+  df-import-01.log :: Exiting without the bug reporter. Application will terminate with return code 1Total cache size 254883592
+  oh-il-dump-03.log :: Exiting without the bug reporter. Application will terminate with return code 1
+  oh-il-dump-04.log :: Exiting without the bug reporter. Application will terminate with return code 1
+  openharmony-build-01.log :: Build Finished, Result: Failure.
+  openharmony-build-02.log :: Build Finished, Result: Failure.
+  openharmony-build-03.log :: Build Finished, Result: Failure.
+  openharmony-build-04.log :: Build Finished, Result: Failure.
+  openharmony-build-05.log :: Build Finished, Result: Failure.
+  openharmony-build-06.log :: Build Finished, Result: Failure.
+  openharmony-build-07.log :: Build Finished, Result: Failure.
+  openharmony-build-08.log :: Build Finished, Result: Failure.
+  openharmony-build-09.log :: Build Finished, Result: Failure.
+  openharmony-build-10.log :: Build Finished, Result: Failure.
+  web-build-02.log :: Build Finished, Result: Failure.
+  web-build-03.log :: Build Finished, Result: Failure.
+  web-build-04.log :: Build Finished, Result: Failure.
+  web-build-08.log :: Build Finished, Result: Failure.
+
+== 读不到结论行的日志（文件名）==
+  android-build-arm64-01.log、android-build-arm64-03.log、android-build-arm64-t4.log、android-build-il2cpp-01.log、android-build-multiarch-02.log、android-build-multiarch.log、df-editmode-01.log、df-editmode-02.log、df-editmode-03.log、df-m0-build-01.log、df-segment-build-01.log、df-segment-build-02.log、df-segment-build-03.log、scene-regen-01.log、scene-regen-02.log、web-build-01.log、windows-m0-run-01.log、windows-m0-run-02.log
+
+.build-logs/apk-v1-arm64-x86_64.apk：38809059 字节
+.build-logs/ego-webgl-after.png：173955 字节
+.build-logs/ego-webgl-driving.png：236190 字节
+.build-logs/webgl-after.png：123805 字节
+.build-logs/webgl-driving.png：129322 字节
+
+== 鸿蒙 M0 构建记录（验收/M0/OpenHarmony-20261214/build-summary.txt 关键行）==
+  [BUILD] OpenHarmonySDKRoot 原值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+  [BUILD] OpenHarmonySDKRoot 新值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+  Build Finished, Result: Success.
+  ##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797188714345,"processId":35048,"steps":[{"description":"Preprocess Player","duration":138},{"description":"Prepare For Build","duration":139},{"description":"ProducePlayerScriptAssemblies","duration":2648},{"description":"Verify Build setup","duration":411},{"description":"Prepare assets for target platform","duration":161},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":82},{"description":"Postprocess built player","duration":81609}],"duration":85189}
+  [BUILD] OpenHarmony 结束：result=Succeeded sizeMB=138.65 time=00:01:25.5190587 errors=0 warnings=0
+  [BUILD] OpenHarmonySDKRoot 原值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+  [BUILD] OpenHarmonySDKRoot 新值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+  Build Finished, Result: Success.
+  ##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797189244524,"processId":64280,"steps":[{"description":"Preprocess Player","duration":129},{"description":"Prepare For Build","duration":1701},{"description":"ProducePlayerScriptAssemblies","duration":2221},{"description":"Verify Build setup","duration":435},{"description":"Prepare assets for target platform","duration":92},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":51},{"description":"Postprocess built player","duration":79255}],"duration":83885}
+  [BUILD] OpenHarmony 结束：result=Succeeded sizeMB=138.65 time=00:01:24.2711690 errors=0 warnings=0
+  [BUILD] OpenHarmonySDKRoot 新值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+  Build Finished, Result: Success.
+  [BUILD] OpenHarmony 结束：result=Succeeded sizeMB=138.65 time=00:01:23.3497883 errors=0 warnings=0
+
+== 引擎 WebGL 导出实测（规划/web-export-可行性.md 关键行）==
+  - 工程：`game/`（URP 14.2.0-t1，Linear 色彩空间，六档质量）；本轮在 git worktree `E:\深圳电鸡模拟器\.worktrees\web-export`（分支 `feat/web-export-2026-12`）构建，**主工程未改**
+  - 范围：只做核实与结论，不实现游戏功能、不扩大工程改动范围
+  ## 0. 结论速览（M1 口径）
+  | 问题 | 结论 |
+  | **M1 时间窗内能不能真出可分享链接的版本？** | **能。** 同一份 `game/` 工程、同一套 C# 逻辑，引擎直接出 WebGL 包；实测：构建 **5 分 40 秒**、产物 **6.70 MB**、首屏 **6.70 MB 全量**（本地首帧 **1.26 s**）、**真实浏览器（ego lite）出帧可操控**、控制台 **0 error** |
+  | **要付出什么代价？** | **零新增游戏逻辑。** 工程侧只有 4 个前置项（§2），其中 3 个已经写好在分支里，1 个要项目侧拍板。构建链本身在 M1 里是「按需出包」的常规动作 |
+  | **哪些在 Web 上做不到、要写进验收的「未覆盖」？** | ① 移动端浏览器与 **iOS Safari 未实测**（不得用桌面数据代替）② **SSR / GPU 粒子雨 / SSAO / Motion Blur / Screen Space Shadows / Decal / 体积雾（ProbeVolume）** 在 WebGL 不可用 ③ **NavMesh / AI 模块**在 W
+  | 键盘操控（W 加速 / S 刹车 / A D 转向） | ✅ 已实测（速度 0→25 km/h、里程 0→107 m、电量 100→99.5%、电机主频 0→763 Hz） | §5.2 截图 |
+  | **SSR（屏幕空间反射）** | WebGL 代价与精度都不可接受 | 用方案低/中档口径：**烘焙平面反射贴图 + smoothness 贴图**（Web 档直接按低/中档做） |
+  | **SSAO / Motion Blur / Screen Space Shadows / Decal** | 需要 Compute Shader | Web 档关闭 |
+  | **移动浏览器 / iOS Safari 表现** | 无真机、无设备 | 验收单显式写「未覆盖」，**不得用桌面数据代替** |
+  | **WebGL 1.0 / 老浏览器** | 不支持 | 最低要求 WebGL 2.0 + WebAssembly |
+  | **iOS Safari 音频** | 自动播放策略最严 | 电机声需用户先点一下画面；HUD 给提示 |
+  | 2 | **移除 `com.unity.visualscripting`** | `game/Packages/manifest.json` 删掉该行。WebGL 平台无 `UnityEngine.AIModule`，该包编译失败（`error CS0234`）。工程本来没用它 | ⏳ **待项目侧拍板**（分支已改） |
+  | 3 | **Player Settings 三项** | `stripEngineCode=false`（开即崩）、WebGL 压缩格式 Brotli、`decompressionFallback=true`。**注意 Player Settings 是持久化的**：光删代码不写这行会沿用旧值 | ⏳ **待写入主工程**（分支已改） |
+  | 4 | **`BuildWeb` 构建入口** | `game/Assets/Editor/BuildScript.cs` 新增 `BuildWeb()`（只新增方法，未动任何已有构建逻辑） | ⏳ **待合入主工程与 CI**（分支已写好） |
+  分支现状：`feat/web-export-2026-12`（本地已提交，未推送）。改动清单见 §9.2。
+  | 下载耗时 | 14 s（51.34 MB/s） |
+  | 安装耗时 | **3 分 48 秒**（静默 `/S /D=`；装到受保护目录会弹 UAC，需人工点一次） |
+  | 命令 | `Tuanjie.exe -batchmode -nographics -quit -projectPath E:\sz-ebike-web\game -executeMethod BuildScript.BuildWeb -logFile ...\web-build-09.log`（`E:\sz-ebike-web` 是指向工作树的 ASCII junction，工程路径含中文会出
+  | Unity 报告构建耗时 | **5 分 40.38 秒**（`time=00:05:40.3798624`） |
+  | 墙钟（编辑器启动→退出） | 约 **5 分 52 秒** |
+  | **耗时分解**（`PlayerBuildInfo`） | `ProducePlayerScriptAssemblies` 8.2 s ／ **`Postprocess built player` 330.7 s（97%，= IL2CPP 编译 + wasm 链接 + Brotli 压缩）** ／ 总 339.9 s |
+  | **合计** | **7,029,812 B = 6.70 MB（17 个文件）** |
+  - **首屏下载量 = 6.70 MB（必须全量下完才出第一帧）**：Unity WebGL 是单包加载，`.wasm` 与 `.data` 没有流式首屏。
+  - **首帧时间（本地）**：**1.26 s**（服务端带 `Content-Encoding: br`）／**2.10 s**（不带，Unity 自带解压器兜底）。
+  - 公网折算：50 Mbps ≈ 1.1 s，10 Mbps ≈ 5.4 s，4G ≈ 7–10 s。**正式美术进场后这个数要重算**（当前 6.7 MB 里几乎只有引擎，M1 的贴图与模型还没进包）。
+  | 体积雾 / ProbeVolume | 构建日志：`Shader Hidden/ProbeVolume/VoxelizeScene is not supported: GPU does not support conservative rasterization` | **必须砍 → 改高度雾** |
+  | **烘焙平面反射贴图 + smoothness 贴图**（方案低/中档口径） | **可近似首选**：纯贴图，Web 上零额外 pass |
+  | **SSR 简化版**（方案高档口径） | **必须砍**：WebGL 精度差、代价高、还需额外 pass |
+  > 结论：**M1 的 Web 档 = 反射探针（降分辨率）+ 烘焙平面反射贴图**，与方案的「低/中档」口径一致，**高档 SSR 不进 Web 档**。
+  | 色调映射（ACES / AgX） | **可用** | 方案三档共有 |
+  | 调色 / Color Adjustments / Vignette | **可用** | Volume 组件即可 |
+  | 电机声（离线合成 + AudioSource） | **可用**；⚠️ 浏览器自动播放策略要求用户先交互 → iOS Safari 最严，需 HUD 提示「点击画面启动声音」 |
+  - 浏览器：**本机真实浏览器 ego lite**（`C:\Program Files\Citro Labs\ego lite\Application\ego.exe`，保留登录态，只导航不填表）；另用桌面 Chrome 复核，并跑一遍 headless + SwiftShader 做对照
+  | WebGL 上下文 | `WebGL 2.0 (OpenGL ES 3.0 Chromium)`；日志 `CreateRealGfxDevice: 11` / `Creating WebGL 2.0 context.` |
+  | 控制台 | **0 error**；3 warning：2 条浏览器 `WebGL: INVALID_ENUM`（引擎探测 GPU 能力）+ 1 条 Unity `Manual synchronization of Unity Application.persistentDataPath … is deprecated` |
+  | 服务端配置 | 首帧（加载条到 100%） |
+  | headless Chrome + SwiftShader 软渲染 | 3.4 fps |
+  > **本机无独立显卡**（AMD Ryzen 7 7735U 集显），headless 走纯软件光栅化。**这两个数字只说明「能出帧、能交互」，不能作为 Web 端性能证据，也不能与 Android 真机对比。** 真机级性能证据仍缺（与方案 6.1 R3 同一条风险）。
+  - **结论：不需要 `Cross-Origin-Opener-Policy: same-origin` / `Cross-Origin-Embedder-Policy: require-corp`，不需要 SharedArrayBuffer，普通静态托管即可。**
+  - 只有将来升级到支持 WebAssembly 线程的引擎版本时，才必须加 COOP/COEP 并全站 HTTPS。
+  | `Build/*.unityweb` | **`Content-Encoding: br`**（强制） | 团结的 `.unityweb` 本身就是 Brotli 容器；带这个头由浏览器原生解压，首帧 **2.10 s → 1.26 s**（实测）。不带时 Unity 自带解压器兜底，能跑但慢 |
+  | 全部 | **HTTPS** | iOS Safari 对 WebGL/Service Worker/IndexedDB 的要求；PWA 模板必须 https |
+  | **iOS Safari** | ✅（iOS 15+ Safari 支持 WebGL 2.0） | 无 | ⚠️ **单标签 wasm 内存有系统级硬上限，远低于工程设的 2048 MB**；**音频必须用户手势后才出声**；无 SharedArrayBuffer | ❌ **未实测（无设备）** |
+  > **移动端与 iOS 的限制是依据 Unity 2022.3 / 浏览器已知限制的推演，不是实测。** M1 验收单必须把它们显式写成「未覆盖」，**不得用桌面数据代替**。
+  | **Hub 装的 WebGL 模块是残件** | 高 | 缺 `BuildTools/WebGLTemplates`（→ `Invalid WebGL template path`）、缺 `Managed\` / `Variations\`（→ `Failed to resolve assembly: 'UnityEngine.SharedInternalsModule'`）、缺 `Build
+  | **`stripEngineCode = true` 直接崩** | 高 | 产物能加载到团结 WebGL 加载页，但主线程抛 `RuntimeError: null function`，画面永远停在加载页 | `PlayerSettings.stripEngineCode = false`（**Player Settings 持久化，必须显式写**）。关掉后 wasm 4.11 MB → 5
+  | **`com.unity.visualscripting` 编不过** | 高 | `error CS0234: The type or namespace name 'AI' does not exist in the namespace 'UnityEngine'` | 从 `manifest.json` 移除（工程未使用） |
+  | 批处理改脚本后第一次启动只编译不执行 `-executeMethod` | 中 | 日志 `Requested script compilation because: Assetdatabase observed changes in script compilation related files` 后直接 `Exiting batchmode successfully` | 改完 `Ass
+  3. 模块残件缺 Player 程序集（`Failed to resolve assembly: 'UnityEngine.SharedInternalsModule'` → 一串 `.o failed with output: The system cannot find the path specified`）
+  4. `stripEngineCode` 导致启动 `RuntimeError: null function`
+  5. emscripten `node` 缺失（`emcc: error … [WinError 2]`）
+  | 事项 | 结论 | 证据 |
+  | **Web 构建会不会改工程的 active build target** | **不会。** 日志全程是 `Refreshing native plugins compatible for **Editor**`，没有 `Switching active build target`；Web 玩家脚本是在构建阶段按 WebGL 目标单独编译的（`Recompiling scripts for 
+  | **能不能和 Android 构建共用同一工程目录** | **不能同时开**（编辑器独占 → `Multiple Tuanjie instances cannot open the same project`）；但**不需要为 Web 单独维护一份工程**，切目标不触发全量重导入 | 同上；本轮实测：Android 构建 21:58–22:07 在跑时我等它结束才开始，Hub 重装编辑器 2
+  ## 9. 可直接引用到 M1 方案的结论文字
+  **（a）可行性结论**
+  > 团结引擎 WebGL 导出在 M1 时间窗内**可行且成本可控**：同一份 `game/` 工程、同一套 C# 逻辑直接出 WebGL 包，**不需要写第二套游戏逻辑**。实测（2026-12-13/14）：模块下载 698.3 MiB（官方 CDN 直链，无需登录/授权，MD5 与 Hub 清单一致）、安装后 3.33 GB、安装 3 分 48 秒；一次 Web 构建 **5 分 40 秒*
+  > WebGL 只支持 **WebGL 2.0**、**无 Compute Shader**、**单线程**。据此 Web 档定为：**保留** URP 14 / SRP Batcher / HDR / 主光硬阴影（2048、距离 50、1 级 CSM）/ Bloom / ACES 调色 / 雾 / 高度雾 / 反射探针（可降分辨率）/ 烘焙平面反射贴图 + smoothness 贴图 / 三态时
+  > Web 版**显式不覆盖**：① 移动端浏览器与 **iOS Safari**（无设备实测，**不得用桌面数据代替**）；② 依赖 Compute Shader 的效果（SSAO / 动效 / 屏幕空间阴影 / Decal）与 ProbeVolume 体积雾；③ NavMesh / AI 模块相关能力（WebGL 平台无 `UnityEngine.AIModule`）；④ 真机级性能、发热、后
+  | §5 结论与建议 | §0 结论速览 · §1 能力边界 · §9 可直接引用的结论文字 |
+  | 本报告（分支版） | `.worktrees/web-export/规划/web-export-可行性.md`（分支 `feat/web-export-2026-12`，commit `32bbf8a` + 本次改写） |
+  | 构建产物 | `.worktrees/web-export/game/Build/WebGL/`（6.70 MB，17 个文件） |
+  ## 附录 C：代码改动清单（分支 `feat/web-export-2026-12`，主工程未改）
+  game/Assets/Editor/BuildScript.cs          | 13 +++++++++++++  （新增 BuildWeb 方法，已有构建方法一行未动）
+  工作树：`E:\深圳电鸡模拟器\.worktrees\web-export`，分支 `feat/web-export-2026-12`（本地已提交，**未推送**）。
+  - 未在**移动浏览器、iOS Safari** 上实测（无设备、无 AVD 模拟浏览器）
+  - 未做真机性能对比（本机无独显；15 fps / 3.4 fps 均不可作为性能证据）
+  - 未把改动合进主工程分支（工作树分支未提交推送、未做 PR）
+  - HUD 中文标签在 Web 上不显示（Unity 默认字体无中文字形），属 UI 层问题，不影响「能不能玩」的结论
+
+== 主干是否存在 WebGL 产物 ==
+  game/Build/WebGL/ 存在：False
+  game/Logs/m1-*.json 存在：[]

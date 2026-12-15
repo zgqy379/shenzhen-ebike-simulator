@@ -1,0 +1,1729 @@
+INFO         | Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+DEBUG   | Current emulator version 36.6.11 is the same as the required version 36.6.11.
+INFO         | Deleting C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\bootcompleted.ini done
+INFO         | Found AVD name 'sz_ebike_api37'
+INFO         | Found AVD target architecture: x86_64
+INFO         | argv[0]: 'D:\Androidsdk\emulator\emulator.exe'; program directory: 'D:\Androidsdk\emulator'
+INFO         | Found systemPath D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\
+DEBUG   | autoconfig: -skin 1080x2400
+DEBUG   | autoconfig: -skindir (null)
+INFO         | Changing default hw.initialOrientation to portrait
+
+DEBUG   | init, loading D:\Androidsdk\emulator\lib\advancedFeatures.ini
+INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
+DEBUG   | autoconfig: -kernel D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\kernel-ranchu
+DEBUG   | Target arch = 'x86_64'
+DEBUG   | Auto-detect: Kernel image requires new device naming scheme.
+DEBUG   | Auto-detect: Kernel does not support YAFFS2 partitions.
+DEBUG   | autoconfig: -ramdisk D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\ramdisk.img
+DEBUG   | Using initial system image: D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\system.img
+DEBUG   | Using initial vendor image: D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\vendor.img
+DEBUG   | autoconfig: -data C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\userdata-qemu.img
+DEBUG   | autoconfig: -initdata (null)
+DEBUG   | autoconfig: -cache C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\cache.img
+INFO         | Increasing RAM size to 4096MB
+DEBUG   | VM heap size 256MB is below hardware specified minimum of 576MB,setting it to that value
+DEBUG   | System image is read only
+DEBUG   | autoconfig: -no-snapshot from AVD config.ini
+INFO         | IPv4 server found: 223.5.5.5
+INFO         | Ignore IPv6 address: c08c:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: c08c:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: c08c:f621:9d01:0:c08c:f621:9d01:0
+DEBUG   | IPv6 DNS server found: a092:f621:9d01:0:c08c:f621:9d01:0
+DEBUG   | IPv6 DNS server found: a092:f621:9d01:0:c08c:f621:9d01:0
+DEBUG   | IPv6 DNS server found: a092:f621:9d01:0:c08c:f621:9d01:0
+DEBUG   | IPv6 DNS server found: a092:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 989d:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 989d:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 989d:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: f8a5:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: f8a5:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: f8a5:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 58ae:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 58ae:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 58ae:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 40b4:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 40b4:f621:9d01:0:c08c:f621:9d01:0
+INFO         | Ignore IPv6 address: 40b4:f621:9d01:0:c08c:f621:9d01:0
+DEBUG   | Found 3 DNS servers:
+DEBUG   | 	223.5.5.5
+DEBUG   | 	2409:8057:2000:6::8
+DEBUG   | 	2409:8057:2000:2::8
+INFO         | Guest GLES Driver: Auto (ext controls)
+DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+DEBUG   | setCurrentRenderer: swiftshader swiftshader gles:Swiftshader Indirect vulkan:Swiftshader Indirect
+DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+
+DEBUG   | GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+DEBUG   | Adding to the library search path: D:\Androidsdk\emulator\lib64\gles_swiftshader
+
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+DEBUG   | Checking whether Windows Hypervisor Platform (WHPX) is available.
+DEBUG   | WinHvPlatform.dll found. Looking for WHvGetCapability...
+DEBUG   | WHvGetCapability found. Querying WHPX capabilities...
+DEBUG   | WHPX (10.0.26300) is installed and usable.
+INFO         |      Ok: Hypervisor compatibility to run avd: `sz_ebike_api37` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `sz_ebike_api37` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `sz_ebike_api37` are met
+DEBUG   | Starting hostapd main loop.
+DEBUG   | found magic skin width=1080 height=2400 bpp=32
+
+DEBUG   | CPU Acceleration: working
+DEBUG   | CPU Acceleration status: WHPX(10.0.26300) is installed and usable.
+DEBUG   | handleCpuAcceleration: feature check for hvf
+DEBUG   | Uwb feature is enabled
+DEBUG   | Bluetooth requested by guest
+DEBUG   | started modem simulator host server at port: 52984
+DEBUG   |  no root specified: 
+DEBUG   | Path:D:\Androidsdk\platform-tools\adb.exe protocol version: 41
+DEBUG   | Found: 1 adb executables
+DEBUG   | Adb: D:\Androidsdk\platform-tools\adb.exe
+DEBUG   | Path:D:\Androidsdk\platform-tools\adb.exe protocol version: 41
+DEBUG   | emulator_window_framebuffer_create: 1080x2400
+
+INFO         | Storing crashdata in: C:\Users\dqy\AppData\Local\Temp\\AndroidEmulator\emu-crash-36.6.11.db, detection is enabled for process: 66208
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | GPU #1
+  Make: 1002
+  Model: AMD Radeon(TM) Graphics
+  Device ID: 1681
+
+DEBUG   | gfxstreamFeature:GlPipeChecksum = 1
+DEBUG   | gfxstreamFeature:Vulkan = 1
+DEBUG   | gfxstreamFeature:HasSharedSlotsHostMemoryAllocator = 1
+DEBUG   | gfxstreamFeature:VulkanSnapshots = 0
+DEBUG   | gfxstreamFeature:NoDelayCloseColorBuffer = 0
+DEBUG   | gfxstreamFeature:VirtioGpuNativeSync = 0
+DEBUG   | gfxstreamFeature:VulkanShaderFloat16Int8 = 1
+DEBUG   | gfxstreamFeature:NativeTextureDecompression = 0
+DEBUG   | gfxstreamFeature:VulkanNativeSwapchain = 0
+DEBUG   | gfxstreamFeature:VirtioGpuFenceContexts = 0
+DEBUG   | gfxstreamFeature:AsyncComposeSupport = 0
+DEBUG   | gfxstreamFeature:ExternalBlob = 0
+DEBUG   | gfxstreamFeature:SystemBlob = 0
+DEBUG   | gfxstreamFeature:GrallocSync = 0
+DEBUG   | gfxstreamFeature:GlAsyncSwap = 1
+DEBUG   | gfxstreamFeature:GlDma = 1
+DEBUG   | gfxstreamFeature:GlDma2 = 0
+DEBUG   | gfxstreamFeature:GlDirectMem = 1
+DEBUG   | gfxstreamFeature:GlesDynamicVersion = 1
+DEBUG   | gfxstreamFeature:RefCountPipe = 1
+DEBUG   | gfxstreamFeature:HostComposition = 1
+DEBUG   | gfxstreamFeature:VulkanNullOptionalStrings = 1
+DEBUG   | gfxstreamFeature:Yuv420888ToNv21 = 0
+DEBUG   | gfxstreamFeature:YuvCache = 1
+DEBUG   | gfxstreamFeature:VulkanIgnoredHandles = 1
+DEBUG   | gfxstreamFeature:VirtioGpuNext = 0
+DEBUG   | gfxstreamFeature:VulkanQueueSubmitWithCommands = 1
+DEBUG   | gfxstreamFeature:VulkanBatchedDescriptorSetUpdate = 0
+DEBUG   | gfxstreamFeature:Minigbm = 0
+DEBUG   | gfxstreamFeature:HwcMultiConfigs = 1
+DEBUG   | gfxstreamFeature:VulkanAllocateDeviceMemoryOnly = 0
+DEBUG   | gfxstreamFeature:VulkanAllocateHostMemory = 0
+DEBUG   | gfxstreamFeature:GuestVulkanOnly = 0
+DEBUG   | gfxstreamFeature:BypassVulkanDeviceFeatureOverrides = 0
+DEBUG   | gfxstreamFeature:VulkanDebugUtils = 0
+DEBUG   | gfxstreamFeature:VulkanCommandBufferCheckpoints = 0
+DEBUG   | gfxstreamFeature:VulkanVirtualQueue = 1
+DEBUG   | gfxstreamFeature:VulkanRobustness = 0
+DEBUG   | gfxstreamFeature:VulkanProtectedMemoryEmulation = 0
+INFO         | Vulkan 1.4 is not supported for the guest and won't be enabled
+DEBUG   | RenderWindow: CMD_INITIALIZE w=1080 h=2400
+DEBUG   | FrameBuffer::initialize()
+DEBUG   | Creating Framebuffer: 1080x2400, useSubWindow=1
+DEBUG   | create display 0
+DEBUG   | setDisplayPose 0 x 0 y 0 w 1080 h 2400 dpi 0
+INFO         | Disabling implicit Vulkan layers to avoid compatibility issues. Set VK_LOADER_LAYERS_DISABLE manually to disable this behavior.
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | Setting ICD filenames for the loader = D:\Androidsdk\emulator\lib64\vulkan\vk_swiftshader_icd.json
+VERBOSE | Enabling error messages from vulkan loader
+INFO         | SharedLibrary::open for [D:\Androidsdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll]
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: Implicit layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: Implicit layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: Implicit layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: Implicit layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: Implicit layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: windows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.
+[Vulkan Loader] WARNING | LAYER: Layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamOverlayVulkanLayer64.json
+[Vulkan Loader] ERROR:          loader_get_json: Failed to open JSON file D:\Program Files (x86)\Steam\SteamFossilizeVulkanLayer64.json
+[Vulkan Loader] WARNING | LAYER: Implicit layer "VK_LAYER_AMD_switchable_graphics" forced disabled because name matches filter of env var 'VK_LOADER_LAYERS_DISABLE'.
+VERBOSE | SharedLibrary::open for [D:\Androidsdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [D:\Androidsdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll] (win32): call LoadLibrary
+VERBOSE | Failed to load [D:\Androidsdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll]. Error string: []
+DEBUG   | Library cannot be added: D:\Androidsdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll
+INFO         | SharedLibrary::open for [D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll]
+VERBOSE | SharedLibrary::open for [D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll] (win32): call LoadLibrary
+VERBOSE | SharedLibrary::open succeeded for [D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll]. File name: [D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll]
+INFO         | Added library: D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll
+DEBUG   | Global loader has instance version = 1.4.344
+DEBUG   | global loader has vkEnumerateInstanceVersion returning >= 1.1.
+DEBUG   | Creating an instance, asking for version 1.1.0 ...
+DEBUG   | Found 1 Vulkan physical device(s).
+DEBUG   | Considering Vulkan physical device 0 : SwiftShader Device (LLVM 10.0.0)
+DEBUG   | VK_KHR_external_memory_win32 not found, bailing.
+DEBUG   | Graphics queue family index: 0
+DEBUG   | Compute queue family index: 0
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8G8B8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8G8B8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R5G6B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A1R5G5B5_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16G16B16A16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16G16B16_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B8G8R8A8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_B4G4R4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R4G4B4A4_UNORM_PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R8_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_R16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UINT_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2R10G10B10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_A2B10G10R10_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_ASTC_4x4_UNORM_BLOCK VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8R8_2PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8R8_2PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_LINEAR VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Supported: VK_FORMAT_D16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D16_UNORM VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Not Supported: VK_FORMAT_X8_D24_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_X8_D24_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_X8_D24_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_X8_D24_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_X8_D24_UNORM_PACK32 VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Not Supported: VK_FORMAT_D24_UNORM_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_D24_UNORM_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+DEBUG   | Not Supported: VK_FORMAT_D24_UNORM_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT
+DEBUG   | Not Supported: VK_FORMAT_D24_UNORM_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+DEBUG   | Not Supported: VK_FORMAT_D24_UNORM_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_SAMPLED_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_SRC_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+DEBUG   | Supported: VK_FORMAT_D32_SFLOAT_S8_UINT VK_IMAGE_TYPE_2D VK_IMAGE_TILING_OPTIMAL VK_IMAGE_USAGE_TRANSFER_DST_BIT, supportsExternalMemory? 0, requiresDedicated? 0
+INFO         | Selecting Vulkan device: SwiftShader Device (LLVM 10.0.0), Version: 1.2.0
+INFO         | Using Vulkan externalMemoryMode: HostAllocation for VkEmulation
+DEBUG   | VkEmulation deviceInfo:
+DEBUG   |     hasGraphicsQueueFamily = true
+DEBUG   |     hasComputeQueueFamily = true
+DEBUG   |     externalMemoryMode = HostAllocation
+DEBUG   |     supportsExternalMemoryImport = true
+DEBUG   |     supportsExternalMemoryExport = true
+DEBUG   |     supportsDmaBuf = false
+DEBUG   |     supportsDriverProperties = true
+DEBUG   |     supportsExternalMemoryHostProps = true
+DEBUG   |     hasSamplerYcbcrConversionExtension = true
+DEBUG   |     supportsSamplerYcbcrConversion = true
+DEBUG   |     glInteropSupported = false
+DEBUG   |     hasNvidiaDeviceDiagnosticCheckpointsExtension = false
+DEBUG   |     supportsNvidiaDeviceDiagnosticCheckpoints = false
+DEBUG   |     supportsPrivateData = false
+DEBUG   | Vulkan logical device created and extension functions obtained.
+DEBUG   | Vulkan device queue obtained.
+VERBOSE | create: selected memory type index = 0, propertyFlags = 15, heapIndex = 0
+VERBOSE | Creating YCbCr sampler for VK_FORMAT_G8_B8R8_2PLANE_420_UNORM
+VERBOSE | Creating YCbCr sampler for VK_FORMAT_G8_B8R8_2PLANE_420_UNORM
+VERBOSE | Creating YCbCr sampler for VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM
+VERBOSE | Creating YCbCr sampler for VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM
+VERBOSE | Vulkan global emulation state successfully initialized.
+VERBOSE | SharedLibrary::open for [libGLESv2.dll]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libGLESv2.dll] (win32): call LoadLibrary
+VERBOSE | SharedLibrary::open succeeded for [libGLESv2.dll]. File name: [D:\Androidsdk\emulator\lib64\gles_swiftshader\libGLESv2.dll]
+VERBOSE | SharedLibrary::open for [libEGL.dll]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libEGL.dll] (win32): call LoadLibrary
+VERBOSE | SharedLibrary::open succeeded for [libEGL.dll]. File name: [D:\Androidsdk\emulator\lib64\gles_swiftshader\libEGL.dll]
+VERBOSE | EglOsEglDisplay: client exts: [EGL_KHR_create_context EGL_KHR_get_all_proc_addresses EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_fence_sync EGL_KHR_image_base EGL_ANDROID_framebuffer_target EGL_ANDROID_recordable]
+DEBUG   | call eglInitialize
+VERBOSE | queryConfigs: num configs: 75
+VERBOSE | glGetTexLevelParameteriv not found
+VERBOSE | glGetTexLevelParameterfv not found
+VERBOSE | glPushAttrib not found
+VERBOSE | glPushClientAttrib not found
+VERBOSE | glPopAttrib not found
+VERBOSE | glPopClientAttrib not found
+VERBOSE | glAlphaFunc not found
+VERBOSE | glBegin not found
+VERBOSE | glClientActiveTexture not found
+VERBOSE | glClipPlane not found
+VERBOSE | glColor4d not found
+VERBOSE | glColor4f not found
+VERBOSE | glColor4fv not found
+VERBOSE | glColor4ub not found
+VERBOSE | glColor4ubv not found
+VERBOSE | glColorPointer not found
+VERBOSE | glDisableClientState not found
+VERBOSE | glEnableClientState not found
+VERBOSE | glEnd not found
+VERBOSE | glFogf not found
+VERBOSE | glFogfv not found
+VERBOSE | glGetClipPlane not found
+VERBOSE | glGetDoublev not found
+VERBOSE | glGetLightfv not found
+VERBOSE | glGetMaterialfv not found
+VERBOSE | glGetPointerv not found
+VERBOSE | glGetTexEnvfv not found
+VERBOSE | glGetTexEnviv not found
+VERBOSE | glLightf not found
+VERBOSE | glLightfv not found
+VERBOSE | glLightModelf not found
+VERBOSE | glLightModelfv not found
+VERBOSE | glLoadIdentity not found
+VERBOSE | glLoadMatrixf not found
+VERBOSE | glLogicOp not found
+VERBOSE | glMaterialf not found
+VERBOSE | glMaterialfv not found
+VERBOSE | glMultiTexCoord2fv not found
+VERBOSE | glMultiTexCoord2sv not found
+VERBOSE | glMultiTexCoord3fv not found
+VERBOSE | glMultiTexCoord3sv not found
+VERBOSE | glMultiTexCoord4f not found
+VERBOSE | glMultiTexCoord4fv not found
+VERBOSE | glMultiTexCoord4sv not found
+VERBOSE | glMultMatrixf not found
+VERBOSE | glNormal3f not found
+VERBOSE | glNormal3fv not found
+VERBOSE | glNormal3sv not found
+VERBOSE | glOrtho not found
+VERBOSE | glPointParameterf not found
+VERBOSE | glPointParameterfv not found
+VERBOSE | glPointSize not found
+VERBOSE | glRotatef not found
+VERBOSE | glScalef not found
+VERBOSE | glTexEnvf not found
+VERBOSE | glTexEnvfv not found
+VERBOSE | glMatrixMode not found
+VERBOSE | glNormalPointer not found
+VERBOSE | glPopMatrix not found
+VERBOSE | glPushMatrix not found
+VERBOSE | glShadeModel not found
+VERBOSE | glTexCoordPointer not found
+VERBOSE | glTexEnvi not found
+VERBOSE | glTexEnviv not found
+VERBOSE | glTranslatef not found
+VERBOSE | glVertexPointer not found
+VERBOSE | glClipPlanef not found
+VERBOSE | glFrustumf not found
+VERBOSE | glGetClipPlanef not found
+VERBOSE | glOrthof not found
+VERBOSE | glAlphaFuncx not found
+VERBOSE | glClearColorx not found
+VERBOSE | glClearDepthx not found
+VERBOSE | glColor4x not found
+VERBOSE | glDepthRangex not found
+VERBOSE | glFogx not found
+VERBOSE | glFogxv not found
+VERBOSE | glFrustumx not found
+VERBOSE | glClipPlanex not found
+VERBOSE | glGetFixedv not found
+VERBOSE | glGetLightxv not found
+VERBOSE | glGetMaterialxv not found
+VERBOSE | glGetTexEnvxv not found
+VERBOSE | glGetTexParameterxv not found
+VERBOSE | glLightModelx not found
+VERBOSE | glLightModelxv not found
+VERBOSE | glLightx not found
+VERBOSE | glLightxv not found
+VERBOSE | glLineWidthx not found
+VERBOSE | glLoadMatrixx not found
+VERBOSE | glMaterialx not found
+VERBOSE | glMaterialxv not found
+VERBOSE | glMultMatrixx not found
+VERBOSE | glMultiTexCoord4x not found
+VERBOSE | glNormal3x not found
+VERBOSE | glOrthox not found
+VERBOSE | glPointParameterx not found
+VERBOSE | glPointParameterxv not found
+VERBOSE | glPointSizex not found
+VERBOSE | glPolygonOffsetx not found
+VERBOSE | glRotatex not found
+VERBOSE | glSampleCoveragex not found
+VERBOSE | glScalex not found
+VERBOSE | glTexEnvx not found
+VERBOSE | glTexEnvxv not found
+VERBOSE | glTexParameterx not found
+VERBOSE | glTexParameterxv not found
+VERBOSE | glTranslatex not found
+VERBOSE | glGetClipPlanex not found
+DEBUG   | Create: Maximum Vulkan API version will be limited
+DEBUG   | vk icd software rendering, disable interop
+DEBUG   | glvk interop final: 0
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+DEBUG   | ColorBuffer 4294967295, 64x64, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16400, type: 0, props: 15 / 1]
+DEBUG   | Representative ColorBuffer memory type using host memory type index 0 and guest memory type index :0
+DEBUG   | Performing composition using CompositorGl.
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+DEBUG   | Renderer initialized successfully
+INFO         | Setting vsync to 60 hz
+DEBUG   | CMD_SET_VSYNC_HZ
+DEBUG   | Exited a loader RenderThread @0000019D2DB7BE50
+INFO         | Sending adb public key [QAAAAPcBoH458Lj1ZLDhh+0J1j0AESmnOJ0c9eV/du20DATKE71/wJBvO4QCa4rjOobDisOnhkewhJ3KSbe7bPLRTrWlaKOmqzlBNy2bQSUjb1jC7SxftsRtqr6HQznmaobKZ+050yDkQ7NIOI1+CTCHSEubAeqh6yR+Cwb9K6OfuSHxhaOR1oJmF5pDaVDXi9lOn/6iozqnR6WksUFPg8RpITwjTVR7HUES1pmWh7oLM97g7MLNMS9qbY5zgmYR9K961RCKVO8ge/htaAJvFoNbA1u2ZCwvSTfFGEGq+l669hN1dijXwTDhpSk7FMGBBGspi8C9DsBiwNF8/RNe7gQPJCZxjiqPpvGieENUKKnl1C715qNHVBIb3e0n8x2i6Jvi6F75chbkEXFunovMLjqlto4zoQzFUVg/4pSVMRkRJqTid2gLlkVp7SleuaDXVpYKbZh+hNi5Uzx3kxIv/rWbHGdApXTjOgRreYTtqhht9wahD/dFxA8DtX9kUckHqt3M1Q++EG4+RaqLSFeHgKB4x2S415vQ8DUq51jA47ItnT0Y57H/5oqdBRkt8QI5u8R/EXdWh3DJYbsBLprU8gyULo93JJpshJA16e4ok+yq+RA+L9lr6ezLsSu/wrh/yEcZV3oMiODN8OBPLWRJx7h0R99jo2feO2Dm0l/VKZFjeB15jSTJMgEAAQA= @unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAPcBoH458Lj1ZLDhh+0J1j0AESmnOJ0c9eV/du20DATKE71/wJBvO4QCa4rjOobDisOnhkewhJ3KSbe7bPLRTrWlaKOmqzlBNy2bQSUjb1jC7SxftsRtqr6HQznmaobKZ+050yDkQ7NIOI1+CTCHSEubAeqh6yR+Cwb9K6OfuSHxhaOR1oJmF5pDaVDXi9lOn/6iozqnR6WksUFPg8RpITwjTVR7HUES1pmWh7oLM97g7MLNMS9qbY5zgmYR9K961RCKVO8ge/htaAJvFoNbA1u2ZCwvSTfFGEGq+l669hN1dijXwTDhpSk7FMGBBGspi8C9DsBiwNF8/RNe7gQPJCZxjiqPpvGieENUKKnl1C715qNHVBIb3e0n8x2i6Jvi6F75chbkEXFunovMLjqlto4zoQzFUVg/4pSVMRkRJqTid2gLlkVp7SleuaDXVpYKbZh+hNi5Uzx3kxIv/rWbHGdApXTjOgRreYTtqhht9wahD/dFxA8DtX9kUckHqt3M1Q++EG4+RaqLSFeHgKB4x2S415vQ8DUq51jA47ItnT0Y57H/5oqdBRkt8QI5u8R/EXdWh3DJYbsBLprU8gyULo93JJpshJA16e4ok+yq+RA+L9lr6ezLsSu/wrh/yEcZV3oMiODN8OBPLWRJx7h0R99jo2feO2Dm0l/VKZFjeB15jSTJMgEAAQA= @unknown
+INFO         |   androidboot.qemu.avd_name=sz_ebike_api37
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR36X6X11X0
+INFO         |   androidboot.vbmeta.digest=bc972d2f10942355462f08414653ebda00fbdeaa3236e99f7f25fc66a7c76eb1
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+INFO         | Android bootconfig:
+INFO         |   androidboot.boot_devices="pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0"
+INFO         |   androidboot.dalvik.vm.heapsize="576m"
+INFO         |   androidboot.debug.hwui.renderer="skiagl"
+INFO         |   androidboot.debug.sf.nobootanimation="1"
+INFO         |   androidboot.hardware="ranchu"
+INFO         |   androidboot.hardware.gltransport="pipe"
+INFO         |   androidboot.hardware.vulkan="ranchu"
+INFO         |   androidboot.logcat="*:V"
+INFO         |   androidboot.opengles.version="196608"
+INFO         |   androidboot.qemu="1"
+INFO         |   androidboot.qemu.adb.pubkey="QAAAAPcBoH458Lj1ZLDhh+0J1j0AESmnOJ0c9eV/du20DATKE71/wJBvO4QCa4rjOobDisOnhkewhJ3KSbe7bPLRTrWlaKOmqzlBNy2bQSUjb1jC7SxftsRtqr6HQznmaobKZ+050yDkQ7NIOI1+CTCHSEubAeqh6yR+Cwb9K6OfuSHxhaOR1oJmF5pDaVDXi9lOn/6iozqnR6WksUFPg8RpITwjTVR7HUES1pmWh7oLM97g7MLNMS9qbY5zgmYR9K961RCKVO8ge/htaAJvFoNbA1u2ZCwvSTfFGEGq+l669hN1dijXwTDhpSk7FMGBBGspi8C9DsBiwNF8/RNe7gQPJCZxjiqPpvGieENUKKnl1C715qNHVBIb3e0n8x2i6Jvi6F75chbkEXFunovMLjqlto4zoQzFUVg/4pSVMRkRJqTid2gLlkVp7SleuaDXVpYKbZh+hNi5Uzx3kxIv/rWbHGdApXTjOgRreYTtqhht9wahD/dFxA8DtX9kUckHqt3M1Q++EG4+RaqLSFeHgKB4x2S415vQ8DUq51jA47ItnT0Y57H/5oqdBRkt8QI5u8R/EXdWh3DJYbsBLprU8gyULo93JJpshJA16e4ok+yq+RA+L9lr6ezLsSu/wrh/yEcZV3oMiODN8OBPLWRJx7h0R99jo2feO2Dm0l/VKZFjeB15jSTJMgEAAQA= @unknown"
+INFO         |   androidboot.qemu.avd_name="sz_ebike_api37"
+INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+INFO         |   androidboot.qemu.camera_protocol_ver="1"
+INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+INFO         |   androidboot.qemu.gltransport.name="pipe"
+INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+INFO         |   androidboot.qemu.skin="1080x2400"
+INFO         |   androidboot.qemu.virtiowifi="1"
+INFO         |   androidboot.qemu.vsync="60"
+INFO         |   androidboot.serialno="EMULATOR36X6X11X0"
+INFO         |   androidboot.vbmeta.digest="bc972d2f10942355462f08414653ebda00fbdeaa3236e99f7f25fc66a7c76eb1"
+INFO         |   androidboot.vbmeta.hash_alg="sha256"
+INFO         |   androidboot.vbmeta.size="6720"
+INFO         |   androidboot.veritymode="enforcing"
+DEBUG   | Found 3 DNS servers:
+DEBUG   | 	223.5.5.5
+DEBUG   | 	2409:8057:2000:6::8
+DEBUG   | 	2409:8057:2000:2::8
+INFO         | Content of hardware configuration file:
+INFO         | 	hw.cpu.arch = x86_64
+INFO         | 	hw.cpu.ncore = 4
+INFO         | 	hw.ramSize = 4096
+INFO         | 	hw.screen = multi-touch
+INFO         | 	hw.mainKeys = true
+INFO         | 	hw.touchpad0 = false
+INFO         | 	hw.touchpad0.width = 600
+INFO         | 	hw.touchpad0.height = 400
+INFO         | 	hw.trackBall = true
+INFO         | 	hw.keyboard = true
+INFO         | 	hw.keyboard.lid = false
+INFO         | 	hw.keyboard.charmap = qwerty2
+INFO         | 	hw.dPad = true
+INFO         | 	hw.rotaryInput = false
+INFO         | 	hw.gsmModem = true
+INFO         | 	hw.gps = true
+INFO         | 	hw.battery = true
+INFO         | 	hw.accelerometer = true
+INFO         | 	hw.accelerometer_uncalibrated = true
+INFO         | 	hw.gyroscope = true
+INFO         | 	hw.audioInput = true
+INFO         | 	hw.audioOutput = true
+INFO         | 	hw.sdCard = true
+INFO         | 	disk.cachePartition = true
+INFO         | 	disk.cachePartition.path = C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\cache.img
+INFO         | 	disk.cachePartition.size = 66m
+INFO         | 	test.quitAfterBootTimeOut = -1
+INFO         | 	test.delayAdbTillBootComplete = 0
+INFO         | 	test.monitorAdb = 0
+INFO         | 	hw.lcd.width = 1080
+INFO         | 	hw.lcd.height = 2400
+INFO         | 	hw.lcd.depth = 32
+INFO         | 	hw.lcd.circular = false
+INFO         | 	hw.lcd.density = 420
+INFO         | 	hw.lcd.transparent = false
+INFO         | 	hw.lcd.backlight = true
+INFO         | 	hw.lcd.vsync = 60
+INFO         | 	hw.gltransport = pipe
+INFO         | 	hw.gltransport.asg.writeBufferSize = 1048576
+INFO         | 	hw.gltransport.asg.writeStepSize = 4096
+INFO         | 	hw.gltransport.asg.dataRingSize = 32768
+INFO         | 	hw.gltransport.drawFlushInterval = 800
+INFO         | 	hw.displayRegion.0.1.xOffset = -1
+INFO         | 	hw.displayRegion.0.1.yOffset = -1
+INFO         | 	hw.displayRegion.0.1.width = 0
+INFO         | 	hw.displayRegion.0.1.height = 0
+INFO         | 	hw.displayRegion.0.2.xOffset = -1
+INFO         | 	hw.displayRegion.0.2.yOffset = -1
+INFO         | 	hw.displayRegion.0.2.width = 0
+INFO         | 	hw.displayRegion.0.2.height = 0
+INFO         | 	hw.displayRegion.0.3.xOffset = -1
+INFO         | 	hw.displayRegion.0.3.yOffset = -1
+INFO         | 	hw.displayRegion.0.3.width = 0
+INFO         | 	hw.displayRegion.0.3.height = 0
+INFO         | 	hw.display1.width = 0
+INFO         | 	hw.display1.height = 0
+INFO         | 	hw.display1.density = 0
+INFO         | 	hw.display1.xOffset = -1
+INFO         | 	hw.display1.yOffset = -1
+INFO         | 	hw.display1.flag = 0
+INFO         | 	hw.display2.width = 0
+INFO         | 	hw.display2.height = 0
+INFO         | 	hw.display2.density = 0
+INFO         | 	hw.display2.xOffset = -1
+INFO         | 	hw.display2.yOffset = -1
+INFO         | 	hw.display2.flag = 0
+INFO         | 	hw.display3.width = 0
+INFO         | 	hw.display3.height = 0
+INFO         | 	hw.display3.density = 0
+INFO         | 	hw.display3.xOffset = -1
+INFO         | 	hw.display3.yOffset = -1
+INFO         | 	hw.display3.flag = 0
+INFO         | 	hw.multi_display_window = false
+INFO         | 	hw.hotplug_multi_display = false
+INFO         | 	hw.gpu.enabled = true
+INFO         | 	hw.gpu.mode = swiftshader
+INFO         | 	hw.initialOrientation = portrait
+INFO         | 	hw.camera.back = emulated
+INFO         | 	hw.camera.back.orientation = 90
+INFO         | 	hw.camera.front = emulated
+INFO         | 	hw.camera.front.orientation = 90
+INFO         | 	vm.heapSize = 576
+INFO         | 	hw.sensors.light = true
+INFO         | 	hw.sensors.pressure = true
+INFO         | 	hw.sensors.humidity = true
+INFO         | 	hw.sensors.proximity = true
+INFO         | 	hw.sensors.magnetic_field = true
+INFO         | 	hw.sensors.magnetic_field_uncalibrated = true
+INFO         | 	hw.sensors.gyroscope_uncalibrated = true
+INFO         | 	hw.sensors.orientation = true
+INFO         | 	hw.sensors.temperature = true
+INFO         | 	hw.sensors.rgbclight = false
+INFO         | 	hw.sensor.hinge = false
+INFO         | 	hw.sensor.hinge.count = 0
+INFO         | 	hw.sensor.hinge.type = 0
+INFO         | 	hw.sensor.hinge.sub_type = 0
+INFO         | 	hw.sensor.hinge.resizable.config = 1
+INFO         | 	hw.sensor.hinge.fold_to_displayRegion.0.1_at_posture = 1
+INFO         | 	hw.sensor.roll = false
+INFO         | 	hw.sensor.roll.count = 0
+INFO         | 	hw.sensor.roll.resize_to_displayRegion.0.1_at_posture = 6
+INFO         | 	hw.sensor.roll.resize_to_displayRegion.0.2_at_posture = 6
+INFO         | 	hw.sensor.roll.resize_to_displayRegion.0.3_at_posture = 6
+INFO         | 	hw.sensors.heart_rate = false
+INFO         | 	hw.sensors.wrist_tilt = false
+INFO         | 	hw.sensors.heading = false
+INFO         | 	hw.useext4 = true
+INFO         | 	hw.device.name = pixel_6
+INFO         | 	kernel.path = D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\kernel-ranchu
+INFO         | 	kernel.newDeviceNaming = yes
+INFO         | 	kernel.supportsYaffs2 = no
+INFO         | 	disk.ramdisk.path = D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\ramdisk.img
+INFO         | 	disk.systemPartition.initPath = D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\system.img
+INFO         | 	disk.systemPartition.size = 2844m
+INFO         | 	disk.vendorPartition.initPath = D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\vendor.img
+INFO         | 	disk.vendorPartition.size = 800m
+INFO         | 	disk.dataPartition.path = C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\userdata-qemu.img
+INFO         | 	disk.dataPartition.size = 8g
+INFO         | 	disk.encryptionKeyPartition.path = C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\encryptionkey.img
+INFO         | 	PlayStore.enabled = false
+INFO         | 	avd.name = sz_ebike_api37
+INFO         | 	avd.id = sz_ebike_api37
+INFO         | 	fastboot.forceColdBoot = true
+INFO         | 	userdata.useQcow2 = true
+INFO         | 	firstboot.bootFromDownloadableSnapshot = true
+INFO         | 	firstboot.bootFromLocalSnapshot = true
+INFO         | 	firstboot.saveToLocalSnapshot = true
+INFO         | 	android.sdk.root = D:\Androidsdk
+INFO         | 	android.avd.home = C:\Users\dqy\.android\avd
+INFO         | 	environment.width = 0
+INFO         | 	environment.height = 0
+INFO         | .
+INFO         | QEMU options list:
+INFO         | 	 argv[00] = "D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe"
+INFO         | 	 argv[01] = "-dns-server"
+INFO         | 	 argv[02] = "223.5.5.5,2409:8057:2000:6::8,2409:8057:2000:2::8"
+INFO         | 	 argv[03] = "-no-audio"
+INFO         | 	 argv[04] = "-mem-path"
+INFO         | 	 argv[05] = "C:\Users\dqy\.android\avd\sz_ebike_api37.avd\snapshots\default_boot\ram.img"
+INFO         | 	 argv[06] = "-serial"
+INFO         | 	 argv[07] = "null"
+INFO         | 	 argv[08] = "-device"
+INFO         | 	 argv[09] = "goldfish_pstore,addr=0xff018000,size=0x10000,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\data\misc\pstore\pstore.bin"
+INFO         | 	 argv[10] = "-cpu"
+INFO         | 	 argv[11] = "android64"
+INFO         | 	 argv[12] = "-enable-whpx"
+INFO         | 	 argv[13] = "-smp"
+INFO         | 	 argv[14] = "cores=4"
+INFO         | 	 argv[15] = "-m"
+INFO         | 	 argv[16] = "4096"
+INFO         | 	 argv[17] = "-lcd-density"
+INFO         | 	 argv[18] = "420"
+INFO         | 	 argv[19] = "-nodefaults"
+INFO         | 	 argv[20] = "-kernel"
+INFO         | 	 argv[21] = "D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\kernel-ranchu"
+INFO         | 	 argv[22] = "-initrd"
+INFO         | 	 argv[23] = "C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\initrd"
+INFO         | 	 argv[24] = "-drive"
+INFO         | 	 argv[25] = "if=none,index=0,id=system,if=none,file=D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\system.img,read-only"
+INFO         | 	 argv[26] = "-device"
+INFO         | 	 argv[27] = "virtio-blk-pci,drive=system,modern-pio-notify"
+INFO         | 	 argv[28] = "-drive"
+INFO         | 	 argv[29] = "if=none,index=1,id=cache,if=none,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\cache.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576"
+INFO         | 	 argv[30] = "-device"
+INFO         | 	 argv[31] = "virtio-blk-pci,drive=cache,modern-pio-notify"
+INFO         | 	 argv[32] = "-drive"
+INFO         | 	 argv[33] = "if=none,index=2,id=userdata,if=none,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\userdata-qemu.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576"
+INFO         | 	 argv[34] = "-device"
+INFO         | 	 argv[35] = "virtio-blk-pci,drive=userdata,modern-pio-notify"
+INFO         | 	 argv[36] = "-drive"
+INFO         | 	 argv[37] = "if=none,index=3,id=encrypt,if=none,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\encryptionkey.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576"
+INFO         | 	 argv[38] = "-device"
+INFO         | 	 argv[39] = "virtio-blk-pci,drive=encrypt,modern-pio-notify"
+INFO         | 	 argv[40] = "-drive"
+INFO         | 	 argv[41] = "if=none,index=4,id=vendor,if=none,file=D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\vendor.img,read-only"
+INFO         | 	 argv[42] = "-device"
+INFO         | 	 argv[43] = "virtio-blk-pci,drive=vendor,modern-pio-notify"
+INFO         | 	 argv[44] = "-netdev"
+INFO         | 	 argv[45] = "user,id=mynet"
+INFO         | 	 argv[46] = "-device"
+INFO         | 	 argv[47] = "virtio-net-pci,netdev=mynet"
+INFO         | 	 argv[48] = "-chardev"
+INFO         | 	 argv[49] = "null,id=forhvc0"
+INFO         | 	 argv[50] = "-chardev"
+INFO         | 	 argv[51] = "null,id=forhvc1"
+INFO         | 	 argv[52] = "-device"
+INFO         | 	 argv[53] = "virtio-serial-pci,ioeventfd=off"
+INFO         | 	 argv[54] = "-device"
+INFO         | 	 argv[55] = "virtconsole,chardev=forhvc0"
+INFO         | 	 argv[56] = "-device"
+INFO         | 	 argv[57] = "virtconsole,chardev=forhvc1"
+INFO         | 	 argv[58] = "-chardev"
+INFO         | 	 argv[59] = "netsim,id=uwb"
+INFO         | 	 argv[60] = "-device"
+INFO         | 	 argv[61] = "virtconsole,chardev=uwb,name=uwb"
+INFO         | 	 argv[62] = "-chardev"
+INFO         | 	 argv[63] = "netsim,id=bluetooth"
+INFO         | 	 argv[64] = "-device"
+INFO         | 	 argv[65] = "virtserialport,chardev=bluetooth,name=bluetooth"
+INFO         | 	 argv[66] = "-device"
+INFO         | 	 argv[67] = "virtio-serial,ioeventfd=off"
+INFO         | 	 argv[68] = "-chardev"
+INFO         | 	 argv[69] = "socket,port=52981,host=::1,nowait,nodelay,reconnect=10,ipv6,id=modem"
+INFO         | 	 argv[70] = "-device"
+INFO         | 	 argv[71] = "virtserialport,chardev=modem,name=modem"
+INFO         | 	 argv[72] = "-device"
+INFO         | 	 argv[73] = "virtio-rng-pci"
+INFO         | 	 argv[74] = "-show-cursor"
+INFO         | 	 argv[75] = "-device"
+INFO         | 	 argv[76] = "virtio_input_multi_touch_pci_1"
+INFO         | 	 argv[77] = "-device"
+INFO         | 	 argv[78] = "virtio_input_multi_touch_pci_2"
+INFO         | 	 argv[79] = "-device"
+INFO         | 	 argv[80] = "virtio_input_multi_touch_pci_3"
+INFO         | 	 argv[81] = "-device"
+INFO         | 	 argv[82] = "virtio_input_multi_touch_pci_4"
+INFO         | 	 argv[83] = "-device"
+INFO         | 	 argv[84] = "virtio_input_multi_touch_pci_5"
+INFO         | 	 argv[85] = "-device"
+INFO         | 	 argv[86] = "virtio_input_multi_touch_pci_6"
+INFO         | 	 argv[87] = "-device"
+INFO         | 	 argv[88] = "virtio_input_multi_touch_pci_7"
+INFO         | 	 argv[89] = "-device"
+INFO         | 	 argv[90] = "virtio_input_multi_touch_pci_8"
+INFO         | 	 argv[91] = "-device"
+INFO         | 	 argv[92] = "virtio_input_multi_touch_pci_9"
+INFO         | 	 argv[93] = "-device"
+INFO         | 	 argv[94] = "virtio_input_multi_touch_pci_10"
+INFO         | 	 argv[95] = "-device"
+INFO         | 	 argv[96] = "virtio_input_multi_touch_pci_11"
+INFO         | 	 argv[97] = "-device"
+INFO         | 	 argv[98] = "virtio-keyboard-pci"
+INFO         | 	 argv[99] = "-netdev"
+INFO         | 	 argv[100] = "user,id=virtio-wifi,dhcpstart=10.0.2.16"
+INFO         | 	 argv[101] = "-device"
+INFO         | 	 argv[102] = "virtio-wifi-pci,netdev=virtio-wifi"
+INFO         | 	 argv[103] = "-device"
+INFO         | 	 argv[104] = "virtio-vsock-pci,guest-cid=77"
+INFO         | 	 argv[105] = "-L"
+INFO         | 	 argv[106] = "D:\Androidsdk\emulator/lib/pc-bios"
+INFO         | 	 argv[107] = "-soundhw"
+INFO         | 	 argv[108] = "virtio-snd-pci"
+INFO         | 	 argv[109] = "-vga"
+INFO         | 	 argv[110] = "none"
+INFO         | 	 argv[111] = "-append"
+INFO         | 	 argv[112] = "8250.nr_uarts=1 clocksource=pit page_shift=14 no_timer_check console=0 ndns=3 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on bootconfig"
+INFO         | 	 argv[113] = "-android-hw"
+INFO         | 	 argv[114] = "C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\hardware-qemu.ini"
+INFO         | Concatenated QEMU options: D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe -dns-server 223.5.5.5,2409:8057:2000:6::8,2409:8057:2000:2::8 -no-audio -mem-path C:\Users\dqy\.android\avd\sz_ebike_api37.avd\snapshots\default_boot\ram.img -serial null -device goldfish_pstore,addr=0xff018000,size=0x10000,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\data\misc\pstore\pstore.bin -cpu android64 -enable-whpx -smp cores=4 -m 4096 -lcd-density 420 -nodefaults -kernel D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\kernel-ranchu -initrd C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\initrd -drive if=none,index=0,id=system,if=none,file=D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\system.img,read-only -device virtio-blk-pci,drive=system,modern-pio-notify -drive if=none,index=1,id=cache,if=none,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\cache.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=cache,modern-pio-notify -drive if=none,index=2,id=userdata,if=none,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\userdata-qemu.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=userdata,modern-pio-notify -drive if=none,index=3,id=encrypt,if=none,file=C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\encryptionkey.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=encrypt,modern-pio-notify -drive if=none,index=4,id=vendor,if=none,file=D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\\vendor.img,read-only -device virtio-blk-pci,drive=vendor,modern-pio-notify -netdev user,id=mynet -device virtio-net-pci,netdev=mynet -chardev null,id=forhvc0 -chardev null,id=forhvc1 -device virtio-serial-pci,ioeventfd=off -device virtconsole,chardev=forhvc0 -device virtconsole,chardev=forhvc1 -chardev netsim,id=uwb -device virtconsole,chardev=uwb,name=uwb -chardev netsim,id=bluetooth -device virtserialport,chardev=bluetooth,name=bluetooth -device virtio-serial,ioeventfd=off -chardev socket,port=52981,host=::1,nowait,nodelay,reconnect=10,ipv6,id=modem -device virtserialport,chardev=modem,name=modem -device virtio-rng-pci -show-cursor -device virtio_input_multi_touch_pci_1 -device virtio_input_multi_touch_pci_2 -device virtio_input_multi_touch_pci_3 -device virtio_input_multi_touch_pci_4 -device virtio_input_multi_touch_pci_5 -device virtio_input_multi_touch_pci_6 -device virtio_input_multi_touch_pci_7 -device virtio_input_multi_touch_pci_8 -device virtio_input_multi_touch_pci_9 -device virtio_input_multi_touch_pci_10 -device virtio_input_multi_touch_pci_11 -device virtio-keyboard-pci -netdev user,id=virtio-wifi,dhcpstart=10.0.2.16 -device virtio-wifi-pci,netdev=virtio-wifi -device virtio-vsock-pci,guest-cid=77 -L D:\Androidsdk\emulator/lib/pc-bios -soundhw virtio-snd-pci -vga none -append "8250.nr_uarts=1 clocksource=pit page_shift=14 no_timer_check console=0 ndns=3 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on bootconfig" -android-hw C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\hardware-qemu.ini
+DEBUG   | Android qemu version 36.6.11.0 (build_id 15507667) (CL:N/A)
+DEBUG   | Starting QEMU main loop
+DEBUG   | android_fopen: Failed to open /qemu.conf, err: 2
+DEBUG   | registered 'boot-properties' qemud service
+DEBUG   | Adding boot property: 'ro.opengles.version' = '196608'
+DEBUG   | Adding boot property: 'qemu.sf.fake_camera' = 'both'
+DEBUG   | Adding boot property: 'qemu.adb.secure' = '1'
+DEBUG   | Adding boot property: 'dalvik.vm.heapsize' = '576m'
+DEBUG   | Adding boot property: 'qemu.hw.mainkeys' = '1'
+DEBUG   | Adding boot property: 'qemu.sf.lcd_density' = '420'
+WHPX on Windows 10.0.26300 detected.
+Windows Hypervisor Platform accelerator is operational
+netsimd I 12-13 16:33:33.292 external/netsim+/rust/daemon/src\rust_main.rs:93 - netsim artifacts path: "C:\\Users\\dqy\\AppData\\Local\\Temp\\netsimd"
+netsimd I 12-13 16:33:33.292 external/netsim+/rust/daemon/src\rust_main.rs:96 - NetsimdArgs {
+    fd_startup_str: None,
+    no_cli_ui: false,
+    no_web_ui: false,
+    pcap: false,
+    disable_address_reuse: false,
+    hci_port: None,
+    connector_instance: None,
+    instance: None,
+    logtostderr: false,
+    dev: false,
+    forward_host_mdns: false,
+    vsock: None,
+    config: None,
+    host_dns: Some(
+        "223.5.5.5,2409:8057:2000:6::8,2409:8057:2000:2::8",
+    ),
+    http_proxy: None,
+    wifi_tap: None,
+    wifi: None,
+    test_beacons: false,
+    no_test_beacons: false,
+    no_shutdown: false,
+    verbose: false,
+    version: false,
+    debug: DebugArgs {
+        debug_no_traffic: false,
+        debug_no_network: false,
+        debug_no_wmedium: false,
+        debug_no_mdns_wmedium: false,
+        debug_no_guest_to_host_mdns: false,
+    },
+    rssi: None,
+}
+DEBUG   | control console listening on port 5554, ADB on port 5555
+DEBUG   | goldfish_events.have-dpad: true
+DEBUG   | goldfish_events.have-trackball: true
+DEBUG   | goldfish_events.have-camera: true
+DEBUG   | goldfish_events.have-keyboard: false
+DEBUG   | goldfish_events.have-lidswitch: false
+DEBUG   | goldfish_events.have-tabletmode: false
+DEBUG   | goldfish_events.have-touch: false
+DEBUG   | goldfish_events.have-multitouch: false
+DEBUG   | Adding boot property: 'net.wifi_mac_prefix' = '5554'
+INFO         | Monitoring duration of emulator setup.
+DEBUG   | Adding boot property: 'qemu.timezone' = 'Unknown/Unknown'
+DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+DEBUG   | android_hw_xrlights_init: xr lights qemud listen service initialized
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: D:\Androidsdk\emulator\lib\emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: C:\Users\dqy\AppData\Local\Temp\avd\running\66208\jwks\f3d08be0-38e4-4f98-9a8b-28a3ea863d26\active.jwk
+INFO         | Scanning C:\Users\dqy\AppData\Local\Temp\avd\running\66208\jwks\f3d08be0-38e4-4f98-9a8b-28a3ea863d26 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: C:\Users\dqy\AppData\Local\Temp\avd\running\pid_66208.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Activated packet streamer for uwb emulation
+DEBUG   | emulator_window_fb_rotate
+DEBUG   | CMD_SET_DISPLAY_CONFIGS
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+DEBUG   | CMD_SET_DISPLAY_ACTIVE_CONFIG
+DEBUG   | setDisplayPose 0 x 0 y 0 w 1080 h 2400 dpi 0
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+DEBUG   | ver_initialize: Setting search paths with 2 entries
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+DEBUG   | Adjusting window size by 0.38x for hw_lcd_density
+DEBUG   | adisplay_init: Creating skin display surface 1080x2400
+DEBUG   | Sending CMD_REPAINT to reposting thread
+DEBUG   | Reposting thread dequeueing a CMD_REPAINT
+DEBUG   | Sending CMD_REPAINT to reposting thread
+DEBUG   | Sending CMD_REPAINT to reposting thread
+DEBUG   | Reposting framebuffer.
+DEBUG   | No repost: no last posted color buffer
+DEBUG   | Reposting thread dequeueing a CMD_REPAINT
+DEBUG   | Reposting framebuffer.
+DEBUG   | No repost: no last posted color buffer
+DEBUG   | Reposting thread dequeueing a CMD_REPAINT
+DEBUG   | Reposting framebuffer.
+DEBUG   | No repost: no last posted color buffer
+DEBUG   | config multidisplay with config.ini 0x0 0x0 0x0
+DEBUG   | No acpi ini file provided, using default
+DEBUG   | added one RIL client
+DEBUG   | Crash info: hw.gpu.enabled=yes
+DEBUG   | Crash info: hw.cpu.ncore=4
+DEBUG   | Crash info: avd_space=569098893936
+DEBUG   | Crash info: disk.dataPartition.size=8G
+DEBUG   | Crash info: hw.sensor.hinge=?
+DEBUG   | Crash info: hw.gpu.mode=host
+DEBUG   | Crash info: hw.lcd.height=2400
+DEBUG   | Crash info: hw.ramSize=3072
+DEBUG   | Crash info: hw.lcd.width=1080
+DEBUG   | Crash info: PlayStore.enabled=?
+DEBUG   | Crash info: cpu_cores=16
+DEBUG   | Crash info: free_ram=6446
+DEBUG   | Crash info: ro.build.fingerprint=google/generic_system_google/generic:17/CP21.260330.012/15545953:user/dev-keys
+DEBUG   | Crash info: sessionId=
+DEBUG   | No acpi ini file provided, using default
+DEBUG   | Started new RenderThread (total 1) @0000019D2F126E30
+DEBUG   | Started new RenderThread (total 2) @0000019D2F1286B0
+DEBUG   | ColorBuffer 3, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 3) @0000019D2F126B90
+DEBUG   | Started new RenderThread (total 4) @0000019D2F128330
+DEBUG   | setDisplayPose 0 x -1 y -1 w 1080 h 2400 dpi 420
+DEBUG   | ColorBuffer 4, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 5, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 6, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 5) @0000019D2F128870
+DEBUG   | ColorBuffer 7, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 8, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 9, 384x384, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 589840, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 10, 384x384, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 589840, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 6) @0000019D2F1271B0
+DEBUG   | ColorBuffer 11, 384x384, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 589840, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 12, 384x384, VK_FORMAT_R16G16B16A16_SFLOAT, Memory [size: 1179664, type: 0, props: 15 / 1]
+DEBUG   | _hwFingerprint_connect: connect finger print listen is called
+DEBUG   | got message from guest system fingerprint HAL
+DEBUG   | Started new RenderThread (total 7) @0000019D11BD0270
+DEBUG   | Started new RenderThread (total 8) @0000019D35A74E60
+DEBUG   | ColorBuffer 15, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 9) @0000019D35A751E0
+DEBUG   | ColorBuffer 16, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 18, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 19, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 20, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 22, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 23, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 26, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 27, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 28, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 29, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 10) @0000019E3F48AB40
+DEBUG   | Started new RenderThread (total 11) @0000019E3F48AA60
+DEBUG   | ColorBuffer 32, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 33, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 35, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 36, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 12) @0000019E3F129B20
+INFO         | Boot completed in 112627 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+DEBUG   | Enable overlay packages with name ending in pixel_6
+DEBUG   | ColorBuffer 38, 922x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3776528, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 40, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 42, 100x100, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 40016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 44, 922x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3776528, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 45, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 47, 1192x682, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3251792, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 49, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 50, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 51, 1192x682, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3251792, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 52, 1192x682, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3251792, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 53, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 55, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 56, 100x100, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 40016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 57, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 59, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 60, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 61, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | pattern string for overlay package = com.[^[]+.pixel_6
+DEBUG   | overlay package=com.android.internal.emulation.pixel_6
+DEBUG   | overlay package=com.android.internal.emulation.pixel_6
+DEBUG   | overlay package=com.android.internal.emulation.pixel_6
+DEBUG   | overlay package=com.android.systemui.emulation.pixel_6
+DEBUG   | overlay package=com.android.systemui.emulation.pixel_6
+DEBUG   | overlay package=com.android.systemui.emulation.pixel_6
+DEBUG   | ColorBuffer 63, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | Registering pipe service multidisplay
+DEBUG   | MultiDisplayPipe created 0000019D04B1CAE0
+DEBUG   | MultiDisplayPipe recevied QUERY
+DEBUG   | MultiDisplayPipe send add id 0 width 1080 height 2400 dpi 420 flag 0
+DEBUG   | ColorBuffer 64, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 66, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 67, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 68, 100x100, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 40016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 70, 100x100, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 40016, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 13) @0000019D13FF74C0
+DEBUG   | ColorBuffer 71, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 73, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 74, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 76, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 77, 284x10, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 11376, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 78, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 80, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 81, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
+DEBUG   | ColorBuffer 82, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 14) @0000019D11FE8240
+DEBUG   | ColorBuffer 85, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 86, 1192x674, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3213648, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 88, 1192x674, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3213648, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 89, 1192x674, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3213648, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 15) @0000019E41A5E830
+DEBUG   | Started new RenderThread (total 16) @0000019E41A5E670
+DEBUG   | ColorBuffer 94, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 95, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 97, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 98, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 99, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 100, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 101, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 102, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 103, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 104, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 106, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 107, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 108, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 109, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 110, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 111, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 112, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 113, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 114, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 115, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 116, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 117, 46x46, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 119, 46x46, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8480, type: 0, props: 15 / 1]
+INFO         | IPv4 server found: 223.5.5.5
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | IPv4 server found: 223.5.5.5
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | IPv4 server found: 223.5.5.5
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 70f9:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+DEBUG   | IPv6 DNS server found: 50ff:bf54:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 480a:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: a812:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: 81b:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+INFO         | Ignore IPv6 address: f020:c054:9e01:0:70f9:bf54:9e01:0
+DEBUG   | ColorBuffer 120, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 122, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 123, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 124, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 125, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 127, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 128, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276496, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 129, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 131, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 132, 1080x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552976, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 133, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 135, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 136, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 137, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 17) @0000019D14069A40
+DEBUG   | ColorBuffer 140, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 143, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 146, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 149, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 150, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 152, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 153, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 156, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 159, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 162, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 165, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 168, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 171, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 174, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 177, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 180, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 183, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 186, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 189, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 192, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 195, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 198, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 201, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 204, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 207, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 210, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 213, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 216, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 219, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 222, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 225, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 226, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 227, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 228, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 229, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 230, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 18) @0000019D1525DB20
+DEBUG   | ColorBuffer 233, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0000019D1525DB20
+DEBUG   | Waiting for exit signal RenderThread @0000019D11FE8240
+DEBUG   | Exited a RenderThread @0000019D11FE8240
+DEBUG   | Exited a RenderThread @0000019D1525DB20
+DEBUG   | Started new RenderThread (total 17) @0000019D0494A290
+DEBUG   | ColorBuffer 236, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 239, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 242, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 245, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 248, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 251, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 254, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 257, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 260, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 263, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 266, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 269, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 272, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 275, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 18) @0000019E4EA9D780
+DEBUG   | ColorBuffer 278, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 19) @0000019E4EA9DCC0
+DEBUG   | ColorBuffer 279, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 281, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 282, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 283, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 20) @0000019E4E41FA00
+DEBUG   | ColorBuffer 286, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 287, 173x173, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 121120, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0000019E4E5A1130
+DEBUG   | ColorBuffer 290, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 293, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 296, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 299, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 302, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 305, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 308, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 311, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 314, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 317, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 320, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 323, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 326, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 329, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 332, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 335, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 338, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 341, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 344, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 347, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 350, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 353, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 356, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 359, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 362, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 365, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 368, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 371, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 374, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 377, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 380, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 383, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 386, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 389, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 392, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 395, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 398, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 401, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 404, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 407, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 410, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 413, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 414, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 22) @0000019E41A5EAD0
+DEBUG   | Waiting for exit signal RenderThread @0000019E41A5EAD0
+DEBUG   | ColorBuffer 415, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019E41A5EAD0
+DEBUG   | Started new RenderThread (total 22) @0000019D35A75020
+DEBUG   | Waiting for exit signal RenderThread @0000019D35A75020
+DEBUG   | ColorBuffer 416, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019D35A75020
+DEBUG   | Started new RenderThread (total 22) @0000019E565D52A0
+DEBUG   | Waiting for exit signal RenderThread @0000019E565D52A0
+DEBUG   | Waiting for exit signal RenderThread @0000019E4E41FA00
+DEBUG   | ColorBuffer 417, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019E4E41FA00
+DEBUG   | Exited a RenderThread @0000019E565D52A0
+DEBUG   | Started new RenderThread (total 21) @0000019E41A5EAD0
+DEBUG   | Waiting for exit signal RenderThread @0000019E41A5EAD0
+DEBUG   | ColorBuffer 418, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 420, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 421, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0000019E4EA9D780
+DEBUG   | Waiting for exit signal RenderThread @0000019E4EA9DCC0
+DEBUG   | ColorBuffer 422, 864x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6635536, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019E4EA9D780
+DEBUG   | Exited a RenderThread @0000019E4EA9DCC0
+DEBUG   | Exited a RenderThread @0000019E41A5EAD0
+DEBUG   | Started new RenderThread (total 19) @0000019D1525DCE0
+DEBUG   | ColorBuffer 425, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 20) @0000019D1525D7A0
+DEBUG   | ColorBuffer 426, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 428, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 429, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 432, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 435, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 438, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 441, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 444, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 447, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 450, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 453, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 456, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 459, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 462, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 465, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 468, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 471, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 474, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 477, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 480, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 483, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 486, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 489, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 492, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 495, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 498, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 501, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 504, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 507, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 510, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 513, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 516, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 519, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 522, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 525, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 528, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 531, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 534, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 537, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 540, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 543, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 546, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 549, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 552, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 555, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0000019D0494A0D0
+DEBUG   | ColorBuffer 558, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 561, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 564, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 567, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 570, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 573, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 576, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 579, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 582, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 585, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 588, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 591, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 594, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 597, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0000019D1525D7A0
+DEBUG   | Waiting for exit signal RenderThread @0000019D1525DCE0
+DEBUG   | ColorBuffer 598, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 600, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 601, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 602, 864x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6635536, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019D1525DCE0
+DEBUG   | Exited a RenderThread @0000019D1525D7A0
+DEBUG   | Started new RenderThread (total 20) @0000019E422B30A0
+DEBUG   | ColorBuffer 605, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0000019E422B36C0
+DEBUG   | ColorBuffer 606, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 608, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 609, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 612, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 615, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 618, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 621, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 624, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 627, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 630, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 633, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 636, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 639, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 642, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 645, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 648, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 651, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 654, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 657, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 660, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 663, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 666, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 669, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 672, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 675, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 678, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 681, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 684, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 687, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 690, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 693, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 696, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 699, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 702, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 705, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 708, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 711, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 714, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 717, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 720, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 723, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 726, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 729, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 732, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 735, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0000019E422B36C0
+DEBUG   | Waiting for exit signal RenderThread @0000019E422B30A0
+DEBUG   | ColorBuffer 736, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 738, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 739, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 740, 864x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6635536, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019E422B30A0
+DEBUG   | Exited a RenderThread @0000019E422B36C0
+DEBUG   | Started new RenderThread (total 20) @0000019E422B3180
+DEBUG   | ColorBuffer 743, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0000019D35A753A0
+DEBUG   | ColorBuffer 744, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 746, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 747, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 750, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 753, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 756, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 759, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 762, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 765, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 768, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 771, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 774, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 777, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 780, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 783, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 786, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 789, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 792, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 795, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 798, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 801, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 804, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 807, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 810, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 813, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 816, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 819, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 822, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 825, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 828, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 831, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 834, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 837, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 840, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 843, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 846, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 849, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 852, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 855, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 858, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 861, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 864, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 867, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 870, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 873, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 874, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 876, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 877, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0000019D35A753A0
+DEBUG   | Waiting for exit signal RenderThread @0000019E422B3180
+DEBUG   | ColorBuffer 878, 864x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6635536, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019E422B3180
+DEBUG   | Exited a RenderThread @0000019D35A753A0
+DEBUG   | Started new RenderThread (total 20) @0000019D1525D420
+DEBUG   | ColorBuffer 881, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0000019D11FE8320
+DEBUG   | ColorBuffer 882, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 884, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 885, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 888, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 891, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 894, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 897, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 900, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 903, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 906, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 909, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 912, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 915, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 918, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 921, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 924, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 927, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 930, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 933, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 936, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 939, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 942, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 945, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 948, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 951, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 954, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 957, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 960, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 963, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 966, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 969, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 972, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 975, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 978, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 981, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 984, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 987, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 990, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 993, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 996, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 999, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1002, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1005, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1008, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1011, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0000019D11FE8320
+DEBUG   | Waiting for exit signal RenderThread @0000019D1525D420
+DEBUG   | ColorBuffer 1012, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1014, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1015, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1016, 864x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6635536, type: 0, props: 15 / 1]
+DEBUG   | Exited a RenderThread @0000019D1525D420
+DEBUG   | Exited a RenderThread @0000019D11FE8320
+DEBUG   | Started new RenderThread (total 20) @0000019D11BD0190
+DEBUG   | ColorBuffer 1019, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0000019D11BD0350
+DEBUG   | ColorBuffer 1020, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1022, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1023, 1080x2400, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 10368016, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1026, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1029, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1032, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1035, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1038, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1041, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1044, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1047, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1050, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1053, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1056, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1059, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1062, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1065, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1068, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1071, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1074, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1077, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1080, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1083, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1086, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1089, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1092, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1095, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1098, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1101, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1104, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1107, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1110, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1113, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1116, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1119, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1122, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1125, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1128, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1131, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1134, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1137, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1140, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1143, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1146, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 1149, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 32, type: 0, props: 15 / 1]
+DEBUG   | Emulator killed by console kill command.
+
+INFO         | Wait for emulator (pid 66208) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+WARNING      | Not saving state: RAM not mapped as shared
+INFO         | Saving snapshot 'default_boot' using 7 ms
+DEBUG   | Error reading from client fd: error
+pc_memory_init: above 4g size: 40000000
+DEBUG   | Done with QEMU main loop
+DEBUG   | Uninitializing VirtualSceneManager
+INFO         | removeAll
+DEBUG   | Waiting for exit signal RenderThread @0000019D2F126E30
+DEBUG   | Waiting for exit signal RenderThread @0000019E3F48AB40
+DEBUG   | Waiting for exit signal RenderThread @0000019E3F48AA60
+DEBUG   | Waiting for exit signal RenderThread @0000019D0494A290
+DEBUG   | Waiting for exit signal RenderThread @0000019D2F126B90
+DEBUG   | Waiting for exit signal RenderThread @0000019D0494A0D0
+DEBUG   | Waiting for exit signal RenderThread @0000019D2F128870
+DEBUG   | Waiting for exit signal RenderThread @0000019D2F1271B0
+DEBUG   | Waiting for exit signal RenderThread @0000019D11BD0350
+DEBUG   | Waiting for exit signal RenderThread @0000019D11BD0270
+DEBUG   | Waiting for exit signal RenderThread @0000019D2F128330
+DEBUG   | Waiting for exit signal RenderThread @0000019E3F129B20
+DEBUG   | Waiting for exit signal RenderThread @0000019E4E5A1130
+DEBUG   | Waiting for exit signal RenderThread @0000019E41A5E830
+DEBUG   | Waiting for exit signal RenderThread @0000019E41A5E670
+DEBUG   | Waiting for exit signal RenderThread @0000019D14069A40
+DEBUG   | Waiting for exit signal RenderThread @0000019D2F1286B0
+DEBUG   | Waiting for exit signal RenderThread @0000019D13FF74C0
+DEBUG   | Waiting for exit signal RenderThread @0000019D35A751E0
+DEBUG   | Waiting for exit signal RenderThread @0000019D35A74E60
+DEBUG   | Waiting for exit signal RenderThread @0000019D11BD0190
+DEBUG   | Exited a RenderThread @0000019D2F126E30
+DEBUG   | Exited a RenderThread @0000019D2F1286B0
+DEBUG   | Exited a RenderThread @0000019D2F126B90
+DEBUG   | Exited a RenderThread @0000019D2F128330
+DEBUG   | Exited a RenderThread @0000019D2F128870
+DEBUG   | Exited a RenderThread @0000019D2F1271B0
+DEBUG   | Exited a RenderThread @0000019D11BD0270
+DEBUG   | Exited a RenderThread @0000019D35A74E60
+DEBUG   | Exited a RenderThread @0000019D35A751E0
+DEBUG   | Exited a RenderThread @0000019E3F48AB40
+DEBUG   | Exited a RenderThread @0000019E3F48AA60
+DEBUG   | Exited a RenderThread @0000019E3F129B20
+DEBUG   | Exited a RenderThread @0000019D13FF74C0
+DEBUG   | Exited a RenderThread @0000019E41A5E830
+DEBUG   | Exited a RenderThread @0000019E41A5E670
+DEBUG   | Exited a RenderThread @0000019D14069A40
+DEBUG   | Exited a RenderThread @0000019D0494A290
+DEBUG   | Exited a RenderThread @0000019E4E5A1130
+DEBUG   | Exited a RenderThread @0000019D0494A0D0
+DEBUG   | Exited a RenderThread @0000019D11BD0190
+DEBUG   | Exited a RenderThread @0000019D11BD0350
+DEBUG   | User configuration saved to C:\Users\dqy\.android\avd\..\avd\sz_ebike_api37.avd\emulator-user.ini
+DEBUG   | sending STOP to modem simulator host server
+DEBUG   | received exit request from parent process
+DEBUG   | requested to exit now
+DEBUG   | waiting for monitor thread to join
+WARNING      | Netsim Wifi localhost:53014 is gone due to CANCELLED
+INFO         | emuDirName: 'D:\Androidsdk\emulator'
+INFO         | try dir D:\Androidsdk\emulator
+INFO         | Trying emulator path 'D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe'
+INFO         | Found target-specific 64-bit emulator binary: D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe
+INFO         | Adding library search path: 'D:\Androidsdk\emulator\lib64'
+INFO         | Adding library search path: 'D:\Androidsdk\emulator\lib64\gles_swiftshader'
+INFO         | Adding library search path: 'D:\Androidsdk\emulator\lib64\vulkan'
+INFO         | Quoted param: [D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe]
+INFO         | Quoted param: [-avd]
+INFO         | Quoted param: [sz_ebike_api37]
+INFO         | Quoted param: [-no-window]
+INFO         | Quoted param: [-no-audio]
+INFO         | Quoted param: [-no-boot-anim]
+INFO         | Quoted param: [-no-snapshot-load]
+INFO         | Quoted param: [-gpu]
+INFO         | Quoted param: [swiftshader_indirect]
+INFO         | Quoted param: [-accel]
+INFO         | Quoted param: [auto]
+INFO         | Quoted param: [-verbose]
+DEBUG   | emulator: Running :D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe
+DEBUG   | qemu backend: argv[00] = "D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe"
+DEBUG   | qemu backend: argv[01] = "-avd"
+DEBUG   | qemu backend: argv[02] = "sz_ebike_api37"
+DEBUG   | qemu backend: argv[03] = "-no-window"
+DEBUG   | qemu backend: argv[04] = "-no-audio"
+DEBUG   | qemu backend: argv[05] = "-no-boot-anim"
+DEBUG   | qemu backend: argv[06] = "-no-snapshot-load"
+DEBUG   | qemu backend: argv[07] = "-gpu"
+DEBUG   | qemu backend: argv[08] = "swiftshader_indirect"
+DEBUG   | qemu backend: argv[09] = "-accel"
+DEBUG   | qemu backend: argv[10] = "auto"
+DEBUG   | qemu backend: argv[11] = "-verbose"
+DEBUG   | Concatenated backend parameters:  D:\Androidsdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe -avd sz_ebike_api37 -no-window -no-audio -no-boot-anim -no-snapshot-load -gpu swiftshader_indirect -accel auto -verbose

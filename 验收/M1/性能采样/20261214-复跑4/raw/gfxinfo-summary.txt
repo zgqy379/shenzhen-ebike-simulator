@@ -1,0 +1,25 @@
+Applications Graphics Acceleration Info:
+Uptime: 751351 Realtime: 751351
+
+** Graphics info for pid 3568 [com.szdq.shenzhenebike] **
+GraphicBufferAllocator buffers:
+            Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
+    0x7bc89443d170 | 10125.00 KiB | 2400 (2400) x 1080 |      1 |        1 | 0x     933 | VRI[UnityPlayerActivity]#0(BLAST Consumer)0
+Total allocated by GraphicBufferAllocator (estimate): 10125.00 KB
+Imported gralloc buffers:
++ name:VRI[UnityPlayerActivity]#0(BLAST Consumer)0, id:104, size:20260.31KiB, w/h:2400x1080, usage: 0x933, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
+Total imported by gralloc: 20260.31KiB
+
+Profile data in ms:
+
+	com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity/android.view.ViewRootImpl@b928f0 (visibility=0)
+View hierarchy:
+
+  com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity/android.view.ViewRootImpl@b928f0
+  8 views, 10.44 kB of render nodes
+
+
+Total ViewRootImpl   : 1
+Total attached Views : 8
+Total RenderNode     : 10.44 kB (used) / 10.44 kB (capacity)
+

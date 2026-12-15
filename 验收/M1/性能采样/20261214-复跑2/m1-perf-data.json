@@ -1,0 +1,132 @@
+{
+  "tool": "tools/m1-verify/perf_sampler.py",
+  "generated_at": "2026-12-14T18:14:47",
+  "package": "com.szdq.shenzhenebike",
+  "device": {
+    "serial": "emulator-5554",
+    "model": "sdk_gphone16k_x86_64",
+    "manufacturer": "Google",
+    "android": "17",
+    "sdk": "37",
+    "abi": "x86_64",
+    "ro_hardware": "ranchu",
+    "ro_build_fingerprint": "google/sdk_gphone16k_x86_64/emu64xa16k:17/CP21.260330.012/15545953:user/dev-keys",
+    "is_emulator": true,
+    "avd": "emulator-5554"
+  },
+  "params": {
+    "serial": "emulator-5554",
+    "package": "com.szdq.shenzhenebike",
+    "activity": "com.unity3d.player.UnityPlayerActivity",
+    "apk": null,
+    "install": false,
+    "duration": 90.0,
+    "sessions": 1,
+    "mem_interval": 300,
+    "poll_interval": 2.0,
+    "hang_timeout": 10.0,
+    "first_frame_timeout": 30,
+    "first_frame_marker": "(first frame|首帧|scene loaded|start rendering)",
+    "clipping_marker": "(clipping|穿模|penetration|穿墙)",
+    "cruise_command": null,
+    "cruise_interval": 1.0,
+    "intent_url": null,
+    "intent_action": "android.intent.action.VIEW",
+    "tier": "mid",
+    "adb": "D:\\Androidsdk\\platform-tools\\adb.exe",
+    "outdir": "验收\\M1\\性能采样\\20261214-复跑2",
+    "repo_root": null
+  },
+  "raw_dir": "验收\\M1\\性能采样\\20261214-复跑2\\raw",
+  "repo_root": "E:\\深圳电鸡模拟器",
+  "sessions": [
+    {
+      "index": 1,
+      "started_at": "2026-12-14T18:14:47",
+      "duration_s": 90.0,
+      "first_frame": {
+        "layer": "VRI-com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity#163",
+        "am_start_w": {
+          "total_time_ms": 5260,
+          "wait_time_ms": 5330
+        }
+      },
+      "frames": {
+        "frames": 0,
+        "source": null,
+        "gfxinfo": {}
+      },
+      "memory_samples": [
+        {
+          "t_s": 0.0,
+          "memory": {
+            "pss_kb": 31457,
+            "rss_kb": 147644,
+            "java_kb": 1248,
+            "native_kb": 6688,
+            "code_kb": 18172,
+            "graphics_kb": 0,
+            "stack_kb": 384
+          },
+          "battery": {
+            "level": 100,
+            "temperature": 250,
+            "voltage": 5000000,
+            "status": 2,
+            "health": 2,
+            "scale": 100,
+            "temp_c": 25.0,
+            "level_pct": 100.0
+          },
+          "thermal_c": []
+        }
+      ],
+      "battery": [
+        {
+          "t_s": 0.0,
+          "level": 100,
+          "temperature": 250,
+          "voltage": 5000000,
+          "status": 2,
+          "health": 2,
+          "scale": 100,
+          "temp_c": 25.0,
+          "level_pct": 100.0
+        }
+      ],
+      "thermal": [],
+      "events": {
+        "crashes": [],
+        "anrs": [],
+        "hangs": [
+          "整个采样窗口（90.0s）没有采到任何帧：疑似卡死或应用未启动"
+        ],
+        "clipping": [],
+        "pid_alive": true
+      },
+      "unity_stats": {}
+    }
+  ],
+  "summary": {
+    "frames": {},
+    "first_frame_s": 5.33,
+    "first_frame_source": "am start -W 的 WaitTime",
+    "pid_alive": true,
+    "am_start_w": {
+      "total_time_ms": 5260,
+      "wait_time_ms": 5330
+    },
+    "first_frame_marker": null,
+    "peak_mem_mb": 30.7,
+    "draw_calls": null,
+    "triangles": null,
+    "crashes": 0,
+    "anrs": 0,
+    "hangs": 1,
+    "clipping": 0,
+    "event_total": 1,
+    "continuous_minutes": 1.5,
+    "is_emulator": true,
+    "tier": "mid"
+  }
+}

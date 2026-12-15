@@ -1,0 +1,41 @@
+# 程序化几何 27 个模型 metadata 摘录（只读转写）
+generator=资产/程序化/tools/generate.py；library=资产/程序化/tools/geomlib.py；format=glTF 2.0 binary (.glb)
+units=1 unit = 1 meter；up_axis=Y；license=程序化生成，自制；无第三方模型
+
+模型条目数：27
+  - road_asphalt_tile（道路套件）：models/道路套件/road_asphalt_tile.glb；三角形 12
+  - road_bike_lane（道路套件）：models/道路套件/road_bike_lane.glb；三角形 36
+  - road_separator（道路套件）：models/道路套件/road_separator.glb；三角形 72
+  - road_curb（道路套件）：models/道路套件/road_curb.glb；三角形 12
+  - road_guardrail（道路套件）：models/道路套件/road_guardrail.glb；三角形 60
+  - road_planter（道路套件）：models/道路套件/road_planter.glb；三角形 60
+  - road_crosswalk（道路套件）：models/道路套件/road_crosswalk.glb；三角形 120
+  - road_stop_line（道路套件）：models/道路套件/road_stop_line.glb；三角形 12
+  - road_bike_symbol（道路套件）：models/道路套件/road_bike_symbol.glb；三角形 336
+  - road_arrow（道路套件）：models/道路套件/road_arrow.glb；三角形 20
+  - road_blue_sign（道路套件）：models/道路套件/road_blue_sign.glb；三角形 48
+  - road_manhole（道路套件）：models/道路套件/road_manhole.glb；三角形 76
+  - road_intersection（道路套件）：models/道路套件/road_intersection.glb；三角形 676
+  - road_bridge（道路套件）：models/道路套件/road_bridge.glb；三角形 156
+  - prop_charging_post（道具）：models/道具/prop_charging_post.glb；三角形 64
+  - prop_swap_cabinet（道具）：models/道具/prop_swap_cabinet.glb；三角形 60
+  - prop_clothes_pole（道具）：models/道具/prop_clothes_pole.glb；三角形 52
+  - prop_ac_unit（道具）：models/道具/prop_ac_unit.glb；三角形 84
+  - prop_shop_sign（道具）：models/道具/prop_shop_sign.glb；三角形 60
+  - prop_street_lamp（道具）：models/道具/prop_street_lamp.glb；三角形 96
+  - prop_trash_bin（道具）：models/道具/prop_trash_bin.glb；三角形 100
+  - prop_shared_bike_pile（道具）：models/道具/prop_shared_bike_pile.glb；三角形 744
+  - prop_delivery_box（道具）：models/道具/prop_delivery_box.glb；三角形 36
+  - prop_awning（道具）：models/道具/prop_awning.glb；三角形 36
+  - bldg_office_tower（建筑）：models/建筑/bldg_office_tower.glb；三角形 648
+  - bldg_handshake（建筑）：models/建筑/bldg_handshake.glb；三角形 420
+  - bldg_shop_unit（建筑）：models/建筑/bldg_shop_unit.glb；三角形 108
+
+s3_segment_layout_m：{"straight_three_separation": 300.0, "signal_intersection": 120.0, "overpass": 200.0, "exit": 180.0, "total": 800.0}
+
+totals：{"models": 27, "triangles": 4204, "glb_bytes": 397280, "sum_aabb_volume_m3": 16830.26}
+
+road_profile_s3：{"lane_width_m": 3.5, "lanes_per_direction": 3, "median_width_m": 2.0, "separator_width_m": 0.6, "bike_lane_width_m": 1.9, "curb_width_m": 0.2, "sidewalk_width_m": 3.0, "half_road_width_m": 17.2, "segments_x": {"median": [1.0, 2.0], "carriageway": [1.0, 11.5], "separator": [11.5, 12.1], "bike_lane": [12.1, 14.0], "curb": [14.0, 14.2], "sidewalk": [14.2, 17.2]}}
+
+硬核对（车道净宽 / S3 段位总和）由 资产/程序化/tools/check.py 实跑：
+见 证据/M1/raw/procedural-check.txt

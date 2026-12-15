@@ -1,0 +1,11 @@
+WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
+2026-12-14 03:31:49.211 [main-99] WARN  com.huawei.signclient.hap.verify.VerifyHap - Missing parameter: outproof
+2026-12-14 03:31:49.220 [main-265] ERROR com.huawei.signclient.hap.verify.VerifyHap - Verify Hap failed, signature not found.
+com.huawei.signclient.hap.exception.SignatureNotFoundException: No Hap Signing Block before ZIP Central Directory
+	at com.huawei.signclient.hap.utils.HapUtils.findHapSigningBlock(HapUtils.java:386) ~[hapsigntoolv2.jar:?]
+	at com.huawei.signclient.hap.verify.VerifyHap.verifyHap(VerifyHap.java:244) [hapsigntoolv2.jar:?]
+	at com.huawei.signclient.hap.verify.VerifyHap.verify(VerifyHap.java:129) [hapsigntoolv2.jar:?]
+	at com.huawei.signclient.hap.signtool.HapSignTool.verify(HapSignTool.java:171) [hapsigntoolv2.jar:?]
+	at com.huawei.signclient.hap.signtool.HapSignTool.processCmd(HapSignTool.java:80) [hapsigntoolv2.jar:?]
+	at com.huawei.signclient.hap.signtool.HapSignTool.main(HapSignTool.java:59) [hapsigntoolv2.jar:?]
+2026-12-14 03:31:49.231 [main-131] ERROR com.huawei.signclient.hap.verify.VerifyHap - verify: No Hap Signing Block before ZIP Central Directory

@@ -1,0 +1,30 @@
+{
+  "bundleName": "com.szdq.shenzhenebike",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "debug": false,
+  "buildMode": "release",
+  "compileSdkVersion": "26.0.0.38",
+  "targetAPIVersion": 26,
+  "minAPIVersion": 14,
+  "moduleName": "entry",
+  "abilities": [
+    "TuanjiePlayerAbility"
+  ],
+  "deviceTypes": [
+    "default",
+    "tablet"
+  ],
+  "nativeLibraries": [
+    "libs/arm64-v8a/libc++_shared.so",
+    "libs/arm64-v8a/libil2cpp.so",
+    "libs/arm64-v8a/libtuanjie.so"
+  ],
+  "entryCount": 32,
+  "hapBytes": 46439655,
+  "hapSha256": "E272565F75D26F1AF3993EBC7E478F19F61D270E0A65CE67910D4618A6DACC7A",
+  "signatureVerification": "FAILED: No Hap Signing Block before ZIP Central Directory (hapsigntoolv2 verify, 2026-12-14)",
+  "verifiedBuild": 13,
+  "appBytes": 15700315,
+  "appSha256": "3262526B92249C4553ACEF58066C5D8B785917B5A22CBD112168D4BB7AFD0C55"
+}
