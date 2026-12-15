@@ -1,0 +1,1045 @@
+{
+  "生成日期": "2026-12-14",
+  "记录数": 15,
+  "资产": [
+    {
+      "资产名": "Asphalt 02",
+      "slug": "asphalt_02",
+      "类型": "材质",
+      "M1 用途": "沥青路面（机动车道与一般路面）",
+      "用途说明": "直接使用；湿滑变体在引擎侧由本材质派生",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/asphalt_02",
+      "作者": "Rob Tuytel (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/asphalt_02.license.txt",
+      "许可证据片段": "yhaven.com/a/asphalt_02\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Rob Tuytel\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\":\"e",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/asphalt_02/asphalt_02_diff_1k.jpg",
+        "材质/asphalt_02/asphalt_02_nor_1k.jpg",
+        "材质/asphalt_02/asphalt_02_rough_1k.jpg",
+        "材质/asphalt_02/asphalt_02_ao_1k.jpg"
+      ],
+      "总字节": 3049197,
+      "sha256": {
+        "材质/asphalt_02/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+        "材质/asphalt_02/asphalt_02_nor_1k.jpg": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+        "材质/asphalt_02/asphalt_02_rough_1k.jpg": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+        "材质/asphalt_02/asphalt_02_ao_1k.jpg": "c7397b4187c53203592c68d1d52ce92cc42981c2154b15b9a685f2b5205a260d"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/asphalt_02/asphalt_02_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 731707,
+          "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+          "md5_来源站点提供": "fa19772d4817754c3efab708c651f5a8",
+          "md5_本地校验": "fa19772d4817754c3efab708c651f5a8",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/asphalt_02/asphalt_02_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 1240122,
+          "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+          "md5_来源站点提供": "338da8de636ea36133170578cac82e8e",
+          "md5_本地校验": "338da8de636ea36133170578cac82e8e",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/asphalt_02/asphalt_02_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 544032,
+          "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+          "md5_来源站点提供": "ec80a2929797c1b3ffc121c4f665585a",
+          "md5_本地校验": "ec80a2929797c1b3ffc121c4f665585a",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/asphalt_02/asphalt_02_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 533336,
+          "sha256": "c7397b4187c53203592c68d1d52ce92cc42981c2154b15b9a685f2b5205a260d",
+          "md5_来源站点提供": "db52e3eb4895bbf347246fe8d2d0ebe7",
+          "md5_本地校验": "db52e3eb4895bbf347246fe8d2d0ebe7",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Painted Concrete",
+      "slug": "painted_concrete",
+      "类型": "材质",
+      "M1 用途": "非机动车道涂层基材（绿/红涂层，引擎侧染色）",
+      "用途说明": "引擎侧调色后使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/painted_concrete",
+      "作者": "Dario Barresi (Processing); Dimitrios Savva (Photography)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/painted_concrete.license.txt",
+      "许可证据片段": ".com/a/painted_concrete\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Dario Barresi, Dimitrios Savva\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/painted_concrete/painted_concrete_diff_1k.jpg",
+        "材质/painted_concrete/painted_concrete_nor_1k.jpg",
+        "材质/painted_concrete/painted_concrete_rough_1k.jpg",
+        "材质/painted_concrete/painted_concrete_ao_1k.jpg"
+      ],
+      "总字节": 2872803,
+      "sha256": {
+        "材质/painted_concrete/painted_concrete_diff_1k.jpg": "eac7181921fdafb99aa46be75b664b32387c203e11e11b69ef352ad2aaae1203",
+        "材质/painted_concrete/painted_concrete_nor_1k.jpg": "54340caffe462cb372f5e4366a01e508b62413ee17f3e46708cd0f6f85cd041b",
+        "材质/painted_concrete/painted_concrete_rough_1k.jpg": "6b05b85c31f8ab4fe8ddab10968c2b99b1a699ec2e53695a9436347bf982d676",
+        "材质/painted_concrete/painted_concrete_ao_1k.jpg": "db9e43683c659a52caacb9098b7c89069600b22c1aaed8ed834f6b2b55c289ff"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/painted_concrete/painted_concrete_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 995059,
+          "sha256": "eac7181921fdafb99aa46be75b664b32387c203e11e11b69ef352ad2aaae1203",
+          "md5_来源站点提供": "57cc093c9a4226186da0149c2d759055",
+          "md5_本地校验": "57cc093c9a4226186da0149c2d759055",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_concrete/painted_concrete_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/painted_concrete/painted_concrete_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 553139,
+          "sha256": "54340caffe462cb372f5e4366a01e508b62413ee17f3e46708cd0f6f85cd041b",
+          "md5_来源站点提供": "a77bcb5b3b8bbfca4da665361a5dd97f",
+          "md5_本地校验": "a77bcb5b3b8bbfca4da665361a5dd97f",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_concrete/painted_concrete_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/painted_concrete/painted_concrete_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 420750,
+          "sha256": "6b05b85c31f8ab4fe8ddab10968c2b99b1a699ec2e53695a9436347bf982d676",
+          "md5_来源站点提供": "81b672f45842b6fa64d4f2e11830a9e8",
+          "md5_本地校验": "81b672f45842b6fa64d4f2e11830a9e8",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_concrete/painted_concrete_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/painted_concrete/painted_concrete_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 903855,
+          "sha256": "db9e43683c659a52caacb9098b7c89069600b22c1aaed8ed834f6b2b55c289ff",
+          "md5_来源站点提供": "2572dcf1645f138f997431c3d884fc95",
+          "md5_本地校验": "2572dcf1645f138f997431c3d884fc95",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_concrete/painted_concrete_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Concrete Layers 02",
+      "slug": "concrete_layers_02",
+      "类型": "材质",
+      "M1 用途": "混凝土（人行道、花箱、建筑基座）",
+      "用途说明": "直接使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/concrete_layers_02",
+      "作者": "Rob Tuytel (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/concrete_layers_02.license.txt",
+      "许可证据片段": "om/a/concrete_layers_02\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Rob Tuytel\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\":\"e",
+      "源站最大分辨率": "16384x16384",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/concrete_layers_02/concrete_layers_02_diff_1k.jpg",
+        "材质/concrete_layers_02/concrete_layers_02_nor_1k.jpg",
+        "材质/concrete_layers_02/concrete_layers_02_rough_1k.jpg",
+        "材质/concrete_layers_02/concrete_layers_02_ao_1k.jpg"
+      ],
+      "总字节": 2249976,
+      "sha256": {
+        "材质/concrete_layers_02/concrete_layers_02_diff_1k.jpg": "cca314fbb793e3928111912f1d6d4d79edf4420402e56019d70fec0bdc2efca5",
+        "材质/concrete_layers_02/concrete_layers_02_nor_1k.jpg": "ee35d817b5fa26f824479ef9d3a5ab308f4f33846c7d62d6583457dc900c6049",
+        "材质/concrete_layers_02/concrete_layers_02_rough_1k.jpg": "1120d3546b604db2db5ef300f2e16d4aee211d09e3b6ca67ce2350f714d9d087",
+        "材质/concrete_layers_02/concrete_layers_02_ao_1k.jpg": "86d1b7ff00dc1e24feca0582981e5ef938f50b0eeab7921d977334483bcb642e"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/concrete_layers_02/concrete_layers_02_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 598800,
+          "sha256": "cca314fbb793e3928111912f1d6d4d79edf4420402e56019d70fec0bdc2efca5",
+          "md5_来源站点提供": "d308cd7bb23bcf1208d37d4ba670c2e6",
+          "md5_本地校验": "d308cd7bb23bcf1208d37d4ba670c2e6",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_layers_02/concrete_layers_02_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/concrete_layers_02/concrete_layers_02_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 734532,
+          "sha256": "ee35d817b5fa26f824479ef9d3a5ab308f4f33846c7d62d6583457dc900c6049",
+          "md5_来源站点提供": "7706ee74f02099fda216a1815cf037eb",
+          "md5_本地校验": "7706ee74f02099fda216a1815cf037eb",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_layers_02/concrete_layers_02_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/concrete_layers_02/concrete_layers_02_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 445997,
+          "sha256": "1120d3546b604db2db5ef300f2e16d4aee211d09e3b6ca67ce2350f714d9d087",
+          "md5_来源站点提供": "73c4b3f5628ed29bf6c813f7978e185a",
+          "md5_本地校验": "73c4b3f5628ed29bf6c813f7978e185a",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_layers_02/concrete_layers_02_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/concrete_layers_02/concrete_layers_02_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 470647,
+          "sha256": "86d1b7ff00dc1e24feca0582981e5ef938f50b0eeab7921d977334483bcb642e",
+          "md5_来源站点提供": "6bcd87cce5c7cb6435e6ba29e4fcbbb3",
+          "md5_本地校验": "6bcd87cce5c7cb6435e6ba29e4fcbbb3",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_layers_02/concrete_layers_02_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Concrete Pavement",
+      "slug": "concrete_pavement",
+      "类型": "材质",
+      "M1 用途": "混凝土（路口、路缘、跨线桥体块）",
+      "用途说明": "直接使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/concrete_pavement",
+      "作者": "Charlotte Baglioni (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/concrete_pavement.license.txt",
+      "许可证据片段": "com/a/concrete_pavement\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Charlotte Baglioni\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLang",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/concrete_pavement/concrete_pavement_diff_1k.jpg",
+        "材质/concrete_pavement/concrete_pavement_nor_1k.jpg",
+        "材质/concrete_pavement/concrete_pavement_rough_1k.jpg",
+        "材质/concrete_pavement/concrete_pavement_ao_1k.jpg"
+      ],
+      "总字节": 3453308,
+      "sha256": {
+        "材质/concrete_pavement/concrete_pavement_diff_1k.jpg": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4",
+        "材质/concrete_pavement/concrete_pavement_nor_1k.jpg": "a5009e409ff0f7b2d19e1316fe5e2b2b4f28e4a6b79990a664be69d4e8a0e690",
+        "材质/concrete_pavement/concrete_pavement_rough_1k.jpg": "99f81099af07b009134b6a81bf0f95ab16da09c57156cc2ed534975664a68533",
+        "材质/concrete_pavement/concrete_pavement_ao_1k.jpg": "e8f529efda5559c428984880e265ec7e7711aa6de89f27a6b1d5ea2d44e446b8"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/concrete_pavement/concrete_pavement_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 926197,
+          "sha256": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4",
+          "md5_来源站点提供": "b7a0d071a3406d55a1c3e9a73a06df03",
+          "md5_本地校验": "b7a0d071a3406d55a1c3e9a73a06df03",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/concrete_pavement/concrete_pavement_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 1184345,
+          "sha256": "a5009e409ff0f7b2d19e1316fe5e2b2b4f28e4a6b79990a664be69d4e8a0e690",
+          "md5_来源站点提供": "025a1d4e910cf3e5b3d63ada43a791d8",
+          "md5_本地校验": "025a1d4e910cf3e5b3d63ada43a791d8",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/concrete_pavement/concrete_pavement_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 475799,
+          "sha256": "99f81099af07b009134b6a81bf0f95ab16da09c57156cc2ed534975664a68533",
+          "md5_来源站点提供": "e5a0fc9831bad12c7b3779179aa706f7",
+          "md5_本地校验": "e5a0fc9831bad12c7b3779179aa706f7",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/concrete_pavement/concrete_pavement_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 866967,
+          "sha256": "e8f529efda5559c428984880e265ec7e7711aa6de89f27a6b1d5ea2d44e446b8",
+          "md5_来源站点提供": "1c65e0b268fbdef5c4c13e080d15702f",
+          "md5_本地校验": "1c65e0b268fbdef5c4c13e080d15702f",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Brick Wall 006",
+      "slug": "brick_wall_006",
+      "类型": "材质",
+      "M1 用途": "砖墙（城中村握手楼、旧楼外墙）",
+      "用途说明": "直接使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/brick_wall_006",
+      "作者": "Jan Burghardt (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/brick_wall_006.license.txt",
+      "许可证据片段": "en.com/a/brick_wall_006\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Jan Burghardt\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\"",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/brick_wall_006/brick_wall_006_diff_1k.jpg",
+        "材质/brick_wall_006/brick_wall_006_nor_1k.jpg",
+        "材质/brick_wall_006/brick_wall_006_rough_1k.jpg",
+        "材质/brick_wall_006/brick_wall_006_ao_1k.jpg"
+      ],
+      "总字节": 3306820,
+      "sha256": {
+        "材质/brick_wall_006/brick_wall_006_diff_1k.jpg": "4af90c68ddaee080daaa41f3c3d974d47d7549fdf33014d756dd0d6d75622819",
+        "材质/brick_wall_006/brick_wall_006_nor_1k.jpg": "de73dbb74d1f686ea79f0d6d150af2aa73b95937cc019b9f37a2db60c4b8e074",
+        "材质/brick_wall_006/brick_wall_006_rough_1k.jpg": "851da6fa14f89b810f17ef8898a53c2f316f0969f5d89a802439e4d41eaa8cc6",
+        "材质/brick_wall_006/brick_wall_006_ao_1k.jpg": "3dbf091dd098cd296651ef2a27c70c5e934e7d7fdc216f8e3646cb867d1ee5b8"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/brick_wall_006/brick_wall_006_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 1107155,
+          "sha256": "4af90c68ddaee080daaa41f3c3d974d47d7549fdf33014d756dd0d6d75622819",
+          "md5_来源站点提供": "bca4cfee6a5aa6d4bac41e05dfc0cd40",
+          "md5_本地校验": "bca4cfee6a5aa6d4bac41e05dfc0cd40",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_006/brick_wall_006_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/brick_wall_006/brick_wall_006_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 1052217,
+          "sha256": "de73dbb74d1f686ea79f0d6d150af2aa73b95937cc019b9f37a2db60c4b8e074",
+          "md5_来源站点提供": "499473e4ce673cdbfa1784d045f80521",
+          "md5_本地校验": "499473e4ce673cdbfa1784d045f80521",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_006/brick_wall_006_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/brick_wall_006/brick_wall_006_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 441815,
+          "sha256": "851da6fa14f89b810f17ef8898a53c2f316f0969f5d89a802439e4d41eaa8cc6",
+          "md5_来源站点提供": "9e8cb428b9b630c14dcbc599e4c3cd00",
+          "md5_本地校验": "9e8cb428b9b630c14dcbc599e4c3cd00",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_006/brick_wall_006_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/brick_wall_006/brick_wall_006_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 705633,
+          "sha256": "3dbf091dd098cd296651ef2a27c70c5e934e7d7fdc216f8e3646cb867d1ee5b8",
+          "md5_来源站点提供": "2ed5a41bdf3e3e9625822dc146056f6d",
+          "md5_本地校验": "2ed5a41bdf3e3e9625822dc146056f6d",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_006/brick_wall_006_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Floor Tiles 08",
+      "slug": "floor_tiles_08",
+      "类型": "材质",
+      "M1 用途": "瓷砖/地砖（底商与骑楼地面）",
+      "用途说明": "直接使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/floor_tiles_08",
+      "作者": "Rob Tuytel (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/floor_tiles_08.license.txt",
+      "许可证据片段": "en.com/a/floor_tiles_08\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Rob Tuytel\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\":\"e",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/floor_tiles_08/floor_tiles_08_diff_1k.jpg",
+        "材质/floor_tiles_08/floor_tiles_08_nor_1k.jpg",
+        "材质/floor_tiles_08/floor_tiles_08_rough_1k.jpg",
+        "材质/floor_tiles_08/floor_tiles_08_ao_1k.jpg"
+      ],
+      "总字节": 1056258,
+      "sha256": {
+        "材质/floor_tiles_08/floor_tiles_08_diff_1k.jpg": "c618d589b732e22ae68d9a18af6baed551e1e736deb8d2039b2d8e7ffa320036",
+        "材质/floor_tiles_08/floor_tiles_08_nor_1k.jpg": "93a800229fb4406d1206fd4eca7697459ea46bc5b811bb13fca274dab38c97aa",
+        "材质/floor_tiles_08/floor_tiles_08_rough_1k.jpg": "436ac55cfbf394a45638e2b9c49377645a331e9d8109a429b1161dec7547c434",
+        "材质/floor_tiles_08/floor_tiles_08_ao_1k.jpg": "aa28d7ad19a3a7afbc8bb735f4cc7361eb0b587016db7d8983c0315c6dc89f13"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/floor_tiles_08/floor_tiles_08_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 414119,
+          "sha256": "c618d589b732e22ae68d9a18af6baed551e1e736deb8d2039b2d8e7ffa320036",
+          "md5_来源站点提供": "9bc91e302a76ad75a9b7e539fe48c28d",
+          "md5_本地校验": "9bc91e302a76ad75a9b7e539fe48c28d",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/floor_tiles_08/floor_tiles_08_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 259727,
+          "sha256": "93a800229fb4406d1206fd4eca7697459ea46bc5b811bb13fca274dab38c97aa",
+          "md5_来源站点提供": "bb50864feaf77042db591638f382d920",
+          "md5_本地校验": "bb50864feaf77042db591638f382d920",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/floor_tiles_08/floor_tiles_08_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 160616,
+          "sha256": "436ac55cfbf394a45638e2b9c49377645a331e9d8109a429b1161dec7547c434",
+          "md5_来源站点提供": "3d1bea97f901afcef3d8c2f8d4414b07",
+          "md5_本地校验": "3d1bea97f901afcef3d8c2f8d4414b07",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/floor_tiles_08/floor_tiles_08_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 221796,
+          "sha256": "aa28d7ad19a3a7afbc8bb735f4cc7361eb0b587016db7d8983c0315c6dc89f13",
+          "md5_来源站点提供": "cf189f1bdbcf3e1f750409f24ba5bf66",
+          "md5_本地校验": "cf189f1bdbcf3e1f750409f24ba5bf66",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Metal Plate",
+      "slug": "metal_plate",
+      "类型": "材质",
+      "M1 用途": "金属（护栏、充电桩、空调外机、垃圾桶）",
+      "用途说明": "直接使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/metal_plate",
+      "作者": "Rob Tuytel (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/metal_plate.license.txt",
+      "许可证据片段": "haven.com/a/metal_plate\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Rob Tuytel\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\":\"e",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/metal_plate/metal_plate_diff_1k.jpg",
+        "材质/metal_plate/metal_plate_nor_1k.jpg",
+        "材质/metal_plate/metal_plate_rough_1k.jpg",
+        "材质/metal_plate/metal_plate_ao_1k.jpg"
+      ],
+      "总字节": 2803743,
+      "sha256": {
+        "材质/metal_plate/metal_plate_diff_1k.jpg": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+        "材质/metal_plate/metal_plate_nor_1k.jpg": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+        "材质/metal_plate/metal_plate_rough_1k.jpg": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1",
+        "材质/metal_plate/metal_plate_ao_1k.jpg": "715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/metal_plate/metal_plate_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 692234,
+          "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+          "md5_来源站点提供": "bd9daf4c04046ca392a38b8df955ed26",
+          "md5_本地校验": "bd9daf4c04046ca392a38b8df955ed26",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/metal_plate/metal_plate_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 770307,
+          "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+          "md5_来源站点提供": "d379e66130ad6ccff217ac9b13de935d",
+          "md5_本地校验": "d379e66130ad6ccff217ac9b13de935d",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/metal_plate/metal_plate_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 775206,
+          "sha256": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1",
+          "md5_来源站点提供": "6e1c8672d804b90546a23db621515b16",
+          "md5_本地校验": "6e1c8672d804b90546a23db621515b16",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/metal_plate/metal_plate_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 565996,
+          "sha256": "715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd",
+          "md5_来源站点提供": "544f16f963e8904495834a94c71c7078",
+          "md5_本地校验": "544f16f963e8904495834a94c71c7078",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Rusty Metal 02",
+      "slug": "rusty_metal_02",
+      "类型": "材质",
+      "M1 用途": "金属旧化（配电箱、垃圾棚、旧护栏）",
+      "用途说明": "直接使用",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/rusty_metal_02",
+      "作者": "Rob Tuytel (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/rusty_metal_02.license.txt",
+      "许可证据片段": "en.com/a/rusty_metal_02\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Rob Tuytel\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\":\"e",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+        "材质/rusty_metal_02/rusty_metal_02_nor_1k.jpg",
+        "材质/rusty_metal_02/rusty_metal_02_rough_1k.jpg",
+        "材质/rusty_metal_02/rusty_metal_02_ao_1k.jpg"
+      ],
+      "总字节": 1561441,
+      "sha256": {
+        "材质/rusty_metal_02/rusty_metal_02_diff_1k.jpg": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9",
+        "材质/rusty_metal_02/rusty_metal_02_nor_1k.jpg": "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b",
+        "材质/rusty_metal_02/rusty_metal_02_rough_1k.jpg": "178deb5896232f0498555676e55a3be1d6d197e2211d8d17cb8386a868bfd54a",
+        "材质/rusty_metal_02/rusty_metal_02_ao_1k.jpg": "706691cbf624dd4591f1b66435efea48023f9bb04dd685110219cb4fe864d0f0"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 564932,
+          "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9",
+          "md5_来源站点提供": "476bff9959bc727bd4b83c0a9ac4aeaa",
+          "md5_本地校验": "476bff9959bc727bd4b83c0a9ac4aeaa",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/rusty_metal_02/rusty_metal_02_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 403156,
+          "sha256": "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b",
+          "md5_来源站点提供": "8d6dc7e26f2708ec59e2a739711c612b",
+          "md5_本地校验": "8d6dc7e26f2708ec59e2a739711c612b",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/rusty_metal_02/rusty_metal_02_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 135023,
+          "sha256": "178deb5896232f0498555676e55a3be1d6d197e2211d8d17cb8386a868bfd54a",
+          "md5_来源站点提供": "75551ad404e29489f9b75876da95a13a",
+          "md5_本地校验": "75551ad404e29489f9b75876da95a13a",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/rusty_metal_02/rusty_metal_02_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 458330,
+          "sha256": "706691cbf624dd4591f1b66435efea48023f9bb04dd685110219cb4fe864d0f0",
+          "md5_来源站点提供": "1ed11506b232ffe9ab1396683966f9f1",
+          "md5_本地校验": "1ed11506b232ffe9ab1396683966f9f1",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Painted Metal Shutter",
+      "slug": "painted_metal_shutter",
+      "类型": "材质",
+      "M1 用途": "店招面板底材（卷帘门、店招背板）",
+      "用途说明": "底材直接使用；霓虹发光层自制",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/painted_metal_shutter",
+      "作者": "Dario Barresi (Baking); Rico Cilliers (Processing ); Charlotte Baglioni (Photography)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/painted_metal_shutter.license.txt",
+      "许可证据片段": "a/painted_metal_shutter\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Dario Barresi, Rico Cilliers, Charlotte Baglioni\",\"isAccessibleForFree\":true,\"",
+      "源站最大分辨率": "8192x8192",
+      "入库分辨率": "1024x1024 (1K)",
+      "贴图通道": [
+        "albedo/基色",
+        "法线",
+        "粗糙度",
+        "环境光遮蔽"
+      ],
+      "文件": [
+        "材质/painted_metal_shutter/painted_metal_shutter_diff_1k.jpg",
+        "材质/painted_metal_shutter/painted_metal_shutter_nor_1k.jpg",
+        "材质/painted_metal_shutter/painted_metal_shutter_rough_1k.jpg",
+        "材质/painted_metal_shutter/painted_metal_shutter_ao_1k.jpg"
+      ],
+      "总字节": 2169929,
+      "sha256": {
+        "材质/painted_metal_shutter/painted_metal_shutter_diff_1k.jpg": "278394aabcb5a5bd560d9904358682acc5af23666b22bd1f12558789da4aa4d2",
+        "材质/painted_metal_shutter/painted_metal_shutter_nor_1k.jpg": "7545d778669c55e3e9bdc89355ce7190077c3ffdfb324e988ff9803a5bae5a46",
+        "材质/painted_metal_shutter/painted_metal_shutter_rough_1k.jpg": "bb32b8783a96b33e5807ecfdc242b69a08f0aeec4e0609f5dc9be62890ed88f2",
+        "材质/painted_metal_shutter/painted_metal_shutter_ao_1k.jpg": "21680c30033442ed5c0fa2424ec1f397acfcc7896016d02eb5b98b19aab5d8b7"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "albedo/基色",
+          "文件": "材质/painted_metal_shutter/painted_metal_shutter_diff_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 627333,
+          "sha256": "278394aabcb5a5bd560d9904358682acc5af23666b22bd1f12558789da4aa4d2",
+          "md5_来源站点提供": "b2b648a56ca737d51999525e857f499a",
+          "md5_本地校验": "b2b648a56ca737d51999525e857f499a",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_diff_1k.jpg"
+        },
+        {
+          "通道": "法线",
+          "文件": "材质/painted_metal_shutter/painted_metal_shutter_nor_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 730726,
+          "sha256": "7545d778669c55e3e9bdc89355ce7190077c3ffdfb324e988ff9803a5bae5a46",
+          "md5_来源站点提供": "a18c51114f00627f9e48254e870ceb91",
+          "md5_本地校验": "a18c51114f00627f9e48254e870ceb91",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_nor_gl_1k.jpg"
+        },
+        {
+          "通道": "粗糙度",
+          "文件": "材质/painted_metal_shutter/painted_metal_shutter_rough_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 547880,
+          "sha256": "bb32b8783a96b33e5807ecfdc242b69a08f0aeec4e0609f5dc9be62890ed88f2",
+          "md5_来源站点提供": "b593747ca3057c79815e485be57e5ff7",
+          "md5_本地校验": "b593747ca3057c79815e485be57e5ff7",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_rough_1k.jpg"
+        },
+        {
+          "通道": "环境光遮蔽",
+          "文件": "材质/painted_metal_shutter/painted_metal_shutter_ao_1k.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 263990,
+          "sha256": "21680c30033442ed5c0fa2424ec1f397acfcc7896016d02eb5b98b19aab5d8b7",
+          "md5_来源站点提供": "c3f7bdb91117b6ce762a8665aee6d829",
+          "md5_本地校验": "c3f7bdb91117b6ce762a8665aee6d829",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_metal_shutter/painted_metal_shutter_ao_1k.jpg"
+        }
+      ]
+    },
+    {
+      "资产名": "Facade 021 A",
+      "slug": "Facade021A",
+      "类型": "材质",
+      "M1 用途": "玻璃幕墙（写字楼立面）",
+      "用途说明": "直接使用",
+      "来源站点": "ambientCG",
+      "来源页面": "https://ambientcg.com/a/Facade021A",
+      "作者": "ambientCG 社区贡献者（站点 API 不返回作者字段，资产页 https://ambientcg.com/a/Facade021A 亦未公开标注作者）",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/Facade021A.license.txt",
+      "许可证据片段": "iv> Are the assets really free for any purpose? Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances. See the <a href=\"https://docs.ambientcg.com/l",
+      "源站最大分辨率": "1024x1024 (1K 包)",
+      "入库分辨率": "1024x1024 (1K)",
+      "站点标签": "021, 21, facade, facade021a, glass, modern, skyscraper, stone",
+      "发布日期": "2026-12-07 20:00:00",
+      "贴图通道": [
+        "AmbientOcclusion",
+        "Color",
+        "Emission",
+        "NormalGL",
+        "Roughness"
+      ],
+      "文件": [
+        "材质/Facade021A/Facade021A_1K_AmbientOcclusion.jpg",
+        "材质/Facade021A/Facade021A_1K_Color.jpg",
+        "材质/Facade021A/Facade021A_1K_Emission.jpg",
+        "材质/Facade021A/Facade021A_1K_NormalGL.jpg",
+        "材质/Facade021A/Facade021A_1K_Roughness.jpg"
+      ],
+      "总字节": 2602415,
+      "sha256": {
+        "材质/Facade021A/Facade021A_1K_AmbientOcclusion.jpg": "b35cf6ea1daa65da4de70dfd4c96813359153a8b95493408ec2e26692d1d7911",
+        "材质/Facade021A/Facade021A_1K_Color.jpg": "709cc0177b55cfe9766f8904790ff2c7b031e5423a19132fc727176ec33e73ff",
+        "材质/Facade021A/Facade021A_1K_Emission.jpg": "c7269ed127d209f7211e00edfcc7fcefeb1dd1f905ff4848529c45a11a06a522",
+        "材质/Facade021A/Facade021A_1K_NormalGL.jpg": "5199cba3595cca2dbf7e31adb02dfd48fab5424fbeed5b4ff23aed678d6c4b66",
+        "材质/Facade021A/Facade021A_1K_Roughness.jpg": "1e45eaa3880d3a2ef64c8eb2586588df5ebfcdc2e2137a3bfb5ebaf6b5a01d92"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "AmbientOcclusion",
+          "文件": "材质/Facade021A/Facade021A_1K_AmbientOcclusion.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 357670,
+          "sha256": "b35cf6ea1daa65da4de70dfd4c96813359153a8b95493408ec2e26692d1d7911",
+          "md5_本地校验": "9e4e739aeff9f43318f6552b917eafd3",
+          "下载URL": "https://ambientcg.com/get?file=Facade021A_1K-JPG.zip"
+        },
+        {
+          "通道": "Color",
+          "文件": "材质/Facade021A/Facade021A_1K_Color.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 977456,
+          "sha256": "709cc0177b55cfe9766f8904790ff2c7b031e5423a19132fc727176ec33e73ff",
+          "md5_本地校验": "2274182bc38f9817b80e074b192d09d5",
+          "下载URL": "https://ambientcg.com/get?file=Facade021A_1K-JPG.zip"
+        },
+        {
+          "通道": "Emission",
+          "文件": "材质/Facade021A/Facade021A_1K_Emission.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 5229,
+          "sha256": "c7269ed127d209f7211e00edfcc7fcefeb1dd1f905ff4848529c45a11a06a522",
+          "md5_本地校验": "29b7e6ca6870484c3c779d5b8bdad4f4",
+          "下载URL": "https://ambientcg.com/get?file=Facade021A_1K-JPG.zip"
+        },
+        {
+          "通道": "NormalGL",
+          "文件": "材质/Facade021A/Facade021A_1K_NormalGL.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 750063,
+          "sha256": "5199cba3595cca2dbf7e31adb02dfd48fab5424fbeed5b4ff23aed678d6c4b66",
+          "md5_本地校验": "6c2a959fcc2be55b994017d4e9e6a021",
+          "下载URL": "https://ambientcg.com/get?file=Facade021A_1K-JPG.zip"
+        },
+        {
+          "通道": "Roughness",
+          "文件": "材质/Facade021A/Facade021A_1K_Roughness.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 511997,
+          "sha256": "1e45eaa3880d3a2ef64c8eb2586588df5ebfcdc2e2137a3bfb5ebaf6b5a01d92",
+          "md5_本地校验": "e6cbd9430911cc2abcb3b40c976917c2",
+          "下载URL": "https://ambientcg.com/get?file=Facade021A_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "资产名": "Plastic 018 B",
+      "slug": "Plastic018B",
+      "类型": "材质",
+      "M1 用途": "塑料件（外卖箱、车壳、坐垫壳体）",
+      "用途说明": "直接使用",
+      "来源站点": "ambientCG",
+      "来源页面": "https://ambientcg.com/a/Plastic018B",
+      "作者": "ambientCG 社区贡献者（站点 API 不返回作者字段，资产页 https://ambientcg.com/a/Plastic018B 亦未公开标注作者）",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/Plastic018B.license.txt",
+      "许可证据片段": "iv> Are the assets really free for any purpose? Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances. See the <a href=\"https://docs.ambientcg.com/l",
+      "源站最大分辨率": "1024x1024 (1K 包)",
+      "入库分辨率": "1024x1024 (1K)",
+      "站点标签": "18, dirty, gray, plastic, scratched",
+      "发布日期": "2023-07-20 12:00:00",
+      "贴图通道": [
+        "Color",
+        "NormalGL",
+        "Roughness"
+      ],
+      "文件": [
+        "材质/Plastic018B/Plastic018B_1K_Color.jpg",
+        "材质/Plastic018B/Plastic018B_1K_NormalGL.jpg",
+        "材质/Plastic018B/Plastic018B_1K_Roughness.jpg"
+      ],
+      "总字节": 2935693,
+      "sha256": {
+        "材质/Plastic018B/Plastic018B_1K_Color.jpg": "e01e0e63040d29daf273b63693766d8d978c7b6925b9261762ac9481bf530298",
+        "材质/Plastic018B/Plastic018B_1K_NormalGL.jpg": "c4b0a653995f0d0a928f229cef7e9b0602fbf67631a3d4246e28a2bcc14cbffb",
+        "材质/Plastic018B/Plastic018B_1K_Roughness.jpg": "63c639053e6c9bfb83509abc875c869222f5c86904b994147a00b41167463b67"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "Color",
+          "文件": "材质/Plastic018B/Plastic018B_1K_Color.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 631701,
+          "sha256": "e01e0e63040d29daf273b63693766d8d978c7b6925b9261762ac9481bf530298",
+          "md5_本地校验": "500ba7adcc66fe9f6fde0e8f40f57ffd",
+          "下载URL": "https://ambientcg.com/get?file=Plastic018B_1K-JPG.zip"
+        },
+        {
+          "通道": "NormalGL",
+          "文件": "材质/Plastic018B/Plastic018B_1K_NormalGL.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 1641574,
+          "sha256": "c4b0a653995f0d0a928f229cef7e9b0602fbf67631a3d4246e28a2bcc14cbffb",
+          "md5_本地校验": "b2dbb3c5b1ac7086cba8c0b1bd353a51",
+          "下载URL": "https://ambientcg.com/get?file=Plastic018B_1K-JPG.zip"
+        },
+        {
+          "通道": "Roughness",
+          "文件": "材质/Plastic018B/Plastic018B_1K_Roughness.jpg",
+          "格式": "JPG",
+          "分辨率": "1024x1024",
+          "字节": 662418,
+          "sha256": "63c639053e6c9bfb83509abc875c869222f5c86904b994147a00b41167463b67",
+          "md5_本地校验": "38be83e8e4ae4bfa06a198716f174111",
+          "下载URL": "https://ambientcg.com/get?file=Plastic018B_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "资产名": "Joburg Central Sunset",
+      "slug": "sunset_jhbcentral",
+      "类型": "HDRI",
+      "M1 用途": "黄昏城市天光（17:30 时段预设）",
+      "用途说明": "直接使用（引擎侧转成环境光/反射探针）",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/sunset_jhbcentral",
+      "作者": "Greg Zaal (Processing); Dimitrios Savva (Photography)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/sunset_jhbcentral.license.txt",
+      "许可证据片段": "com/a/sunset_jhbcentral\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Greg Zaal, Dimitrios Savva\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true",
+      "源站最大分辨率": "24576x12288",
+      "入库分辨率": "1024x512 (1K equirect)",
+      "贴图通道": [
+        "RGBE .hdr 全景"
+      ],
+      "文件": [
+        "HDRI/sunset_jhbcentral/sunset_jhbcentral_1k.hdr"
+      ],
+      "总字节": 1573705,
+      "sha256": {
+        "HDRI/sunset_jhbcentral/sunset_jhbcentral_1k.hdr": "39a9c6b391e9bda935501eb5abbe200c38959f054902050ca198d82e9f20b65b"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "HDR",
+          "文件": "HDRI/sunset_jhbcentral/sunset_jhbcentral_1k.hdr",
+          "格式": "HDR",
+          "分辨率": "1024x512",
+          "字节": 1573705,
+          "sha256": "39a9c6b391e9bda935501eb5abbe200c38959f054902050ca198d82e9f20b65b",
+          "md5_本地校验": "97335a81ba615beb6f6ae0da707ecd75",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/sunset_jhbcentral_1k.hdr"
+        }
+      ]
+    },
+    {
+      "资产名": "Modern Evening Street",
+      "slug": "modern_evening_street",
+      "类型": "HDRI",
+      "M1 用途": "蓝调/傍晚街景天光（18:30 时段预设）",
+      "用途说明": "直接使用（引擎侧转成环境光/反射探针）",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/modern_evening_street",
+      "作者": "Grzegorz Wronkowski (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/modern_evening_street.license.txt",
+      "许可证据片段": "a/modern_evening_street\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Grzegorz Wronkowski\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLan",
+      "源站最大分辨率": "20480x10240",
+      "入库分辨率": "1024x512 (1K equirect)",
+      "贴图通道": [
+        "RGBE .hdr 全景"
+      ],
+      "文件": [
+        "HDRI/modern_evening_street/modern_evening_street_1k.hdr"
+      ],
+      "总字节": 1651202,
+      "sha256": {
+        "HDRI/modern_evening_street/modern_evening_street_1k.hdr": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "HDR",
+          "文件": "HDRI/modern_evening_street/modern_evening_street_1k.hdr",
+          "格式": "HDR",
+          "分辨率": "1024x512",
+          "字节": 1651202,
+          "sha256": "60a94c41cb1488c7c33c6f65994b31609af95b3f58a857b766a46653fc346270",
+          "md5_本地校验": "89a5d4dae860c97e465ca8582ed73737",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/modern_evening_street_1k.hdr"
+        }
+      ]
+    },
+    {
+      "资产名": "Shanghai Bund",
+      "slug": "shanghai_bund",
+      "类型": "HDRI",
+      "M1 用途": "夜景天光（19:30+ 时段预设，中国城市霓虹）",
+      "用途说明": "直接使用（引擎侧转成环境光/反射探针）",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/shanghai_bund",
+      "作者": "Greg Zaal (All)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/shanghai_bund.license.txt",
+      "许可证据片段": "ven.com/a/shanghai_bund\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Greg Zaal\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"inLanguage\":\"en",
+      "源站最大分辨率": "16384x8192",
+      "入库分辨率": "1024x512 (1K equirect)",
+      "贴图通道": [
+        "RGBE .hdr 全景"
+      ],
+      "文件": [
+        "HDRI/shanghai_bund/shanghai_bund_1k.hdr"
+      ],
+      "总字节": 1640377,
+      "sha256": {
+        "HDRI/shanghai_bund/shanghai_bund_1k.hdr": "77276a6b67cbf09611efc46e55871eead34e1fc6fa107db412207b91cf74697e"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "HDR",
+          "文件": "HDRI/shanghai_bund/shanghai_bund_1k.hdr",
+          "格式": "HDR",
+          "分辨率": "1024x512",
+          "字节": 1640377,
+          "sha256": "77276a6b67cbf09611efc46e55871eead34e1fc6fa107db412207b91cf74697e",
+          "md5_本地校验": "682071576d231d9ed36309cbe511309f",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/shanghai_bund_1k.hdr"
+        }
+      ]
+    },
+    {
+      "资产名": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "slug": "kloofendal_48d_partly_cloudy_puresky",
+      "类型": "HDRI",
+      "M1 用途": "晴天补光（环境反射与日光底子）",
+      "用途说明": "直接使用（引擎侧转成环境光/反射探针）",
+      "来源站点": "Poly Haven",
+      "来源页面": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "作者": "Greg Zaal (Original); Jarod Guest (Sky edits)",
+      "许可": "CC0 1.0 (Public Domain Dedication)",
+      "许可证据": "来源证据/kloofendal_48d_partly_cloudy_puresky.license.txt",
+      "许可证据片段": "d_partly_cloudy_puresky\",\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"acquireLicensePage\":\"https://polyhaven.com/license\",\"copyrightNotice\":\"CC0 1.0 Universal - public domain dedication, no attribution required\",\"creditText\":\"Greg Zaal, Jarod Guest\",\"isAccessibleForFree\":true,\"isFamilyFriendly\":true,\"in",
+      "源站最大分辨率": "16384x8192",
+      "入库分辨率": "1024x512 (1K equirect)",
+      "贴图通道": [
+        "RGBE .hdr 全景"
+      ],
+      "文件": [
+        "HDRI/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+      ],
+      "总字节": 1435119,
+      "sha256": {
+        "HDRI/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_1k.hdr": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+      },
+      "下载日期": "2026-12-14",
+      "详细": [
+        {
+          "通道": "HDR",
+          "文件": "HDRI/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+          "格式": "HDR",
+          "分辨率": "1024x512",
+          "字节": 1435119,
+          "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+          "md5_本地校验": "c69498687e876bf68d2a8b8a62234eb9",
+          "下载URL": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>骑行 HUD 原型 v0.1 · 深圳电鸡模拟器</title>
+<!--
+  2026-12-13 · 妙手（ui-designer）· 规格依据：美术方向/HUD设计-v0.2.md、UI设计/03(§12)、04
+  三档 ride 场景 + 双主题切换；页内自检：触控命中≥48dp、最小字号（小屏≥14dp）、玻璃最坏对比度、事件横幅底部居中。
+  仅浏览器原型证据，不等于引擎实测。
+-->
+<style>
+  :root{
+    --gray-100:#E8ECEF; --gray-300:#6B7580; --gray-500:#9AA4AE; --gray-600:#5B6570;
+    --gray-700:#2C333B; --gray-800:#1F242B; --gray-900:#161A1F; --gray-950:#0E1114;
+    --teal-400:#2EC4B6; --teal-600:#1B9E93; --teal-950:#06231F;
+    --amber-400:#FFB020; --red-400:#FF5A5A; --green-400:#5FD38D; --blue-400:#4DA3FF; --warm:#FF8A3D;
+    --lt-bg-app:#F2F5F8; --lt-bg-card:#FFFFFF; --lt-bg-elevated:#EDF1F5;
+    --lt-border:#D7DEE6; --lt-border-strong:#6E7A87;
+    --lt-text-primary:#141B24; --lt-text-secondary:#5B6673;
+    --lt-accent-text:#0F6560; --lt-accent-fill:#158078; --lt-on-accent:#FFFFFF;
+    --lt-warn:#8F5600; --lt-danger:#B91F1F; --lt-success:#1B6B3F; --lt-info:#1D5FD0;
+    --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --digit:"Barlow SemiBold","SZDQ Digit",var(--font);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#1b1e22;font-family:var(--font);color:#ddd}
+  header{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#222;flex-wrap:wrap}
+  header h1{font-size:15px;margin:0;font-weight:600;color:#eee}
+  header .seg{display:inline-flex;border:1px solid #555;border-radius:8px;overflow:hidden}
+  header .seg button{font:inherit;font-size:13px;padding:6px 14px;background:#3a3a3a;color:#ccc;border:0;cursor:pointer}
+  header .seg button[aria-checked="true"]{background:#57606a;color:#fff}
+  header .hint{font-size:11px;color:#999}
+  main{padding:14px;display:flex;justify-content:center}
+  .stage{display:flex;gap:14px;align-items:flex-start}
+
+  /* ===== 设备框与档位（em 随档位缩放）===== */
+  .frame{position:relative;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;
+    font-size:var(--fs);color:var(--text);transition:background-color .2s,color .2s}
+  .frame[data-tier="s"]{width:390px;height:221px;--fs:14px;--touch:56px}
+  .frame[data-tier="m"]{width:1024px;height:700px;--fs:16px;--touch:48px}
+  .frame[data-tier="l"]{width:1366px;height:768px;--fs:18px;--touch:48px}
+  .frame::before{content:"";position:absolute;inset:0;background:rgba(5,7,10,.35);pointer-events:none}
+  .frame[data-theme="light"]::before{background:rgba(244,246,248,.22)}
+
+  /* ===== HUD 语义层 ===== */
+  .frame[data-theme="dark"]{
+    --text:var(--gray-100); --text2:var(--gray-500); --text-disabled:var(--gray-300);
+    --accent:var(--teal-400); --on-accent:var(--teal-950);
+    --warn:var(--amber-400); --danger:var(--red-400); --success:var(--green-400); --info:var(--blue-400);
+    --tint:20,23,26; --line:rgba(255,255,255,.14); --target:#242424;
+  }
+  .frame[data-theme="light"]{
+    --text:var(--lt-text-primary); --text2:var(--lt-text-secondary); --text-disabled:#9AA4AE;
+    --accent:var(--lt-accent-fill); --on-accent:var(--lt-on-accent);
+    --warn:var(--lt-warn); --danger:var(--lt-danger); --success:var(--lt-success); --info:var(--lt-info);
+    --tint:255,255,255; --line:rgba(15,23,32,.16); --target:#E6E9ED;
+  }
+
+  .hud{position:absolute;inset:0;z-index:2;font-size:var(--fs)}
+  .panel{position:absolute;background:rgba(var(--tint),.30);backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid var(--line);border-radius:.9em;color:var(--text)}
+  /* 玻璃边缘：深色用白 rim，浅色用深描边 + 顶内高光 + 投影，保证白底上层次可读 */
+  .frame[data-theme="dark"] .panel{box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10)}
+  .frame[data-theme="light"] .panel{box-shadow:0 2px 12px rgba(15,23,32,.14), inset 0 1px 0 rgba(255,255,255,.9)}
+  .ghost-btn{font:inherit;font-size:1em;background:transparent;border:1px solid var(--line);color:var(--accent-text,var(--accent));
+    border-radius:.7em;height:var(--touch);padding:0 1em;cursor:pointer;display:inline-flex;align-items:center;gap:.3em}
+  .frame[data-theme="light"] .ghost-btn{color:var(--lt-accent-text)}
+  .iconbtn{width:var(--touch);height:var(--touch);border-radius:.7em;background:rgba(var(--tint),.55);
+    backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--text);
+    display:inline-flex;align-items:center;justify-content:center;font-size:1em;cursor:pointer}
+  .chip{display:inline-flex;align-items:center;gap:.35em;background:rgba(var(--tint),.55);backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:999px;color:var(--text);padding:.1em .55em;font-size:1em;height:1.7em}
+  .ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+  .iconbtn .ic{width:1.15em;height:1.15em}
+
+  /* 仪表 */
+  .cluster{display:flex;align-items:center;gap:1em;padding:.6em .8em;left:.8em;bottom:.8em}
+  .gauge{position:relative;width:6.2em;height:6.2em;flex:none}
+  .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .gauge .track{stroke:rgba(127,140,150,.35)}
+  .gauge .val{stroke:var(--accent)}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge .num b{font-family:var(--digit);font-size:1.9em;line-height:1;color:var(--text)}
+  .gauge .num span{font-size:1em;color:var(--text2);margin-top:.2em}
+  .bat{display:flex;flex-direction:column;gap:.1em}
+  .bat b{font-family:var(--digit);font-size:1.15em;color:var(--success);font-weight:600}
+  .bat span{font-size:1em;color:var(--text2)}
+  .bat.low b{color:var(--warn)}
+
+  /* 横幅 / Toast */
+  .banner{left:50%;transform:translateX(-50%);bottom:3.2em;display:flex;align-items:center;gap:.5em;
+    padding:.5em .8em;border-radius:.8em;font-size:1em;max-width:84%;border-left:.28em solid var(--warm);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toast{left:50%;transform:translateX(-50%);bottom:6.2em;padding:.35em .8em;border-radius:999px;
+    font-size:1em;background:rgba(var(--tint),.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%}
+  /* 小/中屏仪表组合较高，横幅与 Toast 上移避让（保持底部居中的相对锚点） */
+  .frame[data-tier="s"] .banner,.frame[data-tier="m"] .banner{bottom:8em}
+  .frame[data-tier="s"] .toast,.frame[data-tier="m"] .toast{bottom:10.6em}
+
+  /* 小地图 / 状态组 / 键位 */
+  .minimap{left:.8em;top:.8em;width:9.4em;height:6.2em;padding:.5em}
+  .minimap svg{width:100%;height:100%}
+  .minimap text{font-size:1em}
+  .state-group{right:.8em;top:.8em;display:flex;gap:.4em}
+  .sysicons{right:.8em;top:.8em;display:flex;gap:.4em}
+  .keys{right:1em;bottom:5.4em;padding:.5em .7em;font-size:1em;color:var(--text2);line-height:1.9;text-align:right}
+  .keys kbd{background:rgba(127,140,150,.25);border-radius:.3em;padding:.05em .4em;color:var(--text);font-family:var(--font)}
+
+  .clock{top:.8em;left:50%;transform:translateX(-50%)}
+  .actions{right:.8em;bottom:.8em;display:flex;gap:.5em;align-items:center}
+
+  /* 三档显隐（HUD v0.2 §3 包含关系） */
+  .only-m,.only-l{display:none}
+  .frame[data-tier="m"] .only-m{display:inline-flex}
+  .frame[data-tier="m"] .cluster{gap:.8em}
+  .frame[data-tier="l"] .only-m,.frame[data-tier="l"] .only-l{display:inline-flex}
+  .frame[data-tier="l"] .keys{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="8" width="16" height="8.5" rx="2.5"/><path d="M21.5 11v2.5"/><path d="M6 11v2.5"/></symbol>
+    <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 14.4c.9 1.1 2.1 1.7 3.4 1.7s2.5-.6 3.4-1.7"/><path d="M9 9.6h.01M15 9.6h.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.6h2.2l1.2-2h8.2l1.2 2h2.2A1.6 1.6 0 0 1 20.6 10v7a1.6 1.6 0 0 1-1.6 1.6H4A1.6 1.6 0 0 1 2.4 17v-7A1.6 1.6 0 0 1 4 8.6z"/><circle cx="12" cy="12.7" r="3.4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.6h3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+    <symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h2.5l4 3.6v-11L6.5 10H4z"/><path d="M14.2 9.6a3.8 3.8 0 0 1 0 4.8"/><path d="M16.6 7.2a7.2 7.2 0 0 1 0 9.6"/></symbol>
+    <symbol id="i-turn-left" viewBox="0 0 24 24"><path d="M8.5 6.5 4.5 11l4 4.5"/><path d="M4.5 11H15a4.5 4.5 0 0 1 0 9h-3.5"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.8v5h5"/></symbol>
+  </defs>
+</svg>
+<header>
+  <h1>骑行 HUD 原型 v0.1（HUD设计-v0.2 落地）</h1>
+  <div class="seg" id="tierSeg">
+    <button data-tier="s">小屏 390×221</button>
+    <button data-tier="m" aria-checked="true">中屏 1024×700</button>
+    <button data-tier="l">大屏 1366×768</button>
+  </div>
+  <button class="ghost-btn" id="themeBtn" style="color:#ccc;border-color:#555;height:34px">切换浅色主题</button>
+  <span class="hint">HUD v0.2 规格 · 自检结果在 window.__result · 底图为概念图仅示意</span>
+</header>
+<main><div class="stage">
+  <div class="frame" id="frame" data-tier="m" data-theme="dark" style="background-image:url('03-概念图占位.png')">
+    <div class="hud">
+      <!-- 仪表 -->
+      <div class="panel cluster">
+        <div class="gauge">
+          <svg viewBox="0 0 104 104"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="289"/><circle class="val" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="160"/></svg>
+          <div class="num"><b>18</b><span>km/h</span></div>
+        </div>
+        <div class="bat"><b>68%</b><span>电量</span></div>
+        <div class="bat low only-m"><b>15</b><span>km/h 限速</span></div>
+      </div>
+      <!-- 顶部时钟 -->
+      <div class="panel clock"><span class="chip">19:42 · 小雨 24°</span></div>
+      <!-- 小地图（中屏以上） -->
+      <div class="panel minimap only-m">
+        <svg viewBox="0 0 150 100">
+          <path d="M10,80 C40,70 60,90 85,60 S130,30 142,14" fill="none" stroke="#2EC4B6" stroke-width="2.5" opacity=".85"/>
+          <circle cx="10" cy="80" r="4" fill="#2EC4B6"/><circle cx="85" cy="60" r="3.5" fill="none" stroke="#9AA4AE" stroke-width="1.5"/>
+          <circle cx="142" cy="14" r="4" fill="#FF8A3D"/><rect x="130" y="66" width="10" height="8" rx="2" fill="#5FD38D" opacity=".9"/>
+          <text x="18" y="96" fill="#9AA4AE" font-size="9">距家 3.2 km</text>
+        </svg>
+      </div>
+      <!-- 右上：状态组（大屏 chips）＋ 手机 / 暂停 -->
+      <div class="panel sysicons">
+        <span class="chip only-l"><svg class="ic"><use href="#i-battery"/></svg>68%</span><span class="chip only-l"><svg class="ic"><use href="#i-status"/></svg>74</span><span class="chip only-l">¥ 50</span><span class="chip only-l"><svg class="ic"><use href="#i-camera"/></svg>拍照</span>
+        <span class="iconbtn"><svg class="ic"><use href="#i-phone"/></svg></span><span class="iconbtn"><svg class="ic"><use href="#i-pause"/></svg></span>
+      </div>
+      <!-- 键位面板（大屏） -->
+      <div class="panel keys only-l">
+        <kbd>W</kbd>油门 <kbd>S</kbd>刹车 <kbd>F</kbd>鸣笛 <kbd>V</kbd>视角<br>
+        <kbd>E</kbd>交互 <kbd>Tab</kbd>手机 <kbd>Esc</kbd>暂停 <kbd>P</kbd>拍照
+      </div>
+      <!-- 操作键 -->
+      <div class="panel actions">
+        <button class="ghost-btn only-m"><svg class="ic"><use href="#i-turn-left"/></svg>左转</button>
+        <button class="ghost-btn only-m"><svg class="ic"><use href="#i-horn"/></svg>鸣笛</button>
+        <button class="ghost-btn only-m"><svg class="ic"><use href="#i-replay"/></svg>回看</button>
+        <button class="ghost-btn">E 交互</button>
+      </div>
+      <!-- Toast 与事件横幅 -->
+      <div class="panel toast">占道施工 · 已重新规划路线</div>
+      <div class="panel banner">铁骑前方路口查车 · 建议绕行</div>
+    </div>
+  </div>
+</div></main>
+
+<script>
+(function(){
+  const frame=document.getElementById('frame');
+  const IMGS={s:'../美术方向/10-逆行电动车迎面而来-T03.png',
+              m:'../美术方向/04-城中村夜市.png',
+              l:'../美术方向/02-主干道电动车大军-黄昏-v2.png'};
+  function setTier(t){frame.dataset.tier=t;frame.style.backgroundImage=`url('${IMGS[t]}')`;
+    document.querySelectorAll('#tierSeg button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.tier===t)));}
+  document.getElementById('tierSeg').addEventListener('click',e=>{if(e.target.dataset.tier)setTier(e.target.dataset.tier);});
+  document.getElementById('themeBtn').addEventListener('click',()=>{
+    frame.dataset.theme=frame.dataset.theme==='dark'?'light':'dark';});
+  frame.style.backgroundImage=`url('${IMGS.m}')`;
+
+  /* ================= 自检 ================= */
+  function lum(hex){const h=hex.replace('#','');const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+  function cr(a,b){const la=lum(a),lb=lum(b);return (Math.max(la,lb)+.05)/(Math.min(la,lb)+.05);}
+  const THEME={
+    dark:{target:'#242424',pairs:[['正文','#E8ECEF'],['次要','#9AA4AE'],['警示','#FFB020'],['错误','#FF5A5A'],['成功','#5FD38D'],['信息','#4DA3FF']],btn:['#06231F','#2EC4B6']},
+    light:{target:'#E6E9ED',pairs:[['正文','#141B24'],['次要','#5B6673'],['警示','#8F5600'],['错误','#B91F1F'],['成功','#1B6B3F'],['信息','#1D5FD0']],btn:['#FFFFFF','#158078']}
+  };
+  function runCheck(){
+    const tier=frame.dataset.tier, theme=frame.dataset.theme;
+    const th=THEME[theme];
+    const fails=[];
+    /* A 触控命中（小屏门槛 56dp、其余 48dp；隐藏档不检）*/
+    const touch=parseFloat(getComputedStyle(frame).getPropertyValue('--touch'))||48;
+    const hitGate=tier==='s'?56:48;
+    document.querySelectorAll('.hud button,.hud .iconbtn').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.width===0&&r.height===0)return;
+      if(r.width<hitGate-0.5||r.height<hitGate-0.5)fails.push('HIT '+el.textContent.trim().slice(0,8)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' gate'+hitGate);
+    });
+    /* B 最小字号（门槛＝本档基准字号；隐藏档不检）*/
+    const base=parseFloat(getComputedStyle(frame).fontSize);
+    const minFonts=[];
+    document.querySelectorAll('.hud *').forEach(el=>{
+      const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+      if(!own)return;
+      const r=el.getBoundingClientRect();
+      if(r.width===0&&r.height===0)return;
+      const fs=parseFloat(getComputedStyle(el).fontSize);
+      minFonts.push(fs);
+      if(fs<base-0.05)fails.push('FONT '+String(el.className||el.tagName)+' '+fs.toFixed(1)+' gate'+base);
+    });
+    /* C 玻璃最坏对比度 */
+    const rows=th.pairs.map(([k,c])=>({name:k,fg:c,bg:th.target,ratio:+cr(c,th.target).toFixed(2)}));
+    rows.push({name:'主按钮字/底',fg:th.btn[0],bg:th.btn[1],ratio:+cr(th.btn[0],th.btn[1]).toFixed(2)});
+    for(const r of rows)if(r.ratio<4.5)fails.push('CR '+r.name+' '+r.ratio);
+    /* D 事件横幅底部居中 */
+    const b=document.querySelector('.hud .banner');const fr=frame.getBoundingClientRect();const br=b.getBoundingClientRect();
+    const off=Math.abs((br.left+br.right)/2-(fr.left+fr.right)/2);
+    const centered=off<fr.width*0.02;
+    const bottomGap=fr.bottom-br.bottom;
+    if(!centered)fails.push('BANNER center offset '+off.toFixed(1));
+    if(bottomGap<40||bottomGap>150)fails.push('BANNER bottom gap '+bottomGap.toFixed(0));
+    const res={tier,theme,touchPx:touch,hitGate,bannerCentered:centered,bannerBottomGap:Math.round(bottomGap),
+      baseFont:base,minFont:+(minFonts.length?Math.min(...minFonts):0).toFixed(1),
+      contrasts:rows,fails};
+    return res;
+  }
+  window.__runCheck=runCheck;
+})();
+</script>
+</body>
+</html>

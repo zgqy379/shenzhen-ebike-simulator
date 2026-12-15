@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>HUD v0.2 三档示意 · 深圳电鸡模拟器</title>
+<!--
+  2026-12-13 · 妙手（ui-designer）· 对应 美术方向/HUD设计-v0.2.md
+  自包含示意：三档并排纵向排列，玻璃渲染在概念图底图上；仅作视觉与规格示意，不作引擎证据。
+-->
+<style>
+  :root{
+    --glass-bg:rgba(20,23,26,.30); --glass-line:rgba(255,255,255,.14);
+    --text:#E8ECEF; --text-2:#9AA4AE;
+    --accent:#2EC4B6; --on-accent:#06231F; --warn:#FFB020; --danger:#FF5A5A;
+    --energy:#5FD38D; --warm:#FF8A3D; --info:#4DA3FF;
+    --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --digit:"Barlow SemiBold","SZDQ Digit",var(--font);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#1b1e22;font-family:var(--font);color:#ddd;padding:16px}
+  h1{font-size:15px;margin:0 0 4px;color:#eee}
+  .sub{font-size:12px;color:#999;margin-bottom:14px}
+  .tier-label{font-size:12px;color:#888;margin:14px 0 6px;letter-spacing:.06em}
+
+  /* ===== 设备框 ===== */
+  .frame{position:relative;border-radius:14px;overflow:hidden;margin:0 auto 8px;
+    box-shadow:0 8px 30px rgba(0,0,0,.5);background-size:cover;background-position:center}
+  .frame:after{content:"";position:absolute;inset:0;background:rgba(5,7,10,.35);pointer-events:none}
+  .f-small{width:390px;height:221px}
+  .f-mid{width:1024px;height:576px}
+  .f-large{width:1366px;height:768px}
+
+  /* ===== HUD 层 ===== */
+  .hud{position:absolute;inset:0;z-index:2}
+  .panel{position:absolute;background:var(--glass-bg);backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid var(--glass-line);border-radius:14px;color:var(--text)}
+  .chip{display:inline-flex;align-items:center;gap:4px;background:rgba(20,23,26,.55);
+    backdrop-filter:blur(12px);border:1px solid var(--glass-line);border-radius:999px;
+    color:var(--text);padding:2px 8px;font-size:11px}
+  .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+    background:rgba(20,23,26,.55);backdrop-filter:blur(12px);border:1px solid var(--glass-line);color:var(--text)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--glass-line);color:var(--accent);
+    border-radius:10px;padding:0 10px;height:34px;font-size:12px;font-family:var(--font)}
+  .ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+  .iconbtn .ic{width:18px;height:18px}
+  .chip .ic{width:14px;height:14px;vertical-align:-2px}
+
+  /* 仪表 */
+  .cluster{display:flex;align-items:center;gap:12px;padding:10px 12px}
+  .gauge{position:relative;width:104px;height:104px}
+  .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .gauge .track{stroke:rgba(255,255,255,.14)}
+  .gauge .val{stroke:var(--accent)}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge .num b{font-family:var(--digit);font-size:26px;line-height:1;color:var(--text)}
+  .gauge .num span{font-size:9px;color:var(--text-2);margin-top:2px}
+  .speed-red .val{stroke:var(--danger)}
+  .bat{ display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bat .num{font-family:var(--digit);font-size:18px;color:var(--energy)}
+  .bat .lbl{font-size:9px;color:var(--text-2)}
+  .bat.low .num{color:var(--warn)}
+
+  /* 事件横幅 + Toast */
+  .banner{left:50%;transform:translateX(-50%);bottom:52px;display:flex;align-items:center;gap:8px;
+    padding:8px 12px;border-radius:12px;font-size:12px;max-width:82%}
+  .banner.story{border-left:4px solid var(--warm)}
+  .toast{left:50%;transform:translateX(-50%);bottom:96px;padding:6px 12px;border-radius:999px;
+    font-size:11px;background:rgba(10,12,15,.7);border:1px solid var(--glass-line)}
+
+  /* 小地图 */
+  .minimap{left:12px;top:12px;width:150px;height:100px;padding:8px}
+  .minimap svg{width:100%;height:100%}
+  .state-group{right:12px;top:12px;display:flex;gap:6px}
+  .keys{right:12px;bottom:12px;padding:8px 10px;font-size:10px;color:var(--text-2);line-height:1.9;text-align:right}
+  .keys kbd{background:rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;color:var(--text);font-family:var(--font)}
+
+  /* 布局锚点（三档差异） */
+  .f-small .cluster{left:10px;bottom:10px}
+  .f-small .clock{top:10px;left:50%;transform:translateX(-50%)}
+  .f-small .actions{right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .f-small .sysicons{right:10px;top:10px;display:flex;gap:6px}
+  .f-small .minimap,.f-small .state-group,.f-small .keys,.f-small .hudonly-mid,.f-small .hudonly-l{ display:none !important }
+
+  .f-mid .cluster{left:12px;bottom:12px}
+  .f-mid .clock{top:12px;left:50%;transform:translateX(-50%)}
+  .f-mid .actions{right:12px;bottom:12px;display:flex;gap:8px;align-items:center}
+  .f-mid .sysicons{right:12px;top:12px;display:flex;gap:6px}
+  .f-mid .keys,.f-mid .hudonly-l{ display:none !important }
+
+  .f-large .cluster{left:16px;bottom:16px}
+  .f-large .clock{top:16px;left:50%;transform:translateX(-50%)}
+  .f-large .actions{right:16px;bottom:16px;display:flex;gap:10px;align-items:center}
+
+  .f-large .banner{bottom:64px} .f-large .toast{bottom:112px}
+  .f-large .minimap{width:190px;height:124px}
+  .f-large .keys{bottom:84px} /* 避开右下操作按钮行 */
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="8" width="16" height="8.5" rx="2.5"/><path d="M21.5 11v2.5"/><path d="M6 11v2.5"/></symbol>
+    <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 14.4c.9 1.1 2.1 1.7 3.4 1.7s2.5-.6 3.4-1.7"/><path d="M9 9.6h.01M15 9.6h.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.6h2.2l1.2-2h8.2l1.2 2h2.2A1.6 1.6 0 0 1 20.6 10v7a1.6 1.6 0 0 1-1.6 1.6H4A1.6 1.6 0 0 1 2.4 17v-7A1.6 1.6 0 0 1 4 8.6z"/><circle cx="12" cy="12.7" r="3.4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.6h3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+    <symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h2.5l4 3.6v-11L6.5 10H4z"/><path d="M14.2 9.6a3.8 3.8 0 0 1 0 4.8"/><path d="M16.6 7.2a7.2 7.2 0 0 1 0 9.6"/></symbol>
+    <symbol id="i-turn-left" viewBox="0 0 24 24"><path d="M8.5 6.5 4.5 11l4 4.5"/><path d="M4.5 11H15a4.5 4.5 0 0 1 0 9h-3.5"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.8v5h5"/></symbol>
+  </defs>
+</svg>
+<h1>HUD v0.2 三档示意（手机系统风格 + 全面玻璃）</h1>
+<div class="sub">上→下：小屏 390×221 ｜ 中屏 1024×576 ｜ 大屏 1366×768 ｜ 底图为概念图，仅示意，非引擎画面</div>
+
+<!-- ================= 小屏 ================= -->
+<div class="tier-label">小屏 · 短边 &lt;480dp · 只留速度 / 电量 / 时间（状态、钱包、小地图进手机界面）</div>
+<section class="frame f-small" style="background-image:url('../10-逆行电动车迎面而来-T03.png')">
+  <div class="hud">
+    <div class="panel clock"><span class="chip">19:42</span></div>
+    <div class="panel cluster">
+      <div class="gauge">
+        <svg viewBox="0 0 104 104"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="289"/><circle class="val" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="160"/></svg>
+        <div class="num"><b>18</b><span>km/h</span></div>
+      </div>
+      <div class="bat"><span class="num">68%</span><span class="lbl">电量</span></div>
+    </div>
+    <div class="panel actions">
+      <button class="btn-ghost">E 取餐</button>
+      <span class="iconbtn"><svg class="ic"><use href="#i-phone"/></svg></span>
+      <span class="iconbtn"><svg class="ic"><use href="#i-pause"/></svg></span>
+    </div>
+    <div class="panel toast">已连接手柄 · 键位已切换</div>
+    <div class="panel banner story">铁骑在前方路口查车，建议绕行华富路</div>
+  </div>
+</section>
+
+<!-- ================= 中屏 ================= -->
+<div class="tier-label">中屏 · 480–720dp · +小地图 / 事件提示左级条 / 转向灯 · 鸣笛 · 回看</div>
+<section class="frame f-mid" style="background-image:url('../04-城中村夜市.png')">
+  <div class="hud">
+    <div class="panel minimap">
+      <svg viewBox="0 0 150 100">
+        <path d="M10,80 C40,70 60,90 85,60 S130,30 142,14" fill="none" stroke="#2EC4B6" stroke-width="2.5" opacity=".85"/>
+        <circle cx="10" cy="80" r="4" fill="#2EC4B6"/><circle cx="85" cy="60" r="3.5" fill="none" stroke="#9AA4AE" stroke-width="1.5"/>
+        <circle cx="142" cy="14" r="4" fill="#FF8A3D"/><rect x="130" y="66" width="10" height="8" rx="2" fill="#5FD38D" opacity=".9"/>
+        <text x="20" y="96" fill="#9AA4AE" font-size="8">距家 3.2 km</text>
+      </svg>
+    </div>
+    <div class="panel clock"><span class="chip">19:42 · 小雨 24°</span></div>
+    <div class="panel state-group hudonly-mid">
+      <span class="chip"><svg class="ic"><use href="#i-battery"/></svg>68%</span><span class="chip">¥ 50</span>
+    </div>
+    <div class="panel sysicons"><span class="iconbtn"><svg class="ic"><use href="#i-phone"/></svg></span><span class="iconbtn"><svg class="ic"><use href="#i-pause"/></svg></span></div>
+    <div class="panel cluster">
+      <div class="gauge">
+        <svg viewBox="0 0 104 104"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="289"/><circle class="val" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="160"/></svg>
+        <div class="num"><b>18</b><span>km/h</span></div>
+      </div>
+      <div class="bat"><span class="num">68%</span><span class="lbl">电量</span></div>
+      <div class="bat low hudonly-mid"><span class="num" style="color:var(--warn)">−</span><span class="lbl">15 km/h 限速</span></div>
+    </div>
+    <div class="panel actions">
+      <button class="btn-ghost"><svg class="ic"><use href="#i-turn-left"/></svg>左转</button>
+      <button class="btn-ghost"><svg class="ic"><use href="#i-horn"/></svg>鸣笛</button>
+      <button class="btn-ghost"><svg class="ic"><use href="#i-replay"/></svg>回看</button>
+      <button class="btn-ghost">E 交互</button>
+    </div>
+    <div class="panel toast">华强北辅道占道施工，已重新规划路线</div>
+    <div class="panel banner story">铁骑在前方路口查车，建议绕行华富路</div>
+  </div>
+</section>
+
+<!-- ================= 大屏 ================= -->
+<div class="tier-label">大屏 · &gt;720dp · +状态组 / 键位面板 / 拍照入口（PC 示例，电视按 10ft 增补）</div>
+<section class="frame f-large" style="background-image:url('../03-暴雨夜骑-v2.png')">
+  <div class="hud">
+    <div class="panel minimap">
+      <svg viewBox="0 0 190 124">
+        <path d="M14,104 C50,92 72,112 104,76 S166,40 180,20" fill="none" stroke="#2EC4B6" stroke-width="3" opacity=".85"/>
+        <circle cx="14" cy="104" r="5" fill="#2EC4B6"/><circle cx="104" cy="76" r="4" fill="none" stroke="#9AA4AE" stroke-width="2"/>
+        <circle cx="180" cy="20" r="5" fill="#FF8A3D"/>
+        <rect x="164" y="88" width="12" height="10" rx="2" fill="#5FD38D" opacity=".9"/>
+        <circle cx="140" cy="52" r="4" fill="#FF5A5A"/>
+        <text x="24" y="120" fill="#9AA4AE" font-size="9">距家 3.2 km · S3 深南大道</text>
+      </svg>
+    </div>
+    <div class="panel clock"><span class="chip">19:42 · 暴雨 24°</span></div>
+    <div class="panel state-group">
+      <span class="chip"><svg class="ic"><use href="#i-battery"/></svg>68%</span><span class="chip"><svg class="ic"><use href="#i-status"/></svg>74</span><span class="chip">¥ 50</span><span class="chip"><svg class="ic"><use href="#i-camera"/></svg>拍照</span>
+    </div>
+    <div class="panel sysicons"><span class="iconbtn"><svg class="ic"><use href="#i-phone"/></svg></span><span class="iconbtn"><svg class="ic"><use href="#i-pause"/></svg></span></div>
+    <div class="panel cluster">
+      <div class="gauge">
+        <svg viewBox="0 0 104 104"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="289"/><circle class="val" cx="52" cy="52" r="46" fill="none" stroke-width="7" stroke-dasharray="289" stroke-dashoffset="160"/></svg>
+        <div class="num"><b>18</b><span>km/h</span></div>
+      </div>
+      <div class="bat"><span class="num">68%</span><span class="lbl">电量</span></div>
+    </div>
+    <div class="panel keys">
+      <kbd>W</kbd>油门 <kbd>S</kbd>刹车 <kbd>F</kbd>鸣笛 <kbd>V</kbd>视角<br>
+      <kbd>E</kbd>交互 <kbd>Tab</kbd>手机 <kbd>Esc</kbd>暂停 <kbd>P</kbd>拍照
+    </div>
+    <div class="panel actions">
+      <button class="btn-ghost"><svg class="ic"><use href="#i-turn-left"/></svg>左转</button>
+      <button class="btn-ghost"><svg class="ic"><use href="#i-horn"/></svg>鸣笛</button>
+      <button class="btn-ghost">E 交互</button>
+    </div>
+    <div class="panel toast">已保存检查点 · 华富路绕行成功 +2 经验</div>
+    <div class="panel banner story">铁骑在前方路口查车，建议绕行华富路</div>
+  </div>
+</section>
+</body>
+</html>

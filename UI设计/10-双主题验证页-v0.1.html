@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>双主题对比度验证 · 深圳电鸡模拟器</title>
+<!--
+  2026-12-13 · 妙手（ui-designer）
+  用途：对 03-ui-spec §12 / 09 §3.2 的浅色 token 做浏览器内实算复核。
+  方法（对应 03 §5.4）：
+   1) 静态对：语义文字色 × {应用底/卡片底/抬升底/玻璃最坏目标} 直接算 WCAG 比值；
+   2) 着色算法扫描：对场景亮度从纯黑到纯白逐档，按自适应着色规则求面板透明度并检验文字对比度是否成立；
+   3) 真实渲染像素复核留在 M1 引擎阶段（本页注明）。
+   todo: 完成后删除注释里的临时说明可留。
+-->
+<style>
+  :root{
+    /* ===== 原始值层（深色，引用 03 §3 现状）===== */
+    --gray-100:#E8ECEF; --gray-300:#6B7580; --gray-500:#9AA4AE; --gray-600:#5B6570;
+    --gray-700:#2C333B; --gray-800:#1F242B; --gray-900:#161A1F; --gray-950:#0E1114;
+    --teal-400:#2EC4B6; --teal-600:#1B9E93; --teal-950:#06231F;
+    --amber-400:#FFB020; --red-400:#FF5A5A; --green-400:#5FD38D; --blue-400:#4DA3FF;
+    /* ===== 原始值层（浅色，03 §12 定稿）===== */
+    --lt-bg-app:#F2F5F8; --lt-bg-card:#FFFFFF; --lt-bg-elevated:#EDF1F5;
+    --lt-border:#D7DEE6; --lt-border-strong:#6E7A87;
+    --lt-text-primary:#141B24; --lt-text-secondary:#5B6673; --lt-text-disabled:#9AA4AE;
+    --lt-accent-text:#0F6560; --lt-accent-fill:#158078; --lt-accent-pressed:#0F655E;
+    --lt-on-accent:#FFFFFF; --lt-warn:#8F5600; --lt-danger:#B91F1F;
+    --lt-success:#1B6B3F; --lt-info:#1D5FD0; --lt-focus:#141B24;
+    /* ===== 共享参数（03 §5.3）===== */
+    --glass-floor:.30; --glass-cap:.92; --glass-blur:18px; --glass-sat:140%;
+    --target-dark:rgb(36,36,36);   /* 深色最坏目标 L≈0.0176 */
+    --target-light:#E6E9ED;         /* 浅色最坏目标（玻璃最亮处）*/
+    --radius-control:12px; --radius-card:16px;
+    --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-24:24px;
+    --dur-state:200ms;
+    --font-body:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  body{margin:0;background:#333;font-family:var(--font-body);color:#eee}
+  header{position:sticky;top:0;z-index:10;display:flex;gap:12px;align-items:center;padding:12px 20px;background:#222}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #555;background:#3a3a3a;color:#eee;cursor:pointer}
+  header .hint{font-size:12px;color:#aaa}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+  .theme-block{background:#111;border-radius:var(--radius-card);padding:16px}
+  .theme-block h2{font-size:14px;margin:0 0 12px;color:#ccc;font-weight:600;letter-spacing:.05em}
+  .stage{position:relative;border-radius:12px;overflow:hidden;height:520px}
+  .stage.dark-scene{background:linear-gradient(180deg,#0b1220 0%,#233247 55%,#4a5f7d 100%)}
+  .stage.light-scene{background:linear-gradient(180deg,#eef3f8 0%,#ffffff 45%,#dfe7ef 100%)}
+
+  /* ===== 主题语义层 ===== */
+  .device{--radius:var(--radius-control)}
+  .device[data-theme="dark"]{
+    color-scheme:dark;
+    --bg-app:var(--gray-950); --bg-card:var(--gray-900); --bg-elevated:var(--gray-800);
+    --border:var(--gray-700); --border-strong:var(--gray-600);
+    --text-primary:var(--gray-100); --text-secondary:var(--gray-500); --text-disabled:var(--gray-300);
+    --accent:var(--teal-400); --accent-pressed:var(--teal-600); --on-accent:var(--teal-950);
+    --warn:var(--amber-400); --danger:var(--red-400); --success:var(--green-400); --info:var(--blue-400);
+    --focus:var(--gray-100);
+    --tint-rgb:36,36,36; --tint-dir:dark;
+  }
+  .device[data-theme="light"]{
+    color-scheme:light;
+    --bg-app:var(--lt-bg-app); --bg-card:var(--lt-bg-card); --bg-elevated:var(--lt-bg-elevated);
+    --border:var(--lt-border); --border-strong:var(--lt-border-strong);
+    --text-primary:var(--lt-text-primary); --text-secondary:var(--lt-text-secondary); --text-disabled:var(--lt-text-disabled);
+    --accent:var(--lt-accent-fill); --accent-text:var(--lt-accent-text); --accent-pressed:var(--lt-accent-pressed); --on-accent:var(--lt-on-accent);
+    --warn:var(--lt-warn); --danger:var(--lt-danger); --success:var(--lt-success); --info:var(--lt-info);
+    --focus:var(--lt-focus);
+    --tint-rgb:255,255,255; --tint-dir:light;
+  }
+
+  /* ===== 演示组件（只为肉眼复核，不参与机器检查）===== */
+  .device{position:absolute;inset:0;padding:16px;background:var(--bg-app);color:var(--text-primary);
+    transition:background-color var(--dur-state),color var(--dur-state)}
+  .panel{position:relative;border-radius:var(--radius-card);padding:14px;margin-bottom:12px;
+    background:rgba(var(--tint-rgb),var(--glass-floor));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+    border:1px solid rgba(127,140,150,.28);box-shadow:0 4px 8px rgba(0,0,0,.25)}
+    .device[data-theme="dark"] .panel{border-color:rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10)}
+    .device[data-theme="light"] .panel{border-color:rgba(15,23,32,.16);box-shadow:0 2px 12px rgba(15,23,32,.14), inset 0 1px 0 rgba(255,255,255,.9)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .btn{font:inherit;font-size:14px;border-radius:12px;padding:0 18px;height:48px;border:0;cursor:pointer}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .device[data-theme="light"] .btn-primary{color:#fff}
+  .btn-secondary{background:transparent;color:var(--text-primary);border:1px solid var(--border-strong)}
+  .btn-ghost{background:transparent;color:var(--accent-text,var(--accent))}
+  .btn[disabled]{opacity:.4;pointer-events:none}
+  .chip{font-size:12px;border-radius:999px;padding:4px 10px;border:1px solid var(--border);color:var(--text-secondary)}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .seg button{font:inherit;font-size:13px;padding:8px 14px;background:transparent;border:0;color:var(--text-secondary);cursor:pointer}
+  .seg button[aria-checked="true"]{background:rgba(var(--accent-rgb,46,196,182),.25);color:var(--text-primary)}
+  .switch{width:44px;height:24px;border-radius:999px;background:var(--border);position:relative}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left var(--dur-state)}
+  .switch.on{background:var(--accent)}
+  .switch.on::after{left:22px}
+  .listitem{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--bg-elevated);margin-bottom:8px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--border))}
+  .meta{font-size:13px;color:var(--text-secondary)}
+  .errbar{font-size:13px;color:var(--danger);border-left:3px solid var(--danger);padding:8px 12px;background:rgba(255,90,90,.08);border-radius:8px}
+  .dev[data-theme="light"] .errbar{background:rgba(185,31,31,.06)}
+  .kv{font-size:12px;color:var(--text-disabled)}
+  .swatches{display:flex;gap:6px;flex-wrap:wrap}
+  .sw{width:52px;height:32px;border-radius:8px;border:1px solid rgba(127,140,150,.4)}
+  .legend{font-size:12px;color:#bbb;margin-top:8px;line-height:1.7}
+  code{background:#2c2c2c;border-radius:4px;padding:1px 5px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>双主题对比度验证 · v0.1</h1>
+  <button id="run">运行检查</button>
+  <span class="hint">左：深色（现状）｜右：浅色（03 §12 定稿）· 检查逻辑见页内 JS · 结果同时写入 window.__result</span>
+</header>
+<main>
+  <section class="theme-block">
+    <h2>深色 DARK</h2>
+    <div class="stage dark-scene">
+      <div class="device" data-theme="dark">
+        <div class="panel">
+          <div class="row"><b>下班骑行</b><span class="kv">S3 · 深南大道</span></div>
+          <div class="meta">次要文字示例 · 距离家 3.2 km · 预计 21:10 到</div>
+          <div class="row">
+            <button class="btn btn-primary">继续骑行</button>
+            <button class="btn btn-secondary">暂停</button>
+            <button class="btn btn-ghost">见闻录</button>
+            <button class="btn" disabled>禁用</button>
+          </div>
+          <div class="row">
+            <span class="chip">电量 68%</span><span class="chip">下雨</span><span class="chip">晚高峰</span>
+            <span class="seg"><button aria-checked="true">导航</button><button>消息</button><button>支付</button></span>
+            <span class="switch on"></span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="listitem"><span class="avatar"></span><div><div>华强北辅道</div><div class="meta">机动车占道，注意避让</div></div></div>
+          <div class="errbar">铁骑在前方路口查车，建议绕行</div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">玻璃 = <code>rgba(36,36,36,.30)</code> + blur(18px) sat(140%)，自适应加深至合成亮度 ≤ rgb(36,36,36)</div>
+  </section>
+
+  <section class="theme-block">
+    <h2>浅色 LIGHT</h2>
+    <div class="stage light-scene">
+      <div class="device" data-theme="light">
+        <div class="panel">
+          <div class="row"><b>下班骑行</b><span class="kv">S3 · 深南大道</span></div>
+          <div class="meta">次要文字示例 · 距离家 3.2 km · 预计 21:10 到</div>
+          <div class="row">
+            <button class="btn btn-primary">继续骑行</button>
+            <button class="btn btn-secondary">暂停</button>
+            <button class="btn btn-ghost">见闻录</button>
+            <button class="btn" disabled>禁用</button>
+          </div>
+          <div class="row">
+            <span class="chip">电量 68%</span><span class="chip">下雨</span><span class="chip">晚高峰</span>
+            <span class="seg"><button aria-checked="true">导航</button><button>消息</button><button>支付</button></span>
+            <span class="switch on"></span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="listitem"><span class="avatar"></span><div><div>华强北辅道</div><div class="meta">机动车占道，注意避让</div></div></div>
+          <div class="errbar">铁骑在前方路口查车，建议绕行</div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">玻璃 = <code>rgba(255,255,255,.30)</code> + blur(18px) sat(140%)，自适应调整至合成亮度 ≥ #E6E9ED</div>
+  </section>
+</main>
+
+<script>
+/* ================= 检查器（页内自检，结果写入 window.__result） ================= */
+(function(){
+  const T = (o)=>o; // 可读别名
+
+  /* sRGB 相对亮度与对比度（03 §5.4 同式） */
+  function lum(hex){
+    const h=hex.replace('#','');
+    const ch=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255)
+      .map(c=>c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4));
+    return 0.2126*ch[0]+0.7152*ch[1]+0.0722*ch[2];
+  }
+  function cr(a,b){const la=lum(a),lb=lum(b);const hi=Math.max(la,lb),lo=Math.min(la,lb);return (hi+0.05)/(lo+0.05);}
+  const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+  const mix=(fg,bg,a)=>fg.map((c,i)=>Math.round(a*c+(1-a)*bg[i])); // fg 在 bg 上，alpha=a
+
+  /* ---- 两套 token（与 03 §12 / 09 §3.2 一致）---- */
+  const dark={
+    name:'dark', target:[36,36,36], tint:[20,23,26], floor:0.30, cap:0.92,
+    text:{primary:'#E8ECEF',secondary:'#9AA4AE',disabled:'#6B7580'},
+    accentFill:'#2EC4B6', onAccent:'#06231F',
+    status:{warn:'#FFB020',danger:'#FF5A5A',success:'#5FD38D',info:'#4DA3FF'},
+    surfaces:{app:'#0E1114',card:'#161A1F',elevated:'#1F242B'}
+  };
+  const light={
+    name:'light', target:[230,233,237], tint:[255,255,255], floor:0.30, cap:0.92,
+    text:{primary:'#141B24',secondary:'#5B6673',disabled:'#9AA4AE'},
+    accentFill:'#158078', onAccent:'#FFFFFF',
+    status:{warn:'#8F5600',danger:'#B91F1F',success:'#1B6B3F',info:'#1D5FD0'},
+    surfaces:{app:'#F2F5F8',card:'#FFFFFF',elevated:'#EDF1F5'}
+  };
+
+  /* ---- 方法 1：静态对（文字 × 表面 / 玻璃最坏目标）---- */
+  function staticPairs(th){
+    const rows=[];
+    const push=(label,fg,bg,tier)=>{rows.push({theme:th.name,label,fg,bg,ratio:+cr(fg,bg).toFixed(2),gate:tier==='text'?4.5:(tier==='ui'?3.0:null)});};
+    for(const [k,v] of Object.entries(th.surfaces)){
+      push(`正文/${k}`,th.text.primary,v,'text');
+      push(`次要/${k}`,th.text.secondary,v,'text');
+    }
+    push('正文/玻璃最坏',th.text.primary,hex(...th.target),'text');
+    push('次要/玻璃最坏',th.text.secondary,hex(...th.target),'text');
+    push('警示/玻璃最坏',th.status.warn,hex(...th.target),'text');
+    push('错误/玻璃最坏',th.status.danger,hex(...th.target),'text');
+    push('成功/玻璃最坏',th.status.success,hex(...th.target),'text');
+    push('信息/玻璃最坏',th.status.info,hex(...th.target),'text');
+    push('主按钮字/填充',th.onAccent,th.accentFill,'text');
+    push('控件描边/应用底', th.name==='dark'?'#5B6570':'#6E7A87', th.surfaces.app,'ui');
+    return rows;
+  }
+
+  /* ---- 方法 2：着色算法全场景扫描 ----
+     深色：面板 tint(暗) alpha∈[floor,cap] 使合成亮度 ≤ target；取满足条件的最小 alpha（最透），
+           再检验该最坏（最亮）合成上的次要文字对比度。
+     浅色：面板 tint(白) alpha∈[floor,cap] 使合成亮度 ≥ target；取满足条件的最小 alpha（最透），
+           检验最坏（最暗）合成上的次要文字对比度。 */
+  function algoScan(th){
+    const scenes=['#000000','#202020','#404040','#666666','#888888','#AAAAAA','#CCCCCC','#EEEEEE','#FFFFFF'];
+    const out=[];
+    for(const s of scenes){
+      const bg=[1,3,5].map(i=>parseInt(s.substr(i,2),16));
+      let chosen=null, composite=null, note='';
+      if(th.name==='dark'){
+        for(let a=th.floor;a<=th.cap+1e-9;a+=0.01){
+          const c=mix(th.tint,bg,a);
+          if(lum(hex(...c))<=lum(hex(...th.target))+1e-6){chosen=a;composite=c;break;}
+        }
+        if(chosen===null){chosen=th.cap;composite=mix(th.tint,bg,th.cap);note='cap 不可达，取上限';}
+      }else{
+        for(let a=th.floor;a<=th.cap+1e-9;a+=0.01){
+          const c=mix(th.tint,bg,a);
+          if(lum(hex(...c))>=lum(hex(...th.target))-1e-6){chosen=a;composite=c;break;}
+        }
+        if(chosen===null){chosen=th.cap;composite=mix(th.tint,bg,th.cap);note='cap 不可达，取上限';}
+      }
+      const ratio=+cr(th.text.secondary,hex(...composite)).toFixed(2);
+      out.push({scene:s,alpha:+chosen.toFixed(2),composite:hex(...composite),secondaryRatio:ratio,pass:ratio>=4.5,note});
+    }
+    return out;
+  }
+
+  function run(){
+    const pairs=[...staticPairs(dark),...staticPairs(light)];
+    const fails=pairs.filter(p=>p.gate&&p.ratio<p.gate);
+    const scan={dark:algoScan(dark),light:algoScan(light)};
+    const scanFails=scan.dark.concat(scan.light).filter(x=>!x.pass);
+    const result={
+      time:new Date().toISOString(),
+      ua:navigator.userAgent,
+      statics:{total:pairs.length,fails},
+      algo:{darkWorst:Math.min(...scan.dark.map(x=>x.secondaryRatio)),
+            lightWorst:Math.min(...scan.light.map(x=>x.secondaryRatio)),
+            scanFails},
+      detail:{pairs,scan}
+    };
+    window.__result=result;
+    return result;
+  }
+
+  document.getElementById('run').addEventListener('click',()=>{const r=run();
+    console.log('dual-theme check:',JSON.stringify({fails:r.statics.fails,algoFails:r.algo.scanFails}));});
+  window.__runCheck=run;
+})();
+</script>
+</body>
+</html>

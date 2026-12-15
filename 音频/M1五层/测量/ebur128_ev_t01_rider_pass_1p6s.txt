@@ -1,0 +1,46 @@
+[aist#0:0/pcm_s16le @ 000001c74b6f1280] Guessed Channel Layout: mono
+Input #0, wav, from 'E:\深圳电鸡模拟器\音频\M1五层\04_事件\ev_t01_rider_pass_1p6s.wav':
+  Duration: 00:00:01.60, bitrate: 705 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+Stream mapping:
+  Stream #0:0 (pcm_s16le) -> ebur128:default
+  ebur128:out0 -> Stream #0:0 (pcm_s16le)
+Press [q] to stop, [?] for help
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.0999773  TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -37.0 dBFS  TPK: -37.0 dBFS
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s16le, 44100 Hz, mono, s16, 705 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.199977   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -26.2 dBFS  TPK: -26.2 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.299977   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -19.1 dBFS  TPK: -19.1 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.399977   TARGET:-23 LUFS    M: -27.6 S:-120.7     I: -27.6 LUFS       LRA:   0.0 LU  FTPK: -14.3 dBFS  TPK: -14.3 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.499977   TARGET:-23 LUFS    M: -23.6 S:-120.7     I: -25.2 LUFS       LRA:   0.0 LU  FTPK: -11.3 dBFS  TPK: -11.3 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.599977   TARGET:-23 LUFS    M: -20.6 S:-120.7     I: -23.1 LUFS       LRA:   0.0 LU  FTPK:  -8.4 dBFS  TPK:  -8.4 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.699977   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -21.3 LUFS       LRA:   0.0 LU  FTPK:  -6.9 dBFS  TPK:  -6.9 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.799977   TARGET:-23 LUFS    M: -17.1 S:-120.7     I: -20.1 LUFS       LRA:   0.0 LU  FTPK:  -7.1 dBFS  TPK:  -6.9 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.899977   TARGET:-23 LUFS    M: -16.2 S:-120.7     I: -19.2 LUFS       LRA:   0.0 LU  FTPK:  -6.7 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 0.999977   TARGET:-23 LUFS    M: -16.0 S:-120.7     I: -18.5 LUFS       LRA:   0.0 LU  FTPK:  -7.7 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 1.099977   TARGET:-23 LUFS    M: -16.3 S:-120.7     I: -18.2 LUFS       LRA:   0.0 LU  FTPK:  -9.1 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 1.199977   TARGET:-23 LUFS    M: -17.1 S:-120.7     I: -18.1 LUFS       LRA:   0.0 LU  FTPK: -10.4 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 1.299977   TARGET:-23 LUFS    M: -18.5 S:-120.7     I: -18.1 LUFS       LRA:   0.0 LU  FTPK: -12.3 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 1.399977   TARGET:-23 LUFS    M: -20.7 S:-120.7     I: -18.3 LUFS       LRA:   0.0 LU  FTPK: -17.8 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 1.499977   TARGET:-23 LUFS    M: -23.7 S:-120.7     I: -18.6 LUFS       LRA:   0.0 LU  FTPK: -24.1 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] t: 1.599977   TARGET:-23 LUFS    M: -27.3 S:-120.7     I: -18.9 LUFS       LRA:   0.0 LU  FTPK: -28.9 dBFS  TPK:  -6.7 dBFS
+[Parsed_ebur128_0 @ 000001c74d1be240] Summary:
+
+  Integrated loudness:
+    I:         -18.9 LUFS
+    Threshold: -28.8 LUFS
+
+  Loudness range:
+    LRA:         0.0 LU
+    Threshold:   0.0 LUFS
+    LRA low:     0.0 LUFS
+    LRA high:    0.0 LUFS
+
+  True peak:
+    Peak:       -6.7 dBFS
+[out#0/null @ 000001c74b6e1bc0] video:0KiB audio:138KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:01.60 bitrate=N/A speed=37.4x elapsed=0:00:00.04    

@@ -1,0 +1,1057 @@
+{
+  "generator": "资产/程序化/tools/generate.py",
+  "library": "资产/程序化/tools/geomlib.py",
+  "format": "glTF 2.0 binary (.glb)",
+  "units": "1 unit = 1 meter",
+  "up_axis": "Y",
+  "forward_axis": "Z",
+  "license": "程序化生成，自制；无第三方模型",
+  "material_policy": "仅占位灰材质，CC0 材质由材质任务替换（材质引用留空）",
+  "parameters": {
+    "seed": 20261214,
+    "lane_width": 3.5,
+    "lanes_per_direction": 3,
+    "median_width": 2.0,
+    "separator_width": 0.6,
+    "bike_lane_width": 1.9,
+    "curb_width": 0.2,
+    "curb_height": 0.15,
+    "sidewalk_width": 3.0,
+    "segment_length": 10.0,
+    "guardrail_length": 3.0,
+    "planter_length": 1.2,
+    "planter_width": 0.6,
+    "planter_height": 0.5,
+    "manhole_diameter": 0.7,
+    "crosswalk_depth": 4.0,
+    "crosswalk_stripe": 0.45,
+    "crosswalk_gap": 0.6,
+    "stop_line_width": 0.4,
+    "stop_line_length": 3.5,
+    "lamp_height": 9.0,
+    "sign_height": 2.4,
+    "seg_straight": 300.0,
+    "seg_intersection": 120.0,
+    "seg_bridge": 200.0,
+    "seg_exit": 180.0,
+    "tower_floors": 15,
+    "tower_floor_height": 3.0,
+    "tower_bay": 12.0,
+    "handshake_floors": 6,
+    "handshake_floor_height": 3.0,
+    "handshake_front": 6.0,
+    "handshake_depth": 8.0,
+    "shop_bay": 4.0,
+    "shop_depth": 10.0,
+    "bike_pile_count": 6
+  },
+  "road_profile_s3": {
+    "lane_width_m": 3.5,
+    "lanes_per_direction": 3,
+    "median_width_m": 2.0,
+    "separator_width_m": 0.6,
+    "bike_lane_width_m": 1.9,
+    "curb_width_m": 0.2,
+    "sidewalk_width_m": 3.0,
+    "half_road_width_m": 17.2,
+    "segments_x": {
+      "median": [
+        1.0,
+        2.0
+      ],
+      "carriageway": [
+        1.0,
+        11.5
+      ],
+      "separator": [
+        11.5,
+        12.1
+      ],
+      "bike_lane": [
+        12.1,
+        14.0
+      ],
+      "curb": [
+        14.0,
+        14.2
+      ],
+      "sidewalk": [
+        14.2,
+        17.2
+      ]
+    }
+  },
+  "s3_segment_layout_m": {
+    "straight_three_separation": 300.0,
+    "signal_intersection": 120.0,
+    "overpass": 200.0,
+    "exit": 180.0,
+    "total": 800.0
+  },
+  "totals": {
+    "models": 27,
+    "triangles": 4204,
+    "glb_bytes": 397280,
+    "sum_aabb_volume_m3": 16830.26
+  },
+  "models": [
+    {
+      "name": "road_asphalt_tile",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2 道路套件·沥青路面",
+      "model": "models/道路套件/road_asphalt_tile.glb",
+      "preview": "preview/道路套件/road_asphalt_tile.png",
+      "triangles": 12,
+      "bbox_min": [
+        -1.75,
+        -0.02,
+        0
+      ],
+      "bbox_max": [
+        1.75,
+        0,
+        10.0
+      ],
+      "bbox_size_m": [
+        3.5,
+        0.02,
+        10.0
+      ],
+      "aabb_volume_m3": 0.7,
+      "dimensions": {
+        "tile_length_m": 10.0,
+        "tile_width_m": 3.5
+      },
+      "material_slots_placeholder": [
+        "asphalt"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_bike_lane",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §2.1/§4.2·非机动车道（1.8–2.0 m）",
+      "model": "models/道路套件/road_bike_lane.glb",
+      "preview": "preview/道路套件/road_bike_lane.png",
+      "triangles": 36,
+      "bbox_min": [
+        -0.95,
+        -0.02,
+        0
+      ],
+      "bbox_max": [
+        0.95,
+        0.012,
+        10.0
+      ],
+      "bbox_size_m": [
+        1.9,
+        0.032,
+        10.0
+      ],
+      "aabb_volume_m3": 0.608,
+      "dimensions": {
+        "clear_width_m": 1.9,
+        "tile_length_m": 10.0
+      },
+      "material_slots_placeholder": [
+        "asphalt",
+        "paint_white"
+      ],
+      "scale_checks": [
+        {
+          "pass": true,
+          "note": "非机动车道净宽 1.90 m，需求口径 1.8–2.0 m"
+        }
+      ]
+    },
+    {
+      "name": "road_separator",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·非机动车道硬隔离",
+      "model": "models/道路套件/road_separator.glb",
+      "preview": "preview/道路套件/road_separator.png",
+      "triangles": 72,
+      "bbox_min": [
+        -0.3,
+        0,
+        -0.06
+      ],
+      "bbox_max": [
+        0.3,
+        1.05,
+        10.06
+      ],
+      "bbox_size_m": [
+        0.6,
+        1.05,
+        10.12
+      ],
+      "aabb_volume_m3": 6.3756,
+      "dimensions": {
+        "length_m": 10.0,
+        "base_width_m": 0.6,
+        "rail_top_height_m": 1.02
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "metal"
+      ],
+      "scale_checks": [
+        {
+          "pass": true,
+          "note": "硬隔离顶高 1.02 m（高于车把，起到物理阻挡）"
+        }
+      ]
+    },
+    {
+      "name": "road_curb",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·路缘",
+      "model": "models/道路套件/road_curb.glb",
+      "preview": "preview/道路套件/road_curb.png",
+      "triangles": 12,
+      "bbox_min": [
+        -0.1,
+        0,
+        0
+      ],
+      "bbox_max": [
+        0.1,
+        0.15,
+        10.0
+      ],
+      "bbox_size_m": [
+        0.2,
+        0.15,
+        10.0
+      ],
+      "aabb_volume_m3": 0.3,
+      "dimensions": {
+        "length_m": 10.0,
+        "width_m": 0.2,
+        "height_m": 0.15
+      },
+      "material_slots_placeholder": [
+        "concrete"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_guardrail",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·护栏",
+      "model": "models/道路套件/road_guardrail.glb",
+      "preview": "preview/道路套件/road_guardrail.png",
+      "triangles": 60,
+      "bbox_min": [
+        -0.05,
+        0,
+        0
+      ],
+      "bbox_max": [
+        0.05,
+        1.05,
+        3.0
+      ],
+      "bbox_size_m": [
+        0.1,
+        1.05,
+        3.0
+      ],
+      "aabb_volume_m3": 0.315,
+      "dimensions": {
+        "length_m": 3.0,
+        "height_m": 1.05
+      },
+      "material_slots_placeholder": [
+        "metal"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_planter",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·花箱",
+      "model": "models/道路套件/road_planter.glb",
+      "preview": "preview/道路套件/road_planter.png",
+      "triangles": 60,
+      "bbox_min": [
+        -0.3,
+        0,
+        0
+      ],
+      "bbox_max": [
+        0.3,
+        0.85,
+        1.2
+      ],
+      "bbox_size_m": [
+        0.6,
+        0.85,
+        1.2
+      ],
+      "aabb_volume_m3": 0.612,
+      "dimensions": {
+        "length_m": 1.2,
+        "width_m": 0.6,
+        "height_m": 0.5
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "dark",
+        "green"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_crosswalk",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·斑马线",
+      "model": "models/道路套件/road_crosswalk.glb",
+      "preview": "preview/道路套件/road_crosswalk.png",
+      "triangles": 120,
+      "bbox_min": [
+        -5.25,
+        0,
+        0
+      ],
+      "bbox_max": [
+        4.65,
+        0.012,
+        4.0
+      ],
+      "bbox_size_m": [
+        9.9,
+        0.012,
+        4.0
+      ],
+      "aabb_volume_m3": 0.4752,
+      "dimensions": {
+        "stripe_width_m": 0.45,
+        "stripe_gap_m": 0.6,
+        "crossing_width_m": 9.899999999999999,
+        "depth_m": 4.0
+      },
+      "material_slots_placeholder": [
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_stop_line",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·停止线",
+      "model": "models/道路套件/road_stop_line.glb",
+      "preview": "preview/道路套件/road_stop_line.png",
+      "triangles": 12,
+      "bbox_min": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        0.4,
+        0.012,
+        3.5
+      ],
+      "bbox_size_m": [
+        0.4,
+        0.012,
+        3.5
+      ],
+      "aabb_volume_m3": 0.0168,
+      "dimensions": {
+        "width_m": 0.4,
+        "length_m": 3.5
+      },
+      "material_slots_placeholder": [
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_bike_symbol",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·地面自行车标识",
+      "model": "models/道路套件/road_bike_symbol.glb",
+      "preview": "preview/道路套件/road_bike_symbol.png",
+      "triangles": 336,
+      "bbox_min": [
+        -0.77,
+        0,
+        -0.35
+      ],
+      "bbox_max": [
+        0.77,
+        0.012,
+        0.42
+      ],
+      "bbox_size_m": [
+        1.54,
+        0.012,
+        0.77
+      ],
+      "aabb_volume_m3": 0.0142,
+      "dimensions": {
+        "overall_length_m": 1.44,
+        "overall_width_m": 0.72
+      },
+      "material_slots_placeholder": [
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_arrow",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·方向箭头",
+      "model": "models/道路套件/road_arrow.glb",
+      "preview": "preview/道路套件/road_arrow.png",
+      "triangles": 20,
+      "bbox_min": [
+        -0.42,
+        0,
+        0
+      ],
+      "bbox_max": [
+        0.42,
+        0.012,
+        3.0
+      ],
+      "bbox_size_m": [
+        0.84,
+        0.012,
+        3.0
+      ],
+      "aabb_volume_m3": 0.0302,
+      "dimensions": {
+        "overall_length_m": 3.0,
+        "shaft_width_m": 0.22
+      },
+      "material_slots_placeholder": [
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_blue_sign",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·蓝色标牌",
+      "model": "models/道路套件/road_blue_sign.glb",
+      "preview": "preview/道路套件/road_blue_sign.png",
+      "triangles": 48,
+      "bbox_min": [
+        -0.45,
+        0,
+        -0.0476
+      ],
+      "bbox_max": [
+        0.45,
+        2.8,
+        0.0476
+      ],
+      "bbox_size_m": [
+        0.9,
+        2.8,
+        0.0951
+      ],
+      "aabb_volume_m3": 0.2397,
+      "dimensions": {
+        "pole_height_m": 2.4,
+        "panel_w_m": 0.9,
+        "panel_h_m": 0.6
+      },
+      "material_slots_placeholder": [
+        "metal",
+        "paint_blue"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_manhole",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §4.2·井盖",
+      "model": "models/道路套件/road_manhole.glb",
+      "preview": "preview/道路套件/road_manhole.png",
+      "triangles": 76,
+      "bbox_min": [
+        -0.35,
+        0,
+        -0.35
+      ],
+      "bbox_max": [
+        0.35,
+        0.025,
+        0.35
+      ],
+      "bbox_size_m": [
+        0.7,
+        0.025,
+        0.7
+      ],
+      "aabb_volume_m3": 0.0122,
+      "dimensions": {
+        "diameter_m": 0.7
+      },
+      "material_slots_placeholder": [
+        "metal"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_intersection",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §2.1·信号十字路口",
+      "model": "models/道路套件/road_intersection.glb",
+      "preview": "preview/道路套件/road_intersection.png",
+      "triangles": 676,
+      "bbox_min": [
+        -11.86,
+        -0.02,
+        -18.4
+      ],
+      "bbox_max": [
+        11.86,
+        5.35,
+        18.4
+      ],
+      "bbox_size_m": [
+        23.72,
+        5.37,
+        36.8
+      ],
+      "aabb_volume_m3": 4687.4515,
+      "dimensions": {
+        "junction_size_m": 21.0,
+        "crosswalk_depth_m": 4.0,
+        "signal_pole_height_m": 5.2
+      },
+      "material_slots_placeholder": [
+        "asphalt",
+        "dark",
+        "metal",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "road_bridge",
+      "category": "道路套件",
+      "spec_ref": "M1 方案 §2.1·跨线桥体块",
+      "model": "models/道路套件/road_bridge.glb",
+      "preview": "preview/道路套件/road_bridge.png",
+      "triangles": 156,
+      "bbox_min": [
+        -6.5,
+        0,
+        0
+      ],
+      "bbox_max": [
+        6.5,
+        6.65,
+        42.0
+      ],
+      "bbox_size_m": [
+        13.0,
+        6.65,
+        42.0
+      ],
+      "aabb_volume_m3": 3630.9,
+      "dimensions": {
+        "span_m": 42.0,
+        "deck_width_m": 13.0,
+        "clearance_under_m": 5.4,
+        "deck_top_m": 6.2
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "paint_white"
+      ],
+      "scale_checks": [
+        {
+          "pass": true,
+          "note": "桥下净空 5.4 m（跨线桥需容小客车与公交）"
+        }
+      ]
+    },
+    {
+      "name": "prop_charging_post",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·充电桩",
+      "model": "models/道具/prop_charging_post.glb",
+      "preview": "preview/道具/prop_charging_post.png",
+      "triangles": 64,
+      "bbox_min": [
+        -0.3,
+        0,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        1.4,
+        0.2
+      ],
+      "bbox_size_m": [
+        0.6,
+        1.4,
+        0.4
+      ],
+      "aabb_volume_m3": 0.336,
+      "dimensions": {
+        "body_w_m": 0.34,
+        "body_d_m": 0.22,
+        "body_h_m": 1.28,
+        "total_h_m": 1.4
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "dark",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_swap_cabinet",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·换电柜",
+      "model": "models/道具/prop_swap_cabinet.glb",
+      "preview": "preview/道具/prop_swap_cabinet.png",
+      "triangles": 60,
+      "bbox_min": [
+        -0.55,
+        0,
+        -0.32
+      ],
+      "bbox_max": [
+        0.55,
+        1.9,
+        0.32
+      ],
+      "bbox_size_m": [
+        1.1,
+        1.9,
+        0.64
+      ],
+      "aabb_volume_m3": 1.3376,
+      "dimensions": {
+        "w_m": 1.0,
+        "d_m": 0.56,
+        "h_m": 1.82,
+        "total_h_m": 1.9
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "dark",
+        "paint_blue",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_clothes_pole",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·晾衣杆",
+      "model": "models/道具/prop_clothes_pole.glb",
+      "preview": "preview/道具/prop_clothes_pole.png",
+      "triangles": 52,
+      "bbox_min": [
+        -1.2,
+        2.3,
+        -0.03
+      ],
+      "bbox_max": [
+        1.2,
+        3.25,
+        0.03
+      ],
+      "bbox_size_m": [
+        2.4,
+        0.95,
+        0.06
+      ],
+      "aabb_volume_m3": 0.1368,
+      "dimensions": {
+        "span_m": 2.4,
+        "height_m": 3.2,
+        "pole_diameter_m": 0.06
+      },
+      "material_slots_placeholder": [
+        "metal"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_ac_unit",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·空调外机",
+      "model": "models/道具/prop_ac_unit.glb",
+      "preview": "preview/道具/prop_ac_unit.png",
+      "triangles": 84,
+      "bbox_min": [
+        -0.44,
+        -0.08,
+        -0.19
+      ],
+      "bbox_max": [
+        0.44,
+        0.7,
+        0.18
+      ],
+      "bbox_size_m": [
+        0.88,
+        0.78,
+        0.37
+      ],
+      "aabb_volume_m3": 0.254,
+      "dimensions": {
+        "w_m": 0.84,
+        "d_m": 0.36,
+        "h_m": 0.7
+      },
+      "material_slots_placeholder": [
+        "dark",
+        "metal",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_shop_sign",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·招牌",
+      "model": "models/道具/prop_shop_sign.glb",
+      "preview": "preview/道具/prop_shop_sign.png",
+      "triangles": 60,
+      "bbox_min": [
+        -1.5,
+        -0.35,
+        -0.35
+      ],
+      "bbox_max": [
+        1.5,
+        0.94,
+        0.07
+      ],
+      "bbox_size_m": [
+        3.0,
+        1.29,
+        0.42
+      ],
+      "aabb_volume_m3": 1.6254,
+      "dimensions": {
+        "panel_w_m": 3.0,
+        "panel_h_m": 0.9,
+        "thickness_m": 0.12,
+        "projection_m": 0.35
+      },
+      "material_slots_placeholder": [
+        "metal",
+        "paint_blue",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_street_lamp",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·路灯",
+      "model": "models/道具/prop_street_lamp.glb",
+      "preview": "preview/道具/prop_street_lamp.png",
+      "triangles": 96,
+      "bbox_min": [
+        -0.18,
+        0,
+        -0.22
+      ],
+      "bbox_max": [
+        1.95,
+        9.0,
+        0.22
+      ],
+      "bbox_size_m": [
+        2.13,
+        9.0,
+        0.44
+      ],
+      "aabb_volume_m3": 8.4348,
+      "dimensions": {
+        "total_h_m": 9.0,
+        "arm_length_m": 1.9
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "dark",
+        "metal"
+      ],
+      "scale_checks": [
+        {
+          "pass": true,
+          "note": "路灯总高 9.0 m（主干道照明标准 ≥8 m）"
+        }
+      ]
+    },
+    {
+      "name": "prop_trash_bin",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·垃圾桶",
+      "model": "models/道具/prop_trash_bin.glb",
+      "preview": "preview/道具/prop_trash_bin.png",
+      "triangles": 100,
+      "bbox_min": [
+        -0.24,
+        0,
+        -0.24
+      ],
+      "bbox_max": [
+        0.24,
+        0.92,
+        0.24
+      ],
+      "bbox_size_m": [
+        0.48,
+        0.92,
+        0.48
+      ],
+      "aabb_volume_m3": 0.212,
+      "dimensions": {
+        "diameter_m": 0.48,
+        "h_m": 0.92
+      },
+      "material_slots_placeholder": [
+        "dark",
+        "metal"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_shared_bike_pile",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·共享单车堆",
+      "model": "models/道具/prop_shared_bike_pile.glb",
+      "preview": "preview/道具/prop_shared_bike_pile.png",
+      "triangles": 744,
+      "bbox_min": [
+        -0.52,
+        -0.02,
+        -0.33
+      ],
+      "bbox_max": [
+        0.795,
+        0.86,
+        2.03
+      ],
+      "bbox_size_m": [
+        1.315,
+        0.88,
+        2.36
+      ],
+      "aabb_volume_m3": 2.731,
+      "dimensions": {
+        "bike_count": 6,
+        "bike_length_m": 1.7,
+        "pile_width_m": 1.4
+      },
+      "material_slots_placeholder": [
+        "dark",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_delivery_box",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·外卖箱",
+      "model": "models/道具/prop_delivery_box.glb",
+      "preview": "preview/道具/prop_delivery_box.png",
+      "triangles": 36,
+      "bbox_min": [
+        -0.32,
+        -0.05,
+        -0.26
+      ],
+      "bbox_max": [
+        0.32,
+        0.5,
+        0.26
+      ],
+      "bbox_size_m": [
+        0.64,
+        0.55,
+        0.52
+      ],
+      "aabb_volume_m3": 0.183,
+      "dimensions": {
+        "w_m": 0.64,
+        "d_m": 0.52,
+        "h_m": 0.5
+      },
+      "material_slots_placeholder": [
+        "dark",
+        "metal",
+        "paint_blue"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "prop_awning",
+      "category": "道具",
+      "spec_ref": "M1 方案 §4.2 道具·遮阳棚",
+      "model": "models/道具/prop_awning.glb",
+      "preview": "preview/道具/prop_awning.png",
+      "triangles": 36,
+      "bbox_min": [
+        -1.25,
+        2.2,
+        0
+      ],
+      "bbox_max": [
+        1.25,
+        2.5,
+        1.5
+      ],
+      "bbox_size_m": [
+        2.5,
+        0.3,
+        1.5
+      ],
+      "aabb_volume_m3": 1.125,
+      "dimensions": {
+        "width_m": 2.5,
+        "projection_m": 1.5,
+        "front_height_m": 2.2,
+        "rear_height_m": 2.5
+      },
+      "material_slots_placeholder": [
+        "metal",
+        "paint_white"
+      ],
+      "scale_checks": []
+    },
+    {
+      "name": "bldg_office_tower",
+      "category": "建筑",
+      "spec_ref": "M1 方案 §4.2 建筑·玻璃幕墙写字楼",
+      "model": "models/建筑/bldg_office_tower.glb",
+      "preview": "preview/建筑/bldg_office_tower.png",
+      "triangles": 648,
+      "bbox_min": [
+        -6.2,
+        -0.09,
+        -6.2
+      ],
+      "bbox_max": [
+        6.2,
+        45.9,
+        6.2
+      ],
+      "bbox_size_m": [
+        12.4,
+        45.99,
+        12.4
+      ],
+      "aabb_volume_m3": 7071.4224,
+      "dimensions": {
+        "floors": 15,
+        "floor_height_m": 3.0,
+        "bay_m": 12.0,
+        "w_m": 12.0,
+        "d_m": 12.0,
+        "h_m": 45.9
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "glass"
+      ],
+      "scale_checks": [
+        {
+          "pass": true,
+          "note": "写字楼层高 3.0 m"
+        }
+      ]
+    },
+    {
+      "name": "bldg_handshake",
+      "category": "建筑",
+      "spec_ref": "M1 方案 §4.2 建筑·城中村握手楼",
+      "model": "models/建筑/bldg_handshake.glb",
+      "preview": "preview/建筑/bldg_handshake.png",
+      "triangles": 420,
+      "bbox_min": [
+        -0.95,
+        0,
+        -0.15
+      ],
+      "bbox_max": [
+        6.1,
+        18.5,
+        8.1
+      ],
+      "bbox_size_m": [
+        7.05,
+        18.5,
+        8.25
+      ],
+      "aabb_volume_m3": 1076.0062,
+      "dimensions": {
+        "floors": 6,
+        "floor_height_m": 3.0,
+        "front_m": 6.0,
+        "depth_m": 8.0,
+        "h_m": 18.5,
+        "bay_m": 6.0
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "dark",
+        "paint_white",
+        "wall"
+      ],
+      "scale_checks": [
+        {
+          "pass": true,
+          "note": "握手楼层高 3.0 m（城中村常见 2.8–3.0）"
+        }
+      ]
+    },
+    {
+      "name": "bldg_shop_unit",
+      "category": "建筑",
+      "spec_ref": "M1 方案 §4.2 建筑·沿街商铺（底商）",
+      "model": "models/建筑/bldg_shop_unit.glb",
+      "preview": "preview/建筑/bldg_shop_unit.png",
+      "triangles": 108,
+      "bbox_min": [
+        -0.05,
+        0,
+        -0.6
+      ],
+      "bbox_max": [
+        4.05,
+        7.75,
+        10.05
+      ],
+      "bbox_size_m": [
+        4.1,
+        7.75,
+        10.65
+      ],
+      "aabb_volume_m3": 338.4038,
+      "dimensions": {
+        "bay_m": 4.0,
+        "depth_m": 10.0,
+        "h_m": 7.75,
+        "ground_floor_h_m": 4.2,
+        "second_floor_h_m": 3.3
+      },
+      "material_slots_placeholder": [
+        "concrete",
+        "dark",
+        "metal",
+        "paint_white",
+        "wall"
+      ],
+      "scale_checks": []
+    }
+  ]
+}

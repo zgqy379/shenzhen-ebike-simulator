@@ -5,6 +5,13 @@
 
 纯标准库，无第三方依赖。逐采样合成，不是循环录音。
 
+本文件是电机声合成的权威实现（有实测证据链：analyze_motor.py 拟合 r=0.999995、
+ebur128 响度链路）：
+  - tools/audio/synth_m1_audio.py 直接复用 synthesize()，不再维护第二套算法；
+  - C# 运行时 MotorSound.cs 与本文件同口径（引擎内无法共享代码，为必要的副本）；
+  - 全部共享参数集中在同目录 motor_params.json（单一事实源）；
+  - 三处一致性由 tools/audio/verify_motor_parity.py 机器校验（2026-12-14 起）。
+
 参数映射
     v    速度，km/h，0–25（需求 5.3：任何情况下不超过 25）
     L    负载，0–1（油门 / 加速需求；滑行时为 0）
@@ -21,10 +28,11 @@
     load_compare_12s.wav / .csv  同一速度 15 km/h，三档负载
     同名 csv 是控制轨：每 10 ms 一行 time_s, speed_kmh, load
 
-引擎内实现时把 render() 的逐采样逻辑原样移植到 C#（OnAudioFilterRead），
-参数 v 与 L 由车辆物理每帧给出。
+其它实现要跟进时：改 motor_params.json 后跑 verify_motor_parity.py，
+通过后才可提交；不要在别处复制常量。
 """
 
+import json
 import math
 import os
 import random
@@ -32,19 +40,52 @@ import sys
 import wave
 from array import array
 
-SR = 44100
-V_MAX = 25.0
-WHEEL_DIAMETER_M = 0.40      # 小型电鸡轮径
-POLE_PAIRS = 23              # 轮毂电机极对数
-GEAR_TEETH = 27              # 减速齿轮齿数
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_params(path=None):
+    """读取 motor_params.json（与本文件同目录）。派生量不入库，按公式现算。"""
+    with open(path or os.path.join(HERE, 'motor_params.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
+P = load_params()
+
+SR = P['采样率Hz']
+V_MAX = P['速度上限kmh']
+WHEEL_DIAMETER_M = P['物理口径']['轮径m']       # 小型电鸡轮径
+POLE_PAIRS = P['物理口径']['极对数']            # 轮毂电机极对数
+GEAR_TEETH = P['物理口径']['齿轮齿数']          # 减速齿轮齿数
+WHINE_ORDER = P['物理口径']['啸叫阶次']         # 啸叫主频 = WHINE_ORDER × f_e
 K_E = POLE_PAIRS / (3.6 * math.pi * WHEEL_DIAMETER_M)   # 电气频率，Hz 每 km/h
-WHINE_ORDER = 6              # 啸叫主频 = 6 × f_e
-K_W = K_E * WHINE_ORDER      # 啸叫主频，Hz 每 km/h
+K_W = K_E * WHINE_ORDER                         # 啸叫主频，Hz 每 km/h
 K_G = GEAR_TEETH / (3.6 * math.pi * WHEEL_DIAMETER_M)   # 齿轮啮合频率，Hz 每 km/h
-MASTER_GAIN = 0.55
-BLOCK = 32
+MASTER_GAIN = P['增益与随机']['主增益']
+NOISE_SEED = P['增益与随机']['随机种子']
+BLOCK = P['分块样本数']
+FADE = int(P['首尾淡入淡出ms'] / 1000.0 * SR)   # 首尾淡入淡出样本数
 TWO_PI = 2.0 * math.pi
-PHASE_WRAP = TWO_PI * 36     # 1、2、4、6、12、18 次谐波的公共周期
+PHASE_WRAP = TWO_PI * P['物理口径']['相位回绕周期数']   # 各次谐波的公共周期，防长跑精度漂移
+GATE_KMH = P['速度门']['阈值kmh']               # 低于该速度电机淡出（静止无声）
+
+AMP_BASE = P['负载映射']['幅值基础']            # amp = g * (AMP_BASE + AMP_LOAD * load)
+AMP_LOAD = P['负载映射']['幅值负载权重']
+AM_BASE = P['负载映射']['调幅基础']             # am = 1 - (AM_BASE + AM_LOAD*load) * (0.5+0.5 sin 2φe)
+AM_LOAD = P['负载映射']['调幅负载权重']
+JIT_FEEDBACK = P['音高微抖']['递推系数']        # jit = jit*JIT_FEEDBACK + JIT_STEP*(rand-0.5)
+JIT_STEP = P['音高微抖']['随机步长']
+GEAR_AMP = P['齿轮啮合']['权重']
+GEAR_DECAY = P['齿轮啮合']['包络衰减']
+TIRE_AMP = P['胎噪']['权重']
+TIRE_SPEED_EXP = P['胎噪']['速度指数']
+TIRE_LP = P['胎噪']['低通递推系数']
+TIRE_HP = P['胎噪']['高通递推系数']
+
+# (阶次, 基础权重, 负载权重, 相位偏移, 是否带 am 调幅)——顺序即浮点累加顺序，勿随意调整。
+HARMONICS = [
+    (h['阶次'], h['权重'], h.get('负载权重', 0.0), h['相位'], bool(h.get('带调幅')))
+    for h in P['谐波']
+]
 
 SCENARIOS = {
     'sweep_0_25_30s': {
@@ -96,9 +137,12 @@ def smooth01(x):
     return x * x * (3.0 - 2.0 * x)
 
 
-def render(keys, duration, linear=False, seed=20261213):
-    """逐采样合成，返回 float 数组（单声道，-1 到 1）。"""
-    prof = make_profile(keys, linear)
+def synthesize(profile, duration, seed=NOISE_SEED):
+    """核心逐采样合成：profile(t) -> (v km/h, load 0..1)。返回 float array（单声道，-1..1）。
+
+    这是电机声的唯一权威采样循环：关键帧 profile 与外部函数 profile 共用，
+    保证离线样例与 M1 素材的口径、随机源、浮点累加顺序完全一致。
+    """
     n = int(round(duration * SR))
     rng = random.Random(seed)
     out = array('f', [0.0]) * n
@@ -110,48 +154,54 @@ def render(keys, duration, linear=False, seed=20261213):
     hp = 0.0         # 胎噪高通
     jit = 0.0        # 音高微抖（慢随机游走，约 ±0.4%）
     for b in range(0, n, BLOCK):
-        va, la = prof(b / SR)
-        vb, lb = prof(min(b + BLOCK, n) / SR)
+        va, la = profile(b / SR)
+        vb, lb = profile(min(b + BLOCK, n) / SR)
         m = min(BLOCK, n - b)
         dv = (vb - va) / m
         dl = (lb - la) / m
         v = va
         load = la
         for k in range(m):
-            g = smooth01(v / 1.0)                      # 1 km/h 以下淡出：静止时电机无声
-            jit = jit * 0.9995 + 4.4e-5 * (rng.random() - 0.5)
+            g = smooth01(v / GATE_KMH)                # 1 km/h 以下淡出：静止时电机无声
+            jit = jit * JIT_FEEDBACK + JIT_STEP * (rng.random() - 0.5)
             phi_e += TWO_PI * K_E * v * (1.0 + jit) / SR
             if phi_e >= PHASE_WRAP:
                 phi_e -= PHASE_WRAP
-            amp = g * (0.12 + 0.88 * load)             # 负载 → 响度
-            am = 1.0 - (0.10 + 0.18 * load) * (0.5 + 0.5 * math.sin(2.0 * phi_e))
-            motor = amp * (
-                0.55 * am * math.sin(6.0 * phi_e)                              # 啸叫主频 6 f_e
-                + (0.10 + 0.25 * load) * math.sin(12.0 * phi_e + 0.7)          # 负载 → 音色亮度
-                + (0.03 + 0.10 * load) * math.sin(18.0 * phi_e + 1.9)
-                + 0.10 * math.sin(phi_e)                                       # 电气基频与低次谐波
-                + 0.12 * math.sin(2.0 * phi_e + 0.4)
-                + 0.10 * math.sin(4.0 * phi_e + 1.1)
-            )
+            amp = g * (AMP_BASE + AMP_LOAD * load)    # 负载 → 响度
+            am = 1.0 - (AM_BASE + AM_LOAD * load) * (0.5 + 0.5 * math.sin(2.0 * phi_e))
+            motor_sum = 0.0
+            for order, w_base, w_load, phase_off, use_am in HARMONICS:
+                if use_am:
+                    # whine 项无负载权重；保持与原始表达式一致的乘法顺序 (w_base*am)*sin。
+                    term = w_base * am * math.sin(order * phi_e + phase_off)
+                else:
+                    term = (w_base + w_load * load) * math.sin(order * phi_e + phase_off)
+                motor_sum += term
+            motor = amp * motor_sum
             phi_g += TWO_PI * K_G * v / SR
             if phi_g >= TWO_PI:
                 phi_g -= TWO_PI
                 tick = 1.0
-            tick *= 0.985
-            gear = 0.07 * g * tick * (rng.random() * 2.0 - 1.0)                # 齿轮啮合的细碎脉冲
+            tick *= GEAR_DECAY
+            gear = GEAR_AMP * g * tick * (rng.random() * 2.0 - 1.0)   # 齿轮啮合的细碎脉冲
             w = rng.random() * 2.0 - 1.0
-            lp1 += 0.11 * (w - lp1)
-            lp2 += 0.11 * (lp1 - lp2)
-            hp += 0.017 * (lp2 - hp)
-            tire = 0.35 * (v / V_MAX) ** 1.6 * (lp2 - hp)                     # 胎噪，随速度增长
+            lp1 += TIRE_LP * (w - lp1)
+            lp2 += TIRE_LP * (lp1 - lp2)
+            hp += TIRE_HP * (lp2 - hp)
+            tire = TIRE_AMP * (v / V_MAX) ** TIRE_SPEED_EXP * (lp2 - hp)   # 胎噪，随速度增长
             out[b + k] = MASTER_GAIN * (motor + gear + tire)
             v += dv
             load += dl
-    fade = int(0.005 * SR)                          # 首尾 5 ms 淡入淡出，避免文件边界爆音
+    fade = FADE                                    # 首尾淡入淡出，避免文件边界爆音
     for i in range(fade):
         out[i] *= i / fade
         out[n - 1 - i] *= i / fade
     return out
+
+
+def render(keys, duration, linear=False, seed=NOISE_SEED):
+    """关键帧接口的薄封装（保持既有调用方式）。"""
+    return synthesize(make_profile(keys, linear), duration, seed)
 
 
 def write_wav(path, samples):
@@ -183,7 +233,7 @@ def level_db(samples):
 
 
 def main(argv):
-    out_dir = os.path.dirname(os.path.abspath(__file__))
+    out_dir = HERE
     if '--out' in argv:
         out_dir = argv[argv.index('--out') + 1]
     os.makedirs(out_dir, exist_ok=True)

@@ -1,0 +1,391 @@
+{
+  "time": "2026-12-13T13:26:06.364Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "statics": {
+    "total": 28,
+    "fails": []
+  },
+  "algo": {
+    "darkWorst": 5.71,
+    "lightWorst": 4.81,
+    "scanFails": []
+  },
+  "detail": {
+    "pairs": [
+      {
+        "theme": "dark",
+        "label": "正文/app",
+        "fg": "#E8ECEF",
+        "bg": "#0E1114",
+        "ratio": 15.94,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "次要/app",
+        "fg": "#9AA4AE",
+        "bg": "#0E1114",
+        "ratio": 7.48,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "正文/card",
+        "fg": "#E8ECEF",
+        "bg": "#161A1F",
+        "ratio": 14.71,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "次要/card",
+        "fg": "#9AA4AE",
+        "bg": "#161A1F",
+        "ratio": 6.9,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "正文/elevated",
+        "fg": "#E8ECEF",
+        "bg": "#1F242B",
+        "ratio": 13.14,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "次要/elevated",
+        "fg": "#9AA4AE",
+        "bg": "#1F242B",
+        "ratio": 6.17,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "正文/玻璃最坏",
+        "fg": "#E8ECEF",
+        "bg": "#242424",
+        "ratio": 13.07,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "次要/玻璃最坏",
+        "fg": "#9AA4AE",
+        "bg": "#242424",
+        "ratio": 6.13,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "警示/玻璃最坏",
+        "fg": "#FFB020",
+        "bg": "#242424",
+        "ratio": 8.49,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "错误/玻璃最坏",
+        "fg": "#FF5A5A",
+        "bg": "#242424",
+        "ratio": 5.07,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "成功/玻璃最坏",
+        "fg": "#5FD38D",
+        "bg": "#242424",
+        "ratio": 8.27,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "信息/玻璃最坏",
+        "fg": "#4DA3FF",
+        "bg": "#242424",
+        "ratio": 5.91,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "主按钮字/填充",
+        "fg": "#06231F",
+        "bg": "#2EC4B6",
+        "ratio": 7.64,
+        "gate": 4.5
+      },
+      {
+        "theme": "dark",
+        "label": "控件描边/应用底",
+        "fg": "#5B6570",
+        "bg": "#0E1114",
+        "ratio": 3.19,
+        "gate": 3
+      },
+      {
+        "theme": "light",
+        "label": "正文/app",
+        "fg": "#141B24",
+        "bg": "#F2F5F8",
+        "ratio": 15.83,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "次要/app",
+        "fg": "#5B6673",
+        "bg": "#F2F5F8",
+        "ratio": 5.34,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "正文/card",
+        "fg": "#141B24",
+        "bg": "#FFFFFF",
+        "ratio": 17.33,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "次要/card",
+        "fg": "#5B6673",
+        "bg": "#FFFFFF",
+        "ratio": 5.84,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "正文/elevated",
+        "fg": "#141B24",
+        "bg": "#EDF1F5",
+        "ratio": 15.27,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "次要/elevated",
+        "fg": "#5B6673",
+        "bg": "#EDF1F5",
+        "ratio": 5.15,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "正文/玻璃最坏",
+        "fg": "#141B24",
+        "bg": "#e6e9ed",
+        "ratio": 14.23,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "次要/玻璃最坏",
+        "fg": "#5B6673",
+        "bg": "#e6e9ed",
+        "ratio": 4.8,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "警示/玻璃最坏",
+        "fg": "#8F5600",
+        "bg": "#e6e9ed",
+        "ratio": 4.93,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "错误/玻璃最坏",
+        "fg": "#B91F1F",
+        "bg": "#e6e9ed",
+        "ratio": 5.26,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "成功/玻璃最坏",
+        "fg": "#1B6B3F",
+        "bg": "#e6e9ed",
+        "ratio": 5.35,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "信息/玻璃最坏",
+        "fg": "#1D5FD0",
+        "bg": "#e6e9ed",
+        "ratio": 4.79,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "主按钮字/填充",
+        "fg": "#FFFFFF",
+        "bg": "#158078",
+        "ratio": 4.78,
+        "gate": 4.5
+      },
+      {
+        "theme": "light",
+        "label": "控件描边/应用底",
+        "fg": "#6E7A87",
+        "bg": "#F2F5F8",
+        "ratio": 4,
+        "gate": 3
+      }
+    ],
+    "scan": {
+      "dark": [
+        {
+          "scene": "#000000",
+          "alpha": 0.3,
+          "composite": "#060708",
+          "secondaryRatio": 7.96,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#202020",
+          "alpha": 0.3,
+          "composite": "#1c1d1e",
+          "secondaryRatio": 6.67,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#404040",
+          "alpha": 0.68,
+          "composite": "#222426",
+          "secondaryRatio": 6.15,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#666666",
+          "alpha": 0.83,
+          "composite": "#222427",
+          "secondaryRatio": 6.15,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#888888",
+          "alpha": 0.89,
+          "composite": "#212326",
+          "secondaryRatio": 6.22,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#AAAAAA",
+          "alpha": 0.91,
+          "composite": "#212427",
+          "secondaryRatio": 6.16,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#CCCCCC",
+          "alpha": 0.92,
+          "composite": "#232528",
+          "secondaryRatio": 6.07,
+          "pass": true,
+          "note": "cap 不可达，取上限"
+        },
+        {
+          "scene": "#EEEEEE",
+          "alpha": 0.92,
+          "composite": "#25282b",
+          "secondaryRatio": 5.85,
+          "pass": true,
+          "note": "cap 不可达，取上限"
+        },
+        {
+          "scene": "#FFFFFF",
+          "alpha": 0.92,
+          "composite": "#272a2c",
+          "secondaryRatio": 5.71,
+          "pass": true,
+          "note": "cap 不可达，取上限"
+        }
+      ],
+      "light": [
+        {
+          "scene": "#000000",
+          "alpha": 0.92,
+          "composite": "#ebebeb",
+          "secondaryRatio": 4.9,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#202020",
+          "alpha": 0.9,
+          "composite": "#e9e9e9",
+          "secondaryRatio": 4.81,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#404040",
+          "alpha": 0.89,
+          "composite": "#eaeaea",
+          "secondaryRatio": 4.86,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#666666",
+          "alpha": 0.86,
+          "composite": "#eaeaea",
+          "secondaryRatio": 4.86,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#888888",
+          "alpha": 0.82,
+          "composite": "#eaeaea",
+          "secondaryRatio": 4.86,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#AAAAAA",
+          "alpha": 0.74,
+          "composite": "#e9e9e9",
+          "secondaryRatio": 4.81,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#CCCCCC",
+          "alpha": 0.56,
+          "composite": "#e9e9e9",
+          "secondaryRatio": 4.81,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#EEEEEE",
+          "alpha": 0.3,
+          "composite": "#f3f3f3",
+          "secondaryRatio": 5.27,
+          "pass": true,
+          "note": ""
+        },
+        {
+          "scene": "#FFFFFF",
+          "alpha": 0.3,
+          "composite": "#ffffff",
+          "secondaryRatio": 5.84,
+          "pass": true,
+          "note": ""
+        }
+      ]
+    }
+  }
+}
