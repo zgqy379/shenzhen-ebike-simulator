@@ -48,3 +48,9 @@ __pycache__/
 # 多 agent 临时任务空间
 .dumate/
 trash/
+
+# 本地临时 Python 依赖/解包目录（2026-12-15 盘点：.temp/pylibs）
+.temp/
+
+# 个别会话留下的 git 索引/文件备份（归属确认前不入库，本地保留）
+/index.bak-*
