@@ -1,0 +1,80 @@
+阶段,缺口,分类,挡住哪些验收项,落点路径,证据强度,自补判定,成本档,备注
+Phase 0,主角人形（阿杰）模型与骨架未产出,需人工,A11,经验沉淀/2026-12-14-3D资产链与主角电鸡.md,未验证,需 Kaggle 账号 token（TRELLIS.2 本机无 CUDA）,D,可用程序化几何兜底但写实度是已知短板
+Phase 0,电鸡资产链「风格一致性」门禁待人工判定,需人工,A11,经验沉淀/2026-12-14-3D资产链与主角电鸡.md,未验证,人工看 4 张渲染截图拍板,C,需求 12.7 明确此项是人工判断
+Phase 0,中端 Android 真机帧率基线（≥30 fps）从未测,需人工,A16;B5;B17;B22;B23;B25,验收/M1/性能采样/20261214-模拟器工具链验证/m1-perf-report.md,未验证,需人工提供基准真机型号与接入,D,现有只有模拟器数据；模拟器数据不算通过
+Phase 0,玻璃实现与 GPU 开销实测未做,尚未开始,B9;B31,经验沉淀/2026-12-13-玻璃可行性预研.md,文档声称,可自补（着色器 + Renderer Feature + 逐档帧时间表）,B,预研结论是 URP + Scriptable Renderer Feature
+Phase 0,团结引擎个人版授权未转长期（到期 2026-12-16 22:44:36）,需人工,全部引擎侧产出,经验沉淀/2026-12-13-团结引擎个人版资质认证-导航与表单核对.md,实测,人工续期与提交资质认证表单,D,agent 不碰账号与许可文件
+Phase 0,基准真机型号未写入 验收标准.md 1.2,需人工,A16;B5;B17-B25,尚不存在（应写入 验收标准.md 1.2，由人工/授权后回写）,未验证,人工选型 + 回写口径文件,D,验收标准.md 属已定口径文件 本轮未动
+Phase 0,主工程未移除 com.unity.visualscripting（WebGL 编不过）,已产出未接线,A2;B30,game/Packages/manifest.json,文档声称,可自补,B,WebGL 平台无 UnityEngine.AIModule
+Phase 0,Player Settings 未写 stripEngineCode=false / Brotli / decompressionFallback,已产出未接线,A2;B30,game/ProjectSettings/ProjectSettings.asset,文档声称,可自补,B,开启 stripEngineCode 会直接崩在加载页
+Phase 0,BuildWeb 入口未合入主工程与 CI,已产出未接线,A2;B30,game/Assets/Editor/BuildScript.cs,实测（分支已写）,可自补,B,分支 feat/web-export-2026-12 未合并
+Phase 0,Web 专用质量档未定义,尚未开始,A2;B30,game/Assets/Settings/,未验证,可自补,B,WebGL 无 Compute Shader
+Phase 1,Core/Config/Save 三模块与 EditMode 测试未合入主工程,已产出未接线,A3;A4;A5;A15;A19;B8;B9;B13;B31,"尚不存在（应新建于 game/Assets/Scripts/{Core,Config,Save}/，工作树 .worktrees/data-foundation 已有）",实测（工作树 118 项自检）,可自补,B,先定三个未合并分支的合并顺序
+Phase 1,Game/Agents/World/Input/UI/Platform 六模块完全未建,尚未开始,A4;A8;A9;A12;A15;B4;B9;B13;B31,"尚不存在（应新建于 game/Assets/Scripts/Runtime/{Game,Agents,World,Input,UI,Platform}/）",未验证,可自补,B,方案 §3.1 的模块边界
+Phase 1,Config/Events、Rules、Tuning、AI、UI 五套 JSON 与 schema 不存在,尚未开始,A4;A5;A8;A15;B4;B9;B13;B31,"尚不存在（应新建于 game/Config/{Events,Rules,Tuning,AI,UI}/）",未验证,可自补,A,AI 目录放 4 棵行为树 JSON
+Phase 1,存档模块未做「连续 10 局落档回读」实跑,已产出未接线,A19;B8,尚不存在（应新建于 game/Assets/Scripts/Save/；工作树 .worktrees/data-foundation 已有 SaveFile.cs）,实测（工作树单测）,可自补,B,引擎侧实跑未做
+Phase 1,SegmentSceneBuilder 未合入主工程、未消费 27 个 GLB,已产出未接线,A3,尚不存在（工作树 .worktrees/data-foundation/game/Assets/Editor/Segment/SegmentSceneBuilder.cs 存在）,实测（工作树内）,可自补,B,决定 GLB 是复制进 game/Assets 还是外部引用
+Phase 2,S3 段描述 JSON 不存在（只有 m0_equivalent）,尚未开始,A3,尚不存在（应新建于 game/Config/Route/s3_main_road.segment.json）,未验证,可自补,A,横断面与分段口径已在 资产/程序化/metadata.json
+Phase 2,27 个程序化 GLB 未导入 game/,已产出未接线,A3;A11;A12;B12,资产/程序化/models/（存在）；game/Assets/Models/M1/ 尚不存在,实测（脚本回读 0 失败）,可自补,B,几何 4204 面；材质槽仅占位灰、无 UV
+Phase 2,CC0 材质未建 URP 材质库、未做 UV/贴图,已产出未接线,A11;A12;B12,资产/材质/（存在）；game/Assets/Materials/M1/ 尚不存在,实测（下载与 SHA-256 核对）,可自补,B,金属度贴图缺失需引擎侧给常量；ambientCG 用 NormalGL
+Phase 2,4 张 HDRI 未转 Cubemap、未接环境光,已产出未接线,A7;A12,资产/HDRI/（存在）；game/Assets/Lighting/ 尚不存在,实测（下载与 SHA-256 核对）,可自补,B,注意 Linear 色彩空间
+Phase 2,S3MainRoad.unity 场景不存在,尚未开始,A3;A12,尚不存在（应新建于 game/Assets/Scenes/S3MainRoad.unity）,未验证,可自补,B,需带 AUTO-GENERATED 标记
+Phase 2,S3 样条与车道分层布局不存在,尚未开始,A4;A13;B2;B13;B20,尚不存在（应新建于 game/Config/Route/s3_spline_main.json）,未验证,可自补,A,对应 R10 路口任一帧 ≥6 辆可辨识
+Phase 2,≥30 件本地细节物物件表不存在,尚未开始,B12,尚不存在（应新建于 验收/M1/细节物表.md）,未验证,可自补（表）+ 需人工（截图目检）,B+C,道具为体块级、无店招文字
+Phase 3,三套时段光照预设未做,尚未开始,A7;A12;B1;B10,尚不存在（应新建于 game/Assets/Lighting/）,未验证,可自补,B,方案 §6.1 R2 判高风险
+Phase 3,烘焙光照图（0 张）与发光贴片/地面光斑贴花（0 张）不存在,尚未开始,A12;B1;B10;B21,尚不存在（应新建于 game/Assets/Lighting/ 与 game/Assets/Textures/Decals/）,未验证,可自补,B,店招与路灯一律烘焙是实时点光=0 的前提
+Phase 3,连续时段推进（太阳角与光色插值）未实现,尚未开始,A7;B1,尚不存在（应新建于 game/Assets/Scripts/Runtime/World/）,未验证,可自补,B,与烘焙纪律冲突 R2
+Phase 3,引擎侧雨粒子、地面涟漪、镜头水珠不存在,尚未开始,A6;B1,尚不存在（应新建于 game/Assets/VFX/Weather/）,未验证,可自补,B,web/demos/rain-neon/ 可作实现参照
+Phase 3,湿地面反射材质派生未做,尚未开始,A6;A14,尚不存在（应新建于 game/Assets/Materials/M1/）,未验证,可自补,B,湿滑变体由 asphalt_02 派生
+Phase 3,后期栈（雾/Bloom/ACES）与三档裁剪清单未做,尚未开始,A12;B1,game/Assets/Settings/UniversalRP.asset,文档声称,可自补,B,
+Phase 3,WebGL 后处理兼容裁剪矩阵未落工程,尚未开始,A2;B30,尚不存在（应新建于 game/Logs/m1-webgl-feature-matrix.json）,文档声称,可自补,B,无 Compute Shader → SSAO/Motion Blur/Screen Space Shadows 不可用
+Phase 3,实时点光=0 的引擎侧断言工具不存在,尚未开始,A12;B21,尚不存在（应新建于 game/Assets/Editor/ 的检查器；产出 game/Logs/m1-lightcount.json）,未验证,可自补,A,验收标准 4.1 硬门槛
+Phase 4,主角电鸡未接入游戏（M0Demo 仍是原语体）,已产出未接线,A11,game/Assets/Models/Ebike/EB_主角电鸡.prefab,实测（引擎侧链通）,可自补,B,rig 无蒙皮权重、UV 非展开、无 LOD/碰撞体
+Phase 4,主角人形未产出,需人工,A11,尚不存在（应新建于 game/Assets/Models/Rider/）,未验证,需人工开 Kaggle 账号 或 程序化几何兜底,D,与 Phase 0 同一缺口
+Phase 4,RiderController 六参数与雨天刹车 ×1.4 未落地,尚未开始,A14;B3;B14,game/Assets/Scripts/Runtime/RiderController.cs,文档声称（web/ 已按需求 5.3 实现并 47 项检查通过）,可自补,B,web/ 参数可作基准
+Phase 4,脚本化手感测量（m1-handfeel.json）不存在,尚未开始,A14;B3;B14,尚不存在（应新建于 game/Logs/m1-handfeel.json 与测量脚本）,未验证,可自补,B,六项参数 + 25 km/h 硬断言
+Phase 4,推行/步行姿态与状态机不存在,尚未开始,A9;A14,尚不存在（应新建于 game/Assets/Scripts/Runtime/Game/）,未验证,可自补,B,方案 §2.1 骑行/推行/步行三姿态
+Phase 4,第一人称与两个电影镜头、FOV 随速度、切镜过渡未做,尚未开始,A9;B11,game/Assets/Scripts/Runtime/ChaseCamera.cs,未验证,可自补,B,电影镜头 ≤3 s 可跳过是硬门槛
+Phase 4,电机声引擎内频谱未测,已产出未接线,A18;B7;B15,game/Assets/Scripts/Runtime/MotorSound.cs,实测（离线 r=0.999995）,可自补,B,需 30 秒扫描频谱图
+Phase 5,行为树运行时（自研、JSON 驱动）不存在,尚未开始,A4;A13;B2;B13,尚不存在（应新建于 game/Assets/Scripts/Runtime/Agents/BehaviorTree/）,未验证,可自补,B,方案 §3.4 节点集
+Phase 5,4 棵行为树 JSON 不存在,尚未开始,A4;A13;B2;B13,"尚不存在（应新建于 game/Config/AI/{courier,ebike,car,pedestrian}.bt.json）",未验证,可自补,A,骑手人形资产来源受 Phase 0 缺口影响
+Phase 5,四类 Agent 模型与控制器不存在（骑手/普通电动车/机动车/行人）,尚未开始,A4;A13;B2;B13,尚不存在（应新建于 game/Assets/Models/Agents/ 与 game/Assets/Scripts/Runtime/Agents/）,未验证,可自补（程序化体块）/ 骑手人形需人工账号,B,写实度是 M1 美术卖点最大缺口
+Phase 5,骑手四参数驱动模型（派单倒计时/餐箱/路线偏好/车型）未实现,尚未开始,A4;A13;B13,尚不存在（应新建于 game/Assets/Scripts/Runtime/Agents/Courier/）,未验证,可自补,B,参数落黑板不落 BT 结构
+Phase 5,调度器与对象池按需求 8.4 的密度曲线未实现,尚未开始,A4;B20,尚不存在（应新建于 game/Assets/Scripts/Runtime/Agents/Scheduler.cs）,未验证,可自补,B,受 W5 口径影响
+Phase 5,逆行/临停与开门/鬼探头预兆 0.4-0.8 s/抢跑偏移 0.3-0.8 s 未实现,尚未开始,A4;A13;B2;B13,尚不存在,未验证,可自补,B,
+Phase 5,行为序列采集器与统计口径未做,尚未开始,A13;B2;B13,尚不存在（应新建于 采集器；产出 game/Logs/m1-behavior-stats.json）,未验证,可自补,A,骑手抢道/逆行占比 10%-40% 不可降
+Phase 6,事件框架（触发→选择→后果→见闻录解锁）不存在,尚未开始,A5;A15;B4,尚不存在（应新建于 game/Assets/Scripts/Runtime/Game/Events/）,未验证,可自补,B,12 条事件音效已齐（音频/M1五层/04_事件/）
+Phase 6,12 个事件 JSON 与 microResponses 字段不存在,尚未开始,A5;A15;B4,尚不存在（应新建于 game/Config/Events/）,未验证,可自补,A,微应对口径已拍板（不改需求原文）
+Phase 6,每事件 ≥2 后果分支 + ≥1 自动化触发用例不存在,尚未开始,A5;A15;B4,尚不存在（应新建于 game/Assets/Tests/EditMode/ 与 game/Logs/m1-events.json）,未验证,可自补,A,
+Phase 6,规则系统（限行区/限速/罚款版本化）不存在,尚未开始,A5;B4,尚不存在（应新建于 game/Config/Rules/）,未验证,可自补,A,需求 14.3 政策变化做成数据驱动
+Phase 6,无人机喊话与铁骑拦停的角色与镜头不存在,尚未开始,A5;B4,尚不存在（应新建于 game/Assets/Models/NPC/）,已产出未接线（音效）,可自补,B,音效 ev_r01/ev_r02 已存在
+Phase 6,后果数值（时间/状态/钱包）接入未做,尚未开始,A5;B4;B16,尚不存在（应新建于 game/Config/Tuning/ 与 game/Assets/Scripts/Runtime/Game/）,未验证,可自补,A,
+Phase 7,UGUI 生成器与 Config/UI 三份页面描述不存在,尚未开始,A8;B9;B31,"尚不存在（应新建于 game/Assets/Editor/UiViewBuilder.cs 与 game/Config/UI/{hud.ride,menu.pause,menu.settings}.json）",未验证,可自补,B,HUD 元素 10 件还是 11 件受 W7 影响
+Phase 7,界面自动检查 269 项（P0 133 + P1 87 + P2 49）未移植到引擎侧,尚未开始,B9;B31,尚不存在（应新建于引擎侧检查脚本；产出 game/Logs/m1-ui-checks.json）,文档声称（原型侧全过；脚本在临时 QA 目录不入库）,可自补,B,缺项须在验收单写「未覆盖」
+Phase 7,9 动作 × 3 映射与设备自动切换 200 ms 未实现,尚未开始,A8;B31,game/Assets/Scripts/Runtime/M0Input.cs,未验证（M0 级；仍用旧 Input Manager）,可自补,B,输入系统包未装（工程设置建议第 1 条）
+Phase 7,辅助选项 4 项（自动巡航/自动回正/转向灵敏度三档/镜头晃动三档）未实现,尚未开始,A8,尚不存在（应新建于 game/Assets/Scripts/Runtime/Input/Options.cs）,未验证,可自补,A,
+Phase 7,四类屏幕形态与三档布局、折叠/展开/窗口缩放不中断未实现,尚未开始,A8;B6;B31,尚不存在（应新建于 game/Assets/Scripts/Runtime/UI/）,未验证,可自补,B,折叠屏只能等价验证
+Phase 7,玻璃着色器与 URP Renderer Feature 未实现,尚未开始,B9;B31,game/Assets/Editor/GlassProbe.cs,文档声称,可自补,B,禁 CommandBuffer.Blit
+Phase 8,五层音频未导入引擎、五层总线未建,已产出未接线,A10;B7;B15,音频/M1五层/（存在）；game/Assets/Audio/ 尚不存在,实测（逐文件 LUFS、混音 -16.1 LUFS）,可自补,B,资产与响度都已验过
+Phase 8,引擎内电机声频谱图与响度测量文档不存在,已产出未接线,A18;B7;B15,尚不存在（应新建于 验收/M1/频谱图.png 与 验收/M1/响度测量.md）,未验证,可自补,B,主频-速度相关 ≥0.9
+Phase 8,字幕系统不存在（硬门槛：所有语音有字幕且可关闭）,尚未开始,A10;B15;B16,尚不存在（应新建于 game/Assets/Scripts/Runtime/Audio/Subtitle.cs）,未验证,可自补,A,与选哪个 TTS 无关 属硬门槛
+Phase 8,语音层（独白/导航/NPC 对白）0 条,需人工,A10;B16,尚不存在（应新建于 音频/M1五层/07_语音/ 与 game/Assets/Audio/）,未验证,需人工拍板 TTS 来源（待定项 W9）,D,字幕兜底可先做
+Phase 8,3 项环境音（护栏金属碰撞/远处工地/空调外机）未单独做,尚未开始,B15,尚不存在（应新建于 音频/M1五层/02_环境/）,未验证,可自补,A,合成脚本已就绪
+Phase 8,盲听记录（3 人）不存在,需人工,A18;B15,尚不存在（应新建于 验收/M1/盲听记录.md）,未验证,人工 3 人试听,C,M1 只有一段 → 二选一 需标限制
+Phase 9,Android 真机未跑；包内仍是 M0 200 m 场景,已产出未接线,A17;B27,game/Build/AndroidMultiArch/（存在 忽略目录）,实测（模拟器 5 项通过）,可自补 + 需人工出机,B+D,模拟器数据不代表真机
+Phase 9,鸿蒙最终 HAP 验签失败（No Hap Signing Block）；真机未装,需人工,A17;B28,验收/M0/OpenHarmony-20261214/（存在）,实测（出包成功）/未验证（签名与真机）,需人工 keystore 与真机,D,M1 内容亦未进包
+Phase 9,iOS CI 工作流未真实执行；BuildIOSCI 入口未加,尚未开始,B29,.github/workflows/ios.yml（存在）,文档声称,可自补,B,iOS 模块本机不装 走 GitHub Actions
+Phase 9,WebGL 包未含 M1 内容；BuildWeb 未合主工程；移动浏览器与 iOS Safari 无真机,已产出未接线,A2;B30,尚不存在（应新建于 game/Build/WebGL/）,实测（可行性报告 6.70 MB 可玩）,可自补 + 需人工真机,B+D,可行性实测见 规划/web-export-可行性.md
+Phase 9,引擎侧未把 Draw Calls/Triangles 打进 logcat,尚未开始,A16;B5;B18;B19;B20,tools/m1-verify/perf_sampler.py（存在）,实测（工具链可用；埋点未做）,可自补,B,看板已标此项需排期
+Phase 9,真机三档性能采样未做,需人工,A16;B5;B17;B18;B19;B20;B22;B23;B25,尚不存在（应新建于 game/Logs/m1-perf-*.json 与 验收/M1/性能报告.md）,未验证,需人工出中端真机,D,无真机则相关项只能写未验证
+Phase 9,连续 30 分钟不崩不降档与 10 局稳定性未跑,尚未开始,A19;B8;B25;B26,尚不存在（应新建于 game/Logs/m1-stability.json）,未验证,可自补,B,自动降档需脚本触发一次并录屏
+Phase 9,Web 托管与分享链接未发布,需人工,A2;B30,尚不存在（应新建于 验收/M1/web/部署说明.md）,未验证,需人工点头（对外发布）,D,托管端必须配 Content-Encoding: br
+Phase 10,M1 验收记录（50 条逐条打勾）不存在,尚未开始,全部 50 条的签字环节,尚不存在（应新建于 验收/M1/M1验收记录.md；模板见 验收标准.md §8）,实测（自动索引已生成）,可自补 + 需人工签字,C+D,
+Phase 10,验收/M1/截图/ 整个目录不存在,尚未开始,A12;B1;B9;B12;B31,尚不存在（应新建于 验收/M1/截图/）,未验证,可自补,B,三态截图 + 每事件截图 + 三档截图
+Phase 10,光照统计.json / 细节物表.md / 频谱图.png / 响度测量.md / 盲听记录.md / 试看记录.md 六类文档不存在,尚未开始,A1;A6;A7;A9;A10;A12;A13;A14;A18;A19;B1;B9;B10;B11;B12;B13;B15;B16,尚不存在（应新建于 验收/M1/ 下同名文件）,未验证,统计脚本可自补；盲判/盲听/试看需 3 人,C+D,盲判正确率 ≥80%、盲听 ≥60%
+Phase 10,已知缺口清单与返工项未写,尚未开始,全部 50 条,尚不存在（应新建于 验收/M1/M1验收记录.md 的「已知缺口」段）,未验证,可自补,A,
+跨阶段,资产台账路径不一致（方案写 game/Config/AssetLedger.json 实际在 game/Assets/Config/）,已产出未接线,A11,game/Assets/Config/AssetLedger.json（存在）,实测,需决定改路径还是改索引口径,A,验收包索引据此把 A11 判为缺证据
+跨阶段,资产台账只有 1 条（电鸡）其余 26 件几何 + 11 材质 + 4 HDRI + 31 音频未登记,尚未开始,A11,game/Assets/Config/AssetLedger.json（存在）,实测,可自补,A,验收标准 §7 硬门槛：台账缺项的资产不进包
+跨阶段,经验沉淀/2026-12-14-引擎C#代码审查与修复.md 不在仓库（12 条工程设置建议只有看板行内文字）,尚未开始,B9;B31;B17-B25,尚不存在（应新建于 经验沉淀/2026-12-14-引擎C#代码审查与修复.md）,实测（缺失）,可自补,A,工作树 chore/code-review-20261214 有提交但无此文档
+跨阶段,程序化几何工具在 资产/程序化/tools/ 而非 AGENTS.md 约定的 game/Tools/,已产出未接线,A3;A11,资产/程序化/tools/generate.py；资产/程序化/tools/check.py（均存在）,实测,可自补,A,生成链落点分散 CI 里不好统一调用
+跨阶段,web/ 负载响度口径修正后 引擎 MotorSound.cs 是否同口径未复核,尚未开始,A18;B7;B15,game/Assets/Scripts/Runtime/MotorSound.cs,文档声称,可自补,A,web/ 已改 0.12+0.88×load 与 smooth01

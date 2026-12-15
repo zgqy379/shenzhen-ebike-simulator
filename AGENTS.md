@@ -34,6 +34,9 @@
 | `音频/` | 电机声等音频的参考合成、样例与验证 |
 | `交接提示词.md` | 上一轮 agent 的交接说明，含接手记录 |
 | `game/` | 团结引擎工程唯一预定目录（2026-12-13 出现编辑器自带 3D 模板，2026-12-13 已切 URP 14.0.6 并通过只读校验与 Windows 构建回归：管线资产在 `Assets/Settings/`，六档质量全挂载，色彩空间 Linear；`Library/` 等本地生成目录已被 `game/.gitignore` 忽略） |
+| `game/Tools/` | 离线资产工具（不进 Unity 导入）：程序化几何生成器、离线预览光栅器等，Python 自有脚本，2026-12-14 起用于 3D 资产链 |
+| `game/Assets/Models/` | 外部 3D 模型源文件（OBJ 等）与装配好的 prefab，走 ModelImporter 真实导入；许可与来源登记在 `game/Assets/Config/AssetLedger.json` |
+| `web/` | Web 轻量原型（Three.js r160）：可骑行场景与玻璃 HUD，评审用；见 `web/README.md` |
 
 代码仓库：https://github.com/zgqy379/shenzhen-ebike-simulator （公开）。
 
