@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
-/// M0 键鼠输入抽象（需求 5.1：键鼠与触控同等重要；工程基线要求最终切到新 Input System）。
+/// M0 输入抽象（需求 5.1：键鼠与触控同等重要；工程基线要求最终切到新 Input System）。
 ///
 /// 为什么单独抽一层：
 /// 工程当前 Player Settings 的 activeInputHandler 是 0（只用旧 Input Manager），
@@ -12,6 +12,8 @@ using UnityEngine.InputSystem;
 /// 这里用条件编译把差异挡在一层里，M0 期间无论开关怎么切都不用改玩法脚本。
 ///
 /// 只覆盖 M0 Demo 实际用到的四个量：油门、刹车、转向、鼠标视角。
+/// 触屏控件（M0TouchControls）写入 M0TouchState，在本类的 getter 里与键鼠合并，
+/// 因此 RiderController / ChaseCamera 等玩法脚本仍只读本类。
 /// M0 的输入目的是"能操控、参数可调"，不做设备热切换与重映射（M1 再说）。
 /// </summary>
 public static class M0Input
@@ -28,39 +30,42 @@ public static class M0Input
         get { return Mouse.current; }
     }
 
-    /// <summary>油门：W / 上方向键，数字量 0 或 1，模拟量留给 M1 的手柄与触控。</summary>
+    /// <summary>油门：W / 上方向键，或触屏右下油门键（模拟量）。</summary>
     public static float Throttle
     {
         get
         {
             Keyboard kb = Kb;
-            if (kb == null) return 0f;
-            return (kb.wKey.isPressed || kb.upArrowKey.isPressed) ? 1f : 0f;
+            float keyboard = (kb != null && (kb.wKey.isPressed || kb.upArrowKey.isPressed)) ? 1f : 0f;
+            return M0TouchState.MergeNonNegative(keyboard, M0TouchState.Throttle);
         }
     }
 
-    /// <summary>刹车：S / 下方向键 / 空格。</summary>
+    /// <summary>刹车：S / 下方向键 / 空格，或触屏刹车键。</summary>
     public static float Brake
     {
         get
         {
             Keyboard kb = Kb;
-            if (kb == null) return 0f;
-            return (kb.sKey.isPressed || kb.downArrowKey.isPressed || kb.spaceKey.isPressed) ? 1f : 0f;
+            float keyboard = (kb != null &&
+                (kb.sKey.isPressed || kb.downArrowKey.isPressed || kb.spaceKey.isPressed)) ? 1f : 0f;
+            return M0TouchState.MergeNonNegative(keyboard, M0TouchState.Brake);
         }
     }
 
-    /// <summary>转向：A/D 或左右方向键，-1 左满舵、+1 右满舵。</summary>
+    /// <summary>转向：A/D 或左右方向键，或左半屏水平摇杆，-1 左满舵、+1 右满舵。</summary>
     public static float Steer
     {
         get
         {
             Keyboard kb = Kb;
-            if (kb == null) return 0f;
-            float s = 0f;
-            if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) s -= 1f;
-            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) s += 1f;
-            return s;
+            float keyboard = 0f;
+            if (kb != null)
+            {
+                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) keyboard -= 1f;
+                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) keyboard += 1f;
+            }
+            return M0TouchState.MergeSteer(keyboard, M0TouchState.Steer);
         }
     }
 
@@ -92,16 +97,21 @@ public static class M0Input
     // 直接读按键而不用 GetAxis，避免依赖 InputManager.asset 里是否配了对应的轴名。
     public static float Throttle
     {
-        get { return (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) ? 1f : 0f; }
+        get
+        {
+            float keyboard = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) ? 1f : 0f;
+            return M0TouchState.MergeNonNegative(keyboard, M0TouchState.Throttle);
+        }
     }
 
     public static float Brake
     {
         get
         {
-            return (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.Space))
+            float keyboard = (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.Space))
                 ? 1f
                 : 0f;
+            return M0TouchState.MergeNonNegative(keyboard, M0TouchState.Brake);
         }
     }
 
@@ -109,10 +119,10 @@ public static class M0Input
     {
         get
         {
-            float s = 0f;
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) s -= 1f;
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) s += 1f;
-            return s;
+            float keyboard = 0f;
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) keyboard -= 1f;
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) keyboard += 1f;
+            return M0TouchState.MergeSteer(keyboard, M0TouchState.Steer);
         }
     }
 
