@@ -63,6 +63,24 @@ public class M0TrafficPool : MonoBehaviour
     private void Awake()
     {
         if (_rng == null) _rng = new System.Random(randomSeed);
+        RebuildFromScene();
+    }
+
+    /// <summary>
+    /// 运行时从场景重建登记表。_all / _idle 是私有只读列表，Unity 不序列化；
+    /// 编辑器生成器 Register 过的登记信息保存不进场景，运行时池会是空的
+    /// （HUD 显示「AI 0 / 池 0」，回收也不补车）。这里在 Awake 时把场景里已有的
+    /// AICruiser 全部补登记（含未激活的备用车），不依赖场景序列化。
+    /// </summary>
+    private void RebuildFromScene()
+    {
+        AICruiser[] existing = FindObjectsOfType<AICruiser>(true);
+        for (int i = 0; i < existing.Length; i++)
+        {
+            AICruiser cruiser = existing[i];
+            if (cruiser == null || _all.Contains(cruiser)) continue;
+            Register(cruiser, cruiser.gameObject.activeSelf);
+        }
     }
 
     /// <summary>

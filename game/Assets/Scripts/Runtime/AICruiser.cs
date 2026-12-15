@@ -120,6 +120,12 @@ public class AICruiser : MonoBehaviour
         if (_rng == null) _rng = new System.Random(GetInstanceID());
         _baseRotation = transform.rotation;
         if (pool == null) pool = GetComponentInParent<M0TrafficPool>();
+
+        // 初始摆放在场景里的 AI 不走 ResetForSpawn，_speedMs / _targetSpeedMs 默认 0 会让它们
+        // 永远站着不动；这里用自身 cruiseSpeedKmh 初始化巡航速度（池重生时 ResetForSpawn 会覆盖）。
+        float initialSpeedMs = Mathf.Clamp(cruiseSpeedKmh, 0f, 25f) / 3.6f;
+        if (_speedMs <= 0f) _speedMs = initialSpeedMs;
+        if (_targetSpeedMs <= 0f) _targetSpeedMs = initialSpeedMs;
     }
 
     /// <summary>对象池重生时调用：重置车道、位置、速度与状态机。</summary>
