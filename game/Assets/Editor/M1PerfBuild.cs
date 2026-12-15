@@ -41,7 +41,7 @@ public static class M1PerfBuild
             if (!M0SceneBuilder.Build(false))
             {
                 Debug.LogError("[M1-PERF] M0 场景重建失败，放弃打包。");
-                EditorApplication.Exit(1);
+                if (Application.isBatchMode) EditorApplication.Exit(1);
                 return;
             }
 
@@ -70,6 +70,6 @@ public static class M1PerfBuild
             exitCode = 1;
         }
 
-        EditorApplication.Exit(exitCode);
+        if (Application.isBatchMode) EditorApplication.Exit(exitCode);
     }
 }

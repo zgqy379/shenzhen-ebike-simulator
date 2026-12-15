@@ -20,6 +20,86 @@
     "schemaVersion": { "type": "integer", "minimum": 1 },
     "id": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
+    "generatedBy": { "type": "string" },
+    "generatorNote": { "type": "string" },
+    "title": { "type": "string" },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "roadType": { "type": "string", "minLength": 1 },
+
+    "roadProfile": {
+      "type": "object",
+      "description": "S3 横断面口径（单位 m）。与 资产/程序化/metadata.json 的 road_profile_s3 对齐；偏移表是路中线到单侧外沿的区间。",
+      "required": [
+        "halfWidthM",
+        "medianWidthM",
+        "laneWidthM",
+        "lanesPerDirection",
+        "separatorWidthM",
+        "bikeLaneWidthM",
+        "curbWidthM",
+        "sidewalkWidthM",
+        "offsetsX"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "halfWidthM": { "type": "number", "minimum": 1 },
+        "medianWidthM": { "type": "number", "minimum": 0 },
+        "laneWidthM": { "type": "number", "minimum": 1 },
+        "lanesPerDirection": { "type": "integer", "minimum": 1 },
+        "carriagewayHalfWidthM": { "type": "number", "minimum": 1 },
+        "separatorWidthM": { "type": "number", "minimum": 0 },
+        "bikeLaneWidthM": { "type": "number", "enum": [1.9], "description": "S3 硬约束：非机动车道净宽 1.9 m；roadProfile 出现即按 S3 口径校验。" },
+        "curbWidthM": { "type": "number", "minimum": 0 },
+        "sidewalkWidthM": { "type": "number", "minimum": 0.5 },
+        "offsetsX": {
+          "type": "object",
+          "required": ["median", "carriageway", "separator", "bikeLane", "curb", "sidewalk"],
+          "additionalProperties": false,
+          "properties": {
+            "median": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+            "carriageway": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+            "separator": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+            "bikeLane": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+            "curb": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+            "sidewalk": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+          }
+        }
+      }
+    },
+
+    "subSegments": {
+      "type": "array",
+      "description": "S3 800 m 的四个连续子段；startM 从上一段末尾接着算。段数由 schema 锁定，起止连续与合计 800 m 由 RouteSpec.Load 的 S3 契约补齐（自写 schema 校验器不支持跨字段约束）。",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "startM", "lengthM"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "kind": { "type": "string", "enum": ["straight", "intersection", "bridge", "exit"] },
+          "startM": { "type": "number", "minimum": 0 },
+          "lengthM": { "type": "number", "minimum": 1 },
+          "crossingZ": { "type": "number" }
+        }
+      }
+    },
+
+    "sceneFeatures": {
+      "type": "object",
+      "description": "场景级计数与跨线桥净空；供生成器 dry-run 摘要核对。",
+      "required": ["intersectionCount", "overpassCount", "overpassSpanM", "overpassClearanceM", "illegalParkingSpots"],
+      "additionalProperties": false,
+      "properties": {
+        "intersectionCount": { "type": "integer", "minimum": 0 },
+        "overpassCount": { "type": "integer", "minimum": 0 },
+        "overpassSpanM": { "type": "number", "minimum": 1 },
+        "overpassClearanceM": { "type": "number", "minimum": 1 },
+        "illegalParkingSpots": { "type": "integer", "minimum": 0 }
+      }
+    },
 
     "road": {
       "type": "object",
@@ -43,7 +123,7 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "lengthM": { "type": "number", "minimum": 1 },
+        "lengthM": { "type": "number", "minimum": 1, "description": "通用下限；S3 的 800 m 由 RouteSpec.Load 的 id=s3_main_road 契约校验，m0_equivalent(200 m) 仍合法。" },
         "motorLaneWidthM": { "type": "number", "minimum": 1 },
         "nonMotorLaneCenterX": { "type": "number" },
         "nonMotorLaneWidthM": { "type": "number", "minimum": 0.5 },

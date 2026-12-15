@@ -16,8 +16,8 @@ public class M0TrafficPool : MonoBehaviour
     public int targetActive = 10;
 
     [Header("重生")]
-    [Tooltip("重生的 Z 位置。放在主角起点之后，避免在玩家眼前凭空出现。")]
-    public float spawnZ = -6f;
+    [Tooltip("重生的 Z 位置。主角起点在 z=4，负值即主角身后；放在身后是为了不在玩家眼前凭空出现。")]
+    public float spawnZ = -10f;
 
     [Tooltip("可复现的随机种子。改它能换一批车流节奏。")]
     public int randomSeed = 20261213;

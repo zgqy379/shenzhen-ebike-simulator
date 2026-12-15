@@ -114,7 +114,7 @@ public static class M0SceneBuilder
         }
 
         Debug.Log("[M0] 批处理结束，退出码 " + exitCode);
-        EditorApplication.Exit(exitCode);
+        if (Application.isBatchMode) EditorApplication.Exit(exitCode);
     }
 
     // ======================================================================

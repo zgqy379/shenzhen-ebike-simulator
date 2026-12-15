@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "M1 S3 路段落地 · engineering-lead 2026-12-15",
+  "generatorNote": "S3 子段 800 m 的离线段描述。横断面照 资产/程序化/metadata.json#road_profile_s3，子段照 s3_segment_layout_m（300/120/200/180）。非机动车道净宽 1.9 m 为硬约束。当前 RoutePlanBuilder 仍按单路口模型生成：road.curbX 取硬隔离中心 11.8（护栏挂这里），roadProfile.offsetsX.curb 才是物理路缘 [14.0,14.2]；路口中心 360 m 落在信号子段 300–420 m 内。桥与多路口的具体几何仍待场景生成器实现，本文件只保证数据描述与离线计划可被现有链路消费。",
+  "id": "s3_main_road",
+  "title": "S3 主干道 · 800 m 垂直切片",
+  "description": "M1 垂直切片：双向六车道主干道 + 三分离非机动车道 + 1 个信号十字路口 + 1 座跨线桥；四子段 300/120/200/180 m，合计 800 m。",
+  "sources": [
+    "资产/程序化/metadata.json#road_profile_s3",
+    "资产/程序化/metadata.json#s3_segment_layout_m",
+    "规划/M1-内容型垂直切片-设计方案.md §2.1 内部子段",
+    "深圳电鸡模拟器-需求文档.md 13.3 路线"
+  ],
+  "roadType": "S3MainRoad",
+
+  "roadProfile": {
+    "halfWidthM": 17.2,
+    "medianWidthM": 2.0,
+    "laneWidthM": 3.5,
+    "lanesPerDirection": 3,
+    "carriagewayHalfWidthM": 10.5,
+    "separatorWidthM": 0.6,
+    "bikeLaneWidthM": 1.9,
+    "curbWidthM": 0.2,
+    "sidewalkWidthM": 3.0,
+    "offsetsX": {
+      "median": [0.0, 1.0],
+      "carriageway": [1.0, 11.5],
+      "separator": [11.5, 12.1],
+      "bikeLane": [12.1, 14.0],
+      "curb": [14.0, 14.2],
+      "sidewalk": [14.2, 17.2]
+    }
+  },
+
+  "subSegments": [
+    { "id": "straight_three_separation", "label": "三分离直行段", "kind": "straight", "startM": 0, "lengthM": 300 },
+    { "id": "signal_intersection", "label": "信号十字路口段", "kind": "intersection", "startM": 300, "lengthM": 120, "crossingZ": 60 },
+    { "id": "overpass", "label": "跨线桥段", "kind": "bridge", "startM": 420, "lengthM": 200 },
+    { "id": "exit", "label": "桥下 / 出段", "kind": "exit", "startM": 620, "lengthM": 180 }
+  ],
+
+  "sceneFeatures": {
+    "intersectionCount": 1,
+    "overpassCount": 1,
+    "overpassSpanM": 42.0,
+    "overpassClearanceM": 5.4,
+    "illegalParkingSpots": 3
+  },
+
+  "road": {
+    "lengthM": 800,
+    "motorLaneWidthM": 23.0,
+    "nonMotorLaneCenterX": 13.05,
+    "nonMotorLaneWidthM": 1.9,
+    "curbX": 11.8,
+    "sidewalkCenterX": 15.7,
+    "sidewalkWidthM": 3.0,
+    "thicknessM": 0.2,
+    "motorLaneY": -0.1,
+    "intersectionY": -0.105,
+    "nonMotorLaneY": -0.096,
+    "sidewalkY": -0.045,
+    "sidewalkThicknessM": 0.3,
+    "curbY": -0.03,
+    "curbHeightM": 0.15,
+    "curbThicknessM": 0.2
+  },
+
+  "intersection": {
+    "centerZ": 360,
+    "widthM": 36.8,
+    "crossLengthM": 34.4
+  },
+
+  "markings": {
+    "y": 0.004,
+    "thicknessM": 0.008,
+    "centerLineOffsetX": 1.0,
+    "centerLineWidthM": 0.12,
+    "bikeEdgeWidthM": 0.08,
+    "stopLineDepthM": 0.4,
+    "stopLineOffsetM": 0.5
+  },
+
+  "guardrail": {
+    "railHeightsM": [1.02, 0.55],
+    "railThicknessM": 0.06,
+    "postSpacingM": 3.0,
+    "postHeightM": 1.05,
+    "postThicknessM": 0.1,
+    "postY": 0.525
+  },
+
+  "lamps": {
+    "count": 40,
+    "avoidIntersectionExtraM": 2,
+    "intersectionAvoidOffsetM": 6,
+    "poleX": 14.1,
+    "poleY": 4.5,
+    "poleHeightM": 9.0,
+    "poleDiameterM": 0.18,
+    "armX": 13.15,
+    "armY": 8.94,
+    "armLengthM": 1.9,
+    "armThicknessM": 0.1,
+    "headX": 12.6,
+    "headY": 8.84,
+    "headSizeX": 0.8,
+    "headSizeY": 0.14,
+    "headSizeZ": 0.35
+  },
+
+  "buildings": {
+    "count": 60,
+    "seed": 20261214,
+    "edgeX": 17.2,
+    "widthMinM": 8,
+    "widthRangeM": 6,
+    "depthMinM": 10,
+    "depthRangeM": 8,
+    "heightMinM": 12,
+    "heightRangeM": 30,
+    "zStartM": 8,
+    "zStepM": 24,
+    "zEndMarginM": 6,
+    "czEndMarginM": 4,
+    "corniceExpandM": 0.5,
+    "corniceHeightM": 0.7,
+    "corniceYOffsetM": 0.35
+  },
+
+  "reflectionProbes": {
+    "count": 12,
+    "x": 1,
+    "y": 3.2,
+    "sizeX": 34.4,
+    "sizeY": 12
+  }
+}

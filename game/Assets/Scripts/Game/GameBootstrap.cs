@@ -26,8 +26,8 @@ namespace SZDQ.Game
         [Tooltip("相对 Assets 的配置目录（默认 Assets/Config）")]
         public string configFolder = "Config";
 
-        [Tooltip("配置子目录。默认 Sample：工作树里目前只有样例配置集；真实配置到位后清空此字段")]
-        public string configSubFolder = "Sample";
+        [Tooltip("配置子目录。留空 = 真实配置集 Assets/Config/{Events,Rules,Tuning,AI,UI}（默认）；填 Sample 才加载样例集")]
+        public string configSubFolder = "";
 
         [Header("调试")]
         [Tooltip("启动时把问题清单打进 Console")]

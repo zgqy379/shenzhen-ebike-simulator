@@ -12,6 +12,16 @@ public static class BuildScript
 {
     const string BuildRoot = "Build";
 
+    [MenuItem("Build/诊断路径")]
+    public static void DumpPaths()
+    {
+        Debug.Log($"[BUILD-PATH] dataPath={Application.dataPath}");
+        Debug.Log($"[BUILD-PATH] persistentDataPath={Application.persistentDataPath}");
+        Debug.Log($"[BUILD-PATH] currentDirectory={Environment.CurrentDirectory}");
+        Debug.Log($"[BUILD-PATH] fullDataPath={Path.GetFullPath(Application.dataPath)}");
+        Debug.Log($"[BUILD-PATH] fullCurrentDirectory={Path.GetFullPath(Environment.CurrentDirectory)}");
+    }
+
     static string[] EnabledScenes()
     {
         var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
@@ -84,7 +94,12 @@ public static class BuildScript
         var report = BuildPipeline.BuildPlayer(opts);
         var sum = report.summary;
         Debug.Log($"[BUILD] {label} 结束：result={sum.result} sizeMB={sum.totalSize / 1024.0 / 1024.0:F2} time={sum.totalTime} errors={sum.totalErrors} warnings={sum.totalWarnings}");
-        if (sum.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+        if (sum.result != BuildResult.Succeeded)
+        {
+            // 交互式编辑器下 Exit 会直接杀掉编辑器实例，只在批处理模式退出。
+            if (Application.isBatchMode) EditorApplication.Exit(1);
+            else Debug.LogError("[BUILD] 构建失败（交互式编辑器不退出）。");
+        }
     }
 
     [MenuItem("Build/Windows")]
@@ -136,13 +151,155 @@ public static class BuildScript
     public static void BuildAndroidCI()
         => Build("Android-CI", ResolveTarget("Android"), Path.Combine(BuildRoot, "Android", "ShenzhenEbikeSim.apk"));
 
+    // Unity 的 OpenHarmonySDKRoot 必须直接包含 ets / js / native / toolchains（它按组件目录检测），
+    // 生成 local.properties 时却取该目录的父目录作为 sdk.dir；Hvigor 又要求组件位于
+    // <sdk.dir>/<fullApiVersion>/ 下。因此本机目录布局必须是
+    //   <OH_SDK_ROOT>\26.0.0\{ets,js,native,toolchains,previewer}
+    // 此时 Unity 设置指向 26.0.0，local.properties 的 sdk.dir 是其上一级 SDK 根。
+    // 可用环境变量 SZDQ_OH_SDK_ROOT 指定影子 SDK 根目录；未设置时复用编辑器里已配置的有效目录。
+    [MenuItem("Build/配置 OpenHarmony SDK 目录")]
+    public static void ConfigureOpenHarmonyTools()
+    {
+        const string asm = ", UnityEditor.OpenHarmony.Extensions";
+        string versionDir = null;
+        var sdkRoot = Environment.GetEnvironmentVariable("SZDQ_OH_SDK_ROOT");
+        if (!string.IsNullOrEmpty(sdkRoot) && Directory.Exists(sdkRoot))
+        {
+            versionDir = Directory.GetDirectories(sdkRoot).FirstOrDefault(IsOpenHarmonyVersionDir);
+        }
+        if (versionDir == null)
+        {
+            var t = Type.GetType("UnityEditor.OpenHarmony.OpenHarmonySDKRoot" + asm);
+            var inst = t?.GetMethod("GetInstance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                ?.Invoke(null, null);
+            var custom = t?.GetProperty("CustomDirectory", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                ?.GetValue(inst) as string;
+            if (IsOpenHarmonyVersionDir(custom)) versionDir = custom;
+        }
+        if (versionDir == null)
+            throw new DirectoryNotFoundException("未找到 OpenHarmony 版本组件目录：应形如 <SDK根>/26.0.0，且直接包含 ets 与 toolchains。请设置 SZDQ_OH_SDK_ROOT。");
+        ConfigureRoot("UnityEditor.OpenHarmony.OpenHarmonySDKRoot" + asm, versionDir);
+        // Node.js：模块自带
+        ConfigureRoot("UnityEditor.OpenHarmony.OpenHarmonyNodejsRoot" + asm,
+            Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines", "OpenHarmonyPlayer", "Nodejs"));
+        AssetDatabase.SaveAssets();
+    }
+
+    static bool IsOpenHarmonyVersionDir(string dir)
+        => !string.IsNullOrEmpty(dir) && Directory.Exists(dir)
+            && Directory.Exists(Path.Combine(dir, "toolchains"))
+            && File.Exists(Path.Combine(dir, "ets", "oh-uni-package.json"));
+
+    static void ConfigureRoot(string typeName, string dir)
+    {
+        var t = Type.GetType(typeName);
+        if (t == null) { Debug.LogWarning("[BUILD] 类型未找到：" + typeName); return; }
+        var inst = t.GetMethod("GetInstance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(null, null);
+        if (inst == null) { Debug.LogWarning("[BUILD] 实例未取得：" + typeName); return; }
+        var useEmbedded = t.GetProperty("UseEmbedded", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        var custom = t.GetProperty("CustomDirectory", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        Debug.Log($"[BUILD] {t.Name} 原值：UseEmbedded={useEmbedded?.GetValue(inst)} CustomDirectory={custom?.GetValue(inst)}");
+        useEmbedded?.SetValue(inst, false);
+        custom?.SetValue(inst, dir);
+        var sync = t.GetMethod("SyncPreferences", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        if (sync != null) sync.Invoke(inst, null);
+        Debug.Log($"[BUILD] {t.Name} 新值：UseEmbedded={useEmbedded?.GetValue(inst)} CustomDirectory={custom?.GetValue(inst)}");
+    }
+
+    // Burst 1.8.30-t3 的 OpenHarmony AOT 分支会把 platform=OpenHarmony 传给 bcl.exe，
+    // 但后者只识别 Android 等平台。M0 没有 [BurstCompile] / IJob，故只关闭该平台的 AOT，
+    // 不改 PackageCache，也不影响 Android / Windows。升级 Burst 后应先尝试移除此开关。
+    static void DisableOpenHarmonyBurstAot()
+    {
+        var target = ResolveTarget("OpenHarmony", "HarmonyOS", "Harmony");
+        var t = Type.GetType("Unity.Burst.Editor.BurstPlatformAotSettings, Unity.Burst.Editor");
+        if (t == null) throw new Exception("找不到 BurstPlatformAotSettings，无法确认 OpenHarmony Burst 开关");
+        var get = t.GetMethod("GetOrCreateSettings", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+        var save = t.GetMethod("Save", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        var field = t.GetField("EnableBurstCompilation", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        if (get == null || save == null || field == null) throw new Exception("Burst AOT 设置 API 与预期不一致");
+        var settings = get.Invoke(null, new object[] { target });
+        if (settings == null) throw new Exception("未取得 OpenHarmony Burst AOT 设置");
+        var before = field.GetValue(settings);
+        field.SetValue(settings, false);
+        save.Invoke(settings, new object[] { target });
+        Debug.Log($"[BUILD] OpenHarmony Burst AOT：{before} -> False（M0 无 Burst 作业）");
+    }
+
+    // 1.11.3 的 HvigorwTools.zip 不含 version.txt，但 PrepareHvigorwTools 最后无条件复制它；
+    // 且目标目录不存在时，复制不会自动创建父目录。这里在构建前准备同一套官方工具。
+    static void PrepareOpenHarmonyHvigorTools()
+    {
+        var artifacts = Path.Combine("Library", "Bee", "artifacts", "OpenHarmony");
+        var tools = Path.Combine(artifacts, "HvigorwTools");
+        var versionDst = Path.Combine(tools, "version.txt");
+        var marker = Path.Combine(tools, ".szdq-complete");
+        var taskTree = Path.Combine(tools, "hvigor", "hvigor", "src", "base", "internal", "task", "build", "task-tree.js");
+        if (!File.Exists(marker) || !File.Exists(taskTree))
+        {
+            var zip = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines", "OpenHarmonyPlayer", "Tools", "HvigorwTools.zip");
+            if (!File.Exists(zip)) throw new FileNotFoundException("缺少 OpenHarmony HvigorwTools.zip", zip);
+            var extractTo = Path.Combine(artifacts, "hvigor-complete");
+            Directory.CreateDirectory(extractTo);
+            UnityEngine.Debug.Log($"[BUILD] 用 tar 完整解压 Hvigor 工具到 {extractTo}");
+            // .NET ZipFile 在该包的长 node_modules 路径上会静默漏文件；bsdtar 实测 25,939 项无缺失。
+            var tar = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "tar.exe",
+                Arguments = $"-xf \"{zip}\" -C \"{Path.GetFullPath(extractTo)}\"",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = false,
+                RedirectStandardError = false
+            });
+            tar.WaitForExit();
+            if (tar.ExitCode != 0) throw new Exception($"tar 解压 HvigorwTools 失败，退出码 {tar.ExitCode}");
+            var extracted = Path.Combine(extractTo, "HvigorwTools");
+            if (!File.Exists(Path.Combine(extracted, "hvigor", "hvigor", "src", "base", "internal", "task", "build", "task-tree.js")))
+                throw new Exception("Hvigor 解压后仍缺少 task-tree.js");
+            if (Directory.Exists(tools))
+            {
+                // 不删除旧目录：改名留证，再把完整副本放到引擎硬编码的 HvigorwTools 位置。
+                var backup = Path.Combine(artifacts, "HvigorwTools-incomplete-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+                Directory.Move(tools, backup);
+                UnityEngine.Debug.Log($"[BUILD] 不完整 Hvigor 工具已保留到 {backup}");
+            }
+            Directory.Move(extracted, tools);
+            File.WriteAllText(marker, "complete:25939");
+        }
+        var versionSrc = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines", "OpenHarmonyPlayer", "Tools", "version.txt");
+        Directory.CreateDirectory(tools);
+        File.Copy(versionSrc, versionDst, true);
+        UnityEngine.Debug.Log($"[BUILD] Hvigor 工具就绪：{tools}，version={File.ReadAllText(versionDst).Trim()}");
+    }
+
     [MenuItem("Build/OpenHarmony")]
     public static void BuildOpenHarmony()
-        => Build("OpenHarmony", ResolveTarget("OpenHarmony", "HarmonyOS", "Harmony"), Path.Combine(BuildRoot, "OpenHarmony"));
+    {
+        ConfigureOpenHarmonyTools();
+        PrepareOpenHarmonyHvigorTools();
+        DisableOpenHarmonyBurstAot();
+        Build("OpenHarmony", ResolveTarget("OpenHarmony", "HarmonyOS", "Harmony"), Path.Combine(BuildRoot, "OpenHarmony"));
+    }
 
     [MenuItem("Build/WebGL（M3 才用）")]
     public static void BuildWebGL()
         => Build("WebGL", ResolveTarget("WebGL"), Path.Combine(BuildRoot, "WebGL"));
+
+    // CI 入口（.github/workflows/ios.yml 调用 BuildScript.BuildIOSCI）：
+    // iOS 只出未签名 Xcode 工程与 .app，产物落在 game/Build/iOS（对齐 workflow 的 BUILD_DIR）；
+    // 不签名、不上架，签名与上架由人工或下游步骤处理。
+    public static void BuildIOSCI()
+    {
+        Build("iOS-CI", ResolveTarget("iOS"), Path.Combine(BuildRoot, "iOS"));
+    }
+
+    // CI 入口（.github/workflows/webgl.yml 调用 BuildScript.BuildWeb）：
+    // 与 BuildWebGL 等价，仅方法名对齐 CI 工作流的调用名。
+    public static void BuildWeb()
+    {
+        Build("WebGL", ResolveTarget("WebGL"), Path.Combine(BuildRoot, "WebGL"));
+    }
 
     // 一次编辑器启动依次构建三端，减少重复启动与目标切换。
     [MenuItem("Build/全部（Windows + Android + OpenHarmony）")]

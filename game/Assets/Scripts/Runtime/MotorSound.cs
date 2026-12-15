@@ -15,8 +15,9 @@ using UnityEngine;
 /// 实现方式：OnAudioFilterRead 在音频线程逐帧写缓冲，主线程每帧只更新目标速度与负载，
 /// 音频线程在 32 帧块内做线性插值（与离线脚本的块内线性斜坡完全一致，便于频谱对标）。
 ///
-/// 移植说明：本文件的合成公式、系数、随机种子、相位回绕都照搬 motor_synth.py 的 render()。
-/// 改这里任何系数都必须同步改离线脚本，否则引擎内频谱与已验证结论不可比。
+/// 移植说明：本文件的合成公式与 motor_synth.py 的 synthesize() 同口径（引擎内无法共享代码，
+/// 为必要的副本）。共享参数以 音频/电机声/motor_params.json 为单一事实源；
+/// 修改任何系数后必须跑 tools/audio/verify_motor_parity.py，通过后才可提交。
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class MotorSound : MonoBehaviour
