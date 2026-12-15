@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- 采样器链路验证用的动画页：只用 rAF 画一个旋转方块，制造连续帧，
+     让性能采样器能在模拟器上测到真实的帧间隔 / 内存 / 首屏。 -->
+<meta charset="utf-8" />
+<title>frame-probe</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101418; }
+  canvas { display: block; }
+</style>
+<canvas id="c"></canvas>
+<script>
+  const c = document.getElementById('c');
+  const ctx = c.getContext('2d');
+  function fit() {
+    c.width = Math.floor(innerWidth * devicePixelRatio);
+    c.height = Math.floor(innerHeight * devicePixelRatio);
+  }
+  fit();
+  addEventListener('resize', fit);
+  let t = 0;
+  function loop() {
+    t += 0.02;
+    ctx.fillStyle = '#101418';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.save();
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(t);
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(-c.width / 6, -c.height / 6, c.width / 3, c.height / 3);
+    ctx.restore();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+</script>

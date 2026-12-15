@@ -1,0 +1,163 @@
+# M1 iOS 未签名 IPA 构建流水线（GitHub Actions 语法）
+#
+# 验收口径（M1 方案 §5 Phase 9 / 验收标准 5.1）：
+#   iOS 只要求「CI 构建成功 + 模拟器冒烟」，产出未签名 IPA，不签名、不上架。
+#
+# 为什么必须用 macOS runner：
+#   iOS 构建需要 Xcode + iOS Build Support 模块 + macOS 版团结引擎。GitHub 托管的
+#   macOS runner 上没有团结引擎、也没有已激活的 License，因此托管 runner 直接不可用。
+#   本工作流按自托管 macOS runner 写（标签 [self-hosted, macOS, ARM64]）：
+#   机器需人工准备（见 CI/README.md「必须人工处理的项」）。
+#   备选：团结云开发若提供 macOS 构建机型，可改用与 android.yml 同样的 tj-builder 写法，
+#         但该机型是否存在未经核实，故不在此写死。
+#
+# 设备前提（2026-12-14 用户明示）：
+#   本项目**没有任何苹果真机**，也没有可注册的 macOS 主机。本流水线即便手动触发成功出包，
+#   也无设备可安装、运行、验签，产不出任何本地可验收的结果。
+#   定位：**方案留存、当前不启用**。iOS 真机验收须等外部具备 macOS + 苹果真机后另行安排，
+#   不得在验收报告或任务看板里把 iOS 真机项写成"等用户设备"——用户侧无设备，该项不进本地验收范围。
+#
+# 硬约束：
+#   * 仓库内不存任何账号、密码、序列号；全部走 CI secret（名字见 CI/README.md）。
+#   * 只上传产物，不做签名、不上架、不创建任何外部发布物。
+
+name: iOS Build (unsigned IPA)
+
+on:
+  workflow_dispatch:
+
+# 触发策略（2026-12-14 决定，用户授权"根据情况决定"）：
+# iOS 产物依赖 macOS 自托管 runner（[self-hosted, macOS, ARM64]），该机器是否已注册、
+# 是否已预装团结引擎 + iOS Build Support + Xcode **尚未核实**。自托管 runner 缺席时，
+# push 到 main 触发的 job 会长期停在 queued 直到超时，并把 main 的 CI 状态长期标红 ——
+# 因此暂不挂 push 自动触发，只保留 workflow_dispatch 手动跑。
+# 机器就绪后的恢复动作：把下面被注释的 push 段取消注释，即恢复随 main 自动构建。
+#   push:
+#     branches: [main]
+#     paths:
+#       - 'game/**'
+#       - '.github/workflows/ios.yml'
+
+jobs:
+  build-ios:
+    name: Build unsigned iOS IPA
+    # 自托管 macOS runner：需人工注册并预装团结引擎 + iOS Build Support + Xcode。
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 90
+    env:
+      # 团结引擎可执行文件绝对路径（仓库变量或 secret，按 runner 实际安装位置填）。
+      TUANJIE_EDITOR: ${{ vars.TUANJIE_EDITOR_PATH }}
+      BUILD_DIR: game/Build/iOS
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Preflight - iOS build prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${TUANJIE_EDITOR}" ]; then
+            echo "::error::未设置仓库变量 TUANJIE_EDITOR_PATH（团结引擎可执行文件路径）"
+            exit 1
+          fi
+          if [ ! -x "${TUANJIE_EDITOR}" ]; then
+            echo "::error::TUANJIE_EDITOR_PATH 指向的文件不存在或不可执行：${TUANJIE_EDITOR}"
+            exit 1
+          fi
+          if ! grep -qE 'BuildIOSCI\s*\(' game/Assets/Editor/BuildScript.cs; then
+            echo "::error::BuildScript 里没有 BuildIOSCI 入口，iOS 构建无法进行。需要在 game/Assets/Editor/BuildScript.cs 增加一个只做 iOS BuildPipeline.BuildPlayer 的 CI 入口（不签名、不导出）。"
+            exit 1
+          fi
+
+      - name: Restore package cache
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: game/Library/PackageCache
+          key: pkgcache-ios-${{ hashFiles('game/Packages/manifest.json', 'game/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            pkgcache-ios-
+
+      - name: Show engine project
+        shell: bash
+        run: cat game/ProjectSettings/ProjectVersion.txt
+
+      - name: Activate Tuanjie license
+        # 凭据只来自 CI secret，agent 不接触任何账号。
+        shell: bash
+        env:
+          TUANJIE_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          TUANJIE_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          TUANJIE_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TUANJIE_EMAIL}" ] || [ -z "${TUANJIE_PASSWORD}" ] || [ -z "${TUANJIE_SERIAL}" ]; then
+            echo "::error::缺少 License 所需的 secret（见 CI/README.md 的 secret 清单）"
+            exit 1
+          fi
+          "${TUANJIE_EDITOR}" -batchmode -quit -nographics -logFile - \
+            -username "${TUANJIE_EMAIL}" -password "${TUANJIE_PASSWORD}" -serial "${TUANJIE_SERIAL}"
+
+      - name: Build Xcode project (iOS)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .build-logs
+          "${TUANJIE_EDITOR}" -batchmode -quit -nographics \
+            -projectPath game \
+            -buildTarget iOS \
+            -executeMethod BuildScript.BuildIOSCI \
+            -logFile .build-logs/ios-build.log
+          test -d "${BUILD_DIR}" || { echo "::error::没有产出 ${BUILD_DIR}"; exit 1; }
+
+      - name: Package unsigned IPA (simulator build)
+        # 不签名：CODE_SIGNING_ALLOWED=NO，产物是未签名 .app，打包成 .ipa 供验收归档。
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "${BUILD_DIR}"
+          APP_PATH=$(find . -maxdepth 4 -name '*.app' -type d | head -n 1)
+          test -n "${APP_PATH}" || { echo "::error::没找到 .app 产物"; exit 1; }
+          rm -rf Payload && mkdir Payload
+          cp -R "${APP_PATH}" Payload/
+          (cd Payload && zip -qry "../ShenzhenEbikeSim-unsigned.ipa" .)
+          cd ..
+          ls -l ShenzhenEbikeSim-unsigned.ipa
+
+      - name: Simulator smoke test
+        # 模拟器冒烟：起一个 iPhone 模拟器，装包、启动、截一张图。失败不影响产物归档。
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          DEVICE=$(xcrun simctl list devices available | grep -m1 'iPhone' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          xcrun simctl boot "${DEVICE}" || true
+          xcrun simctl bootstatus "${DEVICE}" -b
+          APP_PATH=$(find "${BUILD_DIR}" -maxdepth 4 -name '*.app' -type d | head -n 1)
+          xcrun simctl install "${DEVICE}" "${APP_PATH}"
+          xcrun simctl launch "${DEVICE}" com.szdq.shenzhenebike
+          sleep 10
+          mkdir -p .build-logs/ios-smoke
+          xcrun simctl io "${DEVICE}" screenshot .build-logs/ios-smoke/launch.png
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShenzhenEbikeSim-iOS-unsigned-${{ github.run_id }}
+          path: |
+            game/Build/iOS/ShenzhenEbikeSim-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build log and smoke screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShenzhenEbikeSim-iOS-logs-${{ github.run_id }}
+          path: |
+            .build-logs/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,107 @@
+# M1 WebGL 构建流水线（GitHub Actions 语法，运行于团结云开发自动构建）
+#
+# 用途：M1 交付物含「Web 可跑版本」（用户 2026-12-14 拍板），路线＝同一份 game/ 工程的
+#       引擎 WebGL 导出，不在 web/ 养第二套游戏逻辑。
+#
+# 前置条件（未满足时本工作流会在「预检」步失败，并给出可执行的修复提示）：
+#   1. game/Assets/Editor/BuildScript.cs 里有 BuildWeb 入口。
+#      目前只在未合并的分支 feat/web-export-2026-12 上（提交 74da067）。
+#      → 合并前可用 workflow_dispatch 的 branch 输入直接跑那个分支，无需等合并。
+#   2. game/Packages/manifest.json 移除 com.unity.visualscripting（WebGL 平台编不过）。
+#      → 需项目侧拍板，agent 不自行改依赖清单。
+#   3. Player Settings：stripEngineCode=false、WebGL 压缩 Brotli、decompressionFallback=true。
+#      → BuildWeb 入口里已经显式设置，入口合入后自动生效。
+#
+# 硬约束：只上传产物，不做任何外部发布、站点上线或镜像推送。
+
+name: WebGL Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: '要构建的分支（默认当前 ref）。BuildWeb 尚未合入主工程时填 feat/web-export-2026-12'
+        required: false
+        default: ''
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'game/**'
+      - '.github/workflows/webgl.yml'
+
+jobs:
+  build-webgl:
+    name: Build WebGL (Tuanjie)
+    # 同 android.yml：标签里的引擎版本必须与工程一致（1.11.3）。
+    runs-on: windows-server-2022-tuanjie-1.11.3-mobile-8c-16g
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+          ref: ${{ inputs.branch || github.ref }}
+
+      - name: Show engine project
+        shell: pwsh
+        run: |
+          Get-Content game\ProjectSettings\ProjectVersion.txt
+
+      - name: Preflight - Web build prerequisites
+        shell: pwsh
+        run: |
+          $script = Get-Content game\Assets\Editor\BuildScript.cs -Raw
+          if ($script -notmatch 'BuildWeb\s*\(') {
+            Write-Error "BuildScript 里没有 BuildWeb 入口，WebGL 构建无法进行。"
+            Write-Error "修复一：用 workflow_dispatch 的 branch 输入填 feat/web-export-2026-12，先在未合并分支上跑一次。"
+            Write-Error "修复二：先把这个分支合入主工程，合入后本工作流在 main 上即可直接跑。"
+            exit 1
+          }
+          $manifest = Get-Content game\Packages\manifest.json -Raw
+          if ($manifest -match 'com\.unity\.visualscripting') {
+            Write-Error "manifest.json 仍含 com.unity.visualscripting：WebGL 平台无 UnityEngine.AIModule，编译会失败。请先移除该包（需项目侧拍板）。"
+            exit 1
+          }
+
+      - name: Restore package cache
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: game/Library/PackageCache
+          key: pkgcache-webgl-${{ hashFiles('game/Packages/manifest.json', 'game/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            pkgcache-webgl-
+
+      - name: Build WebGL
+        id: build-action
+        uses: actions/tj-builder@v3
+        with:
+          targetPlatform: WebGL
+          projectPath: ./game
+          buildMethod: BuildScript.BuildWeb
+          buildName: ShenzhenEbikeSim-WebGL
+          customParameters: -quit -batchmode -nographics
+
+      - name: Check build output
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse ${{ steps.build-action.outputs.buildsPath }}
+
+      - name: Upload WebGL package
+        uses: actions/tj-upload-artifact@v2
+        with:
+          name: ShenzhenEbikeSim-WebGL-${{ steps.build-action.outputs.buildVersion }}
+          path: ${{ steps.build-action.outputs.buildsPath }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/tj-upload-artifact@v2
+        with:
+          name: ShenzhenEbikeSim-WebGL-buildlog-${{ github.run_id }}
+          path: ${{ steps.build-action.outputs.buildsPath }}
+          if-no-files-found: warn
+          retention-days: 14

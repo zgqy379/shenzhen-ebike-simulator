@@ -11,6 +11,9 @@ AIGC:
 
 # Android 出包 CI 接入说明（方案 C）
 
+> 总览（四个工作流、secret 清单、必须人工处理的项）见 `CI/README.md`；本文只讲 Android 这条线的接入细节。
+
+
 ## 一、结论先说
 
 GitHub 托管的 Actions Runner **无法直接构建本项目**，原因有两条硬约束：

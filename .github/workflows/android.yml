@@ -1,12 +1,16 @@
-# M0 Android 出包流水线（GitHub Actions 语法，运行于团结云开发自动构建）
+# M0/M1 Android 出包流水线（GitHub Actions 语法，运行于团结云开发自动构建）
 #
 # 为什么不是 GitHub 公用 Runner：
 #   团结引擎未安装在 GitHub 托管 Runner 上，且引擎构建必须持有已激活的团结 License。
 #   因此本工作流按团结云开发（https://devops.unity.cn）的扩展规范编写：
 #   语法与 GitHub Actions 一致，Runner 由团结云提供，已预装团结引擎 1.x 与自带的
-#   JDK / Android SDK / Android NDK，无需在本机或 Runner 上拉取 Gradle 依赖之外的东西。
+#   JDK / Android SDK / Android NDK。
 #
-# 使用方式见 CI/README-Android-CI.md
+# 硬约束（只写不执行）：
+#   * License 由团结云侧提供；仓库内不存任何账号、密码、序列号。
+#   * 本工作流只上传产物，不做任何外部发布、上传商店或镜像推送。
+#
+# 使用方式见 CI/README.md
 
 name: Android Build
 
@@ -17,14 +21,17 @@ on:
     paths:
       - 'game/**'
       - '.github/workflows/android.yml'
+  # 说明：团结云开发只保证支持上面两种触发方式，暂不挂 pull_request（未经核实，保守不加）。
 
 jobs:
   build-android:
     name: Build Android (Tuanjie)
     # 团结云开发控制台会给出一份可用 Runner 标签清单；请替换为与本工程
-    # 团结引擎版本（1.11.3 / 2022.3.62t20）匹配的 mobile 标签。
+    # 团结引擎版本 1.11.3（Unity 2022.3.62t20）匹配的 mobile 标签。
     # 官方文档示例值：windows-server-2022-tuanjie-1.2.0-mobile-8c-16g
-    runs-on: windows-server-2022-tuanjie-1.2.0-mobile-8c-16g
+    # 注意示例里的 1.2.0 是引擎版本号，必须改成 1.11.3，否则 runner 上的引擎与工程对不上。
+    runs-on: windows-server-2022-tuanjie-1.11.3-mobile-8c-16g
+    timeout-minutes: 60
 
     steps:
       - name: Check out repository
@@ -36,6 +43,26 @@ jobs:
         shell: pwsh
         run: |
           Get-Content game\ProjectSettings\ProjectVersion.txt
+
+      - name: Assert engine version matches runner
+        shell: pwsh
+        run: |
+          $pv = Get-Content game\ProjectSettings\ProjectVersion.txt -Raw
+          if ($pv -notmatch 'm_TuanjieEditorVersion:\s*1\.11\.3') {
+            Write-Error "工程引擎版本与 runner 标签不一致，请同步后重跑"
+            exit 1
+          }
+
+      - name: Restore package cache
+        # 只缓存 PackageCache（依赖包），不缓存整个 Library/：Library 里带本机绝对路径的
+        # 序列化产物跨机复用会出怪问题，缓存体积也压不下来。
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: game/Library/PackageCache
+          key: pkgcache-android-${{ hashFiles('game/Packages/manifest.json', 'game/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            pkgcache-android-
 
       - name: Build Android APK
         id: build-action
@@ -60,3 +87,16 @@ jobs:
         with:
           name: ShenzhenEbikeSim-Android-${{ steps.build-action.outputs.buildVersion }}
           path: ${{ steps.build-action.outputs.buildsPath }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build log on failure
+        # 失败时也要留住日志，否则「构建失败」无证据可查。
+        # 只上传日志，不触发任何发布动作。
+        if: failure()
+        uses: actions/tj-upload-artifact@v2
+        with:
+          name: ShenzhenEbikeSim-Android-buildlog-${{ github.run_id }}
+          path: ${{ steps.build-action.outputs.buildsPath }}
+          if-no-files-found: warn
+          retention-days: 14
