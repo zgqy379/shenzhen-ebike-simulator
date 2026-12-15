@@ -1,0 +1,28 @@
+# web 轻量原型检查结果摘录（既有产出，只读转写）
+说明：web/checks/*.cjs 会回写 web/checks/*.json（web/ 目录受约束），本次取证不重跑检查脚本，以下为既有结果文件原文摘录。
+
+[web-qa-result.json] total=47 passed=47 failed=0 ranAt=2026-12-14T00:59:29.835Z base=http://127.0.0.1:61665/web/index.html
+  （逐项结果共 47 条，仅列出失败项；全部通过）
+
+[dry-wet-lab-result.json] target=http://127.0.0.1:59642/web/experiments/dry-wet-motor/index.html total=16 passed=16 failed=0
+  （逐项结果共 16 条，仅列出失败项；全部通过）
+
+[证据/web-审查-2026-12-14/result.json] ranAt=2026-12-13T16:58:23.244Z records=2
+[
+  {
+    "label": "实验台·暴雨预设",
+    "url": "http://127.0.0.1:52843/web/index.html?weather=storm",
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "externalRequests": [],
+    "failedResponses": []
+  },
+  {
+    "label": "演示页·雨夜霓虹",
+    "url": "http://127.0.0.1:52843/web/demos/rain-neon/index.html",
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "externalRequests": [],
+    "failedResponses": []
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "index": 1,
+  "started_at": "2026-12-14T18:14:47",
+  "duration_s": 90.0,
+  "first_frame": {
+    "layer": "VRI-com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity#163",
+    "am_start_w": {
+      "total_time_ms": 5260,
+      "wait_time_ms": 5330
+    }
+  },
+  "frames": {
+    "frames": 0,
+    "source": null,
+    "gfxinfo": {}
+  },
+  "_deltas": [],
+  "memory_samples": [
+    {
+      "t_s": 0.0,
+      "memory": {
+        "pss_kb": 31457,
+        "rss_kb": 147644,
+        "java_kb": 1248,
+        "native_kb": 6688,
+        "code_kb": 18172,
+        "graphics_kb": 0,
+        "stack_kb": 384
+      },
+      "battery": {
+        "level": 100,
+        "temperature": 250,
+        "voltage": 5000000,
+        "status": 2,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 25.0,
+        "level_pct": 100.0
+      },
+      "thermal_c": []
+    }
+  ],
+  "battery": [
+    {
+      "t_s": 0.0,
+      "level": 100,
+      "temperature": 250,
+      "voltage": 5000000,
+      "status": 2,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 25.0,
+      "level_pct": 100.0
+    }
+  ],
+  "thermal": [],
+  "events": {
+    "crashes": [],
+    "anrs": [],
+    "hangs": [
+      "整个采样窗口（90.0s）没有采到任何帧：疑似卡死或应用未启动"
+    ],
+    "clipping": [],
+    "pid_alive": true
+  },
+  "unity_stats": {}
+}

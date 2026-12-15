@@ -1,0 +1,61 @@
+{
+  "index": 1,
+  "started_at": "2026-12-14T18:09:59",
+  "duration_s": 90.0,
+  "first_frame": {
+    "layer": "VRI-com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity#102",
+    "sf_first_frame_s": 0.0,
+    "sf_present_times": 1,
+    "am_start_w": {
+      "total_time_ms": 2489,
+      "wait_time_ms": 2508
+    }
+  },
+  "frames": {
+    "frames": 0,
+    "source": null,
+    "gfxinfo": {}
+  },
+  "_deltas": [],
+  "memory_samples": [
+    {
+      "t_s": 0.0,
+      "memory": {},
+      "battery": {
+        "level": 100,
+        "temperature": 250,
+        "voltage": 5000000,
+        "status": 2,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 25.0,
+        "level_pct": 100.0
+      },
+      "thermal_c": []
+    }
+  ],
+  "battery": [
+    {
+      "t_s": 0.0,
+      "level": 100,
+      "temperature": 250,
+      "voltage": 5000000,
+      "status": 2,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 25.0,
+      "level_pct": 100.0
+    }
+  ],
+  "thermal": [],
+  "events": {
+    "crashes": [],
+    "anrs": [],
+    "hangs": [
+      "整个采样窗口（90.0s）没有采到任何帧：疑似卡死或应用未启动"
+    ],
+    "clipping": [],
+    "pid_alive": false
+  },
+  "unity_stats": {}
+}

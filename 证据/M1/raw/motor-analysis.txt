@@ -1,0 +1,152 @@
+# 电机声频率-速度映射分析摘录（既有产出，只读转写）
+说明：音频/电机声/analyze_motor.py 会回写 音频/电机声/analysis.json，本次取证不重跑该脚本（音频/ 目录受约束），以下为既有 analysis.json 原文。
+
+threshold_r=0.9；silent_db=-40.0
+
+[sample] sweep
+{
+  "file": "sweep_0_25_30s.wav",
+  "sample_rate": 44100,
+  "duration_s": 30.0,
+  "window": 4096,
+  "hop": 2048,
+  "band_hz": [
+    20.0,
+    2000.0
+  ],
+  "bin_hz": 10.767,
+  "frames_total": 644,
+  "frames_used": 643,
+  "frames_silent": 1,
+  "pearson_r_freq_vs_speed": 0.999995,
+  "fit_hz_per_kmh": 30.5044,
+  "fit_intercept_hz": -0.0103,
+  "model_hz_per_kmh": 30.5047,
+  "rel_dev_from_model": {
+    "median": 0.00036,
+    "p95": 0.00114,
+    "max": 0.002,
+    "v_min_kmh": 3.0
+  },
+  "rel_dev_from_model_all_speeds": {
+    "median": 0.00041,
+    "p95": 0.01146,
+    "max": 0.23532
+  },
+  "max_frame_jump_hz": 11.905,
+  "peak_dbfs": -7.85,
+  "rms_dbfs": -16.69,
+  "spectrogram_png": "sweep_spectrogram.png"
+}
+[sample] ride
+{
+  "file": "ride_40s.wav",
+  "sample_rate": 44100,
+  "duration_s": 40.0,
+  "window": 4096,
+  "hop": 2048,
+  "band_hz": [
+    20.0,
+    2000.0
+  ],
+  "bin_hz": 10.767,
+  "frames_total": 860,
+  "frames_used": 832,
+  "frames_silent": 28,
+  "pearson_r_freq_vs_speed": 0.999996,
+  "fit_hz_per_kmh": 30.5028,
+  "fit_intercept_hz": -0.0017,
+  "model_hz_per_kmh": 30.5047,
+  "rel_dev_from_model": {
+    "median": 0.00032,
+    "p95": 0.00097,
+    "max": 0.00184,
+    "v_min_kmh": 3.0
+  },
+  "rel_dev_from_model_all_speeds": {
+    "median": 0.00034,
+    "p95": 0.00118,
+    "max": 0.16586
+  },
+  "max_frame_jump_hz": 14.98,
+  "peak_dbfs": -4.77,
+  "rms_dbfs": -17.18,
+  "spectrogram_png": "ride_spectrogram.png"
+}
+[sample] load_compare
+{
+  "file": "load_compare_12s.wav",
+  "sample_rate": 44100,
+  "duration_s": 12.0,
+  "window": 4096,
+  "hop": 2048,
+  "band_hz": [
+    20.0,
+    2000.0
+  ],
+  "bin_hz": 10.767,
+  "frames_total": 257,
+  "frames_used": 257,
+  "frames_silent": 0,
+  "pearson_r_freq_vs_speed": null,
+  "fit_hz_per_kmh": 0.0,
+  "fit_intercept_hz": 457.5836,
+  "model_hz_per_kmh": 30.5047,
+  "rel_dev_from_model": {
+    "median": 0.00022,
+    "p95": 0.00059,
+    "max": 0.00092,
+    "v_min_kmh": 3.0
+  },
+  "rel_dev_from_model_all_speeds": {
+    "median": 0.00022,
+    "p95": 0.00059,
+    "max": 0.00092
+  },
+  "max_frame_jump_hz": 0.544,
+  "peak_dbfs": -4.94,
+  "rms_dbfs": -16.5,
+  "spectrogram_png": "load_compare_spectrogram.png",
+  "segments": [
+    {
+      "time_s": [
+        0.5,
+        3.8
+      ],
+      "load": 0.2,
+      "speed_kmh": 15.0,
+      "rms_dbfs": -23.65,
+      "peak_freq_hz": 457.58,
+      "centroid_hz": 469.5
+    },
+    {
+      "time_s": [
+        4.6,
+        7.8
+      ],
+      "load": 0.9,
+      "speed_kmh": 15.0,
+      "rms_dbfs": -13.21,
+      "peak_freq_hz": 457.59,
+      "centroid_hz": 597.0
+    },
+    {
+      "time_s": [
+        8.6,
+        11.8
+      ],
+      "load": 0.5,
+      "speed_kmh": 15.0,
+      "rms_dbfs": -17.96,
+      "peak_freq_hz": 457.57,
+      "centroid_hz": 517.4
+    }
+  ]
+}
+
+ride_40s.csv：4001 条数据行；表头：time_s,speed_kmh,load
+sweep_0_25_30s.csv：3001 条数据行；表头：time_s,speed_kmh,load
+
+音频/电机声/ride_spectrogram.png：368895 字节
+音频/电机声/sweep_spectrogram.png：286637 字节
+音频/电机声/load_compare_spectrogram.png：140244 字节

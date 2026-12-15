@@ -1,0 +1,134 @@
+{
+  "tool": "tools/m1-verify/perf_sampler.py",
+  "generated_at": "2026-12-15T00:41:30",
+  "package": "com.szdq.shenzhenebike",
+  "device": {
+    "serial": "ababef75",
+    "model": "OPD2401",
+    "manufacturer": "OPPO",
+    "android": "16",
+    "sdk": "36",
+    "abi": "arm64-v8a",
+    "ro_hardware": "qcom",
+    "ro_build_fingerprint": "OPPO/OPD2401/OP5D76L1:16/UKQ1.231108.001/U.3a3d38b-151c1e6-155d236:user/release-keys",
+    "is_emulator": false
+  },
+  "params": {
+    "serial": "ababef75",
+    "package": "com.szdq.shenzhenebike",
+    "activity": "com.unity3d.player.UnityPlayerActivity",
+    "apk": "game\\Build\\AndroidMultiArch\\ShenzhenEbikeSim-arm64-x86_64-v2.apk",
+    "install": true,
+    "duration": 60.0,
+    "sessions": 1,
+    "mem_interval": 300,
+    "poll_interval": 2.0,
+    "hang_timeout": 10.0,
+    "first_frame_timeout": 30,
+    "first_frame_marker": "(first frame|首帧|scene loaded|start rendering)",
+    "clipping_marker": "(clipping|穿模|penetration|穿墙)",
+    "cruise_command": null,
+    "cruise_interval": 1.0,
+    "intent_url": null,
+    "intent_action": "android.intent.action.VIEW",
+    "tier": null,
+    "adb": "D:\\Androidsdk\\platform-tools\\adb.exe",
+    "outdir": "验收\\M1\\真机-OPPO-Pad3Pro-20261215",
+    "repo_root": null
+  },
+  "raw_dir": "验收\\M1\\真机-OPPO-Pad3Pro-20261215\\raw",
+  "repo_root": "E:\\深圳电鸡模拟器",
+  "sessions": [
+    {
+      "index": 1,
+      "started_at": "2026-12-15T00:41:30",
+      "duration_s": 60.0,
+      "first_frame": {
+        "layer": "SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity](BLAST)",
+        "am_start_w": {
+          "total_time_ms": 196,
+          "wait_time_ms": 200
+        }
+      },
+      "frames": {
+        "frames": 0,
+        "source": null,
+        "gfxinfo": {}
+      },
+      "memory_samples": [
+        {
+          "t_s": 0.0,
+          "memory": {
+            "pss_kb": 149246,
+            "rss_kb": 326100,
+            "swap_kb": 5,
+            "java_kb": 1952,
+            "native_kb": 18464,
+            "code_kb": 35128,
+            "graphics_kb": 11444,
+            "stack_kb": 1404
+          },
+          "battery": {
+            "level": 84,
+            "temperature": 261,
+            "voltage": 5000000,
+            "status": 2,
+            "health": 2,
+            "scale": 100,
+            "temp_c": 26.1,
+            "level_pct": 84.0
+          },
+          "thermal_c": []
+        }
+      ],
+      "battery": [
+        {
+          "t_s": 0.0,
+          "level": 84,
+          "temperature": 261,
+          "voltage": 5000000,
+          "status": 2,
+          "health": 2,
+          "scale": 100,
+          "temp_c": 26.1,
+          "level_pct": 84.0
+        }
+      ],
+      "thermal": [],
+      "events": {
+        "crashes": [],
+        "anrs": [],
+        "hangs": [
+          "整个采样窗口（60.0s）没有采到任何帧：疑似卡死或应用未启动"
+        ],
+        "clipping": [],
+        "pid_alive": true
+      },
+      "unity_stats": {
+        "batches": 0
+      }
+    }
+  ],
+  "summary": {
+    "frames": {},
+    "first_frame_s": 0.2,
+    "first_frame_source": "am start -W 的 WaitTime",
+    "pid_alive": true,
+    "am_start_w": {
+      "total_time_ms": 196,
+      "wait_time_ms": 200
+    },
+    "first_frame_marker": null,
+    "peak_mem_mb": 145.7,
+    "draw_calls": null,
+    "triangles": null,
+    "crashes": 0,
+    "anrs": 0,
+    "hangs": 1,
+    "clipping": 0,
+    "event_total": 1,
+    "continuous_minutes": 1.0,
+    "is_emulator": false,
+    "tier": null
+  }
+}

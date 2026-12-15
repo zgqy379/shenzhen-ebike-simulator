@@ -1,0 +1,77 @@
+# Android 模拟器安装 / 启动 / 帧率记录摘录（既有产出，只读转写）
+来源目录：经验沉淀/2026-12-14-模拟器验证/日志/
+
+== 安装 ==
+经验沉淀/2026-12-14-模拟器验证/日志/install-final.txt :: Performing Streamed Install
+经验沉淀/2026-12-14-模拟器验证/日志/install-final.txt :: Success
+经验沉淀/2026-12-14-模拟器验证/日志/install-multiarch-3.txt :: * daemon not running; starting now at tcp:5037
+经验沉淀/2026-12-14-模拟器验证/日志/install-multiarch-3.txt :: * daemon started successfully
+经验沉淀/2026-12-14-模拟器验证/日志/install-multiarch-3.txt :: adb.exe: device offline
+经验沉淀/2026-12-14-模拟器验证/日志/install-multiarch.txt :: Performing Streamed Install
+经验沉淀/2026-12-14-模拟器验证/日志/install-multiarch.txt :: Success
+经验沉淀/2026-12-14-模拟器验证/日志/install-v2-reinstall.txt :: Performing Streamed Install
+经验沉淀/2026-12-14-模拟器验证/日志/install-v2-reinstall.txt :: Success
+
+== 启动 ==
+经验沉淀/2026-12-14-模拟器验证/日志/am-start-v2-final.txt :: Starting: Intent { cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }
+经验沉淀/2026-12-14-模拟器验证/日志/am-start-v2.txt :: Starting: Intent { cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }
+
+== 帧率采样 ==
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 20
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 19.1
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 18
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 16.4
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 17
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 16.7
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 16.7
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 16.4
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 20.9
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 19.6
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 22.5
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 20
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 15.1
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 18.4
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 20
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 20.5
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 18
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 21.4
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 21.4
+经验沉淀/2026-12-14-模拟器验证/日志/fps-idle-samples.txt :: 20.9
+
+== 设备属性 ==
+{
+  "ro.product.model": "sdk_gphone16k_x86_64",
+  "ro.product.cpu.abilist64": "x86_64,arm64-v8a",
+  "ro.enable.native.bridge.exec": "1",
+  "ro.kernel.qemu": "1",
+  "ro.product.cpu.abilist": "x86_64,arm64-v8a",
+  "ro.build.version.sdk": "37",
+  "ro.dalvik.vm.native.bridge": "libndk_translation.so",
+  "ro.product.cpu.abilist32": "",
+  "ro.hardware": "ranchu",
+  "ro.boot.qemu.gles": "",
+  "ro.build.version.release": "17",
+  "ro.build.characteristics": "emulator"
+}
+
+== 崩溃相关日志（原生崩溃 / 早期缺脚本）==
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #07 pc 00000000009c1027  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #08 pc 00000000009fa2b1  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #09 pc 00000000009f99bc  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #10 pc 0000000000a052e0  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #11 pc 00000000009fe924  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #12 pc 00000000009ff022  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.878 F/DEBUG   ( 4958):       #13 pc 00000000008a9c72  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.879 F/DEBUG   ( 4958):       #14 pc 00000000008ab4e2  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.879 F/DEBUG   ( 4958):       #15 pc 00000000008ab274  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.880 F/DEBUG   ( 4958):       #16 pc 00000000008ab1c5  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.880 F/DEBUG   ( 4958):       #17 pc 0000000000966a96  /data/app/~~S1gUmtuqOPzGBSRzrFrRzg==/com.szdq.shenzhenebike-l6kya-5Bp4CHsXUWIyTB3Q==/lib/x86_64/libtuanjie.so (BuildId: 0d9fcc1057a6631a)
+经验沉淀/2026-12-14-模拟器验证/日志/run2-native-crash.txt :: 12-13 18:13:36.880 F/DEBUG   ( 4958):       #18 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4b
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.698 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'AI_Cruiser_12') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.698 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'ChaseCamera') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.699 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'AI_Cruiser_3') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.699 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'AI_Cruiser_8') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.700 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'AI_Cruiser_13') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.701 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'AI_Cruiser_2') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.701 W/Tuanjie ( 4271): The referenced script on this Behaviour (Game Object 'AI_Cruiser_4') is missing!
+经验沉淀/2026-12-14-模拟器验证/日志/run1-logcat-missing-scripts.txt :: 12-13 18:00:38.929 I/ActivityTaskManager(  715): Fully drawn com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity: +4s25ms

@@ -1,0 +1,28 @@
+[OK]   存在 game/ProjectSettings/ProjectVersion.txt
+[OK]   存在 game/Packages/manifest.json
+[OK]   存在 game/Assets/Editor/BuildScript.cs
+[OK]   存在 game/.gitignore
+[OK]   存在 .gitignore
+[OK]   引擎版本 团结 1.11.3（Unity 基线 2022.3.62t20）
+[OK]   BuildScript 有 BuildAndroidCI（Android 云构建入口）
+[OK]   game/.gitignore 忽略 Library/（缓存可安全跨 CI 复用）
+[OK]   game/.gitignore 忽略 Build/（构建产物不入库）
+[OK]   根 .gitignore 忽略 .build-logs/（构建日志不入 Git 的既有决定成立）
+[OK]   .github/workflows/android.yml 有 runs-on
+[OK]   .github/workflows/android.yml 无发布/外部副作用动作
+[OK]   .github/workflows/android.yml 含缓存步骤
+[OK]   .github/workflows/ci-verify.yml 有 runs-on
+[OK]   .github/workflows/ci-verify.yml 无发布/外部副作用动作
+[OK]   .github/workflows/ios.yml 有 runs-on
+[OK]   .github/workflows/ios.yml 无发布/外部副作用动作
+[OK]   .github/workflows/ios.yml 含缓存步骤
+[OK]   .github/workflows/webgl.yml 有 runs-on
+[OK]   .github/workflows/webgl.yml 无发布/外部副作用动作
+[OK]   .github/workflows/webgl.yml 含缓存步骤
+[WARN] manifest.json 仍含 com.unity.visualscripting：WebGL 平台编不过（无 UnityEngine.AIModule），WebGL 流水线需先移除（需项目侧拍板）
+[WARN] BuildScript 缺 BuildWeb（WebGL 导出入口（M1 Web 交付，尚未合入主工程））→ 对应流水线会在预检步失败
+[WARN] BuildScript 缺 BuildIOSCI（iOS 未签名 IPA 入口（尚未合入主工程））→ 对应流水线会在预检步失败
+[WARN] .github/workflows/ci-verify.yml 未见缓存步骤（Library/PackageCache 冷启动慢）
+
+汇总：OK 21 / WARN 4 / FAIL 0
+EXIT=0

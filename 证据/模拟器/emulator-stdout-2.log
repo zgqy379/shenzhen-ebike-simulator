@@ -1,0 +1,153 @@
+INFO         | Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath D:\Androidsdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\
+INFO         | Changing default hw.initialOrientation to portrait
+
+INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
+INFO         | Increasing RAM size to 4096MB
+INFO         | IPv4 server found: 223.5.5.5
+INFO         | Ignore IPv6 address: b0d7:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: b0d7:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: b0d7:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: 70f0:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: 70f0:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: 70f0:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: d0f8:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: d0f8:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: d0f8:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: b8fe:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: b8fe:8bc:502:0:b0d7:8bc:502:0
+INFO         | Ignore IPv6 address: b8fe:8bc:502:0:b0d7:8bc:502:0
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:host gles_mode_selected:host
+INFO         | emuglConfig_get_vulkan_hardware_gpu_support_info: Found physical GPU 'AMD Radeon(TM) Graphics', type: VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU, apiVersion: 1.4.315, driverVersion: 2.0.353
+
+INFO         | Enabled VulkanAllocateDeviceMemoryOnly feature for gpu vendor AMD Radeon(TM) Graphics on Linux
+
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `sz_ebike_api37` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `sz_ebike_api37` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU requirements to run avd: `sz_ebike_api37` are passed
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `sz_ebike_api37` are met
+ERROR        | Unable to connect to adb daemon on port: 5037
+INFO         | Storing crashdata in: C:\Users\dqy\AppData\Local\Temp\\AndroidEmulator\emu-crash-36.6.11.db, detection is enabled for process: 61144
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | GPU #1
+  Make: 1002
+  Model: AMD Radeon(TM) Graphics
+  Device ID: 1681
+
+INFO         | Vulkan 1.4 is not supported for the guest and won't be enabled
+INFO         | Disabling implicit Vulkan layers to avoid compatibility issues. Set VK_LOADER_LAYERS_DISABLE manually to disable this behavior.
+INFO         | SharedLibrary::open for [D:\Androidsdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll]
+INFO         | SharedLibrary::open for [D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll]
+INFO         | Added library: D:\Androidsdk\emulator\lib64\vulkan\vulkan-1.dll
+INFO         | Selecting Vulkan device: AMD Radeon(TM) Graphics, Version: 1.4.315
+INFO         | Using Vulkan externalMemoryMode: OpaqueWin32 for VkEmulation
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: true
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         | Graphics Adapter Vendor Google (ATI Technologies Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics)
+INFO         | Graphics API Version OpenGL ES 3.0 (4.5.0 Core Profile Context 25.10.32.10.260224)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAPcBoH458Lj1ZLDhh+0J1j0AESmnOJ0c9eV/du20DATKE71/wJBvO4QCa4rjOobDisOnhkewhJ3KSbe7bPLRTrWlaKOmqzlBNy2bQSUjb1jC7SxftsRtqr6HQznmaobKZ+050yDkQ7NIOI1+CTCHSEubAeqh6yR+Cwb9K6OfuSHxhaOR1oJmF5pDaVDXi9lOn/6iozqnR6WksUFPg8RpITwjTVR7HUES1pmWh7oLM97g7MLNMS9qbY5zgmYR9K961RCKVO8ge/htaAJvFoNbA1u2ZCwvSTfFGEGq+l669hN1dijXwTDhpSk7FMGBBGspi8C9DsBiwNF8/RNe7gQPJCZxjiqPpvGieENUKKnl1C715qNHVBIb3e0n8x2i6Jvi6F75chbkEXFunovMLjqlto4zoQzFUVg/4pSVMRkRJqTid2gLlkVp7SleuaDXVpYKbZh+hNi5Uzx3kxIv/rWbHGdApXTjOgRreYTtqhht9wahD/dFxA8DtX9kUckHqt3M1Q++EG4+RaqLSFeHgKB4x2S415vQ8DUq51jA47ItnT0Y57H/5oqdBRkt8QI5u8R/EXdWh3DJYbsBLprU8gyULo93JJpshJA16e4ok+yq+RA+L9lr6ezLsSu/wrh/yEcZV3oMiODN8OBPLWRJx7h0R99jo2feO2Dm0l/VKZFjeB15jSTJMgEAAQA= @unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAPcBoH458Lj1ZLDhh+0J1j0AESmnOJ0c9eV/du20DATKE71/wJBvO4QCa4rjOobDisOnhkewhJ3KSbe7bPLRTrWlaKOmqzlBNy2bQSUjb1jC7SxftsRtqr6HQznmaobKZ+050yDkQ7NIOI1+CTCHSEubAeqh6yR+Cwb9K6OfuSHxhaOR1oJmF5pDaVDXi9lOn/6iozqnR6WksUFPg8RpITwjTVR7HUES1pmWh7oLM97g7MLNMS9qbY5zgmYR9K961RCKVO8ge/htaAJvFoNbA1u2ZCwvSTfFGEGq+l669hN1dijXwTDhpSk7FMGBBGspi8C9DsBiwNF8/RNe7gQPJCZxjiqPpvGieENUKKnl1C715qNHVBIb3e0n8x2i6Jvi6F75chbkEXFunovMLjqlto4zoQzFUVg/4pSVMRkRJqTid2gLlkVp7SleuaDXVpYKbZh+hNi5Uzx3kxIv/rWbHGdApXTjOgRreYTtqhht9wahD/dFxA8DtX9kUckHqt3M1Q++EG4+RaqLSFeHgKB4x2S415vQ8DUq51jA47ItnT0Y57H/5oqdBRkt8QI5u8R/EXdWh3DJYbsBLprU8gyULo93JJpshJA16e4ok+yq+RA+L9lr6ezLsSu/wrh/yEcZV3oMiODN8OBPLWRJx7h0R99jo2feO2Dm0l/VKZFjeB15jSTJMgEAAQA= @unknown
+INFO         |   androidboot.qemu.avd_name=sz_ebike_api37
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR36X6X11X0
+INFO         |   androidboot.vbmeta.digest=bc972d2f10942355462f08414653ebda00fbdeaa3236e99f7f25fc66a7c76eb1
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WHPX on Windows 10.0.26300 detected.
+Windows Hypervisor Platform accelerator is operational
+netsimd I 12-13 17:53:17.824 external/netsim+/rust/daemon/src\rust_main.rs:93 - netsim artifacts path: "C:\\Users\\dqy\\AppData\\Local\\Temp\\netsimd"
+netsimd I 12-13 17:53:17.826 external/netsim+/rust/daemon/src\rust_main.rs:96 - NetsimdArgs {
+    fd_startup_str: None,
+    no_cli_ui: false,
+    no_web_ui: false,
+    pcap: false,
+    disable_address_reuse: false,
+    hci_port: None,
+    connector_instance: None,
+    instance: None,
+    logtostderr: false,
+    dev: false,
+    forward_host_mdns: false,
+    vsock: None,
+    config: None,
+    host_dns: Some(
+        "223.5.5.5,2409:8057:2000:6::8,2409:8057:2000:2::8",
+    ),
+    http_proxy: None,
+    wifi_tap: None,
+    wifi: None,
+    test_beacons: false,
+    no_test_beacons: false,
+    no_shutdown: false,
+    verbose: false,
+    version: false,
+    debug: DebugArgs {
+        debug_no_traffic: false,
+        debug_no_network: false,
+        debug_no_wmedium: false,
+        debug_no_mdns_wmedium: false,
+        debug_no_guest_to_host_mdns: false,
+    },
+    rssi: None,
+}
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: D:\Androidsdk\emulator\lib\emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: C:\Users\dqy\AppData\Local\Temp\avd\running\61144\jwks\0f655da3-bab7-4b33-806a-a397cdef58cf\active.jwk
+INFO         | Scanning C:\Users\dqy\AppData\Local\Temp\avd\running\61144\jwks\0f655da3-bab7-4b33-806a-a397cdef58cf for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: C:\Users\dqy\AppData\Local\Temp\avd\running\pid_61144.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Boot completed in 176381 ms

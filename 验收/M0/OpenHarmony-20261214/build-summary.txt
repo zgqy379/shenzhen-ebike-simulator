@@ -1,0 +1,30 @@
+OpenHarmony M0 build evidence (sanitized; raw logs remain local under ignored .build-logs/)
+Command: Tuanjie.exe -batchmode -nographics -quit -projectPath <physical ASCII build copy>/game -executeMethod BuildScript.BuildOpenHarmony -logFile <local ignored log>
+
+=== build 11 ===
+[BUILD] OpenHarmonySDKRoot 原值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+[BUILD] OpenHarmonySDKRoot 新值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+[BUILD] Hvigor 工具就绪：Library\Bee\artifacts\OpenHarmony\HvigorwTools，version=6.26.4
+[BUILD] OpenHarmony Burst AOT：False -> False（M0 无 Burst 作业）
+[BUILD] OpenHarmony 开始：target=OpenHarmony scenes=Assets/Scenes/M0Demo.unity out=Build\OpenHarmony
+Signing hap with builtin development keystore
+Build Finished, Result: Success.
+##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797188714345,"processId":35048,"steps":[{"description":"Preprocess Player","duration":138},{"description":"Prepare For Build","duration":139},{"description":"ProducePlayerScriptAssemblies","duration":2648},{"description":"Verify Build setup","duration":411},{"description":"Prepare assets for target platform","duration":161},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":82},{"description":"Postprocess built player","duration":81609}],"duration":85189}
+[BUILD] OpenHarmony 结束：result=Succeeded sizeMB=138.65 time=00:01:25.5190587 errors=0 warnings=0
+
+=== build 12 ===
+[BUILD] OpenHarmonySDKRoot 原值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+[BUILD] OpenHarmonySDKRoot 新值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+[BUILD] Hvigor 工具就绪：Library\Bee\artifacts\OpenHarmony\HvigorwTools，version=6.26.4
+[BUILD] OpenHarmony Burst AOT：False -> False（M0 无 Burst 作业）
+[BUILD] OpenHarmony 开始：target=OpenHarmony scenes=Assets/Scenes/M0Demo.unity out=Build\OpenHarmony
+Signing hap with builtin development keystore
+Build Finished, Result: Success.
+##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797189244524,"processId":64280,"steps":[{"description":"Preprocess Player","duration":129},{"description":"Prepare For Build","duration":1701},{"description":"ProducePlayerScriptAssemblies","duration":2221},{"description":"Verify Build setup","duration":435},{"description":"Prepare assets for target platform","duration":92},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":51},{"description":"Postprocess built player","duration":79255}],"duration":83885}
+[BUILD] OpenHarmony 结束：result=Succeeded sizeMB=138.65 time=00:01:24.2711690 errors=0 warnings=0
+
+=== build 13 (final script, no hardcoded SDK path) ===
+[BUILD] OpenHarmonySDKRoot 新值：UseEmbedded=False CustomDirectory=<OH_SDK_ROOT>\26.0.0
+[BUILD] Hvigor 工具就绪：Library\Bee\artifacts\OpenHarmony\HvigorwTools，version=6.26.4
+Build Finished, Result: Success.
+[BUILD] OpenHarmony 结束：result=Succeeded sizeMB=138.65 time=00:01:23.3497883 errors=0 warnings=0
