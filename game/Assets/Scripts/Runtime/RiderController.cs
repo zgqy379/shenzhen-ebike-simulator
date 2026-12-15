@@ -68,6 +68,16 @@ public class RiderController : MonoBehaviour
     [Range(0f, 100f)]
     public float batteryPercent = 100f;
 
+    [Header("路段边界（M0 场景由生成器注入；默认关闭，M1 路段按需开启）")]
+    [Tooltip("打开后把车限制在 boundsMinXZ..boundsMaxXZ 内；碰到边界速度清零，避免开出 200m 路段进入虚空。")]
+    public bool clampToBounds = false;
+
+    [Tooltip("边界最小值：x = 左边界，y = 起点 z。")]
+    public Vector2 boundsMinXZ = new Vector2(-8f, 0.4f);
+
+    [Tooltip("边界最大值：x = 右边界，y = 终点 z。")]
+    public Vector2 boundsMaxXZ = new Vector2(8f, 199.6f);
+
     [Header("自动化测试（验收 2.5 要求脚本输入，不靠人手）")]
     [Tooltip("打开后忽略键鼠，改用下面三个值驱动，便于批处理跑加速/刹车/转弯标定。")]
     public bool autoDrive = false;
@@ -189,11 +199,18 @@ public class RiderController : MonoBehaviour
     /// <summary>把车瞬移到指定位置并清零速度，供自动化用例复位。</summary>
     public void Teleport(Vector3 position, Quaternion rotation)
     {
+        // 非 kinematic 刚体必须改 rb.position / rb.rotation；只改 transform 会被物理步拉回原位。
+        if (_rb != null)
+        {
+            _rb.position = position;
+            _rb.rotation = rotation;
+            _rb.velocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+        }
         transform.SetPositionAndRotation(position, rotation);
         _speedMs = 0f;
         _steerSmooth = 0f;
         _leanDeg = 0f;
-        if (_rb != null) _rb.velocity = Vector3.zero;
         if (visualRoot != null) visualRoot.localRotation = Quaternion.identity;
     }
 
@@ -226,6 +243,20 @@ public class RiderController : MonoBehaviour
         ConfigureBody();
         float dt = Time.fixedDeltaTime;
         if (dt <= 0f) return;
+
+        // ---- 路段边界：M0 道路只有 200m，越界就停在边界并把速度清零 ----
+        // 放在纵向推进之前：本帧若已在边界外，先把位置拉回并把速度归零，避免速度继续把车推出路面。
+        if (clampToBounds && _rb != null)
+        {
+            Vector3 p = _rb.position;
+            float cx = Mathf.Clamp(p.x, boundsMinXZ.x, boundsMaxXZ.x);
+            float cz = Mathf.Clamp(p.z, boundsMinXZ.y, boundsMaxXZ.y);
+            if (cx != p.x || cz != p.z)
+            {
+                _rb.position = new Vector3(cx, p.y, cz);
+                _speedMs = 0f;
+            }
+        }
 
         float vMax = maxSpeedKmh / 3.6f;
 
