@@ -1,0 +1,56 @@
+
+> szebike-web-checks@0.1.0 check
+> node web-qa-checks.cjs
+
+自带静态服务器：仓库根 E:\深圳电鸡模拟器 → http://127.0.0.1:54108/web/index.html
+
+PASS  冒烟1 页面与静态资源无 404 / 5xx  — http://127.0.0.1:54108/web/index.html
+PASS  冒烟2 无页面异常（pageerror）  — 0 个未捕获异常
+PASS  冒烟3 WebGL 实际出帧  — frames 29 → 53
+PASS  冒烟4 初始静止（速度 0）  — speed 0
+PASS  冒烟5 油门响应（按住 W 速度上升）  — 1 s 后 4.8 km/h
+PASS  冒烟6 4.5 秒接近 20 km/h（需求 5.3）  — 19.5 km/h 用时 4.40 s（模拟内 accel=1.2346 m/s²）
+PASS  冒烟7 不超过 25 km/h 上限（需求 5.3）  — 25.00 km/h
+PASS  冒烟8 HUD 速度与内部状态一致  — HUD 25 km/h
+PASS  冒烟9 HUD 电量与内部状态一致  — HUD 39%
+PASS  冒烟10 HUD 里程随移动更新  — 里程 57 m
+PASS  冒烟11 刹车降速  — 6.6 → 0.0 km/h
+PASS  冒烟12 左转方向正确（航向左偏）  — heading 0.414 rad, Δx -0.20 m
+PASS  冒烟13 右转方向正确（航向右偏）  — heading -0.406 rad, Δx 0.19 m
+PASS  冒烟14 窗口缩放无横向溢出  — scrollWidth 1024 ≤ 1024
+PASS  冒烟15 控制台无报错  — 0 条 error
+PASS  冒烟16 HUD 数值非 NaN / 无空值  — {"speed":"5","distance":"60","battery":"39"}
+PASS  深度1 零速按转向键不会原地转向  — heading 不变
+PASS  深度2 低速转弯半径实测 ≥ 1.8 m（需求 5.3）  — 实测 3.154 m @ 10.8 km/h（公式 3.155 m）
+PASS  深度3 高速转弯半径实测 ≥ 1.8 m（需求 5.3）  — 实测 4.729 m @ 23.5 km/h（公式 4.738 m）
+PASS  深度4 高速转弯半径大于低速  — 3.154 → 4.729 m
+PASS  深度5 长按左转不穿出道路（横向钳制）  — x ∈ [-3.10, 6.22] m（道路范围 -3.1…6.7）
+PASS  深度6 长按右转不穿出道路（横向钳制）  — x ∈ [-2.62, 6.70] m（道路范围 -3.1…6.7）
+PASS  深度7 10 个 AI 车辆始终在车道内  — 10 辆，最大 |x|=0.619 m
+PASS  深度8 AI 车流随玩家循环（前后都有车）  — 前 8 辆 / 后 2 辆（玩家 z=30）
+PASS  深度9 30 秒连续输入后仍在出帧  — frames 1923 → 3117
+PASS  深度10 draw call 在中档预算内（≤300）  — calls 41, triangles 5616
+PASS  深度11 跨越 480 m 循环接缝位置连续  — 接缝前 -439.90 → 接缝后 39.98（跳变 479.88 m）
+PASS  深度12 接缝触发淡入遮罩  — fade 触发
+PASS  深度13 接缝后状态无 NaN  — {"x":-3.1,"z":39.607124098735056,"heading":0,"speed":5.049876543217235,"battery":35.739632199993096,"distance":426.03678000069,"lean":1.8122627038667654e-44}
+PASS  深度14 手机横屏 844×390 HUD 不越界  — 全部在视口内
+PASS  深度15 手机横屏无横向溢出  — scrollWidth 844 ≤ 844
+PASS  深度16 手机竖屏 390×844 HUD 不越界  — 全部在视口内
+PASS  深度17 手机竖屏无横向溢出  — scrollWidth 390 ≤ 390
+PASS  深度18 无控制台警告  — 0 条 warning
+PASS  新增1 URL 参数注入生效（数值 / 枚举 / 预设派生）  — maxSpeed 30 / storm 预设 / brakeMul 1.4
+PASS  新增2 getParams 回读与注入值一致，非法值回落基准  — 非法 2 项回落基准，未知 1 项记录
+PASS  新增3 模拟按键后音频播放，playbackRate 随速度单调变化  — rate 0.084→0.753，主频 574 Hz @ 18.8 km/h
+PASS  新增4 改参数后速度上限随之变化  — maxSpeed=12 → 实测上限 12.00 km/h
+PASS  新增5 M 键静音开关生效  — 静音 / 取消静音
+PASS  新增6 参数面板可见，读到生效值与基准值  — 20 行参数，显示生效值与基准值
+PASS  新增7 参数解析边界：空值 / 非法枚举 / 十六进制一律回落基准  — 空值 / 非法枚举 / 十六进制 3 项回落基准，正常值 30 生效
+PASS  新增8 夜预设的画面参数与刹车倍数派生正确  — lampBoost 2.2 / ambient 0.32 / fogFar 140 / brakeMul 1
+PASS  新增9 低速时音高与主频模型一致（不被速率下限截断）  — 3.10 km/h → rate 0.1239，主频 94.5 Hz
+PASS  新增10 场景建筑以 480 m 为周期重复（接缝内容连续）  — 40 对建筑：两圈位置差均 480 m、尺寸一致
+PASS  新增11 参数面板读数与 getParams 一致  — 20 行，读数与 getParams 一致
+PASS  新增12 所有页面 0 error / 0 warning / 0 失败请求 / 0 外部请求  — error 0 / warning 0 / 失败请求 0 / 外部请求 0
+PASS  新增13 演示页 rain-neon：无错误 / 无外部请求 / 自检通过 / 无 NaN  — 自检问题 0 / 非有限值 0 / draw call 629
+
+合计 47 项：通过 47，失败 0
+结果已写入 E:\深圳电鸡模拟器\web\checks\web-qa-result.json

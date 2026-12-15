@@ -1,0 +1,63 @@
+{
+  "metric_definitions": {
+    "lum": "0.2126R + 0.7152G + 0.0722B（0-255，sRGB 近似）",
+    "lower_half": "像素行 [h/2, h)",
+    "colored_pixels": "max(R,G,B) - min(R,G,B) > 50（通道极差超过 50/255 视为有彩色倾向）",
+    "ab_diff": "单像素三通道绝对差之和 > 2 记为变化像素",
+    "ab_base": "shot2-crossing.png（t=15s）"
+  },
+  "shot1-advance.png": {
+    "mean_lum": 14.54,
+    "max_lum": 255,
+    "pct_lum_gt_180": 0.579,
+    "pct_lum_gt_40": 8.27,
+    "colored_pixels": 48007,
+    "lower_half_rows": "[360,720)",
+    "lower_half_mean_lum": 13.53,
+    "lower_half_pct_gt_120": 1.579,
+    "not_black": true,
+    "has_neon": true
+  },
+  "shot2-crossing.png": {
+    "mean_lum": 14.97,
+    "max_lum": 255,
+    "pct_lum_gt_180": 1.121,
+    "pct_lum_gt_40": 8.73,
+    "colored_pixels": 57743,
+    "lower_half_rows": "[360,720)",
+    "lower_half_mean_lum": 10.2,
+    "lower_half_pct_gt_120": 1.697,
+    "not_black": true,
+    "has_neon": true
+  },
+  "shot3-neon.png": {
+    "mean_lum": 19.36,
+    "max_lum": 255,
+    "pct_lum_gt_180": 1.666,
+    "pct_lum_gt_40": 11.18,
+    "colored_pixels": 67890,
+    "lower_half_rows": "[360,720)",
+    "lower_half_mean_lum": 21.11,
+    "lower_half_pct_gt_120": 3.17,
+    "not_black": true,
+    "has_neon": true
+  },
+  "ab-rain-off.png": {
+    "diff_threshold_sum_abs_rgb_gt": 2,
+    "mean_abs_diff_per_channel": 2.285,
+    "pct_pixels_changed": 14.94,
+    "effect_visible": true
+  },
+  "ab-reflect-off.png": {
+    "diff_threshold_sum_abs_rgb_gt": 2,
+    "mean_abs_diff_per_channel": 3.715,
+    "pct_pixels_changed": 41.22,
+    "effect_visible": true
+  },
+  "ab-bloom-off.png": {
+    "diff_threshold_sum_abs_rgb_gt": 2,
+    "mean_abs_diff_per_channel": 2.49,
+    "pct_pixels_changed": 38.55,
+    "effect_visible": true
+  }
+}

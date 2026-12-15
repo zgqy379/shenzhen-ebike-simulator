@@ -1,0 +1,53 @@
+{
+  "ranAt": "2026-12-14T09:22:08.759Z",
+  "check": {
+    "problems": [],
+    "bloom": {
+      "strength": 0.85,
+      "radius": 0.45,
+      "threshold": 0.72
+    },
+    "sampled": 4096,
+    "nonFiniteSamples": 0,
+    "ok": true
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "externalRequests": [],
+  "failed": [],
+  "shots": [
+    {
+      "file": "clear-dry-street.png",
+      "label": "晴·干地·街道平视",
+      "lighting": "clear",
+      "road": "dry",
+      "view": "street",
+      "fps": 68,
+      "drawCalls": 108,
+      "triangles": 9549,
+      "nonFinite": 0
+    },
+    {
+      "file": "dusk-wet-street.png",
+      "label": "黄昏·雨后湿地·街道平视",
+      "lighting": "dusk",
+      "road": "wet",
+      "view": "street",
+      "fps": 21,
+      "drawCalls": 188,
+      "triangles": 24439,
+      "nonFinite": 0
+    },
+    {
+      "file": "night-storm-neon.png",
+      "label": "夜·暴雨积水·霓虹仰视",
+      "lighting": "night",
+      "road": "storm",
+      "view": "neon",
+      "fps": 34,
+      "drawCalls": 116,
+      "triangles": 54443,
+      "nonFinite": 0
+    }
+  ]
+}

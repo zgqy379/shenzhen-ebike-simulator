@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深圳电鸡模拟器 · 手感与场景实验台（Three.js）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='13' fill='%232EC4B6'/%3E%3Ccircle cx='13.5' cy='33' r='5' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3Ccircle cx='34.5' cy='33' r='5' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3Cpath d='M8 24.5h11.5a2 2 0 0 1 2 2V30M13.5 30h15.5M28.5 31l4-17.5h5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"SZDQ Display";font-style:normal;font-weight:400;font-display:swap;src:url("../UI设计/字体/SZDQ-Display-subset.woff2") format("woff2")}
+@font-face{font-family:"SZDQ Digit";font-style:normal;font-weight:400;font-display:swap;src:url("../UI设计/字体/SZDQ-Digit-subset.woff2") format("woff2")}
+:root{
+  --bg:#0E1114;--gray-900:#161A1F;--gray-700:#2C333B;--gray-500:#9AA4AE;--gray-100:#E8ECEF;
+  --accent:#2EC4B6;--warm:#FF8A3D;--amber:#FFB020;--danger:#FF5A5A;--success:#5FD38D;
+  --glass:rgba(14,17,20,.56);--glass-strong:rgba(14,17,20,.74);--edge:rgba(255,255,255,.14);--edge-strong:rgba(255,255,255,.24);
+  --display:"SZDQ Display",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --digit:"SZDQ Digit",var(--display);
+  --body:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--gray-100);font-family:var(--body);-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.hud-top,.hud-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hud-bottom{align-items:flex-end}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.lockup{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.mark{width:34px;height:34px;flex:none}
+.brand{font-family:var(--display);font-size:19px;letter-spacing:.03em;line-height:1.1}
+.brand .warm{color:var(--warm)}
+.tag{color:var(--gray-500);font-size:12px;border-left:1px solid var(--edge);padding-left:12px;line-height:1.3}
+.stage{display:flex;align-items:center;gap:8px;padding:10px 14px;color:var(--gray-500);font-size:13px}
+.stage .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.speedo{min-width:210px;padding:14px 18px}
+.speedo .k{color:var(--gray-500);font-size:13px;display:flex;align-items:center;gap:6px}
+.speedo .v{display:flex;align-items:baseline;gap:6px;font-family:var(--digit);line-height:1}
+.speedo .v #speed{font-size:46px;font-variant-numeric:tabular-nums}
+.speedo .v small{font-size:14px;color:var(--gray-500)}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:40%;background:var(--success);border-radius:3px;transition:width .3s linear}
+.cap{color:var(--gray-500);font-size:12px;margin-top:8px}
+.hint{padding:12px 16px;text-align:right}
+.keys{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:13px}
+kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:6px;border:1px solid var(--edge-strong);background:rgba(255,255,255,.06);font-family:var(--digit);font-size:13px}
+.hint .cap{margin-top:6px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);padding:10px 16px;pointer-events:none;font-size:14px}
+.toast[hidden]{display:none}
+.fade{position:fixed;inset:0;background:#05070A;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.fade.on{opacity:1}
+/* 参数面板（P 键开关）：实验台自检工具，非正式 UI 设计稿 */
+#panel{position:fixed;left:16px;top:16px;z-index:30;width:min(660px,calc(100vw - 32px));max-height:78vh;overflow:auto;padding:12px 14px;font-size:12px;line-height:1.45}
+#panel[hidden]{display:none}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.panel-title{font-size:14px;font-weight:600}
+.panel-hint{color:var(--gray-500)}
+.panel-table{width:100%;border-collapse:collapse}
+.panel-table th,.panel-table td{padding:3px 6px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-table th{color:var(--gray-500);font-weight:500;white-space:nowrap}
+.panel-table td.num{font-family:var(--digit);white-space:nowrap}
+.panel-table td.base{color:var(--gray-500)}
+.panel-table td.src{color:var(--gray-500);max-width:230px}
+.panel-table td.state.over{color:var(--accent)}
+.panel-table td.state.derived{color:var(--amber)}
+.panel-table td.state.bad{color:var(--danger)}
+.panel-audio{margin-top:8px;padding:8px 10px;border:1px solid var(--edge);border-radius:10px;background:rgba(255,255,255,.04)}
+.panel-foot{margin-top:8px;color:var(--gray-500)}
+@media (max-width:720px){.hint{display:none}.tag{display:none}.speedo{min-width:170px}.speedo .v #speed{font-size:36px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="hud" id="hud">
+  <div class="hud-top">
+    <div class="lockup glass">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BD9CB"/><stop offset="1" stop-color="#12857C"/></linearGradient></defs>
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#lg)"/>
+        <circle cx="13.5" cy="33" r="5" fill="none" stroke="#fff" stroke-width="2.8"/>
+        <circle cx="34.5" cy="33" r="5" fill="none" stroke="#fff" stroke-width="2.8"/>
+        <path d="M8 24.5h11.5a2 2 0 0 1 2 2V30" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.5 30h15.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M28.5 31l4-17.5h5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15.5 6.5l-5.5 8.5h4.2l-1.7 6 6.2-9h-4.3z" fill="#FFB020"/>
+      </svg>
+      <div class="brand">深圳<span class="warm">电鸡</span>模拟器</div>
+      <span class="tag">手感 / 场景实验台 · Three.js</span>
+    </div>
+    <div class="stage glass"><span class="dot"></span><span id="stage-text">S3 主干道 · 18:42</span></div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="speedo glass">
+      <div class="k">当前速度</div>
+      <div class="v"><span id="speed">0</span><small>km/h</small></div>
+      <div class="meter"><i id="battery-fill"></i></div>
+      <div class="cap">电量 <span id="battery">40</span>% · 已骑行 <span id="distance">0</span> m</div>
+    </div>
+    <div class="hint glass">
+      <div class="keys"><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> 骑行　<kbd>P</kbd> 参数　<kbd>M</kbd> 静音</div>
+      <div class="cap">上限 <span id="cap-limit">25</span> km/h · 原型，非 HUD 定稿</div>
+      <div class="cap" id="audio-state">电机声：未启动（按任意键启动）</div>
+    </div>
+  </div>
+
+  <div class="toast glass" id="toast" hidden></div>
+  <div class="fade" id="fade"></div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

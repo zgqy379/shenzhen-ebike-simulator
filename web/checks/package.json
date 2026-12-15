@@ -1,0 +1,12 @@
+{
+  "name": "szebike-web-checks",
+  "private": true,
+  "version": "0.1.0",
+  "description": "web/ 手感与场景实验台的自动检查（QA 工具，不参与原型运行）",
+  "scripts": {
+    "check": "node web-qa-checks.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深圳电鸡模拟器 · 干湿路面与电机响应对照实验台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='13' fill='%232EC4B6'/%3E%3Cpath d='M10 30h28M14 22h20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"SZDQ Display";font-style:normal;font-weight:400;font-display:swap;src:url("../../../UI设计/字体/SZDQ-Display-subset.woff2") format("woff2")}
+@font-face{font-family:"SZDQ Digit";font-style:normal;font-weight:400;font-display:swap;src:url("../../../UI设计/字体/SZDQ-Digit-subset.woff2") format("woff2")}
+:root{
+  --bg:#0E1114;--gray-900:#161A1F;--gray-700:#2C333B;--gray-500:#9AA4AE;--gray-100:#E8ECEF;
+  --accent:#2EC4B6;--warm:#FF8A3D;--amber:#FFB020;--danger:#FF5A5A;--success:#5FD38D;--blue:#4DA3FF;
+  --glass:rgba(14,17,20,.56);--edge:rgba(255,255,255,.14);--edge-strong:rgba(255,255,255,.24);
+  --display:"SZDQ Display",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --digit:"SZDQ Digit",var(--display);
+  --body:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--gray-100);font-family:var(--body);font-size:14px;line-height:1.5}
+body{padding:16px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16)}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:19px;letter-spacing:.03em}
+.brand .warm{color:var(--warm)}
+.tag{color:var(--gray-500);font-size:12px}
+.banner{padding:12px 16px;border-left:3px solid var(--amber);font-size:13px;line-height:1.6}
+.banner b{color:var(--amber)}
+.banner ul{margin:6px 0 0;padding-left:20px;color:var(--gray-500)}
+.grid{display:grid;grid-template-columns:minmax(300px,340px) 1fr;gap:14px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{padding:14px 16px}
+.card h2{margin:0 0 10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 .hint{color:var(--gray-500);font-size:12px;font-weight:400}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{flex:1;min-width:96px;padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--gray-100);font-family:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#08110F;font-weight:600}
+.seg button:hover{border-color:var(--edge-strong)}
+label.row{display:block;margin:10px 0}
+label.row .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--gray-500);margin-bottom:3px}
+label.row .val{font-family:var(--digit);color:var(--gray-100)}
+label.row .src{font-size:11px;color:var(--gray-700)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:5px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--gray-500);font-weight:500;white-space:nowrap}
+td.num{font-family:var(--digit);white-space:nowrap}
+td.dry{color:var(--success)}
+td.rain{color:var(--blue)}
+td.storm{color:var(--warm)}
+.delta{font-family:var(--digit);font-size:11px;color:var(--gray-500)}
+.badge{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;border:1px solid var(--edge);color:var(--gray-500)}
+.badge.warn{color:var(--amber);border-color:rgba(255,176,32,.4)}
+.badge.ok{color:var(--success);border-color:rgba(95,211,141,.4)}
+canvas{width:100%;display:block;border-radius:10px;background:rgba(0,0,0,.25)}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.buttons button{padding:8px 12px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--gray-100);font-family:inherit;font-size:13px;cursor:pointer}
+.buttons button:hover{border-color:var(--accent)}
+.note{color:var(--gray-500);font-size:12px;margin-top:8px}
+.req{font-size:11px;color:var(--gray-700)}
+ul.todo{margin:8px 0 0;padding-left:20px;color:var(--gray-500);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top glass">
+    <div>
+      <div class="brand">深圳<span class="warm">电鸡</span>模拟器 · 干湿路面与电机响应对照实验</div>
+      <div class="tag">web 实验台 · 加速试玩与手感定标 · 非交付游戏</div>
+    </div>
+    <div class="tag" id="stamp">—</div>
+  </header>
+
+  <section class="banner glass">
+    <b>⚠ 此为实验台数值模型，不是引擎实测。</b>
+    本页所有数字来自 web/ 内的一维纵向动力学 + 运动学转向简化模型（无物理引擎），
+    用来在引擎侧实现之前<b>先定标手感参数</b>。
+    <ul>
+      <li>本页结果<b>不能直接当作验收证据</b>：需求 13.3 的手感验收项要求引擎侧脚本化测量落 <code>game/Logs/m1-handfeel.json</code>。</li>
+      <li>模型未包含：车轮转动惯量、载荷转移、ABS/TCS、悬挂与路面不平、电池内阻、骑手姿态与操作误差。</li>
+      <li>摩擦系数 μ、整车质量、传动效率、齿比、转向滞后等均为<b>实验台假设参数</b>，不是需求基准值（需求只说「雨天抓地力下降」，未给数值）。</li>
+      <li>需求基准值（最高速度、0→20 加速、刹车距离、转弯半径、倾角、刹车倍数）一律取自 <code>web/src/params.js</code> 单一数据源，本页不复制一份。</li>
+    </ul>
+  </section>
+
+  <div class="grid">
+
+    <!-- 左栏：条件与参数 -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <section class="card glass">
+        <h2>路面条件<span class="hint">需求 4.3</span></h2>
+        <div class="seg" id="cond-seg"></div>
+        <div class="note" id="cond-note"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>电机手感参数<span class="hint">可调 · 实验台假设</span></h2>
+        <div id="motor-params"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>整车假设参数<span class="hint">实验台假设 · 非需求基准</span></h2>
+        <div id="vehicle-params"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>重复运行<span class="hint">离散度用</span></h2>
+        <label class="row">
+          <span class="lab"><span>重复次数</span><span class="val" id="runs-val">8</span></span>
+          <input type="range" id="runs" min="3" max="30" step="1" value="8">
+          <span class="src">每次运行对附着系数加 ±3% 随机扰动（固定种子，可复现）</span>
+        </label>
+        <label class="row">
+          <span class="lab"><span>随机种子</span><span class="val" id="seed-val">20261214</span></span>
+          <input type="range" id="seed" min="1" max="999999" step="1" value="20261214">
+          <span class="src">同种子同参数 → 结果完全可复现</span>
+        </label>
+      </section>
+    </div>
+
+    <!-- 右栏：结果 -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <section class="card glass">
+        <h2>关键对比量<span class="hint">当前条件 vs 干地</span></h2>
+        <table id="cmp-table"></table>
+        <div class="note" id="cmp-note"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>速度—时间曲线<span class="hint">干 / 小雨 / 暴雨 同图对照</span></h2>
+        <canvas id="chart-accel" width="900" height="300"></canvas>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>重复运行离散度<span class="hint">均值 ± 标准差 / 变异系数</span></h2>
+        <table id="stat-table"></table>
+      </section>
+
+      <section class="card glass">
+        <h2>电机扭矩曲线<span class="hint">恒扭矩段 → 恒功率段</span></h2>
+        <canvas id="chart-torque" width="900" height="220"></canvas>
+        <div class="note" id="torque-note"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>导出<span class="hint">参数 + 量测结果</span></h2>
+        <div class="buttons">
+          <button id="exp-csv">导出 CSV（量测结果）</button>
+          <button id="exp-json">导出 JSON（参数 + 结果）</button>
+          <button id="exp-copy">复制 JSON 到剪贴板</button>
+        </div>
+        <div class="note">CSV 为每行一条量测记录的扁平表；JSON 含完整参数、生效值、需求出处、重复运行统计与模型边界声明。文件名前缀 <code>dry-wet-motor-lab</code>。</div>
+      </section>
+
+      <section class="card glass">
+        <h2>需引擎侧复核的结论<span class="hint">本页不能定案的部分</span></h2>
+        <ul class="todo" id="todo-list"></ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

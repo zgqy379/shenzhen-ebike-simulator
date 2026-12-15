@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>雨夜霓虹路口 · 美术验证演示</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23070b12'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%2356e0ff'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --glass: rgba(16,20,28,0.42);
+    --glass-line: rgba(255,255,255,0.16);
+    --text: #e8eef6;
+    --dim: rgba(232,238,246,0.62);
+    --neon: #56e0ff;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; background:#05070c; overflow:hidden; }
+  body{ font: 14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; color:var(--text); }
+  canvas#app{ display:block; width:100vw; height:100vh; }
+  .panel{
+    position:fixed; left:18px; top:18px; padding:12px 14px; min-width:212px;
+    background:var(--glass); border:1px solid var(--glass-line); border-radius:14px;
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:0 8px 30px rgba(0,0,0,0.45); pointer-events:none;
+  }
+  .panel h1{ margin:0 0 2px; font-size:14px; letter-spacing:.06em; font-weight:600; }
+  .panel .sub{ color:var(--dim); font-size:12px; margin-bottom:10px; }
+  .row{ display:flex; justify-content:space-between; gap:14px; font-size:12px; }
+  .row span:first-child{ color:var(--dim); }
+  .shot{ margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.12); font-size:13px; color:var(--neon); }
+  .keys{ position:fixed; right:18px; bottom:16px; color:var(--dim); font-size:12px; text-align:right; pointer-events:none; }
+  .bar{ position:fixed; left:0; right:0; bottom:0; height:2px; background:rgba(255,255,255,0.12); pointer-events:none; }
+  .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#ff4fd8,#56e0ff); }
+  .err{ position:fixed; inset:0; display:none; padding:24px; color:#ff8fa0; background:rgba(10,4,8,0.92); font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:pre-wrap; overflow:auto; }
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+
+<div class="panel">
+  <h1>雨夜霓虹路口</h1>
+  <div class="sub">美术验证样品 · 零外部美术资产</div>
+  <div class="row"><span>镜头</span><span id="shot">—</span></div>
+  <div class="row"><span>时间</span><span id="time">0.0s / 30s</span></div>
+  <div class="row"><span>帧率</span><span id="fps">—</span></div>
+  <div class="row"><span>DrawCall</span><span id="dc">—</span></div>
+  <div class="row"><span>NaN 采样</span><span id="nan">—</span></div>
+  <div class="shot" id="shotName">起步推进</div>
+</div>
+
+<div class="keys">空格 暂停/继续 · 1/2/3 切镜头 · R 重播 · URL 加 ?t=12 直接跳到某秒</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="err" id="err"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../vendor/three.module.js",
+    "three/addons/": "./vendor/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ------------------------------------------------------------------ *
+ * 雨夜霓虹路口 —— 美术验证演示（不是产品的一部分）
+ * 目标：给团结引擎 URP 侧的美术定调，浏览器里只做「效果强度 + 顺序」的样片。
+ * 零外部美术资产：几何、贴图、字样全部程序化生成。
+ * ------------------------------------------------------------------ */
+
+const DURATION = 30;          // 一次完整运镜 30 秒，循环
+const ROAD_HALF = 7;          // 半幅路宽（米）
+const errors = [];
+const api = {
+  ready: false, errors, check: null, shots: [],
+  seek(t) { time = t % DURATION; renderFrame(0); },
+  pause(v) { paused = typeof v === 'boolean' ? v : !paused; },
+  state() { return { time, shot: shotIndex, paused, dc: lastDrawCalls, nan: nonFiniteSamples, errors: errors.slice() }; },
+  // A/B 对照用：单独关掉某个效果，便于验证「这个效果确实在画面里起作用」
+  set(k, v) {
+    if (k === 'rain') rain.visible = v;
+    if (k === 'reflect') reflector.visible = v;
+    if (k === 'bloom') bloom.enabled = v;
+    return { rain: rain.visible, reflect: reflector.visible, bloom: bloom.enabled };
+  },
+};
+window.__demo = api;
+window.addEventListener('error', e => { errors.push(String(e.message)); showError(); });
+window.addEventListener('unhandledrejection', e => { errors.push(String(e.reason)); showError(); });
+function showError() {
+  const el = document.getElementById('err');
+  el.style.display = 'block';
+  el.textContent = '运行错误：\n' + errors.join('\n');
+}
+
+/* ---------------- 渲染器 ---------------- */
+const canvas = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;      // ACES：OutputPass 里统一施加
+renderer.toneMappingExposure = 1.25;
+renderer.outputColorSpace = THREE.SRGBColorSpace;       // sRGB 输出
+renderer.shadowMap.enabled = false;
+renderer.info.autoReset = false;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070b12, 0.024);         // 空气雾
+
+const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 400);
+camera.position.set(0, 1.25, 34);
+
+/* ---------------- 小工具 ---------------- */
+let seed = 20261213;
+function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+function canvas2d(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+function tex(c, srgb = true) {
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  t.needsUpdate = true;
+  return t;
+}
+
+/* ---------------- 夜空天幕（程序化渐变） ---------------- */
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(280, 32, 20),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { uTop: { value: new THREE.Color(0x05070e) }, uHorizon: { value: new THREE.Color(0x16202e) }, uGlow: { value: new THREE.Color(0x3a2418) } },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `
+      uniform vec3 uTop, uHorizon, uGlow; varying vec3 vP;
+      void main(){
+        vec3 d = normalize(vP);
+        float h = clamp(d.y * 1.4 + 0.08, 0.0, 1.0);
+        vec3 c = mix(uHorizon, uTop, pow(h, 0.7));
+        // 城市辉光：地平线附近的暖色光污染
+        float glow = exp(-abs(d.y) * 9.0) * 0.55;
+        c += uGlow * glow;
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  })
+);
+sky.frustumCulled = false;
+scene.add(sky);
+
+/* ---------------- 地面：湿沥青 + 平面反射 ---------------- */
+// 1) 反射层：Reflector（planar reflection），被上面一层半透明沥青遮罩
+const reflector = new Reflector(new THREE.PlaneGeometry(170, 170), {
+  clipBias: 0.004, textureWidth: 1024, textureHeight: 1024, color: 0x4a525c,
+});
+reflector.rotation.x = -Math.PI / 2;
+scene.add(reflector);
+
+// 2) 沥青层：颜色 / 粗糙度 / 透明度三张程序化贴图
+function makeAsphalt() {
+  const S = 512;
+  const [cc, gc] = canvas2d(S, S);
+  const [ca, ga] = canvas2d(S, S);
+  const [cr, gr] = canvas2d(S, S);
+  gc.fillStyle = '#202328'; gc.fillRect(0, 0, S, S);
+  ga.fillStyle = '#a0a0a0'; ga.fillRect(0, 0, S, S);          // 基础不透明度 0.63
+  gr.fillStyle = '#4a4a4a'; gr.fillRect(0, 0, S, S);          // 基础粗糙度 0.29（湿）
+  for (let i = 0; i < 14000; i++) {                           // 骨料颗粒
+    const x = rnd() * S, y = rnd() * S, v = 26 + Math.floor(rnd() * 46);
+    gc.fillStyle = `rgba(${v},${v + 1},${v + 4},0.5)`;
+    gc.fillRect(x, y, 1 + rnd() * 2, 1 + rnd() * 2);
+  }
+  for (let i = 0; i < 26; i++) {                              // 积水：更镜面、更暗
+    const x = rnd() * S, y = rnd() * S, r = 22 + rnd() * 78;
+    const rg = ga.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, 'rgba(20,20,20,0.95)'); rg.addColorStop(1, 'rgba(20,20,20,0)');
+    ga.fillStyle = rg; ga.beginPath(); ga.arc(x, y, r, 0, 7); ga.fill();
+    const rr = gr.createRadialGradient(x, y, 0, x, y, r);
+    rr.addColorStop(0, 'rgba(10,10,10,1)'); rr.addColorStop(1, 'rgba(10,10,10,0)');
+    gr.fillStyle = rr; gr.beginPath(); gr.arc(x, y, r, 0, 7); gr.fill();
+    gc.fillStyle = 'rgba(10,12,16,0.35)'; gc.beginPath(); gc.arc(x, y, r, 0, 7); gc.fill();
+  }
+  for (let i = 0; i < 500; i++) {                              // 干燥粗糙斑块
+    const x = rnd() * S, y = rnd() * S, r = 6 + rnd() * 26;
+    const rr = gr.createRadialGradient(x, y, 0, x, y, r);
+    rr.addColorStop(0, 'rgba(190,190,190,0.8)'); rr.addColorStop(1, 'rgba(190,190,190,0)');
+    gr.fillStyle = rr; gr.beginPath(); gr.arc(x, y, r, 0, 7); gr.fill();
+  }
+  return { map: tex(cc), alpha: tex(ca, false), rough: tex(cr, false) };
+}
+const asphalt = makeAsphalt();
+const asphaltMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(170, 170),
+  new THREE.MeshStandardMaterial({
+    map: asphalt.map, alphaMap: asphalt.alpha, roughnessMap: asphalt.rough,
+    color: 0x4b525a, roughness: 0.9, metalness: 0.42, transparent: true, depthWrite: false,
+  })
+);
+asphaltMesh.rotation.x = -Math.PI / 2;
+asphaltMesh.position.y = 0.005;
+asphaltMesh.renderOrder = 1;
+scene.add(asphaltMesh);
+
+/* ---------------- 路面标线（斑马线 / 车道线） ---------------- */
+const paint = new THREE.MeshStandardMaterial({ color: 0xc9ced3, roughness: 0.42, metalness: 0.1 });
+const paintYellow = new THREE.MeshStandardMaterial({ color: 0xb99a3e, roughness: 0.45, metalness: 0.1 });
+function slab(w, h, d, x, y, z, mat = paint) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+// 斑马线：南北向路口（沿 X 排布条纹，条纹长度沿 Z）
+for (const z of [-10.2, 10.2]) {
+  for (let x = -6.2; x <= 6.2; x += 1.45) slab(0.62, 0.02, 4.0, x, 0.014, z);
+}
+// 东西向路口
+for (const x of [-10.2, 10.2]) {
+  for (let z = -6.2; z <= 6.2; z += 1.45) slab(4.0, 0.02, 0.62, x, 0.014, z);
+}
+// 中心双黄线（南北向）
+for (let z = 8.5; z < 62; z += 6) { slab(0.16, 0.02, 3.4, -0.22, 0.014, z, paintYellow); slab(0.16, 0.02, 3.4, 0.22, 0.014, z, paintYellow); }
+for (let z = -62; z > -8.5; z -= 6) { slab(0.16, 0.02, 3.4, -0.22, 0.014, z, paintYellow); slab(0.16, 0.02, 3.4, 0.22, 0.014, z, paintYellow); }
+// 边缘白虚线
+for (let z = 8; z < 62; z += 4.5) { slab(0.14, 0.02, 2.4, -6.4, 0.014, z); slab(0.14, 0.02, 2.4, 6.4, 0.014, z); }
+for (let z = -62; z < -8; z += 4.5) { slab(0.14, 0.02, 2.4, -6.4, 0.014, z); slab(0.14, 0.02, 2.4, 6.4, 0.014, z); }
+for (let x = 8; x < 62; x += 4.5) { slab(2.4, 0.02, 0.14, x, 0.014, -6.4); slab(2.4, 0.02, 0.14, x, 0.014, 6.4); }
+for (let x = -62; x < -8; x += 4.5) { slab(2.4, 0.02, 0.14, x, 0.014, -6.4); slab(2.4, 0.02, 0.14, x, 0.014, 6.4); }
+
+/* ---------------- 人行道 / 路缘 / 护栏 / 隔离柱 ---------------- */
+const curbMat = new THREE.MeshStandardMaterial({ color: 0x6d7278, roughness: 0.85 });
+const walkMat = new THREE.MeshStandardMaterial({ color: 0x3a3d43, roughness: 0.8 });
+function sidewalk(cx, cz, w, d) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), walkMat);
+  m.position.set(cx, 0.08, cz); scene.add(m);
+}
+// 东西两侧人行道（南北向街道）
+for (const sx of [-1, 1]) {
+  sidewalk(sx * 9.0, 30, 4.0, 46); sidewalk(sx * 9.0, -30, 4.0, 46);
+  sidewalk(sx * 30, 9.0, 46, 4.0); sidewalk(sx * 30, -9.0, 46, 4.0);
+}
+// 路缘石
+const curb = (x, z, w, d) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.2, d), curbMat); m.position.set(x, 0.1, z); scene.add(m); };
+for (const sx of [-1, 1]) { curb(sx * 7.15, 30, 0.3, 46); curb(sx * 7.15, -30, 0.3, 46); curb(sx * 30, 7.15, 46, 0.3); curb(sx * 30, -7.15, 46, 0.3); }
+
+// 护栏（路口四角）：立柱 + 两道横杆
+const railMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.45, metalness: 0.6 });
+function guardrail(x0, z0, dx, dz, len) {
+  const n = Math.max(2, Math.round(len / 1.6));
+  for (let i = 0; i <= n; i++) {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.95, 0.07), railMat);
+    p.position.set(x0 + dx * len * (i / n), 0.48, z0 + dz * len * (i / n)); scene.add(p);
+  }
+  for (const h of [0.78, 0.42]) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(dx) * len + 0.07, 0.07, Math.abs(dz) * len + 0.07), railMat);
+    bar.position.set(x0 + dx * len / 2, h, z0 + dz * len / 2); scene.add(bar);
+  }
+}
+guardrail(7.6, 7.6, 1, 0, 5.2); guardrail(7.6, 12.8, 0, 1, 5.2);
+guardrail(-12.8, 7.6, 1, 0, 5.2); guardrail(-7.6, 7.6, 0, 1, 5.2);
+guardrail(-7.6, -7.6, -1, 0, 5.2); guardrail(-7.6, -12.8, 0, -1, 5.2);
+guardrail(7.6, -7.6, 1, 0, 5.2); guardrail(12.8, -7.6, 0, 1, 5.2);
+
+// 隔离柱（反光柱）：InstancedMesh，两段材质
+const bollardCount = 44;
+const poleGeo = new THREE.CylinderGeometry(0.075, 0.09, 0.92, 10);
+const poleMesh = new THREE.InstancedMesh(poleGeo, new THREE.MeshStandardMaterial({ color: 0xb9bec3, roughness: 0.5 }), bollardCount);
+const bandGeo = new THREE.CylinderGeometry(0.082, 0.082, 0.16, 10);
+const bandMesh = new THREE.InstancedMesh(bandGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xff2f4d, emissiveIntensity: 2.4, roughness: 0.4 }), bollardCount);
+const dummy = new THREE.Object3D();
+let bi = 0;
+for (const sz of [1, -1]) {
+  for (let x = -6.0; x <= 6.0; x += 1.5) {
+    dummy.position.set(x, 0.46, sz * 8.6); dummy.updateMatrix(); poleMesh.setMatrixAt(bi, dummy.matrix);
+    dummy.position.set(x, 0.72, sz * 8.6); dummy.updateMatrix(); bandMesh.setMatrixAt(bi, dummy.matrix);
+    bi++;
+  }
+}
+for (const sx of [1, -1]) {
+  for (let z = -6.0; z <= 6.0; z += 1.5) {
+    dummy.position.set(sx * 8.6, 0.46, z); dummy.updateMatrix(); poleMesh.setMatrixAt(bi, dummy.matrix);
+    dummy.position.set(sx * 8.6, 0.72, z); dummy.updateMatrix(); bandMesh.setMatrixAt(bi, dummy.matrix);
+    bi++;
+  }
+}
+poleMesh.count = bi; bandMesh.count = bi;
+poleMesh.instanceMatrix.needsUpdate = true; bandMesh.instanceMatrix.needsUpdate = true;
+scene.add(poleMesh, bandMesh);
+
+/* ---------------- 建筑与霓虹招牌 ---------------- */
+function makeFacade(seedColor) {
+  const W = 256, H = 512;
+  const [c, g] = canvas2d(W, H);
+  g.fillStyle = '#0d1016'; g.fillRect(0, 0, W, H);
+  g.fillStyle = seedColor; g.fillRect(0, 0, W, 6);          // 顶部霓虹带
+  for (let row = 0; row < 16; row++) {
+    for (let col = 0; col < 8; col++) {
+      const x = 10 + col * 30, y = 18 + row * 30;
+      const lit = rnd();
+      if (lit > 0.45) {
+        const warm = rnd() > 0.4;
+        g.fillStyle = warm ? `rgba(255,${190 + Math.floor(rnd() * 50)},120,${0.5 + rnd() * 0.5})` : `rgba(150,220,255,${0.4 + rnd() * 0.5})`;
+        g.fillRect(x, y, 18, 16);
+      } else {
+        g.fillStyle = 'rgba(30,36,46,0.8)'; g.fillRect(x, y, 18, 16);
+      }
+    }
+  }
+  for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(rnd() * W, rnd() * H, 2, 2); }
+  return tex(c);
+}
+const buildingMat = new THREE.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.85, metalness: 0.1 });
+function building(x, z, w, d, h, tint) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), buildingMat.clone());
+  m.material.map = makeFacade(tint);
+  m.material.emissiveMap = m.material.map;
+  m.material.emissive = new THREE.Color(0x2a3340);
+  m.material.emissiveIntensity = 1.0;
+  m.position.set(x, h / 2, z);
+  scene.add(m);
+  return m;
+}
+building(18, -22, 16, 22, 28, '#ff2f8f');
+building(19, 8, 15, 18, 22, '#21d4fd');
+building(18, 32, 14, 20, 26, '#ffb02e');
+building(-18, -24, 16, 20, 24, '#21d4fd');
+building(-19, 10, 15, 20, 30, '#ff2f8f');
+building(-18, 34, 14, 18, 20, '#ffb02e');
+building(-4, -26, 18, 16, 32, '#ff2f8f');       // 北侧：路口正对面的立面
+building(6, -30, 14, 18, 24, '#21d4fd');
+building(-2, 30, 20, 16, 26, '#ffb02e');       // 南侧（身后，起点推进时看不到，作背光）
+
+// 霓虹招牌：HDR 自发光（>1 亮度，交给 bloom）
+function neonTexture(text, color, vertical) {
+  const W = vertical ? 128 : 512, H = vertical ? 512 : 128;
+  const [c, g] = canvas2d(W, H);
+  g.clearRect(0, 0, W, H);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = color; g.shadowBlur = 28;
+  g.fillStyle = color;
+  const chars = vertical ? text.split('') : [text];
+  const fs = vertical ? 88 : 76;
+  g.font = `bold ${fs}px "Microsoft YaHei","PingFang SC",sans-serif`;
+  if (vertical) chars.forEach((ch, i) => g.fillText(ch, W / 2, 70 + i * 92));
+  else g.fillText(text, W / 2, H / 2 + 6);
+  g.shadowBlur = 0; g.fillStyle = '#ffffff';
+  if (vertical) chars.forEach((ch, i) => g.fillText(ch, W / 2, 70 + i * 92));
+  else g.fillText(text, W / 2, H / 2 + 6);
+  return tex(c);
+}
+const neonMat = (t, color, intensity) => new THREE.ShaderMaterial({
+  transparent: true, fog: true, depthWrite: true,
+  uniforms: THREE.UniformsUtils.merge([
+    THREE.UniformsLib.fog,
+    { uMap: { value: null }, uColor: { value: new THREE.Vector3(...color) }, uIntensity: { value: intensity } },
+  ]),
+  vertexShader: `
+    #include <fog_pars_vertex>
+    varying vec2 vUv; uniform vec3 uColor;
+    void main(){
+      vUv = uv;
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mvPosition;
+      #include <fog_vertex>
+    }`,
+  fragmentShader: `
+    #include <fog_pars_fragment>
+    uniform sampler2D uMap; uniform vec3 uColor; uniform float uIntensity;
+    varying vec2 vUv;
+    void main(){
+      vec4 t = texture2D(uMap, vUv);
+      if (t.a < 0.02) discard;
+      gl_FragColor = vec4(t.rgb * uColor * uIntensity, t.a);
+      #include <fog_fragment>
+    }`,
+  // uMap 需要单独赋值（UniformsUtils.merge 会克隆）
+});
+function neonSign(text, colorHex, hdrColor, w, h, pos, rotY, intensity = 2.6, vertical = false) {
+  const mat = neonMat(null, hdrColor, intensity);
+  mat.uniforms.uMap.value = neonTexture(text, colorHex, vertical);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  m.position.set(pos[0], pos[1], pos[2]);
+  m.rotation.y = rotY;
+  scene.add(m);
+  return m;
+}
+const P = Math.PI / 2;
+neonSign('深 城 夜 宵', '#ff3fb0', [1.0, 0.18, 0.62], 1.8, 6.4, [9.96, 7.0, -14], -P, 1.7, true);
+neonSign('五金电器', '#3fe6ff', [0.16, 0.86, 1.0], 5.2, 1.5, [9.96, 4.3, -20], -P, 1.6);
+neonSign('汽修', '#ffb02e', [1.0, 0.62, 0.12], 2.6, 2.6, [9.96, 9.6, -25], -P, 1.6);
+neonSign('便利店', '#5bff9b', [0.28, 1.0, 0.48], 4.4, 1.4, [-5.5, 4.0, -10.44], 0, 1.5);
+neonSign('深巷小食', '#ff4d4d', [1.0, 0.22, 0.18], 5.2, 1.7, [3.0, 4.6, -10.44], 0, 1.6);
+neonSign('按摩', '#3fe6ff', [0.16, 0.86, 1.0], 1.5, 5.0, [8.6, 6.6, -10.44], 0, 1.5, true);
+neonSign('手机维修', '#ffb02e', [1.0, 0.62, 0.12], 4.6, 1.5, [-9.96, 5.0, 16], P, 1.4);
+neonSign('美容美发', '#ff3fb0', [1.0, 0.18, 0.62], 5.0, 1.6, [-9.96, 3.4, 27], P, 1.4);
+neonSign('大排档', '#ff8a3d', [1.0, 0.48, 0.14], 5.0, 1.6, [9.96, 5.2, 30], -P, 1.4);
+
+/* ---------------- 路灯（灯头自发光 + 光锥 + 地面光斑） ---------------- */
+const lampHeadMat = new THREE.MeshStandardMaterial({ color: 0x241f18, emissive: 0xffb066, emissiveIntensity: 1.8, roughness: 0.4 });
+const poleMat = new THREE.MeshStandardMaterial({ color: 0x2c3037, roughness: 0.6, metalness: 0.5 });
+const coneMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+  uniforms: { uColor: { value: new THREE.Color(0xffb066) }, uStrength: { value: 0.055 } },
+  vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform vec3 uColor; uniform float uStrength; varying vec2 vUv; varying vec3 vN;
+    void main(){
+      float fall = pow(1.0 - vUv.y, 2.0);          // 越往下越淡
+      float a = fall * uStrength;
+      if (a < 0.002) discard;
+      gl_FragColor = vec4(uColor * a, a);
+    }`,
+});
+function lightPool(color, size) {
+  const [c, g] = canvas2d(128, 128);
+  const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  rg.addColorStop(0, 'rgba(255,255,255,0.9)'); rg.addColorStop(0.5, 'rgba(255,255,255,0.25)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({
+    map: tex(c), color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.18,
+  }));
+  m.rotation.x = -P; m.position.y = 0.02; m.renderOrder = 2;
+  scene.add(m); return m;
+}
+const lampPositions = [];
+for (const sz of [1, -1]) for (const z of [10, 22, 34, -10, -22, -34]) lampPositions.push([8.4 * sz, z, sz]);
+for (const sx of [1, -1]) for (const x of [12, 26, 40, -12, -26, -40]) lampPositions.push([x, 8.4 * sx, sx]);
+const lampHeads = [];
+lampPositions.forEach(([x, z, dir], i) => {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 5.4, 8), poleMat);
+  pole.position.set(x, 2.7, z); scene.add(pole);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 1.5), poleMat);
+  arm.position.set(x, 5.3, z - dir * 0.75); scene.add(arm);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.9), lampHeadMat);
+  head.position.set(x, 5.2, z - dir * 1.5); scene.add(head);
+  lampHeads.push(head);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.25, 5.1, 18, 1, true), coneMat);
+  cone.position.set(x, 2.6, z - dir * 1.5); scene.add(cone);
+  lightPool(0xffa557, 5.0).position.set(x, 0.02, z - dir * 1.5);
+  if (i < 4) {  // 只有最近的几盏用真实点光源，其余靠自发光 + 光斑
+    const pl = new THREE.PointLight(0xffb066, 13, 20, 2);
+    pl.position.set(x, 5.0, z - dir * 1.5); scene.add(pl);
+  }
+});
+// 霓虹招牌的补光（少量点光源，够反光即可）
+[[9.4, 7, -14, 0xff3fb0, 16], [9.4, 4.3, -20, 0x3fe6ff, 12], [-5.5, 4, -9.8, 0x5bff9b, 10], [3, 4.6, -9.8, 0xff4d4d, 12]]
+  .forEach(([x, y, z, c, i]) => { const pl = new THREE.PointLight(c, i, 26, 2); pl.position.set(x, y, z); scene.add(pl); });
+
+scene.add(new THREE.HemisphereLight(0x35486a, 0x0b1018, 1.7));
+scene.add(new THREE.AmbientLight(0x1b2331, 1.3));
+
+/* ---------------- 车（静止道具 + 灯光锥） ---------------- */
+const car = new THREE.Group();
+const carBody = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.62, 4.3), new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.28, metalness: 0.75 }));
+carBody.position.y = 0.68; car.add(carBody);
+const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.6, 2.1), new THREE.MeshStandardMaterial({ color: 0x0d1420, roughness: 0.12, metalness: 0.4 }));
+cabin.position.set(0, 1.26, 0.25); car.add(cabin);
+for (const [wx, wz] of [[-0.92, -1.35], [0.92, -1.35], [-0.92, 1.35], [0.92, 1.35]]) {
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14), new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.9 }));
+  wheel.rotation.z = P; wheel.position.set(wx, 0.34, wz); car.add(wheel);
+}
+const headMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2d8, emissiveIntensity: 8.0, roughness: 0.2 });
+for (const hx of [-0.62, 0.62]) {
+  const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.1), headMat);
+  hl.position.set(hx, 0.78, -2.14); car.add(hl);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.5, 9, 20, 1, true), coneMat.clone());
+  cone.material.uniforms.uColor.value = new THREE.Color(0xfff0d0);
+  cone.material.uniforms.uStrength.value = 0.055;
+  cone.rotation.x = -P;                       // 锥体沿 -Z 躺下
+  cone.position.set(hx, 0.72, -2.2 - 4.4);
+  car.add(cone);
+}
+for (const tx of [-0.62, 0.62]) {
+  const tl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.12, 0.08), new THREE.MeshStandardMaterial({ color: 0x300000, emissive: 0xff2030, emissiveIntensity: 3.0 }));
+  tl.position.set(tx, 0.78, 2.14); car.add(tl);
+}
+car.position.set(-9.5, 0, 2.4);
+car.rotation.y = -P;                            // 车头朝 +X，横穿路口
+scene.add(car);
+
+/* ---------------- 雨（GPU 实例化雨条） ---------------- */
+const RAIN_COUNT = 14000;
+const rainGeo = new THREE.InstancedBufferGeometry();
+const quad = new THREE.PlaneGeometry(1, 1);
+rainGeo.index = quad.index;
+rainGeo.setAttribute('position', quad.attributes.position);
+rainGeo.setAttribute('uv', quad.attributes.uv);
+const aOffset = new Float32Array(RAIN_COUNT * 3);
+const aSpeed = new Float32Array(RAIN_COUNT);
+const aSize = new Float32Array(RAIN_COUNT * 2);
+const RAIN_R = 26, RAIN_H = 22;
+for (let i = 0; i < RAIN_COUNT; i++) {
+  aOffset[i * 3 + 0] = (rnd() * 2 - 1) * RAIN_R;
+  aOffset[i * 3 + 1] = rnd() * RAIN_H;
+  aOffset[i * 3 + 2] = (rnd() * 2 - 1) * RAIN_R;
+  aSpeed[i] = 9 + rnd() * 12;
+  aSize[i * 2 + 0] = 0.012 + rnd() * 0.016;       // 宽度
+  aSize[i * 2 + 1] = 0.5 + rnd() * 0.9;           // 长度
+}
+rainGeo.setAttribute('aOffset', new THREE.InstancedBufferAttribute(aOffset, 3));
+rainGeo.setAttribute('aSpeed', new THREE.InstancedBufferAttribute(aSpeed, 1));
+rainGeo.setAttribute('aSize', new THREE.InstancedBufferAttribute(aSize, 2));
+rainGeo.instanceCount = RAIN_COUNT;
+const rainMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  uniforms: {
+    uTime: { value: 0 }, uHeight: { value: RAIN_H },
+    uColor: { value: new THREE.Color(0x9fc8ff) }, uOpacity: { value: 0.5 },
+  },
+  vertexShader: `
+    attribute vec3 aOffset; attribute float aSpeed; attribute vec2 aSize;
+    uniform float uTime; uniform float uHeight;
+    varying vec2 vUv; varying float vFade;
+    void main(){
+      vUv = uv;
+      vec3 c = aOffset;
+      float fall = mod(aOffset.y + uTime * aSpeed, uHeight);
+      c.y = uHeight - fall;
+      vec4 mv = modelViewMatrix * vec4(c, 1.0);
+      vec3 axis = normalize((modelViewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);   // 世界竖轴在视图空间的方向
+      vec3 toCam = normalize(-mv.xyz);
+      vec3 right = normalize(cross(axis, toCam));                                // 面向相机的圆柱广告牌
+      mv.xyz += right * (position.x * aSize.x) + axis * (position.y * aSize.y);
+      vFade = smoothstep(1.0, 7.0, -mv.z) * (1.0 - smoothstep(30.0, 55.0, -mv.z));
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform vec3 uColor; uniform float uOpacity;
+    varying vec2 vUv; varying float vFade;
+    void main(){
+      float head = smoothstep(0.0, 0.25, vUv.y);
+      float tail = 1.0 - smoothstep(0.45, 1.0, vUv.y);
+      float a = head * tail * vFade * uOpacity;
+      if (a < 0.004) discard;
+      gl_FragColor = vec4(uColor * a, a);
+    }`,
+});
+const rain = new THREE.Mesh(rainGeo, rainMat);
+rain.frustumCulled = false;
+scene.add(rain);
+
+/* ---------------- 低空雾团（体积感） ---------------- */
+const [mc, mg] = canvas2d(256, 256);
+{
+  const rg = mg.createRadialGradient(128, 128, 10, 128, 128, 128);
+  rg.addColorStop(0, 'rgba(255,255,255,0.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  mg.fillStyle = rg; mg.fillRect(0, 0, 256, 256);
+}
+const mistTex = tex(mc);
+const mists = [];
+for (let i = 0; i < 5; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 8), new THREE.MeshBasicMaterial({
+    map: mistTex, color: 0x7d93b5, transparent: true, opacity: 0.09, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  m.position.set((rnd() - 0.5) * 40, 1.2 + rnd() * 1.6, (rnd() - 0.5) * 60);
+  m.userData.phase = rnd() * 6.28;
+  m.userData.baseX = m.position.x;          // 基准位置：漂移按相位算，不做逐帧累加
+  scene.add(m); mists.push(m);
+}
+
+/* ---------------- 后处理：Bloom → 暗角/颗粒 → ACES + sRGB 输出 ---------------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.65, 0.45, 0.95);
+bloom.strength = 0.65; bloom.radius = 0.45; bloom.threshold = 0.95;
+composer.addPass(bloom);
+
+const VignetteShader = {
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAmount: { value: 0.85 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uTime; uniform float uAmount;
+    varying vec2 vUv;
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec2 d = (vUv - 0.5) * vec2(1.0, 0.92);
+      float v = smoothstep(0.92, 0.28, length(d) * 1.35);
+      c.rgb *= mix(1.0, v, uAmount);
+      float n = fract(sin(dot(vUv * vec2(1234.5, 5678.9), vec2(12.9898, 78.233)) + uTime) * 43758.5453);
+      c.rgb += (n - 0.5) * 0.015;
+      gl_FragColor = c;
+    }`,
+};
+const vignette = new ShaderPass(VignetteShader);
+composer.addPass(vignette);
+composer.addPass(new OutputPass());
+
+/* ---------------- 运镜时间轴 ---------------- */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const SHOTS = [
+  { name: '起步推进', t0: 0, t1: 10, from: { p: V(0.0, 1.25, 34), l: V(0, 1.7, -8) }, to: { p: V(0.6, 1.45, 5), l: V(0, 1.5, 0) } },
+  { name: '路口横切', t0: 10, t1: 20, from: { p: V(-24, 2.85, 7.5), l: V(0, 1.5, 0) }, to: { p: V(24, 2.45, 3.5), l: V(0, 1.8, 0) } },
+  { name: '抬头看霓虹', t0: 20, t1: 30, from: { p: V(3.0, 1.9, -1.0), l: V(9.9, 5.6, -15) }, to: { p: V(0.5, 2.4, 3.0), l: V(9.9, 8.2, -15) } },
+];
+api.shots = SHOTS.map(s => ({ name: s.name, t0: s.t0, t1: s.t1 }));
+const smoother = x => x * x * x * (x * (x * 6 - 15) + 10);
+let time = 0, shotIndex = 0, paused = false, lastDrawCalls = 0;
+
+// HUD 文本：缓存节点 + 上一次的值，避免每帧写 DOM
+const elShotName = document.getElementById('shotName');
+const elShot = document.getElementById('shot');
+const elTime = document.getElementById('time');
+const elBar = document.getElementById('bar');
+const elFps = document.getElementById('fps');
+const elDc = document.getElementById('dc');
+const elNan = document.getElementById('nan');
+let lastShotName = '', lastTime = '', lastBar = -1;
+
+const params = new URLSearchParams(location.search);
+if (params.has('t')) time = Math.max(0, Math.min(DURATION - 0.01, parseFloat(params.get('t')) || 0));
+
+function applyShot(t) {
+  let s = SHOTS[0];
+  for (const k of SHOTS) if (t >= k.t0 && t < k.t1) s = k;
+  shotIndex = SHOTS.indexOf(s);
+  const u = smoother(Math.min(1, Math.max(0, (t - s.t0) / (s.t1 - s.t0))));
+  camera.position.lerpVectors(s.from.p, s.to.p, u);
+  const look = s.from.l.clone().lerp(s.to.l, u);
+  camera.lookAt(look);
+  // 每帧都跑，但只有值变了才写 DOM（避免每帧重建文本节点）
+  if (lastShotName !== s.name) {
+    elShotName.textContent = s.name; elShot.textContent = s.name; lastShotName = s.name;
+  }
+  const timeText = `${t.toFixed(1)}s / ${DURATION}s`;
+  if (lastTime !== timeText) { elTime.textContent = timeText; lastTime = timeText; }
+  const pct = (t / DURATION) * 100;
+  if (Math.abs(pct - lastBar) > 0.05) { elBar.style.width = `${pct}%`; lastBar = pct; }
+}
+
+/* ---------------- 自检：参数合法 + 帧缓冲非有限值 ---------------- */
+let nonFiniteSamples = 0;
+function halfToFloat(h) {
+  const s = (h & 0x8000) >> 15, e = (h & 0x7C00) >> 10, f = h & 0x03FF;
+  if (e === 0) return (s ? -1 : 1) * Math.pow(2, -14) * (f / 1024);
+  if (e === 31) return f ? NaN : (s ? -Infinity : Infinity);
+  return (s ? -1 : 1) * Math.pow(2, e - 15) * (1 + f / 1024);
+}
+function selfCheck() {
+  const problems = [];
+  // 1) 后处理参数必须在合理区间（bloom 参数极端会出 NaN）
+  const bp = { strength: bloom.strength, radius: bloom.radius, threshold: bloom.threshold };
+  if (!Number.isFinite(bp.strength) || bp.strength < 0 || bp.strength > 2) problems.push('bloom.strength 越界');
+  if (!Number.isFinite(bp.radius) || bp.radius < 0 || bp.radius > 1) problems.push('bloom.radius 越界');
+  if (!Number.isFinite(bp.threshold) || bp.threshold <= 0 || bp.threshold > 1) problems.push('bloom.threshold 越界');
+  if (!Number.isFinite(renderer.toneMappingExposure) || renderer.toneMappingExposure <= 0) problems.push('toneMappingExposure 非法');
+  // 2) 相机状态必须是有限数
+  const cp = camera.position;
+  if (![cp.x, cp.y, cp.z].every(Number.isFinite)) problems.push('相机位置出现 NaN/Inf');
+  // 3) 帧缓冲读回：半精度浮点里混进 NaN/Inf 是最常见的黑屏原因
+  let sampled = 0;
+  try {
+    const buf = new Uint16Array(32 * 32 * 4);
+    renderer.readRenderTargetPixels(composer.renderTarget1, 0, 0, 32, 32, buf);
+    for (let i = 0; i < buf.length; i++) {
+      const v = halfToFloat(buf[i]);
+      sampled++;
+      if (!Number.isFinite(v)) nonFiniteSamples++;
+    }
+  } catch (e) {
+    problems.push('帧缓冲读回不可用：' + e.message);
+  }
+  api.check = { problems, bloom: bp, sampled, nonFiniteSamples, ok: problems.length === 0 && nonFiniteSamples === 0 };
+  console.info('[rain-neon] self-check', api.check);
+  return api.check;
+}
+
+/* ---------------- 主循环 ---------------- */
+let last = performance.now(), fpsAcc = 0, fpsCount = 0, checked = false;
+function renderFrame(dt) {
+  applyShot(time);
+  rainMat.uniforms.uTime.value = time;
+  rain.position.set(camera.position.x, 0, camera.position.z);
+  vignette.uniforms.uTime.value = time;
+  mists.forEach((m) => {
+    // 漂移按基准位置 + 相位算，不逐帧累加（累加会让雾片慢慢漂出场景）
+    m.position.x = m.userData.baseX + Math.sin(time * 0.12 + m.userData.phase) * 1.2;
+    m.lookAt(camera.position.x, m.position.y, camera.position.z);
+  });
+  composer.render();
+  lastDrawCalls = renderer.info.render.calls;
+  renderer.info.reset();
+}
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) time = (time + dt) % DURATION;
+  renderFrame(dt);
+  fpsAcc += dt; fpsCount++;
+  if (fpsAcc >= 0.5) {
+    elFps.textContent = Math.round(fpsCount / fpsAcc) + ' fps';
+    elDc.textContent = lastDrawCalls;
+    elNan.textContent = nonFiniteSamples;
+    fpsAcc = 0; fpsCount = 0;
+  }
+  // 自检在首帧渲染之后就跑一次：读回帧缓冲必须有已渲染的内容，
+  // 挂在「时间轴走到 0.6 s」上会让 ?t=0 且暂停的用法永远等不到 ready。
+  if (!checked) { checked = true; selfCheck(); api.ready = true; }
+}
+requestAnimationFrame(loop);
+
+/* ---------------- 交互 ---------------- */
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { paused = !paused; e.preventDefault(); }
+  if (e.code === 'KeyR') { time = 0; }
+  if (e.code === 'Digit1') time = 0.5;
+  if (e.code === 'Digit2') time = 10.5;
+  if (e.code === 'Digit3') time = 20.5;
+});
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  bloom.setSize(innerWidth, innerHeight);
+});
+// 页面离开时释放 GPU 资源：反射层每次渲染都占一张 1024² RT，不放掉会一直挂着
+addEventListener('pagehide', () => {
+  try {
+    reflector.dispose?.();
+    composer.dispose?.();
+    renderer.dispose();
+  } catch (e) { errors.push('dispose: ' + e.message); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "http": 200,
+  "gl": {
+    "vendor": "Google Inc. (AMD)",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "perShot": [
+    {
+      "name": "shot1-advance",
+      "t": 4,
+      "drawCalls": 533,
+      "nan": 0
+    },
+    {
+      "name": "shot2-crossing",
+      "t": 15,
+      "drawCalls": 296,
+      "nan": 0
+    },
+    {
+      "name": "shot3-neon",
+      "t": 24,
+      "drawCalls": 203,
+      "nan": 0
+    }
+  ],
+  "fpsSamples": [
+    "21 fps",
+    "22 fps",
+    "21 fps",
+    "23 fps",
+    "23 fps",
+    "25 fps"
+  ],
+  "state": {
+    "time": 15,
+    "shot": 1,
+    "paused": true,
+    "dc": 296,
+    "nan": 0,
+    "errors": []
+  },
+  "check": {
+    "problems": [],
+    "bloom": {
+      "strength": 0.65,
+      "radius": 0.45,
+      "threshold": 0.95
+    },
+    "sampled": 4096,
+    "nonFiniteSamples": 0,
+    "ok": true
+  },
+  "consoleMsgs": [
+    "[info] [rain-neon] self-check {problems: Array(0), bloom: Object, sampled: 4096, nonFiniteSamples: 0, ok: true}"
+  ],
+  "pageErrors": [],
+  "failed": [],
+  "externalRequests": []
+}

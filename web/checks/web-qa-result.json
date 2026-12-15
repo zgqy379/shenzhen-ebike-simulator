@@ -1,0 +1,291 @@
+{
+  "total": 47,
+  "passed": 47,
+  "failed": 0,
+  "ranAt": "2026-12-14T10:03:38.802Z",
+  "base": "http://127.0.0.1:65193/web/index.html",
+  "results": [
+    {
+      "name": "冒烟1 页面与静态资源无 404 / 5xx",
+      "ok": true,
+      "detail": "http://127.0.0.1:65193/web/index.html",
+      "ms": 552
+    },
+    {
+      "name": "冒烟2 无页面异常（pageerror）",
+      "ok": true,
+      "detail": "0 个未捕获异常",
+      "ms": 0
+    },
+    {
+      "name": "冒烟3 WebGL 实际出帧",
+      "ok": true,
+      "detail": "frames 25 → 39",
+      "ms": 955
+    },
+    {
+      "name": "冒烟4 初始静止（速度 0）",
+      "ok": true,
+      "detail": "speed 0",
+      "ms": 96
+    },
+    {
+      "name": "冒烟5 油门响应（按住 W 速度上升）",
+      "ok": true,
+      "detail": "1 s 后 5.7 km/h",
+      "ms": 2894
+    },
+    {
+      "name": "冒烟6 4.5 秒接近 20 km/h（需求 5.3）",
+      "ok": true,
+      "detail": "19.5 km/h 用时 4.54 s（模拟内 accel=1.2346 m/s²）",
+      "ms": 4592
+    },
+    {
+      "name": "冒烟7 不超过 25 km/h 上限（需求 5.3）",
+      "ok": true,
+      "detail": "25.00 km/h",
+      "ms": 9098
+    },
+    {
+      "name": "冒烟8 HUD 速度与内部状态一致",
+      "ok": true,
+      "detail": "HUD 25 km/h",
+      "ms": 35
+    },
+    {
+      "name": "冒烟9 HUD 电量与内部状态一致",
+      "ok": true,
+      "detail": "HUD 39%",
+      "ms": 31
+    },
+    {
+      "name": "冒烟10 HUD 里程随移动更新",
+      "ok": true,
+      "detail": "里程 55 m",
+      "ms": 1557
+    },
+    {
+      "name": "冒烟11 刹车降速",
+      "ok": true,
+      "detail": "6.4 → 0.0 km/h",
+      "ms": 882
+    },
+    {
+      "name": "冒烟12 左转方向正确（航向左偏）",
+      "ok": true,
+      "detail": "heading 0.337 rad, Δx -0.13 m",
+      "ms": 1260
+    },
+    {
+      "name": "冒烟13 右转方向正确（航向右偏）",
+      "ok": true,
+      "detail": "heading -0.417 rad, Δx 0.21 m",
+      "ms": 1253
+    },
+    {
+      "name": "冒烟14 窗口缩放无横向溢出",
+      "ok": true,
+      "detail": "scrollWidth 1024 ≤ 1024",
+      "ms": 541
+    },
+    {
+      "name": "冒烟15 控制台无报错",
+      "ok": true,
+      "detail": "0 条 error",
+      "ms": 0
+    },
+    {
+      "name": "冒烟16 HUD 数值非 NaN / 无空值",
+      "ok": true,
+      "detail": "{\"speed\":\"5\",\"distance\":\"57\",\"battery\":\"39\"}",
+      "ms": 222
+    },
+    {
+      "name": "深度1 零速按转向键不会原地转向",
+      "ok": true,
+      "detail": "heading 不变",
+      "ms": 1358
+    },
+    {
+      "name": "深度2 低速转弯半径实测 ≥ 1.8 m（需求 5.3）",
+      "ok": true,
+      "detail": "实测 3.158 m @ 10.9 km/h（公式 3.168 m）",
+      "ms": 3350
+    },
+    {
+      "name": "深度3 高速转弯半径实测 ≥ 1.8 m（需求 5.3）",
+      "ok": true,
+      "detail": "实测 4.735 m @ 23.5 km/h（公式 4.743 m）",
+      "ms": 6312
+    },
+    {
+      "name": "深度4 高速转弯半径大于低速",
+      "ok": true,
+      "detail": "3.158 → 4.735 m",
+      "ms": 0
+    },
+    {
+      "name": "深度5 长按左转不穿出道路（横向钳制）",
+      "ok": true,
+      "detail": "x ∈ [-3.10, 6.21] m（道路范围 -3.1…6.7）",
+      "ms": 8169
+    },
+    {
+      "name": "深度6 长按右转不穿出道路（横向钳制）",
+      "ok": true,
+      "detail": "x ∈ [-3.10, 5.73] m（道路范围 -3.1…6.7）",
+      "ms": 7472
+    },
+    {
+      "name": "深度7 10 个 AI 车辆始终在车道内",
+      "ok": true,
+      "detail": "10 辆，最大 |x|=0.529 m",
+      "ms": 4411
+    },
+    {
+      "name": "深度8 AI 车流随玩家循环（前后都有车）",
+      "ok": true,
+      "detail": "前 6 辆 / 后 4 辆（玩家 z=30）",
+      "ms": 2114
+    },
+    {
+      "name": "深度9 30 秒连续输入后仍在出帧",
+      "ok": true,
+      "detail": "frames 1434 → 2221",
+      "ms": 30120
+    },
+    {
+      "name": "深度10 draw call 在中档预算内（≤300）",
+      "ok": true,
+      "detail": "calls 169, triangles 13248",
+      "ms": 4
+    },
+    {
+      "name": "深度11 跨越 480 m 循环接缝位置连续",
+      "ok": true,
+      "detail": "接缝前 -439.88 → 接缝后 39.99（跳变 479.87 m）",
+      "ms": 12060
+    },
+    {
+      "name": "深度12 接缝触发淡入遮罩",
+      "ok": true,
+      "detail": "fade 触发",
+      "ms": 4131
+    },
+    {
+      "name": "深度13 接缝后状态无 NaN",
+      "ok": true,
+      "detail": "{\"x\":3.7613365697422716,\"z\":39.75812146934413,\"heading\":0,\"speed\":5.013209876491701,\"battery\":35.72579993903931,\"distance\":427.4200060960687,\"lean\":4.0086972165773595e-46}",
+      "ms": 8
+    },
+    {
+      "name": "深度14 手机横屏 844×390 HUD 不越界",
+      "ok": true,
+      "detail": "全部在视口内",
+      "ms": 474
+    },
+    {
+      "name": "深度15 手机横屏无横向溢出",
+      "ok": true,
+      "detail": "scrollWidth 844 ≤ 844",
+      "ms": 9
+    },
+    {
+      "name": "深度16 手机竖屏 390×844 HUD 不越界",
+      "ok": true,
+      "detail": "全部在视口内",
+      "ms": 476
+    },
+    {
+      "name": "深度17 手机竖屏无横向溢出",
+      "ok": true,
+      "detail": "scrollWidth 390 ≤ 390",
+      "ms": 8
+    },
+    {
+      "name": "深度18 无控制台警告",
+      "ok": true,
+      "detail": "0 条 warning",
+      "ms": 0
+    },
+    {
+      "name": "新增1 URL 参数注入生效（数值 / 枚举 / 预设派生）",
+      "ok": true,
+      "detail": "maxSpeed 30 / storm 预设 / brakeMul 1.4",
+      "ms": 1899
+    },
+    {
+      "name": "新增2 getParams 回读与注入值一致，非法值回落基准",
+      "ok": true,
+      "detail": "非法 2 项回落基准，未知 1 项记录",
+      "ms": 1739
+    },
+    {
+      "name": "新增3 模拟按键后音频播放，playbackRate 随速度单调变化",
+      "ok": true,
+      "detail": "rate 0.000→0.736，主频 561 Hz @ 18.4 km/h",
+      "ms": 6144
+    },
+    {
+      "name": "新增4 改参数后速度上限随之变化",
+      "ok": true,
+      "detail": "maxSpeed=12 → 实测上限 12.00 km/h",
+      "ms": 9151
+    },
+    {
+      "name": "新增5 M 键静音开关生效",
+      "ok": true,
+      "detail": "静音 / 取消静音",
+      "ms": 5066
+    },
+    {
+      "name": "新增6 参数面板可见，读到生效值与基准值",
+      "ok": true,
+      "detail": "20 行参数，显示生效值与基准值",
+      "ms": 2522
+    },
+    {
+      "name": "新增7 参数解析边界：空值 / 非法枚举 / 十六进制一律回落基准",
+      "ok": true,
+      "detail": "空值 / 非法枚举 / 十六进制 3 项回落基准，正常值 30 生效",
+      "ms": 1694
+    },
+    {
+      "name": "新增8 夜预设的画面参数与刹车倍数派生正确",
+      "ok": true,
+      "detail": "lampBoost 2.2 / ambient 0.32 / fogFar 140 / brakeMul 1",
+      "ms": 1942
+    },
+    {
+      "name": "新增9 低速时音高与主频模型一致（不被速率下限截断）",
+      "ok": true,
+      "detail": "3.09 km/h → rate 0.1237，主频 94.3 Hz",
+      "ms": 3517
+    },
+    {
+      "name": "新增10 场景建筑以 480 m 为周期重复（接缝内容连续）",
+      "ok": true,
+      "detail": "40 对建筑：两圈位置差均 480 m、尺寸一致",
+      "ms": 2562
+    },
+    {
+      "name": "新增11 参数面板读数与 getParams 一致",
+      "ok": true,
+      "detail": "20 行，读数与 getParams 一致",
+      "ms": 2659
+    },
+    {
+      "name": "新增12 所有页面 0 error / 0 warning / 0 失败请求 / 0 外部请求",
+      "ok": true,
+      "detail": "error 0 / warning 0 / 失败请求 0 / 外部请求 0",
+      "ms": 0
+    },
+    {
+      "name": "新增13 演示页 rain-neon：无错误 / 无外部请求 / 自检通过 / 无 NaN",
+      "ok": true,
+      "detail": "自检问题 0 / 非有限值 0 / draw call 629",
+      "ms": 5719
+    }
+  ]
+}

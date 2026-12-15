@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>深圳电鸡模拟器 · 时段连续推进实验台（16:00→21:00，web 视觉观感台）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230d1016'/%3E%3Cpath d='M10 30h28M14 22h20' stroke='%2356e0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --glass: rgba(14,18,24,0.55);
+    --edge: rgba(255,255,255,0.14);
+    --edge-strong: rgba(255,255,255,0.26);
+    --text: #e8eef6;
+    --dim: rgba(232,238,246,0.62);
+    --neon: #56e0ff;
+    --warn: #ffb020;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; background:#05070c; overflow:hidden; }
+  body{ font: 14px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; color:var(--text); }
+  canvas#app{ display:block; width:100vw; height:100vh; }
+
+  .panel{
+    position:fixed; left:16px; top:16px; width:320px; max-height:calc(100vh - 32px);
+    padding:14px 16px; overflow-y:auto;
+    background:var(--glass); border:1px solid var(--edge); border-radius:14px;
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:0 10px 34px rgba(0,0,0,0.5);
+  }
+  .panel h1{ margin:0 0 2px; font-size:15px; letter-spacing:.04em; font-weight:600; }
+  .panel .sub{ color:var(--dim); font-size:11.5px; margin-bottom:10px; }
+  .banner{
+    border-left:3px solid var(--warn); background:rgba(255,176,32,0.10);
+    padding:8px 10px; border-radius:8px; font-size:12px; line-height:1.6; margin-bottom:12px;
+  }
+  .banner b{ color:var(--warn); }
+  .group{ margin-bottom:14px; }
+  .group > .title{ font-size:12px; color:var(--dim); margin-bottom:6px; display:flex; justify-content:space-between; }
+  .seg{ display:flex; gap:6px; }
+  .seg button{
+    flex:1; padding:7px 8px; font-family:inherit; font-size:13px; cursor:pointer;
+    border-radius:9px; border:1px solid var(--edge); background:rgba(255,255,255,0.05); color:var(--text);
+  }
+  .seg button[aria-pressed="true"]{ background:var(--neon); border-color:var(--neon); color:#04141a; font-weight:600; }
+  .seg button:hover{ border-color:var(--edge-strong); }
+  .note{ font-size:11.5px; color:var(--dim); margin-top:5px; line-height:1.55; }
+  label.row{ display:block; margin-bottom:9px; }
+  label.row .lab{ display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  label.row .val{ font-variant-numeric: tabular-nums; color:var(--text); }
+  label.row .src{ font-size:11px; color:rgba(232,238,246,0.42); }
+  input[type=range]{ width:100%; accent-color:var(--neon); margin:2px 0 1px; }
+  .hud{ border-top:1px solid var(--edge); padding-top:9px; margin-top:4px; }
+  .hud .row{ display:flex; justify-content:space-between; font-size:12px; }
+  .hud .row span:first-child{ color:var(--dim); }
+  .hud .row span:last-child{ font-variant-numeric: tabular-nums; }
+  details{ margin-top:10px; font-size:11.5px; color:var(--dim); }
+  details summary{ cursor:pointer; color:var(--neon); }
+  details ul{ margin:6px 0 0; padding-left:18px; line-height:1.65; }
+  .hint{ position:fixed; right:16px; bottom:14px; color:var(--dim); font-size:11.5px; text-align:right; }
+  .err{ position:fixed; inset:0; display:none; padding:24px; color:#ff8fa0; background:rgba(10,4,8,0.94);
+        font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:pre-wrap; overflow:auto; z-index:9; }
+
+  /* 时间轴专属 */
+  .clock{ display:flex; align-items:baseline; gap:10px; margin-bottom:8px; }
+  .clock .now{ font-size:26px; font-weight:600; letter-spacing:.02em; font-variant-numeric: tabular-nums; }
+  .clock .track{ font-size:11.5px; color:var(--dim); }
+  .transport{ display:flex; gap:6px; margin-bottom:8px; }
+  .transport button{
+    flex:1; padding:7px 8px; font-family:inherit; font-size:13px; cursor:pointer;
+    border-radius:9px; border:1px solid var(--edge); background:rgba(255,255,255,0.05); color:var(--text);
+  }
+  .transport button[aria-pressed="true"]{ background:var(--neon); border-color:var(--neon); color:#04141a; font-weight:600; }
+  .anchors{ display:flex; gap:6px; margin-top:8px; }
+  .anchors button{
+    flex:1; padding:5px 4px; font-family:inherit; font-size:11.5px; cursor:pointer;
+    border-radius:8px; border:1px solid var(--edge); background:rgba(255,255,255,0.05); color:var(--dim);
+  }
+  .anchors button:hover{ color:var(--text); border-color:var(--edge-strong); }
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+
+<div class="panel">
+  <h1>时段连续推进</h1>
+  <div class="sub">深圳电鸡模拟器 · web 端视觉与观感实验台</div>
+
+  <div class="banner">
+    <b>这是 web 端视觉与观感实验台，不是引擎渲染结果。</b><br />
+    本页只用于提前验证需求 9.3「时段连续推进」的观感方向：16:00→21:00 黄昏转夜过程中
+    曝光、路灯、霓虹、天色的连续变化是否自然。所有数值都是 <b>待引擎侧实跑标定</b> 的视觉调校值，不能当作验收证据。
+  </div>
+
+  <div class="group">
+    <div class="title"><span>时间轴</span><span>需求 9.3 时段</span></div>
+    <div class="clock">
+      <span class="now" id="time-now">17:30</span>
+      <span class="track" id="time-track">16:00 — 21:00</span>
+    </div>
+    <input type="range" id="in-time" step="0.05" value="17.5" />
+    <div class="transport">
+      <button type="button" id="btn-play" aria-pressed="false">播放</button>
+      <button type="button" id="btn-pause" aria-pressed="true">暂停</button>
+    </div>
+    <label class="row">
+      <span class="lab"><span>推进速度</span><span class="val" id="val-speed">1.00x</span></span>
+      <input type="range" id="in-speed" min="0.25" max="8" step="0.25" value="1" />
+    </label>
+    <div class="anchors" id="anchors"></div>
+    <div class="note" id="frame-note"></div>
+  </div>
+
+  <div class="group">
+    <div class="title"><span>路面态</span><span>需求 9.4 天气视觉</span></div>
+    <div class="seg" id="seg-road"></div>
+    <div class="note" id="road-note"></div>
+  </div>
+
+  <div class="group">
+    <div class="title"><span>观察机位</span><span>同一机位对照</span></div>
+    <div class="seg" id="seg-view"></div>
+  </div>
+
+  <div class="group">
+    <div class="title"><span>关键参数</span><span>倍率，叠加在预设上</span></div>
+    <div id="slider-rain"></div>
+    <div id="slider-neon"></div>
+    <div id="slider-fog"></div>
+    <div id="slider-exposure"></div>
+  </div>
+
+  <div class="hud">
+    <div class="row"><span>当前状态</span><span id="state">—</span></div>
+    <div class="row"><span>帧率</span><span id="fps">—</span></div>
+    <div class="row"><span>DrawCall</span><span id="dc">—</span></div>
+    <div class="row"><span>三角形</span><span id="tri">—</span></div>
+  </div>
+
+  <details>
+    <summary>待引擎侧实跑标定的视觉参数</summary>
+    <ul id="todo-list"></ul>
+  </details>
+</div>
+
+<div class="hint">空格 播放 / 暂停 · ← / → 时间 ±15 分钟 · Q / W / E 切路面态</div>
+<div class="err" id="err"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../vendor/three.module.js",
+    "three/addons/": "../../demos/rain-neon/vendor/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

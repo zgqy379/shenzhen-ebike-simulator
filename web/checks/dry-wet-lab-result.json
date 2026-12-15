@@ -1,0 +1,104 @@
+{
+  "target": "http://127.0.0.1:61660/web/experiments/dry-wet-motor/index.html",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "name": "实验1 页面加载无 404 / 5xx",
+      "ok": true,
+      "detail": "http://127.0.0.1:61660/web/experiments/dry-wet-motor/index.html",
+      "ms": 436
+    },
+    {
+      "name": "实验2 无未捕获异常",
+      "ok": true,
+      "detail": "0 个未捕获异常",
+      "ms": 0
+    },
+    {
+      "name": "实验3 控制台无 error / warning",
+      "ok": true,
+      "detail": "0 error / 0 warning",
+      "ms": 0
+    },
+    {
+      "name": "实验4 零外部请求（离线可跑）",
+      "ok": true,
+      "detail": "0 外部请求",
+      "ms": 0
+    },
+    {
+      "name": "实验5 页面显式标注「不是引擎实测」",
+      "ok": true,
+      "detail": "横幅含免责与证据边界",
+      "ms": 15
+    },
+    {
+      "name": "实验6 列出需引擎侧复核的结论",
+      "ok": true,
+      "detail": "7 条待复核",
+      "ms": 7
+    },
+    {
+      "name": "实验7 三种路面条件可切换且结果不同",
+      "ok": true,
+      "detail": "制动 干 3.20 / 小雨 3.84 / 暴雨 4.48 m；起步打滑 干 0.00 s → 暴雨 1.38 s",
+      "ms": 306
+    },
+    {
+      "name": "实验8 干地 0→20 km/h 用时与需求 5.3 同量级（±25%）",
+      "ok": true,
+      "detail": "4.72 s（需求 5.3 = 4.5 s；实验台为简化模型，仅作量级对照）",
+      "ms": 47
+    },
+    {
+      "name": "实验9 所有量测值非 NaN / 无穷",
+      "ok": true,
+      "detail": "全部有限",
+      "ms": 14
+    },
+    {
+      "name": "实验10 重复运行离散度可读且有统计量",
+      "ok": true,
+      "detail": "n=8，制动距离 CV=0.00%，表 6 行",
+      "ms": 45
+    },
+    {
+      "name": "实验11 电机参数可调且结果随之改变",
+      "ok": true,
+      "detail": "齿比 12→20：0→20 用时 4.72→4.68 s；回收拉满滑行减速 1.276 m/s²",
+      "ms": 269
+    },
+    {
+      "name": "实验12 CSV 导出格式与内容正确",
+      "ok": true,
+      "detail": "52 行，表头 + 三条件齐全，无 NaN",
+      "ms": 7
+    },
+    {
+      "name": "实验13 JSON 导出含参数、需求锚点与免责声明",
+      "ok": true,
+      "detail": "锚点 8 项、边界 4 条",
+      "ms": 9
+    },
+    {
+      "name": "实验14 需求口径与实验台假设分开标注",
+      "ok": true,
+      "detail": "需求锚点与假设参数分离标注",
+      "ms": 33
+    },
+    {
+      "name": "实验15 页面无横向溢出",
+      "ok": true,
+      "detail": "scrollWidth 1024 ≤ 1024",
+      "ms": 419
+    },
+    {
+      "name": "实验16 重复运行同种子结果可复现",
+      "ok": true,
+      "detail": "同种子同 n → 同结果；改 n → 统计随之变化",
+      "ms": 182
+    }
+  ]
+}
