@@ -5,12 +5,12 @@
 #
 # 前置条件（未满足时本工作流会在「预检」步失败，并给出可执行的修复提示）：
 #   1. game/Assets/Editor/BuildScript.cs 里有 BuildWeb 入口。
-#      目前只在未合并的分支 feat/web-export-2026-12 上（提交 74da067）。
-#      → 合并前可用 workflow_dispatch 的 branch 输入直接跑那个分支，无需等合并。
+#      ✅ 已合入主工程（BuildScript.BuildWeb，.github/workflows/webgl.yml 直接调用）。
 #   2. game/Packages/manifest.json 移除 com.unity.visualscripting（WebGL 平台编不过）。
-#      → 需项目侧拍板，agent 不自行改依赖清单。
+#      ✅ 已从主工程 manifest.json 移除。
 #   3. Player Settings：stripEngineCode=false、WebGL 压缩 Brotli、decompressionFallback=true。
-#      → BuildWeb 入口里已经显式设置，入口合入后自动生效。
+#      ✅ BuildWeb 入口在构建前通过 PlayerSettings API 显式设置，无需依赖 ProjectSettings 里的旧值。
+#         注意这三项是 Player Settings（持久化语义），只删代码不写设置会沿用旧值导致启动崩溃。
 #
 # 硬约束：只上传产物，不做任何外部发布、站点上线或镜像推送。
 
@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: '要构建的分支（默认当前 ref）。BuildWeb 尚未合入主工程时填 feat/web-export-2026-12'
+        description: '要构建的分支（默认当前 ref）。BuildWeb 已合入主工程，通常留空即可'
         required: false
         default: ''
         type: string

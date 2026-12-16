@@ -282,9 +282,26 @@ public static class BuildScript
         Build("OpenHarmony", ResolveTarget("OpenHarmony", "HarmonyOS", "Harmony"), Path.Combine(BuildRoot, "OpenHarmony"));
     }
 
+    // WebGL 三项必备设置：必须是构建前显式设置的运行时值，不能只依赖 ProjectSettings.asset。
+    // 主工程默认 stripEngineCode=1 会让 WebGL 启动抛 "RuntimeError: null function"（引擎代码被裁掉）；
+    // 压缩必须 Brotli 且开解压兜底，服务器未配 Content-Encoding: br 时也能加载。
+    // 写法取自可行性验证分支 feat/web-export-2026-12 的实测通过版（web-build-09.log）。
+    static void ConfigureWebGLPlayer()
+    {
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
+        PlayerSettings.WebGL.decompressionFallback = true;
+        PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
+        PlayerSettings.stripEngineCode = false;
+        Debug.Log($"[BUILD] WebGL 设置：stripEngineCode=false compression=Brotli({(int)WebGLCompressionFormat.Brotli}) " +
+                  $"decompressionFallback=true linker=Wasm；枚举值 Gzip={(int)WebGLCompressionFormat.Gzip} Disabled={(int)WebGLCompressionFormat.Disabled}");
+    }
+
     [MenuItem("Build/WebGL（M3 才用）")]
     public static void BuildWebGL()
-        => Build("WebGL", ResolveTarget("WebGL"), Path.Combine(BuildRoot, "WebGL"));
+    {
+        ConfigureWebGLPlayer();
+        Build("WebGL", ResolveTarget("WebGL"), Path.Combine(BuildRoot, "WebGL"));
+    }
 
     // CI 入口（.github/workflows/ios.yml 调用 BuildScript.BuildIOSCI）：
     // iOS 只出未签名 Xcode 工程与 .app，产物落在 game/Build/iOS（对齐 workflow 的 BUILD_DIR）；
@@ -295,9 +312,10 @@ public static class BuildScript
     }
 
     // CI 入口（.github/workflows/webgl.yml 调用 BuildScript.BuildWeb）：
-    // 与 BuildWebGL 等价，仅方法名对齐 CI 工作流的调用名。
+    // 与 BuildWebGL 等价，仅方法名对齐 CI 工作流的调用名；必须同样设置三项 WebGL 参数。
     public static void BuildWeb()
     {
+        ConfigureWebGLPlayer();
         Build("WebGL", ResolveTarget("WebGL"), Path.Combine(BuildRoot, "WebGL"));
     }
 
