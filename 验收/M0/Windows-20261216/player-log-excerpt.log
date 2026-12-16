@@ -1,0 +1,23 @@
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.234 seconds
+<RI> Input initialized.
+<RI> Initialized touch support.
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[M1-PERF60] seconds=62.8 frames=6801 avgFps=108.4 p99Ms=8.35 low1Fps=10.5 maxMs=2846.0 minFpsFromMaxFrame=0.4 dcMax=2993 triMax=283613
+[M1-PERF60] seconds=60.1 frames=7161 avgFps=119.2 p99Ms=8.37 low1Fps=76.0 maxMs=50.1 minFpsFromMaxFrame=19.9 dcMax=182 triMax=33791
+[M1-PERF60] seconds=60.3 frames=6726 avgFps=111.5 p99Ms=9.20 low1Fps=14.1 maxMs=2247.9 minFpsFromMaxFrame=0.4 dcMax=160 triMax=30103
+[M1-PERF60] seconds=60.1 frames=7102 avgFps=118.2 p99Ms=9.33 low1Fps=47.3 maxMs=294.3 minFpsFromMaxFrame=3.4 dcMax=165 triMax=31739
+[M1-PERF60] seconds=60.1 frames=6967 avgFps=116.0 p99Ms=16.69 low1Fps=36.6 maxMs=143.2 minFpsFromMaxFrame=7.0 dcMax=165 triMax=31739
+[M1-PERF60] seconds=60.1 frames=7155 avgFps=119.1 p99Ms=8.37 low1Fps=72.8 maxMs=109.4 minFpsFromMaxFrame=9.1 dcMax=156 triMax=29919
+[M1-PERF60] seconds=60.1 frames=7200 avgFps=119.8 p99Ms=8.37 low1Fps=119.5 maxMs=8.4 minFpsFromMaxFrame=119.2 dcMax=155 triMax=29907
+[M1-PERF60] seconds=60.1 frames=7199 avgFps=119.8 p99Ms=8.37 low1Fps=117.9 maxMs=16.7 minFpsFromMaxFrame=59.8 dcMax=155 triMax=29907
+[M1-PERF60] seconds=60.1 frames=7193 avgFps=119.7 p99Ms=8.37 low1Fps=107.6 maxMs=16.7 minFpsFromMaxFrame=59.8 dcMax=155 triMax=29907
+[M1-PERF60] seconds=60.1 frames=7131 avgFps=118.7 p99Ms=8.37 low1Fps=60.5 maxMs=160.4 minFpsFromMaxFrame=6.2 dcMax=155 triMax=29907

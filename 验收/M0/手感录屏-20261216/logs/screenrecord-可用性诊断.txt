@@ -1,0 +1,38 @@
+2026-12-16 10:53–10:55  ababef75 / OPD2401 / Android 16 (ColorOS)
+目标：确认 adb shell screenrecord 是否可用于手感录屏。结论：不可用（设备策略拦截）。
+
+1) /system/bin/screenrecord 属性：
+   -rwxr-xr-x 1 root shell ... /system/bin/screenrecord
+   SELinux label: u:object_r:screen_record_exec:s0
+   getenforce: Enforcing
+
+2) 所有输出路径均失败，报错固定为 "Unable to open '<path>': Permission denied"：
+   /sdcard/m0feel-seg1.mp4
+   /sdcard/test-rec.mp4
+   /sdcard/DCIM/m0test.mp4
+   /sdcard/DCIM/Camera/m0.mp4
+   /storage/emulated/0/DCIM/Camera/m0.mp4
+   /mnt/sdcard/m0.mp4
+   /data/local/tmp/test-rec.mp4
+   /data/local/tmp/rec2.mp4 (相对路径)
+   /data/local/tmp/m0exist.mp4 (预先 touch 存在的文件，仍失败)
+   /dev/stdout (adb exec-out)
+   /proc/self/fd/1
+   - (adb exec-out screenrecord ... -)
+
+3) 旁证：
+   - shell 用户可 touch 上述 /sdcard /data/local/tmp 路径（OK），说明不是目录写权限问题，
+     而是 screenrecord 可执行文件域的策略限制。
+   - adb root: "adbd cannot run as root in production builds"
+   - cmd appops get/set com.android.shell RECORD_VIDEO: "Unknown operation string: RECORD_VIDEO"
+   - run-as com.szdq.shenzhenebike 下 screenrecord: "inaccessible or not found" (RC=127)
+   - /system/bin 下无 vendor 备用录屏器；vendor/bin 只有 qvrdatacapture 等。
+
+4) 采样速率实测（用于替代方案）：
+   - exec-out screencap -p 原生 3000x2120：约 0.92–1.00 s/帧（约 1.0–1.1 fps）
+   - 设备内循环 screencap 原生：5 帧 3390 ms（约 0.68 s/帧，约 1.5 fps）
+   - wm size 1280x720 时：约 0.41–0.53 s/帧（约 2–2.4 fps），但触控坐标失效，见 手感录屏记录.md
+   - wm size 854x480 时：约 0.35–0.43 s/帧，未采用。
+
+5) 最终方案：原生分辨率下 Python 线程逐个 adb exec-out screencap -p 采集 42 帧，
+   ffmpeg libx264 编码为 1280x720 / 1.4 fps / 30 s MP4。

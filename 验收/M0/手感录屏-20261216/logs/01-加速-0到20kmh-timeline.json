@@ -1,0 +1,55 @@
+{
+  "segment": "01-加速-0到20kmh",
+  "device": "ababef75",
+  "method": "native screencap frames -> H.264 MP4",
+  "nativeSize": "3000x2120",
+  "mp4Size": "1280x720",
+  "fps": 1.4,
+  "frameCount": 42,
+  "timezone": "UTC+8",
+  "events": [
+    {
+      "t": "11:05:33.955",
+      "event": "RESTART_DONE",
+      "extra": "native 3000x2120"
+    },
+    {
+      "t": "11:05:34.649",
+      "event": "CAPTURE_START",
+      "extra": "frames=42"
+    },
+    {
+      "t": "11:05:35.835",
+      "event": "screenshot",
+      "file": "n1-idle.png",
+      "bytes": 602382
+    },
+    {
+      "t": "11:05:36.547",
+      "event": "THROTTLE_DOWN",
+      "extra": "hold 6500ms"
+    },
+    {
+      "t": "11:05:43.388",
+      "event": "THROTTLE_UP",
+      "extra": ""
+    },
+    {
+      "t": "11:05:43.522",
+      "event": "screenshot",
+      "file": "n1-accel-24kmh.png",
+      "bytes": 582962
+    },
+    {
+      "t": "11:05:46.787",
+      "event": "screenshot",
+      "file": "n1-coast.png",
+      "bytes": 589925
+    },
+    {
+      "t": "11:06:05.674",
+      "event": "CAPTURE_END",
+      "extra": ""
+    }
+  ]
+}
