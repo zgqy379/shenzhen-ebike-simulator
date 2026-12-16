@@ -43,6 +43,15 @@ namespace SZDQ.Tests.Shared
             r.ExpectEq("WebIO/bundle Sample 条目数与文件版一致", bundleSample.Entries.Count, fileSample.Entries.Count);
             r.ExpectEq("WebIO/bundle Sample 错误数与文件版一致", bundleSample.Errors.Count, fileSample.Errors.Count);
 
+            // 构建包名漂移门禁：BuildScript 必须覆盖 WebGL/iOS，否则团结会把 expectedBundleIdentifier
+            // 写成模板占位符（2026-12-16 实测）。
+            string buildScript = File.ReadAllText(Path.Combine(gameDir, "Assets", "Editor", "BuildScript.cs"));
+            r.Expect("WebIO/BuildScript 设置 WebGL 包名", buildScript.Contains("ResolveGroup(\"WebGL\")"), "缺 WebGL 组");
+            r.Expect("WebIO/BuildScript 设置 iOS 包名", buildScript.Contains("ResolveGroup(\"iOS\")"), "缺 iOS 组");
+            string projectSettings = File.ReadAllText(Path.Combine(gameDir, "ProjectSettings", "ProjectSettings.asset"));
+            r.Expect("WebIO/ProjectSettings 无模板包名占位符", !projectSettings.Contains("com.SZDQ-Studio."),
+                "expectedBundleIdentifier 被写成模板占位符");
+
             // 存档 IO 后端可替换：用内存后端跑一遍写/读/备份/校验和。
             MemorySaveIO io = new MemorySaveIO();
             SaveSystem.SetIO(io);
