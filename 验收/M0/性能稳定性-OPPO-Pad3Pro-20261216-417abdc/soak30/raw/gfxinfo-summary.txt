@@ -1,0 +1,45 @@
+Applications Graphics Acceleration Info:
+Uptime: 138351705 Realtime: 370321458
+
+** Graphics info for pid 13525 [com.szdq.shenzhenebike] **
+GraphicBufferAllocator buffers:
+            Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
+0xb4000078a07c7200 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x10000b00 | cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1
+0xb4000078a07c7d00 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x10000b00 | cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1
+0xb4000079847d9080 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x     933 | VRI[UnityPlayerActivity]#0(BLAST Consumer)0
+0xb4000079847d9180 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x     933 | VRI[UnityPlayerActivity]#0(BLAST Consumer)0
+0xb40000798e7fd400 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x10000b00 | cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1
+0xb4000079a353b500 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x10000b00 | cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1
+0xb4000079a353b900 | 24910.00 KiB | 3000 (3008) x 2120 |      1 |        1 | 0x10000b00 | cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1
+Total allocated by GraphicBufferAllocator (estimate): 174370.00 KB
+Imported gralloc buffers:
++ name:cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1, id:29609, size:25108.00KiB, w/h:3000x2120, usage: 0x10000b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25710592
++ name:cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1, id:29607, size:25108.00KiB, w/h:3000x2120, usage: 0x10000b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25710592
++ name:cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1, id:29606, size:25108.00KiB, w/h:3000x2120, usage: 0x10000b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25710592
++ name:cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1, id:29610, size:25108.00KiB, w/h:3000x2120, usage: 0x10000b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25710592
++ name:VRI[UnityPlayerActivity]#0(BLAST Consumer)0, id:29595, size:25192.00KiB, w/h:3000x2120, usage: 0x933, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25796608
++ name:cb2d419 SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1, id:29608, size:25108.00KiB, w/h:3000x2120, usage: 0x10000b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25710592
++ name:VRI[UnityPlayerActivity]#0(BLAST Consumer)0, id:29594, size:25192.00KiB, w/h:3000x2120, usage: 0x933, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:3000x2120, stride:12032 bytes, size:25796608
+Total imported by gralloc: 175924.00KiB
+
+Profile data in ms:
+
+	com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity/android.view.ViewRootImpl@cd9f992 (visibility=0)
+View hierarchy:
+
+  com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity/android.view.ViewRootImpl@cd9f992
+  7 views, 9.90 kB of render nodes
+
+
+Total ViewRootImpl   : 1
+Total attached Views : 7
+Total RenderNode     : 9.90 kB (used) / 9.90 kB (capacity)
+
+

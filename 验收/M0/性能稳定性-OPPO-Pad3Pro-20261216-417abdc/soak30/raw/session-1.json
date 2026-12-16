@@ -1,0 +1,245 @@
+{
+  "index": 1,
+  "started_at": "2026-12-16T10:51:49",
+  "duration_s": 1800.0,
+  "first_frame": {
+    "layer": "SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity](BLAST)",
+    "am_start_w": {
+      "total_time_ms": 213,
+      "wait_time_ms": 217
+    }
+  },
+  "frames": {
+    "frames": 0,
+    "source": null,
+    "gfxinfo": {}
+  },
+  "_deltas": [],
+  "memory_samples": [
+    {
+      "t_s": 0.0,
+      "memory": {
+        "pss_kb": 214458,
+        "rss_kb": 382452,
+        "swap_kb": 10,
+        "java_kb": 13388,
+        "native_kb": 21868,
+        "code_kb": 44712,
+        "graphics_kb": 12336,
+        "stack_kb": 1684
+      },
+      "battery": {
+        "level": 95,
+        "temperature": 243,
+        "voltage": 5000000,
+        "status": 4,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 24.3,
+        "level_pct": 95.0
+      },
+      "thermal_c": []
+    },
+    {
+      "t_s": 300.3,
+      "memory": {
+        "pss_kb": 243005,
+        "rss_kb": 411668,
+        "swap_kb": 10,
+        "java_kb": 24456,
+        "native_kb": 34008,
+        "code_kb": 44972,
+        "graphics_kb": 14572,
+        "stack_kb": 1736
+      },
+      "battery": {
+        "level": 95,
+        "temperature": 244,
+        "voltage": 5000000,
+        "status": 4,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 24.4,
+        "level_pct": 95.0
+      },
+      "thermal_c": []
+    },
+    {
+      "t_s": 608.7,
+      "memory": {
+        "pss_kb": 244582,
+        "rss_kb": 413200,
+        "swap_kb": 10,
+        "java_kb": 13436,
+        "native_kb": 46548,
+        "code_kb": 44984,
+        "graphics_kb": 14576,
+        "stack_kb": 1740
+      },
+      "battery": {
+        "level": 95,
+        "temperature": 244,
+        "voltage": 5000000,
+        "status": 4,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 24.4,
+        "level_pct": 95.0
+      },
+      "thermal_c": []
+    },
+    {
+      "t_s": 917.0,
+      "memory": {
+        "pss_kb": 257383,
+        "rss_kb": 425964,
+        "swap_kb": 10,
+        "java_kb": 13436,
+        "native_kb": 59084,
+        "code_kb": 45004,
+        "graphics_kb": 14788,
+        "stack_kb": 1744
+      },
+      "battery": {
+        "level": 95,
+        "temperature": 245,
+        "voltage": 5000000,
+        "status": 4,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 24.5,
+        "level_pct": 95.0
+      },
+      "thermal_c": []
+    },
+    {
+      "t_s": 1217.0,
+      "memory": {
+        "pss_kb": 279940,
+        "rss_kb": 448536,
+        "swap_kb": 10,
+        "java_kb": 24380,
+        "native_kb": 70736,
+        "code_kb": 45004,
+        "graphics_kb": 14788,
+        "stack_kb": 1740
+      },
+      "battery": {
+        "level": 95,
+        "temperature": 244,
+        "voltage": 5000000,
+        "status": 4,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 24.4,
+        "level_pct": 95.0
+      },
+      "thermal_c": []
+    },
+    {
+      "t_s": 1521.7,
+      "memory": {
+        "pss_kb": 281177,
+        "rss_kb": 449788,
+        "swap_kb": 10,
+        "java_kb": 13424,
+        "native_kb": 82672,
+        "code_kb": 45004,
+        "graphics_kb": 15004,
+        "stack_kb": 1744
+      },
+      "battery": {
+        "level": 95,
+        "temperature": 245,
+        "voltage": 5000000,
+        "status": 4,
+        "health": 2,
+        "scale": 100,
+        "temp_c": 24.5,
+        "level_pct": 95.0
+      },
+      "thermal_c": []
+    }
+  ],
+  "battery": [
+    {
+      "t_s": 0.0,
+      "level": 95,
+      "temperature": 243,
+      "voltage": 5000000,
+      "status": 4,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 24.3,
+      "level_pct": 95.0
+    },
+    {
+      "t_s": 300.3,
+      "level": 95,
+      "temperature": 244,
+      "voltage": 5000000,
+      "status": 4,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 24.4,
+      "level_pct": 95.0
+    },
+    {
+      "t_s": 608.7,
+      "level": 95,
+      "temperature": 244,
+      "voltage": 5000000,
+      "status": 4,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 24.4,
+      "level_pct": 95.0
+    },
+    {
+      "t_s": 917.0,
+      "level": 95,
+      "temperature": 245,
+      "voltage": 5000000,
+      "status": 4,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 24.5,
+      "level_pct": 95.0
+    },
+    {
+      "t_s": 1217.0,
+      "level": 95,
+      "temperature": 244,
+      "voltage": 5000000,
+      "status": 4,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 24.4,
+      "level_pct": 95.0
+    },
+    {
+      "t_s": 1521.7,
+      "level": 95,
+      "temperature": 245,
+      "voltage": 5000000,
+      "status": 4,
+      "health": 2,
+      "scale": 100,
+      "temp_c": 24.5,
+      "level_pct": 95.0
+    }
+  ],
+  "thermal": [],
+  "events": {
+    "crashes": [],
+    "anrs": [],
+    "hangs": [
+      "整个采样窗口（1800.0s）没有采到任何帧：疑似卡死或应用未启动"
+    ],
+    "clipping": [],
+    "pid_alive": true
+  },
+  "unity_stats": {
+    "batches": 0
+  }
+}
