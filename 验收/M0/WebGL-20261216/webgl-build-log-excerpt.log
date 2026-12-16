@@ -1,0 +1,8 @@
+# WebGL 构建日志摘录（2026-12-16，Tuanjie 2022.3.62t20 / BuildScript.BuildWebGL）
+# 完整日志：E:\sz-ebike-build\webgl-b128951-20261216-165423.log（本地工作区，未入库）
+
+[BUILD] WebGL 设置：stripEngineCode=false compression=Brotli(0) decompressionFallback=true linker=Wasm；枚举值 Gzip=1 Disabled=2
+[BUILD] Player 设置：SZDQ Studio / 深圳电鸡模拟器 / com.szdq.shenzhenebike
+[BUILD] WebGL 开始：target=WebGL scenes=Assets/Scenes/M0Demo.unity, Assets/Scenes/M1_Segment.unity out=Build\WebGL
+[BUILD] WebGL 结束：result=Succeeded sizeMB=6.90 time=00:09:42.6261764 errors=0 warnings=24
+Exiting batchmode successfully now!
