@@ -27,7 +27,7 @@ using UnityEngine;
 ///
 /// 命令行：
 ///   -m0-event-off        关断本闭环探针；
-///   -m0-event-autochoice 开发用：呈现后 1 秒自动选第一个分支（默认关闭）。
+///   -m0-event-autochoice 开发用：呈现后 1 秒自动选第一个分支（默认关闭）；自动跑测见 M0LoopAutoDriver。
 /// </summary>
 public sealed class M0EventRideBridge : MonoBehaviour
 {
@@ -72,6 +72,17 @@ public sealed class M0EventRideBridge : MonoBehaviour
 
     /// <summary>结算卡是否可见（测试/证据用）。</summary>
     public bool SummaryVisible { get { return _overlay != null && _overlay.SummaryVisible; } }
+
+    /// <summary>是否有等待玩家选择的事件横幅（自动化跑测截图时机用）。</summary>
+    public bool ChoiceActive
+    {
+        get
+        {
+            return _events != null && _events.Director != null
+                && _events.Director.Active != null
+                && _events.Director.Active.Phase == EventPhase.AwaitingChoice;
+        }
+    }
 
     /// <summary>当前轮次序号（从 1 起；「再来一次」后 +1）。</summary>
     public int RunIndex { get { return _runIndex; } }
