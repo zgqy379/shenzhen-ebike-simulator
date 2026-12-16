@@ -19,6 +19,15 @@ ebur128 响度链路）：
     f_w  啸叫主频 = 6 × f_e，随速度线性连续变化
     负载只改音色与响度，不改音高，所以主频与速度一一对应。
 
+2026-12-16 听感返工（第 2 轮，对照轮毂电机 NVH 论文 + 真实 CC0 录音频谱）：
+    - 谐波按实测轮毂电机电磁阶次族重排：只保留 1/2/4/6/12/18 次稀疏阶次，去掉
+      1/3/4/5/7 连续堆叠造成的 127 Hz 锯齿嗡鸣；6 次仍为可跟踪的啸叫主峰，但不再
+      压过其它成分；
+    - 新增电机底噪（带通噪声随负载/速度门起伏）与幅值微抖，让啸叫有"毛边"不再像纯音；
+    - 胎噪改为 80–400 Hz 低频路噪打底（速度指数 1.3），风噪收窄到 180–1100 Hz；
+    - 负载幅值基础由 0.12 降到 0.05：滑行时电机几乎只剩底噪，加速时才有"嗡嗡"声；
+    - 主增益 0.70 → 0.62，整体响度仍靠 M1 混音参考配平到 −16 LUFS。
+
 用法
     python motor_synth.py [--out 目录]
 
@@ -80,6 +89,15 @@ TIRE_AMP = P['胎噪']['权重']
 TIRE_SPEED_EXP = P['胎噪']['速度指数']
 TIRE_LP = P['胎噪']['低通递推系数']
 TIRE_HP = P['胎噪']['高通递推系数']
+WIND_AMP = P['风噪']['权重']
+WIND_SPEED_EXP = P['风噪']['速度指数']
+WIND_LP = P['风噪']['低通递推系数']
+WIND_HP = P['风噪']['高通递推系数']
+MOTOR_NOISE_AMP = P['电机底噪']['权重']
+MOTOR_NOISE_LP = P['电机底噪']['低通递推系数']
+MOTOR_NOISE_HP = P['电机底噪']['高通递推系数']
+WOB_FEEDBACK = P['幅值微抖']['递推系数']
+WOB_STEP = P['幅值微抖']['随机步长']
 
 # (阶次, 基础权重, 负载权重, 相位偏移, 是否带 am 调幅)——顺序即浮点累加顺序，勿随意调整。
 HARMONICS = [
@@ -152,7 +170,14 @@ def synthesize(profile, duration, seed=NOISE_SEED):
     lp1 = 0.0        # 胎噪两级低通
     lp2 = 0.0
     hp = 0.0         # 胎噪高通
+    wlp1 = 0.0       # 风噪两级低通
+    wlp2 = 0.0
+    whp = 0.0        # 风噪高通
+    nlp1 = 0.0       # 电机底噪两级低通
+    nlp2 = 0.0
+    nhp = 0.0        # 电机底噪高通
     jit = 0.0        # 音高微抖（慢随机游走，约 ±0.4%）
+    wob = 0.0        # 幅值微抖（慢随机游走，约 ±2%）
     for b in range(0, n, BLOCK):
         va, la = profile(b / SR)
         vb, lb = profile(min(b + BLOCK, n) / SR)
@@ -164,6 +189,7 @@ def synthesize(profile, duration, seed=NOISE_SEED):
         for k in range(m):
             g = smooth01(v / GATE_KMH)                # 1 km/h 以下淡出：静止时电机无声
             jit = jit * JIT_FEEDBACK + JIT_STEP * (rng.random() - 0.5)
+            wob = wob * WOB_FEEDBACK + WOB_STEP * (rng.random() - 0.5)
             phi_e += TWO_PI * K_E * v * (1.0 + jit) / SR
             if phi_e >= PHASE_WRAP:
                 phi_e -= PHASE_WRAP
@@ -177,7 +203,7 @@ def synthesize(profile, duration, seed=NOISE_SEED):
                 else:
                     term = (w_base + w_load * load) * math.sin(order * phi_e + phase_off)
                 motor_sum += term
-            motor = amp * motor_sum
+            motor = amp * (1.0 + wob) * motor_sum
             phi_g += TWO_PI * K_G * v / SR
             if phi_g >= TWO_PI:
                 phi_g -= TWO_PI
@@ -189,7 +215,17 @@ def synthesize(profile, duration, seed=NOISE_SEED):
             lp2 += TIRE_LP * (lp1 - lp2)
             hp += TIRE_HP * (lp2 - hp)
             tire = TIRE_AMP * (v / V_MAX) ** TIRE_SPEED_EXP * (lp2 - hp)   # 胎噪，随速度增长
-            out[b + k] = MASTER_GAIN * (motor + gear + tire)
+            ww = rng.random() * 2.0 - 1.0
+            wlp1 += WIND_LP * (ww - wlp1)
+            wlp2 += WIND_LP * (wlp1 - wlp2)
+            whp += WIND_HP * (wlp2 - whp)
+            wind = WIND_AMP * (v / V_MAX) ** WIND_SPEED_EXP * (wlp2 - whp)  # 风噪（宽带嘶声），随速度平方增长
+            wm = rng.random() * 2.0 - 1.0
+            nlp1 += MOTOR_NOISE_LP * (wm - nlp1)
+            nlp2 += MOTOR_NOISE_LP * (nlp1 - nlp2)
+            nhp += MOTOR_NOISE_HP * (nlp2 - nhp)
+            motor_noise = MOTOR_NOISE_AMP * amp * (nlp2 - nhp)  # 电机底噪：贴着负载的带通"毛边"
+            out[b + k] = MASTER_GAIN * (motor + motor_noise + gear + tire + wind)
             v += dv
             load += dl
     fade = FADE                                    # 首尾淡入淡出，避免文件边界爆音

@@ -6,11 +6,14 @@ using UnityEngine;
 ///
 /// 核心口径（与 音频/电机声/analysis.json 的实测结论一致）：
 ///   1. 啸叫主频 = 30.5047 Hz × 车速(km/h)，即 f_w = 6 × f_e，f_e = 极对数 × 轮速。
-///      实测拟合斜率 30.504 Hz/(km/h)、皮尔逊 r = 0.999995，所以音高只跟速度走，与负载无关。
-///   2. 负载只改音色与响度，不改音高：负载越高，12 次与 18 次谐波权重上升、响度上升。
-///      离线对照：15 km/h 下负载 0.2/0.9/0.5 的 RMS 约 −23.65/−13.21/−17.96 dBFS，
-///      频谱质心约 469.5/597.0/517.4 Hz。
+///      拟合斜率、皮尔逊 r 见 analysis.json（阈值 r ≥ 0.9）；音高只跟速度走，与负载无关。
+///   2. 负载只改音色与响度，不改音高：负载越高，高次谐波（12/18 次）权重上升、响度上升。
 ///   3. 逐采样合成，不是循环录音。相位连续累加，速度突变也不会爆音。
+///
+/// 2026-12-16 听感返工（第 2 轮，对应 motor_params.json 同日改动）：
+///   - 谐波按轮毂电机实测电磁阶次族（2/6/12/18 次为主）稀疏重排，去掉 1/3/4/5/7 连续堆叠；
+///   - 新增电机底噪（跟随负载的带通"毛边"）与幅值微抖；胎噪改成 80–400 Hz 低频路噪打底；
+///   - 听感目标：低频路噪/风噪打底 + 加速"嗡嗡" + 轻啸叫，而不是 763 Hz 纯音蜂鸣器。
 ///
 /// 实现方式：OnAudioFilterRead 在音频线程逐帧写缓冲，主线程每帧只更新目标速度与负载，
 /// 音频线程在 32 帧块内做线性插值（与离线脚本的块内线性斜坡完全一致，便于频谱对标）。
@@ -35,9 +38,53 @@ public class MotorSound : MonoBehaviour
     /// <summary>需求 5.3 硬门槛：任何情况下不超过 25 km/h。</summary>
     public const float MaxSpeedKmh = 25f;
     /// <summary>离线脚本的主增益，用于保持引擎内与离线样例同一响度量级。</summary>
-    public const double MasterGain = 0.55;
+    public const double MasterGain = 0.52;
     /// <summary>离线脚本的随机种子，保证噪声序列与 wav 样例同源。</summary>
     public const int NoiseSeed = 20261213;
+
+    // ---- 负载映射（motor_params.json「负载映射」） ----
+    public const double AmpBase = 0.10;
+    public const double AmpLoad = 0.90;
+    public const double AmBase = 0.0;      // 2026-12-16 返工：调幅关掉（原 0.1 / 0.18）
+    public const double AmLoad = 0.0;
+
+    // ---- 齿轮啮合（「齿轮啮合」；返工后权重 0，轮毂电机直驱无减速齿噪声） ----
+    public const double GearAmp = 0.0;
+    public const double GearDecay = 0.985;
+
+    // ---- 胎噪 / 风噪 / 电机底噪（「胎噪」「风噪」「电机底噪」） ----
+    public const double TireAmp = 3.4;
+    public const double TireSpeedExp = 1.3;
+    public const double TireLp = 0.05;
+    public const double TireHp = 0.004;
+    public const double WindAmp = 0.80;
+    public const double WindSpeedExp = 2.0;
+    public const double WindLp = 0.20;
+    public const double WindHp = 0.03;
+    public const double MotorNoiseAmp = 0.90;
+    public const double MotorNoiseLp = 0.20;
+    public const double MotorNoiseHp = 0.03;
+    public const double WobFeedback = 0.998;
+    public const double WobStep = 0.0015;
+
+    /// <summary>谐波表（阶次、基础权重、负载权重、相位偏移、是否带调幅），与 motor_params.json「谐波」逐项一致。</summary>
+    private struct Harmonic
+    {
+        public readonly double Order, Weight, LoadWeight, Phase;
+        public readonly bool UseAm;
+        public Harmonic(double order, double weight, double loadWeight, double phase, bool useAm)
+        { Order = order; Weight = weight; LoadWeight = loadWeight; Phase = phase; UseAm = useAm; }
+    }
+
+    private static readonly Harmonic[] Harmonics =
+    {
+        new Harmonic(1,  0.03, 0.03, 0.0, false),
+        new Harmonic(2,  0.10, 0.12, 0.4, false),
+        new Harmonic(4,  0.03, 0.06, 2.0, false),
+        new Harmonic(6,  0.36, 0.06, 0.0, false),
+        new Harmonic(12, 0.03, 0.05, 0.7, false),
+        new Harmonic(18, 0.01, 0.02, 1.9, false),
+    };
 
     private const double TwoPi = 6.283185307179586;
     /// <summary>1、2、4、6、12、18 次谐波的公共周期：2π × 36，相位回绕用，避免长跑精度漂移。</summary>
@@ -88,13 +135,24 @@ public class MotorSound : MonoBehaviour
     private double _lp1;
     private double _lp2;
     private double _hp;
+    private double _wlp1;
+    private double _wlp2;
+    private double _whp;
+    private double _nlp1;
+    private double _nlp2;
+    private double _nhp;
     private double _jit;
+    private double _wob;
 
     private System.Random _rng;
 
-    // 胎噪滤波器系数：离线脚本按 44.1 kHz 定的 0.11 / 0.017，设备采样率不同时要折算，否则截止频率会偏。
-    private double _lpCoef = 0.11;
-    private double _hpCoef = 0.017;
+    // 胎噪/风噪滤波器系数：离线脚本按 44.1 kHz 定的递推系数，设备采样率不同时要折算，否则截止频率会偏。
+    private double _lpCoef = TireLp;
+    private double _hpCoef = TireHp;
+    private double _windLpCoef = WindLp;
+    private double _windHpCoef = WindHp;
+    private double _motorNoiseLpCoef = MotorNoiseLp;
+    private double _motorNoiseHpCoef = MotorNoiseHp;
 
     // ---------------- 只读诊断（验收 2.6 的相关系数检查、HUD 显示都从这里取） ----------------
 
@@ -185,8 +243,12 @@ public class MotorSound : MonoBehaviour
         if (_sampleRate == 44100) return;
         // 一阶低通按"同一截止频率"折算：1−(1−a)^(44100/SR)。
         double ratio = 44100.0 / _sampleRate;
-        _lpCoef = 1.0 - Math.Pow(1.0 - 0.11, ratio);
-        _hpCoef = 1.0 - Math.Pow(1.0 - 0.017, ratio);
+        _lpCoef = 1.0 - Math.Pow(1.0 - TireLp, ratio);
+        _hpCoef = 1.0 - Math.Pow(1.0 - TireHp, ratio);
+        _windLpCoef = 1.0 - Math.Pow(1.0 - WindLp, ratio);
+        _windHpCoef = 1.0 - Math.Pow(1.0 - WindHp, ratio);
+        _motorNoiseLpCoef = 1.0 - Math.Pow(1.0 - MotorNoiseLp, ratio);
+        _motorNoiseHpCoef = 1.0 - Math.Pow(1.0 - MotorNoiseHp, ratio);
     }
 
     // OnAudioFilterRead 在音频线程执行，不能碰任何 UnityEngine API（Mathf 除外的手写常量这里一律用 double 常量）。
@@ -221,23 +283,28 @@ public class MotorSound : MonoBehaviour
 
             // 音高微抖：慢随机游走，约 ±0.4%，离线脚本用同一递推式与同一随机源。
             _jit = _jit * 0.9995 + 4.4e-5 * (_rng.NextDouble() - 0.5);
+            // 幅值微抖：与离线脚本同顺序消耗随机数（紧跟音高微抖之后）。
+            _wob = _wob * WobFeedback + WobStep * (_rng.NextDouble() - 0.5);
 
             _phiE += TwoPi * kE * v * (1.0 + _jit) / sr;
             if (_phiE >= PhaseWrap) _phiE -= PhaseWrap;
 
-            double amp = g * (0.12 + 0.88 * load);
-            // 负载越高，2 次谐波处的幅度调制越强，听感更"闷中带噪"。
-            double am = 1.0 - (0.10 + 0.18 * load) * (0.5 + 0.5 * Math.Sin(2.0 * _phiE));
+            double amp = g * (AmpBase + AmpLoad * load);
+            // 负载越高，2 次谐波处的幅度调制越强；2026-12-16 返工后系数为 0（保留公式位）。
+            double am = 1.0 - (AmBase + AmLoad * load) * (0.5 + 0.5 * Math.Sin(2.0 * _phiE));
 
-            double motor = amp * (
-                0.55 * am * Math.Sin(6.0 * _phiE)                                  // 啸叫主频 6f_e
-                + (0.10 + 0.25 * load) * Math.Sin(12.0 * _phiE + 0.7)              // 负载 → 音色亮度
-                + (0.03 + 0.10 * load) * Math.Sin(18.0 * _phiE + 1.9)              // 负载 → 更高次亮度
-                + 0.10 * Math.Sin(_phiE)                                           // 电气基频
-                + 0.12 * Math.Sin(2.0 * _phiE + 0.4)                               // 低次谐波
-                + 0.10 * Math.Sin(4.0 * _phiE + 1.1));
+            double motorSum = 0.0;
+            for (int h = 0; h < Harmonics.Length; h++)
+            {
+                double order = Harmonics[h].Order;
+                if (Harmonics[h].UseAm)
+                    motorSum += Harmonics[h].Weight * am * Math.Sin(order * _phiE + Harmonics[h].Phase);
+                else
+                    motorSum += (Harmonics[h].Weight + Harmonics[h].LoadWeight * load) * Math.Sin(order * _phiE + Harmonics[h].Phase);
+            }
+            double motor = amp * (1.0 + _wob) * motorSum;
 
-            // 齿轮啮合：每转一圈给一个脉冲包络，产生细碎的机械感。
+            // 齿轮啮合：每转一圈给一个脉冲包络（返工后权重 0，随机数照常消耗以与离线脚本同源）。
             _phiG += TwoPi * kG * v / sr;
             if (_phiG >= TwoPi)
             {
@@ -245,17 +312,31 @@ public class MotorSound : MonoBehaviour
                 _tick = 1.0;
             }
 
-            _tick *= 0.985;
-            double gear = 0.07 * g * _tick * (_rng.NextDouble() * 2.0 - 1.0);
+            _tick *= GearDecay;
+            double gear = GearAmp * g * _tick * (_rng.NextDouble() * 2.0 - 1.0);
 
-            // 胎噪：两级低通差出带通噪声，随速度按 ^1.6 增长。
+            // 胎噪：两级低通差出带通噪声，随速度按 ^1.5 增长。
             double w = _rng.NextDouble() * 2.0 - 1.0;
             _lp1 += _lpCoef * (w - _lp1);
             _lp2 += _lpCoef * (_lp1 - _lp2);
             _hp += _hpCoef * (_lp2 - _hp);
-            double tire = 0.35 * Math.Pow(Math.Max(0.0, v) / MaxSpeedKmh, 1.6) * (_lp2 - _hp);
+            double tire = TireAmp * Math.Pow(Math.Max(0.0, v) / MaxSpeedKmh, TireSpeedExp) * (_lp2 - _hp);
 
-            double s = MasterGain * (motor + gear + tire) * gain;
+            // 风噪：更宽的带通噪声，随速度平方增长（25 km/h 下是一层"嘶——"的轻风噪）。
+            double ww = _rng.NextDouble() * 2.0 - 1.0;
+            _wlp1 += _windLpCoef * (ww - _wlp1);
+            _wlp2 += _windLpCoef * (_wlp1 - _wlp2);
+            _whp += _windHpCoef * (_wlp2 - _whp);
+            double wind = WindAmp * Math.Pow(Math.Max(0.0, v) / MaxSpeedKmh, WindSpeedExp) * (_wlp2 - _whp);
+
+            // 电机底噪：贴着负载的带通"毛边"，随机数顺序与离线脚本一致（wind 之后）。
+            double wm = _rng.NextDouble() * 2.0 - 1.0;
+            _nlp1 += _motorNoiseLpCoef * (wm - _nlp1);
+            _nlp2 += _motorNoiseLpCoef * (_nlp1 - _nlp2);
+            _nhp += _motorNoiseHpCoef * (_nlp2 - _nhp);
+            double motorNoise = MotorNoiseAmp * amp * (_nlp2 - _nhp);
+
+            double s = MasterGain * (motor + motorNoise + gear + tire + wind) * gain;
             if (s > 1.0) s = 1.0;
             else if (s < -1.0) s = -1.0;
             float sample = (float)s;

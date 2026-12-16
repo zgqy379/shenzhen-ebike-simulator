@@ -70,6 +70,26 @@ def main():
     check('motor_synth: 速度上限', ms.V_MAX == p['速度上限kmh'])
     check('motor_synth: 分块样本数', ms.BLOCK == p['分块样本数'])
     check('motor_synth: 速度门', ms.GATE_KMH == p['速度门']['阈值kmh'])
+    check('motor_synth: 幅值基础/负载权重',
+          ms.AMP_BASE == p['负载映射']['幅值基础'] and ms.AMP_LOAD == p['负载映射']['幅值负载权重'])
+    check('motor_synth: 调幅基础/负载权重',
+          ms.AM_BASE == p['负载映射']['调幅基础'] and ms.AM_LOAD == p['负载映射']['调幅负载权重'])
+    check('motor_synth: 音高微抖',
+          ms.JIT_FEEDBACK == p['音高微抖']['递推系数'] and ms.JIT_STEP == p['音高微抖']['随机步长'])
+    check('motor_synth: 齿轮啮合',
+          ms.GEAR_AMP == p['齿轮啮合']['权重'] and ms.GEAR_DECAY == p['齿轮啮合']['包络衰减'])
+    check('motor_synth: 胎噪',
+          ms.TIRE_AMP == p['胎噪']['权重'] and ms.TIRE_SPEED_EXP == p['胎噪']['速度指数']
+          and ms.TIRE_LP == p['胎噪']['低通递推系数'] and ms.TIRE_HP == p['胎噪']['高通递推系数'])
+    check('motor_synth: 风噪（2026-12-16 新增）',
+          ms.WIND_AMP == p['风噪']['权重'] and ms.WIND_SPEED_EXP == p['风噪']['速度指数']
+          and ms.WIND_LP == p['风噪']['低通递推系数'] and ms.WIND_HP == p['风噪']['高通递推系数'])
+    check('motor_synth: 电机底噪（2026-12-16 第 2 轮新增）',
+          ms.MOTOR_NOISE_AMP == p['电机底噪']['权重']
+          and ms.MOTOR_NOISE_LP == p['电机底噪']['低通递推系数']
+          and ms.MOTOR_NOISE_HP == p['电机底噪']['高通递推系数'])
+    check('motor_synth: 幅值微抖（2026-12-16 第 2 轮新增）',
+          ms.WOB_FEEDBACK == p['幅值微抖']['递推系数'] and ms.WOB_STEP == p['幅值微抖']['随机步长'])
     check('motor_synth: K_E', close(ms.K_E, k_e, 1e-12), '%.12f vs %.12f' % (ms.K_E, k_e))
     check('motor_synth: K_W', close(ms.K_W, k_w, 1e-12), '%.12f vs %.12f' % (ms.K_W, k_w))
     check('motor_synth: K_G', close(ms.K_G, k_g, 1e-12), '%.12f vs %.12f' % (ms.K_G, k_g))
@@ -128,6 +148,53 @@ def main():
           'float32(K_E)=%.7f vs %.7f' % (f32(csd['极对数'] / (3.6 * f32(math.pi) * csd['轮径'])), f32(k_e)))
     check('MotorSound.cs: 分块=32', re.search(r'const\s+int\s+block\s*=\s*32\s*;', cs) is not None)
     check('MotorSound.cs: 采样率 44100 字面量存在', '44100' in cs)
+
+    # ---- 2026-12-16 听感返工新增校验：负载映射 / 齿轮 / 胎噪 / 风噪 / 谐波表 ----
+    csd2 = {
+        '幅值基础': cs_num(r'AmpBase\s*=\s*([0-9.]+)'),
+        '幅值负载权重': cs_num(r'AmpLoad\s*=\s*([0-9.]+)'),
+        '调幅基础': cs_num(r'AmBase\s*=\s*([0-9.]+)'),
+        '调幅负载权重': cs_num(r'AmLoad\s*=\s*([0-9.]+)'),
+        '齿轮权重': cs_num(r'GearAmp\s*=\s*([0-9.]+)'),
+        '齿轮包络衰减': cs_num(r'GearDecay\s*=\s*([0-9.]+)'),
+        '胎噪权重': cs_num(r'TireAmp\s*=\s*([0-9.]+)'),
+        '胎噪速度指数': cs_num(r'TireSpeedExp\s*=\s*([0-9.]+)'),
+        '胎噪低通': cs_num(r'TireLp\s*=\s*([0-9.]+)'),
+        '胎噪高通': cs_num(r'TireHp\s*=\s*([0-9.]+)'),
+        '风噪权重': cs_num(r'WindAmp\s*=\s*([0-9.]+)'),
+        '风噪速度指数': cs_num(r'WindSpeedExp\s*=\s*([0-9.]+)'),
+        '风噪低通': cs_num(r'WindLp\s*=\s*([0-9.]+)'),
+        '风噪高通': cs_num(r'WindHp\s*=\s*([0-9.]+)'),
+        '电机底噪权重': cs_num(r'MotorNoiseAmp\s*=\s*([0-9.]+)'),
+        '电机底噪低通': cs_num(r'MotorNoiseLp\s*=\s*([0-9.]+)'),
+        '电机底噪高通': cs_num(r'MotorNoiseHp\s*=\s*([0-9.]+)'),
+        '幅值微抖递推': cs_num(r'WobFeedback\s*=\s*([0-9.]+)'),
+        '幅值微抖步长': cs_num(r'WobStep\s*=\s*([0-9.]+)'),
+    }
+    want2 = {
+        '幅值基础': p['负载映射']['幅值基础'], '幅值负载权重': p['负载映射']['幅值负载权重'],
+        '调幅基础': p['负载映射']['调幅基础'], '调幅负载权重': p['负载映射']['调幅负载权重'],
+        '齿轮权重': p['齿轮啮合']['权重'], '齿轮包络衰减': p['齿轮啮合']['包络衰减'],
+        '胎噪权重': p['胎噪']['权重'], '胎噪速度指数': p['胎噪']['速度指数'],
+        '胎噪低通': p['胎噪']['低通递推系数'], '胎噪高通': p['胎噪']['高通递推系数'],
+        '风噪权重': p['风噪']['权重'], '风噪速度指数': p['风噪']['速度指数'],
+        '风噪低通': p['风噪']['低通递推系数'], '风噪高通': p['风噪']['高通递推系数'],
+        '电机底噪权重': p['电机底噪']['权重'], '电机底噪低通': p['电机底噪']['低通递推系数'],
+        '电机底噪高通': p['电机底噪']['高通递推系数'],
+        '幅值微抖递推': p['幅值微抖']['递推系数'], '幅值微抖步长': p['幅值微抖']['随机步长'],
+    }
+    for k, want in want2.items():
+        check('MotorSound.cs: ' + k, csd2[k] is not None and close(csd2[k], want),
+              '%r vs %r' % (csd2[k], want))
+    cs_harm = re.findall(
+        r'new Harmonic\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*(true|false)\s*\)', cs)
+    want_harm = [(float(h['阶次']), float(h['权重']), float(h.get('负载权重', 0.0)),
+                  float(h['相位']), bool(h.get('带调幅'))) for h in p['谐波']]
+    got_harm = [(float(a), float(b), float(c), float(d), e == 'true') for a, b, c, d, e in cs_harm]
+    harm_cs_ok = len(got_harm) == len(want_harm) and all(
+        g[0] == w[0] and close(g[1], w[1]) and close(g[2], w[2]) and close(g[3], w[3]) and g[4] == w[4]
+        for g, w in zip(got_harm, want_harm))
+    check('MotorSound.cs: 谐波表', harm_cs_ok, '%d 项' % len(got_harm))
 
     n_fail = sum(1 for r in results if r['结果'] == 'FAIL')
     summary = {'时间': __import__('datetime').datetime.now().isoformat(timespec='seconds'),
