@@ -1,0 +1,71 @@
+{
+  "segment": "02-刹车-20到0kmh",
+  "device": "ababef75",
+  "method": "native screencap frames -> H.264 MP4",
+  "nativeSize": "3000x2120",
+  "mp4Size": "1280x720",
+  "fps": 1.4,
+  "frameCount": 42,
+  "timezone": "UTC+8",
+  "events": [
+    {
+      "t": "11:06:33.215",
+      "event": "RESTART_DONE",
+      "extra": "native 3000x2120"
+    },
+    {
+      "t": "11:06:33.937",
+      "event": "CAPTURE_START",
+      "extra": "frames=42"
+    },
+    {
+      "t": "11:06:35.095",
+      "event": "screenshot",
+      "file": "n2-idle.png",
+      "bytes": 598458
+    },
+    {
+      "t": "11:06:35.838",
+      "event": "THROTTLE_DOWN",
+      "extra": "hold 6000ms"
+    },
+    {
+      "t": "11:06:42.202",
+      "event": "THROTTLE_UP",
+      "extra": ""
+    },
+    {
+      "t": "11:06:42.362",
+      "event": "screenshot",
+      "file": "n2-accel.png",
+      "bytes": 583782
+    },
+    {
+      "t": "11:06:43.117",
+      "event": "BRAKE_DOWN",
+      "extra": "hold 4500ms"
+    },
+    {
+      "t": "11:06:48.012",
+      "event": "BRAKE_UP",
+      "extra": ""
+    },
+    {
+      "t": "11:06:48.151",
+      "event": "screenshot",
+      "file": "n2-braked.png",
+      "bytes": 590213
+    },
+    {
+      "t": "11:06:50.861",
+      "event": "screenshot",
+      "file": "n2-stopped.png",
+      "bytes": 597324
+    },
+    {
+      "t": "11:07:06.032",
+      "event": "CAPTURE_END",
+      "extra": ""
+    }
+  ]
+}

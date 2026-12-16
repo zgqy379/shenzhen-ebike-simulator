@@ -1,0 +1,69 @@
+{
+  "targetPid": 105488,
+  "windowTitle": "深圳电鸡模拟器",
+  "responding": true,
+  "steps": [
+    "W 油门按住 1200ms",
+    "A 左转按住 900ms",
+    "鼠标右键按住并横向拖动 340px",
+    "F1 隐藏 HUD",
+    "F1 恢复 HUD"
+  ],
+  "captures": [
+    {
+      "step": 1,
+      "shot": "01-idle.png",
+      "note": "进入场景后的初始 HUD（基线）",
+      "size": "868x517",
+      "bytes": 72553,
+      "at": "15:34:15.457",
+      "process": true
+    },
+    {
+      "step": 2,
+      "shot": "02-throttle.png",
+      "note": "W 加速后 HUD 速度应高于基线",
+      "size": "868x517",
+      "bytes": 71227,
+      "at": "15:34:16.848",
+      "process": true
+    },
+    {
+      "step": 3,
+      "shot": "03-steer.png",
+      "note": "A 转向后 HUD 倾角/里程应变化",
+      "size": "868x517",
+      "bytes": 44836,
+      "at": "15:34:18.115",
+      "process": true
+    },
+    {
+      "step": 4,
+      "shot": "04-look.png",
+      "note": "右键环视后视角应不同",
+      "size": "868x517",
+      "bytes": 54728,
+      "at": "15:34:18.901",
+      "process": true
+    },
+    {
+      "step": 5,
+      "shot": "05-hud-hidden.png",
+      "note": "F1 后 HUD 应消失",
+      "size": "868x517",
+      "bytes": 43154,
+      "at": "15:34:20.162",
+      "process": true
+    },
+    {
+      "step": 6,
+      "shot": "06-hud-restored.png",
+      "note": "F1 后 HUD 应恢复",
+      "size": "868x517",
+      "bytes": 41059,
+      "at": "15:34:21.427",
+      "process": true
+    }
+  ],
+  "finishedAt": "2026-12-16 15:34:21"
+}

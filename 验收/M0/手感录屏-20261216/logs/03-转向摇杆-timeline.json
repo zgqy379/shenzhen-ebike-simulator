@@ -1,0 +1,61 @@
+{
+  "segment": "03-转向摇杆",
+  "device": "ababef75",
+  "method": "native screencap frames -> H.264 MP4",
+  "nativeSize": "3000x2120",
+  "mp4Size": "1280x720",
+  "fps": 1.4,
+  "frameCount": 42,
+  "timezone": "UTC+8",
+  "events": [
+    {
+      "t": "11:07:34.531",
+      "event": "RESTART_DONE",
+      "extra": "native 3000x2120"
+    },
+    {
+      "t": "11:07:35.281",
+      "event": "CAPTURE_START",
+      "extra": "frames=42"
+    },
+    {
+      "t": "11:07:42.594",
+      "event": "screenshot",
+      "file": "n3-accel.png",
+      "bytes": 575393
+    },
+    {
+      "t": "11:07:43.296",
+      "event": "STEER_SINGLE",
+      "extra": "left-half drag 600,1100 -> 850,1100"
+    },
+    {
+      "t": "11:07:45.669",
+      "event": "screenshot",
+      "file": "n3-after-single-steer.png",
+      "bytes": 596446
+    },
+    {
+      "t": "11:07:46.378",
+      "event": "MULTITOUCH_TRY",
+      "extra": "independent DOWNs; likely not a real gesture"
+    },
+    {
+      "t": "11:07:47.058",
+      "event": "screenshot",
+      "file": "n3-multitouch.png",
+      "bytes": 587030
+    },
+    {
+      "t": "11:07:50.041",
+      "event": "screenshot",
+      "file": "n3-final.png",
+      "bytes": 351308
+    },
+    {
+      "t": "11:08:05.508",
+      "event": "CAPTURE_END",
+      "extra": ""
+    }
+  ]
+}
