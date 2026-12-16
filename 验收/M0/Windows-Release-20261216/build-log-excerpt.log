@@ -1,0 +1,12 @@
+# 摘自 win-m0loop-target-2050.log（本机路径已脱敏）
+# BuildReport: errors=100 warnings=1063；error CS 行数=0；Shader error 行数=50；CS warning 行数=12
+[BUILD] Player 设置：SZDQ Studio / 深圳电鸡模拟器 / com.szdq.shenzhenebike
+[BUILD] Windows 开始：target=StandaloneWindows64 scenes=Assets/Scenes/M0Demo.unity, Assets/Scenes/M1_Segment.unity out=Build\Windows\ShenzhenEbikeSim.exe
+Build Report
+[BUILD] Windows 结束：result=Succeeded sizeMB=104.56 time=00:01:13.7847426 errors=100 warnings=1063
+
+# Shader error 样本（全部为 TuanjieGI 内置 compute 找不到 HDRP include）：
+Shader error in 'GetShaderjefiliafpfjabmdmd_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 6
+Shader error in 'GetCompositeSpecularTexturesShaderhnkeggekjbeaegkgb_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 2
+Shader error in 'TemporalDenoiseShaderdejamjbokmcagehkf_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 6
+Shader error in 'GetFilter1To1Shaderomkhbdhjfgbbakeoa_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11

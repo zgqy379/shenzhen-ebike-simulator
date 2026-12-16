@@ -66,6 +66,12 @@ public static class BuildScript
         PlayerSettings.bundleVersion = "0.1.0";
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         var groups = new System.Collections.Generic.List<BuildTargetGroup> { BuildTargetGroup.Android, BuildTargetGroup.Standalone };
+        // 这四个平台都要显式设置包名：缺哪个，构建后 ProjectSettings.expectedBundleIdentifier
+        // 就会被团结写成模板占位符 com.SZDQ-Studio.-----（2026-12-16 WebGL/iOS 构建实测）。
+        var web = ResolveGroup("WebGL");
+        if (web != BuildTargetGroup.Unknown) groups.Add(web);
+        var ios = ResolveGroup("iOS");
+        if (ios != BuildTargetGroup.Unknown) groups.Add(ios);
         var oh = ResolveGroup("OpenHarmony");
         if (oh != BuildTargetGroup.Unknown) groups.Add(oh);
         foreach (var g in groups)
