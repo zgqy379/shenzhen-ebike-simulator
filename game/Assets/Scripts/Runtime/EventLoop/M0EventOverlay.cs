@@ -201,6 +201,7 @@ public sealed class M0EventOverlay : MonoBehaviour
 
         Debug.Log("[M0Loop] 事件界面已呈现 " + def.Id + "，选择按钮 " + ChoiceButtonCount
             + "，微应对 " + def.MicroResponses.Count);
+        M0Sfx.PlayEvent(def.Id);
     }
 
     private void HidePanel()

@@ -16,3 +16,10 @@
 - 汇总：就绪耗时中位数 **4.03 s**（范围 3.93–4.16 s）；35 s 时 WorkingSet 中位数 **326.5 MB**（322.9–333.2），Private 中位数 **441.9 MB**（440.7–444.0）；5/5 轮存活、`[M1-PERF]` 稳态均 119.8 fps（显示目标 120 Hz 档口径）、drawCalls 161–169、三角形 26,722–28,530；无崩溃/未响应。
 - 结论：Windows 最终包冷启稳定在约 4 s 级、短时运行内存波动 <10 MB、稳态帧率稳定达到 119.8 fps；相比此前 25 s 冒烟（稳态 119.8 fps / dc 144–207 / tri 24,911–37,651）多了一组可复现冷启/内存基线。
 - 边界：本轮每轮仅运行 35 s 主动游戏后强制结束，**不能替代 30 min soak 或内存泄漏定性**；`PeakWorkingSet64` 与 35 s 时 WorkingSet 相同是因为只在该时刻 `Refresh()` 读取后立即结束，未持续采样；Windows 下 119.8 fps 为 1280×720 性能档口径，不代表 4K/高画质或低端 GPU。
+
+## 附：10 分钟连续运行 soak（同日，同包）
+
+- 原始数据：`win-soak-10min.json`。同一最终包以 `-m0-event-autodrive -m0-event-autochoice -m0-event-autorestart`（不自动退出）连续运行 600.4 s，每 30 s 采样一次 WorkingSet / Private / 线程数 / 句柄数。
+- 结果：全过程存活、`Player.log` 中 `Exception` 0 行；自动驱动完成 2 轮闭环（`completedRounds=2`，`-m0-event-autorestart` 只自动重开一次，第 2 轮结算后停在结算卡，未继续循环是自动驱动脚本边界，不是崩溃）。
+- 内存趋势：30 s 时 WorkingSet 328.6 MB / Private 438.3 MB；60 s 335.5 / 443.9 MB（启动与首轮加载余量）；**90 s 起趋于平稳：WorkingSet 332.0–332.4 MB、Private 440.3–440.4 MB，到 600 s 仍为 332.4 / 440.4 MB，无持续增长**；线程数 96–98，句柄数 2506–2513，稳定无泄漏迹象。
+- 边界：仅 10 分钟 Windows 桌面短时 soak，不能替代 Android 30 min soak / Native Heap 定性；停在第 2 轮结算卡后的 8 分钟是静态界面待机，不等价于持续骑行负载。

@@ -1861,10 +1861,10 @@
       "commercialUse": true,
       "attributionRequired": false,
       "originalFilePath": "tools/audio/synth_m1_audio.py",
-      "enginePath": "game/Assets/Audio/M1五层/04_事件/ev_megaphone_announce_1p6s.wav",
-      "packageStatus": "暂不进包",
-      "notPackagedReason": "未导入引擎；事件音只有质感没有内容（喊话器内容属语音层，待 W9 拍板 TTS 方案），且未在引擎侧复验",
-      "notes": "需求 10.1 事件层的「喊话器」独立素材（从 R01 拆出）；时长 1.6s；44100 Hz/16-bit/1 声道；实测 LUFS-I -16.7（目标 -16.0）；可循环 False；一次性短音，首尾淡入淡出；测量证据 音频/M1五层/测量/ebur128_ev_megaphone_announce_1p6s.txt"
+      "enginePath": "game/Assets/Resources/Audio/Events/ev_megaphone_announce_1p6s.wav",
+      "packageStatus": "可进包",
+      "notPackagedReason": "",
+      "notes": "需求 10.1 事件层的「喊话器」独立素材（从 R01 拆出）；时长 1.6s；44100 Hz/16-bit/1 声道；实测 LUFS-I -16.7（目标 -16.0）；可循环 False；一次性短音，首尾淡入淡出；测量证据 音频/M1五层/测量/ebur128_ev_megaphone_announce_1p6s.txt；2026-12-17 接入 M0 R01 事件音（Resources 运行时加载），按 M 可全局静音。"
     },
     {
       "id": "aud_m1_ev_misidentified_2p2s",
@@ -1918,10 +1918,10 @@
       "commercialUse": true,
       "attributionRequired": false,
       "originalFilePath": "tools/audio/synth_m1_audio.py",
-      "enginePath": "game/Assets/Audio/M1五层/04_事件/ev_r01_drone_megaphone_2p6s.wav",
-      "packageStatus": "暂不进包",
-      "notPackagedReason": "未导入引擎；事件音只有质感没有内容（喊话器内容属语音层，待 W9 拍板 TTS 方案），且未在引擎侧复验",
-      "notes": "事件 R01 无人机空中喊话（只留旋翼与飞行感；喊话质感见 ev_megaphone_announce_1p6s）；时长 2.6s；44100 Hz/16-bit/1 声道；实测 LUFS-I -16.5（目标 -16.0）；可循环 False；一次性短音，首尾淡入淡出；测量证据 音频/M1五层/测量/ebur128_ev_r01_drone_megaphone_2p6s.txt"
+      "enginePath": "game/Assets/Resources/Audio/Events/ev_r01_drone_megaphone_2p6s.wav",
+      "packageStatus": "可进包",
+      "notPackagedReason": "",
+      "notes": "事件 R01 无人机空中喊话（只留旋翼与飞行感；喊话质感见 ev_megaphone_announce_1p6s）；时长 2.6s；44100 Hz/16-bit/1 声道；实测 LUFS-I -16.5（目标 -16.0）；可循环 False；一次性短音，首尾淡入淡出；测量证据 音频/M1五层/测量/ebur128_ev_r01_drone_megaphone_2p6s.txt；2026-12-17 接入 M0 R01 事件音（Resources 运行时加载），按 M 可全局静音。"
     },
     {
       "id": "aud_m1_ev_r02_police_stop_2p6s",
