@@ -184,9 +184,10 @@ public static class M0SceneBuilder
         BuildRoadSurface(staticRoot, mRoad, mSidewalk, log);
         BuildMarkings(staticRoot, mMarkingWhite, mMarkingYellow, log);
         BuildGuardrail(staticRoot, mMetal, log);
-        BuildRoadBounds(staticRoot, mMetal, mMarkingYellow, log);
+        // 2026-12-17：旧黄色路缘边界墙（BuildRoadBounds）被新建筑底商/人行道取代，移除避免挡住店面 0.7m。
         BuildLamps(staticRoot, mPole, mLampHead, log);
-        BuildBuildings(staticRoot, mBuildingA, mBuildingB, mBuildingC, rng, log);
+        // 高细节城市世界（2026-12-17）：程序化建筑立面/底商店招/街道家具/路面细节/天际线，全部按材质合并。
+        M0ArtWorldBuilder.BuildWorld(staticRoot, 20261217);
 
         // ---- 4. 反射探针（湿地面反射的来源；M0 明确不用实时点光） ----
         BuildReflectionProbes(staticRoot, log);
@@ -576,10 +577,12 @@ public static class M0SceneBuilder
         col.center = new Vector3(0f, 0.85f, 0f);
         col.direction = 1;
 
-        Transform visual = CreateScooterVisual(player.transform, "PlayerVisual", body, dark, riderMat, headLightMat, true, 1f);
+        Transform visual = CreateDetailedScooterVisual(player.transform, "PlayerVisual", 0, true, 1f);
 
         rider = player.AddComponent<RiderController>();
         rider.visualRoot = visual;
+        M0ScooterAnimator playerAnim = visual.GetComponent<M0ScooterAnimator>();
+        if (playerAnim != null) playerAnim.Bind(rider);
         rider.maxSpeedKmh = 25f;
         rider.zeroTo20Seconds = 4.5f;
         rider.brakeDistance20DryM = 3.2f;
@@ -629,6 +632,69 @@ public static class M0SceneBuilder
     /// 电鸡视觉体：车身、踏板、立管、车把、前后轮、前灯，可选骑手。
     /// 尺寸按 1.85m 车长、0.40m 轮径搭（与电机声用的 WHEEL_DIAMETER_M 一致，方便后面接轮速）。
     /// </summary>
+    private static readonly string[] PaintVariants = { "M0Art_Paint_Blue", "M0Art_Paint_Red", "M0Art_Paint_Graphite", "M0Art_Paint_White", "M0Art_Paint_Teal" };
+    private static readonly string[] ShirtVariants = { "M0Art_Cloth_White", "M0Art_Cloth_LightBlue", "M0Art_Cloth_Navy", "M0Art_Cloth_Gray", "M0Art_Cloth_Black" };
+    private static readonly string[] HelmetVariants = { "M0Art_Helmet_LightGray", "M0Art_Helmet_White", "M0Art_Helmet_Black", "M0Art_Helmet_Black" };
+
+    /// <summary>
+    /// 实例化高细节电鸡 prefab（Assets/Models/EbikeDetail/EB_电鸡精细.prefab），按变体替换车漆/上衣/头盔材质。
+    /// 主角：石墨灰车漆 + 白衬衫 + 浅灰头盔；AI：轮换车漆/衣着，每 4 辆一辆黄衣外卖骑手+外卖箱。
+    /// </summary>
+    private static Transform CreateDetailedScooterVisual(Transform parent, string name, int variant, bool isPlayer, float scale)
+    {
+        const string prefabPath = "Assets/Models/EbikeDetail/EB_电鸡精细.prefab";
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        if (prefab == null)
+        {
+            throw new InvalidOperationException("缺少高细节电鸡 prefab：" + prefabPath + "，请先运行 EbikeDetailPipeline.Build");
+        }
+        GameObject go = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
+        if (go == null) throw new InvalidOperationException("实例化高细节电鸡 prefab 失败：" + prefabPath);
+        go.name = name;
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = Vector3.zero;
+        go.transform.localRotation = Quaternion.identity;
+        go.transform.localScale = Vector3.one * scale;
+
+        bool delivery = !isPlayer && variant % 4 == 0;
+        string paintKey = isPlayer ? "M0Art_Paint_Graphite" : PaintVariants[variant % PaintVariants.Length];
+        string shirtKey = isPlayer ? "M0Art_Cloth_White" : (delivery ? "M0Art_Cloth_Yellow" : ShirtVariants[variant % ShirtVariants.Length]);
+        string helmetKey = isPlayer ? "M0Art_Helmet_LightGray" : (delivery ? "M0Art_Helmet_Yellow" : HelmetVariants[variant % HelmetVariants.Length]);
+        Material paint = M0ArtWorldBuilder.Mat(paintKey);
+        Material shirt = M0ArtWorldBuilder.Mat(shirtKey);
+        Material helmet = M0ArtWorldBuilder.Mat(helmetKey);
+        Material pants = M0ArtWorldBuilder.Mat("M0Art_Pants_Dark");
+        if (paint == null || shirt == null || helmet == null || pants == null)
+        {
+            throw new InvalidOperationException("M0Art 变体材质缺失（先运行 M0ArtWorldBuilder 材质初始化）");
+        }
+        Renderer[] rends = go.GetComponentsInChildren<Renderer>(true);
+        int overridden = 0;
+        for (int i = 0; i < rends.Length; i++)
+        {
+            Renderer r = rends[i];
+            if (r.sharedMaterial == null) continue;
+            string mn = r.sharedMaterial.name;
+            Material target = null;
+            if (mn == "EBDetail_Body") target = paint;
+            else if (mn == "EBDetail_Shirt") target = shirt;
+            else if (mn == "EBDetail_Helmet") target = helmet;
+            else if (mn == "EBDetail_Pants") target = pants;
+            if (target != null)
+            {
+                r.sharedMaterial = target;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+                overridden++;
+            }
+        }
+        Transform box = M0ScooterAnimator.FindDeep(go.transform, "Delivery_Box");
+        if (box != null) box.gameObject.SetActive(delivery);
+        Debug.Log("[M0Art] 电鸡实例 " + name + "：变体=" + (isPlayer ? "主角" : (delivery ? "外卖骑手#" + variant : "通勤#" + variant))
+                  + "，车漆=" + paint.name + "，上衣=" + shirt.name + "，头盔=" + helmet.name
+                  + "，材质替换=" + overridden + "，渲染器=" + rends.Length);
+        return go.transform;
+    }
+
     private static Transform CreateScooterVisual(Transform parent, string name, Material body, Material dark, Material riderMat,
         Material headLightMat, bool withRider, float scale)
     {
@@ -740,9 +806,10 @@ public static class M0SceneBuilder
             cruiser.recycleZ = RoadLengthM - 2f;
             cruiser.pool = pool;
 
-            // 车身配色：主角蓝，AI 用红/灰/蓝三色轮换，避免一队同色像克隆。
-            Material bodyMat = i % 3 == 0 ? aiA : (i % 3 == 1 ? aiB : body);
-            CreateScooterVisual(aiGo.transform, "Visual", bodyMat, dark, riderMat, headLightMat, true, 0.95f);
+            // 高细节电鸡 + 骑手：主角高级石墨灰，AI 按变体轮换车漆/衣着/头盔，每 4 辆安排 1 辆外卖骑手（黄衣黄盔+外卖箱）。
+            Transform aiVisual = CreateDetailedScooterVisual(aiGo.transform, "Visual", i, false, 0.96f);
+            M0ScooterAnimator aiAnim = aiVisual.GetComponent<M0ScooterAnimator>();
+            if (aiAnim != null) aiAnim.Bind(null, cruiser);
 
             pool.Register(cruiser, active);
         }

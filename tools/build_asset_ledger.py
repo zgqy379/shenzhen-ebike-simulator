@@ -241,20 +241,86 @@ for name in sorted(os.listdir(os.path.join(ROOT, obj_dir.replace('/', os.sep))))
               % (part_info.get('material', ''), part_info.get('triangles', ''),
                  ebike_manifest['origin'], ebike_manifest['forward'], ebike_manifest['units']))
 
+# ---------------------------------------------------------------- 精细主角电鸡与骑手（分件 OBJ + prefab）
+detail_manifest = load('game/Assets/Models/EbikeDetail/manifest.json')
+detail_obj_dir = 'game/Assets/Models/EbikeDetail'
+for name in sorted(os.listdir(os.path.join(ROOT, detail_obj_dir.replace('/', os.sep)))):
+    if not name.lower().endswith('.obj'):
+        continue
+    rel_path = '%s/%s' % (detail_obj_dir, name)
+    meta = file_meta(rel_path)
+    part = os.path.splitext(name)[0]
+    part_info = detail_manifest['parts'].get(part, {})
+    add(id='ebikedetail_obj_%s' % part.lower(),
+        name='精细电鸡/骑手分件 %s' % part,
+        category='vehicle_model',
+        sourcePath=rel_path,
+        sha256=meta['sha256'],
+        bytes=meta['bytes'],
+        source=detail_manifest['source'],
+        sourceTool=detail_manifest['generator'],
+        generatedAt='2026-12-17',
+        license=detail_manifest['license'],
+        commercialUse=True,
+        attributionRequired=False,
+        originalFilePath=detail_manifest['generator'],
+        enginePath=rel_path,
+        packageStatus='可进包',
+        notPackagedReason='',
+        notes='材质 %s；三角面 %s；原点 %s、朝向 %s、单位 %s；整装见 vehicle_protagonist_ebike_detail'
+              % (part_info.get('material', ''), part_info.get('triangles', ''),
+                 detail_manifest['origin'], detail_manifest['forward'], detail_manifest['units']))
+detail_prefab_rel = detail_obj_dir + '/EB_电鸡精细.prefab'
+detail_prefab_meta = file_meta(detail_prefab_rel)
+add(id='vehicle_protagonist_ebike_detail',
+    name='主角电鸡精细版（含骑手）prefab',
+    category='vehicle_model',
+    sourcePath=detail_prefab_rel,
+    sha256=detail_prefab_meta['sha256'],
+    bytes=detail_prefab_meta['bytes'],
+    source=detail_manifest['source'],
+    sourceTool='game/Assets/Editor/EbikeDetailPipeline.cs（由 generate_art_assets.py 产出的 OBJ 装配）',
+    generatedAt='2026-12-17',
+    license=detail_manifest['license'],
+    commercialUse=True,
+    attributionRequired=False,
+    originalFilePath=detail_manifest['generator'],
+    enginePath=detail_prefab_rel,
+    packageStatus='可进包',
+    notPackagedReason='',
+    notes='精细电鸡含骑手装配 prefab（%d 个分件、总三角面 %s）；分件逐件见 ebikedetail_obj_* 条目'
+          % (len(detail_manifest['parts']), detail_manifest.get('total_triangles', '')))
+
 # ---------------------------------------------------------------- 引擎侧材质与网格
 engine_groups = [
     ('game/Assets/Materials/Ebike', 'eng_mat_ebike_', 'engine_material',
      '团结引擎内的主角电鸡材质（自制 URP/Lit，无第三方贴图）',
      'game/Assets/Models/Ebike/manifest.json',
      '自制材质参数见 game/Assets/Models/Ebike/manifest.json；随主角电鸡一同进包'),
+    ('game/Assets/Materials/EbikeDetail', 'eng_mat_ebikedetail_', 'engine_material',
+     '团结引擎内的精细主角电鸡/骑手材质（自制 URP/Lit，无第三方贴图）',
+     'game/Tools/Art/generate_art_assets.py',
+     '精细电鸡 prefab 材质，随 M0 包分发'),
     ('game/Assets/Materials/M0', 'eng_mat_m0_', 'engine_material',
      '团结引擎 M0 场景生成器产出的场景材质（自制，无第三方贴图）',
      'game/Assets/Editor/M0SceneBuilder.cs',
      'M0 Demo 场景材质，随 M0 包分发'),
+    ('game/Assets/Materials/M0Art', 'eng_mat_m0art_', 'engine_material',
+     '团结引擎 M0 美术升级场景材质（自制程序化贴图/URP 材质，无第三方素材）',
+     'game/Assets/Editor/M0ArtWorldBuilder.cs',
+     'M0 3D 世界美术升级材质，随 M0 包分发'),
+    ('game/Assets/Materials/CC0', 'eng_mat_cc0_', 'engine_material',
+     '团结引擎 CC0 素材库派生材质（Poly Haven CC0，自制 URP 材质包装）',
+     'game/Assets/Editor/M0LookDevSetup.cs',
+     'M0 场景材质，随 M0 包分发'),
     ('game/Assets/Meshes/M0', 'eng_mesh_m0_', 'engine_mesh',
      '团结引擎 M0 场景生成器产出的程序化网格（自制）',
      'game/Assets/Editor/M0SceneBuilder.cs',
      'M0 Demo 场景网格，随 M0 包分发'),
+    ('game/Assets/Meshes/M0Art', 'eng_mesh_m0art_', 'engine_mesh',
+     '团结引擎 M0 美术升级合并网格（自制程序化几何，无第三方模型）',
+     'game/Assets/Editor/M0ArtWorldBuilder.cs',
+     'M0 3D 世界合并网格，随 M0 包分发'),
 ]
 for rel_dir, id_prefix, category, source, source_tool, notes in engine_groups:
     base = os.path.join(ROOT, rel_dir.replace('/', os.sep))
