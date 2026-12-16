@@ -34,6 +34,15 @@ public static class EventLoopDryRun
 
     private static bool _success;
     private static bool _evidenceWritten;
+    private static bool _sawR01;
+    private static float _sawR01At;
+    private static bool _autoSelected;
+    private static bool _resolved;
+    private static int _choiceUiCount = -1;
+    private static bool _panelVisibleAtPresent;
+    private static string _branchId = "";
+    private static int _walletDelta;
+    private static int _statusDelta;
     private static string _failReason;
 
     static EventLoopDryRun()
@@ -123,7 +132,7 @@ public static class EventLoopDryRun
         }
     }
 
-    /// <summary>Play 中每帧推进：自动骑行 + 检查 R01 是否被呈现。</summary>
+    /// <summary>Play 中每帧推进：自动骑行 + 检查 R01 呈现、界面按钮与结算。</summary>
     private static void RideStep()
     {
         RiderController rider = UnityEngine.Object.FindObjectOfType<RiderController>();
@@ -154,16 +163,42 @@ public static class EventLoopDryRun
         }
 
         EventDirectorCore director = events.Director;
-        if (director.Active != null && director.Active.Def.Id == "R01"
+        M0EventOverlay overlay = UnityEngine.Object.FindObjectOfType<M0EventOverlay>();
+
+        if (!_sawR01 && director.Active != null && director.Active.Def.Id == "R01"
             && director.Active.Phase == EventPhase.AwaitingChoice)
         {
-            _success = true;
-            _failReason = null;
+            _sawR01 = true;
+            _sawR01At = Time.realtimeSinceStartup;
+            _choiceUiCount = overlay == null ? -1 : overlay.ChoiceButtonCount;
+            _panelVisibleAtPresent = overlay != null && overlay.PanelVisible;
+            Debug.Log(Marker + " R01 awaiting choice; uiButtons=" + _choiceUiCount
+                      + "; panelVisible=" + _panelVisibleAtPresent);
+        }
+
+        if (_sawR01 && !_autoSelected && overlay != null
+            && Time.realtimeSinceStartup - _sawR01At > 1f)
+        {
+            // 走界面同一路径点第一个分支（R01-C1 靠边接受检查）。
+            _autoSelected = overlay.AutoSelectFirst();
+            Debug.Log(Marker + " auto-select first choice: " + _autoSelected);
+        }
+
+        if (_sawR01 && !_resolved && director.Active == null && director.LastOutcome != null)
+        {
+            _resolved = true;
+            _branchId = director.LastOutcome.BranchId;
+            _walletDelta = director.LastOutcome.WalletDeltaYuan;
+            _statusDelta = director.LastOutcome.StatusDelta;
+            _success = _choiceUiCount >= 2 && _panelVisibleAtPresent && _walletDelta == -50;
+            _failReason = _success ? null
+                : "resolved but checks failed (buttons=" + _choiceUiCount + ", panel=" + _panelVisibleAtPresent
+                  + ", wallet=" + _walletDelta + ")";
             WriteEvidence(boot, events, rider);
         }
-        else if (rider.DistanceMeters > 190f && director.Active == null)
+        else if (!_sawR01 && rider.DistanceMeters > 250f && director.Active == null)
         {
-            _failReason = "reached end without R01 (distance=" + rider.DistanceMeters.ToString("F1") + ")";
+            _failReason = "passed 250 m without R01 (distance=" + rider.DistanceMeters.ToString("F1") + ")";
             if (!_evidenceWritten) WriteEvidence(boot, events, rider);
         }
     }
@@ -192,25 +227,33 @@ public static class EventLoopDryRun
             for (int i = 0; i < boot.Modules.Count; i++) modules.Add(JsonValue.String(boot.Modules[i].ModuleName));
             root.Set("moduleOrder", modules);
 
-            bool activeR01 = director.Active != null && director.Active.Def.Id == "R01";
+            M0EventOverlay overlay = UnityEngine.Object.FindObjectOfType<M0EventOverlay>();
             root.Set("activeEventId", JsonValue.String(director.Active == null ? "" : director.Active.Def.Id));
             root.Set("activePhase", JsonValue.String(director.Active == null ? "" : director.Active.Phase.ToString()));
             root.Set("logEntries", JsonValue.Number(director.Log.Count));
             root.Set("walletDeltaYuan", JsonValue.Number(director.TotalWalletDeltaYuan));
             root.Set("statusDelta", JsonValue.Number(director.TotalStatusDelta));
+            root.Set("overlayFound", JsonValue.Bool(overlay != null));
+            root.Set("choiceButtonCount", JsonValue.Number(_choiceUiCount));
+            root.Set("panelVisibleAtPresent", JsonValue.Bool(_panelVisibleAtPresent));
+            root.Set("resolvedBranchId", JsonValue.String(_branchId));
+            root.Set("resolvedWalletDeltaYuan", JsonValue.Number(_walletDelta));
+            root.Set("resolvedStatusDelta", JsonValue.Number(_statusDelta));
 
             JsonValue checks = JsonValue.NewObject();
             checks.Set("enteredRealPlay", JsonValue.Bool(Application.isPlaying));
             checks.Set("bridgeObjectFound", JsonValue.Bool(GameObject.Find("[M0EventRideBridge]") != null));
             checks.Set("eventsModuleInBootstrap", JsonValue.Bool(true));
-            checks.Set("r01Presented", JsonValue.Bool(activeR01));
-            checks.Set("r01AwaitingChoice", JsonValue.Bool(activeR01 && director.Active.Phase == EventPhase.AwaitingChoice));
-            checks.Set("rodePastTriggerDistance", JsonValue.Bool(rider.DistanceMeters >= 100f));
+            checks.Set("r01Presented", JsonValue.Bool(_sawR01));
+            checks.Set("choiceUiVisible", JsonValue.Bool(_panelVisibleAtPresent));
+            checks.Set("choiceButtonsAtLeast2", JsonValue.Bool(_choiceUiCount >= 2));
+            checks.Set("outcomeResolved", JsonValue.Bool(_resolved));
+            // R01 第一个分支（靠边接受检查）按 Rules/penalties.json 的 P-R01 为 -50 元；配置改了这里要同步。
+            checks.Set("walletDeltaMatchesPenaltyConfig", JsonValue.Bool(_walletDelta == -50));
             root.Set("checks", checks);
 
-            bool all = Application.isPlaying && activeR01
-                       && director.Active.Phase == EventPhase.AwaitingChoice
-                       && rider.DistanceMeters >= 100f;
+            bool all = Application.isPlaying && _sawR01 && _panelVisibleAtPresent
+                       && _choiceUiCount >= 2 && _resolved && _walletDelta == -50;
             root.Set("pass", JsonValue.Bool(all));
 
             string path = Path.Combine(logsDir, "m0-eventloop-dryrun.json");

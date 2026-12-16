@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using SZDQ.Events;
 using SZDQ.Game;
 using UnityEngine;
@@ -30,6 +31,7 @@ public sealed class M0EventRideBridge : MonoBehaviour
     private RiderController _rider;
     private GameBootstrap _boot;
     private EventDirectorModule _events;
+    private M0EventOverlay _overlay;
     private bool _violationArmed;
     private float _violationSeconds;
     private bool _presented;
@@ -86,6 +88,12 @@ public sealed class M0EventRideBridge : MonoBehaviour
 
         _events.Director.Presented += OnPresented;
         _events.Director.Resolved += OnResolved;
+
+        List<string> cueErrors;
+        EventCueResolver resolver = EventCueResolver.Build(_boot.Config, out cueErrors);
+        for (int i = 0; i < cueErrors.Count; i++) Debug.LogWarning("[M0Loop] 呈现配置：" + cueErrors[i]);
+        _overlay = M0EventOverlay.Create(_events, resolver);
+
         Debug.Log("[M0Loop] 事件闭环就绪：" + (created ? "新建" : "复用") + " GameBootstrap，骑手 "
             + _rider.name + "，定点 " + TriggerDistanceM.ToString("F0") + " m");
     }
@@ -140,12 +148,9 @@ public sealed class M0EventRideBridge : MonoBehaviour
             && _events.Director.Active.Phase == EventPhase.AwaitingChoice
             && Time.time - _presentedAt > 1f)
         {
-            EventDefinition def = _events.Director.Active.Def;
-            if (def.Choices.Count > 0)
+            if (_overlay != null && _overlay.AutoSelectFirst())
             {
-                string id = def.Choices[0].Id;
-                Debug.Log("[M0Loop] 开发自动选择 " + id);
-                _events.OfferChoice(id);
+                Debug.Log("[M0Loop] 开发自动选择第一个分支（与界面按钮同一路径）");
             }
         }
     }
