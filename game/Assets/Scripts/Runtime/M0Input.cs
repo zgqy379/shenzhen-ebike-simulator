@@ -156,4 +156,18 @@ public static class M0Input
 #endif
         }
     }
+
+    /// <summary>全局静音开关（M）：语音/事件音/电机声一起静音，需求 10.4 可关闭。</summary>
+    public static bool MuteTogglePressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.mKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.M);
+#endif
+        }
+    }
 }
