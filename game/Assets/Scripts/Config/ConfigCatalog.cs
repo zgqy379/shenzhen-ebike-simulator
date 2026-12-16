@@ -151,7 +151,7 @@ namespace SZDQ.Config
             if (!_entryIndex.ContainsKey(key)) _entryIndex[key] = entry;
         }
 
-        internal void AddError(string message)
+        public void AddError(string message)
         {
             _errors.Add(message);
         }
@@ -270,6 +270,51 @@ namespace SZDQ.Config
         /// 可选的子目录。传 <c>"Sample"</c> 时加载 <c>configRoot/Sample/&lt;类别&gt;/</c>，
         /// 用于加载样例配置集；不传则直接加载 <c>configRoot/&lt;类别&gt;/</c>。
         /// </param>
+        /// <summary>
+        /// 从「相对配置根的路径 → JSON 文本」字典加载，供 WebGL 的 Resources bundle 使用。
+        /// 路径形如 <c>Events/t01.json</c> 或 <c>Sample/Events/t01.json</c>；与目录版同名同规则。
+        /// </summary>
+        public static ConfigCatalog LoadFromTexts(IDictionary<string, string> texts, string subFolder = null)
+        {
+            ConfigCatalog catalog = new ConfigCatalog();
+            string prefix = string.IsNullOrEmpty(subFolder) ? string.Empty : subFolder.Replace('\\', '/').Trim('/') + "/";
+
+            for (int i = 0; i < CategoryNames.Length; i++)
+            {
+                ConfigCategory category = ParseCategory(CategoryNames[i]);
+                string categoryPrefix = prefix + CategoryNames[i] + "/";
+                List<string> keys = new List<string>();
+                if (texts != null)
+                {
+                    foreach (KeyValuePair<string, string> kv in texts)
+                    {
+                        string key = kv.Key == null ? string.Empty : kv.Key.Replace('\\', '/');
+                        if (key.StartsWith(categoryPrefix, StringComparison.Ordinal) &&
+                            key.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                        {
+                            keys.Add(key);
+                        }
+                    }
+                }
+
+                if (keys.Count == 0)
+                {
+                    catalog.AddError(category + "：缺少配置目录 " + categoryPrefix);
+                    continue;
+                }
+
+                keys.Sort(StringComparer.Ordinal);
+                for (int k = 0; k < keys.Count; k++)
+                {
+                    string fileName = CategoryNames[i] + "/" + Path.GetFileName(keys[k]);
+                    LoadDocumentText(catalog, category, fileName, texts[keys[k]]);
+                }
+            }
+
+            ResolveLinks(catalog);
+            return catalog;
+        }
+
         public static ConfigCatalog Load(string configRoot, string subFolder = null)
         {
             ConfigCatalog catalog = new ConfigCatalog();
@@ -310,6 +355,16 @@ namespace SZDQ.Config
             catch (Exception e)
             {
                 catalog.AddError(fileName + "：读取失败（" + e.Message + "），已跳过");
+                return;
+            }
+            LoadDocumentText(catalog, category, fileName, text);
+        }
+
+        private static void LoadDocumentText(ConfigCatalog catalog, ConfigCategory category, string fileName, string text)
+        {
+            if (text == null)
+            {
+                catalog.AddError(fileName + "：读取失败（bundle 中缺少文本），已跳过");
                 return;
             }
 
