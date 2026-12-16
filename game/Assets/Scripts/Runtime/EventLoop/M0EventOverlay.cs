@@ -388,12 +388,13 @@ public sealed class M0EventOverlay : MonoBehaviour
 
         _summaryBody = CreateText(cardRect, "SummaryBody", 17f, TextAnchor.UpperLeft);
         _summaryBody.color = new Color(0.92f, 0.94f, 0.96f, 1f);
-        _summaryBody.lineSpacing = 1.3f;
+        _summaryBody.lineSpacing = 1.15f;
         _summaryBody.horizontalOverflow = HorizontalWrapMode.Wrap;
         _summaryBody.verticalOverflow = VerticalWrapMode.Overflow;
         LayoutElement bodyLayout = _summaryBody.gameObject.AddComponent<LayoutElement>();
-        bodyLayout.minHeight = 230f * _dp;
-        bodyLayout.preferredHeight = 230f * _dp;
+        // 随包 Noto Sans SC 的行高比系统雅黑大，230dp 会让第 8 行「见闻录」被按钮压住；留到 264dp。
+        bodyLayout.minHeight = 264f * _dp;
+        bodyLayout.preferredHeight = 264f * _dp;
 
         RectTransform labelRect;
         GameObject restart = CreateButton(cardRect, "RestartButton", "再来一次（R）", 56f, 17f, delegate
@@ -501,12 +502,8 @@ public sealed class M0EventOverlay : MonoBehaviour
 
     private static Font GetFont()
     {
-        // 事件文案是中文：优先系统 CJK 字体，取不到再退回引擎内置字体。
-        Font font = Font.CreateDynamicFontFromOSFont(
-            new[] { "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Droid Sans Fallback", "PingFang SC", "Arial" }, 16);
-        if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (font == null) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        return font;
+        // 事件文案是中文：统一取随包 CJK 字体（WebGL 无系统字体回退，缺字会变空白）。
+        return RuntimeFont.Get();
     }
 
     private static Color BannerColor(BannerLevel level)
