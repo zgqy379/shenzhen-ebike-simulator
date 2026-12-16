@@ -1,0 +1,4 @@
+# 大体积二进制与全量设备日志只保留本地，不进 Git
+*.apk
+soak30-run2/raw/logcat-stream-*.txt
+soak30-run3/raw/logcat-stream-*.txt
