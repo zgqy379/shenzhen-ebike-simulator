@@ -1,0 +1,18 @@
+body { padding: 0; margin: 0; overflow: hidden; background: #111 }
+#tuanjie-container { position: absolute }
+/* SZDQ 自定义模板：桌面容器按 16:10 等比适配视口（默认模板固定 960px，窄屏会横向溢出裁掉画布左缘） */
+#tuanjie-container.tuanjie-desktop { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(96vw, calc((100vh - 56px) * 1.6), 1280px) }
+#tuanjie-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10 }
+#tuanjie-container.tuanjie-mobile { position: fixed; width: 100%; height: 100% }
+#tuanjie-canvas { background: {{{ BACKGROUND_COLOR }}} }
+.tuanjie-mobile #tuanjie-canvas { width: 100%; height: 100% }
+#tuanjie-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none }
+#tuanjie-logo { width: 154px; height: 130px; background: url('tuanjie-logo-{{{ SPLASH_SCREEN_STYLE.toLowerCase() }}}.png') no-repeat center }
+#tuanjie-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; margin-left: 6.5px; background: url('progress-bar-empty-{{{ SPLASH_SCREEN_STYLE.toLowerCase() }}}.png') no-repeat center }
+#tuanjie-progress-bar-full { width: 0%; height: 18px; margin-top: 10px; background: url('progress-bar-full-{{{ SPLASH_SCREEN_STYLE.toLowerCase() }}}.png') no-repeat center }
+#tuanjie-footer { position: relative }
+.tuanjie-mobile #tuanjie-footer { display: none }
+#tuanjie-webgl-logo { float:left; width: 204px; height: 38px; background: url('webgl-logo.png') no-repeat center }
+#tuanjie-build-title { float: right; margin-right: 10px; line-height: 38px; font-family: arial; font-size: 18px }
+#tuanjie-fullscreen-button { cursor:pointer; float: right; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center }
+#tuanjie-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: white; padding: 10px; display: none }

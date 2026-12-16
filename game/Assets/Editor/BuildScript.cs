@@ -302,7 +302,10 @@ public static class BuildScript
         PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
         PlayerSettings.stripEngineCode = false;
-        Debug.Log($"[BUILD] WebGL 设置：stripEngineCode=false compression=Brotli({(int)WebGLCompressionFormat.Brotli}) " +
+        // 自定义模板：桌面画布按视口等比缩放，修默认 960px 固定宽在窄窗口横向溢出、裁掉 HUD 左缘。
+        const string webTemplate = "PROJECT:SZDQ";
+        PlayerSettings.WebGL.template = webTemplate;
+        Debug.Log($"[BUILD] WebGL 设置：template={PlayerSettings.WebGL.template} stripEngineCode=false compression=Brotli({(int)WebGLCompressionFormat.Brotli}) " +
                   $"decompressionFallback=true linker=Wasm；枚举值 Gzip={(int)WebGLCompressionFormat.Gzip} Disabled={(int)WebGLCompressionFormat.Disabled}");
     }
 
