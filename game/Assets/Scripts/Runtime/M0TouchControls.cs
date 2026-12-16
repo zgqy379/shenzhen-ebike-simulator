@@ -257,10 +257,8 @@ public class M0TouchControls : MonoBehaviour
 
     private static Font GetBuiltinFont()
     {
-        // Unity 2022 起内置字体改名为 LegacyRuntime.ttf，旧名 Arial.ttf 作为兜底。
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (font == null) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        return font;
+        // 统一取随包 CJK 字体（WebGL 无系统字体回退）。
+        return RuntimeFont.Get();
     }
 
     private static Sprite CreateCircleSprite()

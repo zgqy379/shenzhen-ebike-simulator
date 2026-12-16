@@ -7,34 +7,34 @@ Direct3D:
 [M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 198 m
 [M0LoopAuto] 自动跑测就绪：1 秒后起步，日志目录 E:\深圳电鸡模拟器\game\Build\Windows\Logs
 [M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-01-idle.png
-[M1-PERF] fps=0.7 frameMs=1351.99 drawCalls=3028 triangles=283683 p99Ms=2820.77 low1Fps=0.4 maxMs=2820.8
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=198 triangles=35837 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=198 triangles=35837 p99Ms=8.35 low1Fps=119.8 maxMs=8.4
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=207 triangles=37657 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=198 triangles=35837 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=198 triangles=35837 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M1-PERF] fps=7.3 frameMs=136.72 drawCalls=207 triangles=37651 p99Ms=2833.06 low1Fps=0.4 maxMs=2833.1
+[M1-PERF] fps=92.2 frameMs=10.85 drawCalls=198 triangles=35835 p99Ms=9.22 low1Fps=4.2 maxMs=703.3
+[M1-PERF] fps=119.9 frameMs=8.34 drawCalls=198 triangles=35837 p99Ms=8.81 low1Fps=106.3 maxMs=9.7
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=187 triangles=33993 p99Ms=9.66 low1Fps=103.5 maxMs=9.7
+[M1-PERF] fps=119.9 frameMs=8.34 drawCalls=196 triangles=35813 p99Ms=9.27 low1Fps=105.1 maxMs=9.7
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=177 triangles=32093 p99Ms=9.67 low1Fps=103.3 maxMs=9.7
 [M0Loop] 事件呈现 R01 无人机空中喊话，阶段 AwaitingChoice，选择数 2
 [M0Loop] 选择按钮 R01-C1 屏幕中心 (640,359) 屏幕 1280x720
 [M0Loop] 选择按钮 R01-C2 屏幕中心 (640,295) 屏幕 1280x720
 [M0Loop] 事件界面已呈现 R01，选择按钮 2，微应对 0
 [M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-02-event.png
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=171 triangles=30427 p99Ms=9.06 low1Fps=73.3 maxMs=26.2
 [M0Loop] 事件结算 R01 分支 R01-C1（靠边接受检查），钱包 -50，状态 0，超时 False
 [M0Loop] 开发自动选择第一个分支（与界面按钮同一路径）
-[M1-PERF] fps=118.8 frameMs=8.42 drawCalls=200 triangles=35875 p99Ms=8.35 low1Fps=68.5 maxMs=33.4
 [M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-03-consequence.png
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=198 triangles=35839 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=171 triangles=30379 p99Ms=8.35 low1Fps=119.8 maxMs=8.4
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=161 triangles=28547 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=151 triangles=26715 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=162 triangles=28571 p99Ms=9.66 low1Fps=103.4 maxMs=9.7
+[M1-PERF] fps=119.8 frameMs=8.34 drawCalls=160 triangles=28535 p99Ms=9.65 low1Fps=103.6 maxMs=9.7
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=150 triangles=26703 p99Ms=8.51 low1Fps=109.2 maxMs=9.7
+[M1-PERF] fps=116.8 frameMs=8.56 drawCalls=141 triangles=24883 p99Ms=16.69 low1Fps=36.8 maxMs=50.1
 [M0Loop] 结算卡已显示
 [M0Loop] 本轮结算 轮=1 用时=32.2s 里程=198m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False
 [M0Loop] 闭环证据写入 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-loop-rounds.json（1 轮）
 [M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-04-summary.png
-[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=143 triangles=25025 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=124 triangles=21373 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
 [M0Loop] GameBootstrap 状态 Running，配置文档 36 / 条目 241 / 错误 0，事件目录 1 个（过滤器 R01）
 [M0Loop] 第 2 轮开始：骑手已复位（里程清零、电量回满），事件模块已重建
 [M0LoopAuto] 已自动触发再来一次，等待第 2 轮
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=163 triangles=28635 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
 [M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-05-round2.png
-[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=168 triangles=30339 p99Ms=8.35 low1Fps=79.9 maxMs=25.0
 [M0LoopAuto] 自动跑测完成，runIndex=2
     [ALLOC_TEMP_TuanjieGfxDeviceWorker]

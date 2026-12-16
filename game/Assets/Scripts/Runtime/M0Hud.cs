@@ -44,11 +44,13 @@ public class M0Hud : MonoBehaviour
         if (_title == null)
         {
             _title = new GUIStyle(GUI.skin.label);
+            _title.font = RuntimeFont.Get();
             _title.fontSize = Mathf.RoundToInt(16f * (Screen.height / 720f));
             _title.fontStyle = FontStyle.Bold;
             _title.normal.textColor = new Color(0.95f, 0.95f, 0.92f);
 
             _line = new GUIStyle(GUI.skin.label);
+            _line.font = RuntimeFont.Get();
             _line.fontSize = Mathf.RoundToInt(14f * (Screen.height / 720f));
             _line.normal.textColor = new Color(0.86f, 0.90f, 0.92f);
         }
