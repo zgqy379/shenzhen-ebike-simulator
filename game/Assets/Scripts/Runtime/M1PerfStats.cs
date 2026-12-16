@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using SZDQ.Platform;
 using Unity.Profiling;
 using UnityEngine;
@@ -17,7 +18,7 @@ public struct M1PerfSample
 }
 
 /// <summary>
-/// 引擎侧性能统计（draw call / 三角形 / FPS → logcat）。
+/// 引擎侧性能统计（draw call / 三角形 / FPS / 帧时间分布 → logcat）。
 ///
 /// 为什么单独一个组件：
 ///   1. 验收要的 draw call 与三角形数，Android 侧 dumpsys 取不到
@@ -32,7 +33,9 @@ public struct M1PerfSample
 /// 取数方式：
 ///   - draw call / 三角形：ProfilerRecorder 读 ProfilerCategory.Render 的
 ///     "Draw Calls Count" / "Triangles Count" 计数器（编辑器与 Development Build 可用）；
-///   - FPS：本组件自己按帧计数在采样窗口内求平均，不依赖 Unity 的 fps 统计。
+///   - FPS：本组件自己按帧计数在采样窗口内求平均，不依赖 Unity 的 fps 统计；
+///   - 帧时间分布：逐帧记录 unscaledDeltaTime，窗口末输出 P99 与 1% 低帧，
+///     每 60s（20 个 3s 窗口）再输出一条 <c>[M1-PERF60]</c> 汇总，对齐验收标准 4.2。
 /// </summary>
 public class M1PerfStats : MonoBehaviour, IPerformanceSource
 {
@@ -51,12 +54,23 @@ public class M1PerfStats : MonoBehaviour, IPerformanceSource
     /// <summary>最近一次采样结果。</summary>
     public static M1PerfSample Latest { get; private set; }
 
+    /// <summary>每多少个采样窗口输出一条 60s 汇总（3s × 20 = 60s）。</summary>
+    private const int WindowsPerSummary = 20;
+
     private ProfilerRecorder _drawCalls;
     private ProfilerRecorder _triangles;
     private bool _recorderOk;
     private int _frames;
     private float _windowStart;
     private bool _running;
+
+    private readonly List<float> _windowFrameMs = new List<float>(512);
+    private readonly List<float> _sessionFrameMs = new List<float>(4096);
+    private float _sessionStart;
+    private int _sessionFrames;
+    private int _windowCount;
+    private int _sessionDcMax = -1;
+    private int _sessionTriMax = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -133,6 +147,13 @@ public class M1PerfStats : MonoBehaviour, IPerformanceSource
 
         _frames = 0;
         _windowStart = Time.unscaledTime;
+        _windowFrameMs.Clear();
+        _sessionFrameMs.Clear();
+        _sessionStart = _windowStart;
+        _sessionFrames = 0;
+        _windowCount = 0;
+        _sessionDcMax = -1;
+        _sessionTriMax = -1;
 
         // 注册到平台性能注册表：上层从这里取数据，不直接依赖本组件。
         PerformanceHub.Register(this);
@@ -150,26 +171,120 @@ public class M1PerfStats : MonoBehaviour, IPerformanceSource
 
         _frames++;
         float now = Time.unscaledTime;
+        float frameMs = Mathf.Max(0f, Time.unscaledDeltaTime * 1000f);
+        _windowFrameMs.Add(frameMs);
+        _sessionFrameMs.Add(frameMs);
+        _sessionFrames++;
+
         float elapsed = now - _windowStart;
         if (elapsed < intervalSeconds) return;
+
+        int dc = _recorderOk ? (int)_drawCalls.LastValue : -1;
+        int tri = _recorderOk ? (int)_triangles.LastValue : -1;
 
         M1PerfSample sample = new M1PerfSample();
         sample.fps = elapsed > 0f ? _frames / elapsed : 0f;
         sample.frameMs = sample.fps > 0f ? 1000f / sample.fps : 0f;
-        sample.drawCalls = _recorderOk ? (int)_drawCalls.LastValue : -1;
-        sample.triangles = _recorderOk ? (int)_triangles.LastValue : -1;
+        sample.drawCalls = dc;
+        sample.triangles = tri;
+
+        float winP99 = PercentileMs(_windowFrameMs, 0.99f);
+        float winLow1 = LowOnePercentFps(_windowFrameMs);
+        float winMax = MaxMs(_windowFrameMs);
 
         Latest = sample;
-        _frames = 0;
-        _windowStart = now;
+
+        if (dc > _sessionDcMax) _sessionDcMax = dc;
+        if (tri > _sessionTriMax) _sessionTriMax = tri;
+        _windowCount++;
 
         if (logToConsole)
         {
-            Debug.Log(string.Format("[M1-PERF] fps={0:F1} frameMs={1:F2} drawCalls={2} triangles={3}",
-                sample.fps, sample.frameMs, sample.drawCalls, sample.triangles));
+            Debug.Log(string.Format(
+                "[M1-PERF] fps={0:F1} frameMs={1:F2} drawCalls={2} triangles={3} p99Ms={4:F2} low1Fps={5:F1} maxMs={6:F1}",
+                sample.fps, sample.frameMs, dc, tri, winP99, winLow1, winMax));
         }
 
         Action<M1PerfSample> handler = Sampled;
         if (handler != null) handler(sample);
+
+        _frames = 0;
+        _windowStart = now;
+        _windowFrameMs.Clear();
+
+        // 验收标准 4.2：每 60s 输出一条跨窗口聚合（平均/P99/1%low/最低帧/drawcall 与三角形峰值）。
+        if (_windowCount >= WindowsPerSummary)
+        {
+            EmitSessionSummary(now);
+        }
+    }
+
+    private void EmitSessionSummary(float now)
+    {
+        float seconds = now - _sessionStart;
+        float avgFps = seconds > 0f ? _sessionFrames / seconds : 0f;
+        float p99 = PercentileMs(_sessionFrameMs, 0.99f);
+        float low1 = LowOnePercentFps(_sessionFrameMs);
+        float maxMs = MaxMs(_sessionFrameMs);
+
+        if (logToConsole)
+        {
+            Debug.Log(string.Format(
+                "[M1-PERF60] seconds={0:F1} frames={1} avgFps={2:F1} p99Ms={3:F2} low1Fps={4:F1} maxMs={5:F1} minFpsFromMaxFrame={6:F1} dcMax={7} triMax={8}",
+                seconds, _sessionFrames, avgFps, p99, low1, maxMs,
+                maxMs > 0f ? 1000f / maxMs : 0f, _sessionDcMax, _sessionTriMax));
+        }
+
+        _sessionFrameMs.Clear();
+        _sessionFrames = 0;
+        _sessionStart = now;
+        _windowCount = 0;
+        _sessionDcMax = -1;
+        _sessionTriMax = -1;
+    }
+
+    /// <summary>升序第 p 百分位帧时（毫秒）。p=0.99 即验收 4.2 的帧时间 P99。</summary>
+    private static float PercentileMs(List<float> frameMs, float p)
+    {
+        int n = frameMs.Count;
+        if (n == 0) return 0f;
+
+        var sorted = new List<float>(frameMs);
+        sorted.Sort();
+        int idx = Mathf.Clamp(Mathf.CeilToInt(p * n) - 1, 0, n - 1);
+        return sorted[idx];
+    }
+
+    /// <summary>
+    /// 1% 低帧（fps 口径）：取帧时最大的 1% 帧（最差帧）的平均帧时，再换算成 fps。
+    /// 至少取 1 帧；样本不足 100 帧时即取最大帧，结果偏保守。
+    /// </summary>
+    private static float LowOnePercentFps(List<float> frameMs)
+    {
+        int n = frameMs.Count;
+        if (n == 0) return 0f;
+
+        var sorted = new List<float>(frameMs);
+        sorted.Sort();
+
+        int worst = Mathf.Max(1, Mathf.CeilToInt(n * 0.01f));
+        double sum = 0d;
+        for (int i = n - worst; i < n; i++)
+        {
+            sum += sorted[i];
+        }
+
+        float avgWorstMs = (float)(sum / worst);
+        return avgWorstMs > 0f ? 1000f / avgWorstMs : 0f;
+    }
+
+    private static float MaxMs(List<float> frameMs)
+    {
+        float max = 0f;
+        for (int i = 0; i < frameMs.Count; i++)
+        {
+            if (frameMs[i] > max) max = frameMs[i];
+        }
+        return max;
     }
 }
