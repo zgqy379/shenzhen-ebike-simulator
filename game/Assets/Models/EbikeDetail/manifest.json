@@ -1,0 +1,367 @@
+{
+  "asset": "EB_电鸡精细",
+  "kind": "vehicle_scooter_with_rider",
+  "source": "自制程序化几何（本项目自有代码）",
+  "license": "本仓库自有授权，可商用；无第三方素材、无 AI 生成素材、无附加限制",
+  "generator": "game/Tools/Art/generate_art_assets.py",
+  "units": "meter",
+  "forward": "+Z（M0 骑行前进方向）",
+  "origin": "底部中心（y=0）",
+  "materials": {
+    "Body": "哑光车漆（场景按变体替换颜色）",
+    "Dark": "黑色橡胶/塑料/碳纤质感",
+    "Metal": "铝合金车架/轮辋/货架",
+    "Tire": "橡胶轮胎",
+    "LightFront": "前灯/仪表/转向灯（暖白自发光）",
+    "LightRear": "尾灯（红色自发光）",
+    "Shirt": "骑手/外卖员上衣（场景按变体替换颜色）",
+    "Pants": "骑手裤子",
+    "Skin": "皮肤",
+    "Helmet": "头盔外壳（场景按变体替换颜色）"
+  },
+  "parts": {
+    "EB_Body": {
+      "material": "Body",
+      "vertices": 758,
+      "faces": 774,
+      "triangles": 1428,
+      "flipped_faces_repaired": 216,
+      "bbox_min": [
+        -0.145,
+        0.0774,
+        -0.8797
+      ],
+      "bbox_max": [
+        0.145,
+        0.965,
+        0.5793
+      ]
+    },
+    "EB_Seat": {
+      "material": "Dark",
+      "vertices": 72,
+      "faces": 84,
+      "triangles": 140,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.148,
+        0.7319,
+        -0.42
+      ],
+      "bbox_max": [
+        0.148,
+        0.8626,
+        0.12
+      ]
+    },
+    "EB_Dark": {
+      "material": "Dark",
+      "vertices": 252,
+      "faces": 102,
+      "triangles": 172,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.143,
+        0.265,
+        -0.794
+      ],
+      "bbox_max": [
+        0.143,
+        0.819,
+        0.4285
+      ]
+    },
+    "EB_Metal": {
+      "material": "Metal",
+      "vertices": 278,
+      "faces": 294,
+      "triangles": 404,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.21,
+        0.1825,
+        -0.8207
+      ],
+      "bbox_max": [
+        0.157,
+        0.852,
+        0.38
+      ]
+    },
+    "EB_LightRear": {
+      "material": "LightRear",
+      "vertices": 24,
+      "faces": 6,
+      "triangles": 12,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.0475,
+        0.627,
+        -0.786
+      ],
+      "bbox_max": [
+        0.0475,
+        0.669,
+        -0.77
+      ]
+    },
+    "EB_Steer_Metal": {
+      "material": "Metal",
+      "vertices": 316,
+      "faces": 402,
+      "triangles": 540,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.2883,
+        0.2142,
+        0.4134
+      ],
+      "bbox_max": [
+        0.2883,
+        1.1682,
+        0.625
+      ]
+    },
+    "EB_Steer_Dark": {
+      "material": "Dark",
+      "vertices": 348,
+      "faces": 382,
+      "triangles": 640,
+      "flipped_faces_repaired": 4,
+      "bbox_min": [
+        -0.3111,
+        0.783,
+        0.3927
+      ],
+      "bbox_max": [
+        0.3111,
+        1.236,
+        0.581
+      ]
+    },
+    "EB_Steer_Body": {
+      "material": "Body",
+      "vertices": 218,
+      "faces": 224,
+      "triangles": 432,
+      "flipped_faces_repaired": 216,
+      "bbox_min": [
+        -0.022,
+        0.0022,
+        0.6952
+      ],
+      "bbox_max": [
+        0.022,
+        0.492,
+        0.878
+      ]
+    },
+    "EB_Steer_Light": {
+      "material": "LightFront",
+      "vertices": 172,
+      "faces": 130,
+      "triangles": 232,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.164,
+        0.809,
+        0.5012
+      ],
+      "bbox_max": [
+        0.164,
+        1.0758,
+        0.5855
+      ]
+    },
+    "EB_Tire_F": {
+      "material": "Tire",
+      "vertices": 648,
+      "faces": 648,
+      "triangles": 1296,
+      "flipped_faces_repaired": 648,
+      "bbox_min": [
+        -0.034,
+        -0.006,
+        0.356
+      ],
+      "bbox_max": [
+        0.034,
+        0.482,
+        0.844
+      ]
+    },
+    "EB_Rim_F": {
+      "material": "Metal",
+      "vertices": 380,
+      "faces": 372,
+      "triangles": 680,
+      "flipped_faces_repaired": 240,
+      "bbox_min": [
+        -0.04,
+        0.054,
+        0.417
+      ],
+      "bbox_max": [
+        0.04,
+        0.422,
+        0.783
+      ]
+    },
+    "EB_Tire_R": {
+      "material": "Tire",
+      "vertices": 648,
+      "faces": 648,
+      "triangles": 1296,
+      "flipped_faces_repaired": 648,
+      "bbox_min": [
+        -0.034,
+        -0.006,
+        -0.844
+      ],
+      "bbox_max": [
+        0.034,
+        0.482,
+        -0.356
+      ]
+    },
+    "EB_Rim_R": {
+      "material": "Metal",
+      "vertices": 380,
+      "faces": 372,
+      "triangles": 680,
+      "flipped_faces_repaired": 240,
+      "bbox_min": [
+        -0.04,
+        0.054,
+        -0.783
+      ],
+      "bbox_max": [
+        0.04,
+        0.422,
+        -0.417
+      ]
+    },
+    "Rider_Shirt": {
+      "material": "Shirt",
+      "vertices": 908,
+      "faces": 1032,
+      "triangles": 1772,
+      "flipped_faces_repaired": 10,
+      "bbox_min": [
+        -0.278,
+        0.915,
+        -0.265
+      ],
+      "bbox_max": [
+        0.278,
+        1.42,
+        0.426
+      ]
+    },
+    "Rider_Pants": {
+      "material": "Pants",
+      "vertices": 646,
+      "faces": 760,
+      "triangles": 1248,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.197,
+        0.3668,
+        -0.283
+      ],
+      "bbox_max": [
+        0.197,
+        1.045,
+        0.141
+      ]
+    },
+    "Rider_Dark": {
+      "material": "Dark",
+      "vertices": 630,
+      "faces": 676,
+      "triangles": 1152,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.278,
+        0.283,
+        -0.268
+      ],
+      "bbox_max": [
+        0.278,
+        1.585,
+        0.484
+      ]
+    },
+    "Rider_Skin": {
+      "material": "Skin",
+      "vertices": 340,
+      "faces": 384,
+      "triangles": 660,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.103,
+        1.3923,
+        -0.121
+      ],
+      "bbox_max": [
+        0.103,
+        1.663,
+        0.0887
+      ]
+    },
+    "Rider_Helmet": {
+      "material": "Helmet",
+      "vertices": 468,
+      "faces": 494,
+      "triangles": 884,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.13,
+        1.5,
+        -0.1968
+      ],
+      "bbox_max": [
+        0.13,
+        1.74,
+        0.1092
+      ]
+    },
+    "Rider_HelmetTrim": {
+      "material": "Dark",
+      "vertices": 148,
+      "faces": 66,
+      "triangles": 108,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.1118,
+        1.4354,
+        -0.1905
+      ],
+      "bbox_max": [
+        0.1118,
+        1.7219,
+        0.0735
+      ]
+    },
+    "Delivery_Box": {
+      "material": "Shirt",
+      "vertices": 144,
+      "faces": 36,
+      "triangles": 72,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.2275,
+        0.8295,
+        -0.8525
+      ],
+      "bbox_max": [
+        0.2275,
+        1.3225,
+        -0.4275
+      ]
+    }
+  },
+  "total_triangles": 13848,
+  "total_faces": 7886,
+  "rider_meshes_centered_for_bones": false
+}

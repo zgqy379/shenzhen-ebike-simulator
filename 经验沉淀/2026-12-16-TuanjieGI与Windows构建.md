@@ -29,3 +29,7 @@ Windows 构建（`BuildScript.BuildWindows`）在清过 `Library/Bee` / `Library
 - 100 条 HDRP include Shader error 仍待确认：是 TuanjieGI 内置资源与 URP 项目不匹配的噪声，还是会影响某条 GI 路径；Release 前应清理或显式抑制。
 - 本次未重新做键鼠交互与截图（交互冒烟见 `验收/M0/Windows-20261216/`）；未做 Release 内存/冷启复测。
 - 另一个并行会话的 `m0-loop` 工作树也复用了同一份工程设置/缓存修复；后续合并时注意 `manifest.json`/`packages-lock.json`/`GraphicsSettings.asset` 不要被回退。
+
+## 2026-12-17 补记（归因校正）
+
+清缓存后再次遇到同类 `CS1069`。复核日志发现 12-16 那次成功命中了 Bee 旧缓存（`[CacheHit ...]`），真正可复现的稳定条件是 **批处理命令显式带 `-buildTarget`**（Windows 用 `StandaloneWindows64`，WebGL 用 `WebGL`）；详见 `经验沉淀/2026-12-17-高细节美术升级与批处理构建目标.md`。

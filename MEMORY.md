@@ -109,6 +109,7 @@
 - **真机冒烟（99936cb 包，2026-12-16 00:09）通过**：覆盖安装崩溃消除、HUD `AI 10 / 池 14`、AI 车流在动、45 条 `[M1-PERF]` 样本均 49.0 fps（50Hz 模式下）、drawCalls 156–207、triangles 27,880–37,651；证据 `验收/M0/真机冒烟-OPPO-Pad3Pro-20261216-m0fix99936cb/`。未覆盖：触屏骑行、正式性能口径、高刷、中端机
 - **HEAD 的 `M0Demo.unity` 是断链的**（2026-12-15 实测）：33 个 guid 引用全找不到对应 meta；工作区重生成的场景（引用当前资产）才是对的，别用 `git checkout HEAD --` 回退场景；`game/Assets/Meshes/M0/*.asset.meta` 曾被写成 44 字符 Base64 guid，已恢复 32 位 hex（全库 240 个 meta 均 hex32）
 - **团结批处理编译被代理变量大小写冲突打崩**（2026-12-15 实测）：环境同时有 `HTTP_PROXY` 与 `http_proxy` 时 Bee 报 `Item has already been added. Key: 'HTTP_PROXY'`，表现为 `Scripts have compiler errors` 但日志无 `error CS`；跑 `Tuanjie.exe` 前 `unset http_proxy https_proxy`
+- **M0 高细节美术升级与批处理构建目标**（2026-12-17）：批处理构建必须显式带 `-buildTarget`（Windows=`StandaloneWindows64`，WebGL=`WebGL`），否则清缓存重编 URP 时会因缺 `UnityEngine.TuanjieGIModule.dll` 引用报 98 条 `CS1069`；往 `Assets/Plugins` 拷该 DLL 或改 PackageCache 都会失败/被还原。世界/电鸡/骑手/动画探针 `M0ArtProbe` pass=true（14/14 checks，316 renderers / 381,784 tris，20 件电鸡 13,848 tris）；Windows 138.58 MB 实跑 119.8 fps / dc 381–402 / tri ~57 万，WebGL 19.98 MB 构建成功（浏览器端未重跑）；证据 `验收/M0/美术升级-20261217/`、经验 `经验沉淀/2026-12-17-高细节美术升级与批处理构建目标.md`
 ## M1 事件框架（2026-12-14）
 - 12 事件框架在 `game/Assets/Scripts/Events/`（纯 C# 核心）+ `game/Assets/Scripts/Events/Unity/EventDirectorModule.cs`（IGameModule）；数据仍以 `Config/Events` 为唯一来源，罚款取 `Rules/penalties.json`，后果取 `Tuning/event_outcomes.json`
 - 事件 JSON 目前**没有机器可读的 `trigger.rule`**，用 `M1TriggerTable` 内置映射兜底；数据侧补 `trigger.rule` 后配置优先（结构见 `game/Assets/Scripts/Events/README.md`）
