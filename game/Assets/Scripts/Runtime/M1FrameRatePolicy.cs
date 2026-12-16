@@ -13,7 +13,9 @@ using UnityEngine;
 ///   配置造成的测量假象，而不是 GPU/CPU 性能瓶颈。
 ///
 /// 本类只在 Development Build（或显式传参）下设置目标帧率并关闭 vSync 分频，
-/// 让 FramePacing 主动请求可整除的显示模式，得到能用于验收对比的真实帧率基线。
+/// 让 FramePacing 主动请求可整除的显示模式，得到能用于验收对比的真实帧率基线；
+/// 在 Android 真机上还会通过 WindowManager.LayoutParams.preferredDisplayModeId
+/// 显式选择与目标帧率匹配（精确或整数倍）的显示模式，避免面板停在 50Hz。
 ///
 /// 正式策略：需求 11.6 的高/中/低目标帧率与 M1 自动降档应由统一的质量管理模块
 /// 负责；届时删除本探针或改为读取分档配置，不要把这里的默认 60 当成正式画质档位。
@@ -32,6 +34,9 @@ public static class M1FrameRatePolicy
 
     /// <summary>开发包默认目标帧率：对齐验收标准里高档目标 60fps（需求 11.6）。</summary>
     public const int DefaultDevelopmentTargetFps = 60;
+
+    /// <summary>本次实际生效的目标帧率；0 表示未干预（如正式包且无显式参数）。</summary>
+    private static int _appliedTarget;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Apply()
@@ -61,6 +66,7 @@ public static class M1FrameRatePolicy
         // vSyncCount 设 0，避免在 50Hz 这类面板上被二次分频到 25fps。
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = target;
+        _appliedTarget = target;
 
         Debug.Log(string.Format(
             "[M1-FPS] targetFrameRate={0} vSyncCount={1} debugBuild={2} override={3}",
@@ -68,6 +74,14 @@ public static class M1FrameRatePolicy
             QualitySettings.vSyncCount,
             Debug.isDebugBuild,
             hasOverride));
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void ApplyAndroidDisplayMode()
+    {
+        // 等场景加载后 currentActivity/window 更稳定；未设置目标帧率（正式包默认）则不干预。
+        if (_appliedTarget <= 0) return;
+        RequestBestAndroidDisplayMode(_appliedTarget);
     }
 
     private static bool TryGetTargetFpsOverride(out int fps)
@@ -116,4 +130,127 @@ public static class M1FrameRatePolicy
 
         return false;
     }
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+    /// <summary>
+    /// 通过 Android JNI 选择与目标帧率最匹配的物理显示模式并请求切换。
+    /// 选择优先级：刷新率精确匹配 &gt; 目标帧率的整数倍模式（如 120Hz 对 60fps）&gt; 绝对差最小；
+    /// 只在与当前物理分辨率一致的模式里选，避免误选到缩放/旋转模式。
+    /// </summary>
+    private static void RequestBestAndroidDisplayMode(int targetFps)
+    {
+        try
+        {
+            using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+            using (AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
+            using (AndroidJavaObject window = activity.Call<AndroidJavaObject>("getWindow"))
+            using (AndroidJavaObject display = window.Call<AndroidJavaObject>("getDisplay"))
+            using (AndroidJavaObject currentMode = display.Call<AndroidJavaObject>("getMode"))
+            {
+                int physW = currentMode.Call<int>("getPhysicalWidth");
+                int physH = currentMode.Call<int>("getPhysicalHeight");
+
+                AndroidJavaObject[] modes = display.Call<AndroidJavaObject[]>("getSupportedModes");
+                if (modes == null || modes.Length == 0)
+                {
+                    Debug.LogWarning("[M1-FPS] Display.getSupportedModes() 返回空，跳过显示模式请求");
+                    return;
+                }
+
+                int bestId = -1;
+                int bestW = 0;
+                int bestH = 0;
+                float bestRate = 0f;
+                int bestRank = int.MaxValue;
+                float bestScore = float.MaxValue;
+                System.Text.StringBuilder desc = new System.Text.StringBuilder();
+
+                for (int i = 0; i < modes.Length; i++)
+                {
+                    AndroidJavaObject m = modes[i];
+                    try
+                    {
+                        int id = m.Call<int>("getModeId");
+                        int w = m.Call<int>("getPhysicalWidth");
+                        int h = m.Call<int>("getPhysicalHeight");
+                        float rate = m.Call<float>("getRefreshRate");
+
+                        desc.Append(id).Append(':')
+                            .Append(w).Append('x').Append(h).Append('@')
+                            .Append(rate.ToString("F1")).Append(' ');
+
+                        if (w != physW || h != physH) continue;
+
+                        float ratio = targetFps > 0 ? rate / targetFps : 0f;
+                        bool exact = Math.Abs(rate - targetFps) < 0.6f;
+                        bool integerMultiple = targetFps > 0
+                            && rate >= targetFps - 0.5f
+                            && Math.Abs(ratio - (float)Math.Round(ratio)) < 0.02f;
+
+                        int rank;
+                        float score;
+                        if (exact)
+                        {
+                            rank = 0;
+                            score = Math.Abs(rate - targetFps);
+                        }
+                        else if (integerMultiple)
+                        {
+                            // 同为整数倍时优先倍数更小的模式（60fps 下 120 优于 240），降低空转耗电。
+                            rank = 1;
+                            score = Math.Abs(rate - targetFps) + (float)Math.Round(ratio) * 0.01f;
+                        }
+                        else
+                        {
+                            rank = 2;
+                            score = Math.Abs(rate - targetFps);
+                        }
+
+                        if (rank < bestRank || (rank == bestRank && score < bestScore))
+                        {
+                            bestRank = rank;
+                            bestScore = score;
+                            bestId = id;
+                            bestW = w;
+                            bestH = h;
+                            bestRate = rate;
+                        }
+                    }
+                    finally
+                    {
+                        m.Dispose();
+                    }
+                }
+
+                if (bestId < 0)
+                {
+                    Debug.LogWarning("[M1-FPS] 未找到与当前物理分辨率匹配的显示模式：" + desc);
+                    return;
+                }
+
+                using (AndroidJavaObject attrs = window.Call<AndroidJavaObject>("getAttributes"))
+                {
+                    // preferredDisplayModeId 为 API 23+ 公开字段；preferredRefreshRate 供部分 ROM 回退读取。
+                    attrs.Set("preferredDisplayModeId", bestId);
+                    attrs.Set("preferredRefreshRate", bestRate);
+                    window.Call("setAttributes", attrs);
+                }
+
+                Debug.Log(string.Format(
+                    "[M1-FPS] requested preferredDisplayModeId={0} ({1}x{2}@{3:F1}Hz) target={4}; supported=[{5}]",
+                    bestId, bestW, bestH, bestRate, targetFps, desc.ToString().Trim()));
+            }
+        }
+        catch (Exception e)
+        {
+            // 显示模式请求失败不应影响 targetFrameRate 主路径与游戏运行。
+            Debug.LogWarning("[M1-FPS] 请求高刷显示模式失败（不影响 targetFrameRate）：" + e);
+        }
+    }
+#else
+    private static void RequestBestAndroidDisplayMode(int targetFps)
+    {
+        // 非 Android 真机（编辑器 / 其他平台）没有 Display.Mode JNI，空实现。
+    }
+#endif
 }
