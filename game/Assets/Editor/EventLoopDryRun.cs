@@ -1,12 +1,14 @@
-// 事件闭环 PR-1 的编辑器 Play dry-run（批处理模式）：
+// 事件闭环 PR-1~PR-3 的编辑器 Play dry-run（批处理模式）：
 //   Tuanjie.exe -batchmode -projectPath <game> -executeMethod EventLoopDryRun.Run -logFile <log>
 //
-// 目的：在 M0Demo 场景真实进入 Play，让 M0EventRideBridge 自举并驱动骑手前进，
-//       等到 R01 被事件核心呈现（Active.Def.Id == "R01"），把活对象状态写成证据。
+// 目的：在 M0Demo 场景真实进入 Play，让 M0EventRideBridge 自举并驱动骑手前进，验证：
+//   PR-1  R01 在定点被事件核心呈现（Active.Def.Id == "R01"，阶段 AwaitingChoice）；
+//   PR-2  事件界面出现（选择按钮 ≥2、面板可见），走界面同一路径 AutoSelectFirst 选第一个分支（R01-C1 靠边接受检查，-50 元）；
+//   PR-3  继续骑到终点出现结算卡（含 钱包/分支 文案），调用 RestartRun 后轮次 +1、里程清零、结算卡收起。
 //
 // 设计：
 //   - 用 SessionState 跨 Play 域重载续流程（工程 Enter Play Mode Options 关闭）；
-//   - 骑手用 RiderController.SetAutoDrive(true, 1, 0, 0) 自动驾驶到 100 m 定点；
+//   - 骑手用 RiderController.SetAutoDrive(true, 1, 0, 0) 自动驾驶到 100 m 定点与 198 m 终点；
 //   - 只读运行时对象、只写 Logs 证据，不改场景 YAML、不改 Build Settings；
 //   - 只在 batchmode 下退出编辑器。
 using System;
@@ -43,6 +45,15 @@ public static class EventLoopDryRun
     private static string _branchId = "";
     private static int _walletDelta;
     private static int _statusDelta;
+    private static bool _summarySeen;
+    private static float _summarySeenAt;
+    private static string _summaryBody = "";
+    private static bool _restartCalled;
+    private static float _restartCalledAt;
+    private static bool _restartOk;
+    private static int _roundAfterRestart = -1;
+    private static float _distanceAfterRestart = -1f;
+    private static bool _summaryVisibleAfterRestart = true;
     private static string _failReason;
 
     static EventLoopDryRun()
@@ -132,7 +143,7 @@ public static class EventLoopDryRun
         }
     }
 
-    /// <summary>Play 中每帧推进：自动骑行 + 检查 R01 呈现、界面按钮与结算。</summary>
+    /// <summary>Play 中每帧推进：自动骑行 → R01 呈现 → 选分支 → 终点结算 → 重开。</summary>
     private static void RideStep()
     {
         RiderController rider = UnityEngine.Object.FindObjectOfType<RiderController>();
@@ -150,12 +161,7 @@ public static class EventLoopDryRun
             return;
         }
 
-        EventDirectorModule events = null;
-        for (int i = 0; i < boot.Modules.Count; i++)
-        {
-            events = boot.Modules[i] as EventDirectorModule;
-            if (events != null) break;
-        }
+        EventDirectorModule events = FindEvents(boot);
         if (events == null || events.Director == null)
         {
             _failReason = "no EventDirectorModule";
@@ -164,6 +170,7 @@ public static class EventLoopDryRun
 
         EventDirectorCore director = events.Director;
         M0EventOverlay overlay = UnityEngine.Object.FindObjectOfType<M0EventOverlay>();
+        M0EventRideBridge bridge = UnityEngine.Object.FindObjectOfType<M0EventRideBridge>();
 
         if (!_sawR01 && director.Active != null && director.Active.Def.Id == "R01"
             && director.Active.Phase == EventPhase.AwaitingChoice)
@@ -190,20 +197,75 @@ public static class EventLoopDryRun
             _branchId = director.LastOutcome.BranchId;
             _walletDelta = director.LastOutcome.WalletDeltaYuan;
             _statusDelta = director.LastOutcome.StatusDelta;
-            _success = _choiceUiCount >= 2 && _panelVisibleAtPresent && _walletDelta == -50;
-            _failReason = _success ? null
-                : "resolved but checks failed (buttons=" + _choiceUiCount + ", panel=" + _panelVisibleAtPresent
-                  + ", wallet=" + _walletDelta + ")";
-            WriteEvidence(boot, events, rider);
+            Debug.Log(Marker + " resolved: branch=" + _branchId + " wallet=" + _walletDelta + " status=" + _statusDelta);
         }
-        else if (!_sawR01 && rider.DistanceMeters > 250f && director.Active == null)
+
+        // PR-3a：终点结算卡出现
+        if (_resolved && !_summarySeen && overlay != null && overlay.SummaryVisible)
+        {
+            _summarySeen = true;
+            _summarySeenAt = Time.realtimeSinceStartup;
+            _summaryBody = overlay.SummaryBodyText ?? "";
+            Debug.Log(Marker + " summary visible: bodyLen=" + _summaryBody.Length
+                      + "; hasWallet=" + _summaryBody.Contains("钱包")
+                      + "; hasBranch=" + _summaryBody.Contains("分支"));
+        }
+
+        // PR-3b：结算后调用「再来一次」（与按钮/快捷键同一入口 RestartRun）
+        if (_summarySeen && !_restartCalled && bridge != null
+            && Time.realtimeSinceStartup - _summarySeenAt > 0.6f)
+        {
+            _restartCalled = true;
+            _restartCalledAt = Time.realtimeSinceStartup;
+            bridge.RestartRun();
+            Debug.Log(Marker + " RestartRun() called");
+        }
+
+        if (_restartCalled && !_restartOk && Time.realtimeSinceStartup - _restartCalledAt > 0.5f)
+        {
+            _restartOk = true;
+            _roundAfterRestart = bridge == null ? -1 : bridge.RunIndex;
+            _distanceAfterRestart = rider.DistanceMeters;
+            _summaryVisibleAfterRestart = overlay != null && overlay.SummaryVisible;
+
+            bool checksOk = Application.isPlaying && _sawR01 && _panelVisibleAtPresent
+                            && _choiceUiCount >= 2 && _resolved && _walletDelta == -50
+                            && _summarySeen && _summaryBody.Contains("钱包") && _summaryBody.Contains("分支")
+                            && _restartOk && _roundAfterRestart == 2 && _distanceAfterRestart < 10f
+                            && !_summaryVisibleAfterRestart;
+            _success = checksOk;
+            _failReason = checksOk ? null
+                : "checks failed: buttons=" + _choiceUiCount + ", panel=" + _panelVisibleAtPresent
+                  + ", wallet=" + _walletDelta + ", summary=" + _summarySeen
+                  + ", round2=" + _roundAfterRestart + ", distAfterRestart=" + _distanceAfterRestart.ToString("F2")
+                  + ", summaryAfterRestart=" + _summaryVisibleAfterRestart;
+            Debug.Log(Marker + " after restart: round=" + _roundAfterRestart
+                      + "; distance=" + _distanceAfterRestart.ToString("F2")
+                      + "; summaryVisible=" + _summaryVisibleAfterRestart
+                      + "; pass=" + _success);
+            WriteEvidence();
+            return;
+        }
+
+        if (!_sawR01 && rider.DistanceMeters > 250f && director.Active == null)
         {
             _failReason = "passed 250 m without R01 (distance=" + rider.DistanceMeters.ToString("F1") + ")";
-            if (!_evidenceWritten) WriteEvidence(boot, events, rider);
+            if (!_evidenceWritten) WriteEvidence();
         }
     }
 
-    private static void WriteEvidence(GameBootstrap boot, EventDirectorModule events, RiderController rider)
+    private static EventDirectorModule FindEvents(GameBootstrap boot)
+    {
+        if (boot == null || boot.Modules == null) return null;
+        for (int i = 0; i < boot.Modules.Count; i++)
+        {
+            EventDirectorModule events = boot.Modules[i] as EventDirectorModule;
+            if (events != null) return events;
+        }
+        return null;
+    }
+
+    private static void WriteEvidence()
     {
         _evidenceWritten = true;
         try
@@ -211,57 +273,72 @@ public static class EventLoopDryRun
             string logsDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs"));
             if (!Directory.Exists(logsDir)) Directory.CreateDirectory(logsDir);
 
-            EventDirectorCore director = events.Director;
+            RiderController rider = UnityEngine.Object.FindObjectOfType<RiderController>();
+            GameBootstrap boot = UnityEngine.Object.FindObjectOfType<GameBootstrap>();
+            EventDirectorModule events = FindEvents(boot);
+            EventDirectorCore director = events == null ? null : events.Director;
+            M0EventOverlay overlay = UnityEngine.Object.FindObjectOfType<M0EventOverlay>();
+            M0EventRideBridge bridge = UnityEngine.Object.FindObjectOfType<M0EventRideBridge>();
+
             JsonValue root = JsonValue.NewObject();
-            root.Set("generatedBy", JsonValue.String("EventLoopDryRun（M0 事件闭环 PR-1 的编辑器 Play 核验）"));
+            root.Set("generatedBy", JsonValue.String("EventLoopDryRun（M0 五分钟闭环切片 PR-1~PR-3 的编辑器 Play 核验）"));
             root.Set("unityVersion", JsonValue.String(Application.unityVersion));
             root.Set("batchMode", JsonValue.Bool(Application.isBatchMode));
-            root.Set("applicationIsPlaying", JsonValue.Bool(Application.isPlaying));
             root.Set("scene", JsonValue.String(SceneManager.GetActiveScene().name));
-            root.Set("riderDistanceM", JsonValue.Number(rider.DistanceMeters));
-            root.Set("riderSpeedKmh", JsonValue.Number(rider.SpeedKmh));
+            root.Set("riderDistanceM", JsonValue.Number(rider == null ? -1 : rider.DistanceMeters));
+            root.Set("riderSpeedKmh", JsonValue.Number(rider == null ? -1 : rider.SpeedKmh));
             root.Set("bridgeObjectFound", JsonValue.Bool(GameObject.Find("[M0EventRideBridge]") != null));
-            root.Set("bootstrapState", JsonValue.String(boot.State.ToString()));
+            root.Set("bootstrapState", JsonValue.String(boot == null ? "none" : boot.State.ToString()));
 
             JsonValue modules = JsonValue.NewArray();
-            for (int i = 0; i < boot.Modules.Count; i++) modules.Add(JsonValue.String(boot.Modules[i].ModuleName));
+            if (boot != null && boot.Modules != null)
+            {
+                for (int i = 0; i < boot.Modules.Count; i++) modules.Add(JsonValue.String(boot.Modules[i].ModuleName));
+            }
             root.Set("moduleOrder", modules);
 
-            M0EventOverlay overlay = UnityEngine.Object.FindObjectOfType<M0EventOverlay>();
-            root.Set("activeEventId", JsonValue.String(director.Active == null ? "" : director.Active.Def.Id));
-            root.Set("activePhase", JsonValue.String(director.Active == null ? "" : director.Active.Phase.ToString()));
-            root.Set("logEntries", JsonValue.Number(director.Log.Count));
-            root.Set("walletDeltaYuan", JsonValue.Number(director.TotalWalletDeltaYuan));
-            root.Set("statusDelta", JsonValue.Number(director.TotalStatusDelta));
+            root.Set("activeEventId", JsonValue.String(director == null || director.Active == null ? "" : director.Active.Def.Id));
+            root.Set("activePhase", JsonValue.String(director == null || director.Active == null ? "" : director.Active.Phase.ToString()));
+            root.Set("logEntries", JsonValue.Number(director == null ? 0 : director.Log.Count));
+            root.Set("walletDeltaYuan", JsonValue.Number(director == null ? 0 : director.TotalWalletDeltaYuan));
+            root.Set("statusDelta", JsonValue.Number(director == null ? 0 : director.TotalStatusDelta));
             root.Set("overlayFound", JsonValue.Bool(overlay != null));
             root.Set("choiceButtonCount", JsonValue.Number(_choiceUiCount));
             root.Set("panelVisibleAtPresent", JsonValue.Bool(_panelVisibleAtPresent));
             root.Set("resolvedBranchId", JsonValue.String(_branchId));
             root.Set("resolvedWalletDeltaYuan", JsonValue.Number(_walletDelta));
             root.Set("resolvedStatusDelta", JsonValue.Number(_statusDelta));
+            root.Set("summarySeen", JsonValue.Bool(_summarySeen));
+            root.Set("summaryBody", JsonValue.String(_summaryBody));
+            root.Set("restartCalled", JsonValue.Bool(_restartCalled));
+            root.Set("roundAfterRestart", JsonValue.Number(_roundAfterRestart));
+            root.Set("distanceAfterRestartM", JsonValue.Number(Math.Round(_distanceAfterRestart, 2)));
+            root.Set("summaryVisibleAfterRestart", JsonValue.Bool(_summaryVisibleAfterRestart));
+            root.Set("bridgeRunIndex", JsonValue.Number(bridge == null ? -1 : bridge.RunIndex));
 
             JsonValue checks = JsonValue.NewObject();
             checks.Set("enteredRealPlay", JsonValue.Bool(Application.isPlaying));
             checks.Set("bridgeObjectFound", JsonValue.Bool(GameObject.Find("[M0EventRideBridge]") != null));
-            checks.Set("eventsModuleInBootstrap", JsonValue.Bool(true));
+            checks.Set("eventsModuleInBootstrap", JsonValue.Bool(events != null));
             checks.Set("r01Presented", JsonValue.Bool(_sawR01));
             checks.Set("choiceUiVisible", JsonValue.Bool(_panelVisibleAtPresent));
             checks.Set("choiceButtonsAtLeast2", JsonValue.Bool(_choiceUiCount >= 2));
             checks.Set("outcomeResolved", JsonValue.Bool(_resolved));
             // R01 第一个分支（靠边接受检查）按 Rules/penalties.json 的 P-R01 为 -50 元；配置改了这里要同步。
             checks.Set("walletDeltaMatchesPenaltyConfig", JsonValue.Bool(_walletDelta == -50));
+            checks.Set("summaryVisibleAtFinish", JsonValue.Bool(_summarySeen));
+            checks.Set("summaryHasWalletAndBranch", JsonValue.Bool(_summaryBody.Contains("钱包") && _summaryBody.Contains("分支")));
+            checks.Set("restartOk", JsonValue.Bool(_restartOk && _roundAfterRestart == 2
+                                                   && _distanceAfterRestart < 10f && !_summaryVisibleAfterRestart));
             root.Set("checks", checks);
-
-            bool all = Application.isPlaying && _sawR01 && _panelVisibleAtPresent
-                       && _choiceUiCount >= 2 && _resolved && _walletDelta == -50;
-            root.Set("pass", JsonValue.Bool(all));
+            root.Set("pass", JsonValue.Bool(_success));
+            root.Set("failReason", JsonValue.String(_failReason ?? string.Empty));
 
             string path = Path.Combine(logsDir, "m0-eventloop-dryrun.json");
             File.WriteAllText(path, root.ToJson(), new UTF8Encoding(false));
-            Debug.Log(Marker + " evidence written: " + path + "; pass=" + all
-                      + "; event=" + root.StringOr("activeEventId", "?")
-                      + "; phase=" + root.StringOr("activePhase", "?")
-                      + "; distance=" + rider.DistanceMeters.ToString("F1"));
+            Debug.Log(Marker + " evidence written: " + path + "; pass=" + _success
+                      + "; wallet=" + _walletDelta + "; round2=" + _roundAfterRestart
+                      + "; distAfterRestart=" + _distanceAfterRestart.ToString("F2"));
         }
         catch (Exception e)
         {

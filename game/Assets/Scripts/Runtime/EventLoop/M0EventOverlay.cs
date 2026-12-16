@@ -6,17 +6,21 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// M0 可玩闭环探针 PR-2：事件的 UGUI 呈现。
+/// M0 可玩闭环切片 PR-2/PR-3：事件 UGUI 呈现 + 结算卡。
 ///
-/// 方案：规划/M0-五分钟可玩闭环方案-骑行事件结算.md（PR-2）。
+/// 方案：规划/M0-五分钟可玩闭环方案-骑行事件结算.md（PR-2 / PR-3）。
 /// 边界：
 ///   - 全部代码生成，不改 M0Demo.unity 与 prefab；
 ///   - 文案/层级/字号来自 <see cref="EventCueResolver"/>（Config/UI 数据），不在代码里写死事件文案；
-///   - 选择按钮 ≥56dp，底部触控区留给油门/刹车，面板放在屏幕中下部。
+///   - 选择按钮 ≥56dp，底部触控区留给油门/刹车，面板放在屏幕中下部；
+///   - 结算卡：本轮用时/里程/最高速/钱包/状态/事件分支/见闻录 + 「再来一次」按钮。
 /// </summary>
 public sealed class M0EventOverlay : MonoBehaviour
 {
     private const int SortingOrder = 110;
+
+    /// <summary>结算卡出现后点「再来一次」时触发（由 M0EventRideBridge 订阅）。</summary>
+    public event Action RestartClicked;
 
     private EventDirectorModule _events;
     private EventCueResolver _resolver;
@@ -33,12 +37,25 @@ public sealed class M0EventOverlay : MonoBehaviour
     private GameObject _toastRoot;
     private float _toastUntil;
     private readonly List<GameObject> _spawned = new List<GameObject>();
+    private readonly List<string> _choiceIds = new List<string>();
+    private readonly List<RectTransform> _choiceRects = new List<RectTransform>();
+
+    // 结算卡（PR-3）
+    private GameObject _summaryRoot;
+    private Text _summaryBody;
+    private Text _summaryButtonLabel;
 
     /// <summary>当前选择按钮数量（测试/证据用）。</summary>
     public int ChoiceButtonCount { get; private set; }
 
     /// <summary>事件面板是否可见（测试/证据用）。</summary>
     public bool PanelVisible { get { return _panel != null && _panel.activeSelf; } }
+
+    /// <summary>结算卡是否可见（测试/证据用）。</summary>
+    public bool SummaryVisible { get { return _summaryRoot != null && _summaryRoot.activeSelf; } }
+
+    /// <summary>结算卡正文（测试/证据用）。</summary>
+    public string SummaryBodyText { get { return _summaryBody != null ? _summaryBody.text : string.Empty; } }
 
     public static M0EventOverlay Create(EventDirectorModule events, EventCueResolver resolver)
     {
@@ -51,16 +68,19 @@ public sealed class M0EventOverlay : MonoBehaviour
     private void Awake()
     {
         float dpi = Screen.dpi;
-        if (dpi <= 0f) dpi = 320f; // 取不到 DPI 时按 Android 常见基准
-        _dp = dpi / 160f;
+        if (dpi > 0f) _dp = dpi / 160f;
+        else _dp = Screen.height / 720f;
+        _dp = Mathf.Clamp(_dp, 1f, 2.4f); // 桌面 96dpi 不缩到 0.6（按钮会小到不可点）；平板按真实 DPI
         _font = GetFont();
         EnsureEventSystem();
         BuildCanvas();
         BuildPanel();
+        BuildSummary();
     }
 
     public void Bind(EventDirectorModule events, EventCueResolver resolver)
     {
+        Unsubscribe();
         _events = events;
         _resolver = resolver;
         if (_events != null && _events.Director != null)
@@ -70,7 +90,7 @@ public sealed class M0EventOverlay : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
+    private void Unsubscribe()
     {
         if (_events != null && _events.Director != null)
         {
@@ -79,12 +99,25 @@ public sealed class M0EventOverlay : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        Unsubscribe();
+    }
+
     private void Update()
     {
         if (_toastRoot != null && _toastRoot.activeSelf && Time.unscaledTime >= _toastUntil)
         {
             _toastRoot.SetActive(false);
         }
+    }
+
+    /// <summary>新一轮开始：收起事件面板、Toast 与结算卡。</summary>
+    public void ResetForNewRun()
+    {
+        HidePanel();
+        if (_toastRoot != null) _toastRoot.SetActive(false);
+        HideSummary();
     }
 
     /// <summary>开发/测试用：点第一个选择（与按钮走同一条 OfferChoice 路径）。</summary>
@@ -137,10 +170,11 @@ public sealed class M0EventOverlay : MonoBehaviour
         {
             EventChoice choice = def.Choices[i];
             string id = choice.Id;
-            CreateActionButton(_choiceColumn, choice.Label, 56f, 16f, delegate
+            // 数字前缀 = 键盘快捷键提示（桌面键鼠与触控同等重要，需求 5.1）
+            CreateActionButton(_choiceColumn, (i + 1) + "  " + choice.Label, 56f, 16f, delegate
             {
                 if (_events != null) _events.OfferChoice(id);
-            });
+            }, id);
             ChoiceButtonCount++;
         }
 
@@ -152,7 +186,17 @@ public sealed class M0EventOverlay : MonoBehaviour
             CreateActionButton(_microColumn, micro.Action, 48f, 14f, delegate
             {
                 if (_events != null && _events.OfferMicro(id)) ShowToast(feedback);
-            });
+            }, micro.Id);
+        }
+
+        Canvas.ForceUpdateCanvases();
+        for (int i = 0; i < _choiceRects.Count; i++)
+        {
+            RectTransform rect = _choiceRects[i];
+            if (rect == null) continue;
+            Vector3 center = rect.TransformPoint(rect.rect.center);
+            Debug.Log("[M0Loop] 选择按钮 " + _choiceIds[i] + " 屏幕中心 (" + Mathf.RoundToInt(center.x) + ","
+                + Mathf.RoundToInt(center.y) + ") 屏幕 " + Screen.width + "x" + Screen.height);
         }
 
         Debug.Log("[M0Loop] 事件界面已呈现 " + def.Id + "，选择按钮 " + ChoiceButtonCount
@@ -173,6 +217,8 @@ public sealed class M0EventOverlay : MonoBehaviour
             if (_spawned[i] != null) Destroy(_spawned[i]);
         }
         _spawned.Clear();
+        _choiceIds.Clear();
+        _choiceRects.Clear();
     }
 
     private void ShowToast(string text)
@@ -181,6 +227,22 @@ public sealed class M0EventOverlay : MonoBehaviour
         _toast.text = text;
         _toastRoot.SetActive(true);
         _toastUntil = Time.unscaledTime + 2.8f;
+    }
+
+    /// <summary>PR-3：显示本轮结算卡（body 为多行文本，buttonLabel 为再来一次按钮文案）。</summary>
+    public void ShowSummary(string body, string buttonLabel)
+    {
+        if (_summaryRoot == null) return;
+        if (_summaryBody != null) _summaryBody.text = body;
+        if (_summaryButtonLabel != null) _summaryButtonLabel.text = buttonLabel;
+        _summaryRoot.SetActive(true);
+        Canvas.ForceUpdateCanvases();
+        Debug.Log("[M0Loop] 结算卡已显示");
+    }
+
+    public void HideSummary()
+    {
+        if (_summaryRoot != null) _summaryRoot.SetActive(false);
     }
 
     // ---------- UGUI 构建 ----------
@@ -287,9 +349,78 @@ public sealed class M0EventOverlay : MonoBehaviour
         _panel.SetActive(false);
     }
 
-    private void CreateActionButton(RectTransform parent, string label, float heightDp, float fontDp, Action onClick)
+    /// <summary>PR-3：结算卡（全屏半透明遮罩 + 居中卡片 + 再来一次按钮）。</summary>
+    private void BuildSummary()
     {
-        GameObject go = new GameObject("Action", typeof(RectTransform));
+        _summaryRoot = new GameObject("SummaryRoot", typeof(RectTransform));
+        RectTransform rootRect = (RectTransform)_summaryRoot.transform;
+        rootRect.SetParent(_safeRoot, false);
+        Stretch(rootRect, 0f, 0f);
+        Image dim = _summaryRoot.AddComponent<Image>();
+        dim.color = new Color(0f, 0f, 0f, 0.55f);
+        dim.raycastTarget = true;
+
+        GameObject card = new GameObject("SummaryCard", typeof(RectTransform));
+        RectTransform cardRect = (RectTransform)card.transform;
+        cardRect.SetParent(rootRect, false);
+        cardRect.anchorMin = new Vector2(0.5f, 0.5f);
+        cardRect.anchorMax = new Vector2(0.5f, 0.5f);
+        cardRect.pivot = new Vector2(0.5f, 0.5f);
+        cardRect.sizeDelta = new Vector2(Mathf.Min(Screen.width - 64f * _dp, 640f * _dp), 0f);
+
+        VerticalLayoutGroup layout = card.AddComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset((int)(22f * _dp), (int)(22f * _dp), (int)(18f * _dp), (int)(18f * _dp));
+        layout.spacing = 12f * _dp;
+        layout.childForceExpandWidth = true;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandHeight = false;
+        ContentSizeFitter fitter = card.AddComponent<ContentSizeFitter>();
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        Image cardBg = card.AddComponent<Image>();
+        cardBg.color = new Color(0.06f, 0.07f, 0.09f, 0.96f);
+
+        Text title = CreateText(cardRect, "SummaryTitle", 24f, TextAnchor.MiddleCenter);
+        title.fontStyle = FontStyle.Bold;
+        title.color = Color.white;
+        title.text = "本轮结算";
+
+        _summaryBody = CreateText(cardRect, "SummaryBody", 17f, TextAnchor.UpperLeft);
+        _summaryBody.color = new Color(0.92f, 0.94f, 0.96f, 1f);
+        _summaryBody.lineSpacing = 1.3f;
+        _summaryBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+        _summaryBody.verticalOverflow = VerticalWrapMode.Overflow;
+        LayoutElement bodyLayout = _summaryBody.gameObject.AddComponent<LayoutElement>();
+        bodyLayout.minHeight = 230f * _dp;
+        bodyLayout.preferredHeight = 230f * _dp;
+
+        RectTransform labelRect;
+        GameObject restart = CreateButton(cardRect, "RestartButton", "再来一次（R）", 56f, 17f, delegate
+        {
+            Action handler = RestartClicked;
+            if (handler != null) handler();
+        }, out labelRect);
+        LayoutElement restartLayout = restart.GetComponent<LayoutElement>();
+        restartLayout.minHeight = 56f * _dp;
+        restartLayout.preferredHeight = 56f * _dp;
+        _summaryButtonLabel = labelRect.GetComponent<Text>();
+
+        _summaryRoot.SetActive(false);
+    }
+
+    private void CreateActionButton(RectTransform parent, string label, float heightDp, float fontDp, Action onClick, string id)
+    {
+        RectTransform labelRect;
+        GameObject go = CreateButton(parent, "Action", label, heightDp, fontDp, onClick, out labelRect);
+        _spawned.Add(go);
+        _choiceIds.Add(id);
+        _choiceRects.Add((RectTransform)go.transform);
+    }
+
+    private GameObject CreateButton(RectTransform parent, string name, string label, float heightDp, float fontDp, Action onClick, out RectTransform labelRect)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform));
         RectTransform rect = (RectTransform)go.transform;
         rect.SetParent(parent, false);
         LayoutElement layout = go.AddComponent<LayoutElement>();
@@ -304,6 +435,7 @@ public sealed class M0EventOverlay : MonoBehaviour
         button.onClick.AddListener(delegate
         {
             button.interactable = false;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             onClick();
         });
 
@@ -311,8 +443,8 @@ public sealed class M0EventOverlay : MonoBehaviour
         Stretch(text.rectTransform, 8f * _dp, 2f * _dp);
         text.text = label;
         text.color = Color.white;
-
-        _spawned.Add(go);
+        labelRect = text.rectTransform;
+        return go;
     }
 
     private Text CreateText(RectTransform parent, string name, float fontDp, TextAnchor anchor)

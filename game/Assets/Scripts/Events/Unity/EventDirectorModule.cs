@@ -29,10 +29,21 @@ namespace SZDQ.Events
         public EventDirectorCore Director { get { return _director; } }
         public EventCatalog Catalog { get { return _catalog; } }
 
+        /// <summary>
+        /// 可选事件白名单（M0 五分钟闭环切片用）：非空时只启用列出的 event id，
+        /// 其余事件（随机暴雨/时间窗/其它信号事件）不进入本模块的目录，避免抢占事件槽与冷却。
+        /// 默认 null → 完整 12 事件（M1 行为不变）。
+        /// </summary>
+        public string[] EventIdFilter;
+
         public bool Initialize(GameContext context)
         {
             _context = context;
             _catalog = EventCatalog.Build(context == null ? null : context.Config);
+            if (EventIdFilter != null && EventIdFilter.Length > 0)
+            {
+                _catalog = _catalog.Subset(EventIdFilter);
+            }
 
             for (int i = 0; i < _catalog.Errors.Count; i++)
             {
