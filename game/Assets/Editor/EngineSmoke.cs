@@ -27,6 +27,7 @@ public static class EngineSmoke
         {
             "Assets/Scenes/M0Demo.unity",
             "Assets/Scenes/M1_Segment.unity",
+            "Assets/Scenes/S3MainRoad.unity",
             "Assets/Models/Ebike/EB_主角电鸡.prefab"
         };
         sb.AppendLine("  \"assets\": {");
