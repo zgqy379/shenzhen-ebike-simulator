@@ -31,6 +31,7 @@ namespace SZDQ.SelfCheck
             CheckReport report = DataFoundationChecks.RunAll(gameDir);
             S3SegmentChecks.RunAll(gameDir, report);
             BootstrapWiringChecks.RunAll(gameDir, report);
+            WebIOChecks.RunAll(gameDir, report);
 
             if (report.Failures.Count > 0)
             {

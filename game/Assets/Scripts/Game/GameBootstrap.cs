@@ -29,6 +29,9 @@ namespace SZDQ.Game
         [Tooltip("配置子目录。留空 = 真实配置集 Assets/Config/{Events,Rules,Tuning,AI,UI}（默认）；填 Sample 才加载样例集")]
         public string configSubFolder = "";
 
+        [Tooltip("调试：强制走 WebGL 的 Resources/ConfigBundle 路径（编辑器里也能验证 WebGL 配置链）")]
+        public bool forceConfigBundle = false;
+
         [Header("调试")]
         [Tooltip("启动时把问题清单打进 Console")]
         public bool logIssues = true;
@@ -69,8 +72,43 @@ namespace SZDQ.Game
         {
             SetState(GameState.LoadingConfig);
 
-            string dir = Path.Combine(Application.dataPath, configFolder);
-            ConfigCatalog catalog = ConfigLoader.Load(dir, string.IsNullOrEmpty(configSubFolder) ? null : configSubFolder);
+            string sub = string.IsNullOrEmpty(configSubFolder) ? null : configSubFolder;
+            ConfigCatalog catalog;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            catalog = LoadConfigFromBundle(sub);
+#else
+            if (forceConfigBundle) catalog = LoadConfigFromBundle(sub);
+            else
+            {
+                string dir = Path.Combine(Application.dataPath, configFolder);
+                catalog = ConfigLoader.Load(dir, sub);
+            }
+#endif
+            CompleteInitialization(catalog);
+        }
+
+        public static ConfigCatalog LoadConfigFromBundle(string sub)
+        {
+            ConfigCatalog catalog = new ConfigCatalog();
+            TextAsset asset = Resources.Load<TextAsset>("ConfigBundle");
+            if (asset == null)
+            {
+                catalog.AddError("Config：找不到 Resources/ConfigBundle（WebGL 必须先生成配置 bundle）");
+                return catalog;
+            }
+
+            Dictionary<string, string> texts;
+            string error;
+            if (!ConfigBundle.TryParse(asset.text, out texts, out error))
+            {
+                catalog.AddError("Config bundle 解析失败：" + (error ?? "未知错误"));
+                return catalog;
+            }
+            return ConfigLoader.LoadFromTexts(texts, sub);
+        }
+
+        private void CompleteInitialization(ConfigCatalog catalog)
+        {
             Context = new GameContext(catalog);
             for (int i = 0; i < catalog.Errors.Count; i++)
             {

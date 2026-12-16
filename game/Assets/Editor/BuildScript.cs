@@ -288,6 +288,10 @@ public static class BuildScript
     // 写法取自可行性验证分支 feat/web-export-2026-12 的实测通过版（web-build-09.log）。
     static void ConfigureWebGLPlayer()
     {
+        if (!ConfigBundleBuilder.Build())
+        {
+            throw new InvalidOperationException("WebGL 配置 bundle 生成失败，取消构建");
+        }
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
         PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
