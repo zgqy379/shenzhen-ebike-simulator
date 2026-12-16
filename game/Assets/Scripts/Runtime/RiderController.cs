@@ -101,6 +101,7 @@ public class RiderController : MonoBehaviour
     private float _brake;           // 本帧刹车，0..1
     private float _driveLoad;       // 本帧驱动负载，给电机声用
     private bool _configured;
+    private float _initialBatteryPercent;
 
     // ---------------- 对外只读状态（HUD、电机声、验收脚本都读这里） ----------------
 
@@ -163,7 +164,18 @@ public class RiderController : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody>();
         if (visualRoot == null && transform.childCount > 0) visualRoot = transform.GetChild(0);
+        _initialBatteryPercent = batteryPercent;
         ConfigureBody();
+    }
+
+    /// <summary>
+    /// 复位本轮里程与电量（M0 五分钟闭环「再来一次」用）。
+    /// 只回卷统计量，位置与速度复位由 <see cref="Teleport"/> 负责。
+    /// </summary>
+    public void ResetTrip()
+    {
+        DistanceMeters = 0f;
+        batteryPercent = _initialBatteryPercent;
     }
 
     private void ConfigureBody()
