@@ -236,6 +236,66 @@ def frame_stats(deltas_ms):
     }
 
 
+# ---------------------------------------------------------------- 引擎侧帧日志（本项目 M1PerfStats）
+ENGINE_WINDOW_RE = re.compile(
+    r"\[M1-PERF\]\s*fps=([\d.]+)\s+frameMs=([\d.]+).*?"
+    r"drawCalls=(-?\d+)\s+triangles=(-?\d+).*?"
+    r"p99Ms=([\d.]+)\s+low1Fps=([\d.]+)\s+maxMs=([\d.]+)")
+ENGINE_AGG_RE = re.compile(
+    r"\[M1-PERF60\]\s*seconds=([\d.]+)\s+frames=(\d+)\s+avgFps=([\d.]+).*?"
+    r"p99Ms=([\d.]+)\s+low1Fps=([\d.]+)\s+maxMs=([\d.]+).*?"
+    r"dcMax=(\d+)\s+triMax=(\d+)")
+
+
+def parse_engine_perf(log_text):
+    """解析 M1PerfStats 打印的 3s 窗口与 60s 聚合。
+
+    采样器自带的 SurfaceFlinger/gfxinfo 路径在 BLAST SurfaceView 上可能取空，
+    引擎日志是本项目的兜底且口径更接近真实脚本帧时间。返回汇总与逐窗序列。
+    """
+    windows, aggs = [], []
+    if isinstance(log_text, str):
+        log_text = log_text.splitlines()
+    for line in log_text:
+        m = ENGINE_WINDOW_RE.search(line)
+        if m:
+            windows.append({
+                "fps": float(m.group(1)), "frame_ms": float(m.group(2)),
+                "draw_calls": int(m.group(3)), "triangles": int(m.group(4)),
+                "p99_ms": float(m.group(5)), "low1_fps": float(m.group(6)),
+                "max_ms": float(m.group(7)),
+            })
+            continue
+        m = ENGINE_AGG_RE.search(line)
+        if m:
+            aggs.append({
+                "seconds": float(m.group(1)), "frames": int(m.group(2)),
+                "avg_fps": float(m.group(3)), "p99_ms": float(m.group(4)),
+                "low1_fps": float(m.group(5)), "max_ms": float(m.group(6)),
+                "dc_max": int(m.group(7)), "tri_max": int(m.group(8)),
+            })
+    out = {"window_count": len(windows), "agg60_count": len(aggs)}
+    if windows:
+        fps = sorted(w["fps"] for w in windows)
+        maxms = sorted(w["max_ms"] for w in windows)
+        out.update({
+            "fps_median": round(pct(fps, 50), 2),
+            "fps_min": round(min(fps), 2),
+            "fps_p1": round(pct(fps, 1), 2),
+            "framems_median": round(pct(sorted(w["frame_ms"] for w in windows), 50), 2),
+            "maxms_worst": round(maxms[-1], 2),
+            "long_frames_over_100ms": sum(1 for w in windows if w["max_ms"] > 100),
+            "draw_calls_max": max(w["draw_calls"] for w in windows),
+            "triangles_max": max(w["triangles"] for w in windows),
+        })
+    if aggs:
+        out["agg60_avgfps_min"] = round(min(a["avg_fps"] for a in aggs), 2)
+        out["agg60_maxms_worst"] = round(max(a["max_ms"] for a in aggs), 2)
+    out["windows"] = windows
+    out["aggs60"] = aggs
+    return out
+
+
 # ---------------------------------------------------------------- 设备信息
 def device_info(adb):
     info = {
@@ -377,7 +437,16 @@ class Sampler:
             th_raw = self.adb.shell(["cat", "/sys/class/thermal/thermal_zone0/type",
                                      "/sys/class/thermal/thermal_zone0/temp"], timeout=20)
         temps = parse_thermal(th_raw)
-        return {"t_s": t_s, "memory": mem, "battery": bat, "thermal_c": temps}
+        pid = self.adb.shell(["pidof", self.a.package]).strip()
+        return {
+            "t_s": t_s,
+            "pid": pid,
+            "memory": mem,
+            "battery": bat,
+            "thermal_c": temps,
+            "battery_raw": (bat_raw or "")[-1500:],
+            "thermal_raw": (th_raw or "")[-1500:],
+        }
 
     # --- 事件
     def collect_events(self):
@@ -429,6 +498,20 @@ class Sampler:
         self.adb.shell(["am", "force-stop", a.package], timeout=20)
         time.sleep(1.0)
         launch = self.launch()
+
+        # 持续落盘全量 logcat：结束时才 `logcat -d` 会被环形缓冲冲掉长测前半段，
+        # 30 分钟 soak 的引擎帧日志必须边跑边写。
+        stream_path = os.path.join(self.raw, f"logcat-stream-{index}.txt")
+        stream_f = open(stream_path, "wb")
+        lc_cmd = [self.adb.path]
+        if self.adb.serial:
+            lc_cmd += ["-s", self.adb.serial]
+        lc_cmd += ["logcat", "-v", "time"]
+        popen_kw = {"stdout": stream_f, "stderr": subprocess.STDOUT}
+        if os.name == "nt":
+            popen_kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        log_proc = subprocess.Popen(lc_cmd, **popen_kw)
+
         layer = None
         sf = self.adb.shell(["dumpsys", "SurfaceFlinger"], timeout=20)
         layer = find_layer(sf, a.package)
@@ -463,6 +546,20 @@ class Sampler:
                 self.adb.shell(a.cruise_command.split(), timeout=10)
                 next_cruise = elapsed + a.cruise_interval
             time.sleep(a.poll_interval)
+
+        # 循环可能在 next_mem 到达前退出（巡航 swipe 阻塞会拉长实际间隔），
+        # 无条件补一个结束时刻样本，保证内存曲线覆盖到 duration 末尾。
+        try:
+            end_sample = self.sample_system(round(time.time() - t0, 1))
+            if not mem_samples or end_sample["t_s"] - mem_samples[-1]["t_s"] >= 20:
+                mem_samples.append(end_sample)
+                if end_sample["battery"]:
+                    battery.append({"t_s": end_sample["t_s"], **end_sample["battery"]})
+                if end_sample["thermal_c"]:
+                    thermal.append({"t_s": end_sample["t_s"], "values": end_sample["thermal_c"]})
+        except Exception as e:  # 末点失败不影响主结论
+            self.log(f"结束内存采样失败（忽略）：{e}")
+
         deltas = state["deltas"]
         source = state["source"]
         gfxinfo = self.gfxinfo_summary()
@@ -479,6 +576,35 @@ class Sampler:
             events[k] = ev[k]
         events["pid_alive"] = ev.get("pid_alive")
         stats = self.unity_stats()
+
+        # 停止持续 logcat 并从完整日志解析引擎帧统计
+        engine_perf = {}
+        try:
+            log_proc.terminate()
+            try:
+                log_proc.wait(timeout=5)
+            except Exception:
+                log_proc.kill()
+            stream_f.close()
+            with open(stream_path, "r", encoding="utf-8", errors="replace") as f:
+                engine_perf = parse_engine_perf(f)
+        except Exception as e:
+            self.log(f"持续 logcat 收尾/解析失败（忽略）：{e}")
+
+        # 系统记录的进程退出原因（区分崩溃、低内存查杀与外部 force-stop）
+        exit_info_text = ""
+        try:
+            exit_info_text = self.adb.shell(
+                ["dumpsys", "activity", "exit-info", a.package], timeout=30)
+            with open(os.path.join(self.raw, "exit-info.txt"), "w", encoding="utf-8") as f:
+                f.write(exit_info_text)
+        except Exception:
+            pass
+
+        pid_trace = [{"t_s": m["t_s"], "pid": m.get("pid", "")} for m in mem_samples]
+        pids = {p["pid"] for p in pid_trace if p["pid"]}
+        pid_changed_in_window = len(pids) > 1
+
         fs = frame_stats(deltas)
         fs["source"] = source
         fs["gfxinfo"] = gfxinfo
@@ -494,11 +620,15 @@ class Sampler:
             "thermal": thermal,
             "events": events,
             "unity_stats": stats,
+            "engine_perf": engine_perf,
+            "pid_trace": pid_trace,
+            "pid_changed_in_window": pid_changed_in_window,
         }
         with open(os.path.join(self.raw, f"session-{index}.json"), "w", encoding="utf-8") as f:
             json.dump(sess, f, ensure_ascii=False, indent=2)
         self.log(f"第 {index} 局：帧源={source} 帧数={fs.get('frames')} 平均fps={fs.get('avg_fps')} "
-                 f"崩溃={len(events['crashes'])} ANR={len(events['anrs'])}")
+                 f"引擎窗={engine_perf.get('window_count')} 引擎fps中位={engine_perf.get('fps_median')} "
+                 f"PID变化={pid_changed_in_window} 崩溃={len(events['crashes'])} ANR={len(events['anrs'])}")
         return sess
 
 
@@ -796,8 +926,9 @@ def main(argv=None):
         if marker is None:
             marker = ff.get("logcat_marker")
         st = s["unity_stats"]
-        draw_calls = st.get("draw_calls", draw_calls)
-        triangles = st.get("triangles", triangles)
+        ep = s.get("engine_perf") or {}
+        draw_calls = st.get("draw_calls") or ep.get("draw_calls_max") or draw_calls
+        triangles = st.get("triangles") or ep.get("triangles_max") or triangles
 
     # 合并所有局的帧间隔做总体统计
     merged = []
@@ -850,6 +981,12 @@ def main(argv=None):
             "continuous_minutes": continuous_minutes,
             "is_emulator": dev["is_emulator"],
             "tier": args.tier,
+            "pid_changed_in_window": any(s.get("pid_changed_in_window") for s in sessions),
+            "engine": [
+                {k: v for k, v in (s.get("engine_perf") or {}).items()
+                 if k not in ("windows", "aggs60")}
+                for s in sessions
+            ],
         },
     }
     json_path = os.path.join(args.outdir, "m1-perf-data.json")
