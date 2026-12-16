@@ -21,6 +21,7 @@
 | Draw call / 三角形（稳态峰值） | **208 / 37,623** | 远低于高档预算，但场景极简 |
 | 高刷 / 刷新率 API | 应用侧请求与模式枚举正常；SurfaceFlinger 实际仍 50 Hz | **未完全适配**，见 §5 |
 | 30 min soak（run1，10:21–10:51） | 采样窗口内 PID 4762 不变，0 崩溃 / 0 ANR / 0 低内存查杀；PSS 209→275 MB | 进程稳定性通过；**内存增长趋势待定性**，见 §6 |
+| 增强复跑 run2（10:58 起） | 前约 6 min 稳定（引擎窗中位 60 fps、两条 PERF60 56.8/57.0）；11:04–11:10 遭每分钟外部 force-stop 与 adb server 重启，**中断作废**，见 §9 | 未取得第二个 30 min 窗口（设备被其他自动化占用） |
 | 中端 Android 基准机 | 无设备 | **未覆盖（硬件阻塞）** |
 | 转向多点 / 滑行阻力 / 倾角手感 | 需人工实车主观判定 | **未验证** |
 | 天气 / 多路段 / 最重负载、自动降档 | M0 不具备；降档属 M1 质量管理模块 | **未覆盖（范围/阶段阻塞）** |
@@ -113,4 +114,23 @@
 - `ride60-perf.csv`：60 s 采样解析出的 23 个性能窗口。
 - `logs/`：冷启动与 60 s 原始 logcat、am start 输出、soak 启动日志。
 - `soak30/`：首轮 30 min 采样器报告、JSON、gfxinfo 与末段 logcat。
-- `soak30-run2/`：增强采样器复跑产物（进行中/完成后回填）。
+- `soak30-run2/`：增强采样器复跑产物（**中途被外部 force-stop 循环打断，未跑满**，见 §9）；其中 `engine-perf-lines.txt` 为稳定期引擎帧行，`raw/exit-info.txt` 为系统退出记录，`raw/logcat-stream-1.txt` 为约 18 MB 全量日志（不入库）。
+
+## 9. run2 增强复跑中断记录（设备争用，非应用崩溃）
+
+为补齐 run1 的内存末点、持续帧日志与退出原因，用增强版 `perf_sampler.py`（`--mem-interval 120`、持续 `logcat`、PID/exit-info 留痕）于 10:58:43 启动 run2（采样器 PID 143892，应用初始 PID 17594）。
+
+- 10:58–11:04 约 6 min 稳定：解析出 111 个 `M1-PERF` 窗口，fps 中位 **60.0**、帧时中位 16.67 ms；两条完整 `PERF60`：`avgFps=56.8 / 57.0`，`dcMax=208`、`triMax=37617`；`low1≈9.9` 与 `maxMs≈2140–2156` 仍全部来自启动加载长帧，稳态无新增 >100 ms 长帧（10 条长帧集中在启动阶段）。
+- 11:04:35 起，系统 `exit-info` 连续记录外部停止：PID 23512（11:04:35）、23839（11:05:35）、24408（11:06:34）、24952（11:07:36）、25607（11:09:50）、26508（11:10:20）等，**全部为 `reason=10 USER_REQUESTED / subreason=21 FORCE_STOP`，crash buffer 为空**；期间 adb server 进程也被重启，导致持续 logcat 连接在 11:04:52 后断流。
+- 该节奏与采样器无关（脚本仅在开局 force-stop 一次，单局 1800 s 未到点），判断为**另一 adb 自动化会话/定时任务或人工在同一设备上反复启动-停止应用**。为避免互相注入输入与反复重启，已主动停止本会话的 run2 采样器（11:13 左右），未再争抢设备。
+- 影响：run2 **不能作为 30 min 稳定性或内存趋势的第二样本**；“Native Heap 是否持续线性增长”“30 min 持续帧分布”仍需在**无其他会话/定时任务占用该设备**时，用已修复的采样器独占复跑（命令见下）。run1 的 30 min 窗口结论（PID 稳定、0 崩溃/ANR、PSS 水位安全）不受影响，但内存增长定性仍未闭环。
+
+复跑命令（独占设备、关闭其他自动化后执行）：
+
+```powershell
+python tools/m1-verify/perf_sampler.py --serial ababef75 --tier high `
+  --duration 1800 --mem-interval 120 `
+  --adb D:\Androidsdk\platform-tools\adb.exe `
+  --cruise-command "input swipe 2818 1930 2828 1930 6000" --cruise-interval 7 `
+  --outdir "验收/M0/性能稳定性-OPPO-Pad3Pro-20261216-417abdc/soak30-run3"
+```
