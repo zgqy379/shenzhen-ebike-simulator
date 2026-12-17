@@ -25,6 +25,11 @@ public class M0Hud : MonoBehaviour
     private GUIStyle _line;
     private Texture2D _panel;
 
+    private float _fpsAccum;
+    private int _fpsFrames;
+    private float _fps;
+    private float _fpsLogTimer;
+
     private void Awake()
     {
         _panel = new Texture2D(1, 1);
@@ -36,6 +41,25 @@ public class M0Hud : MonoBehaviour
     {
         if (M0Input.HudTogglePressed) visible = !visible;
         if (M0Input.MuteTogglePressed) M0Sfx.ToggleMute();
+
+        // 帧率基线：模拟器上 Android 侧取不到 Unity 的帧统计（Unity 用自己的 SurfaceView 直出，
+        // dumpsys gfxinfo / SurfaceFlinger --latency 都没有帧时间戳），所以在引擎侧实测并显示。
+        _fpsAccum += Time.unscaledDeltaTime;
+        _fpsFrames++;
+        if (_fpsFrames >= 30)
+        {
+            _fps = _fpsFrames / Mathf.Max(_fpsAccum, 0.0001f);
+            _fpsAccum = 0f;
+            _fpsFrames = 0;
+        }
+
+        // 每 3 秒打一条日志，留一份文本证据（截图之外的第二重核对）。
+        _fpsLogTimer += Time.unscaledDeltaTime;
+        if (_fpsLogTimer >= 3f)
+        {
+            _fpsLogTimer = 0f;
+            Debug.Log(string.Format("[M0-FPS] {0:F1} fps", _fps));
+        }
     }
 
     private void OnGUI()
@@ -60,7 +84,7 @@ public class M0Hud : MonoBehaviour
         float x = 18f * s;
         float y = 16f * s;
         float w = 250f * s;
-        float h = 150f * s;
+        float h = 170f * s;
 
         GUI.DrawTexture(new Rect(x - 8f * s, y - 8f * s, w, h), _panel);
 
@@ -85,6 +109,9 @@ public class M0Hud : MonoBehaviour
             ? string.Format("AI  {0} / 池 {1}", traffic.ActiveCount, traffic.Capacity)
             : "AI  -";
         GUI.Label(new Rect(x, y, w, 20f * s), poolText, _line);
+        y += 20f * s;
+
+        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("帧率  {0,5:F1} FPS", _fps), _line);
 
         // 触屏控件出现后（真机）不再绘制键盘提示，避免与左半屏转向热区重叠。
         if (!M0TouchState.ControlsVisible)
