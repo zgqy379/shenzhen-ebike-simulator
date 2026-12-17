@@ -20,7 +20,7 @@ public static class M0ArtProbe
 {
     private const string ScenePath = "Assets/Scenes/M0Demo.unity";
     private const string Marker = "[M0ArtProbe]";
-    private const string OutRel = "验收/M0/深度优化-20261217";
+    private const string OutRel = "验收/M0/图生3D-20261217";
     private const double TimeoutSeconds = 300.0;
     private const int Width = 1600;
     private const int Height = 900;

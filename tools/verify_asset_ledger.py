@@ -28,6 +28,7 @@ SCOPE = [
     ('game/Assets/Models', {'.obj', '.prefab'}),
     ('game/Assets/Materials', {'.mat'}),
     ('game/Assets/Meshes', {'.asset'}),
+    ('game/Assets/Textures/EbikeDetail', {'.png'}),
 ]
 
 REQUIRED_FIELDS = [

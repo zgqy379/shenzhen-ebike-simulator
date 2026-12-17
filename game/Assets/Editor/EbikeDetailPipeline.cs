@@ -55,6 +55,8 @@ public static class EbikeDetailPipeline
         new MatSpec("Pants", "EBDetail_Pants", new Color(0.085f, 0.10f, 0.135f), 0.0f, 0.28f),
         new MatSpec("Skin", "EBDetail_Skin", new Color(0.64f, 0.46f, 0.35f), 0.0f, 0.34f),
         new MatSpec("Helmet", "EBDetail_Helmet", new Color(0.70f, 0.72f, 0.75f), 0.06f, 0.62f),
+        // 2026-12-17 外卖保温箱：Stable Fast 3D 图生 3D（1024 BaseColor + Normal），非程序化。
+        new MatSpec("DeliveryBox", "EBDetail_DeliveryBox", new Color(0.62f, 0.62f, 0.63f), 0.0f, 0.22f),
     };
 
     private static readonly Dictionary<string, string> PartMaterial = new Dictionary<string, string>
@@ -78,7 +80,7 @@ public static class EbikeDetailPipeline
         { "Rider_HelmetTrim", "Dark" },
         { "Rider_Skin", "Skin" },
         { "Rider_Helmet", "Helmet" },
-        { "Delivery_Box", "Shirt" },
+        { "Delivery_Box", "DeliveryBox" },
     };
 
     private static string GameRoot { get { return Path.GetDirectoryName(Application.dataPath).Replace("\\", "/"); } }
@@ -120,6 +122,22 @@ public static class EbikeDetailPipeline
             Debug.Log(Marker + " OBJ meshes=" + meshes.Count);
 
             // 2) 材质
+            const string DeliveryBoxBaseTex = "Assets/Textures/EbikeDetail/DeliveryBox_BaseColor.png";
+            const string DeliveryBoxNormalTex = "Assets/Textures/EbikeDetail/DeliveryBox_Normal.png";
+            TextureImporter nti = AssetImporter.GetAtPath(DeliveryBoxNormalTex) as TextureImporter;
+            if (nti != null && nti.textureType != TextureImporterType.NormalMap)
+            {
+                nti.textureType = TextureImporterType.NormalMap;
+                nti.SaveAndReimport();
+            }
+            TextureImporter bti = AssetImporter.GetAtPath(DeliveryBoxBaseTex) as TextureImporter;
+            if (bti != null)
+            {
+                bool dirty = false;
+                if (!bti.sRGBTexture) { bti.sRGBTexture = true; dirty = true; }
+                if (bti.maxTextureSize > 1024) { bti.maxTextureSize = 1024; dirty = true; }
+                if (dirty) bti.SaveAndReimport();
+            }
             var mats = new Dictionary<string, Material>();
             Shader sh = Shader.Find("Universal Render Pipeline/Lit");
             if (sh == null) sh = Shader.Find("Standard");
@@ -139,6 +157,20 @@ public static class EbikeDetailPipeline
                 m.SetColor("_Color", spec.Base);
                 m.SetFloat("_Metallic", spec.Metallic);
                 m.SetFloat("_Smoothness", spec.Smoothness);
+                if (spec.Key == "DeliveryBox")
+                {
+                    Texture2D baseTex = AssetDatabase.LoadAssetAtPath<Texture2D>(DeliveryBoxBaseTex);
+                    Texture2D nrmTex = AssetDatabase.LoadAssetAtPath<Texture2D>(DeliveryBoxNormalTex);
+                    if (baseTex != null) { m.SetTexture("_BaseMap", baseTex); m.SetTexture("_MainTex", baseTex); }
+                    if (nrmTex != null)
+                    {
+                        m.SetTexture("_BumpMap", nrmTex);
+                        m.EnableKeyword("_NORMALMAP");
+                        m.SetFloat("_BumpScale", 0.8f);
+                    }
+                    m.SetFloat("_Smoothness", 0.22f);
+                    m.SetFloat("_Metallic", 0f);
+                }
                 if (spec.Emission.HasValue)
                 {
                     m.EnableKeyword("_EMISSION");
@@ -171,7 +203,7 @@ public static class EbikeDetailPipeline
             AddMeshObj(bodyBone, "EB_Body_Dark", null, mats, "Dark", bodyDark);
             AddMeshObj(bodyBone, "EB_Metal", meshes, mats, "Metal", null);
             AddMeshObj(bodyBone, "Tail", meshes, mats, "LightRear", null, "EB_LightRear");
-            AddMeshObj(deliveryBone, "Delivery_Box", meshes, mats, "Shirt", null);
+            AddMeshObj(deliveryBone, "Delivery_Box", meshes, mats, "DeliveryBox", null, "Delivery_Box_SF3D");
             deliveryBone.gameObject.SetActive(false);
 
             // 骑手（挂骨盆骨，骨有偏移：子件反向抵消到世界坐标）
@@ -236,7 +268,7 @@ public static class EbikeDetailPipeline
             checks["prefabExists"] = loaded != null;
             checks["animatorBound"] = pa != null && pa.bodyBone != null && pa.steerBone != null && pa.wheelFront != null && pa.wheelRear != null && pa.riderBone != null && pa.headBone != null;
             checks["rendererBudget"] = rends.Length >= 14 && rends.Length <= 20;
-            checks["triangleBudget"] = tri >= 8000 && tri <= 24000; // 2026-12-17 深度细节：骑手胶囊肢体/减震弹簧/线缆后实测 21k
+            checks["triangleBudget"] = tri >= 20000 && tri <= 45000; // 2026-12-17 外卖箱图生3D（7568v/13690tri）并入：实测约 34.4k
             checks["forwardPlusZ"] = forwardOk;
             checks["materialsApplied"] = rends.Length > 0 && AllMaterials(rends);
             checks["meshesReadable"] = true;

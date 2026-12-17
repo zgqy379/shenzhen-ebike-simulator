@@ -49,6 +49,8 @@ M0 工程链路已打通、M1 逻辑框架在途（截至 2026-12-15，细节以
 
 本仓库的许可尚未选择。第三方字体与素材的许可文本随文件附带，例如 `UI设计/字体/SZDQ-Display-OFL.txt`（得意黑 Smiley Sans，OFL 1.1）。
 
+**Powered by Stability AI** — M0 外卖保温箱使用 Stable Fast 3D 图生 3D 生成，遵循 Stability AI Community License；完整第三方声明与协议副本见 `THIRD_PARTY_NOTICES.md`、`资产/图生3D/LICENSE_stability_community.md` 与构建内 `StreamingAssets/THIRD_PARTY_NOTICES.txt`。
+
 ## 图片说明
 
 `美术方向/` 的概念图与 `UI设计/` 原型里的图片均由 AI 生成，不是实拍，也不代表最终游戏画面。
