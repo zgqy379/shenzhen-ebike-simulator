@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>车公庙 → 白石洲 · 真实地图下班线 · 深圳电鸡模拟器</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0b0a">
+<style>
+  @font-face { font-family: 'SZDQ Display'; src: url('../../UI设计/字体/SmileySans-Oblique.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'SZDQ Digit'; src: url('../../UI设计/字体/Barlow-SemiBold.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+  :root { --bg:#0c0b0a; --paper:#f2ece0; --dim:#b9b2a5; --faint:#8b8577; --amber:#f6b51d; --amber-hi:#ffc94a; --line:rgba(242,236,224,.16); --line-2:rgba(242,236,224,.3); --bad:#e2533c; --good:#52c98a; --display:'SZDQ Display','Microsoft YaHei',sans-serif; --digit:'SZDQ Digit','Barlow SemiBold',ui-monospace,monospace; --text:'Noto Sans SC','Microsoft YaHei',system-ui,sans-serif; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html,body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--paper); font-family:var(--text); }
+  #scene { position:fixed; inset:0; width:100%; height:100%; display:block; outline:none; }
+  body.hide-hud #hud, body.hide-hud #hint-bar { opacity:0 !important; pointer-events:none !important; }
+  #hud { position:fixed; inset:0; z-index:10; pointer-events:none; transition:opacity .25s; }
+  .vignette { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%); }
+
+  /* 顶左：路线牌 */
+  #route-card { position:absolute; left:22px; top:calc(18px + var(--safe-t)); max-width:min(460px, 48vw); padding: 10px 0 10px 15px; border-left:3px solid var(--amber); background:linear-gradient(90deg, rgba(9,8,7,.72), rgba(9,8,7,0)); text-shadow:0 1px 8px rgba(0,0,0,.65); }
+  #route-kicker { font-family:var(--digit); font-size:10.5px; letter-spacing:.16em; color:var(--amber); text-transform:uppercase; }
+  #route-road { font-family:var(--display); font-size:clamp(22px, 2.4vw, 32px); line-height:1.08; margin-top:3px; letter-spacing:.02em; }
+  #route-sub { font-size:11.5px; color:var(--dim); margin-top:4px; display:flex; gap:12px; flex-wrap:wrap; }
+  #route-sub b { color:var(--paper); font-family:var(--digit); font-weight:400; }
+  .bar { height:3px; background:rgba(242,236,224,.18); margin-top:9px; position:relative; overflow:hidden; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; background:var(--amber); width:0%; transition:width .25s linear; }
+  #prog-meta { display:flex; justify-content:space-between; font-family:var(--digit); font-size:10px; color:var(--dim); margin-top:4px; letter-spacing:.06em; }
+
+  /* 顶右：小地图 */
+  #mini-card { position:absolute; right:22px; top:calc(18px + var(--safe-t)); width:188px; padding:8px; background:rgba(12,11,10,.72); border:1px solid var(--line); border-radius:3px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  #minimap { display:block; width:170px; height:170px; image-rendering:auto; }
+  #mini-foot { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:10px; color:var(--dim); }
+  #mini-foot b { color:var(--amber); font-family:var(--digit); font-weight:400; }
+  #mini-n { position:absolute; right:12px; top:14px; width:20px; height:20px; border-radius:50%; background:rgba(12,11,10,.8); border:1px solid var(--line-2); font-family:var(--digit); font-size:9px; line-height:18px; text-align:center; color:var(--paper); }
+
+  /* 底左：速度 */
+  #speed-cluster { position:absolute; left:24px; bottom:calc(20px + var(--safe-b)); padding-left:15px; border-left:3px solid var(--paper); text-shadow:0 1px 10px rgba(0,0,0,.65); }
+  #speed-row { display:flex; align-items:baseline; gap:8px; }
+  #speed-num { font-family:var(--digit); font-weight:400; font-size:clamp(52px, 6vw, 78px); line-height:.92; letter-spacing:-.02em; }
+  #speed-unit { font-family:var(--digit); font-size:12px; color:var(--dim); letter-spacing:.1em; }
+  #speed-bar { width:170px; height:3px; background:rgba(242,236,224,.2); margin-top:6px; }
+  #speed-bar > i { display:block; height:100%; width:0%; background:var(--paper); transition:width .1s linear; }
+  #ride-meta { font-family:var(--digit); font-size:10.5px; color:var(--dim); margin-top:5px; letter-spacing:.08em; }
+  #ride-meta b { color:var(--amber); font-weight:400; }
+
+  /* 底中：提示 */
+  #hint-bar { position:absolute; left:50%; bottom:calc(22px + var(--safe-b)); transform:translateX(-50%); font-size:11.5px; color:var(--dim); background:rgba(9,8,7,.6); border:1px solid var(--line); border-radius:2px; padding:6px 12px; white-space:nowrap; transition:opacity .25s; }
+  #hint-bar b { color:var(--paper); font-family:var(--digit); font-weight:400; }
+  #top-actions { position:absolute; right:22px; bottom:calc(22px + var(--safe-b)); display:flex; gap:6px; pointer-events:auto; }
+  .mini-btn { font-family:var(--digit); font-size:10.5px; letter-spacing:.06em; color:var(--paper); background:rgba(12,11,10,.7); border:1px solid var(--line-2); border-radius:2px; padding:6px 10px; cursor:pointer; }
+  .mini-btn:hover { border-color:var(--amber); color:var(--amber); }
+  #toast { position:absolute; left:50%; top:calc(24px + var(--safe-t)); transform:translate(-50%, -6px); background:rgba(12,11,10,.9); border:1px solid var(--line); border-left:3px solid var(--amber); padding:7px 14px; font-size:12px; opacity:0; transition:opacity .2s, transform .2s; white-space:nowrap; max-width:86vw; overflow:hidden; text-overflow:ellipsis; }
+  #toast.show { opacity:1; transform:translate(-50%, 0); }
+
+  /* 遮罩通用 */
+  .overlay { position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; transition:opacity .35s; }
+  .overlay.hidden { opacity:0; pointer-events:none; }
+  #start-screen { background:linear-gradient(90deg, rgba(7,7,6,.96) 0%, rgba(7,7,6,.92) 34%, rgba(7,7,6,.72) 47%, rgba(7,7,6,.18) 62%, rgba(7,7,6,0) 74%); justify-content:flex-start; }
+  #start-screen .panel { width:min(580px, 56vw); margin-left:clamp(22px, 5vw, 76px); padding: 20px 0; text-shadow:0 1px 12px rgba(0,0,0,.55); max-height:calc(100vh - 20px); overflow:auto; }
+  .kicker { font-family:var(--digit); font-size:11px; letter-spacing:.18em; color:var(--amber); text-transform:uppercase; }
+  h1.brand { font-family:var(--display); font-weight:400; font-size:clamp(40px, 5.4vw, 72px); line-height:.98; margin:10px 0 6px; letter-spacing:.01em; }
+  h1.brand em { font-style:normal; color:var(--amber); }
+  .lead { font-size:13.5px; line-height:1.72; color:var(--dim); margin:12px 0 0; max-width:520px; }
+  .lead b { color:var(--paper); font-weight:600; }
+  .route-line { display:flex; align-items:center; gap:10px; margin-top:16px; font-size:12px; color:var(--paper); flex-wrap:wrap; }
+  .route-line .dot { width:7px; height:7px; background:var(--amber); display:inline-block; }
+  .route-line .dot.end { background:var(--good); }
+  .route-line .ln { width:46px; height:1px; background:var(--line-2); }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; margin-top:16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stats div { padding:9px 8px 9px 0; }
+  .stats b { display:block; font-family:var(--digit); font-weight:400; font-size:19px; color:var(--paper); letter-spacing:.01em; }
+  .stats span { font-size:10px; color:var(--faint); letter-spacing:.04em; }
+  .cl-row { display:flex; align-items:center; gap:10px; margin-top:14px; }
+  .cl-row .label { font-size:11px; color:var(--faint); width:34px; flex:0 0 auto; letter-spacing:.08em; }
+  .choice-row { display:flex; flex-wrap:wrap; gap:0 16px; }
+  .chip { appearance:none; background:transparent; border:0; border-bottom:2px solid transparent; color:var(--dim); font-family:var(--text); font-size:13px; padding:5px 2px; cursor:pointer; transition:color .15s, border-color .15s; }
+  .chip:hover { color:var(--paper); }
+  .chip.active { color:var(--paper); border-bottom-color:var(--amber); }
+  .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:16px; padding:13px 18px; border:0; border-radius:3px; background:var(--amber); color:#1a1204; font-family:var(--display); font-weight:400; font-size:22px; letter-spacing:.04em; cursor:pointer; }
+  .btn-primary:hover { background:var(--amber-hi); }
+  .start-foot { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:11.5px; color:var(--dim); gap:12px; flex-wrap:wrap; }
+  .start-foot a { color:var(--dim); text-decoration:none; border-bottom:1px solid var(--line-2); padding-bottom:1px; }
+  .start-foot a:hover { color:var(--amber); border-color:var(--amber); }
+  .keys { display:grid; grid-template-columns:repeat(2, 1fr); gap:4px 24px; margin-top:14px; font-size:11.5px; color:var(--dim); }
+  .keys b { color:var(--paper); font-family:var(--digit); font-weight:400; margin-right:5px; }
+
+  #loader { position:fixed; inset:0; z-index:60; background:#0a0908; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; transition:opacity .45s; }
+  #loader.hidden { opacity:0; pointer-events:none; }
+  #loader .kicker { font-size:11px; }
+  #loader h2 { font-family:var(--display); font-weight:400; font-size:34px; margin:0; }
+  #loader-bar { width:min(320px, 62vw); height:2px; background:rgba(242,236,224,.16); }
+  #loader-bar > i { display:block; height:100%; width:8%; background:var(--amber); transition:width .25s; }
+  #loader-text { font-size:12px; color:var(--dim); }
+  #error-box { display:none; max-width:520px; color:#ffd2c9; font-size:13px; line-height:1.6; white-space:pre-wrap; text-align:center; padding:0 20px; }
+
+  #result-screen { background:rgba(7,7,6,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #result-screen .panel { width:min(560px, 86vw); padding:28px 30px; background:#12100d; border:1px solid var(--line); border-top:3px solid var(--amber); }
+  #result-screen h2 { font-family:var(--display); font-weight:400; font-size:42px; margin:6px 0 4px; }
+  #result-screen .rsub { color:var(--dim); font-size:13px; }
+  #result-grid { display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  #result-grid div { padding:12px 8px 12px 0; }
+  #result-grid b { display:block; font-family:var(--digit); font-weight:400; font-size:24px; }
+  #result-grid span { font-size:10.5px; color:var(--faint); }
+  .result-actions { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .result-actions .btn-primary { margin-top:0; flex:1; font-size:18px; padding:11px 14px; }
+  .btn-ghost { appearance:none; background:transparent; border:1px solid var(--line-2); color:var(--paper); font-family:var(--text); font-size:12.5px; padding:10px 14px; border-radius:3px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+  .btn-ghost:hover { border-color:var(--amber); color:var(--amber); }
+
+  /* 触屏 */
+  .touch-pad { display:none; position:absolute; bottom:calc(18px + var(--safe-b)); gap:10px; pointer-events:auto; }
+  .touch-pad button { width:62px; height:62px; border-radius:50%; border:1px solid var(--line-2); background:rgba(12,11,10,.55); color:var(--paper); font-family:var(--display); font-size:20px; }
+  .touch-pad button:active { background:rgba(246,181,29,.35); }
+  #pad-left { left:18px; } #pad-right { right:18px; }
+  body.touch .touch-pad { display:flex; }
+  body.touch #hint-bar { display:none; }
+  body.touch #top-actions { bottom:calc(96px + var(--safe-b)); }
+  @media (max-width: 720px) {
+    #start-screen { background:rgba(7,7,6,.84); }
+    #start-screen .panel { width:88vw; margin-left:0; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    #mini-card { width:138px; padding:6px; } #minimap { width:124px; height:124px; }
+    #route-card { max-width:52vw; }
+    #hint-bar { display:none; }
+    #top-actions { right:12px; }
+  }
+  @media (max-height: 560px) and (pointer: coarse) {
+    #start-screen .panel { padding:8px 0; }
+    h1.brand { font-size:32px; margin:4px 0 2px; }
+    .lead { font-size:11.5px; line-height:1.5; margin-top:6px; }
+    .stats { margin-top:8px; } .stats div { padding:5px 6px 5px 0; } .stats b { font-size:15px; }
+    .cl-row { margin-top:7px; } .keys { display:none; }
+    .btn-primary { margin-top:8px; padding:8px 12px; font-size:18px; }
+    .start-foot { margin-top:6px; font-size:10.5px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="vignette"></div>
+  <div id="route-card">
+    <div id="route-kicker">REAL MAP · 车公庙 → 白石洲</div>
+    <div id="route-road">车公庙地铁站 B口</div>
+    <div id="route-sub"><span>下一段 <b id="route-next">深南大道</b></span><span>剩余 <b id="route-left">7.8 km</b></span></div>
+    <div class="bar"><i id="route-progress"></i></div>
+    <div id="prog-meta"><span id="prog-km">0.0 / 7.8 km</span><span id="prog-pct">0%</span></div>
+  </div>
+  <div id="mini-card">
+    <canvas id="minimap" width="220" height="220"></canvas>
+    <div id="mini-n">N</div>
+    <div id="mini-foot"><span>OSM 实景走廊</span><b id="mini-km">7.8 km</b></div>
+  </div>
+  <div id="speed-cluster">
+    <div id="speed-row"><span id="speed-num">0</span><span id="speed-unit">KM/H</span></div>
+    <div id="speed-bar"><i id="speed-fill"></i></div>
+    <div id="ride-meta"><b id="ride-mode">下班骑行</b> · <span id="ride-time">15:30</span> · <span id="ride-quality">电影画质</span></div>
+  </div>
+  <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>R</b> 回到路线 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
+  <div id="top-actions">
+    <button class="mini-btn" id="btn-quality">画质：电影</button>
+    <button class="mini-btn" id="btn-hud">隐藏界面 H</button>
+    <button class="mini-btn" id="btn-exit">退出</button>
+  </div>
+  <div class="touch-pad" id="pad-left"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="touch-pad" id="pad-right"><button data-k="brake">刹</button><button data-k="throttle">油</button></div>
+  <div id="toast"></div>
+</div>
+
+<div id="start-screen" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker">WEB 成品线 · 真实地图模式 · OSM 2026-12</div>
+    <h1 class="brand">车公庙<br><em>→ 白石洲</em></h1>
+    <p class="lead">下班不走五段样板街，走<b>真实的那条深南大道</b>。沿 OpenStreetMap 实测的 <b>7.8 km</b> 走廊，骑电鸡穿过 368 栋真实建筑轮廓：东海国际中心、招商银行大厦、竹子林、白石洲。可以沿路线回家，也可以拐进任意一条小路。</p>
+    <div class="route-line">
+      <span class="dot"></span><span>车公庙地铁站 B口</span><span class="ln"></span><span>深南大道</span><span class="ln"></span><span>白石洲地铁站 B口</span><span class="dot end"></span>
+    </div>
+    <div class="stats">
+      <div><b>7.8<small> km</small></b><span>OSRM 实测路线</span></div>
+      <div><b>368</b><span>OSM 建筑轮廓</span></div>
+      <div><b>35k</b><span>三角面写实骑手</span></div>
+      <div><b>7</b><span>天气 / 时段氛围</span></div>
+    </div>
+    <div class="cl-row"><span class="label">时段</span>
+      <div class="choice-row" id="cli-time">
+        <button class="chip active" data-time="day">白天 15:30</button>
+        <button class="chip" data-time="dusk">黄昏 17:40</button>
+        <button class="chip" data-time="night">入夜 20:00</button>
+        <button class="chip" data-time="rain">雨夜 21:10</button>
+      </div>
+    </div>
+    <div class="keys">
+      <div><b>W / ↑</b> 油门（33 km/h 解限）</div><div><b>S / ↓ / 空格</b> 刹车</div>
+      <div><b>A D / ← →</b> 转向（可离路线自由探索）</div><div><b>R</b> 回到最近路线</div>
+      <div><b>Esc / P</b> 暂停</div><div><b>H</b> 隐藏 / 显示界面</div>
+    </div>
+    <button class="btn-primary" id="btn-start">开始下班 · 7.8 km</button>
+    <div class="start-foot">
+      <span>真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 仅作原型演示</span>
+      <a href="./index.html">← 返回五段章节</a>
+    </div>
+  </div>
+</div>
+
+<div id="result-screen" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker">到家 · 白石洲地铁站 B口</div>
+    <h2>下班打卡完成</h2>
+    <div class="rsub">从写字楼到城中村，7.8 km 的真实深圳。今天也是平安到家的一天。</div>
+    <div id="result-grid">
+      <div><b id="r-dist">7.8 km</b><span>真实地图里程</span></div>
+      <div><b id="r-time">—</b><span>骑行用时</span></div>
+      <div><b id="r-avg">—</b><span>平均速度 km/h</span></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" id="btn-again">再骑一次</button>
+      <button class="btn-ghost" id="btn-back-start">换个时段</button>
+      <a class="btn-ghost" href="./index.html">回五段章节</a>
+    </div>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="kicker">REAL MAP · 车公庙 → 白石洲</div>
+  <h2>正在铺开深南大道</h2>
+  <div id="loader-bar"><i></i></div>
+  <div id="loader-text">读取 OSRM 路线与 OSM 建筑…</div>
+  <div id="error-box"></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three.module.js",
+    "three/addons/": "../showcase/vendor/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/city_main.js"></script>
+</body>
+</html>

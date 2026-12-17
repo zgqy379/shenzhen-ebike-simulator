@@ -46,7 +46,7 @@ node web/checks/static-server.cjs
 | 店铺互动 | 7 家沿街店铺（糖水铺/柠檬茶/牛肉丸/猪脚饭/肠粉/便利店/烧烤）：减速 ≤8.5 km/h 靠近提示，按 E 消费加心态/耗时，每店一次 |
 | 拍照模式 | `Tab` 暂停 + 隐藏 HUD + 取景框；拖动旋转、滚轮缩放、`Enter` 导出 JPEG 下载 |
 | 存档 | 跨局 localStorage 见闻录 + 最佳记录；`SZDQ1-…` 校验存档码导出/导入（开始界面可粘贴恢复） |
-| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **135 项**全量预缓存，含 Draco 解码器、压缩 GLB、两枚 UI 字体、48 项音频资产/`audio/manifest.json` 与 `climate.js`/`climate_fx.js`；缓存名 `szdq-web-play-v7`）；当前离线刷新可完整加载 |
+| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **154 项**全量预缓存，含 Draco 解码器、压缩 GLB、两枚 UI 字体、48 项音频资产/`audio/manifest.json`、`climate.js`/`climate_fx.js` 与真实地图模式 `city.html`/`city_main.js`/`city_map.js`/`characters.js`/`city-route.json`/主角与 9 个行人 GLB/4 个 vendor 模块；缓存名 `szdq-web-play-v8`）；当前离线刷新可完整加载 |
 | 图生3D | `scooter_sf3d_8k.glb` 已接入 S1/S2/S4 停放车（Draco 压缩 345 KB，`DRACOLoader` 本地解码）；`delivery_box_sf3d_8k.glb` Draco 226 KB；其余 4 件（骑手/摊车/行道树/三轮）受 SF3D 匿名 ZeroGPU 日配额限制，暂用程序化兜底并已在 `SF3D_AVAILABLE` 门控避免 404 |
 | 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setClimate/getWeather/getClimate/climateEventEligible/lightning/clearLightning/rainbow/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo/pedestriansInfo/renderNow` 等；`getWeather()/getClimate()` 返回 `{selection, meta, transition, current:{exposure,sun,hemi,rain,wind,wetness,reflect,env,condition,...}, fx:{petals,leaves,debris,motes,rainbowSec,rainbowVisible}, brakeMul, lightningPulse, foliage}` |
 
@@ -89,5 +89,18 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - 气候系统验收为「自动断言 + 1440×810 截图目检」：五段气候截图（默认夏白天晴、春、秋、冬蓝调小雨、夏白天雷暴闪电、春回南天、秋夜台风前、雨后彩虹）已归档；未做 HDR/实体手机屏拍照校色、未验证长时间自动轮换下所有 58×气候组合（当前为确定性组合抽样 + 事件上下文单测覆盖）。事件库自动轮换在气候上下文无匹配时放宽去重，不会断档。
 - 音频本轮升级为五层总线（48 项 Ogg Opus / 4.42 MB；分层配乐、环境层、连续电机、事件库、UI 音效），自动回归 55/55；**听感与配乐审美仍待用户试听验收**——无声卡无头环境只验证了资产解码、总线状态、权重调度、电机频率/增益数值与触发记录，未验证真实扬声器听感；真实移动 GPU/手机扬声器未测。离线试听样带 `验收/M0/Web音频升级-20261217/audio-demo-preview.mp3`（60 s，−16.0 LUFS / peak −1.6 dBFS）是脚本用同批资产混音的结构参考，不是浏览器实时录音。
 - 音频源在 `音频/M1五层/` 与 `音频/电机声/`；`tools/audio/build_web_audio.py` 负责转码/原创合成并重写 `web/play/audio/`、`manifest.json` 与试听样带；改源后重跑脚本并跑一遍 `play-smoke.cjs`。
-- 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、高模角色/骨骼动画/GI/SSR/开放世界街区、录制编曲配乐（当前为程序化合成/分轨）。
+- 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、录制编曲配乐（当前为程序化合成/分轨）。真实地图模式（下节）已落地高模骑手 + 骨骼 IK、9 个行人骨骼动画、GTAO + SSR + Bloom 后处理链与开放街区，但仍不宣称 GTA6/3A 级。
+
+## 真实地图模式（`city.html`，2026-12-18）
+
+独立于五段章节的真实地理走廊：高德/OSRM 路线 **车公庙地铁站 B口 → 白石洲地铁站 B口（7.8 km，7773.7 m）**，叠加 OpenStreetMap 走廊 368 栋建筑、547 条道路、76 块绿地、17 处水系，程序化补齐 544 棵树、259 盏路灯、17 块路牌、10 辆实例化车流与 10 个骨骼动画行人。入口：`index.html` 开始界面按钮下方「真实地图模式 · 车公庙 → 白石洲 · 7.8 km」，或直接打开 `web/play/city.html`。
+
+- **操作**：`W/↑` 油门（解限 33 km/h，约 3 s 到 20+ km/h）、`S/↓/空格` 刹车、`A/D` 转向、`R` 回到最近路线、`Esc/P` 暂停、`H` 隐藏界面；触屏左下 ◀▶、右下 刹/油。走廊 ±168 m 限位，建筑碰撞可滑动/回退减速。
+- **四时段**：白天 15:30 / 黄昏 17:40 / 入夜 20:00 / 雨夜 21:10——程序化天空球（梯度 + 太阳 + fbm 云）、2048 阴影跟随主角、半球光 + 暖/冷近身反弹光 + 车头聚光、雨夜 650 条雨丝与湿路 SSR 增强；开始界面与 HUD 同步时段。
+- **渲染链**：`RenderPass → SSRPass（MAX_STEP 128）→ GTAOPass（半分辨率 + 面剔除修复）→ CleanPass（HDR 清洗防 Bloom 黑块）→ UnrealBloomPass → OutputPass`；三档画质：电影（SSR + GTAO + Bloom，默认）/ 均衡（GTAO + Bloom）/ 流畅（直出）；`?lite=1` 强制流畅直出供 CI 软件渲染。
+- **角色**：主角 `assets/antony-lod-man-character-5d85c1.glb`（35,114 三角面，68 关节 Mixamo 骨架，CC BY 4.0）；`characters.js` 解析式双骨 IK 让双手握把、双脚踩踏板，躯干前倾 + 头部随转向；9 个 Gobkit CC0 行人 GLB（2.1k–4.8k 三角面，含 walk/idle/run 等 clip）沿人行道避障行走；主角与素材许可见 `web/play/assets/CREDITS.md`。
+- **小地图与结算**：右上 220×220 实时小地图（走廊底图 + 琥珀路线 + 主角/终点标记）、左上路线卡（当前路名/下一段/剩余里程/进度条）、右下速度簇；到终点显示 7.8 km 里程、用时、均速，可「再骑一次」或「换个时段」；`window.__city` 提供 teleport/setTime/setQuality/finish/stats/cityInfo/riderInfo/peopleInfo 等调试 API。
+- **数据与工具**：`data/city-route.json`（166 KB，由 `web/tools/fetch-city-route.py` 生成，OSRM + Overpass，署名 OpenStreetMap contributors ODbL）；`src/city_map.js`（路线采样/最近点查询/建筑与路网网格合并/路灯行道树路牌/碰撞/小地图底图/SSR 选择集）、`src/characters.js`（骑手 IK/行人/车流）、`src/city_main.js`（主循环/物理/渲染/HUD/调试 API）。
+- **回归**：`node web/checks/city-smoke.cjs`（GPU 默认 Edge；`SZDQ_SMOKE_LITE=1` + `SZDQ_BROWSER_ARGS=--use-angle=swiftshader,--enable-unsafe-swiftshader` 为 CI 软件渲染通道，输出 `result-lite.json` 与 `-lite` 截图）。GPU **30/30**：63.1 FPS（AMD 核显 1440×810，535 calls、973,598 tris，电影画质 SSR+GTAO+Bloom）；lite **27/27**（97 calls、169,768 tris）；0 控制台错误/0 失败请求。证据 `验收/M0/Web真实地图-角色GI-20261218/`（6 张 GPU 截图 + 6 张 lite 截图 + `result.json`/`result-lite.json`/`验收报告.md`）。
+- **边界**：行人只用 walk 步态（Idle 权重混合未做），建筑贴路路段可能折返；车流骑手是实例化剪影；起终点门架公示牌偏大；未验证触屏实拍、低端真机帧率与长时间自动骑行。调研与选型依据见 `调研/Web开放世界-真实地图-角色与GI方案-20261218.md`。
 - 许可：Three.js r160（MIT）、Poly Haven 贴图（CC0）、SF3D 电鸡/外卖箱（Stability AI Community License，**Powered by Stability AI**）、Google Draco 解码器（Apache 2.0），见 `THIRD_PARTY_NOTICES.md` 与 `web/showcase/CREDITS.md`；配乐与音效为程序化/项目内样本。

@@ -1,0 +1,6 @@
+# web/play/assets · 第三方角色素材署名与许可
+
+- **Antony - LOD Man character**：by Egunoff（https://sketchfab.com/3d-models/5d85c11507974daea2b9410c58ee23aa）is licensed under CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。Optimized for the web by paprika3D（https://github.com/pmndrs/market-assets / paprika3d 公共库，meshopt 压缩 GLB）。文件：`antony-lod-man-character-5d85c1.glb`。接入位置：`web/play/src/characters.js` 主角骑手（骨骼 IK 骑行姿态）。
+- **Gobkit Free Character Pack**（9 个现代职业角色：OfficeLady / ItEngineer / SecurityGuard / DeliveryRider / OfficeWorker / Student / GrandmaShopper / FoodCourier / AirTraveller）：CC0 1.0（无署名义务，此处自愿注明来源 https://gobkit.com/api/free ，许可说明 https://gobkit.com/about ）。文件：`people/*.glb`。接入位置：`web/play/src/characters.js` 行人（`SkeletonUtils.clone` + `AnimationMixer` 播放 walk）。
+- **three.js r160**（含 `MeshoptDecoder`、`SkeletonUtils`、`SSRPass`、`SSRShader`、`GTAOPass` 等 vendor 模块，位于 `web/showcase/vendor/jsm/`）：MIT License，Copyright © 2010-2023 three.js authors，https://github.com/mrdoob/three.js 。
+- 路线与地图数据：© OpenStreetMap contributors，Open Database License (ODbL)；路线由 OSRM 公共演示服务计算，建筑/道路/绿地/水系来自 Overpass API；抓取脚本 `web/tools/fetch-city-route.py`，产物 `web/play/data/city-route.json`。

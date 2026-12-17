@@ -69,6 +69,9 @@
   #start-screen .keys { margin-top: 10px; gap: 4px 24px; font-size: 11.5px; }
   #start-screen .import-row { margin-top: 10px; }
   #start-screen .btn-primary { margin-top: 12px; padding: 11px 16px; font-size: 20px; }
+  #start-screen .city-entry { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 9px 14px; border-radius: 4px; border: 1px solid rgba(246, 181, 29, .45); color: var(--amber, #f6b51d); font-size: 13px; letter-spacing: .04em; text-decoration: none; background: rgba(246, 181, 29, .06); }
+  #start-screen .city-entry:hover { border-color: var(--amber, #f6b51d); background: rgba(246, 181, 29, .14); }
+  body.touch #start-screen .city-entry { margin-top: 6px; padding: 7px 12px; font-size: 12px; }
   #start-screen .climate-row .choice-row .chip { padding: 6px 10px 6px 0; }
   body.touch #start-screen h1.brand { font-size: 32px; }
   .panel { width: min(640px, 92vw); max-height: 94vh; overflow: auto; padding: 6px 4px 6px 0; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
@@ -447,6 +450,7 @@
       <button class="chip" id="btn-import-code">导入</button>
     </div>
     <button class="btn-primary" id="btn-start">开始骑行</button>
+    <a class="city-entry" id="btn-city" href="./city.html">真实地图模式 · 车公庙 → 白石洲 · 7.8 km →</a>
   </div>
 </div>
 

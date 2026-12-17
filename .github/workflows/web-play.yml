@@ -3,6 +3,7 @@
 # 跑 web/checks/play-smoke.cjs：Edge/Chromium headless 驱动真实页面，覆盖加载、配置、手感、
 # 视角、输入、音频/配乐、店铺互动、事件、暂停边界、连续时段、电影镜头、拍照模式、性能、
 # 800m 结算、存档码、触屏、PWA 离线、五段路线（S1–S5 限速/推行/收窄/46 事件库/夜宵局结局）；任一检查失败或出现控制台错误/页面异常即失败。
+# 并跑 web/checks/city-smoke.cjs：真实地图开放街区模式（city.html，7.8 km 车公庙→白石洲）加载、角色骨架、画质档位、骑行/转向/回到路线、四时段、结算与 HUD。
 #
 # 说明：本地默认用 msedge；CI 用 PW_CHANNEL=chromium。本仓库无 package.json，故用 npm install --no-save。
 
@@ -51,11 +52,23 @@ jobs:
           set -euo pipefail
           node web/checks/play-smoke.cjs
 
+      - name: Run city (real map) smoke
+        shell: bash
+        env:
+          PW_CHANNEL: chromium
+          SZDQ_SMOKE_LITE: '1'
+          SZDQ_BROWSER_ARGS: '--use-angle=swiftshader,--enable-unsafe-swiftshader'
+        run: |
+          set -euo pipefail
+          node web/checks/city-smoke.cjs
+
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: web-play-evidence-${{ github.run_id }}
-          path: 验收/M0/Web成品线-五段章节-20261217/
+          path: |
+            验收/M0/Web成品线-五段章节-20261217/
+            验收/M0/Web真实地图-角色GI-20261218/
           if-no-files-found: warn
           retention-days: 14
