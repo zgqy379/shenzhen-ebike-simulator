@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#060b12">
+<title>深圳电鸡模拟器 · 下班回家</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --glass: rgba(9, 15, 24, .62);
+    --glass-2: rgba(12, 20, 31, .78);
+    --line: rgba(150, 185, 220, .22);
+    --txt: #eef4fb;
+    --muted: #9db0c5;
+    --cyan: #5fd8ff;
+    --teal: #35d6b8;
+    --amber: #ffc266;
+    --red: #ff6b6b;
+    --radius: 18px;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #04070c; color: var(--txt);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; user-select: none; }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+
+  /* ---------- loader ---------- */
+  #loader { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(ellipse at 50% 38%, #10233a 0%, #060b13 62%, #020408 100%); transition: opacity .6s ease; }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  #loader .tag { font-size: 11px; letter-spacing: .34em; color: #62c8f2; }
+  #loader .title { font-size: 30px; font-weight: 800; letter-spacing: .05em; background: linear-gradient(90deg, #ffe9d2, #ff8fc4 45%, #7de3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #loader .bar { width: 230px; height: 2px; overflow: hidden; background: rgba(255,255,255,.1); border-radius: 2px; }
+  #loader .bar i { display: block; width: 42%; height: 100%; background: linear-gradient(90deg, transparent, #65d9ff, #ff6bb5, transparent); animation: slide 1.2s linear infinite; }
+  #loader-text { font-size: 12px; color: #9fb2c8; letter-spacing: .06em; text-align: center; max-width: 82vw; line-height: 1.6; }
+  #loader.error #loader-text { color: #ff9a9a; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 11px; text-align: left; }
+  @keyframes slide { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
+
+  /* ---------- generic overlay ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: calc(18px + var(--safe-t)) 18px calc(18px + var(--safe-b));
+    background: radial-gradient(ellipse at 50% 35%, rgba(8,16,28,.55), rgba(2,5,9,.86)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .overlay.hidden { display: none; }
+  .panel { width: min(560px, 94vw); max-height: 92vh; overflow: auto; border-radius: 26px; padding: 28px 28px 24px; background: var(--glass-2);
+    border: 1px solid var(--line); box-shadow: 0 24px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+  .kicker { font-size: 11px; letter-spacing: .3em; color: var(--cyan); }
+  .panel h1 { margin: 10px 0 4px; font-size: clamp(26px, 4.4vw, 38px); letter-spacing: .03em; line-height: 1.15; }
+  .panel h2 { margin: 8px 0 4px; font-size: clamp(22px, 3.6vw, 30px); }
+  .panel .sub { color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .panel .lead { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: #d7e4f2; }
+  .choice-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chip { border: 1px solid var(--line); background: rgba(10,18,29,.6); border-radius: 999px; padding: 8px 14px; font-size: 12px; color: #cfdcea; transition: all .16s; }
+  .chip:hover { border-color: rgba(110,215,255,.6); color: #fff; }
+  .chip.active { background: linear-gradient(135deg, rgba(38,196,255,.26), rgba(255,78,164,.2)); border-color: rgba(125,225,255,.85); color: #fff; box-shadow: 0 0 16px rgba(64,196,255,.22); }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; padding: 14px 18px; border: 0; border-radius: 15px;
+    background: linear-gradient(135deg, #37c6ff, #2aa8e8 55%, #8e6bff); color: #041019; font-weight: 800; font-size: 15px; letter-spacing: .08em;
+    box-shadow: 0 10px 30px rgba(46, 170, 255, .32); transition: transform .14s, filter .14s; }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:active { transform: scale(.985); }
+  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 13px; border: 1px solid var(--line); background: rgba(12,20,32,.55); color: #d5e2f0; font-size: 13px; }
+  .btn-ghost:hover { border-color: rgba(120,210,255,.55); color: #fff; }
+  .keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .keys b { display: inline-block; min-width: 44px; color: #dce9f6; font-weight: 600; }
+  .divider { height: 1px; background: var(--line); margin: 16px 0; }
+
+  /* ---------- HUD ---------- */
+  #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; transition: opacity .25s; }
+  #hud.hidden { opacity: 0; }
+  #hud button { pointer-events: auto; }
+  .hud-top { position: absolute; top: calc(14px + var(--safe-t)); left: calc(16px + var(--safe-l)); right: calc(16px + var(--safe-r)); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+  .route-card { padding: 11px 16px 12px; min-width: 250px; max-width: 46vw; }
+  .route-card .chapter { font-size: 10px; letter-spacing: .22em; color: var(--cyan); }
+  .route-card h1 { margin: 3px 0 0; font-size: 17px; letter-spacing: .04em; font-weight: 800; }
+  .route-card .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .route-bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); margin-top: 6px; overflow: hidden; }
+  .route-bar i { display: block; height: 100%; width: 0%; border-radius: 4px; background: linear-gradient(90deg, #38d3ff, #6ef0c2); transition: width .2s linear; }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .clock-card { padding: 9px 15px; text-align: right; }
+  .clock-card .time { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .04em; line-height: 1.1; }
+  .clock-card .day { font-size: 10px; color: var(--muted); letter-spacing: .12em; margin-top: 2px; }
+  .icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: #dbe8f5; font-size: 11px; font-weight: 600; letter-spacing: 0; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .icon-btn:hover { border-color: rgba(120,215,255,.6); color: #fff; }
+  .weather-chip { padding: 8px 13px; border-radius: 999px; font-size: 12px; color: #dbe8f5; display: inline-flex; align-items: center; gap: 6px; }
+  .weather-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+  .telemetry { position: absolute; left: calc(16px + var(--safe-l)); bottom: calc(18px + var(--safe-b)); display: flex; flex-direction: column; gap: 10px; width: 228px; }
+  .speed-card { padding: 12px 16px 12px; display: flex; align-items: baseline; gap: 8px; }
+  .speed-card #speed { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-shadow: 0 0 22px rgba(90,205,255,.35); }
+  .speed-card .unit { font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+  .speed-card .eco { margin-left: auto; font-size: 10px; color: var(--amber); border: 1px solid rgba(255,194,102,.45); padding: 2px 7px; border-radius: 99px; display: none; }
+  .speed-card .eco.on { display: inline-block; }
+  .stat-card { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .stat-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .stat-row .name { width: 30px; color: #b9c9da; }
+  .stat-row .track { flex: 1; height: 5px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .stat-row .track i { display: block; height: 100%; border-radius: 4px; transition: width .2s linear; }
+  #battery-bar { background: linear-gradient(90deg, #33e0b4, #79f2d0); }
+  #status-bar { background: linear-gradient(90deg, #ffb347, #ffd88a); }
+  .stat-row .val { width: 44px; text-align: right; color: #e6eff8; font-weight: 600; }
+  .wallet-row { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; color: var(--muted); }
+  .wallet-row b { color: var(--amber); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  /* event banner */
+  #event-layer { position: absolute; left: 50%; bottom: calc(116px + var(--safe-b)); transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); pointer-events: none; }
+  .event-banner { pointer-events: auto; padding: 15px 18px 14px; border-radius: 20px; background: rgba(10,16,26,.86); border: 1px solid rgba(255,180,90,.4); box-shadow: 0 18px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: opacity .2s, transform .2s; }
+  .event-banner.hidden { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .event-banner[data-cat="rule"] { border-color: rgba(255,107,107,.55); }
+  .event-banner[data-cat="traffic"] { border-color: rgba(255,194,102,.55); }
+  .event-banner[data-cat="weather"] { border-color: rgba(95,216,255,.55); }
+  .event-banner[data-cat="scenery"] { border-color: rgba(110,240,194,.5); }
+  .event-head { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .18em; color: var(--muted); }
+  .event-head .cat { padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.08); color: #ffd390; }
+  .event-head .timer { margin-left: auto; font-variant-numeric: tabular-nums; color: #ffd390; }
+  .event-banner h3 { margin: 7px 0 4px; font-size: 18px; letter-spacing: .03em; }
+  .event-banner p { margin: 0; font-size: 12.5px; color: #c5d4e4; line-height: 1.65; }
+  .event-choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+  .ev-choice { border: 1px solid rgba(150,185,220,.28); background: rgba(18,28,42,.75); border-radius: 12px; padding: 9px 13px; font-size: 12.5px; color: #e7f0f9; transition: all .15s; text-align: left; line-height: 1.35; }
+  .ev-choice:hover { border-color: rgba(110,220,255,.75); background: rgba(28,48,72,.85); }
+  .ev-choice small { display: block; font-size: 10.5px; color: #93a9bf; margin-top: 2px; }
+  .ev-choice kbd { display: inline-block; min-width: 18px; text-align: center; font-family: inherit; font-size: 10px; color: #8fd8ff; border: 1px solid rgba(120,200,255,.3); border-radius: 5px; padding: 0 4px; margin-right: 5px; }
+
+  #toast { position: absolute; top: calc(84px + var(--safe-t)); left: 50%; transform: translate(-50%, -8px); padding: 9px 16px; border-radius: 999px; background: rgba(8,14,24,.84); border: 1px solid var(--line); font-size: 12.5px; color: #e7f0fa; opacity: 0; transition: opacity .22s, transform .22s; backdrop-filter: blur(12px); white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.good { border-color: rgba(110,240,194,.55); color: #c9ffe9; }
+  #toast.warn { border-color: rgba(255,194,102,.6); color: #ffe1b0; }
+  #toast.bad { border-color: rgba(255,107,107,.65); color: #ffc4c4; }
+  #flash { position: fixed; inset: 0; z-index: 11; pointer-events: none; opacity: 0; transition: opacity .5s ease; background: radial-gradient(ellipse at center, rgba(255,255,255,0) 40%, rgba(120,180,255,.35)); }
+  #flash.on { opacity: 1; transition: opacity .05s; }
+
+  /* touch controls */
+  #touch-ui { position: absolute; inset: 0; pointer-events: none; display: none; }
+  body.touch #touch-ui { display: block; }
+  .joy-zone { position: absolute; left: calc(22px + var(--safe-l)); bottom: calc(28px + var(--safe-b)); width: 138px; height: 138px; border-radius: 50%; border: 1px solid rgba(160,195,230,.25); background: rgba(9,16,26,.35); pointer-events: auto; touch-action: none; }
+  .joy-zone::before { content: "转向"; position: absolute; inset: auto 0 10px; text-align: center; font-size: 10px; letter-spacing: .2em; color: rgba(200,220,240,.45); }
+  .joy-knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), rgba(90,150,200,.35)); border: 1px solid rgba(170,215,250,.5); box-shadow: 0 6px 20px rgba(0,0,0,.4); transition: transform .05s linear; }
+  .pedal { position: absolute; width: 82px; height: 82px; border-radius: 50%; pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; letter-spacing: .08em; border: 1px solid rgba(160,205,240,.4); background: rgba(12,22,34,.55); backdrop-filter: blur(8px); }
+  .pedal:active, .pedal.down { background: rgba(60,150,210,.45); border-color: rgba(140,225,255,.9); }
+  #btn-throttle { right: calc(22px + var(--safe-r)); bottom: calc(74px + var(--safe-b)); width: 96px; height: 96px; background: rgba(16,64,72,.55); border-color: rgba(90,230,205,.55); }
+  #btn-brake { right: calc(124px + var(--safe-r)); bottom: calc(30px + var(--safe-b)); background: rgba(78,26,28,.55); border-color: rgba(255,130,130,.55); }
+  #btn-horn { right: calc(24px + var(--safe-r)); bottom: calc(184px + var(--safe-b)); width: 58px; height: 58px; font-size: 11px; }
+  body.touch .telemetry { bottom: calc(180px + var(--safe-b)); transform: scale(.88); transform-origin: bottom left; }
+  body.touch #event-layer { bottom: calc(210px + var(--safe-b)); }
+  body.touch .hint-bar { display: none; }
+  @media (max-height: 560px) {
+    body.touch .telemetry { top: calc(110px + var(--safe-t)); bottom: auto; left: calc(12px + var(--safe-l)); transform: scale(.66); transform-origin: top left; }
+    body.touch .route-card { max-width: 38vw; padding: 10px 12px; }
+    body.touch .route-card h1 { font-size: 14px; }
+    body.touch .route-meta { font-size: 10px; }
+    body.touch #event-layer { bottom: calc(24px + var(--safe-b)); width: min(520px, 62vw); left: 42%; }
+    body.touch #toast { top: calc(64px + var(--safe-t)); left: 46%; }
+  }
+
+  .hint-bar { position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(18px + var(--safe-b)); font-size: 11px; color: rgba(205,222,240,.62); letter-spacing: .06em; text-align: right; line-height: 1.8; text-shadow: 0 1px 6px #000; }
+
+  /* result */
+  .result-title { font-size: clamp(26px, 4.6vw, 38px); font-weight: 800; margin: 10px 0 6px; background: linear-gradient(90deg, #ffe9c9, #ffb86b 55%, #74e3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
+  .result-stat { padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+  .result-stat .k { font-size: 10px; color: var(--muted); letter-spacing: .12em; }
+  .result-stat .v { margin-top: 4px; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .result-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .result-actions .btn-primary { margin-top: 0; flex: 1; }
+  .result-actions .btn-ghost { flex: 0 0 auto; }
+  .chronicle { margin-top: 12px; font-size: 12px; color: #a9e8d8; line-height: 1.7; }
+
+  @media (max-width: 760px) {
+    .route-card { min-width: 0; padding: 9px 12px 10px; }
+    .route-card h1 { font-size: 14px; }
+    .clock-card { padding: 7px 11px; }
+    .clock-card .time { font-size: 17px; }
+    .weather-chip { display: none; }
+    .panel { padding: 22px 18px 18px; border-radius: 22px; }
+    .keys { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-height: 560px) {
+    .telemetry { transform: scale(.8); transform-origin: bottom left; }
+    #event-layer { bottom: calc(70px + var(--safe-b)); }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="route-card glass">
+      <div class="chapter">第一章 · 下班回家</div>
+      <h1>科苑路 → 白石洲城中村</h1>
+      <div class="route-bar"><i id="route-fill"></i></div>
+      <div class="meta"><span id="route-pos">0 m</span><span id="route-dest">175 m</span></div>
+    </div>
+    <div class="top-right">
+      <div class="weather-chip glass" id="weather-chip"><i></i><span id="weather-name">雨夜霓虹</span></div>
+      <div class="clock-card glass">
+        <div class="time" id="clock">18:00</div>
+        <div class="day">周四 · 下班</div>
+      </div>
+      <button class="icon-btn" id="btn-cam" title="切换视角 (V)">视角</button>
+      <button class="icon-btn" id="btn-mute" title="静音 (M)">声</button>
+      <button class="icon-btn" id="btn-pause" title="暂停 (Esc)">≡</button>
+    </div>
+  </div>
+
+  <div class="telemetry">
+    <div class="speed-card glass">
+      <span id="speed">0</span><span class="unit">km/h</span>
+      <span class="eco" id="eco-badge">省电 15</span>
+    </div>
+    <div class="stat-card glass">
+      <div class="stat-row"><span class="name">电量</span><span class="track"><i id="battery-bar" style="width:40%"></i></span><span class="val" id="battery-val">40%</span></div>
+      <div class="stat-row"><span class="name">心态</span><span class="track"><i id="status-bar" style="width:70%"></i></span><span class="val" id="status-val">70</span></div>
+      <div class="wallet-row"><span>钱包</span><b id="wallet">¥ 50</b></div>
+    </div>
+  </div>
+
+  <div id="event-layer">
+    <div id="event-banner" class="event-banner hidden">
+      <div class="event-head"><span class="cat" id="event-cat">事件</span><span id="event-name"></span><span class="timer" id="event-timer"></span></div>
+      <h3 id="event-title"></h3>
+      <p id="event-desc"></p>
+      <div class="event-choices" id="event-choices"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div class="hint-bar">W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · Q 回头 · V 视角 · M 静音 · Esc 暂停</div>
+
+  <div id="touch-ui">
+    <div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
+    <button class="pedal" id="btn-throttle">油门</button>
+    <button class="pedal" id="btn-brake">刹车</button>
+    <button class="pedal" id="btn-horn">鸣笛</button>
+  </div>
+</div>
+<div id="flash"></div>
+
+<!-- 开始界面 -->
+<div id="start-screen" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker">SHENZHEN E-BIKE SIMULATOR · WEB 成品线垂直切片</div>
+    <h1>深圳电鸡模拟器</h1>
+    <div class="sub">第一章 · 下班回家　|　科苑路 → 白石洲城中村　|　175 m</div>
+    <p class="lead">晚上六点，刚下班。电动车还剩 40% 的电，路上有雨、有车、有无人机，也有晚霞。<br>不赶时间的话，就慢慢骑回家。</p>
+    <div class="divider"></div>
+    <div class="kicker" style="letter-spacing:.2em;color:#9db0c5">天气 / 时段</div>
+    <div class="choice-row" id="weather-choice">
+      <button class="chip active" data-weather="night-rain">雨夜霓虹</button>
+      <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
+      <button class="chip" data-weather="day-clear">晴日街景</button>
+    </div>
+    <div class="keys">
+      <div><b>W / ↑</b> 油门</div><div><b>S / ↓ / 空格</b> 刹车</div>
+      <div><b>A D / ← →</b> 转向</div><div><b>F</b> 鸣笛</div>
+      <div><b>Q</b> 回头看</div><div><b>V</b> 切换视角</div>
+      <div><b>1 2 3</b> 事件选择</div><div><b>Esc</b> 暂停</div>
+    </div>
+    <div class="keys" style="margin-top:8px"><div><b>触屏</b> 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛</div><div><b>手柄</b> 左摇杆转向 · RT 油门 · LT 刹车</div></div>
+    <button class="btn-primary" id="btn-start">开始骑行</button>
+  </div>
+</div>
+
+<!-- 暂停界面 -->
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker">PAUSED</div>
+    <h2>已暂停</h2>
+    <div class="sub">时间是 18:00 起算的下班路，慢慢来。</div>
+    <div class="divider"></div>
+    <div class="kicker" style="letter-spacing:.2em;color:#9db0c5">切换天气 / 时段</div>
+    <div class="choice-row" id="pause-weather">
+      <button class="chip" data-weather="night-rain">雨夜霓虹</button>
+      <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
+      <button class="chip" data-weather="day-clear">晴日街景</button>
+    </div>
+    <div class="choice-row" style="margin-top:10px">
+      <button class="chip" id="btn-quality">画质：高（GTAO 开）</button>
+      <button class="chip" id="btn-mute2">声音：开</button>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" id="btn-resume">继续骑行</button>
+      <button class="btn-ghost" id="btn-restart-pause">重新开始</button>
+    </div>
+    <div class="keys">
+      <div><b>W / ↑</b> 油门</div><div><b>S / ↓</b> 刹车</div>
+      <div><b>A D</b> 转向</div><div><b>F</b> 鸣笛</div>
+      <div><b>Q</b> 回头看</div><div><b>V</b> 视角</div>
+    </div>
+  </div>
+</div>
+
+<!-- 结算界面 -->
+<div id="result-screen" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker" id="result-kicker">到家了</div>
+    <div class="result-title" id="result-ending">平凡的一天</div>
+    <div class="sub" id="result-sub">18:32 到家。把车停进楼下，充电器插上。</div>
+    <div class="result-grid" id="result-stats"></div>
+    <div class="chronicle" id="result-chronicle"></div>
+    <div class="result-actions">
+      <button class="btn-primary" id="btn-again">再骑一局</button>
+      <button class="btn-ghost" id="btn-result-menu">回到开始</button>
+    </div>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="tag">LOADING · WEB VERTICAL SLICE</div>
+  <div class="title">深圳电鸡模拟器</div>
+  <div class="bar"><i></i></div>
+  <div id="loader-text">初始化…</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three.module.js",
+    "three/addons/": "../showcase/vendor/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

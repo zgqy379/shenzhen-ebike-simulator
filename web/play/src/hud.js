@@ -1,0 +1,165 @@
+import { formatClock, ROUTE } from './sim.js';
+import { WEATHER_LABELS } from './config.js';
+
+const $ = (id) => document.getElementById(id);
+
+export function createHud(cfg) {
+  const el = {
+    hud: $('hud'), loader: $('loader'), loaderText: $('loader-text'),
+    start: $('start-screen'), pause: $('pause-screen'), result: $('result-screen'),
+    speed: $('speed'), batteryBar: $('battery-bar'), batteryVal: $('battery-val'),
+    statusBar: $('status-bar'), statusVal: $('status-val'), wallet: $('wallet'),
+    clock: $('clock'), weatherName: $('weather-name'), routeFill: $('route-fill'),
+    routePos: $('route-pos'), routeDest: $('route-dest'), eco: $('eco-badge'),
+    banner: $('event-banner'), evCat: $('event-cat'), evName: $('event-name'), evTimer: $('event-timer'),
+    evTitle: $('event-title'), evDesc: $('event-desc'), evChoices: $('event-choices'),
+    toast: $('toast'), flash: $('flash'),
+    resultKicker: $('result-kicker'), resultEnding: $('result-ending'), resultSub: $('result-sub'),
+    resultStats: $('result-stats'), resultChronicle: $('result-chronicle'),
+    btnMute: $('btn-mute'), btnMute2: $('btn-mute2'), btnQuality: $('btn-quality'),
+    btnCam: $('btn-cam')
+  };
+  let toastTimer = 0;
+  let flashTimer = 0;
+  const handlers = {};
+
+  function on(name, fn) { handlers[name] = fn; }
+  function fire(name, ...a) { if (handlers[name]) handlers[name](...a); }
+
+  el.routeDest.textContent = `${Math.round(ROUTE.length)} m`;
+
+  // 开始界面天气选择
+  document.querySelectorAll('#weather-choice [data-weather]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#weather-choice .chip').forEach(x => x.classList.toggle('active', x === b));
+    fire('weather', b.dataset.weather);
+  }));
+  document.querySelectorAll('#pause-weather [data-weather]').forEach(b => b.addEventListener('click', () => fire('weather', b.dataset.weather)));
+  $('btn-start').addEventListener('click', () => fire('start'));
+  $('btn-pause').addEventListener('click', () => fire('pause'));
+  $('btn-resume').addEventListener('click', () => fire('resume'));
+  $('btn-restart-pause').addEventListener('click', () => fire('restart'));
+  $('btn-again').addEventListener('click', () => fire('restart'));
+  $('btn-result-menu').addEventListener('click', () => fire('menu'));
+  el.btnMute.addEventListener('click', () => fire('mute'));
+  el.btnMute2.addEventListener('click', () => fire('mute'));
+  el.btnQuality.addEventListener('click', () => fire('quality'));
+  el.btnCam.addEventListener('click', () => fire('camera'));
+
+  return {
+    el, on, fire,
+    setLoaderText(t) { if (el.loaderText) el.loaderText.textContent = t; },
+    hideLoader() { if (el.loader) { el.loader.classList.add('hidden'); setTimeout(() => { el.loader.style.display = 'none'; }, 700); } },
+    fail(msg) { if (el.loaderText) el.loaderText.textContent = msg; if (el.loader) el.loader.classList.add('error'); },
+    showStart() { el.start.classList.remove('hidden'); el.hud.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); },
+    showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); },
+    showPause(b) { el.pause.classList.toggle('hidden', !b); },
+    showResult(ending, st, best) {
+      el.result.classList.remove('hidden');
+      el.hud.classList.add('hidden');
+      el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村`;
+      el.resultEnding.textContent = ending.title;
+      el.resultSub.textContent = ending.sub;
+      const stats = [
+        ['到家时间', formatClock(st.clockSec)],
+        ['骑行里程', `${Math.round(st.distance)} m`],
+        ['剩余电量', `${st.battery.toFixed(1)}%`],
+        ['心态', String(Math.round(st.status))],
+        ['钱包', `¥ ${st.wallet}`],
+        ['被罚次数', `${st.fines} 次`],
+        ['化解事件', `${st.eventsResolved} 个`],
+        ['摔车', `${st.crashes} 次`]
+      ];
+      el.resultStats.innerHTML = stats.map(([k, v]) => `<div class="result-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+      const parts = [];
+      if (st.chronicle.length) parts.push(`见闻录解锁：${st.chronicle.join('、')}`);
+      if (best) parts.push(`本地最佳：${best.bestEnding || '—'} · 最快到家 ${best.bestTime || '—'}`);
+      el.resultChronicle.textContent = parts.join('　|　');
+    },
+    setWeatherUI(key) {
+      const label = WEATHER_LABELS[key] || key;
+      if (el.weatherName) el.weatherName.textContent = label;
+      document.querySelectorAll('#weather-choice [data-weather], #pause-weather [data-weather]').forEach(b => b.classList.toggle('active', b.dataset.weather === key));
+    },
+    setMuteUI(muted) {
+      if (el.btnMute) el.btnMute.textContent = muted ? '静' : '声';
+      if (el.btnMute2) el.btnMute2.textContent = muted ? '声音：关' : '声音：开';
+    },
+    setQualityUI(aoOn) { if (el.btnQuality) el.btnQuality.textContent = aoOn ? '画质：高（GTAO 开）' : '画质：标准（GTAO 关）'; },
+    setCamUI(label) { if (el.btnCam) el.btnCam.title = `切换视角 (V) · 当前：${label}`; },
+
+    update(st, weatherRule) {
+      el.speed.textContent = String(Math.round(st.speed * 3.6));
+      const bat = Math.max(0, Math.min(100, st.battery));
+      el.batteryBar.style.width = `${bat}%`;
+      el.batteryVal.textContent = `${Math.round(bat)}%`;
+      const sta = Math.max(0, Math.min(100, st.status));
+      el.statusBar.style.width = `${sta}%`;
+      el.statusVal.textContent = String(Math.round(sta));
+      el.wallet.textContent = `¥ ${st.wallet}`;
+      el.clock.textContent = formatClock(st.clockSec);
+      el.eco.classList.toggle('on', !!st.eco);
+      const pct = Math.max(0, Math.min(100, (st.distance / ROUTE.length) * 100));
+      el.routeFill.style.width = `${pct}%`;
+      el.routePos.textContent = `${Math.round(st.distance)} m`;
+      const wl = WEATHER_LABELS[st.weather] || '';
+      if (el.weatherName) el.weatherName.textContent = `${wl}${weatherRule && weatherRule.short && wl !== weatherRule.short ? ' · ' + weatherRule.short : ''}`;
+    },
+
+    setEventMode(mode) {
+      if (!el.banner) return;
+      if (mode !== el.banner.dataset.mode) el.banner.dataset.mode = mode;
+    },
+    renderActiveEvent(active, beat) {
+      if (!el.banner) return;
+      el.banner.classList.remove('hidden');
+      const d = active.doc || {};
+      el.banner.dataset.cat = d.category || 'rule';
+      el.evCat.textContent = d.categoryLabel || ({ rule: '规则类', traffic: '交通类', weather: '天气类', accident: '意外类', scenery: '风景类' }[d.category] || '事件');
+      el.evName.textContent = active.id;
+      el.evTitle.textContent = d.name || active.id;
+      el.evDesc.textContent = (d.feedback && d.feedback.subtitle) || (d.trigger && d.trigger.conditions && d.trigger.conditions[0]) || d.name || '';
+      el.evTimer.textContent = `${Math.max(0, active.timer).toFixed(1)}s`;
+      if (el.banner.dataset.eventId !== active.id) {
+        el.banner.dataset.eventId = active.id;
+        el.evChoices.innerHTML = active.choices.map((c, i) =>
+          `<button class="ev-choice" data-choice="${i}"><kbd>${i + 1}</kbd>${c.label}<small>${c.consequence || ''}</small></button>`).join('');
+        el.evChoices.querySelectorAll('[data-choice]').forEach(b => b.addEventListener('click', () => fire('choose', Number(b.dataset.choice))));
+      }
+    },
+    renderBannerEvent(banner, beat) {
+      if (!el.banner) return;
+      el.banner.classList.remove('hidden');
+      const d = (cfg.events && cfg.events[banner.id]) || {};
+      el.banner.dataset.cat = d.category || banner.category || 'info';
+      el.evCat.textContent = d.categoryLabel || ({ traffic: '交通类', rule: '规则类', weather: '天气类', scenery: '风景类', accident: '意外类' }[d.category] || '见闻');
+      el.evName.textContent = banner.id;
+      el.evTitle.textContent = d.name || banner.title || banner.id;
+      el.evDesc.textContent = banner.desc || d.feedback && d.feedback.subtitle || '';
+      el.evTimer.textContent = `${Math.max(0, banner.timer).toFixed(1)}s`;
+      if (el.banner.dataset.eventId !== banner.id || el.evChoices.childElementCount) {
+        el.banner.dataset.eventId = banner.id;
+        el.evChoices.innerHTML = '';
+      }
+    },
+    hideEvent() { if (el.banner) { el.banner.classList.add('hidden'); el.banner.dataset.eventId = ''; el.evChoices.innerHTML = ''; } },
+
+    toast(text, kind = 'info', ms = 2600) {
+      if (!el.toast || !text) return;
+      el.toast.textContent = text;
+      el.toast.className = `show ${kind}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.toast.className = ''; }, ms);
+    },
+    flash(kind = 'rain') {
+      if (!el.flash) return;
+      el.flash.style.background = kind === 'golden'
+        ? 'radial-gradient(ellipse at 50% 40%, rgba(255,196,110,.45), rgba(255,140,60,.18) 60%, transparent 85%)'
+        : kind === 'splash' ? 'radial-gradient(ellipse at 50% 70%, rgba(190,225,255,.55), rgba(120,170,230,.25) 55%, transparent 80%)'
+          : kind === 'crash' ? 'radial-gradient(ellipse at center, rgba(255,90,90,.35), rgba(120,20,20,.25) 65%, transparent 90%)'
+            : 'radial-gradient(ellipse at center, rgba(255,255,255,0) 40%, rgba(120,180,255,.35))';
+      el.flash.classList.add('on');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => el.flash.classList.remove('on'), 140);
+    }
+  };
+}

@@ -1674,9 +1674,12 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   lamps.lampMats.forEach((l, i) => road.U.uLampPos.value[i].copy(l.lampPos));
 
   // 平面反射降频：非暂停态隔帧刷新（截图/暂停态始终全量刷新，保证取证画面为当前帧）
+  // 注意：GTAOPass 的 G-buffer 覆盖渲染会设置 scene.overrideMaterial，此时绝不能刷新反射，
+  // 否则反射 RT 会被法线颜色（彩虹色）覆盖，路面下一帧采样到它就会出现大面积彩色水渍。
   let reflTick = 0;
   const origReflOBR = road.reflector.onBeforeRender;
   road.reflector.onBeforeRender = function (r, s, c) {
+    if (s.overrideMaterial) return;
     if (world._pausedRefl || (reflTick++ % 2) === 0) origReflOBR.call(this, r, s, c);
   };
 
@@ -1782,10 +1785,12 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
       m.uniforms.uTime.value = time;
     }
     lamps.coneMats.forEach(cm => { cm.uniforms.uTime.value = time; });
-    // 车轮慢转 + 车身微振（演示用）
-    const spin = time * 1.6;
-    hero.userData.wheels[0].rotation.x = spin;
-    hero.userData.wheels[1].rotation.x = spin;
+    // 车轮慢转 + 车身微振（演示用；playMode 由游戏逻辑自己控制车轮与车身）
+    if (!viewState || !viewState.playMode) {
+      const spin = time * 1.6;
+      hero.userData.wheels[0].rotation.x = spin;
+      hero.userData.wheels[1].rotation.x = spin;
+    }
     // 来车循环
     const range = 206, speed = 8.2, start = -42, base = -175;
     let zc = base + (((start - base) + time * speed) % range + range) % range;
