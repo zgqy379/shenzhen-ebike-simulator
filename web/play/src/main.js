@@ -33,6 +33,7 @@ const state = {
   fps: 0,
   paused: false,
   testMode: params.get('test') === '1',
+  lite: params.get('lite') === '1', // CI 无 GPU 软件渲染用：跳过逐帧 GL 绘制与后处理，仅按需 renderNow() 出图
   photoMode: false,
   collisions: true,
   photo: { az: 0.72, el: 0.28, dist: 5.2, count: 0, lastDataUrl: null }
@@ -125,7 +126,7 @@ async function main() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !state.lite;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.info.autoReset = false;
 
@@ -149,6 +150,7 @@ async function main() {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   hud.setLoaderText('搭建五段街景（S1 园区 → S5 白石洲深巷）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
+  if (state.lite && world.setReflections) world.setReflections(false);
   // 五段路线场景件（S1 园区 / S2 辅道 / S3 三分离 / S4 步行街 / S5 城中村深巷）+ 图生3D 资产摆放
   let sections = null;
   try { sections = await buildSections(scene, { aniso, street: 's3' }); } catch (e) { console.warn('sections failed', e); }
@@ -670,7 +672,7 @@ async function main() {
     if (u.rider) u.rider.visible = !firstPerson;
   }
 
-  function renderFrame(dt) {
+  function renderFrame(dt, doRender = true) {
     const simRunning = state.phase === 'playing' && !state.paused && !state.photoMode;
     const vdt = state.phase === 'paused' ? 0 : dt;
     worldTime += vdt;
@@ -688,7 +690,7 @@ async function main() {
     if (sections) sections.update(vdt, worldTime, camera, sim.state);
     if (world.car) world.car.visible = sim.state.z > -655;
     if (state.phase !== 'paused') traffic.update(vdt, sim.state);
-    if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime);
+    if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime, sim.currentWeatherRule().rainAmount || 0);
     if (simRunning) checkCollisions();
 
     const st = sim.state;
@@ -700,8 +702,10 @@ async function main() {
       else hud.hideEvent();
     }
     gradePass.uniforms.uTime.value = worldTime;
+    if (!doRender) return;
     renderer.info.reset();
-    composer.render(dt || 0.016);
+    if (state.lite) renderer.render(scene, camera);
+    else composer.render(dt || 0.016);
     frames.calls = renderer.info.render.calls;
     frames.tris = renderer.info.render.triangles;
   }
@@ -714,7 +718,7 @@ async function main() {
     const inp = input.sample();
     if (state.phase === 'playing' && !state.photoMode) stepSim(dt);
     else acc = 0;
-    renderFrame(dt);
+    renderFrame(dt, !state.lite);
 
     if (state.phase === 'playing' && !state.photoMode) {
       const load = inp.throttle > 0.05 ? 1 : inp.brake > 0.05 ? 0 : 0.35;
@@ -791,6 +795,7 @@ async function main() {
     photoOrbit(dx, dy) { return photoOrbit(dx, dy); },
     photoZoom(d) { return photoZoom(d); },
     photoCapture() { return photoCapture(); },
+    renderNow() { renderFrame(0.016, true); return true; },
     photoState() { return { on: state.photoMode, ...state.photo, lastDataUrl: state.photo.lastDataUrl ? state.photo.lastDataUrl.length : 0 }; },
     musicToggle() { const on = audio.toggleMusic(); hud.setMusicUI(on); return on; },
     exportSaveCode: () => exportSaveCode(),
@@ -834,7 +839,7 @@ async function main() {
       };
     },
     getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },
-    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode }; },
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode, lite: state.lite }; },
     // 自检用：同一浏览器会话内切换反射 RT 尺寸做 A/B，避免不同会话间的机器负载差异。
     debugReflectionSize(w, h) {
       const rt = world.road.reflector.getRenderTarget();
@@ -842,6 +847,7 @@ async function main() {
       return { width: rt.width, height: rt.height };
     },
     audioState() { return audio.state(); },
+    pedestriansInfo() { return pedestrians.info(); },
     worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; }
   };
 }

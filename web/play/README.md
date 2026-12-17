@@ -9,7 +9,8 @@
 ```powershell
 node web/checks/static-server.cjs
 # 打开 http://127.0.0.1:<port>/web/play/index.html?seed=20261217
-# 可选参数：weather=night-rain|dusk-wet|day-clear|dusk-to-night  ao=0  dpr=1  nosw=1  touch=1
+# 可选参数：weather=night-rain|dusk-wet|day-clear|dusk-to-night  ao=0  dpr=1  nosw=1  touch=1  lite=1
+# lite=1：CI 无 GPU 软件渲染用，跳过逐帧 GL 绘制/后处理/反射/阴影，仅按需由 __play.renderNow() 出图；正常游玩不要加
 ```
 
 ## 操作
@@ -41,7 +42,7 @@ node web/checks/static-server.cjs
 | 存档 | 跨局 localStorage 见闻录 + 最佳记录；`SZDQ1-…` 校验存档码导出/导入（开始界面可粘贴恢复） |
 | PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **85 项**全量预缓存，含 Draco 解码器、压缩 GLB 与两枚 UI 字体；缓存名 `szdq-web-play-v5`）；当前离线刷新可完整加载 |
 | 图生3D | `scooter_sf3d_8k.glb` 已接入 S1/S2/S4 停放车（Draco 压缩 345 KB，`DRACOLoader` 本地解码）；`delivery_box_sf3d_8k.glb` Draco 226 KB；其余 4 件（骑手/摊车/行道树/三轮）受 SF3D 匿名 ZeroGPU 日配额限制，暂用程序化兜底并已在 `SF3D_AVAILABLE` 门控避免 404 |
-| 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo` 等 |
+| 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo/pedestriansInfo/renderNow` 等 |
 
 ## 模块
 
@@ -56,7 +57,7 @@ node web/checks/static-server.cjs
 | `src/hud.js` | DOM HUD、事件卡、暂停/结算面板、店铺提示、拍照 UI、配乐/画质按钮 |
 | `src/audio.js` | Web Audio：电机样本变速循环、雨声、鸣笛、提示音、程序化配乐调度 |
 | `src/traffic.js` | 12 辆共享几何轻量 AI 电鸡（外卖箱、按 800 m 路线循环再生、避让） |
-| `src/pedestrians.js` | 14 个 InstancedMesh 行人（4 个 draw call） |
+| `src/pedestrians.js` | 14 个行人（InstancedMesh：躯干/头/双腿 + 雨天 12 人撑伞的伞面/伞杆，共 6 个 draw call） |
 | `sw.js` / `manifest.webmanifest` / `icon.svg` / `precache-manifest.json` | PWA 离线缓存与安装清单 |
 
 三套天气预设与 `blendPresets()` 在 `web/showcase/src/presets.js`；场景/反射在 `web/showcase/src/world.js`（`street:'s3'` 参数化长街；`viewState.playMode` 时不覆盖主角车轮自转与第一人称隐藏件）。
@@ -66,12 +67,15 @@ node web/checks/static-server.cjs
 ```powershell
 cd web/checks
 node play-smoke.cjs            # 本地 Edge（或 PW_CHANNEL=chromium 供 CI）
+
+# 本地模拟 CI 无 GPU 软件渲染（SZDQ_SMOKE_LITE=1 跳过逐帧 GL/后处理/反射/阴影，截图前 renderNow 直出）
+$env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enable-unsafe-swiftshader'; node play-smoke.cjs
 ```
 
-当前 **48/48 通过**，0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`。CI 工作流见 `.github/workflows/web-play.yml`（仅本地校验 YAML，未在 GitHub Actions 实跑）。
+当前 **48/48 通过**（普通 GPU 完整管线 66.0 FPS 雨夜 / 2092 calls / 1.65M tris；强制 SwiftShader `lite=1` 通道同样 48/48、模拟循环约 30 FPS），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮证据见 `验收/M0/Web视觉精修-20261217/`、`验收/M0/CI软件渲染-20261217/`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
 
 ## 状态与边界
 
-- 画面/内容在本轮补齐五段场景、46 事件库、推车限行、扩展结局与 Draco 压缩，仍**不宣称达到 GTA6/3A 级**。
-- 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、GitHub Actions 实跑、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、高模角色/骨骼动画/GI/SSR/开放世界街区、录制编曲配乐。
+- 画面/内容在本轮补齐五段场景、46 事件库、推车限行、扩展结局与 Draco 压缩，并完成界面重设计（收工·路牌与仪表）、雨天行人撑伞与行道树兜底升级；仍**不宣称达到 GTA6/3A 级**。
+- 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、高模角色/骨骼动画/GI/SSR/开放世界街区、录制编曲配乐。
 - 许可：Three.js r160（MIT）、Poly Haven 贴图（CC0）、SF3D 电鸡/外卖箱（Stability AI Community License，**Powered by Stability AI**）、Google Draco 解码器（Apache 2.0），见 `THIRD_PARTY_NOTICES.md` 与 `web/showcase/CREDITS.md`；配乐与音效为程序化/项目内样本。
