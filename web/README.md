@@ -258,3 +258,9 @@ node web-qa-checks.cjs
 - 复用 `UI设计/` 的设计 token 与 `UI设计/字体/` 的字体子集（相对路径引用，不复制）。
 - `src/params.js` 的基准值应当与需求文档一致；**需求改了要先改需求文档，再改这里**（需求文档是唯一需求来源）。
 - 交付仍走团结引擎 + 鸿蒙；这里的参数表与电机声映射可以作为引擎侧 `MotorSound` / `RiderController` 的对照参考，但**不是共用数据**。
+
+## 成品线入口（2026-12-17 起）
+
+- `web/play/`：Web 端独立成品线（需求 11.8 方案 B）的垂直切片，复用 `web/showcase/` 渲染底座 + 数据驱动模拟/事件/HUD/音频；说明与操作见 `web/play/README.md`，自动回归 `cd web/checks && node play-smoke.cjs`。
+- `web/showcase/`：高保真画面标杆页（三预设、GTAO、湿路反射、SF3D 外卖箱），也是 `web/play/` 的场景来源。
+- 旧 `web/src/` 保留为手感/N 原型实验台与参数对照，不再作为成品入口。

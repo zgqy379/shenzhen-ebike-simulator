@@ -1,0 +1,358 @@
+{
+  "ranAt": "2026-12-17T09:30:17.406Z",
+  "url": "http://127.0.0.1:52822/web/play/index.html",
+  "checks": [
+    {
+      "name": "load: 场景与配置加载完成",
+      "ok": true,
+      "detail": {
+        "loadMs": 18338
+      }
+    },
+    {
+      "name": "config: 读取 game/Assets/Config 成功",
+      "ok": true,
+      "detail": {
+        "sources": 18,
+        "events": 12,
+        "errors": []
+      }
+    },
+    {
+      "name": "config: 参数与需求基准一致",
+      "ok": true,
+      "detail": {
+        "maxSpeedKmh": 25,
+        "accelTime0to20s": 4.5,
+        "brakeDistance20DryM": 3.2,
+        "minTurnRadiusM": 1.8,
+        "maxLeanDeg": 18,
+        "batteryStartPercent": 40,
+        "clockStart": "18:00"
+      }
+    },
+    {
+      "name": "ui: 加载后显示开始界面",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "start: 点击开始后进入骑行 HUD",
+      "ok": true,
+      "detail": {
+        "speed": "0",
+        "battery": "40%",
+        "status": "70",
+        "wallet": "¥ 50",
+        "clock": "18:00",
+        "routePos": "0 m",
+        "eventVisible": false,
+        "eventTitle": "",
+        "resultVisible": false,
+        "resultEnding": "平凡的一天",
+        "pauseVisible": false,
+        "startVisible": false
+      }
+    },
+    {
+      "name": "ride: 按住 W 前进且 HUD 速度一致",
+      "ok": true,
+      "detail": {
+        "speedKmh": 4.6,
+        "hud": "5",
+        "z": -5.9
+      }
+    },
+    {
+      "name": "ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 4.6
+      }
+    },
+    {
+      "name": "ride: 最高速度硬上限 ≤ 25 km/h",
+      "ok": true,
+      "detail": {
+        "speedKmh": 25
+      }
+    },
+    {
+      "name": "ride: 刹车减速",
+      "ok": true,
+      "detail": {
+        "speedKmh": 6.12
+      }
+    },
+    {
+      "name": "ride: A 左转改变航向/横移",
+      "ok": true,
+      "detail": {
+        "dx": -0.48,
+        "headingDeg": 33.5,
+        "leanDeg": 6.7
+      }
+    },
+    {
+      "name": "ride: 倾角 ≤ 18°",
+      "ok": true,
+      "detail": {
+        "leanDeg": 6.7
+      }
+    },
+    {
+      "name": "camera: V 在追尾/第一人称/远景间切换",
+      "ok": true,
+      "detail": {
+        "cam1": "first",
+        "cam2": "far",
+        "cam3": "chase"
+      }
+    },
+    {
+      "name": "audio: Web Audio 已启动（样本或降级状态）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 4.284000000000024,
+        "load": 0.35,
+        "playing": true,
+        "muted": false,
+        "ready": true,
+        "error": null,
+        "contextState": "running"
+      }
+    },
+    {
+      "name": "event: T03 弹出选择型事件横幅",
+      "ok": true,
+      "detail": {
+        "id": "T03",
+        "choices": 3
+      }
+    },
+    {
+      "name": "event: 数字键 3 选择后事件解决并扣状态",
+      "ok": true,
+      "detail": {
+        "eventsResolved": 1,
+        "statusBefore": 70,
+        "statusAfter": 55
+      }
+    },
+    {
+      "name": "event: W01 突降暴雨切换为雨夜场景并扣心态",
+      "ok": true,
+      "detail": {
+        "weather": "night-rain",
+        "status": 53
+      }
+    },
+    {
+      "name": "event: 进入机动车道 2.5s 触发 R01 无人机喊话",
+      "ok": true,
+      "detail": {
+        "id": "R01",
+        "kind": "choice"
+      }
+    },
+    {
+      "name": "event: R01 靠边接受检查扣 50 元并计入罚款",
+      "ok": true,
+      "detail": {
+        "walletBefore": 50,
+        "walletAfter": 0,
+        "fines": 1
+      }
+    },
+    {
+      "name": "pause: Esc 打开暂停面板",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pause: 点击继续恢复骑行",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "perf: 运行态可测帧率",
+      "ok": true,
+      "detail": {
+        "fps": 40.9,
+        "calls": 571,
+        "tris": 320007,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "name": "finish: 到达终点弹出结算",
+      "ok": true,
+      "detail": {
+        "ending": "平凡的一天",
+        "state": {
+          "clock": "18:20",
+          "wallet": 0,
+          "status": 38,
+          "distance": 174.8,
+          "eventsResolved": 2,
+          "fines": 1
+        }
+      }
+    },
+    {
+      "name": "restart: 再来一局重置状态",
+      "ok": true,
+      "detail": {
+        "phase": "riding",
+        "distance": 0,
+        "wallet": 50
+      }
+    },
+    {
+      "name": "mobile: 触屏环境启用虚拟摇杆与踏板",
+      "ok": true,
+      "detail": {
+        "bodyTouch": true,
+        "display": "block",
+        "joy": true
+      }
+    },
+    {
+      "name": "mobile: 按住油门踏板电鸡加速",
+      "ok": true,
+      "detail": {
+        "speedKmh": 5.56
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "file": "01-开始界面.png",
+      "label": "开始界面：标题、天气选择、操作说明"
+    },
+    {
+      "file": "02-骑行-雨夜.png",
+      "label": "雨夜骑行：追尾镜头、HUD、湿路反射"
+    },
+    {
+      "file": "03-事件-逆行电鸡.png",
+      "label": "事件横幅：T03 逆行电动车迎面而来（三选项）"
+    },
+    {
+      "file": "04-事件-无人机喊话.png",
+      "label": "违规触发：R01 无人机空中喊话"
+    },
+    {
+      "file": "05-暂停面板.png",
+      "label": "暂停面板：天气切换、画质开关、继续/重开"
+    },
+    {
+      "file": "06-结算界面.png",
+      "label": "到家结算：结局、到家时间、里程、电量、心态、钱包与事件"
+    },
+    {
+      "file": "07-骑行-晴日.png",
+      "label": "晴日骑行：日间街景与 HUD"
+    },
+    {
+      "file": "08-骑行-黄昏.png",
+      "label": "黄昏骑行：雨后暖色天光与湿路倒影"
+    },
+    {
+      "file": "09-移动端触屏-横屏.png",
+      "label": "手机横屏：虚拟摇杆 + 油门/刹车/鸣笛踏板"
+    }
+  ],
+  "metrics": {
+    "loadMs": 18338,
+    "config": {
+      "sources": 18,
+      "errors": [],
+      "events": 12,
+      "values": {
+        "maxSpeedKmh": 25,
+        "accelTime0to20s": 4.5,
+        "brakeDistance20DryM": 3.2,
+        "minTurnRadiusM": 1.8,
+        "maxLeanDeg": 18,
+        "batteryStartPercent": 40,
+        "clockStart": "18:00"
+      }
+    },
+    "after1600ms": {
+      "speedKmh": 4.59,
+      "z": -5.87,
+      "hudSpeed": "5"
+    },
+    "topSpeedKmh": 25,
+    "afterBrake": {
+      "speedKmh": 6.12,
+      "dz": -7.15
+    },
+    "turn": {
+      "dx": -0.48,
+      "headingDeg": 33.5,
+      "leanDeg": 6.7
+    },
+    "audio": {
+      "speedKmh": 4.284000000000024,
+      "load": 0.35,
+      "playing": true,
+      "muted": false,
+      "ready": true,
+      "error": null,
+      "contextState": "running"
+    },
+    "runStats": {
+      "fps": 40.915273236807096,
+      "calls": 571,
+      "tris": 320007,
+      "worldTime": 23.230499999999957,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "weather": "night-rain",
+      "camera": "chase",
+      "phase": "playing",
+      "ao": true
+    },
+    "result": {
+      "ending": "平凡的一天",
+      "state": {
+        "clock": "18:20",
+        "wallet": 0,
+        "status": 38,
+        "distance": 174.8,
+        "eventsResolved": 2,
+        "fines": 1
+      }
+    },
+    "live": {
+      "fps": 40.24190836874859,
+      "calls": 791,
+      "tris": 474441,
+      "worldTime": 31.782499999999914,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "weather": "dusk-wet",
+      "camera": "chase",
+      "phase": "playing",
+      "ao": true
+    },
+    "mobile": {
+      "speedKmh": 5.56
+    }
+  },
+  "fatal": null,
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0
+  }
+}

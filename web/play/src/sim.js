@@ -1,0 +1,367 @@
+// 确定性游戏模拟（与渲染/DOM 解耦）。
+// 固定步长由 main.js 以 1/60 s 调用 step(dt, input)；本文件内所有数值来自 game/Assets/Config（由 config.js 读入）
+// 或需求文档 5.3 / 4.2 / 4.4 基准值，且带明确出处。
+import { getChoiceOutcomes } from './config.js';
+
+export const ROUTE = {
+  startZ: -5.2,
+  endZ: -180,
+  length: 174.8,
+  startX: -7.15,
+  bikeLaneL: -8.15,
+  bikeLaneR: -5.75,
+  roadMaxX: 7.3,
+  laneCenterX: -7.0
+};
+
+// 需求 4.3 天气对手感的影响：晴 ×1.0，小雨 ×1.2，暴雨 ×1.4；路面湿滑同时影响视觉与刹车距离。
+export const WEATHER_RULES = {
+  'night-rain': { label: '雨夜霓虹', short: '暴雨', brakeMul: 1.4, rainAmount: 0.88 },
+  'dusk-wet': { label: '黄昏雨后', short: '小雨', brakeMul: 1.2, rainAmount: 0.22 },
+  'day-clear': { label: '晴日街景', short: '晴', brakeMul: 1.0, rainAmount: 0.0 }
+};
+
+// 事件首次触发时的默认选择（倒计时结束或玩家不操作时使用，取「最稳妥」项）
+const DEFAULT_CHOICE = { R01: 0, R02: 0, R05: 0, T02: 1, T03: 0, T04: 1, A05: 1, W01: 1 };
+
+const CHRONICLE_FALLBACK = {
+  T01: '机动车道上的骑手',
+  F02: '大厦亮灯'
+};
+
+// 事件顺序（测试与单局节奏用；按 S3 密度 8–12 s 触发）
+const EVENT_CYCLE = ['R01', 'T03', 'T02', 'W01', 'T04', 'A05', 'F01', 'F02', 'T01', 'R06'];
+
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function formatClock(sec) {
+  sec = ((Math.round(sec) % 86400) + 86400) % 86400;
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+function parseClock(text, fallbackSec) {
+  if (typeof text !== 'string') return fallbackSec;
+  const m = /^(\d{1,2}):(\d{2})$/.exec(text.trim());
+  if (!m) return fallbackSec;
+  return (+m[1]) * 3600 + (+m[2]) * 60;
+}
+
+export function computeEnding(s) {
+  // 需求 4.4 失败与结局优先级
+  if (s.crashes >= 3) return {
+    id: 'no-ride', title: '今天不宜骑车',
+    sub: `${formatClock(s.clockSec)} 到家，车筐歪着，裤子破了两个洞。今天先这样吧。`
+  };
+  if (s.battery <= 0 || s.wallet < 0) return {
+    id: 'push-home', title: '推车回家',
+    sub: `电量和钱包都见底了。你推着车走完最后一段，楼道灯一闪一闪。`
+  };
+  if (s.fines >= 2) return {
+    id: 'fines', title: '罚款单',
+    sub: `一路被罚了 ${s.fines} 次。把车停好，你盯着手机里的扣款短信看了很久。`
+  };
+  if (s.status < 30) return {
+    id: 'rough', title: '狼狈的一天',
+    sub: `湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。`
+  };
+  if (s.status >= 70 && s.fines === 0 && s.clockSec <= 19.5 * 3600) return {
+    id: 'decent', title: '体面的一天',
+    sub: `${formatClock(s.clockSec)} 到家。没被罚，心态还在。把车推进楼道，充电器插上。`
+  };
+  return {
+    id: 'ordinary', title: '平凡的一天',
+    sub: `${formatClock(s.clockSec)} 到家。普通的下班路，普通的深圳夜晚。`
+  };
+}
+
+export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {}) {
+  const rnd = mulberry32(seed);
+  const startClock = parseClock(cfg.clockStart, 18 * 3600);
+  const st = {
+    phase: 'ready', // ready | riding | finished
+    weather,
+    x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
+    wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
+    wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
+    fines: 0, crashes: 0, stun: 0, invuln: 0,
+    offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
+    eventsResolved: 0, chronicle: [], lastEventId: null,
+    eco: false, finishedAt: null
+  };
+  let eventTimer = 7.5;
+  let eventCursor = 0;
+  let autoEvents = true;
+  let activeEvent = null; // { id, doc, choices, outcomes, timer, total, elapsed, slow, auto, bannerOnly }
+  let banner = null;      // { id, title, desc, timer }
+  const listeners = { weather: [], event: [], toast: [], finish: [] };
+  const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
+  const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
+
+  function currentWeatherRule() { return WEATHER_RULES[st.weather] || WEATHER_RULES['night-rain']; }
+
+  function reset(opts = {}) {
+    if (opts.weather) st.weather = opts.weather;
+    Object.assign(st, {
+      phase: 'ready', x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
+      wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
+      wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
+      fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
+      eventsResolved: 0, chronicle: [], lastEventId: null, eco: false, finishedAt: null
+    });
+    eventTimer = 7.5; eventCursor = 0; activeEvent = null; banner = null;
+  }
+
+  function start() {
+    if (st.phase === 'finished') reset();
+    st.phase = 'riding';
+    emit('weather', st.weather, currentWeatherRule());
+  }
+
+  function maxSpeedMs() {
+    const lim = st.eco ? cfg.batteryEcoModeSpeedLimitKmh : cfg.maxSpeedKmh;
+    return lim / 3.6;
+  }
+
+  function eventDoc(id) { return (cfg.events && cfg.events[id]) || null; }
+
+  function titleOf(id) {
+    const d = eventDoc(id);
+    return d && d.name ? d.name : id;
+  }
+  function descOf(id) {
+    const d = eventDoc(id);
+    if (!d) return '';
+    if (d.feedback && d.feedback.subtitle) return d.feedback.subtitle;
+    const c = (d.choices || []).map(x => x.consequence).filter(Boolean).join('；');
+    const trig = d.trigger && Array.isArray(d.trigger.conditions) ? d.trigger.conditions[0] : '';
+    return trig || c || '';
+  }
+
+  function scheduleNext() {
+    // S3 事件间隔 8–12 s（需求 7.8）
+    eventTimer = 8 + rnd() * 4;
+  }
+
+  function openEvent(id, opts = {}) {
+    const doc = eventDoc(id);
+    if (!doc) return null;
+    const { choices, list } = getChoiceOutcomes(id, doc);
+    st.lastEventId = id;
+    if (!choices || choices.length === 0) {
+      // 无选择事件：自动生效 + 仅展示横幅
+      const outcome = autoOutcome(id);
+      banner = { id, title: doc.name || id, desc: descOf(id), timer: 3.6, total: 3.6, category: doc.category || 'info', autoResult: outcome };
+      emit('event', { kind: 'auto', id, doc, result: outcome });
+      return { kind: 'auto', id, result: outcome };
+    }
+    const total = Math.max(6, Number(doc.durationSeconds) || 6);
+    activeEvent = {
+      id, doc, choices,
+      outcomes: choices.map((c, i) => list[i] || { status: 0, wallet: 0, time: 0, text: c.consequence || '', kind: 'info', visual: null }),
+      timer: total, total, elapsed: 0,
+      slow: true
+    };
+    emit('event', { kind: 'choice', id, doc, active: activeEvent });
+    return activeEvent;
+  }
+
+  function autoOutcome(id) {
+    // 来自 Tuning/event_outcomes.json 的条目（兜底值见 config.js）
+    if (id === 'R06') return resolveValues({ status: -5, wallet: -50, time: 8, text: '逆行被逮个正着，罚款 50，心态 -5。', kind: 'bad', visual: 'police', chronicle: null });
+    if (id === 'W01') return resolveValues({ status: -2, wallet: 0, time: 0, text: '暴雨来了。视线变差，刹车距离 ×1.4，路面反光。', kind: 'warn', visual: 'rain', chronicle: null, weather: 'night-rain' });
+    if (id === 'F01') return resolveValues({ status: 5, wallet: 0, time: 0, text: '晚霞刚好落在楼缝里。你放慢了一点速度。', kind: 'good', visual: 'golden', chronicle: null });
+    if (id === 'F02') return resolveValues({ status: 3, wallet: 0, time: 0, text: '写字楼群开始亮灯，玻璃幕墙一层层亮了。', kind: 'good', visual: 'lights', chronicle: CHRONICLE_FALLBACK.F02 });
+    if (id === 'T01') return resolveValues({ status: 0, wallet: 0, time: 0, text: '一个外卖骑手从机动车道飞驰而过，尾灯一眨眼就没影了。', kind: 'info', visual: null, chronicle: CHRONICLE_FALLBACK.T01 });
+    return resolveValues({ status: 0, wallet: 0, time: 0, text: '', kind: 'info', visual: null, chronicle: null });
+  }
+
+  function resolveValues(o) {
+    const statusBefore = st.status, walletBefore = st.wallet;
+    st.status = Math.max(0, Math.min(100, st.status + (o.status || 0)));
+    st.wallet += (o.wallet || 0);
+    if (o.time) st.clockSec += o.time;
+    if (o.wallet < 0) st.fines += 1;
+    if (o.weather) { st.weather = o.weather; emit('weather', st.weather, currentWeatherRule()); }
+    if (o.chronicle && !st.chronicle.includes(o.chronicle)) st.chronicle.push(o.chronicle);
+    return {
+      statusDelta: st.status - statusBefore,
+      walletDelta: st.wallet - walletBefore,
+      text: o.text, kind: o.kind || 'info', visual: o.visual || null
+    };
+  }
+
+  function applyChoice(active, idx) {
+    const out = active.outcomes[idx];
+    const r = resolveValues(out);
+    st.eventsResolved++;
+    st.lastEventId = active.id;
+    if (r.chronicle && !st.chronicle.includes(r.chronicle)) st.chronicle.push(r.chronicle);
+    return r;
+  }
+
+  function choose(idx) {
+    if (!activeEvent) return null;
+    const active = activeEvent;
+    const i = idx >= 0 && idx < active.outcomes.length ? idx : (DEFAULT_CHOICE[active.id] ?? 0);
+    activeEvent = null;
+    const result = applyChoice(active, i);
+    scheduleNext();
+    emit('eventResolved', { id: active.id, choiceIndex: i, result });
+    return result;
+  }
+
+  function tickEvent(dt) {
+    if (banner) {
+      banner.timer -= dt;
+      if (banner.timer <= 0) banner = null;
+    }
+    if (activeEvent) {
+      activeEvent.timer -= dt;
+      activeEvent.elapsed += dt;
+      if (activeEvent.timer <= 0) choose(DEFAULT_CHOICE[activeEvent.id] ?? 0);
+      return;
+    }
+    if (banner) return;
+    if (!autoEvents) return;
+    eventTimer -= dt;
+    if (eventTimer <= 0) {
+      const id = EVENT_CYCLE[eventCursor % EVENT_CYCLE.length];
+      eventCursor++;
+      openEvent(id);
+    }
+  }
+
+  function triggerEvent(id) {
+    // 调试 / 自动化测试入口：强制触发指定事件
+    if (activeEvent) return { busy: true, active: activeEvent.id };
+    banner = null;
+    const r = openEvent(id);
+    return r;
+  }
+
+  function crash(reason = 'collision') {
+    if (st.phase !== 'riding' || st.invuln > 0) return false;
+    st.speed = 0; st.stun = 1.0; st.invuln = 1.6;
+    st.crashes += 1;
+    st.status = Math.max(0, st.status - 15);
+    st.clockSec += 8;
+    emit('toast', { text: reason === 'car' ? '和汽车剐蹭了！心态 -15，损失 8 秒' : '摔车了！心态 -15，损失 8 秒', kind: 'bad' });
+    emit('crash', { reason });
+    return true;
+  }
+
+  function finish() {
+    if (st.phase === 'finished') return;
+    st.phase = 'finished';
+    st.speed = 0;
+    st.finishedAt = computeEnding(st);
+    activeEvent = null; banner = null;
+    emit('finish', st.finishedAt);
+  }
+
+  function step(dt, input) {
+    if (st.phase !== 'riding') return;
+    // 事件决策时进入慢动作（0.3x），给玩家读选项的时间；要求文档 5.2 事件镜头 ≤3s 的降级处理
+    const scale = activeEvent && activeEvent.slow ? 0.3 : 1;
+    const d = dt * scale;
+    // 事件计时按真实时间，不受慢动作影响（否则 6s 变成 20s）
+    tickEvent(dt);
+
+    st.rideSec += d;
+    // 时间：1 现实秒 = 1 游戏分钟（与 web 实验台 1x 口径一致）
+    st.clockSec += d * 60;
+    if (st.invuln > 0) st.invuln = Math.max(0, st.invuln - d);
+    if (st.violationCooldown > 0) st.violationCooldown = Math.max(0, st.violationCooldown - d);
+
+    const brakeMul = currentWeatherRule().brakeMul;
+    const maxMs = maxSpeedMs();
+    const brakeDist = cfg.brakeDistance20DryM * brakeMul;
+    const brakeDecel = Math.pow(20 / 3.6, 2) / (2 * brakeDist);
+    const accel = (20 / 3.6) / cfg.accelTime0to20s;
+
+    const throttle = Math.max(0, Math.min(1, Number(input.throttle) || 0));
+    const brake = Math.max(0, Math.min(1, Number(input.brake) || 0));
+    let steer = Math.max(-1, Math.min(1, Number(input.steer) || 0));
+
+    if (st.stun > 0) {
+      st.stun = Math.max(0, st.stun - d);
+      st.speed = Math.max(0, st.speed - 8 * d);
+      steer = 0;
+    } else if (throttle > 0 && brake <= 0) {
+      st.speed = Math.min(maxMs, st.speed + accel * throttle * d);
+    } else if (brake > 0) {
+      st.speed = Math.max(0, st.speed - brakeDecel * brake * d);
+    } else {
+      st.speed = Math.max(0, st.speed - 0.3 * d);
+    }
+    // 新国标硬上限：任何输入不可超 25 km/h（省电时 15 km/h）
+    st.speed = Math.min(st.speed, maxMs);
+
+    // 转向：半径 = 最小转弯半径 + 0.45 × 速度
+    const norm = st.speed / (cfg.maxSpeedKmh / 3.6);
+    if (st.speed > 0.05) {
+      const radius = cfg.minTurnRadiusM + 0.45 * st.speed;
+      st.heading += steer * (st.speed / radius) * d;
+    }
+    const dx = -Math.sin(st.heading) * st.speed * d;
+    const dz = -Math.cos(st.heading) * st.speed * d;
+    st.x += dx; st.z += dz;
+    // 碰撞边界：左侧路缘 / 右侧人行道
+    let hitEdge = false;
+    if (st.x < ROUTE.bikeLaneL) { st.x = ROUTE.bikeLaneL; hitEdge = true; }
+    if (st.x > ROUTE.roadMaxX) { st.x = ROUTE.roadMaxX; hitEdge = true; }
+    if (hitEdge) st.speed = Math.min(st.speed, 1.5);
+    st.wheelAngle -= (st.speed * d) / 0.31;
+    const moved = Math.hypot(dx, dz);
+    st.distance = Math.max(0, ROUTE.startZ - st.z);
+    st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
+    st.eco = st.battery < cfg.batteryEcoModeThreshold;
+
+    // 过弯倾角：上限 18°（需求 5.3）
+    const maxLean = (cfg.maxLeanDeg * Math.PI) / 180;
+    const targetLean = steer * maxLean * Math.min(1, norm * 1.1);
+    st.lean += (targetLean - st.lean) * (1 - Math.exp(-6 * d));
+
+    // 违规检测（走机动车道 / 逆行）→ 触发 R01 无人机喊话或 R06 逆行被罚
+    const inMotorLane = st.x > ROUTE.bikeLaneR + 0.15;
+    st.offLaneTime = inMotorLane ? st.offLaneTime + d : Math.max(0, st.offLaneTime - d * 2);
+    const normHeading = Math.atan2(Math.sin(st.heading), Math.cos(st.heading));
+    const wrongWay = Math.abs(normHeading) > Math.PI * 0.55 && st.speed > 1.5;
+    st.wrongWayTime = wrongWay ? st.wrongWayTime + d : Math.max(0, st.wrongWayTime - d * 2);
+    if (st.violationCooldown <= 0 && !activeEvent && !banner) {
+      if (st.wrongWayTime > 2.0) {
+        st.wrongWayTime = 0; st.violationCooldown = 8;
+        triggerEvent('R06');
+      } else if (st.offLaneTime > 2.5) {
+        st.offLaneTime = 0; st.violationCooldown = 8;
+        triggerEvent('R01');
+      }
+    }
+
+    // 到家
+    if (st.z <= ROUTE.endZ) {
+      st.z = ROUTE.endZ; st.distance = ROUTE.length;
+      finish();
+    }
+  }
+
+  return {
+    state: st, route: ROUTE,
+    reset, start, step, choose, triggerEvent, crash, finish,
+    get activeEvent() { return activeEvent; },
+    get banner() { return banner; },
+    get eventTimer() { return eventTimer; },
+    currentWeatherRule, maxSpeedMs, on,
+    setAutoEvents(v) { autoEvents = !!v; },
+    setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; emit('weather', w, currentWeatherRule()); } }
+  };
+}
