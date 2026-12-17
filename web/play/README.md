@@ -72,7 +72,7 @@ node play-smoke.cjs            # 本地 Edge（或 PW_CHANNEL=chromium 供 CI）
 $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enable-unsafe-swiftshader'; node play-smoke.cjs
 ```
 
-当前 **48/48 通过**（普通 GPU 完整管线 66.0 FPS 雨夜 / 2092 calls / 1.65M tris；强制 SwiftShader `lite=1` 通道同样 48/48、模拟循环约 30 FPS），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮证据见 `验收/M0/Web视觉精修-20261217/`、`验收/M0/CI软件渲染-20261217/`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
+当前 **48/48 通过**（普通 GPU 完整管线 66.0 FPS 雨夜 / 2092 calls / 1.65M tris；强制 SwiftShader `lite=1` 通道同样 48/48、模拟循环约 30 FPS），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮证据见 `验收/M0/Web视觉精修-20261217/`、`验收/M0/CI软件渲染-20261217/`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道，已在 GitHub Actions 实跑通过（run `50087258477`，`64d1f29`，48/48，整个 job 3 分 31 秒含 Playwright 安装）；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
 
 ## 状态与边界
 

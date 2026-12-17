@@ -179,3 +179,12 @@
 - 结构：`index.html` 重写 CSS/DOM（保留全部 ID 与 `.chip.active` 约定）；`hud.js` 事件选项 `kbd + ev-body`、店铺提示 `E` 键帽、拍照计数「拍照模式 · N 张」、静音按钮「静音/声音」。
 - 布局坑：`body:has(#pause-screen:not(.hidden)) #hud` 隐藏 HUD，避免暂停/结算时顶部按钮透出；`body.touch` 隐藏键位表与存档码导入行并压缩标题/导语/间距，844×390 开始界面才能一屏放下琥珀主按钮；`?test=1` 会直接进骑行模式，截开始界面不要带该参数。
 - 证据：`验收/M0/Web界面重设计-20261217/`（23 张截图 + `result.json` + `验收报告.md`），回归 48/48，0 错误/0 外部请求；桌面 78.2 FPS，移动 94.1 FPS；PWA 缓存 85 项离线 reload 通过。
+
+## Web CI 软件渲染适配与街头细节（2026-12-17 深夜）
+
+- **GitHub Actions 无 GPU 导致 Web Play Smoke 超时**：runner 用 SwiftShader 软件光栅，完整管线（GTAO/Bloom/反射/阴影）下每帧数秒，点击/油门/事件弹窗 30 s/8 s 默认超时。解决办法 `?lite=1` 仅限 CI：关闭阴影、`world.setReflections(false)`、主循环仍跑模拟/HUD/交通/行人但跳过逐帧 GL 与 composer，`__play.renderNow()` 按需 `renderer.render` 直出；`play-smoke.cjs` 的 `SZDQ_SMOKE_LITE=1` 负责视口 960×540/844×390、超时放宽 120 s/60 s、截图前 `renderNow()`、`result.json` 标 `lite`、帧率断言改测主循环；`SZDQ_BROWSER_ARGS`（逗号分隔）用于本地模拟软件渲染（`--use-angle=swiftshader,--enable-unsafe-swiftshader`）。正常玩家 URL 不带 `lite=1`。
+- 本地强制 SwiftShader lite 全量 **48/48**，0 错误，加载 11.2 s，模拟循环约 30 FPS；GitHub Actions run `50087258477`（head `64d1f29`）**success**，48/48，0 错误，整个 job 3 分 31 秒（含 Playwright 安装）。CI lite 截图不经后处理，不能当画质/真实帧率证据。`?lite=1` 下 `shot()` 必须先 `renderNow()`，否则画布是旧帧/黑帧。
+- 暂停冻结断言曾因慢 tick 假阴性（`beforePause == pausedA == pausedB` 但 `ev2.timer < ev1.timer` 不成立），已改为 `ev2.timer <= ev1.timer + 0.001`，冻结本身仍由 `ev2a == ev2` 与恢复递减断言把关。
+- **雨天行人撑伞**：`web/play/src/pedestrians.js` 2 个 InstancedMesh（8 边开口锥形伞面 7 色 + 伞杆），`update(dt, playerZ, time, rain = 0)` 在 `rain > 0.3` 显示，14 人中 12 人撑伞（`i % 7 !== 0`）；`info()` 返回 `{ umbrellaVisible, items }`，`window.__play.pedestriansInfo()` 暴露给调试/目检（`teleport(z, x)` 参数顺序是 z 在前）。共 6 个 draw call（原 4 个 + 伞面/伞杆）。
+- **行道树**：`sections.js` 的 `placeTree` 自递归 bug 已修为 `placeModel(g, mTree, x, 0, z, ry, scale)`（`street_tree` 未接入前不触发）；`fallbackTree` 现为树干 + 2 分枝 + 7 团错落叶簇 + 三档绿 + 低强度 emissive。
+- 证据：`验收/M0/Web视觉精修-20261217/`（普通 GPU，雨夜 66.0 FPS / 2092 calls / 1.65M tris，黄昏 67.7 FPS，移动 72.3 FPS）、`验收/M0/CI软件渲染-20261217/`（SwiftShader，`lite=true`，23 图 + result.json + 验收报告）；经验 `经验沉淀/2026-12-17-Web-CI软件渲染适配与雨伞行道树精修.md`。
