@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深圳电鸡模拟器 · 高保真街段 01</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #04070c; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; color: #e9eef5; }
+  #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #ui { position: fixed; inset: 0; pointer-events: none; transition: opacity .35s ease; }
+  #ui.hidden { opacity: 0; }
+  #ui button { pointer-events: auto; font-family: inherit; }
+  .topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 24px; background: linear-gradient(to bottom, rgba(2,5,10,.72), rgba(2,5,10,0)); }
+  .brand { display: flex; flex-direction: column; gap: 5px; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+  .brand .kicker { font-size: 11px; letter-spacing: .28em; color: #7dd3fc; text-transform: uppercase; }
+  .brand h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: .04em; }
+  .brand .sub { font-size: 12px; color: #9fb0c4; letter-spacing: .06em; }
+  #stats { text-align: right; font-size: 12px; line-height: 1.7; color: #d7e3f2; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(0,0,0,.85); }
+  #stats span { color: #8ea3ba; font-size: 11px; }
+  .dock { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .group { display: flex; flex-direction: column; gap: 7px; }
+  .group .cap { font-size: 10px; letter-spacing: .22em; color: #8ea3ba; padding-left: 4px; text-transform: uppercase; }
+  .row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .pill { border: 1px solid rgba(150, 180, 215, .22); background: rgba(8, 14, 22, .58); color: #cfdbe9; border-radius: 999px; padding: 8px 14px; font-size: 12px; letter-spacing: .04em; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .18s, border-color .18s, color .18s, transform .18s; }
+  .pill:hover { border-color: rgba(125, 211, 252, .6); color: #fff; }
+  .pill.active { background: linear-gradient(135deg, rgba(38, 196, 255, .26), rgba(255, 78, 164, .22)); border-color: rgba(125, 225, 255, .8); color: #fff; box-shadow: 0 0 18px rgba(64, 196, 255, .25); }
+  .pill.pause { background: rgba(255, 255, 255, .1); }
+  .hint { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); font-size: 11px; letter-spacing: .12em; color: rgba(210, 225, 240, .62); background: rgba(5, 9, 15, .45); border: 1px solid rgba(150,180,215,.12); padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(8px); white-space: nowrap; text-shadow: 0 1px 4px #000; }
+  #loader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(ellipse at 50% 40%, #0f1c2e 0%, #05080e 65%, #020408 100%); transition: opacity .8s ease; }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  #loader .tag { font-size: 11px; letter-spacing: .36em; color: #5ec7f0; }
+  #loader .title { font-size: 30px; font-weight: 800; letter-spacing: .06em; background: linear-gradient(90deg, #ffe9d2, #ff8fc4 45%, #7de3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #loader .bar { width: 220px; height: 2px; overflow: hidden; background: rgba(255,255,255,.1); border-radius: 2px; }
+  #loader .bar i { display: block; width: 42%; height: 100%; background: linear-gradient(90deg, transparent, #65d9ff, #ff6bb5, transparent); animation: slide 1.25s linear infinite; }
+  #loader-text { font-size: 12px; color: #9fb2c8; letter-spacing: .08em; text-align: center; max-width: 80vw; }
+  #loader.error #loader-text { color: #ff9a9a; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 11px; text-align: left; }
+  @keyframes slide { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
+  @media (max-width: 760px) {
+    .hint { display: none; }
+    .brand h1 { font-size: 17px; }
+    #stats { font-size: 11px; }
+    .dock { left: 12px; right: 12px; bottom: 12px; }
+    .pill { padding: 7px 11px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="ui">
+  <div class="topbar">
+    <div class="brand">
+      <div class="kicker">SHENZHEN E-BIKE SIMULATOR · SHOWCASE</div>
+      <h1>科技园路 · 高保真街段 01</h1>
+      <div class="sub">228m 全天候街道标杆 · 湿路平面反射 · PBR · 体积光 · 雨夜霓虹 · Three.js r160</div>
+    </div>
+    <div id="stats">初始化中…</div>
+  </div>
+
+  <div class="hint">1 / 2 / 3 切换天气 &nbsp;·&nbsp; Q / W / E / R 切换机位 &nbsp;·&nbsp; Space 暂停 &nbsp;·&nbsp; H 隐藏界面</div>
+
+  <div class="dock">
+    <div class="group">
+      <div class="cap">天气 / 时段</div>
+      <div class="row">
+        <button class="pill active" data-preset="night-rain">雨夜霓虹</button>
+        <button class="pill" data-preset="dusk-wet">黄昏雨后</button>
+        <button class="pill" data-preset="day-clear">晴日街景</button>
+        <button class="pill pause" id="btn-pause">暂停</button>
+      </div>
+    </div>
+    <div class="group">
+      <div class="cap">机位</div>
+      <div class="row">
+        <button class="pill active" data-camera="hero">街景主视觉</button>
+        <button class="pill" data-camera="low">贴地积水</button>
+        <button class="pill" data-camera="neon">霓虹仰视</button>
+        <button class="pill" data-camera="ride">电鸡道推进</button>
+        <button class="pill" data-camera="scooter">主角近景</button>
+        <button class="pill" data-camera="scooter-front">主角前侧</button>
+        <button class="pill" data-camera="car">来车近景</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="tag">LOADING BENCHMARK STREET</div>
+  <div class="title">科技园路 · 雨夜</div>
+  <div class="bar"><i></i></div>
+  <div id="loader-text">初始化…</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three.module.js",
+    "three/addons/": "./vendor/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

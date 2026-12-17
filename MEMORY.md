@@ -136,3 +136,8 @@
 - 许可：Stability AI Community License（年收入 <$1M 免费商用）；必须保留 `THIRD_PARTY_NOTICES.md` / `game/Assets/StreamingAssets/THIRD_PARTY_NOTICES.txt` 的 Notice + 协议副本，产品文档标注 "Powered by Stability AI"（README 已加）；台账 `AssetLedger.json` 310 条，SF3D 衍生条目 attributionRequired=true；`verify_asset_ledger.py` SCOPE 已含 `game/Assets/Textures/EbikeDetail/*.png`。
 - 引擎要点：`EbikeDetailPipeline.cs` 的 `EBDetail_DeliveryBox.mat` 用 `_BaseColor=(0.62,0.62,0.63)`、`_Smoothness=0.22`、`_BumpScale=0.8`；旧程序化 `Delivery_Box.obj` 保留未启用；unity meta 新导入为 Base64 guid 时须回写成材质/prefab 已用的 32 位 hex，且不要再 ImportAsset。
 - 批处理坑：`M0ArtProbe.Run` 不要加 `-quit`（会直接退出无产物）；`EbikeDetailPipeline.Build` / `ConfigBundleBuilder.Build` / `BuildScript.BuildWindows/BuildWebGL` 用 `Start-Process -PassThru` 等进程退出，且调用前清空 proxy 环境变量。
+
+## Web 端高保真标杆街段（2026-12-17）
+- `web/showcase/` 是独立 Three.js r160 画面标杆页（228 m 街道、雨夜霓虹/黄昏雨后/晴日街景三预设、7 机位、本地 vendor + 18 张 Poly Haven CC0 PBR 贴图 + SF3D 外卖箱 GLB），不改旧 `web/` 手感实验台；运行需在仓库根目录起静态服务器打开 `/web/showcase/index.html`。取证：`cd web/checks && node capture-showcase.cjs`（Edge headless 1440×810，输出 14 张截图 + 2 张运行态 + `result.json` 到 `验收/M0/Web标杆街段-20261217/`）。
+- Three.js r160 关键坑：① 渲染到 RT 时着色器不应用 toneMapping，由 `OutputPass` 统一 ACES+sRGB；② `Vector3.set('#hex')` 会写入 NaN 并经 Bloom 扩散成全屏黑屏，颜色必须经 `THREE.Color` 转线性再写 vec；③ 自定义 Reflector shader 必须含 `tDiffuse/color/textureMatrix` 三个 uniform 键；④ HalfFloat RT `readRenderTargetPixels` 需 `Uint16Array`；⑤ `web/showcase/vendor/jsm/shaders/LuminosityHighPassShader.js` 含外链注释，Read 可能被安全拦截，不要 Read。
+- 性能做法：横/竖招牌打进 Canvas 图集合批为少量 mesh（drawCalls 900–1000 → 262–848）；路面平面反射隔帧刷新（暂停/截图时全量刷新），FPS 约翻倍；当前 AMD 核显 Edge headless 运行态 87–106 FPS。当前画面不宣称 GTA6/3A 级（程序化盒体+贴图，缺高模/GI/SSAO/SSR/骨骼动画）；下一步迁移到 Windows 端 URP 复验。
