@@ -160,7 +160,7 @@ const SHOPS = [
   { kind: 'bbq', name: '炭烤夜宵', sub: '烧烤 · 生蚝 · 啤酒', color: '#ff5b38', accent: '#ffc46b' },
   { kind: 'repair', name: '电动车维修', sub: '补胎 · 换电 · 修刹', color: '#5cf2d0', accent: '#c9fff0' },
   { kind: 'tea', name: '阿婆糖水柠檬茶', sub: '手打鲜果', color: '#ffe066', accent: '#ffb3c7' },
-  { kind: 'noodle', name: '沙县小吃', sub: '拌面 · 扁肉 · 蒸饺', color: '#ffca55', accent: '#ffe9b8' },
+  { kind: 'noodle', name: '巷口云吞面', sub: '云吞 · 拌面 · 蒸饺', color: '#ffca55', accent: '#ffe9b8' },
   { kind: 'convenience', name: '便利超市', sub: '日杂 · 饮料 · 零食', color: '#8ad7ff', accent: '#ffd36b' },
   { kind: 'dessert', name: '双皮奶甜品店', sub: '现炖 · 鲜奶', color: '#ffd39b', accent: '#fff0d0' },
   { kind: 'noodle', name: '猪杂汤粉', sub: '深夜营业', color: '#ff8e6b', accent: '#ffe0c8' },
@@ -1108,7 +1108,7 @@ function buildStreetDressing(scene) {
     if (mesh) { grp.add(mesh); propMeshes.push(mesh); }
   }
   scene.add(grp);
-  return { grp, propMeshes };
+  return { grp, propMeshes, leafMat, barkMat };
 }
 
 // 架空线缆（跨街悬链线 + 沿街纵向线）

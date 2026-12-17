@@ -141,6 +141,12 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     lampGlow: new THREE.MeshBasicMaterial({ color: 0xffe2b0, toneMapped: false }),
     wet: new THREE.MeshStandardMaterial({ color: 0x0b131c, roughness: 0.07, metalness: 0.55, transparent: true, opacity: 0.72 })
   };
+  // 行道树树冠共享材质（所有 fallback 树共用，季节染色只改这一组；避免每棵树各建 3 个材质）
+  const treeMats = [
+    new THREE.MeshStandardMaterial({ color: 0x2f6b42, roughness: 0.9, emissive: 0x0b2412, emissiveIntensity: 0.5 }),
+    new THREE.MeshStandardMaterial({ color: 0x3f8750, roughness: 0.88, emissive: 0x0e2c17, emissiveIntensity: 0.5 }),
+    new THREE.MeshStandardMaterial({ color: 0x24563a, roughness: 0.92, emissive: 0x081d0f, emissiveIntensity: 0.45 })
+  ];
   const flicker = [];
   const lanternGroups = [];
   const pulses = [];
@@ -200,9 +206,8 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     const br1 = cyl(t, 0.055, 0.085, 1.35, mats.wood, -0.34, 2.82, 0.1, 6); br1.rotation.z = 0.62;
     const br2 = cyl(t, 0.05, 0.08, 1.2, mats.wood, 0.32, 2.95, -0.12, 6); br2.rotation.z = -0.55; br2.rotation.x = 0.25;
     // 树冠：多团错落叶簇 + 轻微自发光，阴雨黄昏也能读出层次而不是一团黑
-    const fol = new THREE.MeshStandardMaterial({ color: 0x2f6b42, roughness: 0.9, emissive: 0x0b2412, emissiveIntensity: 0.5 });
-    const fol2 = new THREE.MeshStandardMaterial({ color: 0x3f8750, roughness: 0.88, emissive: 0x0e2c17, emissiveIntensity: 0.5 });
-    const fol3 = new THREE.MeshStandardMaterial({ color: 0x24563a, roughness: 0.92, emissive: 0x081d0f, emissiveIntensity: 0.45 });
+    const fol = treeMats[0], fol2 = treeMats[1], fol3 = treeMats[2];
+    t.userData.tree = true;
     sphere(t, 1.5, fol, 0, 3.55, 0, 12).scale.set(1.18, 0.82, 1.12);
     sphere(t, 1.05, fol2, 0.95, 4.15, 0.38, 10).scale.set(1.05, 0.85, 1.0);
     sphere(t, 1.0, fol, -0.98, 4.0, -0.32, 10).scale.set(1.0, 0.88, 1.05);
@@ -699,7 +704,7 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
   }
 
   return {
-    root, groups, update,
+    root, groups, update, mats, treeMats,
     get activeSection() { return activeSection; },
     modelStats,
     modelSources: [

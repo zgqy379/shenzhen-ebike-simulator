@@ -1035,9 +1035,17 @@ export function createAudio() {
     };
   }
 
+  // 气候特效闪电专用：立即播一声雷（不写入 recentSfx，避免影响音频测试计数）
+  function thunderStrike() {
+    if (!ctx) return false;
+    const name = rnd() < 0.5 ? 'thunder1' : 'thunder2';
+    if (!buffers[name]) return false;
+    return playSfx(name, { gain: 0.6, pan: (rnd() * 2 - 1) * 0.55, bus: 'amb', record: false });
+  }
+
   return {
     start, resume, update, setRain, setMuted, toggleMute, horn, sting, drone, splash, setMusic, toggleMusic,
     setSection, setPhase, setPaused, setPhotoMode, setActiveEvent, eventCue, outcome, crash: playCrashSfx,
-    uiClick, uiConfirm, uiBack, photoShutter, payment, state
+    uiClick, uiConfirm, uiBack, photoShutter, payment, state, thunderStrike
   };
 }

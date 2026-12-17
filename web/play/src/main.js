@@ -16,6 +16,9 @@ import { createAudio } from './audio.js';
 import { createTraffic } from './traffic.js';
 import { createPedestrians } from './pedestrians.js';
 import { buildSections, loadGLTFModel, SF3D_AVAILABLE } from '../../showcase/src/sections.js';
+import { SEASONS, TIMES, CONDITIONS, composeClimate, legacyPreset, legacyMeta, selectionFromLegacy, canonicalClockForLegacy, timeOfDayAt, climateContext } from './climate.js';
+import { createClimateFx } from './climate_fx.js';
+import { eventMatchesClimate } from './events46.js';
 
 const params = new URLSearchParams(location.search);
 const FIXED_DT = 1 / 60;
@@ -23,10 +26,32 @@ const STORE_KEY = 'szdq_web_best_v2';
 const LEGACY_STORE_KEY = 'szdq_web_best_v1';
 
 const canvas = document.getElementById('scene');
+// URL 场景解析：?weather=night-rain/dusk-wet/day-clear/dusk-to-night 走经典兼容；?weather=clear|storm... + &season=&time= 走气候组合；缺省为「夏 · 白天 · 晴」
+const weatherParam = params.get('weather');
+const legacyParam = weatherParam && WEATHER_RULES[weatherParam] ? weatherParam : null;
+const condParam = weatherParam && CONDITIONS[weatherParam] ? weatherParam : (CONDITIONS[params.get('condition')] ? params.get('condition') : null);
+let initialSelection = null;
+if (!legacyParam) {
+  const sp = params.get('season'), tp = params.get('time');
+  initialSelection = {
+    season: SEASONS[sp] ? sp : 'summer',
+    time: TIMES[tp] ? tp : 'day',
+    weather: condParam || 'clear'
+  };
+}
 const state = {
   ready: false,
   phase: 'menu', // menu | playing | paused | result
-  weather: params.get('weather') || 'night-rain',
+  weather: legacyParam || 'climate',
+  legacyKey: legacyParam,
+  selection: initialSelection,
+  climateMeta: null,
+  climateRule: null,
+  currentPreset: null,
+  transition: { active: false, from: null, to: null, t: 0, dur: 2.2, acc: 0, meta: null },
+  lightningPulse: 0,
+  lightningHold: 0,
+  clockStart: initialSelection ? TIMES[initialSelection.time].clock : null,
   cameraMode: 'chase',
   cineTimer: 0,
   features: { ao: true },
@@ -38,8 +63,6 @@ const state = {
   collisions: true,
   photo: { az: 0.72, el: 0.28, dist: 5.2, count: 0, lastDataUrl: null }
 };
-if (!PRESETS[state.weather] && state.weather !== 'dusk-to-night') state.weather = 'night-rain';
-if (!WEATHER_RULES[state.weather]) state.weather = 'night-rain';
 
 const hud = createHud({ events: {} });
 const audio = createAudio();
@@ -204,6 +227,11 @@ async function main() {
   pmrem.compileEquirectangularShader();
   const envMaps = {};
   for (const key of Object.keys(world.envTextures)) envMaps[key] = pmrem.fromEquirectangular(world.envTextures[key]).texture;
+  // 气候粒子/闪电补光/彩虹（春花、秋叶、浮尘、台风碎屑、雷暴闪白）
+  const lightningLight = new THREE.DirectionalLight(0xcfe2ff, 0);
+  lightningLight.position.set(28, 62, 16);
+  scene.add(lightningLight);
+  const climateFx = createClimateFx(scene);
 
   // 后处理链：RenderPass → GTAO（半分辨率 + 隔帧法线）→ Bloom → Grade → OutputPass
   const composer = new EffectComposer(renderer);
@@ -246,9 +274,40 @@ async function main() {
   composer.addPass(outputPass);
 
   let lastTimeBlend = -1;
-  function applyPresetObject(p, uiKey) {
+  // 季节树冠调色板（共享材质：showcase dressing.leafMat + sections.treeMats/mats.leaf/green）
+  const FOLIAGE_PAL = {
+    spring: { tree: [0x2e7a3f, 0x3f9752, 0x286a3a], leaf: 0x3f8a4c, green: 0x2f6b3a, dressing: '#e8ffe0' },
+    summer: { tree: [0x2f7a45, 0x48a058, 0x245c3a], leaf: 0x3f8a4c, green: 0x2f6b3a, dressing: '#ffffff' },
+    autumn: { tree: [0xb0702c, 0xd09036, 0x7a4a22], leaf: 0xb8862f, green: 0x7a6a2a, dressing: '#ffe0a8' },
+    winter: { tree: [0x355e52, 0x3f6e5c, 0x2a4a44], leaf: 0x4a6a5c, green: 0x2a4a44, dressing: '#dce8ea' }
+  };
+  function applyFoliage(seasonKey) {
+    const pal = FOLIAGE_PAL[seasonKey] || FOLIAGE_PAL.summer;
+    if (world.dressing && world.dressing.leafMat) world.dressing.leafMat.color.set(pal.dressing);
+    if (sections) {
+      if (sections.treeMats) sections.treeMats.forEach((m, i) => { if (m && m.color) m.color.set(pal.tree[i] ?? pal.tree[0]); });
+      if (sections.mats) {
+        if (sections.mats.leaf && sections.mats.leaf.color) sections.mats.leaf.color.set(pal.leaf);
+        if (sections.mats.green && sections.mats.green.color) sections.mats.green.color.set(pal.green);
+      }
+    }
+    state.foliageSeason = seasonKey;
+  }
+  function triggerLightning(hold = false) {
+    // hold=true 定格峰值（调试/截图）；hold=0~1 数字定格在指定强度比例；false 正常脉冲衰减
+    const holdLevel = typeof hold === 'number' ? Math.max(0.05, Math.min(1, hold)) : (hold ? 1 : 0);
+    state.lightningPulse = 0.42;
+    state.lightningHold = holdLevel;
+    lightningLight.intensity = 85 * (holdLevel || 1);
+    hud.flash('lightning');
+    audio.thunderStrike();
+    bumpReflection(18);
+  }
+  function applyPresetObject(p, uiKey, meta, opts = {}) {
     state.presetKey = uiKey;
+    if (!opts.transient) state.currentPreset = p;
     world.applyPreset(p);
+    applyFoliage(p.season || (meta && meta.season) || 'summer');
     scene.environment = envMaps[p.env] || envMaps['night-rain'] || null;
     bloomPass.strength = p.bloom.strength;
     bloomPass.radius = p.bloom.radius;
@@ -265,20 +324,77 @@ async function main() {
     gu.uHighlightTint.value.set(p.grade.highlightTint);
     gtaoPass.enabled = state.features.ao;
     gtaoPass.blendIntensity = p.ao ?? 0.85;
-    audio.setRain(p.rain);
-    hud.setWeatherUI(uiKey);
+    audio.setRain(p.rain || 0);
+    if (!opts.skipHud) {
+      if (meta && meta.combo) { state.climateMeta = meta; hud.setClimateUI(meta, null); }
+      else if (meta) { state.climateMeta = meta; hud.setWeatherUI(uiKey); }
+      else hud.setWeatherUI(uiKey);
+    }
   }
   function applyTimeOfDay(force = false) {
     const f = sim.timeNorm();
     if (!force && Math.abs(f - lastTimeBlend) < 0.004) return;
     lastTimeBlend = f;
     const p = blendPresets(PRESETS['dusk-wet'], PRESETS['night-rain'], f);
-    applyPresetObject(p, 'dusk-to-night');
+    applyPresetObject(p, 'dusk-to-night', legacyMeta('dusk-to-night', { clockSec: sim.state.clockSec }));
   }
   function applyPreset(key) {
+    if (key === 'climate') return;
     if (key === 'dusk-to-night') { applyTimeOfDay(true); return; }
-    if (!PRESETS[key]) key = 'night-rain';
-    applyPresetObject(PRESETS[key], key);
+    const k = WEATHER_RULES[key] ? key : 'night-rain';
+    applyPresetObject(legacyPreset(k), k, legacyMeta(k, { clockSec: sim.state.clockSec }));
+  }
+  function applyLegacyState(key) {
+    if (!WEATHER_RULES[key]) return;
+    state.weather = key; state.legacyKey = key;
+    state.selection = null; state.clockStart = null;
+    state.transition.active = false;
+    state.climateMeta = legacyMeta(key, { clockSec: sim.state.clockSec });
+    if (key === 'dusk-to-night') { lastTimeBlend = -1; applyTimeOfDay(true); }
+    else applyPresetObject(legacyPreset(key), key, state.climateMeta);
+  }
+  // 应用「季节 × 时段 × 天气」组合；immediate=false 时在骑行中用 2.2s 平滑过渡
+  function applyClimateSelection(selInput, opts = {}) {
+    const sel = {
+      season: SEASONS[selInput && selInput.season] ? selInput.season : 'summer',
+      time: TIMES[selInput && selInput.time] ? selInput.time : 'day',
+      weather: CONDITIONS[selInput && selInput.weather] ? selInput.weather : 'clear'
+    };
+    const syncClock = opts.syncClock !== undefined ? !!opts.syncClock : (sim.state.phase === 'ready');
+    if (syncClock) sim.state.clockSec = TIMES[sel.time].clock;
+    const { preset, meta } = composeClimate({ season: sel.season, weather: sel.weather, time: sel.time, clockSec: sim.state.clockSec });
+    meta.clockSec = sim.state.clockSec;
+    state.selection = sel;
+    state.weather = 'climate'; state.legacyKey = null;
+    state.clockStart = TIMES[sel.time].clock;
+    state.climateMeta = meta;
+    state.climateRule = { ...meta, condition: sel.weather, combo: true, rain: meta.rainAmount, wind: meta.wind };
+    sim.setClimate(state.climateRule, climateContext(meta));
+    const immediate = opts.immediate !== false || !state.currentPreset || !state.currentPreset.combo;
+    if (immediate) {
+      state.transition.active = false;
+      applyPresetObject(preset, 'climate', meta);
+    } else {
+      state.transition = { active: true, from: state.currentPreset, to: preset, t: 0, dur: opts.dur || 2.2, acc: 1, meta };
+      hud.setClimateUI(meta, null);
+    }
+    return meta;
+  }
+  function updateClimateTransition(dt) {
+    if (!state.transition.active) return;
+    const tr = state.transition;
+    tr.t = Math.min(1, tr.t + dt / tr.dur);
+    tr.acc += dt;
+    if (tr.acc >= 0.05 || tr.t >= 1) {
+      tr.acc = 0;
+      const k = tr.t * tr.t * (3 - 2 * tr.t);
+      if (tr.t >= 1) {
+        state.transition.active = false;
+        applyPresetObject(tr.to, 'climate', tr.meta, { skipHud: true });
+      } else {
+        applyPresetObject(blendPresets(tr.from, tr.to, k), 'climate', tr.meta, { skipHud: true, transient: true });
+      }
+    }
   }
 
   // 模拟 / 车流 / 行人
@@ -480,6 +596,11 @@ async function main() {
     else if (res.visual === 'splash') hud.flash('splash');
     else if (res.visual === 'crash') { hud.flash('crash'); cam.shake = 1.0; }
     else if (res.visual === 'golden') hud.flash('golden');
+    else if (res.visual === 'petals') { hud.flash('golden'); climateFx.burst('petals'); }
+    else if (res.visual === 'leaves') { hud.flash('golden'); climateFx.burst('leaves'); }
+    else if (res.visual === 'lights') hud.flash('golden');
+    if (eventId === 'F06') climateFx.setRainbow(20);
+    if (eventId === 'W06' || (res.climate && res.climate.condition === 'thunder')) triggerLightning();
   }
   sim.on('event', (ev) => {
     audio.eventCue(ev.id);
@@ -499,9 +620,20 @@ async function main() {
     if (t.kind === 'good' && /^在「/.test(t.text || '')) audio.payment();
   });
   sim.on('weather', (w) => {
-    state.weather = w;
-    if (w === 'dusk-to-night') { lastTimeBlend = -1; applyPreset(w); } else applyPreset(w);
-    hud.setWeatherUI(w);
+    if (w === 'climate' || !WEATHER_RULES[w]) return;
+    applyLegacyState(w);
+  });
+  // 事件驱动的气候变化（W06 雷暴 / W07 午后雷阵雨 / W08 台风前 / F01 黄昏 / F02 入夜 / F06 雨停 / W05 放晴 ...）
+  sim.on('climate', (partial) => {
+    if (state.weather !== 'climate' || !partial) return;
+    const base = state.selection || { season: 'summer', time: 'day', weather: 'clear' };
+    const next = { ...base };
+    if (partial.time && TIMES[partial.time]) next.time = partial.time;
+    if (partial.condition && CONDITIONS[partial.condition]) next.weather = partial.condition;
+    if (partial.season && SEASONS[partial.season]) next.season = partial.season;
+    applyClimateSelection(next, { immediate: state.phase !== 'playing', syncClock: !!partial.time, dur: 2.2 });
+    if (partial.condition === 'thunder' || partial.condition === 'typhoon') hud.toast(`天气突变 · ${state.climateMeta.label}`, 'warn', 2600);
+    if (state.phase === 'playing' && partial.condition !== 'thunder') hud.flash('golden');
   });
   sim.on('crash', () => { audio.crash(); cam.shake = 1.1; hud.flash('crash'); });
   sim.on('section', (sec) => {
@@ -531,11 +663,17 @@ async function main() {
   hud.on('weather', (w) => {
     if (!WEATHER_RULES[w]) return;
     audio.uiClick();
-    state.weather = w;
-    if (w === 'dusk-to-night') lastTimeBlend = -1;
     sim.setWeather(w);
-    applyPreset(w);
-    hud.setWeatherUI(w);
+  });
+  // 季节 / 时段 / 天气组合 chips（开始界面与暂停界面）
+  hud.on('climate', (partial) => {
+    audio.uiClick();
+    const base = state.selection || selectionFromLegacy(state.legacyKey || state.weather, sim.state.clockSec) || { season: 'summer', time: 'day', weather: 'clear' };
+    const next = { ...base };
+    if (partial && SEASONS[partial.season]) next.season = partial.season;
+    if (partial && TIMES[partial.time]) next.time = partial.time;
+    if (partial && CONDITIONS[partial.condition]) next.weather = partial.condition;
+    applyClimateSelection(next, { immediate: true, syncClock: !!(partial && partial.time) });
   });
   hud.on('start', () => { audio.uiConfirm(); startRun(); });
   hud.on('pause', () => togglePause());
@@ -616,10 +754,23 @@ async function main() {
     state.cineTimer = 0;
     state.cameraMode = 'chase';
     hud.setCamUI(CAM_LABELS.chase);
-    sim.reset({ weather: state.weather });
+    const isCombo = state.weather === 'climate';
+    const selForRun = state.selection || { season: 'summer', time: 'day', weather: 'clear' };
+    if (isCombo) state.selection = selForRun;
+    sim.reset({
+      weather: state.weather,
+      climateRule: isCombo ? state.climateRule : undefined,
+      climateCtx: isCombo && state.climateMeta ? climateContext(state.climateMeta) : undefined,
+      clockSec: isCombo ? TIMES[selForRun.time].clock : (state.clockStart ?? undefined)
+    });
     state.weather = sim.state.weather;
-    if (state.weather === 'dusk-to-night') lastTimeBlend = -1;
-    applyPreset(state.weather);
+    if (state.weather === 'climate') {
+      applyClimateSelection(selForRun, { immediate: true, syncClock: true });
+    } else {
+      if (state.weather === 'dusk-to-night') lastTimeBlend = -1;
+      applyPreset(state.weather);
+      hud.setWeatherUI(state.weather);
+    }
     sim.start();
     audio.setSection(sim.state.section);
     state.phase = 'playing'; state.paused = false;
@@ -627,7 +778,7 @@ async function main() {
     hud.hideEvent();
     hud.setShopPrompt(null);
     hud.showPlaying();
-    hud.setWeatherUI(state.weather);
+    if (state.weather !== 'climate') hud.setWeatherUI(state.weather);
     resetCamera();
     bumpReflection(70);
     lastT = performance.now();
@@ -715,15 +866,29 @@ async function main() {
     syncHero();
     updateCamera(vdt || 0.016);
     if (state.phase === 'playing' || state.phase === 'paused') {
+      if (state.transition.active) updateClimateTransition(vdt);
       if (state.weather === 'dusk-to-night' && sim.state.weather === 'dusk-to-night') applyTimeOfDay(false);
     }
-    drawDash(sim.state, (WEATHER_LABELS[sim.state.weather] || '').slice(0, 4));
+    const wxShort = state.climateMeta ? (state.climateMeta.short || '') : (WEATHER_LABELS[sim.state.weather] || '').slice(0, 4);
+    drawDash(sim.state, wxShort);
     const forceRefl = forceReflFrames > 0;
     if (forceRefl) forceReflFrames--;
     const viewState = { paused: state.phase === 'paused' || state.photoMode || forceRefl, playMode: true };
     world.update(vdt, worldTime, camera, viewState);
     if (sections) sections.update(vdt, worldTime, camera, sim.state);
     if (world.car) world.car.visible = sim.state.z > -655;
+    // 气候粒子（春花瓣/夏浮尘/秋落叶/台风碎屑）+ 随机闪电 + 彩虹
+    const metaFx = state.climateMeta || { season: 'summer', time: 'day', weather: 'clear' };
+    const fxRes = climateFx.update(vdt, worldTime, camera, {
+      season: metaFx.season || 'summer', time: metaFx.time || 'day', condition: metaFx.weather || 'clear',
+      wind: (state.currentPreset && state.currentPreset.wind) || metaFx.wind || 0,
+      lightning: !!metaFx.lightning, paused: state.phase === 'paused' || state.photoMode, active: state.phase !== 'paused'
+    });
+    if (fxRes.lightning) triggerLightning();
+    if (state.lightningPulse > 0) {
+      if (!state.lightningHold) state.lightningPulse = Math.max(0, state.lightningPulse - vdt);
+      lightningLight.intensity = state.lightningHold ? 85 * state.lightningHold : Math.pow(state.lightningPulse / 0.42, 2) * 85;
+    } else lightningLight.intensity = 0;
     if (state.phase !== 'paused') traffic.update(vdt, sim.state);
     if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime, sim.currentWeatherRule().rainAmount || 0);
     if (simRunning) checkCollisions();
@@ -783,9 +948,13 @@ async function main() {
 
   // 初始化
   audio.setPhase('menu');
-  applyPreset(state.weather);
-  sim.setWeather(state.weather);
-  hud.setWeatherUI(state.weather);
+  if (state.weather === 'climate') {
+    if (!state.selection) state.selection = { season: 'summer', time: 'day', weather: 'clear' };
+    applyClimateSelection(state.selection, { immediate: true, syncClock: true });
+  } else {
+    applyLegacyState(state.weather);
+    sim.setWeather(state.weather);
+  }
   hud.setMuteUI(false);
   hud.setMusicUI(true);
   hud.setQualityUI(state.features.ao);
@@ -814,12 +983,41 @@ async function main() {
   // ---------- 自动化 / 调试 API ----------
   window.__play = {
     ready: true,
-    version: '0.3.0',
+    version: '0.4.0',
     start: () => startRun(),
     restart: () => startRun(true),
     pause: () => togglePause(true),
     resume: () => togglePause(false),
-    setWeather(w) { if (WEATHER_RULES[w]) { state.weather = w; sim.setWeather(w); applyPreset(w); hud.setWeatherUI(w); } },
+    setWeather(w) { if (WEATHER_RULES[w]) sim.setWeather(w); },
+    getWeather() { return { weather: state.weather, legacyKey: state.legacyKey, selection: state.selection ? { ...state.selection } : null, meta: state.climateMeta ? { ...state.climateMeta } : null }; },
+    setClimate(partial = {}, immediate = true) {
+      const base = state.selection || selectionFromLegacy(state.legacyKey || state.weather, sim.state.clockSec) || { season: 'summer', time: 'day', weather: 'clear' };
+      const next = { ...base };
+      if (partial && SEASONS[partial.season]) next.season = partial.season;
+      if (partial && TIMES[partial.time]) next.time = partial.time;
+      if (partial && CONDITIONS[partial.condition]) next.weather = partial.condition;
+      if (partial && CONDITIONS[partial.weather]) next.weather = partial.weather;
+      const meta = applyClimateSelection(next, { immediate, syncClock: !!(partial && partial.time) });
+      return { selection: { ...state.selection }, meta: { ...meta } };
+    },
+    getClimate() {
+      const p = state.currentPreset;
+      return {
+        weather: state.weather, legacyKey: state.legacyKey,
+        selection: state.selection ? { ...state.selection } : null,
+        meta: state.climateMeta ? { ...state.climateMeta } : null,
+        transition: state.transition.active,
+        current: p ? { exposure: +Number(p.exposure).toFixed(3), sun: +Number(p.sun && p.sun.intensity).toFixed(2), hemi: +Number(p.hemi && p.hemi.intensity).toFixed(2), rain: +Number(p.rain || 0).toFixed(3), wind: +Number(p.wind || 0).toFixed(2), wetness: +Number(p.wetness || 0).toFixed(2), reflect: +Number(p.reflectStrength || 0).toFixed(2), env: p.env, season: p.season || null, timeKey: p.timeKey || null, condition: p.condition || null, combo: !!p.combo } : null,
+        fx: climateFx.state(),
+        brakeMul: sim.currentWeatherRule().brakeMul,
+        lightningPulse: +state.lightningPulse.toFixed(3),
+        foliage: state.foliageSeason || null
+      };
+    },
+    lightning(hold = false) { triggerLightning(hold); return true; },
+    clearLightning() { state.lightningHold = 0; state.lightningPulse = 0; lightningLight.intensity = 0; return true; },
+    rainbow(sec = 18) { climateFx.setRainbow(sec); return true; },
+    climateEventEligible(id) { return eventMatchesClimate(id, climateContext(state.climateMeta)); },
     setCamera(mode) { if (CAM_LABELS[mode]) { state.cameraMode = mode; state.cineTimer = CINE_MODES.includes(mode) ? 3.0 : 0; hud.setCamUI(CAM_LABELS[mode]); bumpReflection(30); } },
     cinematic(kind) { return startCinematic(kind); },
     setInput(obj) { input.setVirtual(obj); },
@@ -886,7 +1084,7 @@ async function main() {
       };
     },
     getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },
-    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode, lite: state.lite }; },
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, climate: state.climateMeta ? state.climateMeta.label : null, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode, lite: state.lite }; },
     // 自检用：同一浏览器会话内切换反射 RT 尺寸做 A/B，避免不同会话间的机器负载差异。
     debugReflectionSize(w, h) {
       const rt = world.road.reflector.getRenderTarget();

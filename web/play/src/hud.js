@@ -1,5 +1,6 @@
 import { formatClock, ROUTE, sectionAt } from './sim.js';
 import { WEATHER_LABELS } from './config.js';
+import { LEGACY_META } from './climate.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -20,7 +21,8 @@ export function createHud(cfg) {
     btnCam: $('btn-cam'), btnMusic: $('btn-music'),
     shopPrompt: $('shop-prompt'), photoUI: $('photo-ui'), photoCount: $('photo-count'),
     saveCode: $('save-code'), saveInput: $('save-code-input'), btnCopyCode: $('btn-copy-code'),
-    btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all')
+    btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all'),
+    clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead')
   };
   let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
@@ -32,12 +34,15 @@ export function createHud(cfg) {
 
   el.routeDest.textContent = `${Math.round(ROUTE.length)} m`;
 
-  // 开始界面天气选择
+  // 开始界面：经典场景 chips（兼容旧入口，点击后走 legacy 规则）
   document.querySelectorAll('#weather-choice [data-weather]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#weather-choice .chip').forEach(x => x.classList.toggle('active', x === b));
     fire('weather', b.dataset.weather);
   }));
   document.querySelectorAll('#pause-weather [data-weather]').forEach(b => b.addEventListener('click', () => fire('weather', b.dataset.weather)));
+  // 开始/暂停界面：季节 × 时段 × 天气组合 chips（fire('climate', { season|time|condition })）
+  for (const [sel, key] of [['#season-choice [data-season]', 'season'], ['#pause-season [data-season]', 'season'], ['#time-choice [data-time]', 'time'], ['#pause-time [data-time]', 'time'], ['#condition-choice [data-condition]', 'condition'], ['#pause-condition [data-condition]', 'condition']]) {
+    document.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => fire('climate', { [key]: b.dataset[key] })));
+  }
   $('btn-start').addEventListener('click', () => fire('start'));
   $('btn-pause').addEventListener('click', () => fire('pause'));
   $('btn-resume').addEventListener('click', () => fire('resume'));
@@ -101,9 +106,19 @@ export function createHud(cfg) {
     },
     setMusicUI(on) { if (el.btnMusic) el.btnMusic.textContent = on ? '配乐：开' : '配乐：关'; },
     setWeatherUI(key) {
-      const label = WEATHER_LABELS[key] || key;
-      if (el.weatherName) el.weatherName.textContent = label;
-      document.querySelectorAll('#weather-choice [data-weather], #pause-weather [data-weather]').forEach(b => b.classList.toggle('active', b.dataset.weather === key));
+      // 旧接口兼容：经典场景 → 同步映射到季节/时段/天气 chip 高亮
+      const meta = LEGACY_META[key] || { season: 'summer', time: 'night', weather: 'storm', label: WEATHER_LABELS[key] || key, seasonLabel: '夏', timeLabel: '入夜', weatherLabel: '暴雨' };
+      this.setClimateUI(meta, key);
+    },
+    setClimateUI(meta, legacyKey = null) {
+      if (!meta) return;
+      if (el.weatherName) el.weatherName.textContent = meta.label || '';
+      if (el.clockDay) el.clockDay.textContent = `${meta.seasonLabel || ''} · ${meta.timeLabel || ''} · 下班`;
+      if (el.startKicker) el.startKicker.textContent = `深圳 · ${meta.seasonLabel || ''} · ${meta.timeLabel || ''} · ${meta.weatherLabel || ''} · 下班路`;
+      document.querySelectorAll('#season-choice [data-season], #pause-season [data-season]').forEach(b => b.classList.toggle('active', b.dataset.season === meta.season));
+      document.querySelectorAll('#time-choice [data-time], #pause-time [data-time]').forEach(b => b.classList.toggle('active', b.dataset.time === meta.time));
+      document.querySelectorAll('#condition-choice [data-condition], #pause-condition [data-condition]').forEach(b => b.classList.toggle('active', b.dataset.condition === meta.weather));
+      document.querySelectorAll('#weather-choice [data-weather], #pause-weather [data-weather]').forEach(b => b.classList.toggle('active', !!legacyKey && b.dataset.weather === legacyKey));
     },
     setMuteUI(muted) {
       if (el.btnMute) el.btnMute.textContent = muted ? '静音' : '声音';
@@ -130,8 +145,12 @@ export function createHud(cfg) {
       if (el.routeZone) el.routeZone.textContent = `${sec.id} ${sec.name}`;
       if (el.routeHint) el.routeHint.textContent = sec.hint || '';
       if (el.pushBadge) el.pushBadge.classList.toggle('on', !!st.pushing);
-      const wl = WEATHER_LABELS[st.weather] || '';
-      if (el.weatherName) el.weatherName.textContent = `${wl}${weatherRule && weatherRule.short && wl !== weatherRule.short ? ' · ' + weatherRule.short : ''}`;
+      if (weatherRule && weatherRule.combo) {
+        if (el.weatherName) el.weatherName.textContent = weatherRule.label || '';
+      } else {
+        const wl = WEATHER_LABELS[st.weather] || '';
+        if (el.weatherName) el.weatherName.textContent = `${wl}${weatherRule && weatherRule.short && wl !== weatherRule.short ? ' · ' + weatherRule.short : ''}`;
+      }
     },
 
     setEventMode(mode) {
@@ -181,14 +200,16 @@ export function createHud(cfg) {
     },
     flash(kind = 'rain') {
       if (!el.flash) return;
-      el.flash.style.background = kind === 'golden'
+      el.flash.style.background = kind === 'lightning'
+        ? 'radial-gradient(ellipse at 50% 30%, rgba(232,244,255,.94), rgba(160,200,255,.55) 45%, rgba(80,120,220,.2) 75%, transparent 100%)'
+        : kind === 'golden'
         ? 'radial-gradient(ellipse at 50% 40%, rgba(255,196,110,.45), rgba(255,140,60,.18) 60%, transparent 85%)'
         : kind === 'splash' ? 'radial-gradient(ellipse at 50% 70%, rgba(190,225,255,.55), rgba(120,170,230,.25) 55%, transparent 80%)'
           : kind === 'crash' ? 'radial-gradient(ellipse at center, rgba(255,90,90,.35), rgba(120,20,20,.25) 65%, transparent 90%)'
             : 'radial-gradient(ellipse at center, rgba(255,255,255,0) 40%, rgba(120,180,255,.35))';
       el.flash.classList.add('on');
       clearTimeout(flashTimer);
-      flashTimer = setTimeout(() => el.flash.classList.remove('on'), 140);
+      flashTimer = setTimeout(() => el.flash.classList.remove('on'), kind === 'lightning' ? 220 : 140);
     }
   };
 }
