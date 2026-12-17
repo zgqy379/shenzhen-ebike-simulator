@@ -153,6 +153,37 @@ public static class BuildScript
         Build("Android", ResolveTarget("Android"), Path.Combine(BuildRoot, "Android", "ShenzhenEbikeSim.apk"));
     }
 
+    // 多架构包：arm64-v8a（真机，上架必需）+ x86_64（模拟器原生）。
+    // Unity 不允许 Mono 后端出 x86/x86_64，所以这里只读回校验工程设置，
+    // 不在构建动作里改 PlayerSettings —— 那会把受版本管理的 ProjectSettings.asset 弄脏。
+    [MenuItem("Build/Android 多架构（arm64-v8a + x86_64）")]
+    public static void BuildAndroidMultiArch()
+    {
+        ConfigureAndroidTools();
+        var backend = PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android);
+        var arch = PlayerSettings.Android.targetArchitectures;
+        Debug.Log($"[BUILD] Android 后端={backend} 架构={arch}");
+        if (backend != ScriptingImplementation.IL2CPP)
+            throw new Exception("[BUILD] Android 需 IL2CPP 后端（Unity 不允许 Mono 出 x86_64）");
+        if ((arch & AndroidArchitecture.ARM64) == 0 || (arch & AndroidArchitecture.X86_64) == 0)
+            throw new Exception("[BUILD] 多架构包需同时包含 ARM64 与 X86_64");
+        AssetDatabase.SaveAssets();
+        Build("Android-MultiArch", ResolveTarget("Android"),
+            Path.Combine(BuildRoot, "AndroidMultiArch", "ShenzhenEbikeSim-arm64-x86_64.apk"));
+    }
+
+    // 一次编辑器启动里「重建 M0 场景 + 构建 Android」：
+    // 跨进程分两步做时，场景刚落盘、构建却读到上一轮的 Player 数据缓存，
+    // 产物里的 level0 会与场景不匹配，运行时报
+    // "level0 is corrupted! [Position out of bounds!]" 并 SIGTRAP（2026-12-14 实测）。
+    [MenuItem("Build/Android（先重建 M0 场景再打包）")]
+    public static void BuildAndroidWithScene()
+    {
+        if (!M0SceneBuilder.Build(false))
+            throw new Exception("[BUILD] M0 场景重建失败，终止打包");
+        BuildAndroidMultiArch();
+    }
+
     // CI 入口：不覆盖工具链路径，直接用云构建 / runner 提供的 SDK、NDK、JDK。
     public static void BuildAndroidCI()
         => Build("Android-CI", ResolveTarget("Android"), Path.Combine(BuildRoot, "Android", "ShenzhenEbikeSim.apk"));
