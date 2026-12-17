@@ -1,0 +1,699 @@
+// 真实地图模式主程序：车公庙 B口 → 白石洲 B口（OSRM 7.8 km + OSM 走廊）
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { SSRPass } from 'three/addons/postprocessing/SSRPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { loadCityData, buildCityMap, routeQuery, sampleRoute, roadNameAt } from './city_map.js';
+import { loadRider, loadPeople, createCityPedestrians, createCityTraffic } from './characters.js';
+
+const params = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+const canvas = $('scene');
+const FIXED = 1 / 60;
+const UI = {};
+
+const LOOKS = {
+  day: {
+    label: '白天 15:30', time: '15:30', skyTop: 0x2a6fd6, skyHor: 0xcfe4f5, fog: 0xc6dcec, fogDensity: 0.00072,
+    sun: 0xfff4e2, sunI: 3.85, sunPos: [45, 82, -36], hemiSky: 0xc4ddff, hemiGround: 0x8c7c66, hemiI: 1.38,
+    exposure: 1.06, emissive: 0.045, glow: 0.0, lamp: 0.2, head: 16, wet: 0, rain: 0,
+    bounceWarm: [0xffe0b6, 4.0], bounceCool: [0x9dc4ff, 2.8], ssrOpacity: 0.32, cloud: 0.34, bloom: 0.3, emoji: '☀'
+  },
+  dusk: {
+    label: '黄昏 17:40', time: '17:40', skyTop: 0x24365f, skyHor: 0xf2a25f, fog: 0xc98f68, fogDensity: 0.00125,
+    sun: 0xffb26b, sunI: 2.7, sunPos: [78, 16, 12], hemiSky: 0x8ca2cf, hemiGround: 0x6b5646, hemiI: 0.82,
+    exposure: 1.04, emissive: 0.55, glow: 0.42, lamp: 1.55, head: 38, wet: 0.12, rain: 0,
+    bounceWarm: [0xffb478, 4.2], bounceCool: [0x7c94d8, 3.0], ssrOpacity: 0.48, cloud: 0.46, bloom: 0.55, emoji: '霞'
+  },
+  night: {
+    label: '入夜 20:00', time: '20:00', skyTop: 0x040812, skyHor: 0x152238, fog: 0x0d1524, fogDensity: 0.00155,
+    sun: 0x9ab8ee, sunI: 0.34, sunPos: [-30, 60, 25], hemiSky: 0x2b426e, hemiGround: 0x2a2222, hemiI: 0.78,
+    exposure: 1.12, emissive: 1.55, glow: 0.9, lamp: 2.7, head: 85, wet: 0.1, rain: 0,
+    bounceWarm: [0xff8a5c, 5.2], bounceCool: [0x5fb6ff, 5.0], ssrOpacity: 0.56, cloud: 0.22, bloom: 0.86, emoji: '夜'
+  },
+  rain: {
+    label: '雨夜 21:10', time: '21:10', skyTop: 0x03060d, skyHor: 0x0f1a2b, fog: 0x0a1220, fogDensity: 0.0027,
+    sun: 0x8ba9dd, sunI: 0.24, sunPos: [-25, 55, 25], hemiSky: 0x263b61, hemiGround: 0x221c1e, hemiI: 0.68,
+    exposure: 1.17, emissive: 1.85, glow: 1.0, lamp: 3.0, head: 95, wet: 0.92, rain: 0.52,
+    bounceWarm: [0xff8658, 6.2], bounceCool: [0x62b8ff, 6.0], ssrOpacity: 0.72, cloud: 0.12, bloom: 0.95, emoji: '雨'
+  }
+};
+
+const state = {
+  ready: false, phase: 'ready', time: 'day', quality: 'movie', lite: params.get('lite') === '1',
+  paused: false, collisions: params.get('collisions') !== '0', hideHud: false,
+  elapsed: 0, audioOn: false
+};
+const hero = { x: 0, z: 0, heading: 0, speed: 0, lean: 0, wheelAngle: 0, s: 0, lat: 6.9, offRoute: false, crashT: 0, finished: false };
+const input = { throttle: 0, brake: 0, steer: 0 };
+const pressed = new Set();
+const virtual = { throttle: false, brake: false, left: false, right: false };
+let city = null, map = null, scene = null, camera = null, renderer = null, composer = null;
+let renderPass = null, ssrPass = null, gtaoPass = null, bloomPass = null, outputPass = null;
+// HDR 清洗：负值/NaN/超大高光（个别金属/玻璃像素）会被 Bloom 模糊核放大成整块黑斑，先钳制再进 Bloom
+const CleanShader = {
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      bool bad = !(c.r == c.r) || !(c.g == c.g) || !(c.b == c.b) || !(c.r < 1.0e4) || !(c.g < 1.0e4) || !(c.b < 1.0e4);
+      c.rgb = bad ? vec3(0.0) : clamp(c.rgb, vec3(0.0), vec3(24.0));
+      gl_FragColor = c;
+    }`
+};
+let cleanPass = null;
+let sun = null, hemi = null, bounceWarm = null, bounceCool = null, sky = null, skyMat = null;
+let heroRoot = null, scooter = null, rider = null, riderFallback = null, headlight = null, headTarget = null;
+let peds = null, traffic = null, rainLines = null, rainPos = null, rainVel = null;
+let miniCtx = null, lastHud = 0, lastMini = 0, toastTimer = 0, camSnap = true;
+let glInfo = 'unknown', software = false;
+let frames = { fps: 0, calls: 0, tris: 0 }, fpsAcc = 0, fpsCnt = 0, statAcc = 0;
+const cam = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 58 };
+let debugCam = null;
+const _v = new THREE.Vector3(), _look = new THREE.Vector3();
+const soft = (id) => (UI[id] ? UI[id].textContent : '');
+
+function toast(text, ms = 2400) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = text; el.classList.add('show'); toastTimer = ms / 1000;
+}
+function setLoader(text, pct) {
+  const t = $('loader-text'); if (t) t.textContent = text;
+  const bar = document.querySelector('#loader-bar > i'); if (bar && pct != null) bar.style.width = Math.round(pct * 100) + '%';
+}
+function fail(msg) {
+  console.error('[city]', msg);
+  const box = $('error-box'); if (box) { box.style.display = 'block'; box.textContent = String(msg); }
+  window.__city = { ready: false, error: String(msg) };
+}
+
+function makeSky() {
+  const geo = new THREE.SphereGeometry(950, 32, 16);
+  skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {
+      top: { value: new THREE.Color(0x2c66ad) }, hor: { value: new THREE.Color(0xc9dcec) },
+      sunDir: { value: new THREE.Vector3(0.4, 0.6, -0.5).normalize() }, sunCol: { value: new THREE.Color(0xfff3dd) },
+      cloud: { value: 0.34 }, night: { value: 0.0 }
+    },
+    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      precision highp float; varying vec3 vDir;
+      uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float cloud; uniform float night;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+      float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1.,0.)), f.x), mix(hash(i+vec2(0.,1.)), hash(i+vec2(1.,1.)), f.x), f.y); }
+      float fbm(vec2 p){ float s=0.0, a=0.5; for(int i=0;i<4;i++){ s+=a*noise(p); p=p*2.03+vec2(11.3,7.1); a*=0.5; } return s; }
+      void main(){
+        vec3 d = normalize(vDir);
+        float h = smoothstep(-0.06, 0.72, d.y);
+        vec3 col = mix(hor, top, h);
+        float sd = max(dot(d, normalize(sunDir)), 0.0);
+        col += sunCol * (pow(sd, 420.0) * 1.6 + pow(sd, 14.0) * 0.22);
+        if (d.y > 0.02) {
+          vec2 uv = d.xz / (d.y + 0.18) * 1.15;
+          float c = fbm(uv * 1.2 + vec2(0.3, 0.7));
+          c = smoothstep(0.48, 0.86, c) * cloud * smoothstep(0.02, 0.22, d.y);
+          vec3 cc = mix(hor * 1.05, vec3(1.0), 0.35) * (1.0 - night * 0.72);
+          col = mix(col, cc, c);
+        }
+        gl_FragColor = vec4(col, 1.0);
+      }`
+  });
+  const m = new THREE.Mesh(geo, skyMat); m.frustumCulled = false; m.renderOrder = -10; m.name = 'sky';
+  return m;
+}
+
+function buildScooter() {
+  const root = new THREE.Group(); root.name = 'scooter'; root.rotation.order = 'YXZ';
+  const paint = new THREE.MeshStandardMaterial({ color: 0xd9d4c6, roughness: 0.32, metalness: 0.35 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: 0.6, metalness: 0.3 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x0a0b0c, roughness: 0.95 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, roughness: 0.25, metalness: 0.85 });
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x1a1816, roughness: 0.82 });
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = true; root.add(m); return m; };
+  // 车轮
+  const wheels = [];
+  for (const z of [-0.64, 0.58]) {
+    const w = add(new THREE.CylinderGeometry(0.245, 0.245, 0.1, 18), rubber, 0, 0.245, z, 0, 0, Math.PI / 2);
+    wheels.push(w);
+    add(new THREE.CylinderGeometry(0.11, 0.11, 0.11, 10), metal, 0, 0.245, z, 0, 0, Math.PI / 2);
+  }
+  // 踏板 + 底盘
+  add(new THREE.BoxGeometry(0.42, 0.09, 0.84), paint, 0, 0.39, 0.0);
+  add(new THREE.BoxGeometry(0.34, 0.14, 0.72), dark, 0, 0.30, 0.02);
+  // 前围板 / 前脸
+  add(new THREE.BoxGeometry(0.44, 0.72, 0.16), paint, 0, 0.76, -0.43, -0.2, 0, 0);
+  add(new THREE.BoxGeometry(0.36, 0.2, 0.12), paint, 0, 0.55, -0.53, -0.35, 0, 0);
+  // 后车身 / 侧围
+  add(new THREE.BoxGeometry(0.48, 0.35, 0.78), paint, 0, 0.55, 0.34);
+  add(new THREE.BoxGeometry(0.5, 0.16, 0.46), paint, 0, 0.5, 0.36);
+  add(new THREE.BoxGeometry(0.42, 0.36, 0.16), paint, 0, 0.54, 0.76, 0.25, 0, 0);
+  // 座垫（前低后高）
+  add(new THREE.BoxGeometry(0.4, 0.1, 0.68), seatMat, 0, 0.855, 0.28);
+  add(new THREE.BoxGeometry(0.4, 0.13, 0.28), seatMat, 0, 0.9, 0.58);
+  // 后货架 + 尾箱
+  add(new THREE.BoxGeometry(0.42, 0.04, 0.36), dark, 0, 0.93, 0.9);
+  add(new THREE.BoxGeometry(0.46, 0.42, 0.4), new THREE.MeshStandardMaterial({ color: 0x2b3036, roughness: 0.55, metalness: 0.15 }), 0, 1.15, 0.94);
+  add(new THREE.BoxGeometry(0.47, 0.05, 0.41), new THREE.MeshStandardMaterial({ color: 0xf6b51d, roughness: 0.5 }), 0, 1.24, 0.94);
+  // 车把 / 立管 / 后视镜
+  add(new THREE.CylinderGeometry(0.035, 0.045, 0.5, 8), dark, 0, 0.93, -0.44, 0.22, 0, 0);
+  add(new THREE.CylinderGeometry(0.024, 0.024, 0.66, 8), metal, 0, 1.06, -0.39, 0, 0, Math.PI / 2);
+  for (const s of [-1, 1]) {
+    add(new THREE.CylinderGeometry(0.034, 0.034, 0.14, 8), rubber, s * 0.3, 1.06, -0.39, 0, 0, Math.PI / 2);
+    add(new THREE.CylinderGeometry(0.01, 0.01, 0.19, 5), dark, s * 0.28, 1.15, -0.4, 0.1, 0, s * 0.35);
+    add(new THREE.BoxGeometry(0.1, 0.06, 0.02), dark, s * 0.34, 1.25, -0.39, 0, s * 0.2, 0);
+  }
+  // 前叉 / 挡泥板
+  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.022, 0.026, 0.66, 7), metal, s * 0.1, 0.55, -0.59, 0.2, 0, 0);
+  add(new THREE.BoxGeometry(0.2, 0.06, 0.46), paint, 0, 0.51, -0.64, 0.06, 0, 0);
+  // 挡风玻璃
+  const shield = add(new THREE.PlaneGeometry(0.46, 0.42), new THREE.MeshStandardMaterial({ color: 0xcfe2ee, transparent: true, opacity: 0.24, roughness: 0.12, metalness: 0.1, side: THREE.DoubleSide }), 0, 1.23, -0.49, -0.32, 0, 0);
+  // 前灯 / 尾灯
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xfff1c8, emissiveIntensity: 2.2, roughness: 0.2 });
+  add(new THREE.BoxGeometry(0.2, 0.1, 0.05), lampMat, 0, 0.87, -0.55);
+  add(new THREE.BoxGeometry(0.3, 0.05, 0.04), new THREE.MeshStandardMaterial({ color: 0xff3a26, emissive: 0xff2a18, emissiveIntensity: 2.4 }), 0, 0.62, 0.85);
+  // 车牌
+  add(new THREE.BoxGeometry(0.26, 0.14, 0.02), new THREE.MeshStandardMaterial({ color: 0xe8e4d8, roughness: 0.6 }), 0, 0.49, 0.87);
+  // 前照灯（真实 SpotLight）
+  headlight = new THREE.SpotLight(0xffeccb, 16, 48, 0.52, 0.55, 1.4);
+  headlight.position.set(0, 0.92, -0.52);
+  headTarget = new THREE.Object3D(); headTarget.position.set(0, 0.35, -12);
+  root.add(headlight, headTarget); headlight.target = headTarget;
+  return { root, wheels, paint, shield, lampMat };
+}
+
+function snapCamera() {
+  const p = sampleRoute(city, hero.s);
+  const fx = -Math.sin(hero.heading), fz = -Math.cos(hero.heading);
+  cam.pos.set(hero.x - fx * 5.4 + Math.cos(hero.heading) * 0.55, 2.15, hero.z - fz * 5.4 - Math.sin(hero.heading) * 0.55);
+  cam.look.set(hero.x + fx * 8, 1.3, hero.z + fz * 8);
+  camera.position.copy(cam.pos); camera.lookAt(cam.look);
+}
+
+function placeHeroAt(s, lat = 6.9) {
+  const p = sampleRoute(city, Math.max(2, Math.min(city.total - 2, s)));
+  const px = p.x + p.rx * lat, pz = p.z + p.rz * lat;
+  // 以实际落点的最近路段为准回正车头与里程（拐角处 lat 偏移会让最近点跳到下一段）
+  const q = routeQuery(city, px, pz);
+  hero.x = px; hero.z = pz;
+  hero.s = q.s; hero.lat = q.lateral;
+  hero.heading = hero.offRoute !== undefined && Math.abs(q.lateral) > 17 ? p.heading : q.heading;
+  hero.speed = 0; hero.lean = 0; hero.crashT = 0; hero.offRoute = Math.abs(q.lateral) > 17;
+  if (heroRoot) { heroRoot.position.set(hero.x, 0, hero.z); heroRoot.rotation.set(0, hero.heading, 0); }
+  camSnap = true;
+}
+const START_S = 40;
+
+function resetToRoute() {
+  const q = routeQuery(city, hero.x, hero.z);
+  const lat = Math.max(-7.4, Math.min(7.4, q.lateral));
+  placeHeroAt(q.s, lat);
+  toast('已回到最近路线 · ' + roadNameAt(city, q.s), 1800);
+}
+
+function startRide() {
+  if (state.phase === 'finished') state.phase = 'ready';
+  state.elapsed = 0; hero.finished = false;
+  placeHeroAt(START_S, 6.9);
+  snapCamera();
+  state.phase = 'playing'; state.paused = false;
+  $('start-screen').classList.add('hidden'); $('result-screen').classList.add('hidden');
+  $('hud').classList.remove('hidden');
+  window.__city && (window.__city.phase = 'playing');
+}
+function backToStart() {
+  state.phase = 'ready'; state.paused = false;
+  $('result-screen').classList.add('hidden'); $('hud').classList.add('hidden'); $('start-screen').classList.remove('hidden');
+  placeHeroAt(START_S, 6.9); snapCamera();
+}
+function finishRide() {
+  if (state.phase !== 'playing') return;
+  state.phase = 'finished'; hero.speed = 0; hero.finished = true;
+  const t = Math.max(1, state.elapsed);
+  const mm = Math.floor(t / 60), ss = Math.floor(t % 60);
+  $('r-dist').textContent = (city.total / 1000).toFixed(1) + ' km';
+  $('r-time').textContent = `${mm}:${String(ss).padStart(2, '0')}`;
+  $('r-avg').textContent = (city.total / 1000 / (t / 3600)).toFixed(1);
+  $('result-screen').classList.remove('hidden');
+}
+
+function applyLook(key) {
+  const L = LOOKS[key] || LOOKS.day;
+  state.time = LOOKS[key] ? key : 'day';
+  scene.fog.color.setHex(L.fog); scene.fog.density = L.fogDensity;
+  renderer.toneMappingExposure = L.exposure;
+  sun.color.setHex(L.sun); sun.intensity = L.sunI;
+  const [sx, sy, sz] = L.sunPos; sun.position.set(hero.x + sx, sy, hero.z + sz); sun.target.position.set(hero.x, 0, hero.z); sun.target.updateMatrixWorld();
+  hemi.color.setHex(L.hemiSky); hemi.groundColor.setHex(L.hemiGround); hemi.intensity = L.hemiI;
+  bounceWarm.color.setHex(L.bounceWarm[0]); bounceWarm.intensity = L.bounceWarm[1];
+  bounceCool.color.setHex(L.bounceCool[0]); bounceCool.intensity = L.bounceCool[1];
+  headlight.intensity = L.head;
+  if (skyMat) {
+    skyMat.uniforms.top.value.setHex(L.skyTop); skyMat.uniforms.hor.value.setHex(L.skyHor);
+    skyMat.uniforms.sunDir.value.set(sx, sy, sz).normalize(); skyMat.uniforms.sunCol.value.setHex(L.sun);
+    skyMat.uniforms.cloud.value = L.cloud; skyMat.uniforms.night.value = key === 'night' || key === 'rain' ? 1 : 0;
+  }
+  map.applyLook({ emissive: L.emissive, glow: L.glow, lamp: L.lamp, wet: L.wet, hint: state.phase === 'ready' ? 0.4 : 0.62 });
+  if (rainLines) { rainLines.visible = L.rain > 0; rainLines.material.opacity = L.rain; }
+  if (ssrPass) ssrPass.opacity = L.ssrOpacity;
+  if (bloomPass) bloomPass.strength = L.bloom;
+  document.querySelectorAll('#cli-time .chip').forEach(c => c.classList.toggle('active', c.dataset.time === state.time));
+  if (UI['ride-time']) UI['ride-time'].textContent = L.time;
+  if (UI['ride-mode']) UI['ride-mode'].textContent = `${L.emoji} ${state.time === 'day' ? '晴' : state.time === 'dusk' ? '暮' : state.time === 'rain' ? '雨夜' : '夜骑'}`;
+}
+
+function applyQuality(q) {
+  state.quality = q;
+  const movie = q === 'movie', balanced = q === 'balanced';
+  if (renderPass) renderPass.enabled = !movie;
+  if (ssrPass) ssrPass.enabled = movie;
+  if (gtaoPass) gtaoPass.enabled = q !== 'fast' && params.get('ao') !== '0';
+  if (bloomPass) bloomPass.enabled = q !== 'fast';
+  const nm = q === 'movie' ? '电影' : q === 'balanced' ? '均衡' : '流畅';
+  if (UI['btn-quality']) UI['btn-quality'].textContent = '画质：' + nm;
+  if (UI['ride-quality']) UI['ride-quality'].textContent = nm + '画质';
+}
+
+function updatePhysics(dt) {
+  if (state.phase !== 'playing' || state.paused) return;
+  state.elapsed += dt;
+  const thr = Math.max(pressed.has('KeyW') || pressed.has('ArrowUp') || virtual.throttle ? 1 : 0, input.throttle || 0);
+  const brk = Math.max(pressed.has('KeyS') || pressed.has('ArrowDown') || pressed.has('Space') || virtual.brake ? 1 : 0, input.brake || 0);
+  const left = pressed.has('KeyA') || pressed.has('ArrowLeft') || virtual.left ? 1 : 0;
+  const right = pressed.has('KeyD') || pressed.has('ArrowRight') || virtual.right ? 1 : 0;
+  const steer = (left - right) + (input.steer || 0);
+  const maxSpeed = 9.2; // 33 km/h 解限
+  if (thr > 0) hero.speed += 4.1 * thr * dt;
+  if (brk > 0) hero.speed -= 8.2 * brk * dt;
+  hero.speed -= hero.speed * (0.12 + 0.01 * hero.speed) * dt;
+  if (hero.speed < 0) hero.speed = 0;
+  if (hero.speed > maxSpeed) hero.speed = Math.max(maxSpeed, hero.speed - 6 * dt);
+  const sn = Math.min(1, hero.speed / maxSpeed);
+  const rate = 1.75 - 1.05 * sn;
+  hero.heading += Math.max(-1, Math.min(1, steer)) * rate * dt * (0.42 + 0.58 * Math.min(1, hero.speed / 2.2 + 0.15));
+  const fx = -Math.sin(hero.heading), fz = -Math.cos(hero.heading);
+  let nx = hero.x + fx * hero.speed * dt, nz = hero.z + fz * hero.speed * dt;
+  // 走廊边界（距路线 168 m）内推
+  const qn = routeQuery(city, nx, nz);
+  if (Math.abs(qn.lateral) > 168) {
+    const over = qn.lateral - Math.sign(qn.lateral) * 168;
+    nx += qn.tz * over; nz -= qn.tx * over; hero.speed *= 0.86;
+  }
+  // 建筑碰撞：先尝试滑动，再回退
+  if (state.collisions && map.collides(nx, nz)) {
+    const okX = !map.collides(nx, hero.z), okZ = !map.collides(hero.x, nz);
+    if (okX) { nz = hero.z; hero.speed *= 0.55; toastOnce('蹭到建筑 · 已减速', 1.4); }
+    else if (okZ) { nx = hero.x; hero.speed *= 0.55; toastOnce('蹭到建筑 · 已减速', 1.4); }
+    else { nx = hero.x; nz = hero.z; hero.speed *= 0.15; hero.crashT = 0.5; toastOnce('撞到建筑 · 往路中间靠', 1.4); }
+  }
+  hero.x = nx; hero.z = nz;
+  const q = routeQuery(city, hero.x, hero.z);
+  hero.s = q.s; hero.lat = q.lateral; hero.offRoute = Math.abs(q.lateral) > 17;
+  hero.lean = THREE.MathUtils.damp(hero.lean, Math.max(-0.34, Math.min(0.34, steer * sn * 0.3)), 8, dt);
+  hero.wheelAngle += hero.speed * dt / 0.245;
+  hero.crashT = Math.max(0, hero.crashT - dt);
+  if (hero.s >= city.total - 40) finishRide();
+}
+let toastOnceT = 0, toastOnceMsg = '';
+function toastOnce(msg, cd) {
+  const now = performance.now() / 1000;
+  if (toastOnceMsg === msg && now < toastOnceT) return;
+  toastOnceMsg = msg; toastOnceT = now + cd; toast(msg, 1300);
+}
+
+function updateCamera(dt) {
+  const fx = -Math.sin(hero.heading), fz = -Math.cos(hero.heading);
+  const rx = Math.cos(hero.heading), rz = -Math.sin(hero.heading);
+  const sn = Math.min(1, hero.speed / 9.2);
+  if (state.phase === 'ready') {
+    const t = performance.now() / 1000;
+    const drift = Math.sin(t * 0.18) * 0.5;
+    _v.set(hero.x - fx * 5.8 + rx * (0.9 + drift), 2.25, hero.z - fz * 5.8 + rz * (0.9 + drift));
+    _look.set(hero.x + fx * 26, 3.4, hero.z + fz * 26);
+    cam.pos.lerp(_v, 1 - Math.exp(-dt * 2.4)); cam.look.lerp(_look, 1 - Math.exp(-dt * 2.4));
+  } else {
+    const chaseDist = 5.2 + sn * 0.6, chaseH = 2.18 + sn * 0.12;
+    _v.set(hero.x - fx * chaseDist + rx * 0.5, chaseH, hero.z - fz * chaseDist + rz * 0.5);
+    cam.pos.lerp(_v, 1 - Math.exp(-dt * (camSnap ? 30 : 5.2)));
+    _look.set(hero.x + fx * 7.5, 1.28 + sn * 0.05, hero.z + fz * 7.5);
+    cam.look.lerp(_look, 1 - Math.exp(-dt * (camSnap ? 30 : 8)));
+  }
+  camSnap = false;
+  if (debugCam) {
+    // 调试机位：相对主角朝向的偏移（负 oz 为车后，正 ox 为右侧）
+    const d = debugCam;
+    _v.set(hero.x + rx * d.ox + fx * d.oz, d.oy, hero.z + rz * d.ox + fz * d.oz);
+    _look.set(hero.x + fx * d.lz + rx * d.lx, d.ly, hero.z + fz * d.lz + rz * d.lx);
+    cam.pos.copy(_v); cam.look.copy(_look);
+  }
+  camera.position.copy(cam.pos); camera.lookAt(cam.look);
+  const baseFov = state.phase === 'ready' ? 50 : 58;
+  cam.fov = THREE.MathUtils.damp(cam.fov, baseFov + sn * 7, 4, dt);
+  camera.fov = cam.fov; camera.updateProjectionMatrix();
+}
+
+function drawMiniMap(force = false) {
+  if (!city || !map || !miniCtx) return;
+  const now = performance.now() / 1000;
+  if (!force && now - lastMini < 0.09) return;
+  lastMini = now;
+  const g = miniCtx, S = 220;
+  g.drawImage(map.miniMap.canvas, 0, 0);
+  const tx = map.miniMap.tx, tz = map.miniMap.tz;
+  // 行人 / 车流
+  if (peds) for (const it of peds.items) { if (!it.holder.visible) continue; g.fillStyle = 'rgba(242,236,224,.55)'; g.fillRect(tx(it.holder.position.x) - 1, tz(it.holder.position.z) - 1, 2, 2); }
+  if (traffic) for (const it of traffic.items) { const p = sampleRoute(city, it.s); g.fillStyle = 'rgba(255,205,120,.5)'; g.fillRect(tx(p.x + p.rx * it.lane) - 1, tz(p.z + p.rz * it.lane) - 1, 2, 2); }
+  // 终点
+  const e = city.pts[city.pts.length - 1];
+  g.strokeStyle = '#3ecf7e'; g.lineWidth = 1.6; g.beginPath(); g.arc(tx(e.x), tz(e.z), 6 + Math.sin(now * 2.2) * 1.2, 0, 6.28); g.stroke();
+  // 玩家
+  const px = tx(hero.x), pz = tz(hero.z);
+  g.save(); g.translate(px, pz); g.rotate(-hero.heading);
+  g.fillStyle = '#f6b51d'; g.strokeStyle = '#1a1204'; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(0, -8); g.lineTo(5.2, 5.5); g.lineTo(0, 2.8); g.lineTo(-5.2, 5.5); g.closePath(); g.fill(); g.stroke();
+  g.restore();
+}
+
+function updateHud(force = false) {
+  if (!city || !map) return;
+  const now = performance.now();
+  if (!force && now - lastHud < 80) return;
+  lastHud = now;
+  const kmh = Math.round(hero.speed * 3.6);
+  UI['speed-num'].textContent = String(kmh);
+  UI['speed-fill'].style.width = Math.min(100, kmh / 33 * 100) + '%';
+  UI['route-progress'].style.width = Math.min(100, hero.s / city.total * 100) + '%';
+  UI['prog-km'].textContent = `${(hero.s / 1000).toFixed(1)} / ${(city.total / 1000).toFixed(1)} km`;
+  UI['prog-pct'].textContent = Math.round(hero.s / city.total * 100) + '%';
+  UI['route-left'].textContent = ((city.total - hero.s) / 1000).toFixed(1) + ' km';
+  const road = roadNameAt(city, hero.s);
+  UI['route-road'].textContent = hero.offRoute ? '自由探索中' : road;
+  let next = null; for (const b of city.segBounds) if (b.s0 > hero.s + 3) { next = b.name; break; }
+  UI['route-next'].textContent = next || '白石洲 B口';
+  UI['ride-mode'].textContent = hero.offRoute ? '自由探索' : `${LOOKS[state.time].emoji} ${state.time === 'day' ? '晴' : state.time === 'rain' ? '雨夜' : state.time === 'dusk' ? '暮' : '夜骑'}`;
+  UI['mini-km'].textContent = ((city.total - hero.s) / 1000).toFixed(1) + ' km';
+  drawMiniMap(force);
+}
+
+function updateFx(dt, t) {
+  const L = LOOKS[state.time];
+  // 太阳阴影跟随主角
+  sun.position.set(hero.x + L.sunPos[0], L.sunPos[1], hero.z + L.sunPos[2]);
+  sun.target.position.set(hero.x, 0, hero.z); sun.target.updateMatrixWorld();
+  bounceWarm.position.set(hero.x + 2.6, 1.6, hero.z + 1.2);
+  bounceCool.position.set(hero.x - 2.8, 2.4, hero.z + 2.0);
+  if (sky) { sky.position.set(camera.position.x, 0, camera.position.z); }
+  // 主角
+  heroRoot.position.set(hero.x, 0, hero.z);
+  heroRoot.rotation.set(0, hero.heading, hero.lean);
+  if (scooter) { scooter.wheels[0].rotation.x = hero.wheelAngle; scooter.wheels[1].rotation.x = hero.wheelAngle; }
+  if (rider) {
+    rider.pose(t, Math.min(1, hero.speed / 9.2), hero.lean, input.steer || ((pressed.has('KeyA') || pressed.has('ArrowLeft') || virtual.left ? 1 : 0) - (pressed.has('KeyD') || pressed.has('ArrowRight') || virtual.right ? 1 : 0)));
+    rider.holder.rotation.z = -hero.lean * 0.42;
+  }
+  if (riderFallback) riderFallback.visible = !rider;
+  if (peds) peds.update(dt, hero.s, t, state.paused || state.phase !== 'playing');
+  if (traffic) traffic.update(dt, hero.s);
+  // 雨
+  if (rainLines && rainLines.visible && dt > 0) {
+    const n = rainVel.length;
+    for (let i = 0; i < n; i++) {
+      rainPos[i * 6 + 1] -= rainVel[i] * dt; rainPos[i * 6 + 4] -= rainVel[i] * dt;
+      rainPos[i * 6] -= 3.0 * dt; rainPos[i * 6 + 3] -= 3.0 * dt;
+      if (rainPos[i * 6 + 1] < 0.1) {
+        const x = camera.position.x + (Math.random() - 0.5) * 46, z = camera.position.z + (Math.random() - 0.5) * 46, y = 16 + Math.random() * 8;
+        rainPos[i * 6] = x; rainPos[i * 6 + 1] = y; rainPos[i * 6 + 2] = z;
+        rainPos[i * 6 + 3] = x + 0.06; rainPos[i * 6 + 4] = y - 0.85; rainPos[i * 6 + 5] = z;
+      }
+    }
+    rainLines.geometry.attributes.position.needsUpdate = true;
+  }
+  if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('show'); }
+}
+
+function renderFrame(dt, doRender = true) {
+  const t = performance.now() / 1000;
+  updateFx(dt, t);
+  updateCamera(dt);
+  updateHud();
+  if (!doRender) return;
+  renderer.info.reset();
+  if (state.lite || state.quality === 'fast') renderer.render(scene, camera);
+  else if (composer) composer.render(dt);
+  else renderer.render(scene, camera);
+  frames.calls = renderer.info.render.calls;
+  frames.tris = renderer.info.render.triangles;
+}
+
+function bindInput() {
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+    if (e.repeat) return;
+    pressed.add(e.code);
+    if (e.code === 'KeyR') { if (state.phase === 'playing') { resetToRoute(); } }
+    if (e.code === 'KeyH') toggleHud();
+    if (e.code === 'Escape' || e.code === 'KeyP') togglePause();
+  });
+  window.addEventListener('keyup', (e) => pressed.delete(e.code));
+  window.addEventListener('blur', () => pressed.clear());
+  document.querySelectorAll('#cli-time .chip').forEach(c => c.addEventListener('click', () => { applyLook(c.dataset.time); }));
+  $('btn-start').addEventListener('click', startRide);
+  $('btn-again').addEventListener('click', startRide);
+  $('btn-back-start').addEventListener('click', backToStart);
+  $('btn-quality').addEventListener('click', () => {
+    const order = ['movie', 'balanced', 'fast'];
+    applyQuality(order[(order.indexOf(state.quality) + 1) % order.length]);
+  });
+  $('btn-hud').addEventListener('click', toggleHud);
+  $('btn-exit').addEventListener('click', backToStart);
+  document.querySelectorAll('.touch-pad button').forEach(b => {
+    const k = b.dataset.k;
+    const on = (e) => { e.preventDefault(); virtual[k] = true; };
+    const off = (e) => { e.preventDefault(); virtual[k] = false; };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+  });
+  if (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || params.get('touch') === '1')) document.body.classList.add('touch');
+}
+function toggleHud() { state.hideHud = !state.hideHud; document.body.classList.toggle('hide-hud', state.hideHud); if (UI['btn-hud']) UI['btn-hud'].textContent = state.hideHud ? '显示界面 H' : '隐藏界面 H'; }
+function togglePause() {
+  if (state.phase !== 'playing' && !state.paused) return;
+  if (state.phase === 'finished') return;
+  state.paused = !state.paused;
+  toast(state.paused ? '已暂停 · 按 Esc 继续' : '继续骑行', 1600);
+}
+
+function setupResize() {
+  const onResize = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    const dpr = Math.min(params.get('dpr') ? parseFloat(params.get('dpr')) : Math.min(window.devicePixelRatio || 1, 1.25), 2);
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    if (composer) { composer.setPixelRatio(dpr); composer.setSize(w, h); }
+  };
+  window.addEventListener('resize', onResize);
+}
+
+async function main() {
+  Object.assign(UI, {
+    'speed-num': $('speed-num'), 'speed-fill': $('speed-fill'), 'btn-quality': $('btn-quality'), 'ride-quality': $('ride-quality'),
+    'ride-time': $('ride-time'), 'ride-mode': $('ride-mode'), 'route-progress': $('route-progress'), 'route-left': $('route-left'),
+    'route-road': $('route-road'), 'route-next': $('route-next'), 'prog-km': $('prog-km'), 'prog-pct': $('prog-pct'), 'mini-km': $('mini-km'),
+    'btn-hud': $('btn-hud'), 'toast': $('toast')
+  });
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: true });
+  } catch (e) { fail('WebGL2 初始化失败：' + e.message); return; }
+  const dpr = Math.min(params.get('dpr') ? parseFloat(params.get('dpr')) : Math.min(window.devicePixelRatio || 1, 1.25), 2);
+  renderer.setPixelRatio(dpr); renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = !state.lite;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.info.autoReset = false;
+  try {
+    const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    glInfo = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  } catch (e) { glInfo = 'unavailable'; }
+  software = /swiftshader|llvmpipe|software/i.test(glInfo);
+
+  setLoader('读取 OSRM 路线与 OSM 建筑…', 0.12);
+  city = await loadCityData();
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xbfd3e4, 0.00095);
+  camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.12, 1600);
+  sky = makeSky(); scene.add(sky);
+  hemi = new THREE.HemisphereLight(0xbcd9ff, 0x7d705e, 1.05); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xfff3dd, 3.3); sun.castShadow = !state.lite;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 260;
+  sun.shadow.camera.left = -48; sun.shadow.camera.right = 48; sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05;
+  scene.add(sun, sun.target);
+  bounceWarm = new THREE.PointLight(0xffe0b6, 2.6, 26, 2); scene.add(bounceWarm);
+  bounceCool = new THREE.PointLight(0x9dc4ff, 1.8, 26, 2); scene.add(bounceCool);
+
+  setLoader('按 OSM 轮廓搭建 368 栋建筑与 547 条道路…', 0.3);
+  map = buildCityMap(scene, city, { aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
+  setLoader('加载写实骑手与骨骼行人…', 0.58);
+  const sc = buildScooter(); heroRoot = sc.root; scooter = sc; scene.add(heroRoot);
+  // 兜底骑手（模型加载失败时仍可见）
+  riderFallback = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.62, 4, 10), new THREE.MeshStandardMaterial({ color: 0x252b33, roughness: 0.8 }));
+  riderFallback.position.set(0, 1.05, 0.2); heroRoot.add(riderFallback); riderFallback.visible = false;
+  try {
+    rider = await loadRider();
+    heroRoot.add(rider.holder);
+    rider.holder.position.set(rider.holderOffset.x, rider.holderOffset.y, rider.holderOffset.z);
+    rider.holder.rotation.y = Math.PI; // 模型面向 +Z，电鸡车头朝 -Z
+    rider.holder.rotation.order = 'YXZ';
+    scooter.shield.visible = true;
+  } catch (e) { console.warn('[city] rider load failed', e); rider = null; riderFallback.visible = true; }
+  setLoader('加载 9 位 CC0 骨骼行人…', 0.72);
+  let peopleModels = [];
+  try { peopleModels = await loadPeople(undefined, { onProgress: (n, total) => setLoader(`加载骨骼行人 ${n}/${total}…`, 0.72 + 0.16 * n / total) }); } catch (e) { console.warn('[city] people load failed', e); }
+  peds = createCityPedestrians(scene, city, peopleModels, { count: 10, seed: 20261218, collides: (x, z) => map.collides(x, z, 0.25) });
+  traffic = createCityTraffic(scene, city, { count: 10, seed: 7 });
+
+  // 雨（LineSegments，跟随相机循环）
+  const RN = 650;
+  rainPos = new Float32Array(RN * 6); rainVel = new Float32Array(RN);
+  for (let i = 0; i < RN; i++) {
+    const x = (Math.random() - 0.5) * 46, z = (Math.random() - 0.5) * 46, y = Math.random() * 22;
+    rainPos[i * 6] = x; rainPos[i * 6 + 1] = y; rainPos[i * 6 + 2] = z;
+    rainPos[i * 6 + 3] = x + 0.06; rainPos[i * 6 + 4] = y - 0.85; rainPos[i * 6 + 5] = z;
+    rainVel[i] = 17 + Math.random() * 9;
+  }
+  const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xc2dbf2, transparent: true, opacity: 0.45, depthWrite: false }));
+  rainLines.frustumCulled = false; rainLines.visible = false; scene.add(rainLines);
+
+  // 后处理
+  composer = new EffectComposer(renderer);
+  composer.setPixelRatio(dpr); composer.setSize(window.innerWidth, window.innerHeight);
+  renderPass = new RenderPass(scene, camera);
+  ssrPass = new SSRPass({ renderer, scene, camera, width: Math.round(window.innerWidth * dpr), height: Math.round(window.innerHeight * dpr), selects: map.ssrSelects });
+  ssrPass.opacity = 0.4; ssrPass.maxDistance = 85; ssrPass.thickness = 0.035; ssrPass.blur = true; ssrPass.fresnel = true;
+  // SSR 步数封顶：默认对角线像素数（~1600 步）对集成显卡过重，128 步已足够路面/湿地的反射拖尾
+  const SSR_STEPS = Math.max(24, parseInt(params.get('ssrsteps') || '128', 10) || 128);
+  const capSsrSteps = () => { if (ssrPass && ssrPass.ssrMaterial) { ssrPass.ssrMaterial.defines.MAX_STEP = SSR_STEPS; ssrPass.ssrMaterial.needsUpdate = true; } };
+  capSsrSteps();
+  gtaoPass = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
+  gtaoPass.output = GTAOPass.OUTPUT.Default; gtaoPass.blendIntensity = 0.82;
+  gtaoPass.updateGtaoMaterial({ radius: 1.15, distanceExponent: 1.35, thickness: 1.2, scale: 1.05, samples: 12, distanceFallOff: 1.0 });
+  gtaoPass.updatePdMaterial({ lumaPhi: 8, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1.7, rings: 2, samples: 8 });
+  const origGtaoSetSize = gtaoPass.setSize.bind(gtaoPass);
+  gtaoPass.setSize = (w, h) => origGtaoSetSize(Math.max(1, Math.round(w * 0.5)), Math.max(1, Math.round(h * 0.5)));
+  // GTAO 的 GBuffer 渲染只保留实体几何：隐藏天空球、雨线、叠加提示与无深度写入的透明面片（同经典成品线做法）
+  const baseRenderOverride = gtaoPass.renderOverride.bind(gtaoPass);
+  gtaoPass.renderOverride = (r, overrideMaterial, renderTarget, clearColor, clearAlpha) => {
+    const hidden = [];
+    const hide = (o) => { if (o && o.visible) { o.visible = false; hidden.push(o); } };
+    hide(sky); hide(rainLines);
+    scene.traverse(o => {
+      if (!o.visible) return;
+      if (o.isSprite) hide(o);
+      else if (o.isLine || o.isPoints) hide(o);
+      else if (o.isMesh && o.material) {
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        if (ms.some(m => m.transparent && !m.depthWrite)) hide(o);
+      }
+    });
+    const prevAuto = r.shadowMap.autoUpdate;
+    r.shadowMap.autoUpdate = false;
+    baseRenderOverride(r, overrideMaterial, renderTarget, clearColor, clearAlpha);
+    r.shadowMap.autoUpdate = prevAuto;
+    hidden.forEach(o => { o.visible = true; });
+  };
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.35, 0.68, 0.82);
+  outputPass = new OutputPass();
+  cleanPass = new ShaderPass(CleanShader);
+  composer.addPass(renderPass); composer.addPass(ssrPass); composer.addPass(gtaoPass); composer.addPass(cleanPass); composer.addPass(bloomPass); composer.addPass(outputPass);
+  capSsrSteps();
+  const origSsrSetSize = ssrPass.setSize.bind(ssrPass);
+  ssrPass.setSize = (w, h) => { origSsrSetSize(w, h); capSsrSteps(); };
+
+  const qParam = params.get('quality');
+  let q = ['movie', 'balanced', 'fast'].includes(qParam) ? qParam : (state.lite || software ? 'fast' : 'movie');
+  if (params.get('ssr') === '0' && q === 'movie') q = 'balanced';
+  applyQuality(q);
+  if (params.get('dpr')) setupResize(); else setupResize();
+  // 初始时段
+  const tParam = LOOKS[params.get('time')] ? params.get('time') : 'day';
+  placeHeroAt(START_S, 6.9);
+  applyLook(tParam);
+  miniCtx = $('minimap').getContext('2d');
+  bindInput();
+
+  // 预热一帧
+  updateFx(0, 0); updateCamera(0.016); updateHud(true); snapCamera(); updateCamera(0.016);
+  if (!state.lite) { try { renderFrame(0.016, true); } catch (e) { console.warn('[city] first render failed', e); } }
+
+  setLoader('就绪', 1);
+  await new Promise(r => setTimeout(r, 80));
+  $('loader').classList.add('hidden');
+  $('start-screen').classList.remove('hidden');
+  state.ready = true;
+  window.__city = {
+    ready: true, version: '0.1.0',
+    start: () => startRide(), restart: () => { startRide(); }, backToStart,
+    setTime(key) { if (LOOKS[key]) applyLook(key); return state.time; },
+    getTime: () => state.time,
+    setQuality(q) { if (['movie', 'balanced', 'fast'].includes(q)) applyQuality(q); return state.quality; },
+    getQuality: () => state.quality,
+    teleport(s, lat = 6.9) { placeHeroAt(s, lat); applyLook(state.time); updateFx(0, 0); updateCamera(0.016); updateHud(true); snapCamera(); updateCamera(0.016); return this.getState(); },
+    setInput(o = {}) { Object.assign(input, o); },
+    key(name, on) { if (on) pressed.add(name); else pressed.delete(name); },
+    setCollisions(v) { state.collisions = !!v; },
+    pause() { if (state.phase === 'playing') { state.paused = true; } },
+    resume() { state.paused = false; },
+    finish() { placeHeroAt(city.total - 39, 6.9); finishRide(); },
+    renderNow() { renderFrame(0.016, true); return true; },
+    renderFrame: (dt = 0.016) => renderFrame(dt, true),
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused }; },
+    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168 }; },
+    cityInfo() { return { ...map.info(), ssrSelects: map.ssrSelects.map(o => o.name), ssrEnabled: !!(ssrPass && ssrPass.enabled), gtaoEnabled: !!(gtaoPass && gtaoPass.enabled), ssrOpacity: ssrPass ? ssrPass.opacity : 0 }; },
+    peopleInfo() { return peds.info(); },
+    riderInfo() { return rider ? { ...rider.stats, loaded: true } : { loaded: false }; },
+    trafficInfo() { return { count: traffic.items.length }; },
+    riderBones() { return rider ? Object.fromEntries(Object.entries(rider.bones).map(([k, b]) => [k, b ? b.name : null])) : {}; },
+    setRiderOffset(k, arr) { if (rider && rider.offsets[k]) { rider.offsets[k] = arr.slice(0, 3); return true; } return false; },
+    setRiderPose(o = {}) { if (!rider) return false; Object.assign(rider.offsets, o); return true; },
+    setRiderYaw(deg) { if (rider) { rider.holder.rotation.y = deg * Math.PI / 180; return true; } return false; },
+    setRiderPos(x, y, z) { if (rider) { rider.holder.position.set(x, y, z); return true; } return false; },
+    heroFocus() { camSnap = true; snapCamera(); return true; },
+    hud(v) { state.hideHud = v === false ? !state.hideHud : !!v; if (v === undefined) toggleHud(); else document.body.classList.toggle('hide-hud', state.hideHud); return state.hideHud; },
+    getHud() { return { speed: soft('speed-num'), road: soft('route-road'), left: soft('route-left'), progress: soft('prog-pct'), pct: soft('prog-pct'), quality: soft('ride-quality'), resultVisible: !$('result-screen').classList.contains('hidden'), startVisible: !$('start-screen').classList.contains('hidden') }; },
+    debugPose() { return rider ? { offsets: rider.offsets, holderRot: rider.holder.rotation.toArray(), holderPos: rider.holder.position.toArray(), joints: rider.debugJoints ? rider.debugJoints() : null } : null; },
+    _passes: { gtaoPass, ssrPass, bloomPass, renderPass, outputPass, cleanPass },
+    _objs: { peds, traffic, map, scene, heroRoot, rider, sky, rainLines },
+    setDebugCam(o) { debugCam = o ? { ox: o.ox ?? 0, oy: o.oy ?? 2.2, oz: o.oz ?? -5.5, lx: o.lx ?? 0, ly: o.ly ?? 1.0, lz: o.lz ?? 0 } : null; camSnap = true; return !!debugCam; }
+  };
+  lastHud = 0;
+  let lastT = performance.now();
+  function loop(now) {
+    const raw = Math.max(0, (now - lastT) / 1000); lastT = now;
+    const dt = Math.min(raw, 0.05);
+    updatePhysics(dt);
+    if (!state.lite) renderFrame(dt, true);
+    else { updateFx(dt, now / 1000); updateCamera(dt); }
+    if (raw > 0) { fpsAcc += 1 / Math.max(raw, 0.0001); fpsCnt++; }
+    statAcc += raw;
+    if (statAcc > 0.5) { statAcc = 0; frames.fps = fpsCnt ? fpsAcc / fpsCnt : 0; fpsAcc = 0; fpsCnt = 0; }
+    if (window.__city) window.__city._tick = (window.__city._tick || 0) + 1;
+    requestAnimationFrame(loop);
+  }
+  lastT = performance.now();
+  requestAnimationFrame(loop);
+  if (params.get('test') === '1') { startRide(); }
+  if ('serviceWorker' in navigator && !params.has('nosw') && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+main().catch(err => fail(err && err.stack ? err.stack : err));

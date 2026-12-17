@@ -1,0 +1,532 @@
+{
+  "ranAt": "2026-12-17T17:56:59.804Z",
+  "url": "http://127.0.0.1:54950/web/play/city.html?nosw=1",
+  "lite": false,
+  "checks": [
+    {
+      "name": "load: 真实地图页面加载完成",
+      "ok": true,
+      "detail": {
+        "loadMs": 3538,
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "map: OSRM 路线 7.8 km（7773.7 m）",
+      "ok": true,
+      "detail": {
+        "routeM": 7773.7
+      }
+    },
+    {
+      "name": "map: OSM 走廊规模（368 建筑 / 547 道路 / 76 绿地 / 17 水系 / 544 树 / 259 路灯 / 17 路牌）",
+      "ok": true,
+      "detail": {
+        "routeM": 7773.7,
+        "buildings": 368,
+        "roads": 547,
+        "greens": 76,
+        "waters": 17,
+        "trees": 544,
+        "lamps": 259,
+        "signs": 17,
+        "buildingMeshes": 3,
+        "drawRootChildren": 96,
+        "bounds": {
+          "minx": -3380,
+          "maxx": 3084,
+          "minz": -382,
+          "maxz": 372
+        },
+        "ssrSelects": [
+          "road-surface",
+          "side-roads"
+        ],
+        "ssrEnabled": true,
+        "gtaoEnabled": true,
+        "ssrOpacity": 0.32
+      }
+    },
+    {
+      "name": "map: 建筑按材质合并网格（≤ 6 个 draw mesh）+ SSR 反射体为路面与侧路",
+      "ok": true,
+      "detail": {
+        "buildingMeshes": 3,
+        "ssrSelects": [
+          "road-surface",
+          "side-roads"
+        ]
+      }
+    },
+    {
+      "name": "rider: 高模主角骑手 + 骨骼就位（≥ 30k 三角面、蒙皮网格、≥ 18 骨骼）",
+      "ok": true,
+      "detail": {
+        "tris": 35114,
+        "skinned": 7,
+        "bones": 20
+      }
+    },
+    {
+      "name": "people: 9 个 CC0 行人 GLB 全部加载并激活（每个 1.5k–6k 三角面，含 walk/idle clip）",
+      "ok": true,
+      "detail": {
+        "models": 9,
+        "active": 10,
+        "clips": [
+          "attack",
+          "death",
+          "hit",
+          "idle",
+          "run",
+          "walk",
+          "special"
+        ]
+      }
+    },
+    {
+      "name": "traffic: 街面车流 10 辆实例化车辆",
+      "ok": true,
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "ui: 加载完成后进入开始界面（loader 隐藏、HUD 隐藏）",
+      "ok": true,
+      "detail": {
+        "speed": "0",
+        "road": "无名支路",
+        "left": "7.7 km",
+        "progress": "1%",
+        "pct": "1%",
+        "quality": "电影画质",
+        "resultVisible": false,
+        "startVisible": true
+      }
+    },
+    {
+      "name": "ui: 开始按钮可用",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "quality: 默认「电影画质」档且 SSR + GTAO 已启用（SSR 步数封顶 128）",
+      "ok": true,
+      "detail": {
+        "q": "movie",
+        "ssr": true,
+        "gtao": true
+      }
+    },
+    {
+      "name": "quality: 均衡档 = GTAO 开、SSR 关",
+      "ok": true,
+      "detail": {
+        "q": "balanced",
+        "ssr": false,
+        "gtao": true
+      }
+    },
+    {
+      "name": "quality: 流畅档 = GTAO/SSR 全关",
+      "ok": true,
+      "detail": {
+        "q": "fast"
+      }
+    },
+    {
+      "name": "quality: 切回电影档",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "start: 点击开始 → 进入骑行（起始里程 40m、速度 0、HUD 显示）",
+      "ok": true,
+      "detail": {
+        "phase": "playing",
+        "s": 40.00000000000016
+      }
+    },
+    {
+      "name": "hud: 初始读数（0 km/h、路名、剩余里程 ≈ 7.7 km、进度 1%）",
+      "ok": true,
+      "detail": {
+        "speed": "0",
+        "road": "无名支路",
+        "left": "7.7 km",
+        "progress": "1%",
+        "pct": "1%",
+        "quality": "电影画质",
+        "resultVisible": false,
+        "startVisible": false
+      }
+    },
+    {
+      "name": "minimap: 220×220 小地图已绘制（底图 + 琥珀色路线）",
+      "ok": true,
+      "detail": {
+        "w": 220,
+        "h": 220,
+        "lit": 3849,
+        "routeColored": 719
+      }
+    },
+    {
+      "name": "ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 32.6,
+        "s": 54.33720492561877,
+        "ds": 14.3,
+        "lateral": 6.9,
+        "road": "无名支路"
+      }
+    },
+    {
+      "name": "ride: 按住 A 转向 → 车头朝向变化 ≥ 0.1 rad",
+      "ok": true,
+      "detail": {
+        "headingBefore": 1.777,
+        "headingAfter": 1.911,
+        "delta": 0.134
+      }
+    },
+    {
+      "name": "ride: 偏离路线（lat 40m）按 R 拉回 → 回到路线内（|lat| ≤ 7.4、offRoute=false）",
+      "ok": true,
+      "detail": {
+        "offLateral": 40,
+        "offFlag": true,
+        "backLateral": 7.4,
+        "backOff": false
+      }
+    },
+    {
+      "name": "look: day 时段切换（时间 15:30、雨丝隐藏、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "day",
+        "rideTime": "15:30",
+        "mode": "☀ 晴",
+        "rainVisible": false,
+        "rainOpacity": 0,
+        "lights": 4
+      }
+    },
+    {
+      "name": "look: dusk 时段切换（时间 17:40、雨丝隐藏、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "dusk",
+        "rideTime": "17:40",
+        "mode": "霞 暮",
+        "rainVisible": false,
+        "rainOpacity": 0,
+        "lights": 4
+      }
+    },
+    {
+      "name": "look: night 时段切换（时间 20:00、雨丝隐藏、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "night",
+        "rideTime": "20:00",
+        "mode": "夜 夜骑",
+        "rainVisible": false,
+        "rainOpacity": 0,
+        "lights": 4
+      }
+    },
+    {
+      "name": "look: rain 时段切换（时间 21:10、雨丝显示、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "rain",
+        "rideTime": "21:10",
+        "mode": "雨 雨夜",
+        "rainVisible": true,
+        "rainOpacity": 0.52,
+        "lights": 4
+      }
+    },
+    {
+      "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
+      "ok": true,
+      "detail": {
+        "fps": 63.1,
+        "calls": 535,
+        "tris": 973598,
+        "quality": "movie",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "name": "ui: H 键隐藏/恢复 HUD",
+      "ok": true,
+      "detail": {
+        "hid": true,
+        "shown": true
+      }
+    },
+    {
+      "name": "ui: Esc 暂停/继续",
+      "ok": true,
+      "detail": {
+        "p1": true,
+        "p2": false
+      }
+    },
+    {
+      "name": "finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss、均速）",
+      "ok": true,
+      "detail": {
+        "dist": "7.8 km",
+        "time": "0:16",
+        "avg": "1682.5",
+        "phase": "finished",
+        "elapsedBefore": 16.61
+      }
+    },
+    {
+      "name": "finish: 点「再骑一次」→ 回到起点重新骑行（s≈40、elapsed 归零）",
+      "ok": true,
+      "detail": {
+        "phase": "playing",
+        "s": 40.00000000000016,
+        "elapsed": 0.73
+      }
+    },
+    {
+      "name": "finish: 点「换个时段」→ 回到开始界面（phase=ready、HUD 隐藏）",
+      "ok": true,
+      "detail": {
+        "phase": "ready",
+        "start": true
+      }
+    },
+    {
+      "name": "net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求",
+      "ok": true,
+      "detail": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedResponses": 0,
+        "external": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "file": "01-开始界面.png",
+      "label": "开始界面：真实地图模式 · 车公庙 B口 → 白石洲 B口 · 7.8 km · 时段选择"
+    },
+    {
+      "file": "02-骑行-白天.png",
+      "label": "白天 15:30：晴空、日照阴影、玻璃幕墙、路灯与车道线"
+    },
+    {
+      "file": "03-骑行-黄昏.png",
+      "label": "黄昏 17:40：暖橙天际、夕阳侧光、窗灯与车灯亮起"
+    },
+    {
+      "file": "04-骑行-入夜.png",
+      "label": "入夜 20:00：深蓝夜空、窗灯点阵、车头光锥与路面霓虹反射"
+    },
+    {
+      "file": "05-骑行-雨夜.png",
+      "label": "雨夜 21:10：650 条雨丝、湿路面 SSR 反射增强、暖色光晕"
+    },
+    {
+      "file": "06-终点结算.png",
+      "label": "终点结算：白石洲 B口 · 7.8 km 真实地图里程、骑行用时、平均速度"
+    }
+  ],
+  "metrics": {
+    "loadMs": 3538,
+    "city": {
+      "routeM": 7773.7,
+      "buildings": 368,
+      "roads": 547,
+      "greens": 76,
+      "waters": 17,
+      "trees": 544,
+      "lamps": 259,
+      "signs": 17,
+      "buildingMeshes": 3,
+      "drawRootChildren": 96,
+      "bounds": {
+        "minx": -3380,
+        "maxx": 3084,
+        "minz": -382,
+        "maxz": 372
+      },
+      "ssrSelects": [
+        "road-surface",
+        "side-roads"
+      ],
+      "ssrEnabled": true,
+      "gtaoEnabled": true,
+      "ssrOpacity": 0.32
+    },
+    "rider": {
+      "tris": 35114,
+      "skinned": 7,
+      "bones": 20,
+      "clips": 0,
+      "loaded": true
+    },
+    "people": {
+      "models": [
+        "OfficeLady",
+        "ItEngineer",
+        "SecurityGuard",
+        "DeliveryRider",
+        "OfficeWorker",
+        "Student",
+        "GrandmaShopper",
+        "FoodCourier",
+        "AirTraveller"
+      ],
+      "active": 10,
+      "total": 10,
+      "clips": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "run",
+        "walk",
+        "special"
+      ],
+      "tris": [
+        [
+          "OfficeLady",
+          2372,
+          1
+        ],
+        [
+          "ItEngineer",
+          2858,
+          1
+        ],
+        [
+          "SecurityGuard",
+          2820,
+          1
+        ],
+        [
+          "DeliveryRider",
+          2918,
+          1
+        ],
+        [
+          "OfficeWorker",
+          2176,
+          1
+        ],
+        [
+          "Student",
+          2116,
+          1
+        ],
+        [
+          "GrandmaShopper",
+          2984,
+          1
+        ],
+        [
+          "FoodCourier",
+          2886,
+          1
+        ],
+        [
+          "AirTraveller",
+          4752,
+          1
+        ]
+      ]
+    },
+    "quality": "movie",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drive": {
+      "speedKmh": 32.6,
+      "s": 54.33720492561877,
+      "ds": 14.3,
+      "lateral": 6.9,
+      "road": "无名支路"
+    },
+    "turn": {
+      "headingBefore": 1.777,
+      "headingAfter": 1.911,
+      "delta": 0.134
+    },
+    "resetRoute": {
+      "offLateral": 40,
+      "offFlag": true,
+      "backLateral": 7.4,
+      "backOff": false
+    },
+    "look_day": {
+      "time": "day",
+      "rideTime": "15:30",
+      "mode": "☀ 晴",
+      "rainVisible": false,
+      "rainOpacity": 0,
+      "lights": 4
+    },
+    "look_dusk": {
+      "time": "dusk",
+      "rideTime": "17:40",
+      "mode": "霞 暮",
+      "rainVisible": false,
+      "rainOpacity": 0,
+      "lights": 4
+    },
+    "look_night": {
+      "time": "night",
+      "rideTime": "20:00",
+      "mode": "夜 夜骑",
+      "rainVisible": false,
+      "rainOpacity": 0,
+      "lights": 4
+    },
+    "look_rain": {
+      "time": "rain",
+      "rideTime": "21:10",
+      "mode": "雨 雨夜",
+      "rainVisible": true,
+      "rainOpacity": 0.52,
+      "lights": 4
+    },
+    "perf": {
+      "fps": 63.1,
+      "calls": 535,
+      "tris": 973598,
+      "quality": "movie",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "result": {
+      "dist": "7.8 km",
+      "time": "0:16",
+      "avg": "1682.5",
+      "phase": "finished",
+      "elapsedBefore": 16.61
+    }
+  },
+  "fatal": null,
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0
+  }
+}

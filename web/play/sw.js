@@ -1,6 +1,6 @@
 // 深圳电鸡模拟器 Web 成品线 Service Worker（离线可玩）
 // 策略：安装时预缓存核心壳 + 运行时同源 GET 全部缓存优先、网络回填；导航请求离线回退 index.html。
-const CACHE = 'szdq-web-play-v7';
+const CACHE = 'szdq-web-play-v8';
 const CORE = [
   './',
   './index.html',
@@ -17,7 +17,12 @@ const CORE = [
   './src/climate.js',
   './src/climate_fx.js',
   './src/traffic.js',
-  './src/pedestrians.js'
+  './src/pedestrians.js',
+  './city.html',
+  './src/city_main.js',
+  './src/city_map.js',
+  './src/characters.js',
+  './data/city-route.json'
 ];
 
 self.addEventListener('install', (event) => {
