@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -52,6 +53,9 @@ public class AICruiser : MonoBehaviour
     [Tooltip("跟车时想保持的净车距，米。")]
     public float followGapM = 3.5f;
 
+    [Tooltip("跟在主角身后保持的净车距，米。必须大于追尾相机后移距离（4.6 m）+ 车长，否则 AI 会停进相机里。")]
+    public float playerFollowGapM = 6.0f;
+
     [Tooltip("探测节流间隔，秒。10 个 AI 每帧都 SphereCast 不值得。")]
     public float senseInterval = 0.08f;
 
@@ -62,6 +66,19 @@ public class AICruiser : MonoBehaviour
 
     public float stopDurationMinS = 1.5f;
     public float stopDurationMaxS = 3.0f;
+
+    [Header("防重叠（运行时验收 2026-12-17 补：避让横移会让并排混行的 AI 互相穿模）")]
+    [Tooltip("两车横向最小中心距，米（车宽 0.72 + 安全余量）。")]
+    public float separationRadiusX = 0.86f;
+
+    [Tooltip("纵向视为重叠的中心距，米（车长 1.9 + 安全余量）。")]
+    public float separationRadiusZ = 2.15f;
+
+    [Tooltip("横向让开的最大速度，m/s。")]
+    public float separationSpeedMps = 2.4f;
+
+    [Tooltip("AI 贴近相机到该半径内时隐藏（避免重生超车从追尾镜头前穿模成大头盔）。")]
+    public float cameraHideRadiusM = 2.4f;
 
     [Header("道路与回收")]
     [Tooltip("道路长度，米。超过回收点就交给对象池重生。")]
@@ -87,6 +104,18 @@ public class AICruiser : MonoBehaviour
     private System.Random _rng;
     private Rigidbody _rb;
     private Quaternion _baseRotation = Quaternion.identity;
+    private RiderController _player;
+
+    // 非机动车道（中心 4.4 m、净宽 1.8 m）居中约束：车宽 0.72 m，中心只能落在 [3.86, 4.94]。
+    private bool IsBikeLane { get { return laneCenterX >= 3.5f && laneCenterX <= 5.3f; } }
+    private float MinLaneX { get { return IsBikeLane ? 3.86f : laneCenterX - 1.60f; } }
+    private float MaxLaneX { get { return IsBikeLane ? 4.94f : laneCenterX + 1.60f; } }
+    private Renderer[] _renderers;
+    private Camera _cam;
+    private bool _hiddenNearCamera;
+
+    /// <summary>运行时防重叠触发的累计次数（供日志/验收查询，不进每帧热路径日志）。</summary>
+    public static int SeparationResolveCount { get; private set; }
 
     private static readonly RaycastHit[] HitBuffer = new RaycastHit[16];
 
@@ -119,6 +148,7 @@ public class AICruiser : MonoBehaviour
 
         if (_rng == null) _rng = new System.Random(GetInstanceID());
         _baseRotation = transform.rotation;
+        _renderers = GetComponentsInChildren<Renderer>(true);
         if (pool == null) pool = GetComponentInParent<M0TrafficPool>();
 
         // 初始摆放在场景里的 AI 不走 ResetForSpawn，_speedMs / _targetSpeedMs 默认 0 会让它们
@@ -166,6 +196,23 @@ public class AICruiser : MonoBehaviour
 
         StepState(dt);
         Drive(dt);
+        SeparateFromNeighbors(dt);
+    }
+
+    private void LateUpdate()
+    {
+        // 2026-12-17 WebGL/Windows 实跑：对象池在主角身后 z=-10 重生，AI 追尾超车会从
+        // 追尾相机内部穿过去，画面底部角落出现半个巨大头盔/车身。贴近相机时整体隐藏，
+        // 离开半径后恢复；只影响镜头穿模，不影响 3D 位置、感知与防重叠。
+        if (_renderers == null || _renderers.Length == 0) return;
+        if (_cam == null) _cam = Camera.main;
+        if (_cam == null) return;
+        Vector3 delta = transform.position + Vector3.up * 0.7f - _cam.transform.position;
+        bool hide = delta.sqrMagnitude < cameraHideRadiusM * cameraHideRadiusM;
+        if (hide == _hiddenNearCamera) return;
+        _hiddenNearCamera = hide;
+        for (int i = 0; i < _renderers.Length; i++)
+            if (_renderers[i] != null) _renderers[i].enabled = !hide;
     }
 
     // ---------------- 感知 ----------------
@@ -180,6 +227,8 @@ public class AICruiser : MonoBehaviour
         float nearest = float.MaxValue;
         float nearestSpeedMs = 0f;
         bool blocked = false;
+        float riderNearest = float.MaxValue;
+        bool riderBlocked = false;
 
         for (int i = 0; i < count; i++)
         {
@@ -193,6 +242,11 @@ public class AICruiser : MonoBehaviour
             if (otherAi == null && otherRider == null) continue;
 
             float d = HitBuffer[i].distance;
+            if (otherRider != null && d < riderNearest)
+            {
+                riderNearest = d;
+                riderBlocked = true;
+            }
             if (d < nearest)
             {
                 nearest = d;
@@ -210,6 +264,19 @@ public class AICruiser : MonoBehaviour
                 _state = CruiseState.Cruise;
                 _targetSpeedMs = cruiseSpeedKmh / 3.6f;
             }
+            return;
+        }
+
+        // 主角在同一车道前方：1.8 m 非机动车道没有并排超车的横向空间，不借道、不横移，
+        // 按车距比例减速跟在主角身后，停在追尾相机（后移 4.55 m）之后；否则对象池重生
+        // 的 AI 会从相机里穿过去，画面底部出现巨大头盔和车身。
+        if (riderBlocked && riderNearest <= nearest + 0.25f)
+        {
+            float gap = Mathf.Max(0f, riderNearest - playerFollowGapM);
+            _targetSpeedMs = Mathf.Min(cruiseSpeedKmh / 3.6f, gap * 0.9f);
+            _followTimer = 0f;
+            _avoidHoldTimer = 0f;
+            _state = CruiseState.Follow;
             return;
         }
 
@@ -304,8 +371,10 @@ public class AICruiser : MonoBehaviour
         if (_targetSpeedMs > _speedMs) _speedMs = Mathf.MoveTowards(_speedMs, _targetSpeedMs, accelMps2 * dt);
         else _speedMs = Mathf.MoveTowards(_speedMs, _targetSpeedMs, brakeMps2 * dt);
 
-        // 横向：朝"车道中心 + 偏移"靠，速度方向保持车头。
+        // 横向：朝"车道中心 + 偏移"靠，速度方向保持车头；克制横移永远限制在本车道/本路面内，
+        // 不允许被避让或分离推到人行道/护栏外侧。
         float targetX = laneCenterX + Mathf.Clamp(_lateralOffset, -laneHalfWidth - avoidShiftM, laneHalfWidth + avoidShiftM);
+        targetX = Mathf.Clamp(targetX, MinLaneX, MaxLaneX);
         Vector3 pos = transform.position;
         float newX = Mathf.MoveTowards(pos.x, targetX, 2.2f * dt);
         float newZ = pos.z + _speedMs * dt;
@@ -319,5 +388,82 @@ public class AICruiser : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 1f - Mathf.Exp(-6f * dt));
 
         if (NeedsRecycle && pool != null) pool.Recycle(this);
+    }
+
+    // ---------------- 防重叠（2026-12-17 运行时验收修复） ----------------
+    //
+    // 原逻辑只有前方 SphereCast 感知：并排 AI 各自向旁边避让时可能同时挤进同一横向位置，
+    // 或者避让横移到另一辆车侧面，视觉上就是两辆车叠在一起。这里在 Drive 之后做一次
+    // O(N²)（N=14）的确定性分离：横向互相推开；若自己在前且横向被边界/车流卡死，则跟速减速。
+
+    private void SeparateFromNeighbors(float dt)
+    {
+        if (dt <= 0f || pool == null) return;
+        if (_player == null) _player = FindObjectOfType<RiderController>();
+
+        float push = 0f;
+        bool blockedAhead = false;
+        float blockSpeedMs = 0f;
+
+        IReadOnlyList<AICruiser> all = pool.All;
+        for (int i = 0; i < all.Count; i++)
+        {
+            AICruiser other = all[i];
+            if (other == null || other == this || !other.gameObject.activeInHierarchy) continue;
+            AccumulateOverlap(other.transform.position, other.SpeedKmh / 3.6f, ref push, ref blockedAhead, ref blockSpeedMs);
+        }
+        if (_player != null)
+            AccumulateOverlap(_player.transform.position, _player.SpeedKmh / 3.6f, ref push, ref blockedAhead, ref blockSpeedMs);
+
+        if (Mathf.Abs(push) > 0.0001f)
+        {
+            float step = Mathf.Clamp(push, -separationSpeedMps * dt, separationSpeedMps * dt);
+            float minX = MinLaneX;
+            float maxX = MaxLaneX;
+            Vector3 pos = transform.position;
+            float newX = Mathf.Clamp(pos.x + step, minX, maxX);
+            float moved = newX - pos.x;
+            if (Mathf.Abs(moved) > 0.00001f)
+            {
+                pos.x = newX;
+                transform.position = pos;
+                _lateralOffset = Mathf.Clamp(_lateralOffset + moved, minX - laneCenterX, maxX - laneCenterX);
+                SeparationResolveCount++;
+            }
+            // 被推到车道可用范围边界还挤不开：按被遮挡处理，收油跟速，避免顶着前车走。
+            if (blockedAhead && Mathf.Abs(moved) < Mathf.Abs(step) * 0.35f)
+                DampForBlock(blockSpeedMs);
+        }
+        else if (blockedAhead)
+        {
+            DampForBlock(blockSpeedMs);
+        }
+    }
+
+    private void AccumulateOverlap(Vector3 otherPos, float otherSpeedMs, ref float push, ref bool blockedAhead, ref float blockSpeedMs)
+    {
+        float dx = transform.position.x - otherPos.x;
+        float dz = transform.position.z - otherPos.z;
+        if (Mathf.Abs(dz) >= separationRadiusZ) return;
+        float adx = Mathf.Abs(dx);
+        if (adx >= separationRadiusX) return;
+
+        // 前方车（z 更大）在同一横向带内：减速跟车，留出车距。
+        if (dz < 0f && adx < 0.72f)
+        {
+            blockedAhead = true;
+            blockSpeedMs = Mathf.Max(0f, otherSpeedMs);
+        }
+
+        // 横向推开：双方各自朝远离对方的一侧让，同 x 时按实例 ID 稳定分边防止抖动。
+        float side = adx > 0.02f ? Mathf.Sign(dx) : ((GetInstanceID() & 1) == 0 ? 1f : -1f);
+        push += side * (separationRadiusX - adx);
+    }
+
+    private void DampForBlock(float blockSpeedMs)
+    {
+        float cap = Mathf.Max(0f, blockSpeedMs * 0.85f);
+        if (_speedMs > cap) _speedMs = Mathf.MoveTowards(_speedMs, cap, brakeMps2 * 2f * Time.deltaTime);
+        if (_targetSpeedMs > cap) _targetSpeedMs = cap;
     }
 }

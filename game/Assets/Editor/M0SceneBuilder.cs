@@ -144,8 +144,8 @@ public static class M0SceneBuilder
         EnsureFolder(MeshFolder);
 
         // 湿地面：低粗糙度 + 清漆，配合反射探针做出水面感。这是 M0 画面质感的第一优先级。
-        Material mRoad = GetOrCreateLit(litShadeName, "M0_RoadWet", new Color(0.050f, 0.052f, 0.058f), 0.05f, 0.93f);
-        ApplyClearCoat(mRoad, 0.70f, 0.97f);
+        Material mRoad = GetOrCreateLit(litShadeName, "M0_RoadWet", new Color(0.050f, 0.052f, 0.058f), 0.05f, 0.87f);
+        ApplyClearCoat(mRoad, 0.55f, 0.90f);
 
         Material mSidewalk = GetOrCreateLit(litShadeName, "M0_Sidewalk", new Color(0.105f, 0.108f, 0.115f), 0.02f, 0.55f);
         Material mMarkingWhite = GetOrCreateLit(litShadeName, "M0_MarkingWhite", new Color(0.820f, 0.820f, 0.790f), 0.00f, 0.62f);
@@ -188,6 +188,8 @@ public static class M0SceneBuilder
         BuildLamps(staticRoot, mPole, mLampHead, log);
         // 高细节城市世界（2026-12-17）：程序化建筑立面/底商店招/街道家具/路面细节/天际线，全部按材质合并。
         M0ArtWorldBuilder.BuildWorld(staticRoot, 20261217);
+        // 湿路面后期收尾：运行时压低 CinematicLook 映射后的沥青法线/光滑度，消除反射星点噪点。
+        staticRoot.gameObject.AddComponent<M0RoadPolish>();
 
         // ---- 4. 反射探针（湿地面反射的来源；M0 明确不用实时点光） ----
         BuildReflectionProbes(staticRoot, log);
@@ -318,18 +320,26 @@ public static class M0SceneBuilder
         CombineGroup("M0_Sidewalk", gWalk, root, mSidewalk, false, log);
     }
 
-    /// <summary>按路口把一条长条切成两段。sizeZ 留 0 表示由本方法按段长填。</summary>
+    /// <summary>
+    /// 按路口把一条长条切成两段（2026-12-17 修：原来把缺口放在 z=0 两端，
+    /// 导致非机动车道/人行道/路缘在路口 z=94..106 没有断开，反而在起点和终点各缺 12m）。
+    /// sizeZ 留 0 表示由本方法按段长填。
+    /// </summary>
     private static void AddSegments(Transform parent, string name, Vector3 centerBase, Vector3 size, Material mat, float halfGap)
     {
-        float segLen = RoadLengthM * 0.5f - halfGap;
-        float zA = segLen * 0.5f;
-        float zB = RoadLengthM - segLen * 0.5f;
+        float gapStart = IntersectionZ - halfGap;
+        float gapEnd = IntersectionZ + halfGap;
+        float lenA = gapStart;
+        float lenB = RoadLengthM - gapEnd;
+        float zA = lenA * 0.5f;
+        float zB = gapEnd + lenB * 0.5f;
 
-        Vector3 s = size;
-        if (s.z <= 0f) s.z = segLen;
+        Vector3 sA = size;
+        Vector3 sB = size;
+        if (sA.z <= 0f) { sA.z = lenA; sB.z = lenB; }
 
-        CreateBox(parent, name + "_A", new Vector3(centerBase.x, centerBase.y, zA), s, mat, false);
-        CreateBox(parent, name + "_B", new Vector3(centerBase.x, centerBase.y, zB), s, mat, false);
+        CreateBox(parent, name + "_A", new Vector3(centerBase.x, centerBase.y, zA), sA, mat, false);
+        CreateBox(parent, name + "_B", new Vector3(centerBase.x, centerBase.y, zB), sB, mat, false);
     }
 
     // ======================================================================
@@ -362,9 +372,10 @@ public static class M0SceneBuilder
             CreateBox(gWhite, "BikeLaneEdge_" + side + "_B", new Vector3(x, y, RoadLengthM - segLen * 0.5f), new Vector3(0.08f, 0.008f, segLen), mWhite, false);
         }
 
-        // 路口停止线：两段各一条，给 AI 与主角一个"停这里"的视觉锚点。
-        CreateBox(gWhite, "StopLine_A", new Vector3(0f, y, half + 0.35f), new Vector3(MotorLaneWidthM, 0.008f, 0.45f), mWhite, false);
-        CreateBox(gWhite, "StopLine_B", new Vector3(0f, y, RoadLengthM - half - 0.35f), new Vector3(MotorLaneWidthM, 0.008f, 0.45f), mWhite, false);
+        // 路口停止线：紧贴路口南北两侧各一条（2026-12-17 修：原来以 z=0 为基准，落到起点/终点附近，
+        // 在出生点前方出现一条横贯车道的白条，而真正的路口反而没有停止线）。
+        CreateBox(gWhite, "StopLine_A", new Vector3(0f, y, IntersectionZ - half - 0.35f), new Vector3(MotorLaneWidthM, 0.008f, 0.45f), mWhite, false);
+        CreateBox(gWhite, "StopLine_B", new Vector3(0f, y, IntersectionZ + half + 0.35f), new Vector3(MotorLaneWidthM, 0.008f, 0.45f), mWhite, false);
 
         CombineGroup("M0_MarkingWhite", gWhite, root, mWhite, false, log);
         CombineGroup("M0_MarkingYellow", gYellow, root, mYellow, false, log);

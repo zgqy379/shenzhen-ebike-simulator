@@ -151,7 +151,10 @@ namespace SZDQ.Config
         {
             float length = spec.LengthM;
             float half = spec.IntersectionWidthM * 0.5f;
-            float segLen = length * 0.5f - half;
+            // 2026-12-17 修：两段长度以路口中心 IntersectionZ 为缺口中心（原来把缺口放在 z=0 两端，
+            // 路口处反而不断开，与护栏/Lamps 的 IntersectionZ 口径不一致）。
+            float segA = spec.IntersectionZ - half;
+            float segB = length - spec.IntersectionZ - half;
 
             // 机动车道：整段铺过路口。
             Add(plan, GroupRoad, "MotorLane", RouteShape.Box,
@@ -165,27 +168,27 @@ namespace SZDQ.Config
 
             // 非机动车道被路口断开，分两段。
             AddSegmented(plan, GroupRoad, "NonMotorLane", spec.NonMotorLaneCenterX, spec.NonMotorLaneY,
-                spec.NonMotorLaneWidthM, spec.RoadThicknessM, segLen, length);
+                spec.NonMotorLaneWidthM, spec.RoadThicknessM, segA, segB, length);
 
             // 两侧人行道。
             AddSegmented(plan, GroupSidewalk, "SidewalkRight", spec.SidewalkCenterX, spec.SidewalkY,
-                spec.SidewalkWidthM, spec.SidewalkThicknessM, segLen, length);
+                spec.SidewalkWidthM, spec.SidewalkThicknessM, segA, segB, length);
             AddSegmented(plan, GroupSidewalk, "SidewalkLeft", -spec.SidewalkCenterX, spec.SidewalkY,
-                spec.SidewalkWidthM, spec.SidewalkThicknessM, segLen, length);
+                spec.SidewalkWidthM, spec.SidewalkThicknessM, segA, segB, length);
 
             // 路缘石：机动车道与非机动车道之间。
             AddSegmented(plan, GroupSidewalk, "Curb", spec.CurbX, spec.CurbY,
-                spec.CurbThicknessM, spec.CurbHeightM, segLen, length);
+                spec.CurbThicknessM, spec.CurbHeightM, segA, segB, length);
             AddSegmented(plan, GroupSidewalk, "CurbLeft", -spec.CurbX, spec.CurbY,
-                spec.CurbThicknessM, spec.CurbHeightM, segLen, length);
+                spec.CurbThicknessM, spec.CurbHeightM, segA, segB, length);
         }
 
-        /// <summary>按路口把一条长条切成两段（与 M0 的 AddSegments 同算法）。</summary>
+        /// <summary>按路口把一条长条切成两段：A 从 0 到 segA，B 从 length-segB 到 length（缺口在路口）。</summary>
         private static void AddSegmented(RoutePlan plan, string group, string name, float x, float y,
-            float sizeX, float sizeY, float segLen, float length)
+            float sizeX, float sizeY, float segA, float segB, float length)
         {
-            Add(plan, group, name + "_A", RouteShape.Box, x, y, segLen * 0.5f, sizeX, sizeY, segLen);
-            Add(plan, group, name + "_B", RouteShape.Box, x, y, length - segLen * 0.5f, sizeX, sizeY, segLen);
+            Add(plan, group, name + "_A", RouteShape.Box, x, y, segA * 0.5f, sizeX, sizeY, segA);
+            Add(plan, group, name + "_B", RouteShape.Box, x, y, length - segB * 0.5f, sizeX, sizeY, segB);
         }
 
         // ------------------------------------------------------------------
@@ -196,7 +199,8 @@ namespace SZDQ.Config
         {
             float length = spec.LengthM;
             float half = spec.IntersectionWidthM * 0.5f;
-            float segLen = length * 0.5f - half;
+            float segA = spec.IntersectionZ - half;
+            float segB = length - spec.IntersectionZ - half;
             float y = spec.MarkingY;
             float thickness = spec.MarkingThicknessM;
 
@@ -205,9 +209,9 @@ namespace SZDQ.Config
             {
                 float x = side == 0 ? -spec.CenterLineOffsetX : spec.CenterLineOffsetX;
                 Add(plan, GroupMarkingYellow, "CenterYellow_" + side + "_A", RouteShape.Box,
-                    x, y, segLen * 0.5f, spec.CenterLineWidthM, thickness, segLen);
+                    x, y, segA * 0.5f, spec.CenterLineWidthM, thickness, segA);
                 Add(plan, GroupMarkingYellow, "CenterYellow_" + side + "_B", RouteShape.Box,
-                    x, y, length - segLen * 0.5f, spec.CenterLineWidthM, thickness, segLen);
+                    x, y, length - segB * 0.5f, spec.CenterLineWidthM, thickness, segB);
             }
 
             // 非机动车道两条边线（白）。
@@ -216,16 +220,16 @@ namespace SZDQ.Config
             {
                 float x = spec.NonMotorLaneCenterX + (side == 0 ? -laneHalf : laneHalf);
                 Add(plan, GroupMarkingWhite, "BikeLaneEdge_" + side + "_A", RouteShape.Box,
-                    x, y, segLen * 0.5f, spec.BikeEdgeWidthM, thickness, segLen);
+                    x, y, segA * 0.5f, spec.BikeEdgeWidthM, thickness, segA);
                 Add(plan, GroupMarkingWhite, "BikeLaneEdge_" + side + "_B", RouteShape.Box,
-                    x, y, length - segLen * 0.5f, spec.BikeEdgeWidthM, thickness, segLen);
+                    x, y, length - segB * 0.5f, spec.BikeEdgeWidthM, thickness, segB);
             }
 
-            // 路口停止线：两段各一条。
+            // 路口停止线：紧贴路口南北两侧各一条（2026-12-17 修：原来以 z=0 为基准，落到起点/终点附近）。
             Add(plan, GroupMarkingWhite, "StopLine_A", RouteShape.Box,
-                0f, y, half + spec.StopLineOffsetM, spec.MotorLaneWidthM, thickness, spec.StopLineDepthM);
+                0f, y, spec.IntersectionZ - half - spec.StopLineOffsetM, spec.MotorLaneWidthM, thickness, spec.StopLineDepthM);
             Add(plan, GroupMarkingWhite, "StopLine_B", RouteShape.Box,
-                0f, y, length - half - spec.StopLineOffsetM, spec.MotorLaneWidthM, thickness, spec.StopLineDepthM);
+                0f, y, spec.IntersectionZ + half + spec.StopLineOffsetM, spec.MotorLaneWidthM, thickness, spec.StopLineDepthM);
         }
 
         // ------------------------------------------------------------------

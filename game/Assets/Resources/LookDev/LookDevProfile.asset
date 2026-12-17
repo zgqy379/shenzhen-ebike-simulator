@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ba21be78ec49208a71cbb858de7228, type: 3}
+  m_Name: LookDevProfile
+  m_EditorClassIdentifier: 
+  skyboxMaterial: {fileID: 2100000, guid: ba92e4fcd949bbb43b8d48e3bcd49533, type: 2}
+  ambientIntensity: 1
+  reflectionIntensity: 1
+  fogColor: {r: 0.26, g: 0.2, b: 0.24, a: 1}
+  fogDensity: 0.012
+  sunEuler: {x: 8, y: -28, z: 0}
+  sunColor: {r: 1, g: 0.58, b: 0.34, a: 1}
+  sunIntensity: 1.55
+  fillColor: {r: 0.48, g: 0.6, b: 0.92, a: 1}
+  fillIntensity: 0.28
+  volumeProfile: {fileID: 11400000, guid: d8a36e59114687643ad956e6d042619d, type: 2}
+  roadMaterial: {fileID: 2100000, guid: deb07ba4ec4bdfb41bf759c70b764b15, type: 2}
+  sidewalkMaterial: {fileID: 2100000, guid: a94df739009daf7468ffcdf4c9c4465f, type: 2}
+  buildingAMaterial: {fileID: 2100000, guid: 6bc6c66868652984cbfe54fb72bb2655, type: 2}
+  buildingBMaterial: {fileID: 2100000, guid: 72bbf17da17b7fc41adae317d14c195e, type: 2}
+  buildingCMaterial: {fileID: 2100000, guid: 49b6454f584849a44bb9e600cdcb5ce0, type: 2}
+  windowEmissionMap: {fileID: 2800000, guid: 8e3d0b19ce358c143a633cfb224122ec, type: 3}
+  windowEmissionColor: {r: 1.9, g: 1.5, b: 1.15, a: 1}
+  tailLightMaterial: {fileID: 2100000, guid: 73dd97dd994e2b24692f5efa59f6bfca, type: 2}

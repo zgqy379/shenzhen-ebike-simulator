@@ -61,7 +61,12 @@ public class M0ScooterAnimator : MonoBehaviour
         if (wheelRear == null) wheelRear = FindDeep(transform, "Bone_Wheel_R");
         if (riderBone == null) riderBone = FindDeep(transform, "Bone_Rider");
         if (headBone == null) headBone = FindDeep(transform, "Bone_Head");
-        _phase = (GetInstanceID() & 1023) * 0.137f;
+        // 2026-12-17：原来用 GetInstanceID() 做相位，每次重建场景/编辑器会话实例 ID 都会变，
+        // 同一场景两次探针的头部相位、颠簸相位不一致（验收不稳定）。改为按根节点名做稳定哈希。
+        string phaseName = transform.parent != null ? transform.parent.name : transform.name;
+        int stableHash = 17;
+        for (int ci = 0; ci < phaseName.Length; ci++) stableHash = unchecked(stableHash * 31 + phaseName[ci]);
+        _phase = (Mathf.Abs(stableHash) & 1023) * 0.137f;
         if (bodyBone != null)
         {
             _bodyBasePos = bodyBone.localPosition;

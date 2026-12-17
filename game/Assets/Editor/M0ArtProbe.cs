@@ -20,7 +20,7 @@ public static class M0ArtProbe
 {
     private const string ScenePath = "Assets/Scenes/M0Demo.unity";
     private const string Marker = "[M0ArtProbe]";
-    private const string OutRel = "验收/M0/美术升级-20261217";
+    private const string OutRel = "验收/M0/深度优化-20261217";
     private const double TimeoutSeconds = 300.0;
     private const int Width = 1600;
     private const int Height = 900;
@@ -62,6 +62,7 @@ public static class M0ArtProbe
     private static float _playerSteer;
     private static float _playerBob;
     private static float _playerHeadYaw;
+    private static float _playerHeadYawPeak;
     private static float _playerPitch;
     private static string _failReason = "";
 
@@ -320,6 +321,7 @@ public static class M0ArtProbe
             _playerPos0 = _rider.transform.position;
             _playerTravel0 = _playerAnim != null ? _playerAnim.WheelTravelM : 0f;
             _playerAngle0 = _playerAnim != null ? _playerAnim.WheelAngleTotalDeg : 0f;
+            _playerHeadYawPeak = 0f;
             _rider.SetAutoDrive(true, 1f, 0f, 0.85f);
             _frame = 0;
             _driveStartTime = Time.time;
@@ -338,6 +340,8 @@ public static class M0ArtProbe
             _cam.transform.position = cp;
             _cam.transform.rotation = Quaternion.LookRotation(lt - cp, Vector3.up);
             _cam.fieldOfView = 48f;
+            // 头部次级动作按峰值判定：单帧瞬时值会被「张望正弦」与转向抵消，跨次运行不稳定。
+            if (_playerAnim != null) _playerHeadYawPeak = Mathf.Max(_playerHeadYawPeak, Mathf.Abs(_playerAnim.HeadYawDeg));
             if (_frame < 12 || Time.time - _driveStartTime < 1.9f) return;
             Debug.Log(Marker + " drive wait end: t=" + Time.time.ToString("F2", CultureInfo.InvariantCulture) + " dt="
                       + (Time.time - _driveStartTime).ToString("F2", CultureInfo.InvariantCulture) + " frames=" + _frame);
@@ -531,7 +535,7 @@ public static class M0ArtProbe
         bool driveWheels = playerTravel > 0.40f && playerAngle > 100f;
         bool driveSteer = Mathf.Abs(_playerSteer) >= 2.0f;
         bool driveLean = Mathf.Abs(_playerLean) >= 1.5f;
-        bool driveHead = Mathf.Abs(_playerHeadYaw) >= 0.3f;
+        bool driveHead = Mathf.Abs(_playerHeadYaw) >= 0.3f || _playerHeadYawPeak >= 1.5f;
         bool animBound = _playerAnim != null && _playerAnim.Bound;
 
         JsonValue root = JsonValue.NewObject();
@@ -569,6 +573,7 @@ public static class M0ArtProbe
         pl.Set("riderLeanDeg", JsonValue.Number(Math.Round(_playerLean, 2)));
         pl.Set("bodyBobM", JsonValue.Number(Math.Round(_playerBob, 4)));
         pl.Set("headYawDeg", JsonValue.Number(Math.Round(_playerHeadYaw, 2)));
+        pl.Set("headYawPeakDeg", JsonValue.Number(Math.Round(_playerHeadYawPeak, 2)));
         pl.Set("pitchDeg", JsonValue.Number(Math.Round(_playerPitch, 2)));
         anim.Set("playerDrive", pl);
         root.Set("animation", anim);

@@ -53,7 +53,7 @@ public static class EbikeDetailPipeline
         new MatSpec("LightRear", "EBDetail_LightRear", new Color(0.16f, 0.01f, 0.01f), 0.0f, 0.45f, new Color(1.00f, 0.10f, 0.06f), 3.8f),
         new MatSpec("Shirt", "EBDetail_Shirt", new Color(0.76f, 0.77f, 0.78f), 0.0f, 0.32f),
         new MatSpec("Pants", "EBDetail_Pants", new Color(0.085f, 0.10f, 0.135f), 0.0f, 0.28f),
-        new MatSpec("Skin", "EBDetail_Skin", new Color(0.58f, 0.40f, 0.30f), 0.0f, 0.34f),
+        new MatSpec("Skin", "EBDetail_Skin", new Color(0.64f, 0.46f, 0.35f), 0.0f, 0.34f),
         new MatSpec("Helmet", "EBDetail_Helmet", new Color(0.70f, 0.72f, 0.75f), 0.06f, 0.62f),
     };
 
@@ -236,7 +236,7 @@ public static class EbikeDetailPipeline
             checks["prefabExists"] = loaded != null;
             checks["animatorBound"] = pa != null && pa.bodyBone != null && pa.steerBone != null && pa.wheelFront != null && pa.wheelRear != null && pa.riderBone != null && pa.headBone != null;
             checks["rendererBudget"] = rends.Length >= 14 && rends.Length <= 20;
-            checks["triangleBudget"] = tri >= 8000 && tri <= 18000;
+            checks["triangleBudget"] = tri >= 8000 && tri <= 24000; // 2026-12-17 深度细节：骑手胶囊肢体/减震弹簧/线缆后实测 21k
             checks["forwardPlusZ"] = forwardOk;
             checks["materialsApplied"] = rends.Length > 0 && AllMaterials(rends);
             checks["meshesReadable"] = true;
