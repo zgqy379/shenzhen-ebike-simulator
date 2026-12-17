@@ -208,15 +208,94 @@ async function main() {
     await page.evaluate(() => { window.__play.setWeather('night-rain'); window.__play.teleport(-50, -7.0); window.__play.setHeading(0); });
     await sleep(400);
 
-    // 音频 + 基础配乐
+    // 音频：五层总线 + 自适应分层配乐 + 路段环境 + 连续电机合成 + 事件音效库
     await page.keyboard.press('f');
     await sleep(300);
     const audioSt = await page.evaluate(() => window.__play.audioState());
     const step0 = audioSt.musicStep;
     await sleep(1000);
     const audioSt2 = await page.evaluate(() => window.__play.audioState());
-    rec.metrics.audio = { ready: audioSt2.ready, context: audioSt2.contextState, musicOn: audioSt2.musicOn, musicStep0: step0, musicStep1: audioSt2.musicStep };
-    check('audio: Web Audio 启动且程序化配乐在推进', (audioSt2.ready || audioSt2.contextState !== 'none') && audioSt2.musicOn === true && audioSt2.musicStep > step0, rec.metrics.audio);
+    rec.metrics.audio = {
+      ready: audioSt2.ready, context: audioSt2.contextState, musicOn: audioSt2.musicOn,
+      musicStep0: step0, musicStep1: audioSt2.musicStep, buffers: audioSt2.bufferCount,
+      fallbackMusic: audioSt2.fallbackMusic
+    };
+    check('audio: Web Audio 启动且分层配乐在推进（90 BPM / 12 小节）', (audioSt2.ready || audioSt2.contextState !== 'none') && audioSt2.musicOn === true && audioSt2.musicStep > step0, rec.metrics.audio);
+
+    // 等 48 项 Ogg Opus 资产全部解码（异步不阻塞开始；失败 0）
+    let aAssets = null;
+    try {
+      await page.waitForFunction(() => {
+        const a = window.__play.audioState();
+        return a.assetsTotal > 0 && a.assetsLoaded >= a.assetsTotal;
+      }, null, { timeout: WAIT_TIMEOUT });
+      aAssets = await page.evaluate(() => window.__play.audioState());
+    } catch (e) {
+      aAssets = await page.evaluate(() => window.__play.audioState());
+    }
+    rec.metrics.audio.assets = {
+      total: aAssets.assetsTotal, loaded: aAssets.assetsLoaded, failed: aAssets.assetsFailed,
+      ready: aAssets.assetsReady, buffers: aAssets.bufferCount, layerSources: aAssets.layerSources,
+      fallbackMusic: aAssets.fallbackMusic
+    };
+    check('audio: 48 项 Ogg Opus 资产全部解码（M1五层 + Web 分轨/环境/UI）',
+      aAssets.assetsTotal >= 48 && aAssets.assetsLoaded === aAssets.assetsTotal && aAssets.assetsFailed === 0 &&
+      aAssets.assetsReady === true && aAssets.bufferCount === aAssets.assetsTotal && aAssets.layerSources.length === 4 && aAssets.fallbackMusic === false,
+      rec.metrics.audio.assets);
+
+    // 分层配乐 / 环境层：随 S1→S3→S4→S5 与天气切换
+    async function audioAtZ(z) {
+      await page.evaluate((zz) => window.__play.teleport(zz, -7.0), z);
+      await sleep(450);
+      return await page.evaluate(() => {
+        const a = window.__play.audioState();
+        return { section: a.section, layers: a.layers, amb: a.amb };
+      });
+    }
+    const l1 = await audioAtZ(-50);
+    const l3 = await audioAtZ(-300);
+    const l4 = await audioAtZ(-600);
+    const l5 = await audioAtZ(-700);
+    rec.metrics.audio.layers = { S1: l1.layers, S3: l3.layers, S4: l4.layers, S5: l5.layers };
+    rec.metrics.audio.amb = { S1: l1.amb, S4: l4.amb, S5: l5.amb };
+    check('audio: 动态分层配乐随路段切换（S1 园区→S3 三分离→S4 步行街→S5 深巷）',
+      l1.section === 'S1' && l3.section === 'S3' && l4.section === 'S4' && l5.section === 'S5' &&
+      l4.layers.rhythm > l1.layers.rhythm + 0.25 && l4.layers.rhythm > l3.layers.rhythm + 0.08 &&
+      l5.layers.release > l3.layers.release + 0.35 && l5.layers.release > l5.layers.main,
+      rec.metrics.audio.layers);
+    check('audio: 五段环境层 + 暴雨层随场景/天气响应',
+      l1.amb.rainAmount > 0.8 && l1.amb.weights.bedCity > 0.3 && l1.amb.weights.ambOffice > 0.5 && l1.amb.weights.ambHeavyRain > 0.5 &&
+      l4.amb.weights.ambMarket > 0.8 && l5.amb.weights.ambVillage > 0.8,
+      { S1: l1.amb.weights, S4: l4.amb.weights, S5: l5.amb.weights });
+
+    // 连续电机合成：10 km/h → 20 km/h 频率线性翻倍，6 阶啸叫 = 6·f_e
+    await page.evaluate(() => { window.__play.teleport(-300, -7.0); window.__play.setSpeed(0); });
+    await sleep(300);
+    const m0 = (await page.evaluate(() => window.__play.audioState())).motor;
+    await page.evaluate(() => window.__play.setSpeed(10));
+    await sleep(350);
+    const m1 = (await page.evaluate(() => window.__play.audioState())).motor;
+    await page.evaluate(() => window.__play.setSpeed(20));
+    await sleep(350);
+    const m2 = (await page.evaluate(() => window.__play.audioState())).motor;
+    const hzRatio = m2.hz / Math.max(0.001, m1.hz);
+    rec.metrics.audio.motor = { m0, m1, m2, hzRatio: +hzRatio.toFixed(3) };
+    check('audio: 电机连续合成频率随车速线性变化（f_e=5.0841Hz/km/h，6 阶啸叫）',
+      m1.hz > 45 && m1.hz < 58 && m2.hz > 95 && m2.hz < 108 && Math.abs(hzRatio - 2) < 0.12 &&
+      Math.abs(m2.whineHz - m2.hz * 6) < 0.6 && m2.active === true && m2.gain > 0.02 &&
+      m2.mode === 'synth+sample' && m2.windGain > m1.windGain && m0.active === false,
+      rec.metrics.audio.motor);
+
+    // 载具喇叭触发记录
+    await page.evaluate(() => { window.__play.teleport(-50, -7.0); window.__play.setSpeed(0); });
+    await sleep(250);
+    const beforeSfx = await page.evaluate(() => window.__play.audioState());
+    await page.keyboard.press('f');
+    await sleep(260);
+    const afterHorn = await page.evaluate(() => window.__play.audioState());
+    check('audio: 新国标喇叭采样触发（vehHorn，替换旧 392/494Hz 方波）',
+      afterHorn.lastSfx === 'vehHorn' && afterHorn.sfxCount > beforeSfx.sfxCount,
+      { hornSfx: afterHorn.lastSfx, sfxCount: [beforeSfx.sfxCount, afterHorn.sfxCount], recent: (afterHorn.recentSfx || []).slice(-4).map(x => x.name) });
 
     // 店铺互动
     await page.evaluate(() => { window.__play.teleport(-22, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); });
@@ -230,6 +309,10 @@ async function main() {
     check('shop: 减速靠近店铺出现购买提示，按 E 消费并加心态', hudShop.shopPromptVisible === true && hudShop.shopPromptText.includes('糖水') && st.wallet === stShop0.wallet - 5 && st.status === Math.min(100, stShop0.status + 6) && st.shopsVisited.includes('sugar') && st.purchased === 1, { prompt: hudShop.shopPromptText, walletBefore: stShop0.wallet, walletAfter: st.wallet, statusBefore: stShop0.status, statusAfter: st.status });
     await sleep(350);
     check('shop: 同一家店不可重复购买', (await page.evaluate(() => window.__play.getState())).purchased === 1);
+    const sfxAfterShop = await page.evaluate(() => window.__play.audioState());
+    check('audio: 店铺消费成功触发支付音效（evPayment）',
+      (sfxAfterShop.recentSfx || []).some(x => x.name === 'evPayment'),
+      { recent: (sfxAfterShop.recentSfx || []).slice(-5).map(x => x.name) });
 
     // 事件：选择型 T03（自动切电影·迎面镜头）
     await page.evaluate(() => { window.__play.teleport(-48, -7.0); window.__play.setHeading(0); window.__play.setSpeed(0); });
@@ -248,6 +331,10 @@ async function main() {
     st = await page.evaluate(() => window.__play.getState());
     ev = await page.evaluate(() => window.__play.getEvent());
     check('event: 数字键 3 选择后事件解决并扣状态', !ev && st.eventsResolved === stBefore.eventsResolved + 1 && st.status === stBefore.status - 15, { eventsResolvedBefore: stBefore.eventsResolved, eventsResolvedAfter: st.eventsResolved, statusBefore: stBefore.status, statusAfter: st.status });
+    const sfxT03 = await page.evaluate(() => { const a = window.__play.audioState(); return { lastCueId: a.lastCueId, recent: (a.recentSfx || []).map(x => x.name), lastOutcome: a.lastOutcome, sfxCount: a.sfxCount }; });
+    check('audio: 事件 cue 音效库触发（T03 → evT03Headon）',
+      sfxT03.lastCueId === 'T03' && sfxT03.recent.includes('evT03Headon') && sfxT03.sfxCount > 0,
+      { lastCueId: sfxT03.lastCueId, lastOutcome: sfxT03.lastOutcome, recent: sfxT03.recent.slice(-6) });
 
     // 事件：自动型 W01 暴雨切换天气
     await page.evaluate(() => window.__play.setWeather('day-clear'));

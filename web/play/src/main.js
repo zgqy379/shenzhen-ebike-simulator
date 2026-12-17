@@ -411,9 +411,11 @@ async function main() {
   // ---------- 拍照模式 ----------
   function setPhotoMode(on) {
     if (state.phase !== 'playing' && on) return false;
+    const wasPhoto = state.photoMode;
     state.photoMode = !!on;
     document.body.classList.toggle('photo-mode', state.photoMode);
     hud.setPhotoUI(state.photoMode, state.photo.count);
+    if (state.photoMode !== wasPhoto) { audio.setPhotoMode(state.photoMode); audio.uiClick(); }
     if (state.photoMode) {
       // 从当前相机方向初始化轨道角度
       const st = sim.state;
@@ -442,6 +444,7 @@ async function main() {
     state.photo.count++;
     hud.setPhotoUI(state.photoMode, state.photo.count);
     hud.flash('photo');
+    audio.photoShutter();
     try {
       const a = document.createElement('a');
       a.href = url; a.download = `szdq-photo-${String(state.photo.count).padStart(2, '0')}.jpg`;
@@ -472,29 +475,37 @@ async function main() {
   function handleResultFeedback(res, eventId) {
     if (!res) return;
     if (res.text) hud.toast(res.text, res.kind || 'info', 3200);
-    audio.sting(res.kind || 'info');
+    audio.outcome(res, eventId);
     if (res.visual === 'rain') hud.flash('rain');
-    else if (res.visual === 'splash') { hud.flash('splash'); audio.splash(); }
+    else if (res.visual === 'splash') hud.flash('splash');
     else if (res.visual === 'crash') { hud.flash('crash'); cam.shake = 1.0; }
     else if (res.visual === 'golden') hud.flash('golden');
-    else if (res.visual === 'drone' || res.visual === 'police') audio.drone();
   }
   sim.on('event', (ev) => {
+    audio.eventCue(ev.id);
+    audio.setActiveEvent(ev.id);
     if (ev.kind === 'auto') handleResultFeedback(ev.result, ev.id);
     else if (ev.kind === 'choice' && ev.id === 'T03' && state.phase === 'playing' && !state.photoMode && state.cameraMode === 'chase') {
       // 逆行迎面事件自动切一次电影·迎面镜头（≤3s），增加临场感
       startCinematic('cine-front');
     }
   });
-  sim.on('eventResolved', (ev) => handleResultFeedback(ev.result, ev.id));
-  sim.on('toast', (t) => hud.toast(t.text, t.kind || 'info', 3000));
+  sim.on('eventResolved', (ev) => {
+    audio.setActiveEvent(null);
+    handleResultFeedback(ev.result, ev.id);
+  });
+  sim.on('toast', (t) => {
+    hud.toast(t.text, t.kind || 'info', 3000);
+    if (t.kind === 'good' && /^在「/.test(t.text || '')) audio.payment();
+  });
   sim.on('weather', (w) => {
     state.weather = w;
     if (w === 'dusk-to-night') { lastTimeBlend = -1; applyPreset(w); } else applyPreset(w);
     hud.setWeatherUI(w);
   });
-  sim.on('crash', () => { audio.sting('bad'); cam.shake = 1.1; hud.flash('crash'); });
+  sim.on('crash', () => { audio.crash(); cam.shake = 1.1; hud.flash('crash'); });
   sim.on('section', (sec) => {
+    audio.setSection(sec.id);
     if (state.phase !== 'playing') return;
     if (sec.push) hud.toast(`${sec.id} ${sec.name} · 步行街禁行电动车，已自动下车推行`, 'warn', 3400);
     else hud.toast(`${sec.id} ${sec.name} · ${sec.hint}`, 'info', 2600);
@@ -506,7 +517,9 @@ async function main() {
     if (state.photoMode) setPhotoMode(false);
     state.cineTimer = 0;
     best = saveBest(ending, sim.state);
-    audio.update(0, 0);
+    audio.setActiveEvent(null);
+    audio.setPhase('result');
+    audio.update(0, 0, { phase: 'result', section: sim.state.section, activeEventId: null });
     const show = () => {
       if (state.phase === 'result') hud.showResult(ending, sim.state, best, { allChronicle: best.chronicle, saveCode: exportSaveCode() });
     };
@@ -517,28 +530,39 @@ async function main() {
   // ---------- HUD 事件绑定 ----------
   hud.on('weather', (w) => {
     if (!WEATHER_RULES[w]) return;
+    audio.uiClick();
     state.weather = w;
     if (w === 'dusk-to-night') lastTimeBlend = -1;
     sim.setWeather(w);
     applyPreset(w);
     hud.setWeatherUI(w);
   });
-  hud.on('start', () => startRun());
+  hud.on('start', () => { audio.uiConfirm(); startRun(); });
   hud.on('pause', () => togglePause());
   hud.on('resume', () => togglePause(false));
-  hud.on('restart', () => startRun(true));
-  hud.on('menu', () => { state.phase = 'menu'; setPhotoMode(false); hud.showStart(); });
-  hud.on('mute', () => { const m = audio.toggleMute(); hud.setMuteUI(m); });
-  hud.on('music', () => { const on = audio.toggleMusic(); hud.setMusicUI(on); });
+  hud.on('restart', () => { audio.uiConfirm(); startRun(true); });
+  hud.on('menu', () => {
+    audio.uiBack();
+    state.phase = 'menu';
+    audio.setPhase('menu');
+    audio.setActiveEvent(null);
+    setPhotoMode(false);
+    audio.update(0, 0, { phase: 'menu', activeEventId: null });
+    hud.showStart();
+  });
+  hud.on('mute', () => { const m = audio.toggleMute(); hud.setMuteUI(m); audio.uiClick(); });
+  hud.on('music', () => { const on = audio.toggleMusic(); hud.setMusicUI(on); audio.uiClick(); });
   hud.on('quality', () => {
     state.features.ao = !state.features.ao;
     gtaoPass.enabled = state.features.ao;
     hud.setQualityUI(state.features.ao);
+    audio.uiClick();
   });
-  hud.on('camera', () => cycleCamera());
-  hud.on('choose', (i) => { if (sim.activeEvent) sim.choose(i); });
-  hud.on('interact', () => { sim.interact(); });
+  hud.on('camera', () => { cycleCamera(); audio.uiClick(); });
+  hud.on('choose', (i) => { if (sim.activeEvent) { audio.uiConfirm(); sim.choose(i); } });
+  hud.on('interact', () => { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); });
   hud.on('copyCode', () => {
+    audio.uiClick();
     const code = exportSaveCode();
     try {
       if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
@@ -548,9 +572,13 @@ async function main() {
   hud.on('importCode', (code) => {
     const r = importSaveCode(code);
     if (r.ok) {
+      audio.uiConfirm();
       hud.toast(`存档已导入：见闻录 ${r.chronicle.length} 条，共 ${r.runs} 局`, 'good', 2600);
       if (hud.el.saveInput) hud.el.saveInput.value = '';
-    } else hud.toast(r.error || '存档码无效', 'bad', 2600);
+    } else {
+      audio.uiBack();
+      hud.toast(r.error || '存档码无效', 'bad', 2600);
+    }
   });
 
   let forceReflFrames = 0;
@@ -572,12 +600,17 @@ async function main() {
     if (state.photoMode) { if (force !== false) setPhotoMode(false); return; }
     if (state.phase !== 'playing' && state.phase !== 'paused') return;
     const wantPause = force === undefined ? state.phase === 'playing' : !!force;
-    if (wantPause) { state.phase = 'paused'; state.paused = true; hud.showPause(true); }
-    else { state.phase = 'playing'; state.paused = false; hud.showPause(false); lastT = performance.now(); }
+    audio.uiClick();
+    if (wantPause) { state.phase = 'paused'; state.paused = true; audio.setPaused(true); hud.showPause(true); }
+    else { state.phase = 'playing'; state.paused = false; audio.setPaused(false); hud.showPause(false); lastT = performance.now(); }
   }
 
   function startRun(restart = false) {
     audio.start().catch(() => {});
+    audio.setPaused(false);
+    audio.setPhotoMode(false);
+    audio.setActiveEvent(null);
+    audio.setPhase('playing');
     if (state.phase === 'paused') hud.showPause(false);
     if (state.photoMode) setPhotoMode(false);
     state.cineTimer = 0;
@@ -588,6 +621,7 @@ async function main() {
     if (state.weather === 'dusk-to-night') lastTimeBlend = -1;
     applyPreset(state.weather);
     sim.start();
+    audio.setSection(sim.state.section);
     state.phase = 'playing'; state.paused = false;
     lastTimeBlend = -1;
     hud.hideEvent();
@@ -603,6 +637,7 @@ async function main() {
   // ---------- 输入边沿 ----------
   function handleEdges() {
     if (input.consume('photo')) {
+      audio.uiClick();
       if (state.photoMode) setPhotoMode(false);
       else if (state.phase === 'playing' && !state.paused) setPhotoMode(true);
     }
@@ -614,16 +649,16 @@ async function main() {
       input.consume('choice');
       return;
     }
-    if (input.consume('camera')) cycleCamera();
-    if (input.consume('cinematic')) nextCinematic();
+    if (input.consume('camera')) { cycleCamera(); audio.uiClick(); }
+    if (input.consume('cinematic')) { if (nextCinematic()) audio.uiClick(); }
     if (input.consume('pause')) {
       if (state.phase === 'playing' || state.phase === 'paused') togglePause();
     }
-    if (input.consume('mute')) { const m = audio.toggleMute(); hud.setMuteUI(m); }
+    if (input.consume('mute')) { const m = audio.toggleMute(); hud.setMuteUI(m); audio.uiClick(); }
     if (input.consume('horn')) { audio.horn(); cam.shake = Math.min(cam.shake + 0.12, 0.4); }
-    if (input.consume('interact')) { if (state.phase === 'playing') sim.interact(); }
+    if (input.consume('interact')) { if (state.phase === 'playing') { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); } }
     const choice = input.consume('choice');
-    if (choice && sim.activeEvent) sim.choose(choice - 1);
+    if (choice && sim.activeEvent) { audio.uiConfirm(); sim.choose(choice - 1); }
   }
 
   // ---------- 固定步长循环 ----------
@@ -722,9 +757,18 @@ async function main() {
 
     if (state.phase === 'playing' && !state.photoMode) {
       const load = inp.throttle > 0.05 ? 1 : inp.brake > 0.05 ? 0 : 0.35;
-      audio.update(sim.state.speed * 3.6, load);
-    } else if (state.phase === 'menu' || state.phase === 'result') {
-      audio.update(0, 0);
+      audio.update(sim.state.speed * 3.6, load, {
+        throttle: inp.throttle, brake: inp.brake, steer: inp.steer,
+        section: sim.state.section, pushing: sim.state.pushing,
+        phase: 'playing', paused: false, photo: false,
+        activeEventId: sim.activeEvent ? sim.activeEvent.id : (sim.banner ? sim.banner.id : null)
+      });
+    } else if (state.phase === 'playing' && state.photoMode) {
+      audio.update(0, 0, { section: sim.state.section, pushing: sim.state.pushing, phase: 'playing', paused: false, photo: true, activeEventId: null });
+    } else if (state.phase === 'paused') {
+      audio.update(0, 0, { section: sim.state.section, pushing: sim.state.pushing, phase: 'playing', paused: true, photo: false, activeEventId: null });
+    } else {
+      audio.update(0, 0, { section: sim.state.section, phase: state.phase, activeEventId: null });
     }
     if (rawDt > 0) { fpsAcc += 1 / Math.max(rawDt, 0.0001); fpsCount++; }
     statAcc += rawDt;
@@ -738,6 +782,7 @@ async function main() {
   }
 
   // 初始化
+  audio.setPhase('menu');
   applyPreset(state.weather);
   sim.setWeather(state.weather);
   hud.setWeatherUI(state.weather);
@@ -749,6 +794,8 @@ async function main() {
     hud.hideLoader();
     hud.showPlaying();
     sim.start();
+    audio.setPhase('playing');
+    audio.setSection(sim.state.section);
     state.phase = 'playing';
     resetCamera();
   } else {

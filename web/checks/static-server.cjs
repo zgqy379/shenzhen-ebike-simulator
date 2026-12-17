@@ -10,7 +10,7 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');   // 仓库根
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.wav': 'audio/wav', '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm'
 };
