@@ -17,7 +17,16 @@ export function createAudio() {
   let rainSrc = null, rainGain = null;
   let muted = false, ready = false, error = null;
   let unlocking = null;
-  const st = { speedKmh: 0, load: 0, playing: false, muted: false, ready: false, error: null };
+  // 基础配乐：程序化 Lo-fi / 城市夜行 synth pad + bass + 拨片琶音（零外部素材，避免版权问题）
+  let musicGain = null, musicOn = true, musicTimer = null, musicStep = 0, nextMusicTime = 0;
+  const MUSIC_BEAT = 60 / 76;
+  const MUSIC_CHORDS = [
+    [220.00, 261.63, 329.63, 392.00], // Am7
+    [174.61, 220.00, 261.63, 349.23], // Fmaj7
+    [130.81, 196.00, 261.63, 329.63], // Cmaj7
+    [196.00, 246.94, 293.66, 392.00]  // G
+  ];
+  const st = { speedKmh: 0, load: 0, playing: false, muted: false, ready: false, error: null, musicOn: true, musicStep: 0 };
 
   function ensure() {
     if (ctx) return ctx;
@@ -43,8 +52,76 @@ export function createAudio() {
     rainGain = ctx.createGain(); rainGain.gain.value = 0;
     rainSrc.connect(rf).connect(rainGain).connect(master);
     rainSrc.start();
+    musicGain = ctx.createGain();
+    musicGain.gain.value = musicOn ? 0.9 : 0;
+    musicGain.connect(master);
+    nextMusicTime = ctx.currentTime + 0.25;
     return ctx;
   }
+
+  function scheduleMusic() {
+    if (!ctx || !musicGain || !musicOn) return;
+    try {
+      const now = ctx.currentTime;
+      if (nextMusicTime < now - 1) nextMusicTime = now + 0.05;
+      while (nextMusicTime < now + 0.7) {
+        const step = musicStep;
+        const beatInBar = step % 4;
+        const barIdx = Math.floor(step / 4) % MUSIC_CHORDS.length;
+        const chord = MUSIC_CHORDS[barIdx];
+        const t = nextMusicTime;
+        // 和声铺底：每小节起始一次，4 拍长音
+        if (beatInBar === 0) {
+          for (let i = 0; i < chord.length; i++) {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = i === 0 ? 'triangle' : 'sine';
+            o.frequency.value = chord[i] * (1 + (i - 1.5) * 0.0016);
+            const peak = (i === 0 ? 0.11 : 0.06);
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(peak, t + 0.5);
+            g.gain.setValueAtTime(peak, t + MUSIC_BEAT * 3.1);
+            g.gain.linearRampToValueAtTime(0, t + MUSIC_BEAT * 4.1);
+            o.connect(g).connect(musicGain);
+            o.start(t); o.stop(t + MUSIC_BEAT * 4.2);
+          }
+        }
+        // 低音：每拍根音
+        {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = chord[0] * (barIdx % 2 === 0 ? 0.5 : 0.5);
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + MUSIC_BEAT * 0.92);
+          o.connect(g).connect(musicGain); o.start(t); o.stop(t + MUSIC_BEAT);
+        }
+        // 八分音符拨片琶音（轻）
+        for (let h = 0; h < 2; h++) {
+          const note = chord[(step * 2 + h + barIdx) % chord.length] * 2;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = note;
+          const tt = t + h * MUSIC_BEAT * 0.5;
+          g.gain.setValueAtTime(0, tt);
+          g.gain.linearRampToValueAtTime(0.035, tt + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0005, tt + 0.3);
+          o.connect(g).connect(musicGain); o.start(tt); o.stop(tt + 0.32);
+        }
+        musicStep++; st.musicStep = musicStep;
+        nextMusicTime += MUSIC_BEAT;
+      }
+    } catch (e) { /* 配乐失败不影响主流程 */ }
+  }
+  function startMusicEngine() {
+    if (musicTimer || !ctx) return;
+    musicTimer = setInterval(scheduleMusic, 240);
+    scheduleMusic();
+  }
+  function setMusic(on) {
+    musicOn = !!on; st.musicOn = musicOn;
+    if (ctx && musicGain) musicGain.gain.setTargetAtTime(musicOn ? 0.9 : 0, ctx.currentTime, 0.15);
+    if (musicOn) { nextMusicTime = ctx ? ctx.currentTime + 0.1 : 0; scheduleMusic(); }
+    return musicOn;
+  }
+  function toggleMusic() { return setMusic(!musicOn); }
 
   async function loadBuffer() {
     if (motorBuffer) return motorBuffer;
@@ -76,6 +153,7 @@ export function createAudio() {
           };
         }
         st.ready = ready = true; st.error = null; error = null;
+        startMusicEngine();
       } catch (e) {
         error = String(e && e.message ? e.message : e); st.error = error;
         throw e;
@@ -171,7 +249,7 @@ export function createAudio() {
   }
 
   return {
-    start, resume, update, setRain, setMuted, toggleMute, horn, sting, drone, splash,
+    start, resume, update, setRain, setMuted, toggleMute, horn, sting, drone, splash, setMusic, toggleMusic,
     state: () => ({ ...st, contextState: ctx ? ctx.state : 'none' })
   };
 }

@@ -17,8 +17,12 @@ export function createHud(cfg) {
     resultKicker: $('result-kicker'), resultEnding: $('result-ending'), resultSub: $('result-sub'),
     resultStats: $('result-stats'), resultChronicle: $('result-chronicle'),
     btnMute: $('btn-mute'), btnMute2: $('btn-mute2'), btnQuality: $('btn-quality'),
-    btnCam: $('btn-cam')
+    btnCam: $('btn-cam'), btnMusic: $('btn-music'),
+    shopPrompt: $('shop-prompt'), photoUI: $('photo-ui'), photoCount: $('photo-count'),
+    saveCode: $('save-code'), saveInput: $('save-code-input'), btnCopyCode: $('btn-copy-code'),
+    btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all')
   };
+  let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
   let flashTimer = 0;
   const handlers = {};
@@ -44,16 +48,22 @@ export function createHud(cfg) {
   el.btnMute2.addEventListener('click', () => fire('mute'));
   el.btnQuality.addEventListener('click', () => fire('quality'));
   el.btnCam.addEventListener('click', () => fire('camera'));
+  el.btnMusic.addEventListener('click', () => fire('music'));
+  el.shopPrompt.addEventListener('click', () => fire('interact'));
+  el.btnCopyCode.addEventListener('click', () => fire('copyCode'));
+  el.btnImportCode.addEventListener('click', () => fire('importCode', (el.saveInput.value || '').trim()));
+  el.saveInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') fire('importCode', (el.saveInput.value || '').trim()); });
 
   return {
     el, on, fire,
+    setConfig(c) { if (c) cfgRef = c; },
     setLoaderText(t) { if (el.loaderText) el.loaderText.textContent = t; },
     hideLoader() { if (el.loader) { el.loader.classList.add('hidden'); setTimeout(() => { el.loader.style.display = 'none'; }, 700); } },
     fail(msg) { if (el.loaderText) el.loaderText.textContent = msg; if (el.loader) el.loader.classList.add('error'); },
     showStart() { el.start.classList.remove('hidden'); el.hud.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); },
     showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); },
     showPause(b) { el.pause.classList.toggle('hidden', !b); },
-    showResult(ending, st, best) {
+    showResult(ending, st, best, extra = {}) {
       el.result.classList.remove('hidden');
       el.hud.classList.add('hidden');
       el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村`;
@@ -67,14 +77,29 @@ export function createHud(cfg) {
         ['钱包', `¥ ${st.wallet}`],
         ['被罚次数', `${st.fines} 次`],
         ['化解事件', `${st.eventsResolved} 个`],
-        ['摔车', `${st.crashes} 次`]
+        ['沿路消费', `${st.purchased || 0} 次`]
       ];
       el.resultStats.innerHTML = stats.map(([k, v]) => `<div class="result-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
       const parts = [];
-      if (st.chronicle.length) parts.push(`见闻录解锁：${st.chronicle.join('、')}`);
-      if (best) parts.push(`本地最佳：${best.bestEnding || '—'} · 最快到家 ${best.bestTime || '—'}`);
+      if (st.chronicle.length) parts.push(`本局见闻：${st.chronicle.join('、')}`);
+      if (best) parts.push(`本地最佳：${best.bestEnding || '—'} · 最快到家 ${best.bestTime || '—'} · 共 ${best.runs || 0} 局`);
       el.resultChronicle.textContent = parts.join('　|　');
+      const all = extra.allChronicle || [];
+      if (el.resultChronicleAll) el.resultChronicleAll.textContent = `见闻录（跨局保存 ${all.length} 条）：${all.length ? all.join('、') : '尚未解锁'}`;
+      if (el.saveCode) el.saveCode.textContent = extra.saveCode || '—';
     },
+    setSaveCode(code) { if (el.saveCode) el.saveCode.textContent = code || '—'; },
+    setShopPrompt(spot) {
+      if (!el.shopPrompt) return;
+      if (!spot) { el.shopPrompt.classList.add('hidden'); return; }
+      el.shopPrompt.classList.remove('hidden');
+      el.shopPrompt.innerHTML = `<b>E 购买</b>${spot.name} · ${spot.item} ¥${spot.cost}（心态 +${spot.status}）`;
+    },
+    setPhotoUI(on, count = 0) {
+      if (el.photoUI) el.photoUI.classList.toggle('hidden', !on);
+      if (el.photoCount) el.photoCount.textContent = on ? `PHOTO MODE · ${count} 张` : 'PHOTO MODE';
+    },
+    setMusicUI(on) { if (el.btnMusic) el.btnMusic.textContent = on ? '配乐：开' : '配乐：关'; },
     setWeatherUI(key) {
       const label = WEATHER_LABELS[key] || key;
       if (el.weatherName) el.weatherName.textContent = label;
@@ -129,7 +154,7 @@ export function createHud(cfg) {
     renderBannerEvent(banner, beat) {
       if (!el.banner) return;
       el.banner.classList.remove('hidden');
-      const d = (cfg.events && cfg.events[banner.id]) || {};
+      const d = (cfgRef.events && cfgRef.events[banner.id]) || {};
       el.banner.dataset.cat = d.category || banner.category || 'info';
       el.evCat.textContent = d.categoryLabel || ({ traffic: '交通类', rule: '规则类', weather: '天气类', scenery: '风景类', accident: '意外类' }[d.category] || '见闻');
       el.evName.textContent = banner.id;

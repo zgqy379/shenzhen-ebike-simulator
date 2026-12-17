@@ -7,7 +7,7 @@ export function createInput({ onAnyGesture } = {}) {
   };
   const virtual = { throttle: 0, brake: 0, steer: 0, left: false, right: false, lookBack: false };
   const keyState = { throttle: false, brake: false, left: false, right: false, lookBack: false };
-  const edges = { camera: false, pause: false, mute: false, horn: false, choice: 0, photo: false };
+  const edges = { camera: false, pause: false, mute: false, horn: false, choice: 0, photo: false, interact: false, cinematic: false, capture: false };
   const touch = { throttle: false, brake: false, horn: false, steer: 0, joyActive: false };
   let gamepadSteer = 0, gamepadThrottle = 0, gamepadBrake = 0;
   let lastHornDown = false, lastPad = {};
@@ -36,6 +36,9 @@ export function createInput({ onAnyGesture } = {}) {
     else if (e.code === 'Digit1') edges.choice = 1;
     else if (e.code === 'Digit2') edges.choice = 2;
     else if (e.code === 'Digit3') edges.choice = 3;
+    else if (e.code === 'KeyE') edges.interact = true;
+    else if (e.code === 'KeyC') edges.cinematic = true;
+    else if (e.code === 'Enter') edges.capture = true;
     else if (e.code === 'Tab') { e.preventDefault(); edges.photo = true; }
   });
   window.addEventListener('keyup', (e) => {
@@ -108,8 +111,7 @@ export function createInput({ onAnyGesture } = {}) {
     gamepadBrake = lt > 0.08 ? lt : 0;
     const pressed = (i) => pad.buttons[i] && pad.buttons[i].pressed;
     const edge = (name, i) => { const now = !!pressed(i); if (now && !lastPad[name]) edges[name === 'x' ? 'horn' : name] = true; lastPad[name] = now; };
-    edge('x', 2); edge('camera', 3); edge('pause', 9); edge('mute', 8);
-    if (pressed(3)) {}
+    edge('x', 2); edge('camera', 3); edge('pause', 9); edge('mute', 8); edge('interact', 0); edge('cinematic', 1);
   }
 
   function sample() {

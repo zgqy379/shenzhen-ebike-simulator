@@ -253,13 +253,14 @@ function buildFarTowers(scene) {
   const tex = makeTowerTex();
   const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.88, metalness: 0.03, color: 0x8c949e });
   const grp = new THREE.Group();
+  const dz = STREET.zFar + 186; // showcase 默认 0；S3 长街整体平移到新街尾
   const defs = [
     // 街道尽头横向楼排（封住灭点）
     [-25, -198, 22, 26, 10], [0, -202, 26, 32, 12], [25, -198, 22, 22, 10],
     // 更远的高塔
     [-38, -232, 18, 54, 16], [-16, -238, 18, 72, 16], [4, -246, 22, 92, 18], [26, -236, 18, 62, 16], [48, -240, 20, 56, 16],
     [-64, -244, 18, 48, 16], [68, -246, 20, 52, 16], [-8, -268, 26, 104, 22], [40, -270, 24, 84, 20]
-  ];
+  ].map(([x, z, w, h, d]) => [x, z + dz, w, h, d]);
   for (const [x, z, w, h, d] of defs) {
     const geo = new THREE.BoxGeometry(w, h, d);
     const uv = geo.attributes.uv;
@@ -283,11 +284,13 @@ function buildFarTowers(scene) {
 // ---------------------------------------------------------------------------
 function buildRoad(scene, pbr) {
   const roadW = STREET.roadR - STREET.roadL; // 16.7
+  const K = STREET.length / 228;             // showcase 1；S3 长街按长度放大贴图重复
+  const EXT = STREET.length > 300;
   const roadGeo = new THREE.PlaneGeometry(roadW, STREET.length);
   const reflector = new Reflector(roadGeo, {
     clipBias: 0.003,
-    textureWidth: 1024,
-    textureHeight: 512,
+    textureWidth: EXT ? 2048 : 1024,
+    textureHeight: EXT ? 1024 : 512,
     color: 0xffffff,
     multisample: 4,
     shader: ROAD_SHADER
@@ -297,10 +300,10 @@ function buildRoad(scene, pbr) {
   reflector.renderOrder = 1;
   scene.add(reflector);
   const U = reflector.material.uniforms;
-  U.tAsphalt.value = cloneRepeat(pbr.asphalt.map, 3.4, 40);
-  U.tNormal.value = cloneRepeat(pbr.asphalt.normal, 3.4, 40);
-  U.tRough.value = cloneRepeat(pbr.asphalt.rough, 3.4, 40);
-  U.tAO.value = cloneRepeat(pbr.asphalt.ao, 3.4, 40);
+  U.tAsphalt.value = cloneRepeat(pbr.asphalt.map, 3.4, 40 * K);
+  U.tNormal.value = cloneRepeat(pbr.asphalt.normal, 3.4, 40 * K);
+  U.tRough.value = cloneRepeat(pbr.asphalt.rough, 3.4, 40 * K);
+  U.tAO.value = cloneRepeat(pbr.asphalt.ao, 3.4, 40 * K);
   U.uFogColor = { value: new THREE.Vector3(0, 0, 0) };
   U.uAmbient = { value: new THREE.Vector3(0, 0, 0) };
   U.uAsphaltTint = { value: new THREE.Vector3(0.5, 0.5, 0.5) };
@@ -331,7 +334,7 @@ function buildRoad(scene, pbr) {
   // 中心双黄线
   for (const x of [-0.46, -0.16]) {
     const g = new THREE.PlaneGeometry(0.12, STREET.length + 2);
-    const t = cloneRepeat(solidTex, 1, 44);
+    const t = cloneRepeat(solidTex, 1, 44 * K);
     const m = addMark(g, dualYellowMat.clone(), 0.019);
     m.material.map = t; m.position.x = x; m.position.z = STREET.centerZ;
   }
@@ -339,42 +342,48 @@ function buildRoad(scene, pbr) {
   for (const x of [-2.5, 4.6]) {
     const g = new THREE.PlaneGeometry(0.14, STREET.length + 2);
     const m = addMark(g, dashMat.clone(), 0.019);
-    m.material.map = cloneRepeat(dashTex, 1, 33); m.position.x = x; m.position.z = STREET.centerZ;
+    m.material.map = cloneRepeat(dashTex, 1, 33 * K); m.position.x = x; m.position.z = STREET.centerZ;
   }
   // 电鸡道边界线 / 右侧边线
   for (const [x, w] of [[-5.92, 0.12], [7.98, 0.1]]) {
     const g = new THREE.PlaneGeometry(w, STREET.length + 2);
     const m = addMark(g, solidWhiteMat.clone(), 0.019);
-    m.material.map = cloneRepeat(solidTex, 1, 40); m.position.x = x; m.position.z = STREET.centerZ;
+    m.material.map = cloneRepeat(solidTex, 1, 40 * K); m.position.x = x; m.position.z = STREET.centerZ;
   }
   // 电鸡道图标
-  for (const z of [-16, -46, -76, -106, -136, -160]) {
+  const iconZs = [];
+  for (let z = -16; z > STREET.zFar + 6; z -= 30) iconZs.push(z);
+  for (const z of iconZs) {
     const g = new THREE.PlaneGeometry(1.05, 2.2);
     const m = addMark(g, iconMat, 0.021);
     m.position.x = -7.28; m.position.z = z;
   }
   // 斑马线 + 停止线（远端）
   {
+    const crossZ = EXT ? STREET.zFar + 18 : -168;
     const g = new THREE.PlaneGeometry(16.1, 3.7);
     const m = addMark(g, crossMat, 0.022);
-    m.position.x = -0.25; m.position.z = -168;
+    m.position.x = -0.25; m.position.z = crossZ;
     const sl = addMark(new THREE.PlaneGeometry(7.0, 0.34), solidWhiteMat, 0.022);
-    sl.position.x = -2.4; sl.position.z = -165.6; sl.rotation.z = 0; sl.material = solidWhiteMat.clone(); sl.material.map = cloneRepeat(solidTex, 1, 1);
+    sl.position.x = -2.4; sl.position.z = crossZ + 2.4; sl.rotation.z = 0; sl.material = solidWhiteMat.clone(); sl.material.map = cloneRepeat(solidTex, 1, 1);
   }
   // 井盖
   const manMat = new THREE.MeshStandardMaterial({ map: makeManholeTex(), roughness: 0.52, metalness: 0.55, color: 0xbfc4c8 });
-  for (const [x, z] of [[-4.0, -22], [3.2, -51], [-1.5, -95], [5.1, -128], [-4.9, -82]]) {
+  const manholeDefs = EXT
+    ? Array.from({ length: Math.ceil(STREET.length / 48) }, (_, i) => [((i * 3) % 5 - 2) * 1.9, STREET.zNear - 34 - i * 48])
+    : [[-4.0, -22], [3.2, -51], [-1.5, -95], [5.1, -128], [-4.9, -82]];
+  for (const [x, z] of manholeDefs) {
     const g = new THREE.CircleGeometry(0.42, 24); g.rotateX(-PI / 2);
     const m = new THREE.Mesh(g, manMat); m.position.set(x, 0.021, z); m.renderOrder = 2; markGroup.add(m);
   }
   scene.add(markGroup);
 
   // 人行道
-  const swMatL = new THREE.MeshStandardMaterial({ map: cloneRepeat(pbr.tiles.map, 4.2, 202), normalMap: cloneRepeat(pbr.tiles.normal, 4.2, 202), roughnessMap: cloneRepeat(pbr.tiles.rough, 4.2, 202), roughness: 0.9, metalness: 0.0, color: 0x9b9890, envMapIntensity: 0.6 });
+  const swMatL = new THREE.MeshStandardMaterial({ map: cloneRepeat(pbr.tiles.map, 4.2, 202 * K), normalMap: cloneRepeat(pbr.tiles.normal, 4.2, 202 * K), roughnessMap: cloneRepeat(pbr.tiles.rough, 4.2, 202 * K), roughness: 0.9, metalness: 0.0, color: 0x9b9890, envMapIntensity: 0.6 });
   const swMatR = swMatL.clone();
-  swMatR.map = cloneRepeat(pbr.tiles.map, 4.4, 202);
-  swMatR.normalMap = cloneRepeat(pbr.tiles.normal, 4.4, 202);
-  swMatR.roughnessMap = cloneRepeat(pbr.tiles.rough, 4.4, 202);
+  swMatR.map = cloneRepeat(pbr.tiles.map, 4.4, 202 * K);
+  swMatR.normalMap = cloneRepeat(pbr.tiles.normal, 4.4, 202 * K);
+  swMatR.roughnessMap = cloneRepeat(pbr.tiles.rough, 4.4, 202 * K);
   swMatR.color = new THREE.Color(0x8f8c84);
   for (const [x0, x1, mat] of [[STREET.faceL, STREET.roadL, swMatL], [STREET.roadR, STREET.faceR, swMatR]]) {
     const w = x1 - x0;
@@ -384,7 +393,7 @@ function buildRoad(scene, pbr) {
     scene.add(m);
   }
   // 路缘石 + 人行道侧壁
-  const curbMat = new THREE.MeshStandardMaterial({ map: cloneRepeat(pbr.concrete.map, 1, 30), normalMap: cloneRepeat(pbr.concrete.normal, 1, 30), roughness: 0.78, metalness: 0.0, color: 0x8c8a84 });
+  const curbMat = new THREE.MeshStandardMaterial({ map: cloneRepeat(pbr.concrete.map, 1, 30 * K), normalMap: cloneRepeat(pbr.concrete.normal, 1, 30 * K), roughness: 0.78, metalness: 0.0, color: 0x8c8a84 });
   const curbGeos = [];
   for (const [x, w] of [[STREET.roadL - 0.02, 0.18], [STREET.roadR + 0.02, 0.18]]) {
     curbGeos.push(boxG(w, 0.18, STREET.length, x, 0.09, STREET.centerZ));
@@ -393,7 +402,7 @@ function buildRoad(scene, pbr) {
   scene.add(curbs);
   // 盲道
   const tactileTex = makeTactileTex();
-  tactileTex.repeat.set(1, 370); tactileTex.needsUpdate = true;
+  tactileTex.repeat.set(1, 370 * K); tactileTex.needsUpdate = true;
   const tacMat = new THREE.MeshStandardMaterial({ map: tactileTex, roughness: 0.65, metalness: 0.0, color: 0xc9a23a });
   for (const x of [-11.2, 10.9]) {
     const g = new THREE.PlaneGeometry(0.38, STREET.length - 6); g.rotateX(-PI / 2);
@@ -401,11 +410,18 @@ function buildRoad(scene, pbr) {
   }
   // 排水格栅
   const grateMat = new THREE.MeshStandardMaterial({ map: cloneRepeat(pbr.metal.map, 1, 1), color: 0x2b2f33, roughness: 0.55, metalness: 0.8 });
-  for (const z of [-18, -50, -84, -118, -152]) {
-    for (const x of [-8.15, 7.65]) {
-      const g = new THREE.PlaneGeometry(0.42, 0.78); g.rotateX(-PI / 2);
-      const m = new THREE.Mesh(g, grateMat); m.position.set(x, 0.023, z); scene.add(m);
+  // 排水格栅（合并为 1 个 mesh，长街省下 40+ draw call）
+  {
+    const grates = [];
+    for (let z = EXT ? STREET.zNear - 32 : -18; z > STREET.zFar + 4; z -= 34) {
+      if (!EXT && z < -160) break;
+      for (const x of [-8.15, 7.65]) {
+        const g = new THREE.PlaneGeometry(0.42, 0.78); g.rotateX(-PI / 2); g.translate(x, 0.023, z);
+        grates.push(g);
+      }
     }
+    const gm = mergeAll(grates, grateMat, { receiveShadow: true, name: 'grates' });
+    if (gm) scene.add(gm);
   }
   // 路牌（左侧人行道）
   const signG = new THREE.Group();
@@ -648,15 +664,22 @@ function buildBuildings(scene, pbr, aniso) {
   };
   function libRand(n) { return ((Math.sin(n * 12.9898) * 43758.5453) % 1 + 1) % 1; }
 
-  makeSide('L');
-  makeSide('R');
-  // 起点身后（+Z 方向）的延伸段：避免主角前侧机位回望时露出街道断头
-  makeSide('L', 33.8, 11.74, 40);
-  makeSide('R', 33.8, 11.74, 41);
+  const EXT = STREET.length > 300;
+  if (EXT) {
+    // S3 长街（820m+）：主立面直接铺满整条街，不再需要 +Z 端延伸段与端头横楼
+    makeSide('L', STREET.zNear - 2, STREET.zFar - 1.2);
+    makeSide('R', STREET.zNear - 2, STREET.zFar - 1.2);
+  } else {
+    makeSide('L');
+    makeSide('R');
+    // 起点身后（+Z 方向）的延伸段：避免主角前侧机位回望时露出街道断头
+    makeSide('L', 33.8, 11.74, 40);
+    makeSide('R', 33.8, 11.74, 41);
+  }
   let signCount = 0;
 
-  // +Z 端头横楼（T 字路口对面）：给主角前侧机位一个完整街景背景，挡住街道尽头
-  {
+  // +Z 端头横楼（T 字路口对面）：给主角前侧机位一个完整街景背景，挡住街道尽头（仅 showcase 短街）
+  if (!EXT) {
     const ez = 42.0, ew = 56, eh = 22;
     const wall = new THREE.Mesh(new THREE.BoxGeometry(ew, eh, 8), makeWallMat('concreteWarm', ew, eh));
     wall.position.set(0, eh / 2, ez + 4);
@@ -754,9 +777,17 @@ function buildBuildings(scene, pbr, aniso) {
     const m = mergeAll(awningGeos[i], mat, { cast: true, receive: true, name: 'awning' + i });
     if (m) scene.add(m);
   });
-  // 地面灯光溢出
-  for (const { mat, geo } of spillGeos) {
-    const m = new THREE.Mesh(geo, mat); m.renderOrder = 3; scene.add(m);
+  // 地面灯光溢出：按材质合并（同材质合并后像素不变，长街可省几十次 draw call）
+  {
+    const byMat = new Map();
+    for (const { mat, geo } of spillGeos) {
+      if (!byMat.has(mat)) byMat.set(mat, []);
+      byMat.get(mat).push(geo);
+    }
+    for (const [mat, geos] of byMat) {
+      const m = mergeAll(geos, mat, { name: 'shopSpill' });
+      if (m) { m.renderOrder = 3; scene.add(m); }
+    }
   }
 
   // 竖向侧招（双面，图集合并成 1 个 mesh；每格 256×768 保持 1:3 比例）
@@ -837,10 +868,17 @@ function buildLamps(scene, glowTex) {
   const panelMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: true });
   const coneMats = [];
   const lampMats = [];
-  const lampPositions = [
-    { x: 8.35, z: -12, side: 'R' }, { x: -8.85, z: -42, side: 'L' }, { x: 8.35, z: -72, side: 'R' },
-    { x: -8.85, z: -102, side: 'L' }, { x: 8.35, z: -132, side: 'R' }, { x: -8.85, z: -162, side: 'L' }
-  ];
+  const lk = STREET.length / 228;
+  const lampStep = lk > 1.2 ? 42 : 30;
+  const lampPositions = [];
+  for (let i = 0; ; i++) {
+    const z = (lk > 1.2 ? STREET.zNear - 70 : -12) - i * lampStep;
+    if (lk <= 1.2 && i >= 6) break;
+    if (z < STREET.zFar + 6) break;
+    lampPositions.push({ x: i % 2 === 0 ? 8.35 : -8.85, z, side: i % 2 === 0 ? 'R' : 'L' });
+  }
+  const EXT = lk > 1.2;
+  const MAX_REAL_LIGHTS = 6;
   const cones = [];
   const lights = [];
   const halos = [];
@@ -863,12 +901,16 @@ function buildLamps(scene, glowTex) {
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd9a0, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
     halo.position.set(topX, 6.62, baseZ); halo.scale.set(2.8, 2.8, 1); group.add(halo);
     halos.push({ sprite: halo, base: 0.65 });
+    if (!EXT) {
     const streak = new THREE.Sprite(new THREE.SpriteMaterial({ map: streakTex, color: 0xffd2a0, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
     streak.position.set(topX, 6.62, baseZ); streak.scale.set(2.6, 0.28, 1); group.add(streak);
     halos.push({ sprite: streak, base: 0.5 });
-    // 点光源
-    const pl = new THREE.PointLight(0xffc687, 30, 34, 1.55);
-    pl.position.set(topX, 6.15, baseZ); group.add(pl); lights.push(pl);
+  }
+    // 点光源：showcase 每灯一盏；长街只保留 6 盏，world.update 里动态跟随相机最近 6 盏
+    if (!EXT || lights.length < MAX_REAL_LIGHTS) {
+      const pl = new THREE.PointLight(0xffc687, 30, 34, 1.55);
+      pl.position.set(topX, 6.15, baseZ); group.add(pl); lights.push(pl);
+    }
     // 体积光锥
     const cg = new THREE.CylinderGeometry(0.26, 2.75, 5.7, 26, 1, true);
     // CylinderGeometry 的 uv.y：顶部（灯头）在 v=1，底部 v=0
@@ -900,8 +942,12 @@ function buildStreetDressing(scene) {
   const barkMat = new THREE.MeshStandardMaterial({ color: 0x1d1610, roughness: 0.95, envMapIntensity: 0.2 });
   const leafMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.25 });
 
-  // 行道树：避开路灯（z = -12/-42/-72/-102/-132/-162 与 +Z 端）和路牌（z=-3.5）
-  const treePos = [
+  const EXT = STREET.length > 300;
+  // 行道树：避开路灯（z = -12/-54/-96... 交替侧）和路牌（z=-3.5）
+  const treePos = EXT ? Array.from({ length: Math.ceil(STREET.length / 46) }, (_, i) => {
+    const z = STREET.zNear - 44 - i * 46;
+    return [i % 2 === 0 ? -10.15 : 10.25, Math.max(STREET.zFar + 14, z)];
+  }).filter(([, z]) => z > STREET.zFar + 10) : [
     [-10.15, -21], [10.25, -33], [-10.15, -57], [10.25, -67], [-10.2, -89], [10.25, -97],
     [-10.15, -121], [10.25, -127], [-10.15, -149], [10.25, -153]
   ];
@@ -1002,18 +1048,35 @@ function buildStreetDressing(scene) {
     if (withBox) put('dark', new RoundedBoxGeometry(0.42, 0.4, 0.42, 2, 0.05), 0, 0.95, 0.52);
   }
   const rightRow = [[9.42, -9.4, 0.1, 'paintW', false], [9.45, -10.55, 0.16, 'paintT', false], [9.42, -11.7, 0.09, 'paintG', true], [9.46, -12.85, 0.14, 'paintW', false]];
+  if (EXT) {
+    const rows = ['paintW', 'paintT', 'paintG', 'paintT'];
+    for (let z = -137.4; z > STREET.zFar + 40; z -= 128) {
+      for (let k = 0; k < 4; k++) {
+        rightRow.push([9.42 + (k % 2) * 0.04, z - k * 1.15, 0.09 + (k * 0.03), rows[(k + Math.abs(Math.round(z))) % 4], k === 2]);
+      }
+    }
+  }
   for (const [x, z, ry, mat, box] of rightRow) parkedScooter(x, z, ry, mat, box);
   const leftRow = [[-9.66, -32.2, PI + 0.1, 'paintT', false], [-9.68, -33.35, PI + 0.06, 'paintW', false], [-9.66, -34.5, PI + 0.12, 'paintG', false]];
+  if (EXT) {
+    for (let z = -150; z > STREET.zFar + 40; z -= 170) {
+      leftRow.push([-9.66, z, PI + 0.1, 'paintT', false], [-9.68, z - 1.15, PI + 0.06, 'paintW', false], [-9.66, z - 2.3, PI + 0.12, 'paintG', true]);
+    }
+  }
   for (const [x, z, ry, mat, box] of leftRow) parkedScooter(x, z, ry, mat, box);
 
   // 垃圾桶（左/右人行道）
-  for (const [bx, bz] of [[9.18, -22.5], [-9.48, -49], [9.18, -66], [-9.48, -113]]) {
+  const binDefs = [[9.18, -22.5], [-9.48, -49], [9.18, -66], [-9.48, -113]];
+  if (EXT) for (let z = -22.5; z > STREET.zFar + 30; z -= 96) binDefs.push([9.18, z], [-9.48, z - 31]);
+  for (const [bx, bz] of binDefs) {
     B('bin').push(boxG(0.52, 0.84, 0.5, bx, 0.142 + 0.42, bz));
     B('binLid').push(boxG(0.57, 0.065, 0.55, bx, 0.142 + 0.87, bz));
     B('dark').push(boxG(0.44, 0.1, 0.03, bx, 0.142 + 0.68, bz + 0.26));
   }
   // 消防栓
-  for (const [hx, hz] of [[8.92, -17.4], [-9.38, -62]]) {
+  const hydrantDefs = [[8.92, -17.4], [-9.38, -62]];
+  if (EXT) for (let z = -17.4; z > STREET.zFar + 30; z -= 150) hydrantDefs.push([8.92, z], [-9.38, z - 66]);
+  for (const [hx, hz] of hydrantDefs) {
     B('hydrant').push(cylG(0.105, 0.125, 0.5, 12, hx, 0.142 + 0.25, hz));
     const dome = new THREE.SphereGeometry(0.108, 12, 8); dome.scale(1, 0.7, 1);
     B('hydrant').push(xf(dome, hx, 0.142 + 0.52, hz));
@@ -1041,7 +1104,12 @@ function buildStreetDressing(scene) {
 function buildCables(scene) {
   const geos = [];
   const rnd = makeRng(9091);
-  const spanZ = [-8, -24, -40, -58, -76, -94, -112, -130, -148, -166, -180];
+  const spanZ = [];
+  if (STREET.length > 300) {
+    for (let z = STREET.zNear - 18; z > STREET.zFar + 8; z -= 24) spanZ.push(z);
+  } else {
+    spanZ.push(-8, -24, -40, -58, -76, -94, -112, -130, -148, -166, -180);
+  }
   const x0 = STREET.faceL + 0.06, x1 = STREET.faceR - 0.05;
   for (const z of spanZ) {
     const n = 2 + (rnd() * 2 | 0);
@@ -1057,14 +1125,16 @@ function buildCables(scene) {
       geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.016, 4, false));
     }
   }
+  const zTop = STREET.zNear - 2, zBot = STREET.zFar + 2, zLen = zTop - zBot;
+  const segs = Math.max(15, Math.round(zLen / 15));
   for (let k = 0; k < 3; k++) {
     const pts = [];
     const y0 = 6.4 + k * 0.55, xl = STREET.faceL + 0.14 + k * 0.06;
-    for (let s = 0; s <= 15; s++) {
-      const z = 40 - s * (224 / 15);
-      pts.push(new THREE.Vector3(xl, y0 + Math.sin(s * 1.3 + k) * 0.1 - Math.sin((s / 15) * PI) * 0.45, z));
+    for (let s = 0; s <= segs; s++) {
+      const z = zTop - s * (zLen / segs);
+      pts.push(new THREE.Vector3(xl, y0 + Math.sin(s * 1.3 + k) * 0.1 - Math.sin((s / segs) * PI) * 0.45, z));
     }
-    geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 72, 0.015, 4, false));
+    geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.min(360, segs * 4), 0.015, 4, false));
   }
   const merged = BufferGeometryUtils.mergeGeometries(geos, false);
   geos.forEach(g => g.dispose());
@@ -1290,7 +1360,7 @@ function buildScooter(aniso) {
   boxAnchor.position.set(0, 0.765, 0.7);
   group.add(boxAnchor);
 
-  group.userData = { wheels: [wf, wr], boxAnchor, mats };
+  group.userData = { wheels: [wf, wr], boxAnchor, mats, shield, screen, rider };
   return group;
 }
 
@@ -1558,7 +1628,10 @@ function buildRipples(scene) {
 
 function buildMist(scene, glowTex) {
   const sprites = [];
-  for (const [x, y, z, sx, sy, op] of [[0, 2.4, -32, 30, 7, 0.055], [0, 2.8, -70, 34, 8, 0.05], [0, 2.4, -112, 30, 7, 0.045], [0, 3.0, -148, 32, 8, 0.04]]) {
+  const defs = STREET.length > 300
+    ? Array.from({ length: Math.ceil(STREET.length / 120) }, (_, i) => [0, 2.4 + (i % 3) * 0.3, STREET.zNear - 40 - i * 120, 32, 7.5, 0.045])
+    : [[0, 2.4, -32, 30, 7, 0.055], [0, 2.8, -70, 34, 8, 0.05], [0, 2.4, -112, 30, 7, 0.045], [0, 3.0, -148, 32, 8, 0.04]];
+  for (const [x, y, z, sx, sy, op] of defs) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x9ab0cf, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
     sp.position.set(x, y, z); sp.scale.set(sx, sy, 1);
     sp.userData.baseOpacity = op;
@@ -1570,7 +1643,11 @@ function buildMist(scene, glowTex) {
 // ---------------------------------------------------------------------------
 // 主构建入口
 // ---------------------------------------------------------------------------
-export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
+export async function buildWorld(scene, renderer, { aniso = 4, street = 'showcase' } = {}) {
+  if (street === 's3') {
+    // S3 长街：约 852 m 街道（路线 800 m + 两端余量）；showcase 默认保持 228 m 不变
+    Object.assign(STREET, { zNear: 58, zFar: -794, length: 852, centerZ: -368 });
+  }
   const pbr = await loadPBR(renderer);
   const glowTex = makeGlowTex();
   const streakTex = makeStreakTex();
@@ -1585,9 +1662,10 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   const cables = buildCables(scene);
   // 端头横楼与 +Z 延伸段的暖色洗墙灯（随路灯预设一起开关）
   const endLights = [];
+  const endWashZ = STREET.length > 300 ? STREET.zFar + 8 : 36.5;
   for (const x of [-12.5, 12.5]) {
     const pl = new THREE.PointLight(0xffc687, 24, 46, 1.55);
-    pl.position.set(x, 8.8, 36.5);
+    pl.position.set(x, 8.8, endWashZ);
     scene.add(pl); endLights.push(pl);
   }
   const rain = buildRain(scene);
@@ -1670,8 +1748,8 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   world.glowSprites.push({ mat: headHalo.material, sprite: headHalo, base: 0.45, kind: 'hero' });
   world.glowSprites.push({ mat: tailHalo.material, sprite: tailHalo, base: 0.45, kind: 'tail' });
 
-  // 静态位置写进路面灯光 uniform
-  lamps.lampMats.forEach((l, i) => road.U.uLampPos.value[i].copy(l.lampPos));
+  // 静态位置写进路面灯光 uniform（showcase 6 盏灯直接按序写入；长街由 world.update 每帧取最近 6 盏）
+  if (lamps.lampMats.length <= 6) lamps.lampMats.forEach((l, i) => road.U.uLampPos.value[i].copy(l.lampPos));
 
   // 平面反射降频：非暂停态隔帧刷新（截图/暂停态始终全量刷新，保证取证画面为当前帧）
   // 注意：GTAOPass 的 G-buffer 覆盖渲染会设置 scene.overrideMaterial，此时绝不能刷新反射，
@@ -1680,7 +1758,7 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   const origReflOBR = road.reflector.onBeforeRender;
   road.reflector.onBeforeRender = function (r, s, c) {
     if (s.overrideMaterial) return;
-    if (world._pausedRefl || (reflTick++ % 2) === 0) origReflOBR.call(this, r, s, c);
+    if (world._pausedRefl || (reflTick++ % (STREET.length > 300 ? 3 : 2)) === 0) origReflOBR.call(this, r, s, c);
   };
 
   world.applyPreset = (preset) => {
@@ -1791,13 +1869,27 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
       hero.userData.wheels[0].rotation.x = spin;
       hero.userData.wheels[1].rotation.x = spin;
     }
-    // 来车循环
-    const range = 206, speed = 8.2, start = -42, base = -175;
-    let zc = base + (((start - base) + time * speed) % range + range) % range;
+    // 来车循环：showcase 固定 206 m 循环；长街跟随相机所在位置前方循环
+    let zc;
+    if (STREET.length > 300) {
+      const span = 170, speed = 8.2;
+      zc = camera.position.z + 55 - (((time * speed) % span + span) % span);
+    } else {
+      const range = 206, speed = 8.2, start = -42, base = -175;
+      zc = base + (((start - base) + time * speed) % range + range) % range;
+    }
     car.position.set(-4.05, 0, zc);
     car.rotation.x = 0.004 * Math.sin(time * 7.0);
-    // 更新路面灯光 uniform 的世界位置（车灯 / 主角灯）
+    // 更新路面灯光 uniform 的世界位置（车灯 / 主角灯 / 长街最近 6 盏路灯）
     const U = road.U;
+    if (lamps.lampMats.length > 6) {
+      const near = lamps.lampMats.map(l => l).sort((a, b) => Math.abs(a.z - camera.position.z) - Math.abs(b.z - camera.position.z));
+      for (let i = 0; i < 6; i++) U.uLampPos.value[i].copy(near[i].lampPos);
+      for (let i = 0; i < lamps.lights.length; i++) {
+        const l = near[i % near.length];
+        lamps.lights[i].position.set(l.topX, 6.15, l.z);
+      }
+    }
     hero.updateMatrixWorld(true);
     const p6 = U.uLampPos.value[6];
     p6.set(0, 0.84, -0.62); hero.localToWorld(p6);
