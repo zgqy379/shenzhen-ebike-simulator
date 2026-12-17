@@ -35,12 +35,12 @@ node web/checks/static-server.cjs
 | 四种天气/时段 | 雨夜霓虹（暴雨 ×1.4）、黄昏雨后（×1.2）、晴日街景（×1.0）、**黄昏→入夜**（18:00→19:15 对两套预设颜色/数值深度插值，刹车 1.2→1.4） |
 | 模拟 | 60 Hz 确定性：25 km/h 上限、4.5 s 0→20、3.2 m 干地刹车、1.8 m 最小转弯半径、≤18° 倾角、电量 1%/100 m、1 现实秒=1 游戏分钟；**46 个事件**（12 个 M1 配置源 + 34 个 `events46.js` 扩展：20 自动 + 26 选择，按五段事件池调度，段间隔 S1 20–30 s / S2 12–18 / S3 8–12 / S4 12–18 / S5 10–15）；**7 个结局**（今天不宜骑车 / 推车回家 / 罚款单 / 狼狈的一天 / 平凡的一天 / 体面的一天 / **夜宵局**：心态≥60、无罚款、19:30 前到家且见闻含「夜宵局」） |
 | 输入/相机 | 键鼠 / 触屏 / 手柄；追尾 / 第一人称（隐藏骑手与风挡，车把 3D 数字仪表）/ 远景；两个电影镜头 `cine-side`、`cine-front`（触发后 3 s 自动回落，T03 迎面事件自动切迎面）；速度 FOV、抖动、Q 回头 |
-| 音频 | 电机样本随速度变调循环 + 雨声底噪 + 鸣笛/事件提示/无人机/溅水 + **程序化 Lo-fi 配乐**（76 BPM 四小节和声/低音/琶音，可开关）；AI 骑手在 SF3D `rider_scooter` 可用时替换为 GLB 模型 |
+| 音频（五层总线） | `web/play/audio/` 48 项 Ogg Opus（4.42 MB，清单 `manifest.json`）：**4 轨 90 BPM 分层配乐**（主线/紧张/拥挤节奏/到家释放，相位对齐同步循环，按 S1–S5/菜单/结算/事件张力/暂停/拍照做权重与 ducking；缺资产时回退 90 BPM 振荡器兜底）+ **11 路环境层**（城市底噪/远车流/空调外机/主干道/夜街/暴雨/跨线桥/远处工地 + S1 园区/S4 步行街/S5 城中村，随路段/天气/雨量加权）+ **连续电机**（电频率 `f_e=5.0841 Hz/(km/h)` 两套 PeriodicWave 交叉 + saw body + 6 阶啸叫带通 + `motor_ride.ogg` 18.0–21.965 s 循环样本随速变调 + 胎噪/风噪/链条随速度）+ 载具一次性（油门/刹车/转向/新国标喇叭）+ 事件 cue 映射（T/R/W/P/A/F 共 46 事件与结果反馈，含碰撞/摔倒/支付）+ UI 点击/确认/返回/快门；合成卷积混响 + 总压缩器；可开关静音；AI 骑手在 SF3D `rider_scooter` 可用时替换为 GLB 模型 |
 | 街景生命 | 7 辆 AI 电鸡 + 共享几何轻量车流（12 辆，循环再生/避让）+ 14 个 InstancedMesh 行人（双向步行/步态） |
 | 店铺互动 | 7 家沿街店铺（糖水铺/柠檬茶/牛肉丸/猪脚饭/肠粉/便利店/烧烤）：减速 ≤8.5 km/h 靠近提示，按 E 消费加心态/耗时，每店一次 |
 | 拍照模式 | `Tab` 暂停 + 隐藏 HUD + 取景框；拖动旋转、滚轮缩放、`Enter` 导出 JPEG 下载 |
 | 存档 | 跨局 localStorage 见闻录 + 最佳记录；`SZDQ1-…` 校验存档码导出/导入（开始界面可粘贴恢复） |
-| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **85 项**全量预缓存，含 Draco 解码器、压缩 GLB 与两枚 UI 字体；缓存名 `szdq-web-play-v5`）；当前离线刷新可完整加载 |
+| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **133 项**全量预缓存，含 Draco 解码器、压缩 GLB、两枚 UI 字体与 48 项音频资产/`audio/manifest.json`；缓存名 `szdq-web-play-v6`）；当前离线刷新可完整加载 |
 | 图生3D | `scooter_sf3d_8k.glb` 已接入 S1/S2/S4 停放车（Draco 压缩 345 KB，`DRACOLoader` 本地解码）；`delivery_box_sf3d_8k.glb` Draco 226 KB；其余 4 件（骑手/摊车/行道树/三轮）受 SF3D 匿名 ZeroGPU 日配额限制，暂用程序化兜底并已在 `SF3D_AVAILABLE` 门控避免 404 |
 | 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo/pedestriansInfo/renderNow` 等 |
 
@@ -55,7 +55,8 @@ node web/checks/static-server.cjs
 | `src/config.js` | 读取 `game/Assets/Config/` 18 个配置源 + 需求基准兜底 |
 | `src/input.js` | 键盘 / 触屏 / 手柄统一输入抽象与边沿事件（E/C/Tab/Enter/1-3） |
 | `src/hud.js` | DOM HUD、事件卡、暂停/结算面板、店铺提示、拍照 UI、配乐/画质按钮 |
-| `src/audio.js` | Web Audio：电机样本变速循环、雨声、鸣笛、提示音、程序化配乐调度 |
+| `src/audio.js` | 五层总线 Web Audio（music/amb/veh/sfx/ui → master → 压缩器 → 卷积混响）：异步加载 `audio/manifest.json` 48 资产、90 BPM 分层配乐权重与相位同步、11 路环境层/雨量/雷声、连续电机合成+样本层/胎噪/风噪/链条、载具一次性音效、事件 cue 与结果反馈、UI 音效；导出 `setSection/setPhase/setPaused/setPhotoMode/setActiveEvent/eventCue/outcome/crash/uiClick/uiConfirm/uiBack/photoShutter/payment` |
+| `audio/` | 48 项 Ogg Opus 资产（4.42 MB）+ `manifest.json`（逐文件响度/循环接缝/码率元数据），由 `tools/audio/build_web_audio.py` 可复现生成（M1五层/电机声源转码 + Web 分轨/环境/UI 原创合成） |
 | `src/traffic.js` | 12 辆共享几何轻量 AI 电鸡（外卖箱、按 800 m 路线循环再生、避让） |
 | `src/pedestrians.js` | 14 个行人（InstancedMesh：躯干/头/双腿 + 雨天 12 人撑伞的伞面/伞杆，共 6 个 draw call） |
 | `sw.js` / `manifest.webmanifest` / `icon.svg` / `precache-manifest.json` | PWA 离线缓存与安装清单 |
@@ -72,10 +73,12 @@ node play-smoke.cjs            # 本地 Edge（或 PW_CHANNEL=chromium 供 CI）
 $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enable-unsafe-swiftshader'; node play-smoke.cjs
 ```
 
-当前 **48/48 通过**（普通 GPU 完整管线 66.0 FPS 雨夜 / 2092 calls / 1.65M tris；强制 SwiftShader `lite=1` 通道同样 48/48、模拟循环约 30 FPS），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮证据见 `验收/M0/Web视觉精修-20261217/`、`验收/M0/CI软件渲染-20261217/`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道，已在 GitHub Actions 实跑通过（run `50087258477`，`64d1f29`，48/48，整个 job 3 分 31 秒含 Playwright 安装）；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
+当前 **55/55 通过**（普通 GPU 完整管线 81.2 FPS / 1476 calls / 1.13M tris；lite 通道同样 55/55），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮证据见 `验收/M0/Web音频升级-20261217/` 的 `result.json`、`result-lite.json`、23 张截图与 `验收报告.md`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道，已在 GitHub Actions 实跑通过（旧基线 run `50087258477`，`64d1f29`，48/48，整个 job 3 分 31 秒含 Playwright 安装）；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
 
 ## 状态与边界
 
 - 画面/内容在本轮补齐五段场景、46 事件库、推车限行、扩展结局与 Draco 压缩，并完成界面重设计（收工·路牌与仪表）、雨天行人撑伞与行道树兜底升级；仍**不宣称达到 GTA6/3A 级**。
-- 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、高模角色/骨骼动画/GI/SSR/开放世界街区、录制编曲配乐。
+- 音频本轮升级为五层总线（48 项 Ogg Opus / 4.42 MB；分层配乐、环境层、连续电机、事件库、UI 音效），自动回归 55/55；**听感与配乐审美仍待用户试听验收**——无声卡无头环境只验证了资产解码、总线状态、权重调度、电机频率/增益数值与触发记录，未验证真实扬声器听感；真实移动 GPU/手机扬声器未测。离线试听样带 `验收/M0/Web音频升级-20261217/audio-demo-preview.mp3`（60 s，−16.0 LUFS / peak −1.6 dBFS）是脚本用同批资产混音的结构参考，不是浏览器实时录音。
+- 音频源在 `音频/M1五层/` 与 `音频/电机声/`；`tools/audio/build_web_audio.py` 负责转码/原创合成并重写 `web/play/audio/`、`manifest.json` 与试听样带；改源后重跑脚本并跑一遍 `play-smoke.cjs`。
+- 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、高模角色/骨骼动画/GI/SSR/开放世界街区、录制编曲配乐（当前为程序化合成/分轨）。
 - 许可：Three.js r160（MIT）、Poly Haven 贴图（CC0）、SF3D 电鸡/外卖箱（Stability AI Community License，**Powered by Stability AI**）、Google Draco 解码器（Apache 2.0），见 `THIRD_PARTY_NOTICES.md` 与 `web/showcase/CREDITS.md`；配乐与音效为程序化/项目内样本。
