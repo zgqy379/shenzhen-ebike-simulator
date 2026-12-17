@@ -1,23 +1,23 @@
 {
-  "ranAt": "2026-12-17T06:51:06.408Z",
+  "ranAt": "2026-12-17T08:48:22.509Z",
   "note": "Web 端 Three.js 高保真标杆街段（web/showcase）自动化取证；非团结引擎/Windows 构建结果",
   "fatal": null,
-  "loadMs": 8321,
+  "loadMs": 7633,
   "live": {
     "nightRain": {
-      "fps": 106.08021788779017,
-      "calls": 323,
-      "tris": 142611
+      "fps": 72.65943949914634,
+      "calls": 970,
+      "tris": 534057
     },
     "duskWet": {
-      "fps": 87.37073707992921,
-      "calls": 845,
-      "tris": 406827
+      "fps": 67.6994503521935,
+      "calls": 1398,
+      "tris": 718515
     },
     "dayClear": {
-      "fps": 97.5898431845035,
-      "calls": 452,
-      "tris": 236025
+      "fps": 71.60589088051874,
+      "calls": 1267,
+      "tris": 667105
     },
     "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
@@ -30,8 +30,8 @@
       "feats": null,
       "label": "雨夜霓虹主视觉：街景纵深、湿路平面反射、霓虹、雨幕、来车与主角电鸡",
       "state": {
-        "calls": 747,
-        "tris": 297309,
+        "calls": 1603,
+        "tris": 739727,
         "drawSize": [
           1440,
           810
@@ -46,8 +46,8 @@
       "feats": null,
       "label": "贴地积水机位：路面微表面、水洼反射、路缘沟反光",
       "state": {
-        "calls": 738,
-        "tris": 297261,
+        "calls": 1591,
+        "tris": 739643,
         "drawSize": [
           1440,
           810
@@ -62,8 +62,8 @@
       "feats": null,
       "label": "霓虹仰视机位：左立面底商、竖向侧招、雨棚、空调机与阳台",
       "state": {
-        "calls": 500,
-        "tris": 248297,
+        "calls": 1005,
+        "tris": 625587,
         "drawSize": [
           1440,
           810
@@ -78,8 +78,8 @@
       "feats": null,
       "label": "电鸡道推进机位：沿电鸡道骑行的第一人称视角",
       "state": {
-        "calls": 432,
-        "tris": 236601,
+        "calls": 743,
+        "tris": 585659,
         "drawSize": [
           1440,
           810
@@ -94,8 +94,8 @@
       "feats": null,
       "label": "主角电鸡后 3/4 近景：车体、骑手、外卖箱 GLB、尾灯与后视镜",
       "state": {
-        "calls": 696,
-        "tris": 297007,
+        "calls": 1542,
+        "tris": 739345,
         "drawSize": [
           1440,
           810
@@ -110,8 +110,8 @@
       "feats": null,
       "label": "主角电鸡前侧近景：前盾、大灯、车把、前叉与车轮细节",
       "state": {
-        "calls": 262,
-        "tris": 270611,
+        "calls": 581,
+        "tris": 561919,
         "drawSize": [
           1440,
           810
@@ -126,8 +126,8 @@
       "feats": null,
       "label": "来车近景：车头灯组、前脸、湿路反光与光锥",
       "state": {
-        "calls": 509,
-        "tris": 248535,
+        "calls": 1076,
+        "tris": 632561,
         "drawSize": [
           1440,
           810
@@ -142,8 +142,8 @@
       "feats": null,
       "label": "黄昏雨后主视觉：暖色低角度天光、长阴影、残留湿路反射",
       "state": {
-        "calls": 848,
-        "tris": 407011,
+        "calls": 1799,
+        "tris": 894921,
         "drawSize": [
           1440,
           810
@@ -158,8 +158,8 @@
       "feats": null,
       "label": "黄昏雨后贴地机位：暖色倒影与路缘细节",
       "state": {
-        "calls": 839,
-        "tris": 406963,
+        "calls": 1787,
+        "tris": 894837,
         "drawSize": [
           1440,
           810
@@ -174,8 +174,8 @@
       "feats": null,
       "label": "晴日街景主视觉：自然光、阴影、材质本色",
       "state": {
-        "calls": 804,
-        "tris": 362831,
+        "calls": 1755,
+        "tris": 850741,
         "drawSize": [
           1440,
           810
@@ -190,8 +190,8 @@
       "feats": null,
       "label": "晴日街景贴地机位：干燥路面与路缘、盲道、井盖",
       "state": {
-        "calls": 795,
-        "tris": 362783,
+        "calls": 1743,
+        "tris": 850657,
         "drawSize": [
           1440,
           810
@@ -208,8 +208,8 @@
       },
       "label": "消融：关闭雨幕与涟漪后的雨夜街景",
       "state": {
-        "calls": 743,
-        "tris": 253309,
+        "calls": 1599,
+        "tris": 695727,
         "drawSize": [
           1440,
           810
@@ -226,8 +226,8 @@
       },
       "label": "消融：关闭 Bloom 后的雨夜街景",
       "state": {
-        "calls": 734,
-        "tris": 297296,
+        "calls": 1590,
+        "tris": 739714,
         "drawSize": [
           1440,
           810
@@ -244,8 +244,8 @@
       },
       "label": "消融：关闭电影调色后的雨夜街景",
       "state": {
-        "calls": 746,
-        "tris": 297308,
+        "calls": 1602,
+        "tris": 739726,
         "drawSize": [
           1440,
           810

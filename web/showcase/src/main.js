@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { EffectComposer } from '../vendor/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from '../vendor/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/jsm/postprocessing/UnrealBloomPass.js';
+import { GTAOPass } from '../vendor/jsm/postprocessing/GTAOPass.js';
 import { ShaderPass } from '../vendor/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from '../vendor/jsm/postprocessing/OutputPass.js';
 import { buildWorld, STREET } from './world.js';
@@ -26,7 +27,7 @@ const PRESETS = {
     tailGlow: 0.95,
     car: { color: '#fff2dc', spot: 110, cone: 0.8, road: 3.6, spotColor: '#fff2dc', lampR: 3.4, lampG: 3.0, lampB: 2.3, glow: 0.75 },
     rain: 0.88, wind: 0.11, wetness: 1.0, reflectStrength: 1.0, asphaltTint: '#8c9299', mist: 1.0,
-    camFill: { intensity: 3.0, color: '#a9c2f0', distance: 9 },
+    camFill: { intensity: 4.5, color: '#b6ccf2', distance: 10 }, heroRim: 4.5, heroFill: 2.6,
     roadAmbient: { color: '#2c3c58', scale: 0.6 },
     bloom: { strength: 0.44, radius: 0.5, threshold: 0.88 },
     grade: { saturation: 1.05, contrast: 1.04, vignette: 0.68, grain: 0.018, chroma: 0.0008, shadowTint: '#eaf2ff', highlightTint: '#fff4e6' }
@@ -46,7 +47,7 @@ const PRESETS = {
     tailGlow: 0.8,
     car: { color: '#fff2dc', spot: 55, cone: 0.5, road: 2.0, spotColor: '#fff2dc', lampR: 2.6, lampG: 2.4, lampB: 1.9, glow: 0.55 },
     rain: 0.22, wind: 0.09, wetness: 0.88, reflectStrength: 0.9, asphaltTint: '#8f8d92', mist: 0.7,
-    camFill: { intensity: 1.3, color: '#d8c4e6', distance: 8 },
+    camFill: { intensity: 2.2, color: '#d8c4e6', distance: 9 }, heroRim: 1.4, heroFill: 0.8,
     roadAmbient: { color: '#5a4a66', scale: 0.52 },
     bloom: { strength: 0.38, radius: 0.5, threshold: 0.9 },
     grade: { saturation: 1.06, contrast: 1.03, vignette: 0.64, grain: 0.014, chroma: 0.0008, shadowTint: '#e6e2ff', highlightTint: '#fff0dc' }
@@ -57,7 +58,8 @@ const PRESETS = {
     sky: { top: '#1a5ec8', horizon: '#b0d4f2', ground: '#55585e', cloudColor: '#ffffff', cloud: 0.78, cityColor: '#ffffff', cityGlow: 0.0, sunColor: '#fff6dd' },
     fog: { color: '#a8c6e2', density: 0.0022 },
     exposure: 1.36,
-    sun: { dir: [0.62, 0.68, 0.3], color: '#fff0d2', intensity: 9.4, shadow: true, roadColor: '#ffe9c8', road: 2.5 },
+    sun: { dir: [0.42, 0.82, 0.24], color: '#fff0d2', intensity: 8.6, shadow: true, roadColor: '#ffe9c8', road: 2.5 },
+    sunShadow: { edge: 1.2, soft: 1.9, strength: 0.76 },
     hemi: { sky: '#cfe4ff', ground: '#8a7b68', intensity: 2.0 },
     skylineTint: 0.7,
     windowGlow: 0.0, windowBase: 0.2, shopGlow: 0.78, neon: 0.72,
@@ -97,7 +99,7 @@ const state = {
   time: 0,
   paused: false,
   ready: false,
-  features: { rain: true, bloom: true, grade: true, shadows: true },
+  features: { rain: true, bloom: true, grade: true, shadows: true, ao: true },
   fps: 0
 };
 
@@ -141,7 +143,7 @@ async function main() {
   } catch (e) { glInfo = 'unavailable'; }
 
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  if (loaderText) loaderText.textContent = '加载 CC0 PBR 贴图 / 搭建 198m 街道…';
+  if (loaderText) loaderText.textContent = '加载 CC0 PBR 贴图 / 搭建 228m 街道…';
   const world = await buildWorld(scene, renderer, { aniso });
 
   if (loaderText) loaderText.textContent = '预计算环境光照（PMREM）…';
@@ -158,10 +160,39 @@ async function main() {
   composer.setPixelRatio(dpr);
   composer.setSize(window.innerWidth, window.innerHeight);
   const renderPass = new RenderPass(scene, camera);
+  const gtaoPass = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
+  gtaoPass.output = GTAOPass.OUTPUT.Default;
+  gtaoPass.blendIntensity = 0.85;
+  gtaoPass.updateGtaoMaterial({ radius: 1.15, distanceExponent: 1.35, thickness: 1.2, scale: 1.05, samples: 12, distanceFallOff: 1.0 });
+  gtaoPass.updatePdMaterial({ lumaPhi: 8, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1.7, rings: 2, samples: 8 });
+  // AO 缓冲按半分辨率渲染（法线/深度/AO/去噪全部减半，像素开销约 1/4，边缘仍由合成阶段全分辨率返回）
+  const origGtaoSetSize = gtaoPass.setSize.bind(gtaoPass);
+  gtaoPass.setSize = (w, h) => origGtaoSetSize(Math.max(1, Math.round(w * 0.5)), Math.max(1, Math.round(h * 0.5)));
+  // AO 法线/深度预渲染：隐藏天空、雨丝、光晕、光束与线缆，且不重跑阴影贴图
+  const baseRenderOverride = gtaoPass.renderOverride.bind(gtaoPass);
+  gtaoPass.renderOverride = (renderer, overrideMaterial, renderTarget, clearColor, clearAlpha) => {
+    const hidden = [];
+    const hide = (o) => { if (o && o.visible) { o.visible = false; hidden.push(o); } };
+    world.aoHidden.forEach(hide);
+    scene.traverse(o => {
+      if (!o.visible) return;
+      if (o.isSprite) hide(o);
+      else if (o.isMesh && o.material) {
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        if (ms.some(m => m.transparent && !m.depthWrite)) hide(o);
+      }
+    });
+    const prevAuto = renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate = false;
+    baseRenderOverride(renderer, overrideMaterial, renderTarget, clearColor, clearAlpha);
+    renderer.shadowMap.autoUpdate = prevAuto;
+    hidden.forEach(o => { o.visible = true; });
+  };
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.68, 0.62, 0.8);
   const gradePass = new ShaderPass(GRADE_SHADER);
   const outputPass = new OutputPass();
   composer.addPass(renderPass);
+  composer.addPass(gtaoPass);
   composer.addPass(bloomPass);
   composer.addPass(gradePass);
   composer.addPass(outputPass);
@@ -195,6 +226,8 @@ async function main() {
     if (!state.features.shadows) world.sun.castShadow = false;
     bloomPass.enabled = state.features.bloom;
     gradePass.enabled = state.features.grade;
+    gtaoPass.enabled = state.features.ao;
+    gtaoPass.blendIntensity = p.ao ?? 0.85;
     document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === key));
     if (!skipRender) renderFrame(0);
   }
@@ -223,10 +256,13 @@ async function main() {
   let fpsAcc = 0, fpsCount = 0, statAcc = 0;
   const frames = { calls: 0, tris: 0 };
 
+  let frameNo = 0;
   function renderFrame(dt) {
     if (!state.paused) {
       state.time += dt;
     }
+    // 运行态法线/深度缓冲隔帧重渲染（30Hz AO 法线），暂停/截图时每帧全量
+    gtaoPass._renderGBuffer = state.paused || (frameNo++ % 2 === 0);
     const t = state.time;
     updateCamera(state.camera, t);
     world.update(dt, t, camera, state);
@@ -310,6 +346,7 @@ async function main() {
         world.road.U.uRain.value = on ? PRESETS[state.preset].rain : 0;
       } else if (key === 'bloom') bloomPass.enabled = !!on;
       else if (key === 'grade') gradePass.enabled = !!on;
+      else if (key === 'ao') gtaoPass.enabled = !!on;
       else if (key === 'shadows') world.sun.castShadow = !!on && PRESETS[state.preset].sun.shadow;
       renderFrame(0);
       return state.features[key];

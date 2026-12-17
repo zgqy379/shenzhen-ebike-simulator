@@ -26,7 +26,7 @@ CC0 1.0 全文：https://creativecommons.org/publicdomain/zero/1.0/
 
 ## Three.js r160
 
-- 文件：`vendor/three.module.js` 与 `vendor/jsm/`（postprocessing、shaders、objects/Reflector、loaders/GLTFLoader、utils/BufferGeometryUtils、FXAAShader 等）。
+- 文件：`vendor/three.module.js` 与 `vendor/jsm/`（postprocessing 含 GTAOPass、shaders 含 GTAOShader/PoissonDenoiseShader、math/SimplexNoise、geometries/RoundedBoxGeometry、objects/Reflector、loaders/GLTFLoader、utils/BufferGeometryUtils、FXAAShader 等）。
 - 许可：MIT License，版权归 three.js authors（https://github.com/mrdoob/three.js ）。本地 vendor 化，无 CDN 引用。
 
 ## 字体
