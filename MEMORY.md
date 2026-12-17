@@ -129,3 +129,10 @@
 - 检查 `node web/checks/time-advance-checks.cjs`（18 项）；取证 `node web/checks/capture-time-advance.cjs`（6 张 + 天空带像素分析，结果在 screenshots/result.json 的 skyTransition）
 - **视觉模型的主观观感判断要用参数/像素证据核对**：18:00 中间态被判「像蓝调终态」，但曝光 1.16 恰为中点、天空带亮度 19.0 远高于蓝调终态 7.8；成因是天顶色先转冷、暖色余韵在地平线窄带，属线性插值观感特性，列待标定不改代码
 - 抄写 shader 易丢括号（hash21 少一个 `)` 导致编译失败 + 满屏 useProgram warning）：用 Compare-Object diff 原版可快速定位
+
+## 图生 3D 资产管线（2026-12-17）
+- 首件落地：外卖骑手后座保温箱 `Delivery_Box_SF3D.obj`（7,568 顶点 / 13,690 三角面）由 Stability AI 官方 HF Space `stabilityai/stable-fast-3d` 生成；源文件与转换脚本在 `资产/图生3D/`，说明见 `资产/图生3D/README.md`。TRELLIS.2 官方 Space 匿名 ZeroGPU 配额耗尽，需 HF token 才能再试。
+- 输入图 `input/delivery_box_raw.png`（1536² RGBA 透明底）→ SF3D 参数 Foreground Ratio 0.85 / Remeshing Triangle / Target Vertex Count 8000 / Texture Size 1024 → `raw/delivery_box_sf3d_8k.glb`；20k 版 `delivery_box_sf3d.glb` 仅留档。alpha 输入时 SF3D 跳过 rembg（避免非商用 RMBG-2.0）。
+- 许可：Stability AI Community License（年收入 <$1M 免费商用）；必须保留 `THIRD_PARTY_NOTICES.md` / `game/Assets/StreamingAssets/THIRD_PARTY_NOTICES.txt` 的 Notice + 协议副本，产品文档标注 "Powered by Stability AI"（README 已加）；台账 `AssetLedger.json` 310 条，SF3D 衍生条目 attributionRequired=true；`verify_asset_ledger.py` SCOPE 已含 `game/Assets/Textures/EbikeDetail/*.png`。
+- 引擎要点：`EbikeDetailPipeline.cs` 的 `EBDetail_DeliveryBox.mat` 用 `_BaseColor=(0.62,0.62,0.63)`、`_Smoothness=0.22`、`_BumpScale=0.8`；旧程序化 `Delivery_Box.obj` 保留未启用；unity meta 新导入为 Base64 guid 时须回写成材质/prefab 已用的 32 位 hex，且不要再 ImportAsset。
+- 批处理坑：`M0ArtProbe.Run` 不要加 `-quit`（会直接退出无产物）；`EbikeDetailPipeline.Build` / `ConfigBundleBuilder.Build` / `BuildScript.BuildWindows/BuildWebGL` 用 `Start-Process -PassThru` 等进程退出，且调用前清空 proxy 环境变量。

@@ -22,6 +22,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from verify_asset_ledger import ROOT, LEDGER, sha256_file  # noqa: E402
 
 SELF_LICENSE = '自制（原创程序化生成，可商用，免署名；无第三方素材、无 AI 生成素材、无附加限制）'
+SF3D_LICENSE = ('Stability AI Community License（年收入 < 100 万美元免费商用；'
+                '须随分发附协议副本与 Notice，并在产品文档标注 Powered by Stability AI）')
+SF3D_SOURCE = 'Stable Fast 3D 图生 3D（输入图为本项目 AI 生成的外卖保温箱概念图，已预带 alpha 未使用 rembg）'
+SF3D_TOOL = 'Stability AI 官方 Hugging Face Space stabilityai/stable-fast-3d（顶点 8000、Triangle 重拓扑、贴图 1024）；转换 资产/图生3D/convert_sf3d_to_unity.py'
 
 GLB_BLOCKED = ('未导入引擎；体块级几何、材质槽仅占位灰且无 UV/贴图，'
                '需求 12.7 的写实度与风格一致性需人工判定后才能进包')
@@ -251,6 +255,25 @@ for name in sorted(os.listdir(os.path.join(ROOT, detail_obj_dir.replace('/', os.
     meta = file_meta(rel_path)
     part = os.path.splitext(name)[0]
     part_info = detail_manifest['parts'].get(part, {})
+    if name == 'Delivery_Box_SF3D.obj':
+        add(id='ebikedetail_obj_delivery_box_sf3d',
+            name='精细电鸡/骑手分件 Delivery_Box_SF3D（图生3D 外卖保温箱）',
+            category='vehicle_model',
+            sourcePath=rel_path,
+            sha256=meta['sha256'],
+            bytes=meta['bytes'],
+            source=SF3D_SOURCE,
+            sourceTool=SF3D_TOOL,
+            generatedAt='2026-12-17',
+            license=SF3D_LICENSE,
+            commercialUse=True,
+            attributionRequired=True,
+            originalFilePath='资产/图生3D/raw/delivery_box_sf3d_8k.glb',
+            enginePath=rel_path,
+            packageStatus='可进包',
+            notPackagedReason='',
+            notes='SF3D 输出 7568 顶点 / 13690 三角面；按 0.53 缩放并落入旧外卖箱位置（底 y=0.8295、中心 z=-0.64、朝向 -Z 黄色反光条朝后）；输入图 资产/图生3D/input/delivery_box_raw.png')
+        continue
     add(id='ebikedetail_obj_%s' % part.lower(),
         name='精细电鸡/骑手分件 %s' % part,
         category='vehicle_model',
@@ -272,24 +295,28 @@ for name in sorted(os.listdir(os.path.join(ROOT, detail_obj_dir.replace('/', os.
                  detail_manifest['origin'], detail_manifest['forward'], detail_manifest['units']))
 detail_prefab_rel = detail_obj_dir + '/EB_电鸡精细.prefab'
 detail_prefab_meta = file_meta(detail_prefab_rel)
+detail_build = {}
+_detail_build_rel = 'game/Logs/ebike-detail-build.json'
+if os.path.exists(os.path.join(ROOT, _detail_build_rel.replace('/', os.sep))):
+    detail_build = load(_detail_build_rel)
+detail_tris = detail_build.get('triangles', detail_manifest.get('total_triangles', ''))
 add(id='vehicle_protagonist_ebike_detail',
     name='主角电鸡精细版（含骑手）prefab',
     category='vehicle_model',
     sourcePath=detail_prefab_rel,
     sha256=detail_prefab_meta['sha256'],
     bytes=detail_prefab_meta['bytes'],
-    source=detail_manifest['source'],
-    sourceTool='game/Assets/Editor/EbikeDetailPipeline.cs（由 generate_art_assets.py 产出的 OBJ 装配）',
+    source='混合来源：自制程序化几何与骑手 + Stable Fast 3D 图生 3D 外卖保温箱',
+    sourceTool='game/Assets/Editor/EbikeDetailPipeline.cs（装配；外卖箱来自 stabilityai/stable-fast-3d）',
     generatedAt='2026-12-17',
-    license=detail_manifest['license'],
+    license='含 Stability AI Community License 衍生资产（外卖箱）；其余分件自制可商用免署名',
     commercialUse=True,
-    attributionRequired=False,
-    originalFilePath=detail_manifest['generator'],
+    attributionRequired=True,
+    originalFilePath='资产/图生3D/raw/delivery_box_sf3d_8k.glb',
     enginePath=detail_prefab_rel,
     packageStatus='可进包',
     notPackagedReason='',
-    notes='精细电鸡含骑手装配 prefab（%d 个分件、总三角面 %s）；分件逐件见 ebikedetail_obj_* 条目'
-          % (len(detail_manifest['parts']), detail_manifest.get('total_triangles', '')))
+    notes='精细电鸡含骑手装配 prefab（18 renderers、总三角面 %s；Delivery_Box 节点使用 Delivery_Box_SF3D.obj 13690 面，旧程序化 Delivery_Box.obj 保留未启用）；分件逐件见 ebikedetail_obj_* 条目' % detail_tris)
 
 # ---------------------------------------------------------------- 引擎侧材质与网格
 engine_groups = [
@@ -330,6 +357,25 @@ for rel_dir, id_prefix, category, source, source_tool, notes in engine_groups:
         rel_path = '%s/%s' % (rel_dir, name)
         meta = file_meta(rel_path)
         stem = os.path.splitext(name)[0]
+        if stem == 'EBDetail_DeliveryBox':
+            add(id='eng_mat_ebikedetail_ebdetail_deliverybox',
+                name=stem,
+                category='engine_material',
+                sourcePath=rel_path,
+                sha256=meta['sha256'],
+                bytes=meta['bytes'],
+                source='团结引擎图生3D外卖保温箱材质（URP/Lit 包装 Stable Fast 3D 1024 BaseColor + Normal）',
+                sourceTool='game/Assets/Editor/EbikeDetailPipeline.cs',
+                generatedAt='2026-12-17',
+                license=SF3D_LICENSE,
+                commercialUse=True,
+                attributionRequired=True,
+                originalFilePath='资产/图生3D/raw/delivery_box_sf3d_8k.glb',
+                enginePath=rel_path,
+                packageStatus='可进包',
+                notPackagedReason='',
+                notes='Smoothness 0.22、Metallic 0、BumpScale 0.8；贴图 DeliveryBox_BaseColor.png / DeliveryBox_Normal.png')
+            continue
         add(id='%s%s' % (id_prefix, stem.lower()),
             name=stem,
             category=category,
@@ -347,6 +393,29 @@ for rel_dir, id_prefix, category, source, source_tool, notes in engine_groups:
             packageStatus='可进包',
             notPackagedReason='',
             notes=notes)
+
+# 图生3D 外卖保温箱贴图（2026-12-17，Stability AI Community License）
+for tex_name, tex_role in (('DeliveryBox_BaseColor.png', 'BaseColor (sRGB 1024×1024)'),
+                           ('DeliveryBox_Normal.png', 'Normal (Tangent-space 1024×1024)')):
+    rel_path = 'game/Assets/Textures/EbikeDetail/' + tex_name
+    meta = file_meta(rel_path)
+    add(id='eng_tex_ebikedetail_' + os.path.splitext(tex_name)[0].lower(),
+        name=os.path.splitext(tex_name)[0],
+        category='texture_generated',
+        sourcePath=rel_path,
+        sha256=meta['sha256'],
+        bytes=meta['bytes'],
+        source=SF3D_SOURCE,
+        sourceTool=SF3D_TOOL + '；从 GLB 内嵌贴图导出',
+        generatedAt='2026-12-17',
+        license=SF3D_LICENSE,
+        commercialUse=True,
+        attributionRequired=True,
+        originalFilePath='资产/图生3D/raw/delivery_box_sf3d_8k.glb',
+        enginePath=rel_path,
+        packageStatus='可进包',
+        notPackagedReason='',
+        notes=tex_role + '；供 EBDetail_DeliveryBox.mat 使用')
 
 # ---------------------------------------------------------------- 整车记录（沿用既有条目，补实测字段）
 with open(LEDGER, 'r', encoding='utf-8') as f:
