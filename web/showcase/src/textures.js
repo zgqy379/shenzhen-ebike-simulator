@@ -776,11 +776,11 @@ export function makeRoadSignTex(aniso = 1) {
   return canvasTex(c, { aniso });
 }
 
-export function makePlateTex(text = '深D·E8888') {
+export function makePlateTex(text = '深D·E8888', blue = false) {
   const [c, g] = canvas2d(256, 96);
-  g.fillStyle = '#eef1ea'; g.fillRect(0, 0, 256, 96);
-  g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(5, 5, 246, 86);
-  g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = blue ? '#1b4fa6' : '#eef1ea'; g.fillRect(0, 0, 256, 96);
+  g.strokeStyle = blue ? '#f2f5f8' : '#111'; g.lineWidth = 6; g.strokeRect(5, 5, 246, 86);
+  g.fillStyle = blue ? '#f6f8fb' : '#111'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = `800 46px ${FONT}`; g.fillText(text, 128, 52);
   return canvasTex(c);
 }
@@ -830,6 +830,40 @@ export function makeEnvTexture(preset) {
   const t = new THREE.CanvasTexture(c);
   t.mapping = THREE.EquirectangularReflectionMapping;
   t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// 远景塔楼立面：混凝土底 + 规则窗格 + 楼层横带（近景天际线用，受光/雾影响）
+export function makeTowerTex() {
+  const [c, g] = canvas2d(256, 512);
+  const rnd = makeRng(20261217);
+  g.fillStyle = '#6f7883'; g.fillRect(0, 0, 256, 512);
+  // 竖向渐变（顶部略暗）
+  const vg = g.createLinearGradient(0, 0, 0, 512);
+  vg.addColorStop(0, 'rgba(70,82,98,.55)'); vg.addColorStop(0.5, 'rgba(145,154,165,0)'); vg.addColorStop(1, 'rgba(70,74,80,.35)');
+  g.fillStyle = vg; g.fillRect(0, 0, 256, 512);
+  // 楼层横带
+  for (let y = 0; y < 512; y += 20) {
+    g.fillStyle = 'rgba(52,58,66,.35)'; g.fillRect(0, y, 256, 2);
+  }
+  // 窗格
+  for (let y = 6; y < 506; y += 20) {
+    for (let x = 8; x < 246; x += 22) {
+      const lit = rnd() < 0.08;
+      g.fillStyle = lit ? '#e6d4a6' : (rnd() < 0.5 ? '#1f2833' : '#27313d');
+      g.fillRect(x, y, 13, 12);
+      g.fillStyle = 'rgba(180,198,214,.22)'; g.fillRect(x, y, 13, 2);
+      g.fillStyle = 'rgba(20,24,28,.35)'; g.fillRect(x + 3, y + 11, 7, 2);
+    }
+  }
+  // 竖向竖向分隔线
+  for (let x = 0; x < 256; x += 88) {
+    g.fillStyle = 'rgba(60,66,74,.3)'; g.fillRect(x, 0, 3, 512);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
   return t;
 }
 

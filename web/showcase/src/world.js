@@ -3,12 +3,13 @@
 import * as THREE from 'three';
 import { Reflector } from '../vendor/jsm/objects/Reflector.js';
 import { GLTFLoader } from '../vendor/jsm/loaders/GLTFLoader.js';
+import { RoundedBoxGeometry } from '../vendor/jsm/geometries/RoundedBoxGeometry.js';
 import * as BufferGeometryUtils from '../vendor/jsm/utils/BufferGeometryUtils.js';
 import {
   loadPBR, cloneRepeat, makeRng, canvas2d, canvasTex, makeWindowAtlas, makeShopTexture,
   makeSignTexture, makeSignAtlas, makeRoadLineTex, makeCrosswalkTex, makeTactileTex, makeBikeIconTex,
   makeManholeTex, makeGlowTex, makeStreakTex, makeSpillTex, makeAwningTex, makeRoadSignTex,
-  makePlateTex, makeEnvTexture, SHOP_KINDS
+  makePlateTex, makeEnvTexture, makeTowerTex, SHOP_KINDS
 } from './textures.js';
 import {
   ROAD_SHADER, SKY_VERT, SKY_FRAG, RAIN_VERT, RAIN_FRAG, RIPPLE_VERT, RIPPLE_FRAG,
@@ -47,8 +48,14 @@ function cylBetweenG(a, b, r, seg = 8) {
 
 function mergeAll(geos, mat, { cast = false, receive = false, name = '' } = {}) {
   if (!geos.length) return null;
-  const merged = BufferGeometryUtils.mergeGeometries(geos, false);
-  geos.forEach(g => g.dispose());
+  // 混用索引几何（Box/Cylinder）与非索引几何（RoundedBox/Polyhedron）时统一转非索引
+  let list = geos;
+  if (geos.some(g => !g.index) && geos.some(g => g.index)) {
+    list = geos.map(g => g.index ? g.toNonIndexed() : g);
+    geos.forEach(g => { if (g.index) g.dispose(); });
+  }
+  const merged = BufferGeometryUtils.mergeGeometries(list, false);
+  list.forEach(g => g.dispose());
   if (!merged) { console.warn('[showcase] merge failed:', name); return null; }
   merged.computeBoundingSphere();
   const mesh = new THREE.Mesh(merged, mat);
@@ -89,6 +96,15 @@ function extrudeZY(pts, width, mat, bevel = 0.025) {
   pts.forEach(([z, y], i) => { if (i === 0) s.moveTo(-z, y); else s.lineTo(-z, y); });
   s.closePath();
   const geo = new THREE.ExtrudeGeometry(s, { depth: width, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 4, steps: 1 });
+  geo.translate(0, 0, -width / 2);
+  geo.rotateY(PI / 2);
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+function extrudeShapeZY(shape, width, mat, bevel = 0.03, curveSegments = 8) {
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: width, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments, steps: 1 });
   geo.translate(0, 0, -width / 2);
   geo.rotateY(PI / 2);
   const m = new THREE.Mesh(geo, mat);
@@ -214,13 +230,10 @@ function buildSkyline(scene) {
   const grp = new THREE.Group();
   const tex = makeSkylineTex();
   const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0x8c98ab, fog: true });
-  const rnd = makeRng(778899);
+  // +Z 端点：远处塔楼从端头横楼后方探出（-Z 端改用 buildFarTowers 近景 3D 塔楼）
   const spots = [
-    [-58, -222, 44, 16, 22], [-34, -232, 58, 18, 24], [-8, -240, 70, 20, 28], [22, -230, 50, 16, 22], [48, -220, 64, 18, 26],
-    [74, -210, 38, 15, 18], [-78, -210, 34, 15, 20], [92, -238, 52, 18, 22], [-98, -242, 50, 16, 24],
-    [34, -196, 26, 10, 14], [-40, -198, 28, 10, 16],
-    // +Z 端点：远处塔楼从端头横楼后方探出
-    [-16, 88, 40, 20, 16], [6, 96, 58, 22, 18], [30, 86, 36, 18, 14]
+    [-16, 88, 40, 20, 16], [6, 96, 58, 22, 18], [30, 86, 36, 18, 14],
+    [-46, 96, 44, 20, 16], [54, 100, 46, 18, 16]
   ];
   for (const [x, z, h, w, d] of spots) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -231,11 +244,35 @@ function buildSkyline(scene) {
       sp.position.set(x, h + 1.2, z); sp.scale.set(4, 4, 1); grp.add(sp);
     }
   }
-  // 尽头横向楼群（高低错落，防止灭点露空）
-  for (const [x, z, w, h, d] of [[-22, -206, 24, 34, 12], [2, -210, 22, 26, 12], [24, -204, 22, 40, 12]]) {
-    const end = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    end.position.set(x, h / 2, z);
-    grp.add(end);
+  scene.add(grp);
+  return { grp, mat };
+}
+
+// -Z 端 3D 远景塔楼：带规则窗格与楼层横带的受光材质，雾中比剪影贴片更有层次
+function buildFarTowers(scene) {
+  const tex = makeTowerTex();
+  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.88, metalness: 0.03, color: 0x8c949e });
+  const grp = new THREE.Group();
+  const defs = [
+    // 街道尽头横向楼排（封住灭点）
+    [-25, -198, 22, 26, 10], [0, -202, 26, 32, 12], [25, -198, 22, 22, 10],
+    // 更远的高塔
+    [-38, -232, 18, 54, 16], [-16, -238, 18, 72, 16], [4, -246, 22, 92, 18], [26, -236, 18, 62, 16], [48, -240, 20, 56, 16],
+    [-64, -244, 18, 48, 16], [68, -246, 20, 52, 16], [-8, -268, 26, 104, 22], [40, -270, 24, 84, 20]
+  ];
+  for (const [x, z, w, h, d] of defs) {
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const uv = geo.attributes.uv;
+    const ru = Math.max(1, Math.round(w / 9)), rv = Math.max(1, Math.round(h / 17));
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * ru, uv.getY(i) * rv);
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, h / 2, z);
+    grp.add(m);
+    // 楼顶航空障碍灯
+    if (h >= 70) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeGlowTex('rgba(255,70,50,1)', 'rgba(255,50,30,.3)'), color: 0xff3a22, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+      sp.position.set(x, h + 1.5, z); sp.scale.set(5, 5, 1); grp.add(sp);
+    }
   }
   scene.add(grp);
   return { grp, mat };
@@ -269,6 +306,7 @@ function buildRoad(scene, pbr) {
   U.uAsphaltTint = { value: new THREE.Vector3(0.5, 0.5, 0.5) };
   U.uSunDir = { value: new THREE.Vector3(0, 1, 0) };
   U.uSunColor = { value: new THREE.Vector3(0, 0, 0) };
+  U.uSunShadow = { value: new THREE.Vector4(0, 1, 0, 0) };
   U.uLampPos = { value: Array.from({ length: 8 }, () => new THREE.Vector3()) };
   U.uLampColor = { value: Array.from({ length: 8 }, () => new THREE.Vector3()) };
 
@@ -854,6 +892,190 @@ function buildLamps(scene, glowTex) {
 }
 
 // ---------------------------------------------------------------------------
+// 街道软装：行道树 / 停放电动车 / 垃圾桶 / 消防栓 / 树池
+// ---------------------------------------------------------------------------
+function buildStreetDressing(scene) {
+  const grp = new THREE.Group();
+  const rnd = makeRng(5150);
+  const barkMat = new THREE.MeshStandardMaterial({ color: 0x1d1610, roughness: 0.95, envMapIntensity: 0.2 });
+  const leafMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.25 });
+
+  // 行道树：避开路灯（z = -12/-42/-72/-102/-132/-162 与 +Z 端）和路牌（z=-3.5）
+  const treePos = [
+    [-10.15, -21], [10.25, -33], [-10.15, -57], [10.25, -67], [-10.2, -89], [10.25, -97],
+    [-10.15, -121], [10.25, -127], [-10.15, -149], [10.25, -153]
+  ];
+  const trunkGeos = [], leafGeos = [];
+  const hash3 = (x, y, z) => { const s = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return s - Math.floor(s); };
+  for (const [tx, tz] of treePos) {
+    const h = 3.75 + rnd() * 0.65;
+    const lean = (rnd() - 0.5) * 0.2;
+    trunkGeos.push(xf(new THREE.CylinderGeometry(0.085, 0.185, h, 9), tx, 0.142 + h / 2, tz, 0, 0, lean));
+    for (let b = 0; b < 4; b++) {
+      const ang = rnd() * PI * 2;
+      const bx = tx + Math.cos(ang) * 0.85, bz = tz + Math.sin(ang) * 0.85;
+      trunkGeos.push(cylBetweenG([tx + lean * 0.5, 0.142 + h * 0.8, tz], [bx, 0.142 + h + 1.15, bz], 0.05, 6));
+    }
+    const cy = 0.142 + h + 1.25;
+    const blobs = 15;
+    for (let i = 0; i < blobs; i++) {
+      // 中心大团 + 周围卫星团，形成连贯不规则树冠
+      const core = i === 0;
+      const a = rnd() * PI * 2, rr = core ? 0 : 0.45 + rnd() * 0.95;
+      const bx = tx + Math.cos(a) * rr, bz = tz + Math.sin(a) * rr * 0.9;
+      const by = cy + (core ? 0.35 : (rnd() - 0.45) * 1.25);
+      const r = core ? 1.35 + rnd() * 0.3 : 0.62 + rnd() * 0.48;
+      const g = new THREE.SphereGeometry(r, 10, 7);
+      const pos = g.attributes.position;
+      for (let v = 0; v < pos.count; v++) {
+        const ox = pos.getX(v), oy = pos.getY(v), oz = pos.getZ(v);
+        const j = 0.84 + 0.32 * hash3(ox * 1.7 + bx, oy * 1.9 + by, oz * 1.6 + bz);
+        pos.setXYZ(v, ox * j, oy * (0.76 + 0.26 * hash3(oy * 1.3, oz, ox)) * 0.9, oz * j);
+      }
+      g.computeVertexNormals();
+      // 深绿（线性色值偏低，避免被强日光/路灯打成荧光绿）；逐顶点明暗变化模拟叶团体积
+      const c1 = new THREE.Color().setHSL(0.29 + rnd() * 0.06, 0.36 + rnd() * 0.16, 0.012 + rnd() * 0.014);
+      const col = new Float32Array(pos.count * 3);
+      for (let v = 0; v < pos.count; v++) {
+        const k = 0.68 + 0.64 * hash3(pos.getX(v) * 2.3 + bx, pos.getY(v) * 2.1, pos.getZ(v) * 2.7 + bz);
+        col[v * 3] = c1.r * k; col[v * 3 + 1] = c1.g * k; col[v * 3 + 2] = c1.b * k;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      xf(g, bx, by, bz, rnd() * 0.4, rnd() * PI, rnd() * 0.4);
+      leafGeos.push(g);
+    }
+  }
+  const trunks = mergeAll(trunkGeos, barkMat, { cast: true, receive: true, name: 'treeTrunks' });
+  if (trunks) grp.add(trunks);
+  const leaves = mergeAll(leafGeos, leafMat, { cast: true, receive: true, name: 'treeLeaves' });
+  if (leaves) grp.add(leaves);
+
+  // 街道小件：按材质分桶合并
+  const bucket = {};
+  const B = (k) => (bucket[k] || (bucket[k] = []));
+  const propMats = {
+    paintW: new THREE.MeshPhysicalMaterial({ color: 0xb6bdc1, metalness: 0.3, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.2, envMapIntensity: 1.2 }),
+    paintT: new THREE.MeshPhysicalMaterial({ color: 0x2e8f86, metalness: 0.35, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2, envMapIntensity: 1.2 }),
+    paintG: new THREE.MeshPhysicalMaterial({ color: 0x3a434d, metalness: 0.45, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.22, envMapIntensity: 1.2 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x111316, roughness: 0.72, metalness: 0.1 }),
+    seat: new THREE.MeshStandardMaterial({ color: 0x151517, roughness: 0.6, metalness: 0.02 }),
+    rubber: new THREE.MeshStandardMaterial({ color: 0x08090a, roughness: 0.9, metalness: 0.0 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0x8e97a2, roughness: 0.3, metalness: 0.9, envMapIntensity: 1.3 }),
+    darkMetal: new THREE.MeshStandardMaterial({ color: 0x1c2025, roughness: 0.46, metalness: 0.82, envMapIntensity: 1.2 }),
+    lamp: new THREE.MeshStandardMaterial({ color: 0xe9e3ca, roughness: 0.18, metalness: 0.1, emissive: 0x3b3322, emissiveIntensity: 0.5 }),
+    tail: new THREE.MeshStandardMaterial({ color: 0x8f1d16, roughness: 0.3, metalness: 0.2, emissive: 0x2a0503, emissiveIntensity: 0.4 }),
+    bin: new THREE.MeshStandardMaterial({ color: 0x27352d, roughness: 0.68, metalness: 0.12 }),
+    binLid: new THREE.MeshStandardMaterial({ color: 0x1a231e, roughness: 0.6, metalness: 0.15 }),
+    hydrant: new THREE.MeshStandardMaterial({ color: 0xb43a2a, roughness: 0.44, metalness: 0.25, envMapIntensity: 1.1 })
+  };
+
+  // 停放电动车（简化轮廓 + 圆角车身，车头朝 -Z）
+  function parkedScooter(px, pz, ryS, paintKey, withBox) {
+    const M = new THREE.Matrix4().compose(new THREE.Vector3(px, 0.142, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ryS, 0)), new THREE.Vector3(1, 1, 1));
+    const put = (k, geo, lx, ly, lz, rx = 0, ry = 0, rz = 0) => {
+      const g = xf(geo, lx, ly, lz, rx, ry, rz);
+      g.applyMatrix4(M);
+      B(k).push(g);
+    };
+    for (const wz of [-0.54, 0.52]) {
+      const tire = new THREE.TorusGeometry(0.215, 0.058, 8, 18); tire.rotateY(PI / 2);
+      put('rubber', tire, 0, 0.215, wz);
+      const rim = new THREE.CylinderGeometry(0.095, 0.095, 0.065, 14); rim.rotateZ(PI / 2);
+      put('metal', rim, 0, 0.215, wz);
+    }
+    put(paintKey, new RoundedBoxGeometry(0.36, 0.64, 0.13, 2, 0.04), 0, 0.62, -0.43, -0.16);
+    put(paintKey, new RoundedBoxGeometry(0.37, 0.31, 0.58, 2, 0.055), 0, 0.49, 0.33);
+    put(paintKey, new RoundedBoxGeometry(0.16, 0.06, 0.36, 2, 0.02), 0, 0.46, -0.54, 0.12);
+    put('dark', new THREE.BoxGeometry(0.31, 0.06, 0.6), 0, 0.3, -0.06);
+    put('seat', new RoundedBoxGeometry(0.3, 0.08, 0.46, 2, 0.03), 0, 0.69, 0.28);
+    put('darkMetal', cylBetweenG([-0.27, 0.97, -0.42], [0.27, 0.97, -0.42], 0.019, 8), 0, 0, 0);
+    put('darkMetal', cylBetweenG([0, 0.6, -0.46], [0, 0.98, -0.42], 0.032, 8), 0, 0, 0);
+    for (const s of [-1, 1]) {
+      put('rubber', cylBetweenG([s * 0.23, 0.97, -0.42], [s * 0.31, 0.97, -0.42], 0.03, 8), 0, 0, 0);
+      put('darkMetal', cylBetweenG([s * 0.24, 0.98, -0.43], [s * 0.31, 1.12, -0.4], 0.011, 6), 0, 0, 0);
+      const mir = new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12); mir.rotateX(PI / 2);
+      put('dark', mir, s * 0.31, 1.13, -0.4);
+    }
+    const hl = new THREE.SphereGeometry(0.062, 10, 8); hl.scale(1.25, 0.85, 0.5);
+    put('lamp', hl, 0, 0.78, -0.5);
+    put('tail', new THREE.BoxGeometry(0.17, 0.05, 0.03), 0, 0.58, 0.62);
+    if (withBox) put('dark', new RoundedBoxGeometry(0.42, 0.4, 0.42, 2, 0.05), 0, 0.95, 0.52);
+  }
+  const rightRow = [[9.42, -9.4, 0.1, 'paintW', false], [9.45, -10.55, 0.16, 'paintT', false], [9.42, -11.7, 0.09, 'paintG', true], [9.46, -12.85, 0.14, 'paintW', false]];
+  for (const [x, z, ry, mat, box] of rightRow) parkedScooter(x, z, ry, mat, box);
+  const leftRow = [[-9.66, -32.2, PI + 0.1, 'paintT', false], [-9.68, -33.35, PI + 0.06, 'paintW', false], [-9.66, -34.5, PI + 0.12, 'paintG', false]];
+  for (const [x, z, ry, mat, box] of leftRow) parkedScooter(x, z, ry, mat, box);
+
+  // 垃圾桶（左/右人行道）
+  for (const [bx, bz] of [[9.18, -22.5], [-9.48, -49], [9.18, -66], [-9.48, -113]]) {
+    B('bin').push(boxG(0.52, 0.84, 0.5, bx, 0.142 + 0.42, bz));
+    B('binLid').push(boxG(0.57, 0.065, 0.55, bx, 0.142 + 0.87, bz));
+    B('dark').push(boxG(0.44, 0.1, 0.03, bx, 0.142 + 0.68, bz + 0.26));
+  }
+  // 消防栓
+  for (const [hx, hz] of [[8.92, -17.4], [-9.38, -62]]) {
+    B('hydrant').push(cylG(0.105, 0.125, 0.5, 12, hx, 0.142 + 0.25, hz));
+    const dome = new THREE.SphereGeometry(0.108, 12, 8); dome.scale(1, 0.7, 1);
+    B('hydrant').push(xf(dome, hx, 0.142 + 0.52, hz));
+    const cap = new THREE.CylinderGeometry(0.065, 0.065, 0.1, 10); cap.rotateZ(PI / 2);
+    B('hydrant').push(xf(cap, hx, 0.142 + 0.38, hz));
+    B('metal').push(cylG(0.13, 0.14, 0.03, 12, hx, 0.142 + 0.015, hz));
+  }
+  // 树池边框
+  for (const [tx, tz] of treePos) {
+    for (const [ox, oz, w, d] of [[0, -0.52, 1.06, 0.06], [0, 0.52, 1.06, 0.06], [-0.52, 0, 0.06, 1.06], [0.52, 0, 0.06, 1.06]]) {
+      B('darkMetal').push(boxG(w, 0.035, d, tx + ox, 0.162, tz + oz));
+    }
+  }
+
+  const propMeshes = [];
+  for (const k of Object.keys(bucket)) {
+    const mesh = mergeAll(bucket[k], propMats[k], { cast: true, receive: true, name: 'props_' + k });
+    if (mesh) { grp.add(mesh); propMeshes.push(mesh); }
+  }
+  scene.add(grp);
+  return { grp, propMeshes };
+}
+
+// 架空线缆（跨街悬链线 + 沿街纵向线）
+function buildCables(scene) {
+  const geos = [];
+  const rnd = makeRng(9091);
+  const spanZ = [-8, -24, -40, -58, -76, -94, -112, -130, -148, -166, -180];
+  const x0 = STREET.faceL + 0.06, x1 = STREET.faceR - 0.05;
+  for (const z of spanZ) {
+    const n = 2 + (rnd() * 2 | 0);
+    for (let i = 0; i < n; i++) {
+      const zz = z + (rnd() - 0.5) * 1.4;
+      const yL = 7.1 + rnd() * 3.0, yR = 6.8 + rnd() * 3.2;
+      const sag = 0.35 + rnd() * 0.7;
+      const pts = [];
+      for (let s = 0; s <= 8; s++) {
+        const u = s / 8;
+        pts.push(new THREE.Vector3(x0 + (x1 - x0) * u, yL * (1 - u) + yR * u - Math.sin(u * PI) * sag, zz + (rnd() - 0.5) * 0.1));
+      }
+      geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.016, 4, false));
+    }
+  }
+  for (let k = 0; k < 3; k++) {
+    const pts = [];
+    const y0 = 6.4 + k * 0.55, xl = STREET.faceL + 0.14 + k * 0.06;
+    for (let s = 0; s <= 15; s++) {
+      const z = 40 - s * (224 / 15);
+      pts.push(new THREE.Vector3(xl, y0 + Math.sin(s * 1.3 + k) * 0.1 - Math.sin((s / 15) * PI) * 0.45, z));
+    }
+    geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 72, 0.015, 4, false));
+  }
+  const merged = BufferGeometryUtils.mergeGeometries(geos, false);
+  geos.forEach(g => g.dispose());
+  if (!merged) return null;
+  const mesh = new THREE.Mesh(merged, new THREE.MeshBasicMaterial({ color: 0x07090d, fog: true }));
+  mesh.name = 'cables';
+  scene.add(mesh);
+  return mesh;
+}
+
+// ---------------------------------------------------------------------------
 // 主角电鸡 + 骑手 + 外卖箱（GLB）
 // ---------------------------------------------------------------------------
 function capsuleBetween(a, b, r, mat, radial = 10) {
@@ -905,14 +1127,17 @@ function buildScooter(aniso) {
     metal: new THREE.MeshStandardMaterial({ color: 0x7f8893, roughness: 0.3, metalness: 0.9, envMapIntensity: 1.4 }),
     darkMetal: new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: 0.36, metalness: 0.88, envMapIntensity: 1.3 }),
     skin: new THREE.MeshStandardMaterial({ color: 0xc58f6c, roughness: 0.68 }),
-    jacket: new THREE.MeshStandardMaterial({ color: 0x172737, roughness: 0.68 }),
-    pants: new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.82 }),
-    helmet: new THREE.MeshPhysicalMaterial({ color: 0x222932, roughness: 0.3, metalness: 0.35, clearcoat: 0.85, clearcoatRoughness: 0.16, envMapIntensity: 1.6 }),
-    visor: new THREE.MeshPhysicalMaterial({ color: 0x05080c, roughness: 0.05, metalness: 0.75, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 2.2 }),
+    jacket: new THREE.MeshStandardMaterial({ color: 0x22384d, roughness: 0.74 }),
+    jacketDark: new THREE.MeshStandardMaterial({ color: 0x16222f, roughness: 0.78 }),
+    pants: new THREE.MeshStandardMaterial({ color: 0x1a1e25, roughness: 0.82 }),
+    helmet: new THREE.MeshPhysicalMaterial({ color: 0x2a3440, roughness: 0.28, metalness: 0.35, clearcoat: 0.9, clearcoatRoughness: 0.14, envMapIntensity: 1.8 }),
+    visor: new THREE.MeshPhysicalMaterial({ color: 0x05080c, roughness: 0.05, metalness: 0.75, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 2.4 }),
     reflect: new THREE.MeshStandardMaterial({ color: 0xd7ef45, roughness: 0.44, metalness: 0.05, emissive: 0x2f3a08, emissiveIntensity: 0.7 }),
     mirror: new THREE.MeshStandardMaterial({ color: 0x8b98a6, roughness: 0.08, metalness: 1.0, envMapIntensity: 1.8 }),
+    windshield: new THREE.MeshPhysicalMaterial({ color: 0x16252f, roughness: 0.04, metalness: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.15, side: THREE.DoubleSide, depthWrite: false }),
+    amber: new THREE.MeshStandardMaterial({ color: 0xff9a2a, roughness: 0.3, metalness: 0.1, emissive: 0x6b3200, emissiveIntensity: 0.9 }),
     tail: new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 0.12, 0.06), toneMapped: false }),
-    head: new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.9, 2.4), toneMapped: false }),
+    head: new THREE.MeshBasicMaterial({ color: new THREE.Color(2.45, 2.2, 1.85), toneMapped: false }),
     screen: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.16, 0.75, 0.95), toneMapped: false })
   };
   const add = (m) => { m.castShadow = true; m.receiveShadow = true; group.add(m); return m; };
@@ -920,6 +1145,14 @@ function buildScooter(aniso) {
   // 车轮
   const wf = buildWheel(0.29, 0.08, 0.12, mats); wf.position.set(0, 0.29, -0.64); wf.castShadow = true; group.add(wf);
   const wr = buildWheel(0.29, 0.085, 0.12, mats); wr.position.set(0, 0.29, 0.66); wr.castShadow = true; group.add(wr);
+  // 前挡泥板 / 刹车盘 / 卡钳
+  const fender = add(new THREE.Mesh(new RoundedBoxGeometry(0.15, 0.055, 0.4, 2, 0.025), mats.paint)); fender.position.set(0, 0.485, -0.64); fender.rotation.x = 0.22;
+  const disc = add(new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.014, 20), mats.metal)); disc.rotation.z = PI / 2; disc.position.set(0.085, 0.29, -0.64);
+  const caliper = add(new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.085, 0.11), mats.paintAccent)); caliper.position.set(0.085, 0.32, -0.52);
+  // 后减震
+  for (const s of [-1, 1]) add(cylinderBetween([s * 0.16, 0.31, 0.66], [s * 0.16, 0.5, 0.5], 0.025, mats.darkMetal));
+  // 侧撑
+  add(cylinderBetween([-0.19, 0.3, 0.2], [-0.27, 0.05, 0.28], 0.014, mats.darkMetal));
 
   // 前盾 / 后车身
   add(extrudeZY([[-0.35, 0.72], [-0.43, 0.98], [-0.35, 1.06], [-0.26, 1.01], [-0.27, 0.74], [-0.31, 0.52], [-0.39, 0.43], [-0.31, 0.36], [-0.17, 0.46], [-0.21, 0.72]], 0.43, mats.paint, 0.03));
@@ -966,11 +1199,22 @@ function buildScooter(aniso) {
   dash.position.set(0, 1.015, -0.36);
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.055), mats.screen);
   screen.position.set(0, 1.02, -0.328); group.add(screen);
+  // 风挡（半透明烟灰玻璃 + 黑色边框）
+  const shield = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.44, 4, 2), mats.windshield);
+  shield.position.set(0, 1.2, -0.515); shield.rotation.x = -0.3; shield.renderOrder = 4; group.add(shield);
+  add(cylinderBetween([-0.22, 1.02, -0.47], [-0.2, 1.4, -0.56], 0.012, mats.darkMetal));
+  add(cylinderBetween([0.22, 1.02, -0.47], [0.2, 1.4, -0.56], 0.012, mats.darkMetal));
+  add(cylinderBetween([-0.2, 1.415, -0.565], [0.2, 1.415, -0.565], 0.012, mats.darkMetal));
   // 大灯
-  const headLens = add(new THREE.Mesh(new THREE.SphereGeometry(0.082, 16, 10), mats.head));
-  headLens.scale.set(1.2, 0.85, 0.4); headLens.position.set(0, 0.82, -0.57);
-  const headRing = add(new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.016, 8, 20), mats.darkMetal));
+  const headLens = add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 18, 12), mats.head));
+  headLens.scale.set(1.18, 0.86, 0.4); headLens.position.set(0, 0.82, -0.57);
+  const headRing = add(new THREE.Mesh(new THREE.TorusGeometry(0.086, 0.015, 8, 20), mats.darkMetal));
   headRing.position.set(0, 0.82, -0.56);
+  // 转向灯 + 车标
+  for (const s of [-1, 1]) {
+    const ts = add(new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), mats.amber)); ts.position.set(s * 0.165, 0.87, -0.52);
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.02, 0.02), mats.darkMetal)).position.set(s * 0.11, 0.93, -0.525);
+  }
   // 尾灯 + 牌照
   const tail = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.035), mats.tail);
   tail.position.set(0, 0.6, 0.862); group.add(tail);
@@ -983,6 +1227,17 @@ function buildScooter(aniso) {
   const rider = new THREE.Group();
   const radd = (m) => { m.castShadow = true; rider.add(m); return m; };
   radd(capsuleBetween([0, 0.9, 0.27], [0, 1.27, 0.1], 0.165, mats.jacket, 12));
+  // 领口 + 前胸拉链 + 胸前反光条
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.09, 12), mats.jacketDark);
+  collar.position.set(0, 1.35, 0.02); radd(collar);
+  const zip = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.3, 0.012), mats.metal);
+  zip.position.set(0, 1.09, 0.015); zip.rotation.x = 0.3; radd(zip);
+  for (const s of [-1, 1]) {
+    const chest = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.03, 0.014), mats.reflect);
+    chest.position.set(s * 0.105, 1.2, 0.03); chest.rotation.x = 0.3; radd(chest);
+    const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.12), mats.reflect);
+    shoulder.position.set(s * 0.2, 1.33, 0.05); shoulder.rotation.z = s * 0.35; radd(shoulder);
+  }
   // 背部反光条
   for (const yy of [1.04, 1.15]) {
     const strip = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.052, 0.022), mats.reflect);
@@ -994,9 +1249,10 @@ function buildScooter(aniso) {
   }
   // 手臂
   for (const s of [-1, 1]) {
-    radd(capsuleBetween([s * 0.19, 1.26, 0.08], [s * 0.28, 1.1, -0.1], 0.06, mats.jacket));
-    radd(capsuleBetween([s * 0.28, 1.1, -0.1], [s * 0.28, 1.055, -0.37], 0.055, mats.jacket));
-    const glove = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), mats.plastic); glove.position.set(s * 0.28, 1.06, -0.385); radd(glove);
+    radd(capsuleBetween([s * 0.19, 1.26, 0.08], [s * 0.28, 1.1, -0.1], 0.062, mats.jacket));
+    radd(capsuleBetween([s * 0.28, 1.1, -0.1], [s * 0.28, 1.055, -0.37], 0.056, mats.jacket));
+    radd(capsuleBetween([s * 0.275, 1.1, -0.1], [s * 0.28, 1.08, -0.22], 0.063, mats.jacketDark));
+    const glove = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.05, 4, 10), mats.jacketDark); glove.rotation.z = PI / 2; glove.position.set(s * 0.28, 1.06, -0.385); radd(glove);
   }
   // 腿
   for (const s of [-1, 1]) {
@@ -1018,6 +1274,15 @@ function buildScooter(aniso) {
   // 全盔下巴护弓
   const chin = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.135, 4, 10), mats.helmet);
   chin.rotation.z = PI / 2; chin.position.set(0, 1.402, -0.088); radd(chin);
+  // 盔顶通风口 + 面罩上沿胶条 + 下巴进气口
+  for (const zz of [-0.05, 0.02, 0.09]) {
+    const vent = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.014, 0.035), mats.plastic);
+    vent.position.set(0, 1.664, zz); radd(vent);
+  }
+  const visorTrim = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.02), mats.plastic);
+  visorTrim.position.set(0, 1.556, -0.122); radd(visorTrim);
+  const chinVent = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.022, 0.02), mats.plastic);
+  chinVent.position.set(0, 1.41, -0.172); radd(chinVent);
   group.add(rider);
 
   // 外卖箱挂点
@@ -1088,36 +1353,91 @@ function buildDistantScooter(glowTex) {
 
 function buildCar(aniso, glowTex) {
   const car = new THREE.Group();
-  const paint = new THREE.MeshPhysicalMaterial({ color: 0x2a3442, metalness: 0.78, roughness: 0.22, clearcoat: 1.0, clearcoatRoughness: 0.07, envMapIntensity: 1.9 });
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0x0a1119, metalness: 0.85, roughness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 2.2 });
-  const trim = new THREE.MeshStandardMaterial({ color: 0x0b0d10, roughness: 0.5, metalness: 0.5 });
-  const chrome = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.16, metalness: 1.0, envMapIntensity: 1.8 });
-  const rimMat = new THREE.MeshStandardMaterial({ color: 0x8d959f, roughness: 0.3, metalness: 0.9, envMapIntensity: 1.4 });
-  const mats = { rubber: new THREE.MeshStandardMaterial({ color: 0x070809, roughness: 0.85 }), metal: rimMat, darkMetal: trim };
-  const addCarBox = (geo, mat, x, y, z, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; car.add(m); return m; };
+  const paint = new THREE.MeshPhysicalMaterial({ color: 0x2c3a4a, metalness: 0.72, roughness: 0.24, clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: 2.3 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x070d14, metalness: 0.9, roughness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 2.5 });
+  const trim = new THREE.MeshStandardMaterial({ color: 0x0a0c0f, roughness: 0.55, metalness: 0.38 });
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xc2cad3, roughness: 0.14, metalness: 1.0, envMapIntensity: 2.0 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.28, metalness: 0.92, envMapIntensity: 1.6 });
+  const mats = { rubber: new THREE.MeshStandardMaterial({ color: 0x070809, roughness: 0.88 }), metal: rimMat, darkMetal: trim };
+  const add = (m) => { m.castShadow = true; m.receiveShadow = true; car.add(m); return m; };
+  const addMesh = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = true; car.add(m); return m;
+  };
+  const beam = (a, b, w, d, mat) => {
+    const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+    const dir = vb.clone().sub(va); const len = dir.length();
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, d, len), mat);
+    m.position.copy(va).add(vb).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.normalize());
+    m.castShadow = true; car.add(m); return m;
+  };
+  const P = (z, y) => [-z, y];
 
-  // 下车身：低矮顺滑的轿车轮廓
-  const body = extrudeZY([[-2.16, 0.34], [-2.2, 0.58], [-2.06, 0.86], [-1.1, 0.9], [0.95, 0.89], [1.78, 0.82], [2.16, 0.62], [2.2, 0.46], [2.08, 0.32], [1.65, 0.28], [-1.65, 0.28]], 1.68, paint, 0.05);
-  car.add(body);
-  // 座舱玻璃（独立梯形，形成清晰的三厢轮廓）
-  const cabin = extrudeZY([[-1.42, 0.88], [-0.78, 1.37], [0.36, 1.39], [1.12, 0.88]], 1.46, glass, 0.035);
-  car.add(cabin);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.055, 1.14), paint); roof.position.set(0, 1.4, -0.21); roof.castShadow = true; car.add(roof);
-  // B 柱 + 腰线镀铬条
+  // 车身侧轮廓（带前后轮拱切口，圆润轿车三厢比例）
+  const bs = new THREE.Shape();
+  bs.moveTo(...P(2.16, 0.30));
+  bs.lineTo(...P(2.21, 0.50));
+  bs.lineTo(...P(2.17, 0.68));
+  bs.lineTo(...P(2.06, 0.79));
+  bs.lineTo(...P(1.52, 0.855));
+  bs.lineTo(...P(0.96, 0.895));
+  bs.lineTo(...P(-0.92, 0.905));
+  bs.lineTo(...P(-1.76, 0.87));
+  bs.lineTo(...P(-2.10, 0.81));
+  bs.lineTo(...P(-2.19, 0.68));
+  bs.lineTo(...P(-2.19, 0.48));
+  bs.lineTo(...P(-2.10, 0.30));
+  bs.lineTo(...P(-2.02, 0.27));
+  bs.lineTo(...P(-1.80, 0.27));
+  bs.lineTo(...P(-1.80, 0.34));
+  bs.absarc(1.38, 0.34, 0.42, 0, PI, false); // 后轮拱（u=1.80 → 0.96）
+  bs.lineTo(...P(-0.96, 0.34));
+  bs.lineTo(...P(-0.96, 0.27));
+  bs.lineTo(...P(0.96, 0.27));
+  bs.lineTo(...P(0.96, 0.34));
+  bs.absarc(-1.38, 0.34, 0.42, 0, PI, false); // 前轮拱（u=-0.96 → -1.80）
+  bs.lineTo(...P(1.80, 0.34));
+  bs.lineTo(...P(1.80, 0.27));
+  bs.lineTo(...P(2.02, 0.27));
+  bs.closePath();
+  car.add(extrudeShapeZY(bs, 1.56, paint, 0.045, 10));
+
+  // 座舱玻璃 + 车顶 + A/B/C 柱 + 腰线镀铬
+  car.add(extrudeZY([[0.97, 0.885], [0.37, 1.355], [-0.80, 1.375], [-1.40, 0.885]], 1.34, glass, 0.035));
+  addMesh(new RoundedBoxGeometry(1.27, 0.065, 1.13, 3, 0.035), paint, 0, 1.402, -0.21);
   for (const sx of [-1, 1]) {
-    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.5, 0.09), paint); pillar.position.set(sx * 0.735, 1.14, -0.2); car.add(pillar);
-    const belt = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.028, 2.28), chrome); belt.position.set(sx * 0.845, 0.905, -0.06); car.add(belt);
+    beam([sx * 0.705, 0.905, 0.90], [sx * 0.675, 1.345, 0.38], 0.05, 0.075, paint); // A 柱
+    beam([sx * 0.705, 0.905, -1.34], [sx * 0.675, 1.352, -0.82], 0.06, 0.09, paint); // C 柱
+    addMesh(new THREE.BoxGeometry(0.055, 0.48, 0.075), paint, sx * 0.705, 1.14, -0.22); // B 柱
+    addMesh(new THREE.BoxGeometry(0.022, 0.028, 2.26), chrome, sx * 0.722, 0.905, -0.2); // 腰线镀铬
+    addMesh(new THREE.BoxGeometry(0.048, 0.075, 1.05), trim, sx * 0.72, 0.90, -0.22); // 窗下黑饰条
+    // 车门缝 + 门把手
+    addMesh(new THREE.BoxGeometry(0.012, 0.46, 0.016), trim, sx * 0.836, 0.63, 0.28);
+    addMesh(new THREE.BoxGeometry(0.012, 0.46, 0.016), trim, sx * 0.836, 0.63, -0.82);
+    addMesh(new THREE.BoxGeometry(0.022, 0.032, 0.15), chrome, sx * 0.84, 0.84, 0.08);
+    addMesh(new THREE.BoxGeometry(0.022, 0.032, 0.15), chrome, sx * 0.84, 0.84, -0.9);
+    // 侧裙
+    addMesh(new THREE.BoxGeometry(0.045, 0.085, 2.32), trim, sx * 0.825, 0.295, 0);
+    // 后视镜
+    addMesh(new RoundedBoxGeometry(0.17, 0.085, 0.11, 2, 0.028), paint, sx * 0.89, 0.985, 0.62);
+    addMesh(new THREE.BoxGeometry(0.09, 0.032, 0.04), trim, sx * 0.80, 0.965, 0.66);
   }
-  // 车轮
+  // 车顶鲨鱼鳍天线
+  addMesh(new THREE.BoxGeometry(0.028, 0.065, 0.16), paint, 0, 1.465, -0.86);
+
+  // 车轮（外凸于车身、带五辐轮毂）
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const w = buildWheel(0.33, 0.095, 0.2, mats); w.position.set(sx * 0.82, 0.33, sz * 1.38); w.castShadow = true; car.add(w);
+    const w = buildWheel(0.34, 0.10, 0.21, mats); w.position.set(sx * 0.82, 0.34, sz * 1.38); w.castShadow = true; car.add(w);
   }
-  // 前脸：格栅 / 镀铬条 / 下进气 / 牌照
-  addCarBox(new THREE.BoxGeometry(0.98, 0.15, 0.05), trim, 0, 0.52, 2.205);
-  addCarBox(new THREE.BoxGeometry(1.06, 0.026, 0.065), chrome, 0, 0.625, 2.2);
-  addCarBox(new THREE.BoxGeometry(1.22, 0.1, 0.05), trim, 0, 0.36, 2.19);
-  const plateMat = new THREE.MeshStandardMaterial({ map: makePlateTex('粤B·D6688'), roughness: 0.5, metalness: 0.2, emissive: 0x0a1524, emissiveIntensity: 0.6 });
-  addCarBox(new THREE.PlaneGeometry(0.44, 0.14), plateMat, 0, 0.44, 2.225);
+
+  // 前脸：格栅 / 镀铬条 / 下进气 / 蓝牌
+  addMesh(new RoundedBoxGeometry(0.58, 0.15, 0.06, 2, 0.025), trim, 0, 0.62, 2.185);
+  for (const yy of [0.585, 0.62, 0.655]) addMesh(new THREE.BoxGeometry(0.52, 0.014, 0.022), chrome, 0, yy, 2.218);
+  addMesh(new THREE.BoxGeometry(0.085, 0.048, 0.02), chrome, 0, 0.62, 2.226);
+  addMesh(new RoundedBoxGeometry(1.16, 0.13, 0.06, 2, 0.03), trim, 0, 0.375, 2.155);
+  addMesh(new THREE.BoxGeometry(1.2, 0.02, 0.035), chrome, 0, 0.445, 2.168);
+  const plateMat = new THREE.MeshStandardMaterial({ map: makePlateTex('粤B·D6688', true), roughness: 0.55, metalness: 0.15 });
+  addMesh(new THREE.PlaneGeometry(0.44, 0.14), plateMat, 0, 0.515, 2.232);
 
   const headMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 3.0, 2.3), toneMapped: false });
   const drlMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.2, 1.35, 1.55), toneMapped: false });
@@ -1126,17 +1446,31 @@ function buildCar(aniso, glowTex) {
   const headSprites = [];
   const tailSprites = [];
   for (const sx of [-1, 1]) {
-    addCarBox(new THREE.BoxGeometry(0.36, 0.075, 0.06), headMat, sx * 0.55, 0.72, 2.155);
-    addCarBox(new THREE.BoxGeometry(0.34, 0.02, 0.05), drlMat, sx * 0.55, 0.665, 2.165);
+    // 大灯总成：熏黑灯壳 + 双投影 + 透镜 + 日行灯带
+    addMesh(new RoundedBoxGeometry(0.44, 0.17, 0.1, 2, 0.04), trim, sx * 0.545, 0.72, 2.10);
+    addMesh(new RoundedBoxGeometry(0.32, 0.075, 0.035, 2, 0.018), headMat, sx * 0.545, 0.73, 2.163);
+    for (const px of [-0.085, 0.085]) {
+      const proj = new THREE.SphereGeometry(0.048, 12, 8); proj.scale(1, 0.85, 0.5);
+      addMesh(proj, headMat, sx * 0.545 + px, 0.735, 2.18);
+      addMesh(new THREE.TorusGeometry(0.05, 0.01, 6, 14), chrome, sx * 0.545 + px, 0.735, 2.185);
+    }
+    addMesh(new THREE.BoxGeometry(0.34, 0.02, 0.03), drlMat, sx * 0.545, 0.668, 2.172);
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xfff0d2, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-    sp.position.set(sx * 0.55, 0.72, 2.22); sp.scale.set(0.85, 0.85, 1); car.add(sp);
+    sp.position.set(sx * 0.545, 0.73, 2.22); sp.scale.set(0.8, 0.8, 1); car.add(sp);
     headMats.push({ mat: headMat, base: 1.0, sprite: sp });
     headSprites.push(sp);
-    addCarBox(new THREE.BoxGeometry(0.42, 0.06, 0.045), tailMat, sx * 0.54, 0.78, -2.2);
+    // 尾灯总成
+    addMesh(new THREE.BoxGeometry(0.46, 0.085, 0.05), tailMat, sx * 0.56, 0.79, -2.185);
+    addMesh(new THREE.BoxGeometry(0.14, 0.028, 0.03), chrome, sx * 0.78, 0.79, -2.19);
     const tsp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff2a18, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-    tsp.position.set(sx * 0.54, 0.78, -2.25); tsp.scale.set(0.7, 0.7, 1); car.add(tsp);
+    tsp.position.set(sx * 0.56, 0.79, -2.24); tsp.scale.set(0.7, 0.7, 1); car.add(tsp);
     tailSprites.push(tsp);
   }
+  // 车尾镀铬条 / 后保险杠 / 后牌照
+  addMesh(new THREE.BoxGeometry(0.86, 0.02, 0.03), chrome, 0, 0.855, -2.19);
+  addMesh(new RoundedBoxGeometry(1.18, 0.12, 0.06, 2, 0.03), trim, 0, 0.37, -2.155);
+  addMesh(new THREE.PlaneGeometry(0.44, 0.14), plateMat, 0, 0.57, -2.212, 0, PI, 0);
+
   // 车头灯锥
   const cg = new THREE.CylinderGeometry(0.16, 1.75, 10, 24, 1, true);
   const cm = new THREE.ShaderMaterial({
@@ -1243,9 +1577,12 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
 
   const sky = buildSky(scene);
   const skyline = buildSkyline(scene);
+  const farTowers = buildFarTowers(scene);
   const road = buildRoad(scene, pbr);
   const buildings = buildBuildings(scene, pbr, aniso);
   const lamps = buildLamps(scene, glowTex);
+  const dressing = buildStreetDressing(scene);
+  const cables = buildCables(scene);
   // 端头横楼与 +Z 延伸段的暖色洗墙灯（随路灯预设一起开关）
   const endLights = [];
   for (const x of [-12.5, 12.5]) {
@@ -1280,9 +1617,9 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
 
   // 大灯光晕
   const headHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe4b8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-  headHalo.position.set(0, 0.82, -0.64); headHalo.scale.set(0.62, 0.62, 1); hero.add(headHalo);
+  headHalo.position.set(0, 0.82, -0.64); headHalo.scale.set(0.5, 0.5, 1); hero.add(headHalo);
   const tailHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff2a18, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-  tailHalo.position.set(0, 0.6, 0.9); tailHalo.scale.set(0.62, 0.62, 1); hero.add(tailHalo);
+  tailHalo.position.set(0, 0.6, 0.9); tailHalo.scale.set(0.55, 0.55, 1); hero.add(tailHalo);
 
   const heroSpot = new THREE.SpotLight(0xfff0d6, 120, 26, 0.44, 0.6, 1.6);
   heroSpot.position.set(0, 0.84, -0.62);
@@ -1292,6 +1629,12 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   // 轻量跟机补光：仅近景有效（距离 9m），让主角与近处立面在夜里不至于糊成剪影
   const camFill = new THREE.PointLight(0xa9c2f0, 2.0, 9, 2.0);
   scene.add(camFill);
+  // 主角轮廓光：从后上方打亮头盔/肩线/外卖箱边缘
+  const heroRim = new THREE.PointLight(0xbcd6ff, 0, 4.6, 2.0);
+  heroRim.position.set(0.38, 1.88, 1.05); hero.add(heroRim);
+  // 主角前侧补光：贴近车头左前上方，专门打亮骑手胸前/头盔面罩
+  const heroFill = new THREE.PointLight(0xd6e4ff, 0, 3.6, 2.0);
+  heroFill.position.set(-0.62, 1.92, -0.92); hero.add(heroFill);
 
   // 远景电鸡
   const distant = buildDistantScooter(glowTex);
@@ -1310,8 +1653,9 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   };
 
   const world = {
-    pbr, sky, skyline, road, buildings, lamps, rain, ripples, mists, hemi, sun, hero, heroSpot, car, distant, envTextures,
+    pbr, sky, skyline, farTowers, road, buildings, lamps, dressing, cables, rain, ripples, mists, hemi, sun, hero, heroSpot, car, distant, envTextures,
     glowTextures: { glowTex, streakTex },
+    aoHidden: [sky.mesh, rain.mesh, ripples.mesh, cables].filter(Boolean),
     currentPreset: null,
     time: 0,
     stats: {
@@ -1323,8 +1667,8 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
   // 收集所有自发光灯箱 / 光晕材质，供预设切换
   world.glowSprites = [];
   lamps.halos.forEach(h => world.glowSprites.push({ mat: h.sprite.material, sprite: h.sprite, base: h.base, kind: 'lamp' }));
-  world.glowSprites.push({ mat: headHalo.material, sprite: headHalo, base: 0.55, kind: 'hero' });
-  world.glowSprites.push({ mat: tailHalo.material, sprite: tailHalo, base: 0.55, kind: 'tail' });
+  world.glowSprites.push({ mat: headHalo.material, sprite: headHalo, base: 0.45, kind: 'hero' });
+  world.glowSprites.push({ mat: tailHalo.material, sprite: tailHalo, base: 0.45, kind: 'tail' });
 
   // 静态位置写进路面灯光 uniform
   lamps.lampMats.forEach((l, i) => road.U.uLampPos.value[i].copy(l.lampPos));
@@ -1388,6 +1732,8 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
     hero.userData.mats.tail.color.setRGB(3.2 * preset.tailGlow, 0.16 * preset.tailGlow, 0.08 * preset.tailGlow);
     if (preset.camFill) { camFill.intensity = preset.camFill.intensity; camFill.color.set(preset.camFill.color || '#a9c2f0'); camFill.distance = preset.camFill.distance || 9; }
     else camFill.intensity = 0;
+    heroRim.intensity = preset.heroRim || 0;
+    heroFill.intensity = preset.heroFill || 0;
     car.userData.spot.intensity = preset.car.spot;
     car.userData.coneMat.uniforms.uColor.value.set(preset.car.color);
     car.userData.coneMat.uniforms.uStrength.value = 0.04 * preset.car.cone;
@@ -1412,6 +1758,8 @@ export async function buildWorld(scene, renderer, { aniso = 4 } = {}) {
     setV3(U.uAmbient.value, preset.roadAmbient.color, preset.roadAmbient.scale);
     setV3(U.uAsphaltTint.value, preset.asphaltTint);
     U.uSunDir.value.copy(sd); setV3(U.uSunColor.value, preset.sun.roadColor, preset.sun.road);
+    if (preset.sunShadow) U.uSunShadow.value.set(preset.sunShadow.edge, preset.sunShadow.soft, preset.sunShadow.strength, 1);
+    else U.uSunShadow.value.set(0, 1, 0, 0);
     for (let i = 0; i < 6; i++) setV3(U.uLampColor.value[i], preset.lamp.color, preset.lamp.road);
     setV3(U.uLampColor.value[6], preset.hero.spotColor, preset.hero.road);
     setV3(U.uLampColor.value[7], preset.car.spotColor, preset.car.road);

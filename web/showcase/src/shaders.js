@@ -131,6 +131,7 @@ export const ROAD_SHADER = {
     uniform vec3 uAsphaltTint;
     uniform vec3 uSunDir;
     uniform vec3 uSunColor;
+    uniform vec4 uSunShadow; // x: 阴影边界 x, y: 过渡宽度, z: 强度, w: 开关
     uniform vec3 uLampPos[8];
     uniform vec3 uLampColor[8];
     varying vec4 vUv;
@@ -246,9 +247,16 @@ export const ROAD_SHADER = {
       float specPow = mix(10.0, 300.0, 1.0 - roughWet);
       vec3 sunDir = normalize(uSunDir);
       float sunNdl = max(dot(N, sunDir), 0.0);
-      diff += uSunColor * sunNdl;
+      // 晴天右侧楼群投到路面的软阴影（路面是自定义 shader，不参与引擎阴影贴图）
+      float sunShade = 1.0;
+      if (uSunShadow.w > 0.001) {
+        float bld = smoothstep(uSunShadow.x - uSunShadow.y, uSunShadow.x + uSunShadow.y, vWorldPos.x);
+        float gap = 0.84 + 0.16 * noise(vec2(vWorldPos.z * 0.27, 3.7));
+        sunShade = 1.0 - uSunShadow.z * bld * gap;
+      }
+      diff += uSunColor * sunNdl * sunShade;
       vec3 sunH = normalize(sunDir + V);
-      spec += uSunColor * pow(max(dot(N, sunH), 0.0), specPow) * 0.55;
+      spec += uSunColor * pow(max(dot(N, sunH), 0.0), specPow) * 0.55 * sunShade;
       for (int i = 0; i < 8; i++) {
         vec3 L = uLampPos[i] - vWorldPos;
         float d2 = dot(L, L);
