@@ -1767,9 +1767,11 @@ export async function buildWorld(scene, renderer, { aniso = 4, street = 'showcas
   // 注意：GTAOPass 的 G-buffer 覆盖渲染会设置 scene.overrideMaterial，此时绝不能刷新反射，
   // 否则反射 RT 会被法线颜色（彩虹色）覆盖，路面下一帧采样到它就会出现大面积彩色水渍。
   let reflTick = 0;
+  let reflEnabled = true;
+  world.setReflections = (on) => { reflEnabled = !!on; };
   const origReflOBR = road.reflector.onBeforeRender;
   road.reflector.onBeforeRender = function (r, s, c) {
-    if (s.overrideMaterial) return;
+    if (!reflEnabled || s.overrideMaterial) return;
     if (world._pausedRefl || (reflTick++ % (STREET.length > 300 ? 3 : 2)) === 0) origReflOBR.call(this, r, s, c);
   };
 

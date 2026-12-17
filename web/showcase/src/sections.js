@@ -195,17 +195,26 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
   // 保证场景完整；配额恢复后重新生成 GLB 即可自动替换为图生3D 资产。
   function fallbackTree(g, x, z, ry, scale) {
     const t = new THREE.Group(); t.position.set(x, 0, z); t.rotation.y = ry; t.scale.setScalar(scale); g.add(t);
-    cyl(t, 0.16, 0.24, 2.4, mats.wood, 0, 1.2, 0, 8);
-    const fol = new THREE.MeshStandardMaterial({ color: 0x2c6a3c, roughness: 0.92 });
-    const fol2 = new THREE.MeshStandardMaterial({ color: 0x3a8048, roughness: 0.92 });
-    sphere(t, 1.55, fol, 0, 3.5, 0, 12).scale.set(1.15, 0.9, 1.15);
-    sphere(t, 1.1, fol2, 0.8, 4.2, 0.4, 10); sphere(t, 1.0, fol, -0.85, 4.0, -0.35, 10);
-    sphere(t, 0.9, fol2, 0.2, 4.7, 0.6, 10);
-    box(t, 1.2, 0.25, 1.2, mats.concreteDark, 0, 0.12, 0);
+    // 树干 + 两根分枝，避免「棒棒糖」剪影
+    cyl(t, 0.14, 0.24, 2.5, mats.wood, 0, 1.25, 0, 8);
+    const br1 = cyl(t, 0.055, 0.085, 1.35, mats.wood, -0.34, 2.82, 0.1, 6); br1.rotation.z = 0.62;
+    const br2 = cyl(t, 0.05, 0.08, 1.2, mats.wood, 0.32, 2.95, -0.12, 6); br2.rotation.z = -0.55; br2.rotation.x = 0.25;
+    // 树冠：多团错落叶簇 + 轻微自发光，阴雨黄昏也能读出层次而不是一团黑
+    const fol = new THREE.MeshStandardMaterial({ color: 0x2f6b42, roughness: 0.9, emissive: 0x0b2412, emissiveIntensity: 0.5 });
+    const fol2 = new THREE.MeshStandardMaterial({ color: 0x3f8750, roughness: 0.88, emissive: 0x0e2c17, emissiveIntensity: 0.5 });
+    const fol3 = new THREE.MeshStandardMaterial({ color: 0x24563a, roughness: 0.92, emissive: 0x081d0f, emissiveIntensity: 0.45 });
+    sphere(t, 1.5, fol, 0, 3.55, 0, 12).scale.set(1.18, 0.82, 1.12);
+    sphere(t, 1.05, fol2, 0.95, 4.15, 0.38, 10).scale.set(1.05, 0.85, 1.0);
+    sphere(t, 1.0, fol, -0.98, 4.0, -0.32, 10).scale.set(1.0, 0.88, 1.05);
+    sphere(t, 0.92, fol2, 0.15, 4.72, 0.62, 10).scale.set(1.1, 0.8, 1.0);
+    sphere(t, 0.86, fol3, -0.28, 4.58, -0.72, 10).scale.set(1.05, 0.82, 1.05);
+    sphere(t, 0.78, fol2, 0.58, 3.38, -0.62, 10);
+    sphere(t, 0.72, fol3, -0.62, 3.28, 0.58, 10);
+    box(t, 1.25, 0.24, 1.25, mats.concreteDark, 0, 0.12, 0);
     return t;
   }
   function placeTree(g, x, z, ry, scale) {
-    if (mTree) return placeTree(g, x, 0, z, ry, scale);
+    if (mTree) return placeModel(g, mTree, x, 0, z, ry, scale);
     return fallbackTree(g, x, z, ry, scale);
   }
   function placeCart(g, x, z, ry, scale = 1) {
