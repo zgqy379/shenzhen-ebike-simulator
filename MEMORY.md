@@ -169,5 +169,13 @@
 - 五段：S1 写字楼园区出口（限速 10）/ S2 商务区辅道（25）/ S3 主干道（25）/ S4 电子市场步行街（推车 ≤6 km/h、不耗电、超速触发 R04）/ S5 城中村深巷（车道 x∈[-8.05,-5.65]、限速 10）；场景件在 `web/showcase/src/sections.js`，按 z 只显示当前段 ±24 m。
 - 事件库 46（`web/play/src/events46.js` 34 扩展 + `game/Assets/Config` 12 M1；自动 20 / 选择 26），按五段事件池调度；结局 7 个，新增「夜宵局」（心态≥60、无罚款、19:30 前、见闻含「夜宵局」）。
 - 图生3D：已生成 `delivery_box`、`scooter`（`资产/图生3D/raw/*_sf3d_8k.glb`）；Web 端 GLB 经 `gltf-transform draco` 压缩并由本地 `DRACOLoader` 解码（解码器 `web/showcase/vendor/jsm/libs/draco/`，Apache 2.0；须保留 “Powered by Stability AI”）。`rider_scooter / food_cart / street_tree / delivery_trike` 待 SF3D 匿名 ZeroGPU 日配额恢复（约 2026-12-18 晚）后补，当前程序化兜底且 `SF3D_AVAILABLE` 门控避免 404。
-- PWA 缓存 `szdq-web-play-v4`，`precache-manifest.json` 83 项；CI `web-play.yml` 只本地校验 YAML，未在 GitHub Actions 实跑；`adb` 不在 PATH，真机未验证；KTX2 未做（无 `toktx`）。
+- PWA 缓存 `szdq-web-play-v5`，`precache-manifest.json` 85 项（含 UI 字体）；CI `web-play.yml` 只本地校验 YAML，未在 GitHub Actions 实跑；`adb` 不在 PATH，真机未验证；KTX2 未做（无 `toktx`）。
 - 共享机器性能读数受外部 node/msedge 进程（CPU 66–95%）影响，夜雨采样 22–36 FPS 波动，不能当稳定基线。
+
+## Web 界面重设计（2026-12-17 晚）
+
+- 用户反馈「游戏 UI AI 味太重」→ `web/play/` 全部界面改为「收工 · 路牌与仪表」纪实通勤风：暖黑 `#0c0b0a/#15130f` + 纸白 `#f2ece0` + 单一琥珀 `#f6b51d`，去掉玻璃卡/青紫渐变/胶囊 chip/发光/大圆角。
+- 字体：`index.html` 用 `@font-face` 引 `../../UI设计/字体/SmileySans-Oblique.ttf`（标题）与 `Barlow-SemiBold.ttf`（数字），两枚字体已进 `precache-manifest.json`（85 项）并升 SW 到 `szdq-web-play-v5`。
+- 结构：`index.html` 重写 CSS/DOM（保留全部 ID 与 `.chip.active` 约定）；`hud.js` 事件选项 `kbd + ev-body`、店铺提示 `E` 键帽、拍照计数「拍照模式 · N 张」、静音按钮「静音/声音」。
+- 布局坑：`body:has(#pause-screen:not(.hidden)) #hud` 隐藏 HUD，避免暂停/结算时顶部按钮透出；`body.touch` 隐藏键位表与存档码导入行并压缩标题/导语/间距，844×390 开始界面才能一屏放下琥珀主按钮；`?test=1` 会直接进骑行模式，截开始界面不要带该参数。
+- 证据：`验收/M0/Web界面重设计-20261217/`（23 张截图 + `result.json` + `验收报告.md`），回归 48/48，0 错误/0 外部请求；桌面 78.2 FPS，移动 94.1 FPS；PWA 缓存 85 项离线 reload 通过。

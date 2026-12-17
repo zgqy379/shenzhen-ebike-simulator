@@ -1,0 +1,763 @@
+{
+  "ranAt": "2026-12-17T14:19:46.625Z",
+  "url": "http://127.0.0.1:65282/web/play/index.html",
+  "checks": [
+    {
+      "name": "load: 场景与配置加载完成",
+      "ok": true,
+      "detail": {
+        "loadMs": 7129
+      }
+    },
+    {
+      "name": "config: 读取 game/Assets/Config 成功（12 M1 + 34 扩展 = 46 事件）",
+      "ok": true,
+      "detail": {
+        "sources": 18,
+        "events": 46,
+        "errors": []
+      }
+    },
+    {
+      "name": "config: 参数与需求基准一致",
+      "ok": true,
+      "detail": {
+        "maxSpeedKmh": 25,
+        "accelTime0to20s": 4.5,
+        "brakeDistance20DryM": 3.2,
+        "minTurnRadiusM": 1.8,
+        "maxLeanDeg": 18,
+        "batteryStartPercent": 40,
+        "clockStart": "18:00"
+      }
+    },
+    {
+      "name": "world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位",
+      "ok": true,
+      "detail": {
+        "streetLength": 852,
+        "routeLength": 800,
+        "buildings": 122,
+        "signs": 281,
+        "traffic": 12,
+        "pedestrians": 14,
+        "shops": 7
+      }
+    },
+    {
+      "name": "ui: 加载后显示开始界面",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "start: 点击开始后进入骑行 HUD",
+      "ok": true,
+      "detail": {
+        "routeDest": "800 m",
+        "weather": "雨夜霓虹 · 暴雨"
+      }
+    },
+    {
+      "name": "ride: 按住 W 前进且 HUD 速度一致",
+      "ok": true,
+      "detail": {
+        "speedKmh": 7.2,
+        "hud": "7",
+        "z": 40.4
+      }
+    },
+    {
+      "name": "ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 7.2
+      }
+    },
+    {
+      "name": "section: S1 园区出口限速 10 km/h（按住 W 到底也不超）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 10,
+        "section": "S1"
+      }
+    },
+    {
+      "name": "ride: S3 最高速度硬上限 ≤ 25 km/h",
+      "ok": true,
+      "detail": {
+        "speedKmh": 25,
+        "section": "S3"
+      }
+    },
+    {
+      "name": "ride: 刹车减速（雨夜 ×1.4 制动距离）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 6.16
+      }
+    },
+    {
+      "name": "ride: A 左转改变航向/横移",
+      "ok": true,
+      "detail": {
+        "dx": -0.49,
+        "headingDeg": 33.6,
+        "leanDeg": 6.9
+      }
+    },
+    {
+      "name": "ride: 倾角 ≤ 18°",
+      "ok": true,
+      "detail": {
+        "leanDeg": 6.9
+      }
+    },
+    {
+      "name": "camera: V 在追尾/第一人称/远景间切换",
+      "ok": true,
+      "detail": {
+        "cam1": "first",
+        "cam2": "far",
+        "cam3": "chase",
+        "firstPos": [
+          -7,
+          1.34,
+          -44.14
+        ]
+      }
+    },
+    {
+      "name": "sections: 五段场景装配 + SF3D 电鸡（Draco）解码加载成功",
+      "ok": true,
+      "detail": {
+        "models": {
+          "scooter": true,
+          "rider_scooter": false,
+          "food_cart": false,
+          "street_tree": false,
+          "delivery_trike": false
+        },
+        "counts": {
+          "S1": 68,
+          "S2": 101,
+          "S3": 127,
+          "S4": 54,
+          "S5": 113
+        },
+        "visible": {
+          "S1": true,
+          "S2": true,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      }
+    },
+    {
+      "name": "section: 超速驶入 S4 步行街触发 R04「误入一级限行区」",
+      "ok": true,
+      "detail": {
+        "section": "S4",
+        "z": -520.4,
+        "event": "R04"
+      }
+    },
+    {
+      "name": "section: 选择推行 → 进入推车模式（限速 6 km/h、HUD 推行徽标、解锁「限行区」）",
+      "ok": true,
+      "detail": {
+        "pushing": true,
+        "speedKmh": 6,
+        "pushOn": true,
+        "chronicle": [
+          "限行区"
+        ]
+      }
+    },
+    {
+      "name": "section: S4 步行街电门无效（推行 ≤ 6 km/h、不耗电）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 6,
+        "batteryBefore": 39.472898604252364,
+        "batteryAfter": 39.472898604252364
+      }
+    },
+    {
+      "name": "section: S5 深巷车道收窄 + 限速 10 km/h",
+      "ok": true,
+      "detail": {
+        "section": "S5",
+        "x": -5.65,
+        "speedKmh": 9.98,
+        "routeHint": "深巷 · 家就在前面"
+      }
+    },
+    {
+      "name": "audio: Web Audio 启动且程序化配乐在推进",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "context": "running",
+        "musicOn": true,
+        "musicStep0": 42,
+        "musicStep1": 43
+      }
+    },
+    {
+      "name": "shop: 减速靠近店铺出现购买提示，按 E 消费并加心态",
+      "ok": true,
+      "detail": {
+        "prompt": "E购买 老街糖水铺 · 芝麻糊 ¥5（心态 +6）",
+        "walletBefore": 50,
+        "walletAfter": 45,
+        "statusBefore": 72,
+        "statusAfter": 78
+      }
+    },
+    {
+      "name": "shop: 同一家店不可重复购买",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "event: T03 弹出选择型事件横幅",
+      "ok": true,
+      "detail": {
+        "id": "T03",
+        "choices": 3
+      }
+    },
+    {
+      "name": "cinematic: T03 迎面事件自动切电影·迎面镜头（≤3s）",
+      "ok": true,
+      "detail": {
+        "mode": "cine-front"
+      }
+    },
+    {
+      "name": "event: 数字键 3 选择后事件解决并扣状态",
+      "ok": true,
+      "detail": {
+        "eventsResolvedBefore": 1,
+        "eventsResolvedAfter": 2,
+        "statusBefore": 78,
+        "statusAfter": 63
+      }
+    },
+    {
+      "name": "event: W01 突降暴雨切换为雨夜场景并扣心态",
+      "ok": true,
+      "detail": {
+        "weather": "night-rain",
+        "statusBefore": 63,
+        "statusAfter": 61
+      }
+    },
+    {
+      "name": "event: 进入机动车道 2.5s 触发 R01 无人机喊话",
+      "ok": true,
+      "detail": {
+        "id": "R01",
+        "kind": "choice"
+      }
+    },
+    {
+      "name": "event: R01 靠边接受检查扣 50 元并计入罚款",
+      "ok": true,
+      "detail": {
+        "walletBefore": 45,
+        "walletAfter": -5,
+        "fines": 1
+      }
+    },
+    {
+      "name": "pause: Esc 打开暂停面板",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pause: 暂停时事件倒计时冻结",
+      "ok": true,
+      "detail": {
+        "beforePause": 5.67,
+        "pausedA": 5.65,
+        "pausedB": 5.65
+      }
+    },
+    {
+      "name": "pause: 继续后事件倒计时恢复且面板关闭",
+      "ok": true,
+      "detail": {
+        "resumedTimer": 5.18
+      }
+    },
+    {
+      "name": "time: 黄昏→入夜 连续时段随游戏时钟插值切换",
+      "ok": true,
+      "detail": {
+        "weather": "dusk-to-night",
+        "duskLabel": "黄昏→入夜 · 连续时段",
+        "nightLabel": "黄昏→入夜 · 连续时段"
+      }
+    },
+    {
+      "name": "cinematic: C 触发侧移镜头且 3s 自动回落；cine-front 可独立触发",
+      "ok": true,
+      "detail": {
+        "side": "cine-side",
+        "sideTimer": 2.36,
+        "fellBack": true,
+        "after": "chase",
+        "front": "cine-front",
+        "frontTimer": 2.43
+      }
+    },
+    {
+      "name": "photo: Tab 进入拍照模式（暂停模拟、隐藏 HUD、取景框显示）",
+      "ok": true,
+      "detail": {
+        "photoVisible": true,
+        "bodyClass": "photo-mode",
+        "distDelta": 0
+      }
+    },
+    {
+      "name": "photo: 轨道旋转 / 缩放 / 拍摄导出 JPEG 成功",
+      "ok": true,
+      "detail": {
+        "orbit": {
+          "az": -0.5956450054532387,
+          "el": 0.46180714128460887
+        },
+        "capture": {
+          "count": 1,
+          "length": 276475,
+          "prefix": "data:image/jpeg;base64,"
+        }
+      }
+    },
+    {
+      "name": "photo: 退出拍照恢复 HUD 与骑行",
+      "ok": true,
+      "detail": {
+        "bodyClass": ""
+      }
+    },
+    {
+      "name": "perf: 桌面运行态帧率",
+      "ok": true,
+      "detail": {
+        "fps": 78.2,
+        "calls": 2111,
+        "tris": 1654287,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "name": "finish: 到达 800m 终点弹出结算",
+      "ok": true,
+      "detail": {
+        "ending": "推车回家",
+        "state": {
+          "clock": "19:20",
+          "wallet": -5,
+          "status": 64,
+          "distance": 800,
+          "eventsResolved": 4,
+          "fines": 1,
+          "purchased": 1
+        },
+        "saveCodePrefix": "SZDQ1-eyJ2Ij"
+      }
+    },
+    {
+      "name": "save: 结算展示校验存档码与跨局见闻录",
+      "ok": true,
+      "detail": {
+        "codeLen": 131,
+        "chronicle": [
+          "限行区",
+          "大厦亮灯"
+        ]
+      }
+    },
+    {
+      "name": "save: 存档码清空后导入可恢复见闻录，损坏码被校验拒绝",
+      "ok": true,
+      "detail": {
+        "cleared": 0,
+        "imported": true,
+        "restored": 2,
+        "bad": "存档码校验失败（可能复制不完整）"
+      }
+    },
+    {
+      "name": "restart: 再来一局重置状态",
+      "ok": true,
+      "detail": {
+        "phase": "riding",
+        "distance": 0,
+        "wallet": 50
+      }
+    },
+    {
+      "name": "crash: 摔车扣心态 15 / 损失 8 秒 / 1s 硬直",
+      "ok": true,
+      "detail": {
+        "crashes": 1,
+        "stun": 0.72,
+        "status": 55
+      }
+    },
+    {
+      "name": "mobile: 触屏环境启用虚拟摇杆与踏板",
+      "ok": true,
+      "detail": {
+        "bodyTouch": true,
+        "display": "block",
+        "joy": true
+      }
+    },
+    {
+      "name": "mobile: 按住油门踏板电鸡加速",
+      "ok": true,
+      "detail": {
+        "speedKmh": 9.85,
+        "fps": 94.1,
+        "calls": 583,
+        "tris": 593535
+      }
+    },
+    {
+      "name": "mobile: 模拟移动视口帧率可测",
+      "ok": true,
+      "detail": {
+        "fps": 94.1,
+        "calls": 583
+      }
+    },
+    {
+      "name": "pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载",
+      "ok": true,
+      "detail": {
+        "sw": {
+          "manifest": true,
+          "supported": true,
+          "scope": "http://127.0.0.1:65282/web/play/",
+          "controller": true
+        },
+        "cache": {
+          "caches": [
+            "szdq-web-play-v5"
+          ],
+          "entries": 85
+        },
+        "offlineSources": 18
+      }
+    },
+    {
+      "name": "events: 46 事件库全部可触发（12 M1 + 34 扩展）",
+      "ok": true,
+      "detail": {
+        "total": 46,
+        "missing": [],
+        "auto": 20,
+        "choice": 26,
+        "autoIds": [
+          "T01",
+          "R06",
+          "W01",
+          "F01",
+          "F02",
+          "R03",
+          "R07",
+          "W03",
+          "W04",
+          "W05",
+          "W06",
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A06",
+          "F03",
+          "F04",
+          "F05",
+          "F06"
+        ],
+        "badChoice": null,
+        "resolved": 26
+      }
+    },
+    {
+      "name": "ending: 答应同事夜宵局 → 结算结局「夜宵局」",
+      "ok": true,
+      "detail": {
+        "event": "P02",
+        "chronicle": [
+          "夜宵局"
+        ],
+        "status": 74,
+        "fines": 0,
+        "clockSec": 66062.70000000006,
+        "ending": "夜宵局"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "file": "01-开始界面.png",
+      "label": "开始界面：800m S3 长街、四时段天气选择、操作说明、存档码导入"
+    },
+    {
+      "file": "02-骑行-雨夜.png",
+      "label": "雨夜骑行：追尾镜头、HUD、湿路反射、800m 长街"
+    },
+    {
+      "file": "11-第一人称-仪表盘.png",
+      "label": "第一人称视角：车把 3D 数字仪表盘（速度/电量/时钟）"
+    },
+    {
+      "file": "15-S4-误入步行街-R04.png",
+      "label": "S4 电子市场步行街入口：牌楼 + 限行公告牌 + R04 事件（掉头 / 下车推行）"
+    },
+    {
+      "file": "16-S4-步行街-灯笼与地砖.png",
+      "label": "S4 步行街中段：灯笼串、地砖铺装、摊位遮阳棚、霓虹竖招、推行徽标"
+    },
+    {
+      "file": "17-S5-城中村深巷.png",
+      "label": "S5 城中村深巷：握手楼夹墙、晾衣杆、空调外机、竖招牌、肠粉摊与家门口"
+    },
+    {
+      "file": "18-S1-写字楼园区出口.png",
+      "label": "S1 写字楼园区出口：园区门架、道闸、保安亭、充电桩棚、导视牌与停放的电鸡"
+    },
+    {
+      "file": "19-S2-商务区辅道.png",
+      "label": "S2 商务区辅道：公交站台/候车亭、地铁口、咖啡外摆、绿篱花箱与停放车辆"
+    },
+    {
+      "file": "19b-S3-路牌门架与人行天桥.png",
+      "label": "S3 主干道三分离：蓝色路牌门架、人行天桥、隔离花箱护栏"
+    },
+    {
+      "file": "13-店铺互动.png",
+      "label": "路边店铺互动提示：老街糖水铺（芝麻糊 ¥5，心态 +6）"
+    },
+    {
+      "file": "03-事件-逆行电鸡.png",
+      "label": "事件横幅：T03 逆行电鸡迎面而来（电影·迎面镜头 + 三选项）"
+    },
+    {
+      "file": "04-事件-无人机喊话.png",
+      "label": "违规触发：R01 无人机空中喊话"
+    },
+    {
+      "file": "05-暂停面板.png",
+      "label": "暂停面板：四时段天气切换、画质开关、声音/配乐开关、继续/重开"
+    },
+    {
+      "file": "10-连续时段-黄昏.png",
+      "label": "黄昏 → 入夜 连续时段：18:05 黄昏雨后色调（刹车 ×1.2 起步）"
+    },
+    {
+      "file": "10b-连续时段-入夜.png",
+      "label": "黄昏 → 入夜 连续时段：19:10 雨夜霓虹色调（刹车 ×1.4）"
+    },
+    {
+      "file": "12-电影镜头-侧移.png",
+      "label": "电影镜头 1：低机位侧向跟拍（≤3s 自动回追尾）"
+    },
+    {
+      "file": "12b-电影镜头-迎面.png",
+      "label": "电影镜头 2：车头前上方倒拍迎面镜头"
+    },
+    {
+      "file": "14-拍照模式.png",
+      "label": "拍照模式：自由轨道机位、取景框与拍摄计数"
+    },
+    {
+      "file": "06-结算界面.png",
+      "label": "到家结算：结局、8 项统计、跨局见闻录、存档码、再来一局"
+    },
+    {
+      "file": "07-骑行-晴日.png",
+      "label": "晴日骑行：S3 长街中段、沿街底商、行道树与行人"
+    },
+    {
+      "file": "08-骑行-黄昏.png",
+      "label": "黄昏骑行：雨后暖色天光与湿路倒影"
+    },
+    {
+      "file": "09-移动端触屏-横屏.png",
+      "label": "手机横屏 844×390：虚拟摇杆 + 油门/刹车/鸣笛踏板 + 紧凑 HUD"
+    },
+    {
+      "file": "20-结局-夜宵局.png",
+      "label": "扩展结局：答应同事夜宵局 → 结算「夜宵局」（P02 + 见闻录）"
+    }
+  ],
+  "metrics": {
+    "loadMs": 7129,
+    "config": {
+      "sources": 18,
+      "errors": [],
+      "events": 46,
+      "values": {
+        "maxSpeedKmh": 25,
+        "accelTime0to20s": 4.5,
+        "brakeDistance20DryM": 3.2,
+        "minTurnRadiusM": 1.8,
+        "maxLeanDeg": 18,
+        "batteryStartPercent": 40,
+        "clockStart": "18:00"
+      }
+    },
+    "world": {
+      "streetLength": 852,
+      "routeLength": 800,
+      "buildings": 122,
+      "signs": 281,
+      "traffic": 12,
+      "pedestrians": 14,
+      "shops": 7
+    },
+    "after1600ms": {
+      "speedKmh": 7.19,
+      "z": 40.37,
+      "hudSpeed": "7"
+    },
+    "s1LimitKmh": 10,
+    "topSpeedKmh": 25,
+    "afterBrake": {
+      "speedKmh": 6.16,
+      "dz": -6.7
+    },
+    "turn": {
+      "dx": -0.49,
+      "headingDeg": 33.6,
+      "leanDeg": 6.9
+    },
+    "sections": {
+      "models": {
+        "scooter": true,
+        "rider_scooter": false,
+        "food_cart": false,
+        "street_tree": false,
+        "delivery_trike": false
+      },
+      "counts": {
+        "S1": 68,
+        "S2": 101,
+        "S3": 127,
+        "S4": 54,
+        "S5": 113
+      },
+      "visible": {
+        "S1": true,
+        "S2": true,
+        "S3": false,
+        "S4": false,
+        "S5": false
+      },
+      "rootParent": "Scene"
+    },
+    "audio": {
+      "ready": true,
+      "context": "running",
+      "musicOn": true,
+      "musicStep0": 42,
+      "musicStep1": 43
+    },
+    "runStats": {
+      "fps": 78.18443249729144,
+      "calls": 2111,
+      "tris": 1654287,
+      "worldTime": 57.17610000000076,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "weather": "night-rain",
+      "camera": "chase",
+      "phase": "playing",
+      "ao": true,
+      "photo": false
+    },
+    "result": {
+      "ending": "推车回家",
+      "state": {
+        "clock": "19:20",
+        "wallet": -5,
+        "status": 64,
+        "distance": 800,
+        "eventsResolved": 4,
+        "fines": 1,
+        "purchased": 1
+      },
+      "saveCodePrefix": "SZDQ1-eyJ2Ij"
+    },
+    "live": {
+      "fps": 68.23625171324726,
+      "calls": 965,
+      "tris": 1514209,
+      "worldTime": 66.01450000000126,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "weather": "dusk-wet",
+      "camera": "chase",
+      "phase": "playing",
+      "ao": true,
+      "photo": false
+    },
+    "mobile": {
+      "speedKmh": 9.85,
+      "fps": 94.1,
+      "calls": 583,
+      "tris": 593535
+    },
+    "eventLibrary": {
+      "total": 46,
+      "missing": [],
+      "auto": 20,
+      "choice": 26,
+      "autoIds": [
+        "T01",
+        "R06",
+        "W01",
+        "F01",
+        "F02",
+        "R03",
+        "R07",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A06",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "badChoice": null,
+      "resolved": 26
+    }
+  },
+  "fatal": null,
+  "summary": {
+    "total": 48,
+    "passed": 48,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0
+  }
+}
