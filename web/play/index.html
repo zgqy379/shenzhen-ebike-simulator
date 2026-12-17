@@ -78,7 +78,10 @@
   .hud-top { position: absolute; top: calc(14px + var(--safe-t)); left: calc(16px + var(--safe-l)); right: calc(16px + var(--safe-r)); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
   .route-card { padding: 11px 16px 12px; min-width: 250px; max-width: 46vw; }
-  .route-card .chapter { font-size: 10px; letter-spacing: .22em; color: var(--cyan); }
+  .route-card .chapter { font-size: 10px; letter-spacing: .22em; color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #route-zone { color: #ffd390; }
+  .push-badge { display: none; margin-top: 7px; padding: 3px 9px; border-radius: 99px; background: rgba(255,180,80,.18); border: 1px solid rgba(255,190,100,.55); color: #ffe0ad; font-size: 10.5px; letter-spacing: .04em; }
+  .push-badge.on { display: inline-block; }
   .route-card h1 { margin: 3px 0 0; font-size: 17px; letter-spacing: .04em; font-weight: 800; }
   .route-card .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
   .route-bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); margin-top: 6px; overflow: hidden; }
@@ -117,6 +120,8 @@
   .event-banner[data-cat="traffic"] { border-color: rgba(255,194,102,.55); }
   .event-banner[data-cat="weather"] { border-color: rgba(95,216,255,.55); }
   .event-banner[data-cat="scenery"] { border-color: rgba(110,240,194,.5); }
+  .event-banner[data-cat="people"] { border-color: rgba(255,150,210,.5); }
+  .event-banner[data-cat="accident"] { border-color: rgba(255,120,90,.6); }
   .event-head { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .18em; color: var(--muted); }
   .event-head .cat { padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.08); color: #ffd390; }
   .event-head .timer { margin-left: auto; font-variant-numeric: tabular-nums; color: #ffd390; }
@@ -225,10 +230,11 @@
 <div id="hud" class="hidden">
   <div class="hud-top">
     <div class="route-card glass">
-      <div class="chapter">第一章 · 下班回家</div>
+      <div class="chapter">第一章 · 下班回家 · <span id="route-zone">S1 写字楼园区出口</span></div>
       <h1>科苑路 → 白石洲城中村</h1>
       <div class="route-bar"><i id="route-fill"></i></div>
-      <div class="meta"><span id="route-pos">0 m</span><span id="route-dest">175 m</span></div>
+      <div class="meta"><span id="route-pos">0 m</span><span id="route-hint">园区路 · 限速 10</span><span id="route-dest">800 m</span></div>
+      <div id="push-badge" class="push-badge">推行中 · 步行街禁行电动车</div>
     </div>
     <div class="top-right">
       <div class="weather-chip glass" id="weather-chip"><i></i><span id="weather-name">雨夜霓虹</span></div>
@@ -286,10 +292,10 @@
 <!-- 开始界面 -->
 <div id="start-screen" class="overlay hidden">
   <div class="panel">
-    <div class="kicker">SHENZHEN E-BIKE SIMULATOR · WEB 成品线 · S3 八百米长街</div>
+    <div class="kicker">SHENZHEN E-BIKE SIMULATOR · WEB 成品线 · 五段八百米长街</div>
     <h1>深圳电鸡模拟器</h1>
-    <div class="sub">第一章 · 下班回家　|　科苑路 → 白石洲城中村　|　800 m</div>
-    <p class="lead">晚上六点，刚下班。电动车还剩 40% 的电，八百米长街上有雨、有车、有行人、有无人机，也有晚霞。<br>不赶时间的话，就慢慢骑回家。</p>
+    <div class="sub">第一章 · 下班回家　|　S1 园区 → S2 辅道 → S3 三分离 → S4 步行街 → S5 深巷　|　800 m</div>
+    <p class="lead">晚上六点，刚下班。电动车还剩 40% 的电，八百米长街串起写字楼园区、商务辅道、三分离主干道、只能推行的电子市场步行街和城中村深巷；46 个事件、7 家路边店、5 个结局。<br>不赶时间的话，就慢慢骑回家。</p>
     <div class="divider"></div>
     <div class="kicker" style="letter-spacing:.2em;color:#9db0c5">天气 / 时段</div>
     <div class="choice-row" id="weather-choice">

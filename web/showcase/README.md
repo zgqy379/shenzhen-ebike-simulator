@@ -42,7 +42,8 @@ python -m http.server 8765 --bind 127.0.0.1
 - `src/shaders.js`：SKY / ROAD / RAIN / RIPPLE / SIGN / CONE / GRADE 等 GLSL。
 - `src/textures.js`：Canvas 程序化贴图（窗格图集、底商内景、中文招牌、标线、盲道、井盖、路牌、环境 equirect、招牌图集）。
 - `assets/tex/`：18 张 Poly Haven CC0 PBR 贴图（asphalt_02 / concrete_tiles_02 / brushed_concrete / brick_wall_006 / metal_plate），许可见 `CREDITS.md`。
-- `assets/models/delivery_box_sf3d_8k.glb`：外卖保温箱，源自 `资产/图生3D/raw/delivery_box_sf3d_8k.glb`，许可见 `CREDITS.md`。
+- `assets/models/delivery_box_sf3d_8k.glb`：外卖保温箱，源自 `资产/图生3D/raw/delivery_box_sf3d_8k.glb`（Draco 压缩 585→226 KB），许可见 `CREDITS.md`。
+- `assets/models/scooter_sf3d_8k.glb`：电鸡，源自 `资产/图生3D/raw/scooter_sf3d_8k.glb`（Draco 压缩 775→345 KB），由 `src/sections.js` 使用；同时 `vendor/jsm/libs/draco/` + `loaders/DRACOLoader.js` 为本地解码器（Apache 2.0）。
 - `vendor/`：Three.js r160 及所需 `jsm` 模块（本地化，无 CDN / 无外部请求）。
 - `../checks/capture-showcase.cjs`：Playwright（Edge headless，1440×810）自动截图 14 张 + 运行态 2 张 + `result.json`。
 

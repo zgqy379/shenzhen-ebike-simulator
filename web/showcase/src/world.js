@@ -3,6 +3,14 @@
 import * as THREE from 'three';
 import { Reflector } from '../vendor/jsm/objects/Reflector.js';
 import { GLTFLoader } from '../vendor/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from '../vendor/jsm/loaders/DRACOLoader.js';
+let _dracoLoader = null;
+function getShowcaseDraco() {
+  if (_dracoLoader) return _dracoLoader;
+  _dracoLoader = new DRACOLoader();
+  _dracoLoader.setDecoderPath(new URL('../vendor/jsm/libs/draco/', import.meta.url).href);
+  return _dracoLoader;
+}
 import { RoundedBoxGeometry } from '../vendor/jsm/geometries/RoundedBoxGeometry.js';
 import * as BufferGeometryUtils from '../vendor/jsm/utils/BufferGeometryUtils.js';
 import {
@@ -289,8 +297,11 @@ function buildRoad(scene, pbr) {
   const roadGeo = new THREE.PlaneGeometry(roadW, STREET.length);
   const reflector = new Reflector(roadGeo, {
     clipBias: 0.003,
-    textureWidth: EXT ? 2048 : 1024,
-    textureHeight: EXT ? 1024 : 512,
+    // S3 长街湿路反射 RT 由 2048x1024 降到 1024x512（只影响 EXT，showcase 默认 228m 不变）。
+    // 该 RT 在 ROAD shader 里被法线/涟漪扭曲采样，原始像素的锐度贡献有限；1/3 帧刷新下
+    // 4x MSAA + 2M 像素是核显上的主要带宽开销，降采样后反射略软但观感基本不变。
+    textureWidth: 1024,
+    textureHeight: 512,
     color: 0xffffff,
     multisample: 4,
     shader: ROAD_SHADER
@@ -1367,6 +1378,7 @@ function buildScooter(aniso) {
 async function attachDeliveryBox(anchor, aniso) {
   try {
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(getShowcaseDraco());
     const url = new URL('../assets/models/delivery_box_sf3d_8k.glb', import.meta.url).href;
     const gltf = await loader.loadAsync(url);
     const obj = gltf.scene;

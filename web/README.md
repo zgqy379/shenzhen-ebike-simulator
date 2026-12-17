@@ -261,6 +261,6 @@ node web-qa-checks.cjs
 
 ## 成品线入口（2026-12-17 起）
 
-- `web/play/`：Web 端独立成品线（需求 11.8 方案 B）的 **S3 完整版**（852 m 长街 / 800 m 路线 / 黄昏→入夜 / 第一人称 3D 仪表 / 2 电影镜头 / 程序化配乐 / 行人 / 店铺互动 / 拍照模式 / 存档码 / PWA 离线），复用 `web/showcase/` 渲染底座 + 数据驱动模拟/事件/HUD/音频；说明与操作见 `web/play/README.md`，自动回归 `cd web/checks && node play-smoke.cjs`（40 项），证据 `验收/M0/Web成品线-S3-20261217/`。
+- `web/play/`：Web 端独立成品线（需求 11.8 方案 B）的 **五段章节版**（852 m 长街 / 800 m 路线 / S1–S5 五段专属场景与规则 / S4 步行街推车限行 / 46 事件库 / 7 结局 / 黄昏→入夜 / 第一人称 3D 仪表 / 2 电影镜头 / 程序化配乐 / 行人 / 7 店铺互动 / 拍照模式 / 存档码 / PWA 离线 / Draco 压缩 SF3D 电鸡与外卖箱），复用 `web/showcase/` 渲染底座 + 数据驱动模拟/事件/HUD/音频；说明与操作见 `web/play/README.md`，自动回归 `cd web/checks && node play-smoke.cjs`（48 项），证据 `验收/M0/Web成品线-五段章节-20261217/`。
 - `web/showcase/`：高保真画面标杆页（三预设、GTAO、湿路反射、SF3D 外卖箱），也是 `web/play/` 的场景来源。
 - 旧 `web/src/` 保留为手感/N 原型实验台与参数对照，不再作为成品入口。

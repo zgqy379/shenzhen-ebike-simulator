@@ -2,6 +2,20 @@
 // 固定步长由 main.js 以 1/60 s 调用 step(dt, input)；本文件内所有数值来自 game/Assets/Config（由 config.js 读入）
 // 或需求文档 5.3 / 4.2 / 4.4 基准值，且带明确出处。
 import { getChoiceOutcomes } from './config.js';
+import { EXTRA_EVENTS, EXTRA_OUTCOMES, EXTRA_AUTO, EXTRA_DEFAULT_CHOICE, SECTION_EVENT_POOLS } from './events46.js';
+
+// Web 五段路线（需求 6.2 五段结构在 800 m 上压缩呈现）：S1 园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街（禁行，只能推行）→ S5 城中村深巷到家
+export const SECTIONS = [
+  { id: 'S1', name: '写字楼园区出口', zNear: 46, zFar: -60, limitKmh: 10, hint: '园区路 · 限速 10' },
+  { id: 'S2', name: '商务区辅道', zNear: -60, zFar: -220, limitKmh: 25, hint: '辅道 · 公交站' },
+  { id: 'S3', name: '主干道三分离', zNear: -220, zFar: -520, limitKmh: 25, hint: '三分离 · 天桥与无人机' },
+  { id: 'S4', name: '电子市场步行街', zNear: -520, zFar: -660, limitKmh: 6, push: true, hint: '步行街 · 请下车推行' },
+  { id: 'S5', name: '城中村深巷', zNear: -660, zFar: -758, limitKmh: 10, xMin: -8.05, xMax: -5.65, hint: '深巷 · 家就在前面' }
+];
+export function sectionAt(z) {
+  for (const s of SECTIONS) if (z > s.zFar && z <= s.zNear) return s;
+  return SECTIONS[SECTIONS.length - 1];
+}
 
 export const ROUTE = {
   startZ: 42,
@@ -35,7 +49,7 @@ export const WEATHER_RULES = {
 };
 
 // 事件首次触发时的默认选择（倒计时结束或玩家不操作时使用，取「最稳妥」项）
-const DEFAULT_CHOICE = { R01: 0, R02: 0, R05: 0, T02: 1, T03: 0, T04: 1, A05: 1, W01: 1 };
+const DEFAULT_CHOICE = { R01: 0, R02: 0, R05: 0, T02: 1, T03: 0, T04: 1, A05: 1, W01: 1, ...EXTRA_DEFAULT_CHOICE };
 
 const CHRONICLE_FALLBACK = {
   T01: '机动车道上的骑手',
@@ -86,6 +100,10 @@ export function computeEnding(s) {
     id: 'rough', title: '狼狈的一天',
     sub: `湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。`
   };
+  if (s.status >= 60 && s.fines === 0 && s.clockSec <= 19.5 * 3600 && Array.isArray(s.chronicle) && s.chronicle.includes('夜宵局')) return {
+    id: 'midnight-snack', title: '夜宵局',
+    sub: `${formatClock(s.clockSec)} 到家。同事已经在村口烧烤摊占好位子，这一天的疲惫有地方放了。`
+  };
   if (s.status >= 70 && s.fines === 0 && s.clockSec <= 19.5 * 3600) return {
     id: 'decent', title: '体面的一天',
     sub: `${formatClock(s.clockSec)} 到家。没被罚，心态还在。把车推进楼道，充电器插上。`
@@ -98,10 +116,13 @@ export function computeEnding(s) {
 
 export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {}) {
   const rnd = mulberry32(seed);
+  // 合并 Web 扩展事件库（34 个）到 M1 配置源（12 个），共 46 个事件
+  if (cfg && cfg.events) for (const [id, doc] of Object.entries(EXTRA_EVENTS)) if (!cfg.events[id]) cfg.events[id] = doc;
   const startClock = parseClock(cfg.clockStart, 18 * 3600);
   const st = {
     phase: 'ready', // ready | riding | finished
     weather,
+    section: 'S1', pushing: false, r04Shown: false, visitedSections: ['S1'],
     x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
     wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
     wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
@@ -135,7 +156,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   function reset(opts = {}) {
     if (opts.weather) st.weather = opts.weather;
     Object.assign(st, {
-      phase: 'ready', x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
+      phase: 'ready', section: 'S1', pushing: false, r04Shown: false, visitedSections: ['S1'], x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
       wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
       wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
       fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
@@ -172,14 +193,31 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   }
 
   function scheduleNext() {
-    // S3 事件间隔 8–12 s（需求 7.8）
-    eventTimer = 8 + rnd() * 4;
+    // 需求 7.8 各段事件间隔：S1 20–30 s，S2 12–18 s，S3 8–12 s，S4 12–18 s，S5 10–15 s
+    const ranges = { S1: [20, 30], S2: [12, 18], S3: [8, 12], S4: [12, 18], S5: [10, 15] };
+    const r = ranges[sectionAt(st.z).id] || [8, 12];
+    eventTimer = r[0] + rnd() * (r[1] - r[0]);
+  }
+
+  function pickAutoEvent() {
+    const sec = sectionAt(st.z);
+    const pool = SECTION_EVENT_POOLS[sec.id] || EVENT_CYCLE;
+    for (let k = 0; k < pool.length; k++) {
+      const idx = (eventCursor + k) % pool.length;
+      const id = pool[idx];
+      if (id && id !== st.lastEventId && eventDoc(id)) { eventCursor = (idx + 1) % pool.length; return id; }
+    }
+    const id = EVENT_CYCLE[eventCursor % EVENT_CYCLE.length];
+    eventCursor++;
+    return id;
   }
 
   function openEvent(id, opts = {}) {
     const doc = eventDoc(id);
     if (!doc) return null;
-    const { choices, list } = getChoiceOutcomes(id, doc);
+    const got = getChoiceOutcomes(id, doc);
+    const choices = (got.choices && got.choices.length) ? got.choices : (doc.choices || []);
+    const list = EXTRA_OUTCOMES[id] || got.list || [];
     st.lastEventId = id;
     if (!choices || choices.length === 0) {
       // 无选择事件：自动生效 + 仅展示横幅
@@ -201,6 +239,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
   function autoOutcome(id) {
     // 来自 Tuning/event_outcomes.json 的条目（兜底值见 config.js）
+    if (EXTRA_AUTO[id]) return resolveValues(EXTRA_AUTO[id]);
     if (id === 'R06') return resolveValues({ status: -5, wallet: -50, time: 8, text: '逆行被逮个正着，罚款 50，心态 -5。', kind: 'bad', visual: 'police', chronicle: null });
     if (id === 'W01') return resolveValues({ status: -2, wallet: 0, time: 0, text: '暴雨来了。视线变差，刹车距离 ×1.4，路面反光。', kind: 'warn', visual: 'rain', chronicle: null, weather: 'night-rain' });
     if (id === 'F01') return resolveValues({ status: 5, wallet: 0, time: 0, text: '晚霞刚好落在楼缝里。你放慢了一点速度。', kind: 'good', visual: 'golden', chronicle: null });
@@ -214,13 +253,16 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.status = Math.max(0, Math.min(100, st.status + (o.status || 0)));
     st.wallet += (o.wallet || 0);
     if (o.time) st.clockSec += o.time;
-    if (o.wallet < 0) st.fines += 1;
+    if (o.battery) st.battery = Math.max(0, st.battery + o.battery);
+    if (typeof o.batterySet === 'number') st.battery = Math.max(0, Math.min(100, o.batterySet));
+    if (o.wallet < 0 && !o.spend) st.fines += 1;
     if (o.weather) { st.weather = o.weather; emit('weather', st.weather, currentWeatherRule()); }
     if (o.chronicle && !st.chronicle.includes(o.chronicle)) st.chronicle.push(o.chronicle);
     return {
       statusDelta: st.status - statusBefore,
       walletDelta: st.wallet - walletBefore,
-      text: o.text, kind: o.kind || 'info', visual: o.visual || null
+      text: o.text, kind: o.kind || 'info', visual: o.visual || null,
+      chronicle: o.chronicle || null, batteryDelta: o.battery || 0
     };
   }
 
@@ -259,9 +301,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (!autoEvents) return;
     eventTimer -= dt;
     if (eventTimer <= 0) {
-      const id = EVENT_CYCLE[eventCursor % EVENT_CYCLE.length];
-      eventCursor++;
-      openEvent(id);
+      openEvent(pickAutoEvent());
     }
   }
 
@@ -338,7 +378,10 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (st.violationCooldown > 0) st.violationCooldown = Math.max(0, st.violationCooldown - d);
 
     const brakeMul = currentWeatherRule().brakeMul;
-    const maxMs = maxSpeedMs();
+    const sec = sectionAt(st.z);
+    const baseMaxMs = maxSpeedMs();
+    // 分路段限速：S1 10 km/h、S5 10 km/h、S2/S3 25 km/h；S4 步行街禁行电动车，只能推行（电门无效，上限 6 km/h）
+    const maxMs = Math.min(baseMaxMs, sec.limitKmh / 3.6);
     const brakeDist = cfg.brakeDistance20DryM * brakeMul;
     const brakeDecel = Math.pow(20 / 3.6, 2) / (2 * brakeDist);
     const accel = (20 / 3.6) / cfg.accelTime0to20s;
@@ -347,10 +390,16 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     const brake = Math.max(0, Math.min(1, Number(input.brake) || 0));
     let steer = Math.max(-1, Math.min(1, Number(input.steer) || 0));
 
+    st.pushing = !!sec.push;
     if (st.stun > 0) {
       st.stun = Math.max(0, st.stun - d);
       st.speed = Math.max(0, st.speed - 8 * d);
       steer = 0;
+    } else if (sec.push) {
+      // 推行：不拧电门，脚蹬着往前走（约 4.5 km/h），刹车可停；进段超速会自然降下来
+      if (brake > 0) st.speed = Math.max(0, st.speed - brakeDecel * brake * d);
+      else if (st.speed > maxMs) st.speed = Math.max(maxMs, st.speed - 4.5 * d);
+      else st.speed = Math.min(maxMs, st.speed + 0.9 * d);
     } else if (throttle > 0 && brake <= 0) {
       st.speed = Math.min(maxMs, st.speed + accel * throttle * d);
     } else if (brake > 0) {
@@ -358,7 +407,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     } else {
       st.speed = Math.max(0, st.speed - 0.3 * d);
     }
-    // 新国标硬上限：任何输入不可超 25 km/h（省电时 15 km/h）
+    // 新国标硬上限 + 分路段限速（任何输入不可超）
     st.speed = Math.min(st.speed, maxMs);
 
     // 转向：半径 = 最小转弯半径 + 0.45 × 速度
@@ -370,16 +419,31 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     const dx = -Math.sin(st.heading) * st.speed * d;
     const dz = -Math.cos(st.heading) * st.speed * d;
     st.x += dx; st.z += dz;
-    // 碰撞边界：左侧路缘 / 右侧人行道
+    // 碰撞边界：左侧路缘 / 右侧人行道；S5 深巷车道收窄（需求 6.6 最窄处仅容一车）
     let hitEdge = false;
-    if (st.x < ROUTE.bikeLaneL) { st.x = ROUTE.bikeLaneL; hitEdge = true; }
-    if (st.x > ROUTE.roadMaxX) { st.x = ROUTE.roadMaxX; hitEdge = true; }
+    const xMin = sec.xMin ?? ROUTE.bikeLaneL;
+    const xMax = sec.xMax ?? ROUTE.roadMaxX;
+    if (st.x < xMin) { st.x = xMin; hitEdge = true; }
+    if (st.x > xMax) { st.x = xMax; hitEdge = true; }
     if (hitEdge) st.speed = Math.min(st.speed, 1.5);
     st.wheelAngle -= (st.speed * d) / 0.31;
     const moved = Math.hypot(dx, dz);
     st.distance = Math.max(0, ROUTE.startZ - st.z);
-    st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
+    // 推行不耗电
+    if (!sec.push) st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
     st.eco = st.battery < cfg.batteryEcoModeThreshold;
+    // 分段切换：emit 'section' 给 HUD/场景；刚进 S4 若车速 > 10 km/h 触发 R04「误入一级限行区」
+    const nextSec = sectionAt(st.z);
+    if (nextSec.id !== sec.id) {
+      const prev = sec.id;
+      st.section = nextSec.id;
+      if (!st.visitedSections.includes(nextSec.id)) st.visitedSections.push(nextSec.id);
+      emit('section', nextSec, prev);
+      if (nextSec.id === 'S4' && !st.r04Shown) {
+        st.r04Shown = true;
+        if (st.speed * 3.6 > 10 && !activeEvent && !banner) triggerEvent('R04');
+      }
+    }
 
     // 过弯倾角：上限 18°（需求 5.3）
     const maxLean = (cfg.maxLeanDeg * Math.PI) / 180;
@@ -419,6 +483,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     get eventTimer() { return eventTimer; },
     currentWeatherRule, maxSpeedMs, on,
     setAutoEvents(v) { autoEvents = !!v; },
-    setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; emit('weather', w, currentWeatherRule()); } }
+    setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; emit('weather', w, currentWeatherRule()); } },
+    setSection(id, silent = false) { const s = SECTIONS.find(x => x.id === id); if (s) { st.section = s.id; if (!st.visitedSections.includes(s.id)) st.visitedSections.push(s.id); if (!silent) emit('section', s, null); } }
   };
 }

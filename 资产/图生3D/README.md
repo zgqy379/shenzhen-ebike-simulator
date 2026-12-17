@@ -1,8 +1,22 @@
-# 图生 3D 资产管线（2026-12-17 首件落地）
+# 图生 3D 资产管线（2026-12-17 首件落地；同日新增电鸡）
 
-本目录保存「图片 → 3D → 团结引擎」的首件实际产出与源文件：M0 外卖骑手电动车后座保温箱。
+本目录保存「图片 → 3D → 团结引擎 / Web」的实际产出与源文件。
 
-## 结果
+## 资产清单（2026-12-17 晚核对）
+
+| 资产 | 输入概念图 | 源 GLB（`raw/`） | 落地 | 状态 |
+| --- | --- | --- | --- | --- |
+| 外卖保温箱 `delivery_box` | `input/delivery_box_raw.png` | `delivery_box_sf3d_8k.glb`（585,440 B / 7,568 顶点 / 13,690 面） | Unity 引擎内 + Web `web/showcase/assets/models/delivery_box_sf3d_8k.glb`（Draco 压缩后 226,372 B） | 已生成、已落地 |
+| 电鸡 `scooter` | `input/scooter_1024.png` | `scooter_sf3d_8k.glb`（774,916 B / 1024 贴图） | Web `web/showcase/assets/models/scooter_sf3d_8k.glb`（Draco 压缩后 345,024 B），用于 S1/S2/S4 停放车 | 已生成、已落地 |
+| 外卖骑手+电鸡 `rider_scooter` | `input/rider_scooter_1024.png` | 未生成 | `web/showcase/src/sections.js` 程序化兜底；`traffic.js` 回退程序化 AI 车 | **受 SF3D 匿名 ZeroGPU 日配额限制，待补** |
+| 肠粉摊车 `food_cart` | `input/food_cart_1024.png` | 未生成 | `sections.js` 程序化兜底摊车 | **受配额限制，待补** |
+| 行道树 `street_tree` | `input/street_tree_1024.png` | 未生成 | `sections.js` 程序化兜底树 | **受配额限制，待补** |
+| 快递三轮 `delivery_trike` | `input/delivery_trike_1024.png` | 未生成 | `sections.js` 程序化兜底三轮 | **受配额限制，待补** |
+
+- 配额卡点：2026-12-17 约 21:16 跑完 `scooter` 后，SF3D 页面报 `You have exceeded your ZeroGPU quota (60s requested vs. 89s left). Try again in 22:33:59. Authenticate with a Hugging Face token`；匿名 ZeroGPU 按日配额，约 22.5 小时后恢复。恢复后安装 `scooter` 步骤重跑 `rider_scooter / food_cart / street_tree / delivery_trike` 四张 `input/*_1024.png`，把新 GLB 放入 `web/showcase/assets/models/`，把资产名加入 `web/showcase/src/sections.js` 的 `SF3D_AVAILABLE` 并更新 `web/play/precache-manifest.json` 即可自动替换兜底件（无需改场景代码）。
+- Web 端 GLB 用 `@gltf-transform/cli@4.5.1` 的 `gltf-transform draco` 压缩（原始 GLB 仍完整保留在 `raw/`）：电鸡 774,916 → 345,024 B（−55.5%），外卖箱 585,440 → 226,372 B（−61.3%）；解码器 `draco_decoder.js/.wasm` + `DRACOLoader.js` 随 `web/showcase/vendor/jsm/` 本地化，`sections.js` 与 `world.js` 已通过 `setDRACOLoader` 接入。
+
+## 首件：外卖保温箱
 
 - 输入概念图：`input/delivery_box_raw.png`（AI 生成，1536×1536 RGBA，透明背景，无人物/无文字/无 Logo，未使用 rembg/RMBG 去背景）
 - 实际使用的生成 Space：Stability AI 官方 `stabilityai/stable-fast-3d` Hugging Face Space（000 匿名可跑；TRELLIS.2 官方 Space 因匿名 ZeroGPU 配额已满未能生成，见 `验收/M0/图生3D-20261217/验收报告.md`）

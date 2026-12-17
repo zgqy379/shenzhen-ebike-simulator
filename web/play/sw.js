@@ -1,6 +1,6 @@
 // 深圳电鸡模拟器 Web 成品线 Service Worker（离线可玩）
 // 策略：安装时预缓存核心壳 + 运行时同源 GET 全部缓存优先、网络回填；导航请求离线回退 index.html。
-const CACHE = 'szdq-web-play-v3';
+const CACHE = 'szdq-web-play-v4';
 const CORE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE = [
   './icon.svg',
   './src/main.js',
   './src/sim.js',
+  './src/events46.js',
   './src/config.js',
   './src/input.js',
   './src/hud.js',

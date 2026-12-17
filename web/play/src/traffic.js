@@ -3,7 +3,7 @@ import { ROUTE, mulberry32 } from './sim.js';
 
 // 轻量 AI 车流：外卖骑手 / 普通电动车（需求 8.1：15–25 km/h 守规矩为主，25–45 km/h 外卖骑手穿插）。
 // 几何体共享、材质共享，控制 draw call 增量。
-export function createTraffic(scene, { seed = 4242, count = 7 } = {}) {
+export function createTraffic(scene, { seed = 4242, count = 7, model = null } = {}) {
   const rnd = mulberry32(seed);
   const bodies = [0x2e3d4b, 0x6b2430, 0x2b5a50, 0x8a8f94, 0x3a4a66, 0x7a6237, 0x2a2e34];
   const geo = {
@@ -27,6 +27,17 @@ export function createTraffic(scene, { seed = 4242, count = 7 } = {}) {
   const items = [];
   function makeBike(i) {
     const g = new THREE.Group();
+    if (model) {
+      // 图生3D 骑手+电鸡 GLB（SF3D rider_scooter，已归一化到 1.72 m 高、底对齐 y=0）
+      const c = model.clone(true);
+      c.rotation.y = Math.PI;
+      c.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      g.add(c);
+      const tail = new THREE.Mesh(geo.tail, tailMat); tail.position.set(0, 0.62, 0.7); g.add(tail);
+      g.userData = { wheels: [] };
+      scene.add(g);
+      return g;
+    }
     const bodyMat = new THREE.MeshStandardMaterial({ color: bodies[i % bodies.length], roughness: 0.34, metalness: 0.5, envMapIntensity: 1.2 });
     const body = new THREE.Mesh(geo.body, bodyMat); body.position.set(0, 0.56, 0.06); body.castShadow = true; g.add(body);
     const col = new THREE.Mesh(geo.column, bodyMat); col.position.set(0, 0.78, -0.42); col.rotation.x = -0.16; g.add(col);
@@ -68,7 +79,10 @@ export function createTraffic(scene, { seed = 4242, count = 7 } = {}) {
   let t = 0;
   function update(dt, player) {
     t += dt;
+    const narrowAlley = player.z < -655; // S5 城中村深巷：只保留非机动车道里的车，机动车道车在巷内不出现
     for (const a of items) {
+      if (narrowAlley && a.lane === 1) { a.group.visible = false; continue; }
+      a.group.visible = true;
       a.z -= a.speed * dt;
       // 玩家前方同车道时轻微横向避让（需求 8.2 避让）
       const dz = a.z - player.z;

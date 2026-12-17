@@ -1,4 +1,4 @@
-import { formatClock, ROUTE } from './sim.js';
+import { formatClock, ROUTE, sectionAt } from './sim.js';
 import { WEATHER_LABELS } from './config.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,7 +10,7 @@ export function createHud(cfg) {
     speed: $('speed'), batteryBar: $('battery-bar'), batteryVal: $('battery-val'),
     statusBar: $('status-bar'), statusVal: $('status-val'), wallet: $('wallet'),
     clock: $('clock'), weatherName: $('weather-name'), routeFill: $('route-fill'),
-    routePos: $('route-pos'), routeDest: $('route-dest'), eco: $('eco-badge'),
+    routePos: $('route-pos'), routeDest: $('route-dest'), routeZone: $('route-zone'), routeHint: $('route-hint'), pushBadge: $('push-badge'), eco: $('eco-badge'),
     banner: $('event-banner'), evCat: $('event-cat'), evName: $('event-name'), evTimer: $('event-timer'),
     evTitle: $('event-title'), evDesc: $('event-desc'), evChoices: $('event-choices'),
     toast: $('toast'), flash: $('flash'),
@@ -126,6 +126,10 @@ export function createHud(cfg) {
       const pct = Math.max(0, Math.min(100, (st.distance / ROUTE.length) * 100));
       el.routeFill.style.width = `${pct}%`;
       el.routePos.textContent = `${Math.round(st.distance)} m`;
+      const sec = sectionAt(st.z);
+      if (el.routeZone) el.routeZone.textContent = `${sec.id} ${sec.name}`;
+      if (el.routeHint) el.routeHint.textContent = sec.hint || '';
+      if (el.pushBadge) el.pushBadge.classList.toggle('on', !!st.pushing);
       const wl = WEATHER_LABELS[st.weather] || '';
       if (el.weatherName) el.weatherName.textContent = `${wl}${weatherRule && weatherRule.short && wl !== weatherRule.short ? ' · ' + weatherRule.short : ''}`;
     },
@@ -139,7 +143,7 @@ export function createHud(cfg) {
       el.banner.classList.remove('hidden');
       const d = active.doc || {};
       el.banner.dataset.cat = d.category || 'rule';
-      el.evCat.textContent = d.categoryLabel || ({ rule: '规则类', traffic: '交通类', weather: '天气类', accident: '意外类', scenery: '风景类' }[d.category] || '事件');
+      el.evCat.textContent = d.categoryLabel || ({ rule: '规则类', traffic: '交通类', weather: '天气类', people: '人物类', accident: '意外类', scenery: '风景类' }[d.category] || '事件');
       el.evName.textContent = active.id;
       el.evTitle.textContent = d.name || active.id;
       el.evDesc.textContent = (d.feedback && d.feedback.subtitle) || (d.trigger && d.trigger.conditions && d.trigger.conditions[0]) || d.name || '';
@@ -156,7 +160,7 @@ export function createHud(cfg) {
       el.banner.classList.remove('hidden');
       const d = (cfgRef.events && cfgRef.events[banner.id]) || {};
       el.banner.dataset.cat = d.category || banner.category || 'info';
-      el.evCat.textContent = d.categoryLabel || ({ traffic: '交通类', rule: '规则类', weather: '天气类', scenery: '风景类', accident: '意外类' }[d.category] || '见闻');
+      el.evCat.textContent = d.categoryLabel || ({ traffic: '交通类', rule: '规则类', weather: '天气类', people: '人物类', scenery: '风景类', accident: '意外类' }[d.category] || '见闻');
       el.evName.textContent = banner.id;
       el.evTitle.textContent = d.name || banner.title || banner.id;
       el.evDesc.textContent = banner.desc || d.feedback && d.feedback.subtitle || '';
