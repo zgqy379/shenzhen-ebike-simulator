@@ -4,9 +4,9 @@
 import { getChoiceOutcomes } from './config.js';
 
 export const ROUTE = {
-  startZ: -5.2,
-  endZ: -180,
-  length: 174.8,
+  startZ: 42,
+  endZ: -758,
+  length: 800,
   startX: -7.15,
   bikeLaneL: -8.15,
   bikeLaneR: -5.75,
@@ -14,11 +14,24 @@ export const ROUTE = {
   laneCenterX: -7.0
 };
 
+// 路边可互动店铺（沿 800 m 路线分布；x 为人行道侧，靠近路边减速后按 E 购买，需求 7 章「店铺外摆/互动」）
+export const SHOP_SPOTS = [
+  { id: 'sugar', name: '老街糖水铺', item: '芝麻糊', z: -22, cost: 5, status: 6, clock: 4, side: 'L' },
+  { id: 'tea', name: '手打柠檬茶', item: '柠檬茶', z: -132, cost: 6, status: 6, clock: 4, side: 'L' },
+  { id: 'ball', name: '潮汕牛肉丸', item: '牛肉丸汤', z: -248, cost: 10, status: 8, clock: 6, side: 'R' },
+  { id: 'rice', name: '隆江猪脚饭', item: '猪脚饭', z: -362, cost: 15, status: 12, clock: 10, side: 'L' },
+  { id: 'noodle', name: '肠粉王', item: '鸡蛋肠粉', z: -478, cost: 8, status: 7, clock: 5, side: 'L' },
+  { id: 'conv', name: '24H 便利店', item: '热豆浆', z: -596, cost: 4, status: 5, clock: 3, side: 'R' },
+  { id: 'bbq', name: '不夜城烧烤', item: '烤肠', z: -704, cost: 6, status: 6, clock: 4, side: 'L' }
+];
+
 // 需求 4.3 天气对手感的影响：晴 ×1.0，小雨 ×1.2，暴雨 ×1.4；路面湿滑同时影响视觉与刹车距离。
+// dusk-to-night 为 S3「黄昏→入夜」连续时段：刹车倍率由 1.2 随游戏时钟渐变到 1.4（见 currentWeatherRule）。
 export const WEATHER_RULES = {
   'night-rain': { label: '雨夜霓虹', short: '暴雨', brakeMul: 1.4, rainAmount: 0.88 },
   'dusk-wet': { label: '黄昏雨后', short: '小雨', brakeMul: 1.2, rainAmount: 0.22 },
-  'day-clear': { label: '晴日街景', short: '晴', brakeMul: 1.0, rainAmount: 0.0 }
+  'day-clear': { label: '晴日街景', short: '晴', brakeMul: 1.0, rainAmount: 0.0 },
+  'dusk-to-night': { label: '黄昏→入夜', short: '连续时段', brakeMul: 1.3, rainAmount: 0.55 }
 };
 
 // 事件首次触发时的默认选择（倒计时结束或玩家不操作时使用，取「最稳妥」项）
@@ -29,8 +42,8 @@ const CHRONICLE_FALLBACK = {
   F02: '大厦亮灯'
 };
 
-// 事件顺序（测试与单局节奏用；按 S3 密度 8–12 s 触发）
-const EVENT_CYCLE = ['R01', 'T03', 'T02', 'W01', 'T04', 'A05', 'F01', 'F02', 'T01', 'R06'];
+// 事件顺序（S3 800 m 全量 12 事件轮转；触发间隔仍按 8–12 s；高压后再进下一轮）
+const EVENT_CYCLE = ['R01', 'T03', 'T02', 'W01', 'T04', 'A05', 'F01', 'F02', 'T01', 'R06', 'R02', 'R05'];
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -95,18 +108,29 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     fines: 0, crashes: 0, stun: 0, invuln: 0,
     offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
     eventsResolved: 0, chronicle: [], lastEventId: null,
-    eco: false, finishedAt: null
+    eco: false, finishedAt: null, shopsVisited: [], shopPrompt: null, purchased: 0
   };
   let eventTimer = 7.5;
   let eventCursor = 0;
   let autoEvents = true;
   let activeEvent = null; // { id, doc, choices, outcomes, timer, total, elapsed, slow, auto, bannerOnly }
   let banner = null;      // { id, title, desc, timer }
-  const listeners = { weather: [], event: [], toast: [], finish: [] };
+  const listeners = { weather: [], event: [], eventResolved: [], toast: [], finish: [], crash: [] };
   const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
   const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
 
-  function currentWeatherRule() { return WEATHER_RULES[st.weather] || WEATHER_RULES['night-rain']; }
+  function timeNorm() {
+    // 18:00 → 19:15 视为黄昏入夜过渡（0→1），之后保持深夜
+    return Math.max(0, Math.min(1, (st.clockSec - 18 * 3600) / (75 * 60)));
+  }
+  function currentWeatherRule() {
+    const base = WEATHER_RULES[st.weather] || WEATHER_RULES['night-rain'];
+    if (st.weather === 'dusk-to-night') {
+      const t = timeNorm();
+      return { ...base, brakeMul: 1.2 + 0.2 * t, rainAmount: 0.22 + 0.66 * t };
+    }
+    return base;
+  }
 
   function reset(opts = {}) {
     if (opts.weather) st.weather = opts.weather;
@@ -115,7 +139,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
       wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
       fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
-      eventsResolved: 0, chronicle: [], lastEventId: null, eco: false, finishedAt: null
+      eventsResolved: 0, chronicle: [], lastEventId: null, eco: false, finishedAt: null,
+      shopsVisited: [], shopPrompt: null, purchased: 0
     });
     eventTimer = 7.5; eventCursor = 0; activeEvent = null; banner = null;
   }
@@ -248,6 +273,36 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     return r;
   }
 
+  // 路边店铺外摆互动：靠近且速度 ≤ 8 km/h 时可按 E 消费（每店一次）
+  function findNearbyShop() {
+    if (st.phase !== 'riding' || activeEvent) return null;
+    if (st.speed * 3.6 > 8.5) return null;
+    for (const s of SHOP_SPOTS) {
+      if (st.shopsVisited.includes(s.id)) continue;
+      if (Math.abs(st.z - s.z) <= 4.2) return s;
+    }
+    return null;
+  }
+
+  function interact() {
+    const s = st.shopPrompt || findNearbyShop();
+    if (!s) return null;
+    if (st.shopsVisited.includes(s.id)) return null;
+    if (st.wallet < s.cost) {
+      emit('toast', { text: `钱包只剩 ${st.wallet} 元，买不起${s.item}。`, kind: 'warn' });
+      return { id: s.id, ok: false, reason: 'no-money' };
+    }
+    st.wallet -= s.cost;
+    st.status = Math.min(100, st.status + s.status);
+    st.clockSec += s.clock;
+    st.shopsVisited.push(s.id);
+    st.purchased += 1;
+    st.shopPrompt = null;
+    const text = `在「${s.name}」买了一份${s.item}（¥${s.cost}）。心态 +${s.status}，耽误 ${s.clock} 分钟。`;
+    emit('toast', { text, kind: 'good' });
+    return { id: s.id, ok: true, item: s.item, cost: s.cost, status: s.status, clock: s.clock, text };
+  }
+
   function crash(reason = 'collision') {
     if (st.phase !== 'riding' || st.invuln > 0) return false;
     st.speed = 0; st.stun = 1.0; st.invuln = 1.6;
@@ -347,6 +402,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       }
     }
 
+    st.shopPrompt = findNearbyShop();
+
     // 到家
     if (st.z <= ROUTE.endZ) {
       st.z = ROUTE.endZ; st.distance = ROUTE.length;
@@ -356,7 +413,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
   return {
     state: st, route: ROUTE,
-    reset, start, step, choose, triggerEvent, crash, finish,
+    reset, start, step, choose, triggerEvent, crash, finish, interact, findNearbyShop, timeNorm,
     get activeEvent() { return activeEvent; },
     get banner() { return banner; },
     get eventTimer() { return eventTimer; },

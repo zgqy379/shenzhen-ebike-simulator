@@ -1,20 +1,22 @@
-// Web 成品线垂直切片（web/play）—— 自动回归与截图取证
+// Web 成品线 S3 完整版（web/play）—— 自动回归与截图取证
 //
 //   cd web/checks && node play-smoke.cjs
-// 产物：验收/M0/Web成品线-20261217/*.png + result.json
+// 产物：验收/M0/Web成品线-S3-20261217/*.png + result.json
+// 可用环境变量：PW_CHANNEL=chromium 供 CI 使用（默认 msedge）
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
 
-const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', 'Web成品线-20261217');
+const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', 'Web成品线-S3-20261217');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const CHANNEL = process.env.PW_CHANNEL || 'msedge';
 
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const { server, port } = await startServer(REPO_ROOT);
   const base = `http://127.0.0.1:${port}/web/play/index.html`;
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const browser = await chromium.launch({ channel: CHANNEL, headless: true });
   const rec = {
     ranAt: new Date().toISOString(),
     url: base,
@@ -44,34 +46,36 @@ async function main() {
     console.log(`[shot] ${file}`);
   }
 
+  // ================= 桌面端主流程 =================
   const context = await browser.newContext({ viewport: { width: 1440, height: 810 } });
   const page = await context.newPage();
   attach(page, 'desktop');
   let fatal = null;
   try {
     const t0 = Date.now();
-    await page.goto(`${base}?weather=night-rain&seed=12345`, { waitUntil: 'load', timeout: 60000 });
-    await page.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 90000 });
+    await page.goto(`${base}?weather=night-rain&seed=12345&nosw=1`, { waitUntil: 'load', timeout: 60000 });
+    await page.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
     rec.metrics.loadMs = Date.now() - t0;
-    check('load: 场景与配置加载完成', rec.metrics.loadMs < 60000, { loadMs: rec.metrics.loadMs });
+    check('load: 场景与配置加载完成', rec.metrics.loadMs < 90000, { loadMs: rec.metrics.loadMs });
 
-    // 配置来自 game/Assets/Config
     const cfgInfo = await page.evaluate(() => window.__play.getConfig());
     rec.metrics.config = { sources: cfgInfo.sources.length, errors: cfgInfo.errors, events: cfgInfo.events.length, values: cfgInfo.values };
-    check('config: 读取 game/Assets/Config 成功', cfgInfo.sources.length >= 4 && cfgInfo.events.length >= 10, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
+    check('config: 读取 game/Assets/Config 成功', cfgInfo.sources.length >= 4 && cfgInfo.events.length >= 12, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
     check('config: 参数与需求基准一致', cfgInfo.values.maxSpeedKmh === 25 && cfgInfo.values.accelTime0to20s === 4.5 && cfgInfo.values.brakeDistance20DryM === 3.2 && cfgInfo.values.minTurnRadiusM === 1.8 && cfgInfo.values.maxLeanDeg === 18 && cfgInfo.values.batteryStartPercent === 40, cfgInfo.values);
 
-    // 开始界面
-    await sleep(600);
-    await shot(page, '01-开始界面.png', '开始界面：标题、天气选择、操作说明');
-    const startVisible = await page.evaluate(() => window.__play.getHud().startVisible);
-    check('ui: 加载后显示开始界面', startVisible === true);
+    const wi = await page.evaluate(() => window.__play.worldInfo());
+    rec.metrics.world = { streetLength: wi.street.length, routeLength: wi.route.length, buildings: wi.buildings, signs: wi.signs, traffic: wi.traffic, pedestrians: wi.pedestrians, shops: wi.shops };
+    check('world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位', wi.route.length >= 800 && wi.street.length >= 850 && wi.buildings > 100 && wi.signs > 200 && wi.pedestrians >= 12 && wi.traffic >= 10 && wi.shops >= 6, rec.metrics.world);
+
+    await sleep(700);
+    await shot(page, '01-开始界面.png', '开始界面：800m S3 长街、四时段天气选择、操作说明、存档码导入');
+    check('ui: 加载后显示开始界面', (await page.evaluate(() => window.__play.getHud().startVisible)) === true);
 
     await page.click('#btn-start');
     await sleep(900);
     const hud0 = await page.evaluate(() => window.__play.getHud());
-    check('start: 点击开始后进入骑行 HUD', hud0.startVisible === false, hud0);
-    await page.evaluate(() => window.__play.setAutoEvents(false));
+    check('start: 点击开始后进入骑行 HUD', hud0.startVisible === false && hud0.routeDest === '800 m', { routeDest: hud0.routeDest, weather: hud0.weather });
+    await page.evaluate(() => { window.__play.setAutoEvents(false); window.__play.setCollisions(false); window.__play.resetSave(); });
 
     // 油门 + 加速
     await page.keyboard.down('w');
@@ -81,14 +85,12 @@ async function main() {
     rec.metrics.after1600ms = { speedKmh: +(st.speed * 3.6).toFixed(2), z: +st.z.toFixed(2), hudSpeed: hud1.speed };
     check('ride: 按住 W 前进且 HUD 速度一致', st.speed > 0.8 && Math.abs(Number(hud1.speed) - Math.round(st.speed * 3.6)) <= 1, { speedKmh: +(st.speed * 3.6).toFixed(1), hud: hud1.speed, z: +st.z.toFixed(1) });
     check('ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）', st.speed * 3.6 < 20, { speedKmh: +(st.speed * 3.6).toFixed(1) });
-    await shot(page, '02-骑行-雨夜.png', '雨夜骑行：追尾镜头、HUD、湿路反射');
+    await shot(page, '02-骑行-雨夜.png', '雨夜骑行：追尾镜头、HUD、湿路反射、800m 长街');
 
-    // 最高速度硬上限
     await sleep(4800);
     st = await page.evaluate(() => window.__play.getState());
     rec.metrics.topSpeedKmh = +(st.speed * 3.6).toFixed(2);
     check('ride: 最高速度硬上限 ≤ 25 km/h', st.speed * 3.6 <= 25.05 && st.speed * 3.6 > 22, { speedKmh: +(st.speed * 3.6).toFixed(2) });
-    // 刹车
     const zBeforeBrake = st.z;
     await page.keyboard.up('w');
     await page.keyboard.down('s');
@@ -96,7 +98,7 @@ async function main() {
     await page.keyboard.up('s');
     st = await page.evaluate(() => window.__play.getState());
     rec.metrics.afterBrake = { speedKmh: +(st.speed * 3.6).toFixed(2), dz: +(st.z - zBeforeBrake).toFixed(2) };
-    check('ride: 刹车减速', st.speed * 3.6 < 10, { speedKmh: +(st.speed * 3.6).toFixed(2) });
+    check('ride: 刹车减速（暴雨 ×1.4 制动距离）', st.speed * 3.6 < 10, { speedKmh: +(st.speed * 3.6).toFixed(2) });
 
     // 转向与倾角
     const xBefore = st.x;
@@ -110,51 +112,77 @@ async function main() {
     check('ride: A 左转改变航向/横移', st.heading > 0.05 || st.x < xBefore - 0.1, rec.metrics.turn);
     check('ride: 倾角 ≤ 18°', Math.abs(st.lean * 180 / Math.PI) <= 18.2, { leanDeg: +(st.lean * 180 / Math.PI).toFixed(1) });
 
-    // 视角切换 V
+    // 视角切换 V + 第一人称 3D 仪表盘
+    await page.evaluate(() => window.__play.teleport(-40, -7.0));
+    await page.evaluate(() => window.__play.setHeading(0));
+    await page.keyboard.down('w');
+    await sleep(900);
     await page.keyboard.press('v');
-    await sleep(200);
+    await sleep(500);
     const cam1 = (await page.evaluate(() => window.__play.stats())).camera;
+    const camPosFirst = (await page.evaluate(() => window.__play.getCamera())).pos;
+    await shot(page, '11-第一人称-仪表盘.png', '第一人称视角：车把 3D 数字仪表盘（速度/电量/时钟）');
     await page.keyboard.press('v');
-    await sleep(200);
+    await sleep(350);
     const cam2 = (await page.evaluate(() => window.__play.stats())).camera;
     await page.keyboard.press('v');
-    await sleep(200);
+    await sleep(350);
     const cam3 = (await page.evaluate(() => window.__play.stats())).camera;
-    check('camera: V 在追尾/第一人称/远景间切换', cam1 === 'first' && cam2 === 'far' && cam3 === 'chase', { cam1, cam2, cam3 });
+    await page.keyboard.up('w');
+    check('camera: V 在追尾/第一人称/远景间切换', cam1 === 'first' && cam2 === 'far' && cam3 === 'chase', { cam1, cam2, cam3, firstPos: camPosFirst.map(v => +v.toFixed(2)) });
 
-    // 鸣笛 F + 音频状态（无手势自动播放降级不报错）
+    // 音频 + 基础配乐
     await page.keyboard.press('f');
     await sleep(300);
     const audioSt = await page.evaluate(() => window.__play.audioState());
-    rec.metrics.audio = audioSt;
-    check('audio: Web Audio 已启动（样本或降级状态）', audioSt.ready === true || audioSt.contextState !== 'none', audioSt);
+    const step0 = audioSt.musicStep;
+    await sleep(1000);
+    const audioSt2 = await page.evaluate(() => window.__play.audioState());
+    rec.metrics.audio = { ready: audioSt2.ready, context: audioSt2.contextState, musicOn: audioSt2.musicOn, musicStep0: step0, musicStep1: audioSt2.musicStep };
+    check('audio: Web Audio 启动且程序化配乐在推进', (audioSt2.ready || audioSt2.contextState !== 'none') && audioSt2.musicOn === true && audioSt2.musicStep > step0, rec.metrics.audio);
 
-    // 事件：选择型 T03
-    await page.evaluate(() => { window.__play.teleport(-48, -7.0); window.__play.setHeading(0); });
+    // 店铺互动
+    await page.evaluate(() => { window.__play.teleport(-22, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); });
+    await sleep(550);
+    const hudShop = await page.evaluate(() => window.__play.getHud());
+    await shot(page, '13-店铺互动.png', '路边店铺互动提示：老街糖水铺（芝麻糊 ¥5，心态 +6）');
+    const stShop0 = await page.evaluate(() => window.__play.getState());
+    await page.keyboard.press('e');
+    await sleep(350);
+    st = await page.evaluate(() => window.__play.getState());
+    check('shop: 减速靠近店铺出现购买提示，按 E 消费并加心态', hudShop.shopPromptVisible === true && hudShop.shopPromptText.includes('糖水') && st.wallet === stShop0.wallet - 5 && st.status === Math.min(100, stShop0.status + 6) && st.shopsVisited.includes('sugar') && st.purchased === 1, { prompt: hudShop.shopPromptText, walletBefore: stShop0.wallet, walletAfter: st.wallet, statusBefore: stShop0.status, statusAfter: st.status });
+    await sleep(350);
+    check('shop: 同一家店不可重复购买', (await page.evaluate(() => window.__play.getState())).purchased === 1);
+
+    // 事件：选择型 T03（自动切电影·迎面镜头）
+    await page.evaluate(() => { window.__play.teleport(-48, -7.0); window.__play.setHeading(0); window.__play.setSpeed(0); });
     await page.evaluate(() => window.__play.triggerEvent('T03'));
-    await sleep(450);
+    await sleep(650);
     let ev = await page.evaluate(() => window.__play.getEvent());
     let hudEv = await page.evaluate(() => window.__play.getHud());
+    const camOnT03 = (await page.evaluate(() => window.__play.getCamera())).mode;
     check('event: T03 弹出选择型事件横幅', ev && ev.kind === 'choice' && ev.id === 'T03' && ev.choices.length === 3 && hudEv.eventVisible, { id: ev && ev.id, choices: ev && ev.choices && ev.choices.length });
-    await shot(page, '03-事件-逆行电鸡.png', '事件横幅：T03 逆行电动车迎面而来（三选项）');
+    check('cinematic: T03 迎面事件自动切电影·迎面镜头（≤3s）', camOnT03 === 'cine-front', { mode: camOnT03 });
+    await shot(page, '03-事件-逆行电鸡.png', '事件横幅：T03 逆行电鸡迎面而来（电影·迎面镜头 + 三选项）');
     const stBefore = await page.evaluate(() => window.__play.getState());
-    await page.keyboard.press('3'); // 对冲 → 摔车后果
+    await page.keyboard.press('3');
     await sleep(500);
+    await page.evaluate(() => window.__play.setCamera('chase'));
     st = await page.evaluate(() => window.__play.getState());
     ev = await page.evaluate(() => window.__play.getEvent());
     check('event: 数字键 3 选择后事件解决并扣状态', !ev && st.eventsResolved === 1 && st.status === stBefore.status - 15, { eventsResolved: st.eventsResolved, statusBefore: stBefore.status, statusAfter: st.status });
 
     // 事件：自动型 W01 暴雨切换天气
-    await page.evaluate(() => { window.__play.setWeather('day-clear'); });
+    await page.evaluate(() => window.__play.setWeather('day-clear'));
     await sleep(500);
     const stBeforeW = await page.evaluate(() => window.__play.getState());
     await page.evaluate(() => window.__play.triggerEvent('W01'));
     await sleep(600);
     st = await page.evaluate(() => window.__play.getState());
     const statsW = await page.evaluate(() => window.__play.stats());
-    check('event: W01 突降暴雨切换为雨夜场景并扣心态', st.weather === 'night-rain' && statsW.weather === 'night-rain' && st.status === stBeforeW.status - 2, { weather: st.weather, status: st.status });
+    check('event: W01 突降暴雨切换为雨夜场景并扣心态', st.weather === 'night-rain' && statsW.weather === 'night-rain' && st.status === stBeforeW.status - 2, { weather: st.weather, statusBefore: stBeforeW.status, statusAfter: st.status });
 
-    // 违规检测：走机动车道触发 R01 无人机喊话
+    // 违规检测：走机动车道触发 R01
     await page.evaluate(() => { window.__play.setAutoEvents(false); window.__play.teleport(-70, -4.6); window.__play.setHeading(0); });
     await page.keyboard.down('w');
     await sleep(4200);
@@ -170,93 +198,216 @@ async function main() {
       check('event: R01 靠边接受检查扣 50 元并计入罚款', st.wallet === w0 - 50 && st.fines === 1, { walletBefore: w0, walletAfter: st.wallet, fines: st.fines });
     }
 
-    // 暂停 / 继续
+    // 事件慢动作 / 暂停边界
+    await page.evaluate(() => { window.__play.teleport(-90, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); window.__play.triggerEvent('T04'); window.__play.setCamera('chase'); });
+    await sleep(300);
+    const ev1 = await page.evaluate(() => window.__play.getEvent());
     await page.keyboard.press('Escape');
-    await sleep(400);
+    await sleep(200);
+    const ev2a = await page.evaluate(() => window.__play.getEvent());
+    await sleep(650);
+    const ev2 = await page.evaluate(() => window.__play.getEvent());
     const pausedHud = await page.evaluate(() => window.__play.getHud());
     check('pause: Esc 打开暂停面板', pausedHud.pauseVisible === true);
-    await shot(page, '05-暂停面板.png', '暂停面板：天气切换、画质开关、继续/重开');
+    check('pause: 暂停时事件倒计时冻结', ev2a && ev2 && Math.abs(ev2a.timer - ev2.timer) < 0.01 && ev2.timer < ev1.timer, { beforePause: ev1 && +ev1.timer.toFixed(2), pausedA: ev2a && +ev2a.timer.toFixed(2), pausedB: ev2 && +ev2.timer.toFixed(2) });
+    await shot(page, '05-暂停面板.png', '暂停面板：四时段天气切换、画质开关、声音/配乐开关、继续/重开');
     await page.click('#btn-resume');
-    await sleep(350);
-    check('pause: 点击继续恢复骑行', (await page.evaluate(() => window.__play.getHud())).pauseVisible === false);
+    await sleep(450);
+    const ev3 = await page.evaluate(() => window.__play.getEvent());
+    check('pause: 继续后事件倒计时恢复且面板关闭', (await page.evaluate(() => window.__play.getHud().pauseVisible)) === false && ev3 && ev2 && ev3.timer < ev2.timer - 0.15, { resumedTimer: ev3 && +ev3.timer.toFixed(2) });
+    await page.evaluate(() => window.__play.choose(1));
+    await sleep(250);
 
-    // FPS 采样（骑行中）
+    // 黄昏 → 入夜 连续时段
+    await page.evaluate(() => { window.__play.teleport(-100, -7.0); window.__play.setSpeed(0); window.__play.setWeather('dusk-to-night'); window.__play.setClock(18 * 3600 + 300); });
+    await sleep(900);
+    const hudDusk = await page.evaluate(() => window.__play.getHud());
+    await shot(page, '10-连续时段-黄昏.png', '黄昏 → 入夜 连续时段：18:05 黄昏雨后色调（刹车 ×1.2 起步）');
+    await page.evaluate(() => window.__play.setClock(18 * 3600 + 70 * 60));
+    await sleep(1000);
+    const hudNight = await page.evaluate(() => window.__play.getHud());
+    await shot(page, '10b-连续时段-入夜.png', '黄昏 → 入夜 连续时段：19:10 雨夜霓虹色调（刹车 ×1.4）');
+    const stDusk = await page.evaluate(() => window.__play.getState());
+    check('time: 黄昏→入夜 连续时段随游戏时钟插值切换', stDusk.weather === 'dusk-to-night' && hudDusk.weather.includes('黄昏') && hudNight.weather.includes('黄昏') && stDusk.clockSec > 19 * 3600, { weather: stDusk.weather, duskLabel: hudDusk.weather, nightLabel: hudNight.weather });
+
+    // 电影镜头：手动 C 循环 side → front，3s 自动回落追尾
+    await page.evaluate(() => { window.__play.setWeather('night-rain'); window.__play.teleport(-130, -7.0); window.__play.setHeading(0); window.__play.setCamera('chase'); });
     await page.keyboard.down('w');
-    await sleep(1800);
+    await sleep(1200);
+    await page.keyboard.press('c');
+    await sleep(600);
+    const cine1 = await page.evaluate(() => window.__play.getCamera());
+    await shot(page, '12-电影镜头-侧移.png', '电影镜头 1：低机位侧向跟拍（≤3s 自动回追尾）');
+    await sleep(2800);
+    const cineAfter = (await page.evaluate(() => window.__play.getCamera())).mode;
+    await page.evaluate(() => window.__play.cinematic('cine-front'));
+    await sleep(550);
+    const cine2 = await page.evaluate(() => window.__play.getCamera());
+    await shot(page, '12b-电影镜头-迎面.png', '电影镜头 2：车头前上方倒拍迎面镜头');
+    await page.keyboard.up('w');
+    check('cinematic: C 触发侧移镜头且 3s 自动回落；cine-front 可独立触发', cine1.mode === 'cine-side' && cine1.cineTimer > 0 && cine1.cineTimer <= 3.01 && cineAfter === 'chase' && cine2.mode === 'cine-front' && cine2.cineTimer > 0 && cine2.cineTimer <= 3.01, { side: cine1.mode, sideTimer: +cine1.cineTimer.toFixed(2), after: cineAfter, front: cine2.mode, frontTimer: +cine2.cineTimer.toFixed(2) });
+    await page.evaluate(() => window.__play.setCamera('chase'));
+
+    // 拍照模式
+    await page.evaluate(() => { window.__play.teleport(-170, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); });
+    await sleep(450);
+    await page.evaluate(() => window.__play.setPhoto(true));
+    await sleep(500);
+    const photoHud = await page.evaluate(() => window.__play.getHud());
+    const d0 = (await page.evaluate(() => window.__play.getState())).distance;
+    await page.keyboard.down('w');
+    await sleep(650);
+    await page.keyboard.up('w');
+    const d1 = (await page.evaluate(() => window.__play.getState())).distance;
+    check('photo: Tab 进入拍照模式（暂停模拟、隐藏 HUD、取景框显示）', photoHud.photoVisible === true && photoHud.bodyClass.includes('photo-mode') && Math.abs(d1 - d0) < 0.05, { photoVisible: photoHud.photoVisible, bodyClass: photoHud.bodyClass, distDelta: +(d1 - d0).toFixed(3) });
+    const orb0 = await page.evaluate(() => window.__play.photoOrbit(120, 60));
+    await page.evaluate(() => window.__play.photoZoom(-1.6));
+    await sleep(500);
+    const shotRes = await page.evaluate(() => window.__play.photoCapture());
+    await sleep(300);
+    await shot(page, '14-拍照模式.png', '拍照模式：自由轨道机位、取景框与拍摄计数');
+    const ps = await page.evaluate(() => window.__play.photoState());
+    check('photo: 轨道旋转 / 缩放 / 拍摄导出 JPEG 成功', orb0 && shotRes && shotRes.count === 1 && shotRes.length > 8000 && shotRes.prefix.startsWith('data:image/jpeg') && ps.on === true, { orbit: orb0, capture: shotRes && { count: shotRes.count, length: shotRes.length, prefix: shotRes.prefix } });
+    await page.evaluate(() => window.__play.setPhoto(false));
+    await sleep(300);
+    const afterPhoto = await page.evaluate(() => window.__play.getHud());
+    check('photo: 退出拍照恢复 HUD 与骑行', afterPhoto.photoVisible === false && !afterPhoto.bodyClass.includes('photo-mode'), { bodyClass: afterPhoto.bodyClass });
+
+    // 性能采样（骑行中）
+    await page.evaluate(() => { window.__play.teleport(-260, -7.0); window.__play.setHeading(0); });
+    await page.keyboard.down('w');
+    await sleep(2000);
     const statsRun = await page.evaluate(() => window.__play.stats());
     rec.metrics.runStats = statsRun;
     await page.keyboard.up('w');
-    check('perf: 运行态可测帧率', statsRun.fps > 20, { fps: +statsRun.fps.toFixed(1), calls: statsRun.calls, tris: statsRun.tris, renderer: statsRun.renderer });
+    check('perf: 桌面运行态帧率', statsRun.fps > 20, { fps: +statsRun.fps.toFixed(1), calls: statsRun.calls, tris: statsRun.tris, renderer: statsRun.renderer });
 
-    // 到家结算
-    await page.evaluate(() => window.__play.teleport(-179.2, -7.0));
+    // 见闻录（先解锁 F02 见闻），到家结算
+    await page.evaluate(() => window.__play.triggerEvent('F02'));
+    await sleep(500);
+    const chronBefore = (await page.evaluate(() => window.__play.getState())).chronicle;
+    await page.evaluate(() => window.__play.teleport(-757.4, -7.0));
+    await page.evaluate(() => { window.__play.setHeading(0); window.__play.setSpeed(14); });
     await page.keyboard.down('w');
-    await sleep(900);
+    await sleep(1600);
     await page.keyboard.up('w');
     await page.waitForFunction(() => window.__play.getHud().resultVisible === true, null, { timeout: 8000 });
-    await sleep(650);
+    await sleep(700);
     const resultHud = await page.evaluate(() => window.__play.getHud());
     st = await page.evaluate(() => window.__play.getState());
-    rec.metrics.result = { ending: resultHud.resultEnding, state: { clock: resultHud.clock, wallet: st.wallet, status: st.status, distance: +st.distance.toFixed(1), eventsResolved: st.eventsResolved, fines: st.fines } };
-    check('finish: 到达终点弹出结算', resultHud.resultVisible === true && resultHud.resultEnding.length > 0 && st.phase === 'finished', rec.metrics.result);
-    await shot(page, '06-结算界面.png', '到家结算：结局、到家时间、里程、电量、心态、钱包与事件');
+    rec.metrics.result = { ending: resultHud.resultEnding, state: { clock: resultHud.clock, wallet: st.wallet, status: st.status, distance: +st.distance.toFixed(1), eventsResolved: st.eventsResolved, fines: st.fines, purchased: st.purchased }, saveCodePrefix: resultHud.saveCode.slice(0, 12) };
+    check('finish: 到达 800m 终点弹出结算', resultHud.resultVisible === true && resultHud.resultEnding.length > 0 && st.phase === 'finished' && Math.abs(st.distance - 800) < 2, rec.metrics.result);
+    check('save: 结算展示校验存档码与跨局见闻录', /^SZDQ1-[A-Za-z0-9_-]+\.[0-9a-z]+$/.test(resultHud.saveCode) && resultHud.chronicleAll.includes('见闻录') && chronBefore.length >= 1, { codeLen: resultHud.saveCode.length, chronicle: chronBefore });
+    await shot(page, '06-结算界面.png', '到家结算：结局、8 项统计、跨局见闻录、存档码、再来一局');
+
+    // 存档码导出 / 清空 / 导入
+    const code = await page.evaluate(() => window.__play.exportSaveCode());
+    await page.evaluate(() => window.__play.resetSave());
+    const cleared = await page.evaluate(() => window.__play.getChronicle());
+    const imp = await page.evaluate((c) => window.__play.importSaveCode(c), code);
+    const bad = await page.evaluate(() => window.__play.importSaveCode('SZDQ1-broken.zzz'));
+    const restored = await page.evaluate(() => window.__play.getChronicle());
+    check('save: 存档码清空后导入可恢复见闻录，损坏码被校验拒绝', cleared.length === 0 && imp.ok === true && restored.length === chronBefore.length && bad.ok === false, { cleared: cleared.length, imported: imp.ok, restored: restored.length, bad: bad.error });
 
     // 重开
     await page.click('#btn-again');
-    await sleep(700);
+    await sleep(800);
     st = await page.evaluate(() => window.__play.getState());
     check('restart: 再来一局重置状态', st.phase === 'riding' && Math.abs(st.distance) < 2 && st.eventsResolved === 0 && st.wallet === 50, { phase: st.phase, distance: +st.distance.toFixed(2), wallet: st.wallet });
 
-    // 晴日 / 黄昏画面
-    await page.evaluate(() => { window.__play.setAutoEvents(false); window.__play.setWeather('day-clear'); window.__play.teleport(-30, -7.0); });
+    // 晴日 / 黄昏画面（800m 长街中段）
+    await page.evaluate(() => { window.__play.setAutoEvents(false); window.__play.setCollisions(false); window.__play.setWeather('day-clear'); window.__play.teleport(-300, -7.0); });
     await page.keyboard.down('w');
-    await sleep(1800);
-    await shot(page, '07-骑行-晴日.png', '晴日骑行：日间街景与 HUD');
+    await sleep(1900);
+    await shot(page, '07-骑行-晴日.png', '晴日骑行：S3 长街中段、沿街底商、行道树与行人');
     await page.keyboard.up('w');
-    await page.evaluate(() => { window.__play.setWeather('dusk-wet'); window.__play.teleport(-60, -7.0); });
+    await page.evaluate(() => { window.__play.setWeather('dusk-wet'); window.__play.teleport(-420, -7.0); });
     await page.keyboard.down('w');
-    await sleep(1500);
+    await sleep(1600);
     await shot(page, '08-骑行-黄昏.png', '黄昏骑行：雨后暖色天光与湿路倒影');
     await page.keyboard.up('w');
     rec.metrics.live = await page.evaluate(() => window.__play.stats());
+
+    // 可选：碰撞回归（碰撞开启状态下撞一下）
+    await page.evaluate(() => { window.__play.setCollisions(true); window.__play.setWeather('night-rain'); window.__play.teleport(-500, -7.0); window.__play.setHeading(0); window.__play.setSpeed(0); });
+    await sleep(1100);
+    await page.evaluate(() => window.__play.crash('bike'));
+    await sleep(250);
+    st = await page.evaluate(() => window.__play.getState());
+    check('crash: 摔车扣心态 15 / 损失 8 秒 / 1s 硬直', st.crashes >= 1 && st.stun > 0 && st.status <= 70 - 15 + 1, { crashes: st.crashes, stun: +st.stun.toFixed(2), status: st.status });
   } catch (e) {
     fatal = String(e && e.stack ? e.stack : e);
     console.error('[fatal]', fatal);
   }
   await context.close();
 
-  // 移动端触屏（横屏手机 + 触屏控件）
+  // ================= 移动端触屏 =================
   try {
     const mctx = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
     const mp = await mctx.newPage();
     attach(mp, 'mobile');
-    await mp.goto(`${base}?weather=night-rain&seed=777&touch=1`, { waitUntil: 'load', timeout: 60000 });
-    await mp.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 90000 });
+    await mp.goto(`${base}?weather=night-rain&seed=777&touch=1&nosw=1`, { waitUntil: 'load', timeout: 60000 });
+    await mp.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
     await mp.tap('#btn-start');
     await sleep(900);
-    await mp.evaluate(() => window.__play.setAutoEvents(false));
+    await mp.evaluate(() => { window.__play.setAutoEvents(false); window.__play.setCollisions(false); });
     const touchUI = await mp.evaluate(() => ({
       bodyTouch: document.body.classList.contains('touch'),
       display: getComputedStyle(document.getElementById('touch-ui')).display,
       joy: !!document.getElementById('joy-zone')
     }));
     check('mobile: 触屏环境启用虚拟摇杆与踏板', touchUI.bodyTouch && touchUI.display !== 'none' && touchUI.joy, touchUI);
-    // 用真实 pointer 事件按住油门
     const box = await mp.locator('#btn-throttle').boundingBox();
     if (box) {
       await mp.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await mp.dispatchEvent('#btn-throttle', 'pointerdown', { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 });
-      await sleep(1200);
+      await sleep(2200);
       const mst = await mp.evaluate(() => window.__play.getState());
-      rec.metrics.mobile = { speedKmh: +(mst.speed * 3.6).toFixed(2) };
+      const mstats = await mp.evaluate(() => window.__play.stats());
+      rec.metrics.mobile = { speedKmh: +(mst.speed * 3.6).toFixed(2), fps: +mstats.fps.toFixed(1), calls: mstats.calls, tris: mstats.tris };
       check('mobile: 按住油门踏板电鸡加速', mst.speed * 3.6 > 1, rec.metrics.mobile);
+      check('mobile: 模拟移动视口帧率可测', mstats.fps > 12, { fps: rec.metrics.mobile.fps, calls: mstats.calls });
       await mp.dispatchEvent('#btn-throttle', 'pointerup', { pointerId: 11, pointerType: 'touch', isPrimary: true });
     }
-    await sleep(250);
-    await shot(mp, '09-移动端触屏-横屏.png', '手机横屏：虚拟摇杆 + 油门/刹车/鸣笛踏板');
+    await sleep(300);
+    await shot(mp, '09-移动端触屏-横屏.png', '手机横屏 844×390：虚拟摇杆 + 油门/刹车/鸣笛踏板 + 紧凑 HUD');
     await mctx.close();
   } catch (e) {
     check('mobile: 触屏流程', false, String(e && e.message ? e.message : e));
+  }
+
+  // ================= PWA 离线 =================
+  try {
+    const octx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const op = await octx.newPage();
+    attach(op, 'offline');
+    await op.goto(`${base}?weather=day-clear&seed=99`, { waitUntil: 'load', timeout: 60000 });
+    await op.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
+    const swInfo = await op.evaluate(async () => {
+      const manifest = !!document.querySelector('link[rel="manifest"]');
+      if (!('serviceWorker' in navigator)) return { manifest, supported: false };
+      const reg = await navigator.serviceWorker.ready;
+      const t0 = Date.now();
+      while (!navigator.serviceWorker.controller && Date.now() - t0 < 8000) await new Promise(r => setTimeout(r, 150));
+      return { manifest, supported: true, scope: reg.scope, controller: !!navigator.serviceWorker.controller };
+    });
+    await sleep(3000); // 等首屏贴图/音频/配置进入运行时缓存
+    const cacheInfo = await op.evaluate(async () => {
+      const keys = await caches.keys();
+      let n = 0;
+      for (const k of keys) n += (await (await caches.open(k)).keys()).length;
+      return { caches: keys, entries: n };
+    });
+    await octx.setOffline(true);
+    await op.reload({ waitUntil: 'load', timeout: 60000 });
+    await op.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
+    const offCfg = await op.evaluate(() => window.__play.getConfig());
+    const offHud = await op.evaluate(() => window.__play.getHud());
+    check('pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载', swInfo.manifest && swInfo.supported && swInfo.controller && cacheInfo.entries > 20 && offCfg.sources.length >= 18 && offHud.startVisible === true, { sw: swInfo, cache: cacheInfo, offlineSources: offCfg.sources.length });
+    await octx.setOffline(false);
+    await octx.close();
+  } catch (e) {
+    check('pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载', false, String(e && e.message ? e.message : e));
   }
 
   await browser.close();

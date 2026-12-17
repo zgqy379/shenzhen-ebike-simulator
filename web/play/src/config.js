@@ -188,5 +188,6 @@ export const WEATHER_LABELS = {
   'night-rain': '雨夜霓虹',
   'dusk-wet': '黄昏雨后',
   'day-clear': '晴日街景',
+  'dusk-to-night': '黄昏→入夜',
   'storm': '暴雨'
 };

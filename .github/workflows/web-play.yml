@@ -1,0 +1,60 @@
+# Web 成品线（web/play，方案 B）自动回归流水线
+#
+# 跑 web/checks/play-smoke.cjs：Edge/Chromium headless 驱动真实页面，覆盖加载、配置、手感、
+# 视角、输入、音频/配乐、店铺互动、事件、暂停边界、连续时段、电影镜头、拍照模式、性能、
+# 800m 结算、存档码、触屏、PWA 离线；任一检查失败或出现控制台错误/页面异常即失败。
+#
+# 说明：本地默认用 msedge；CI 用 PW_CHANNEL=chromium。本仓库无 package.json，故用 npm install --no-save。
+
+name: Web Play Smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'game/Assets/Config/**'
+      - '音频/**'
+      - '.github/workflows/web-play.yml'
+
+jobs:
+  smoke:
+    name: Web play smoke (headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright (Chromium)
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright-core@1.49.1 playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Run web/play smoke
+        shell: bash
+        env:
+          PW_CHANNEL: chromium
+        run: |
+          set -euo pipefail
+          node web/checks/play-smoke.cjs
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-play-evidence-${{ github.run_id }}
+          path: 验收/M0/Web成品线-S3-20261217/
+          if-no-files-found: warn
+          retention-days: 14

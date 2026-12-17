@@ -60,3 +60,34 @@ export const PRESETS = {
     grade: { saturation: 1.02, contrast: 1.0, vignette: 0.35, grain: 0.006, chroma: 0.0004, shadowTint: '#f3f7ff', highlightTint: '#fffdf7' }
   }
 };
+
+// 两套预设之间按 t∈[0,1] 深度插值（用于「黄昏→入夜」连续时段；颜色按 sRGB 十六进制线性插值）
+export function blendPresets(a, b, t) {
+  const k = Math.max(0, Math.min(1, t));
+  const hexLerp = (x, y) => {
+    const px = parseInt(x.slice(1), 16), py = parseInt(y.slice(1), 16);
+    const r = Math.round(((px >> 16) & 255) * (1 - k) + ((py >> 16) & 255) * k);
+    const g = Math.round(((px >> 8) & 255) * (1 - k) + ((py >> 8) & 255) * k);
+    const bl = Math.round((px & 255) * (1 - k) + (py & 255) * k);
+    return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
+  };
+  const lerp = (x, y) => {
+    if (typeof x === 'number' && typeof y === 'number') return x + (y - x) * k;
+    if (typeof x === 'string' && typeof y === 'string' && x[0] === '#' && y[0] === '#' && x.length === 7 && y.length === 7) return k <= 0 ? x : k >= 1 ? y : hexLerp(x, y);
+    if (Array.isArray(x) && Array.isArray(y)) return x.map((v, i) => lerp(v, y[i] ?? v));
+    if (x && typeof x === 'object' && y && typeof y === 'object') {
+      const out = {};
+      for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+        if (key in x && key in y) out[key] = lerp(x[key], y[key]);
+        else out[key] = key in x ? x[key] : y[key];
+      }
+      return out;
+    }
+    return k < 0.5 ? x : y;
+  };
+  const out = lerp(a, b);
+  out.label = k < 0.5 ? a.label : b.label;
+  out.env = k < 0.55 ? a.env : b.env;
+  out._blend = k;
+  return out;
+}

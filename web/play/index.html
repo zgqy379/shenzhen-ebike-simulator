@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#060b12">
-<title>深圳电鸡模拟器 · 下班回家</title>
-<link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>深圳电鸡模拟器 · Web 成品线</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
   :root {
     color-scheme: dark;
@@ -130,6 +133,36 @@
   #toast.good { border-color: rgba(110,240,194,.55); color: #c9ffe9; }
   #toast.warn { border-color: rgba(255,194,102,.6); color: #ffe1b0; }
   #toast.bad { border-color: rgba(255,107,107,.65); color: #ffc4c4; }
+
+  /* 店铺互动提示 */
+  .shop-prompt { position: absolute; left: 50%; bottom: calc(208px + var(--safe-b)); transform: translateX(-50%); pointer-events: auto; padding: 9px 16px; border-radius: 999px;
+    background: rgba(10, 22, 24, .86); border: 1px solid rgba(110, 240, 194, .6); color: #d9fff2; font-size: 12.5px; letter-spacing: .03em; backdrop-filter: blur(12px);
+    box-shadow: 0 8px 28px rgba(0,0,0,.4), 0 0 18px rgba(60, 220, 180, .16); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+  .shop-prompt b { color: #7ff0cf; font-weight: 800; margin-right: 6px; }
+  .shop-prompt.hidden { display: none; }
+
+  /* 拍照模式 */
+  #photo-ui { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+  #photo-ui.hidden { display: none; }
+  #photo-ui .vf { position: absolute; width: 34px; height: 34px; border: 2px solid rgba(255,255,255,.65); }
+  #photo-ui .vf.tl { top: 26px; left: 26px; border-right: 0; border-bottom: 0; }
+  #photo-ui .vf.tr { top: 26px; right: 26px; border-left: 0; border-bottom: 0; }
+  #photo-ui .vf.bl { bottom: 26px; left: 26px; border-right: 0; border-top: 0; }
+  #photo-ui .vf.br { bottom: 26px; right: 26px; border-left: 0; border-top: 0; }
+  #photo-bar { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 9px 18px; border-radius: 999px; background: rgba(6, 10, 16, .74);
+    border: 1px solid rgba(255,255,255,.22); font-size: 12px; color: #e8f0f8; letter-spacing: .08em; white-space: nowrap; backdrop-filter: blur(10px); }
+  #photo-count { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: .24em; color: rgba(255,255,255,.78); text-shadow: 0 1px 6px #000; }
+  body.photo-mode #hud, body.photo-mode .overlay { display: none !important; }
+
+  /* 存档码 */
+  .save-code-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+  .save-code-row code { flex: 1; min-width: 0; font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: #9fd8ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .save-code-row .chip { padding: 6px 10px; font-size: 11px; flex: 0 0 auto; }
+  .import-row { display: flex; gap: 8px; margin-top: 8px; }
+  .import-row input { flex: 1; min-width: 0; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: rgba(8,14,24,.65); color: #dbe8f5; font-size: 11.5px; font-family: ui-monospace, Consolas, monospace; outline: none; }
+  .import-row input:focus { border-color: rgba(120,215,255,.6); }
+  .import-row .chip { padding: 7px 12px; font-size: 11.5px; }
+  .chronicle-all { margin-top: 8px; font-size: 11.5px; color: #8fa9c0; line-height: 1.7; }
   #flash { position: fixed; inset: 0; z-index: 11; pointer-events: none; opacity: 0; transition: opacity .5s ease; background: radial-gradient(ellipse at center, rgba(255,255,255,0) 40%, rgba(120,180,255,.35)); }
   #flash.on { opacity: 1; transition: opacity .05s; }
 
@@ -146,6 +179,7 @@
   #btn-horn { right: calc(24px + var(--safe-r)); bottom: calc(184px + var(--safe-b)); width: 58px; height: 58px; font-size: 11px; }
   body.touch .telemetry { bottom: calc(180px + var(--safe-b)); transform: scale(.88); transform-origin: bottom left; }
   body.touch #event-layer { bottom: calc(210px + var(--safe-b)); }
+  body.touch .shop-prompt { bottom: calc(236px + var(--safe-b)); }
   body.touch .hint-bar { display: none; }
   @media (max-height: 560px) {
     body.touch .telemetry { top: calc(110px + var(--safe-t)); bottom: auto; left: calc(12px + var(--safe-l)); transform: scale(.66); transform-origin: top left; }
@@ -230,7 +264,8 @@
   </div>
 
   <div id="toast"></div>
-  <div class="hint-bar">W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · Q 回头 · V 视角 · M 静音 · Esc 暂停</div>
+  <button id="shop-prompt" class="shop-prompt hidden"></button>
+  <div class="hint-bar">W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · Tab 拍照 · M 静音 · Esc 暂停</div>
 
   <div id="touch-ui">
     <div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
@@ -241,27 +276,41 @@
 </div>
 <div id="flash"></div>
 
+<!-- 拍照模式 -->
+<div id="photo-ui" class="hidden">
+  <div class="vf tl"></div><div class="vf tr"></div><div class="vf bl"></div><div class="vf br"></div>
+  <div id="photo-count">PHOTO MODE</div>
+  <div id="photo-bar">拖动旋转 · 滚轮缩放 · Enter 拍照 · Tab 退出</div>
+</div>
+
 <!-- 开始界面 -->
 <div id="start-screen" class="overlay hidden">
   <div class="panel">
-    <div class="kicker">SHENZHEN E-BIKE SIMULATOR · WEB 成品线垂直切片</div>
+    <div class="kicker">SHENZHEN E-BIKE SIMULATOR · WEB 成品线 · S3 八百米长街</div>
     <h1>深圳电鸡模拟器</h1>
-    <div class="sub">第一章 · 下班回家　|　科苑路 → 白石洲城中村　|　175 m</div>
-    <p class="lead">晚上六点，刚下班。电动车还剩 40% 的电，路上有雨、有车、有无人机，也有晚霞。<br>不赶时间的话，就慢慢骑回家。</p>
+    <div class="sub">第一章 · 下班回家　|　科苑路 → 白石洲城中村　|　800 m</div>
+    <p class="lead">晚上六点，刚下班。电动车还剩 40% 的电，八百米长街上有雨、有车、有行人、有无人机，也有晚霞。<br>不赶时间的话，就慢慢骑回家。</p>
     <div class="divider"></div>
     <div class="kicker" style="letter-spacing:.2em;color:#9db0c5">天气 / 时段</div>
     <div class="choice-row" id="weather-choice">
       <button class="chip active" data-weather="night-rain">雨夜霓虹</button>
       <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
       <button class="chip" data-weather="day-clear">晴日街景</button>
+      <button class="chip" data-weather="dusk-to-night">黄昏 → 入夜</button>
     </div>
     <div class="keys">
       <div><b>W / ↑</b> 油门</div><div><b>S / ↓ / 空格</b> 刹车</div>
       <div><b>A D / ← →</b> 转向</div><div><b>F</b> 鸣笛</div>
       <div><b>Q</b> 回头看</div><div><b>V</b> 切换视角</div>
-      <div><b>1 2 3</b> 事件选择</div><div><b>Esc</b> 暂停</div>
+      <div><b>C</b> 电影镜头</div><div><b>E</b> 店铺互动</div>
+      <div><b>Tab</b> 拍照模式</div><div><b>1 2 3</b> 事件选择</div>
+      <div><b>Esc</b> 暂停</div><div><b>M</b> 静音</div>
     </div>
-    <div class="keys" style="margin-top:8px"><div><b>触屏</b> 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛</div><div><b>手柄</b> 左摇杆转向 · RT 油门 · LT 刹车</div></div>
+    <div class="keys" style="margin-top:8px;grid-template-columns:1fr"><div><b>触屏</b> 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛</div><div><b>手柄</b> 左摇杆转向 · RT 油门 · LT 刹车</div></div>
+    <div class="import-row">
+      <input id="save-code-input" placeholder="粘贴存档码恢复见闻录与最佳记录" autocomplete="off" spellcheck="false">
+      <button class="chip" id="btn-import-code">导入</button>
+    </div>
     <button class="btn-primary" id="btn-start">开始骑行</button>
   </div>
 </div>
@@ -278,10 +327,12 @@
       <button class="chip" data-weather="night-rain">雨夜霓虹</button>
       <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
       <button class="chip" data-weather="day-clear">晴日街景</button>
+      <button class="chip" data-weather="dusk-to-night">黄昏 → 入夜</button>
     </div>
     <div class="choice-row" style="margin-top:10px">
       <button class="chip" id="btn-quality">画质：高（GTAO 开）</button>
       <button class="chip" id="btn-mute2">声音：开</button>
+      <button class="chip" id="btn-music">配乐：开</button>
     </div>
     <div class="result-actions">
       <button class="btn-primary" id="btn-resume">继续骑行</button>
@@ -303,6 +354,8 @@
     <div class="sub" id="result-sub">18:32 到家。把车停进楼下，充电器插上。</div>
     <div class="result-grid" id="result-stats"></div>
     <div class="chronicle" id="result-chronicle"></div>
+    <div class="chronicle-all" id="result-chronicle-all"></div>
+    <div class="save-code-row"><code id="save-code">—</code><button class="chip" id="btn-copy-code">复制存档码</button></div>
     <div class="result-actions">
       <button class="btn-primary" id="btn-again">再骑一局</button>
       <button class="btn-ghost" id="btn-result-menu">回到开始</button>

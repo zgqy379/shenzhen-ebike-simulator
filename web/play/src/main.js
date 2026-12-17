@@ -7,31 +7,36 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { buildWorld, STREET } from '../../showcase/src/world.js';
 import { GRADE_SHADER } from '../../showcase/src/shaders.js';
-import { PRESETS } from '../../showcase/src/presets.js';
-import { loadGameConfig } from './config.js';
-import { createSim, ROUTE, WEATHER_RULES, formatClock } from './sim.js';
+import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
+import { loadGameConfig, WEATHER_LABELS } from './config.js';
+import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock } from './sim.js';
 import { createInput } from './input.js';
 import { createHud } from './hud.js';
 import { createAudio } from './audio.js';
 import { createTraffic } from './traffic.js';
+import { createPedestrians } from './pedestrians.js';
 
 const params = new URLSearchParams(location.search);
 const FIXED_DT = 1 / 60;
-const STORE_KEY = 'szdq_web_best_v1';
+const STORE_KEY = 'szdq_web_best_v2';
+const LEGACY_STORE_KEY = 'szdq_web_best_v1';
 
 const canvas = document.getElementById('scene');
 const state = {
   ready: false,
   phase: 'menu', // menu | playing | paused | result
   weather: params.get('weather') || 'night-rain',
-  presetKey: params.get('weather') || 'night-rain',
   cameraMode: 'chase',
+  cineTimer: 0,
   features: { ao: true },
   fps: 0,
   paused: false,
-  testMode: params.get('test') === '1'
+  testMode: params.get('test') === '1',
+  photoMode: false,
+  collisions: true,
+  photo: { az: 0.72, el: 0.28, dist: 5.2, count: 0, lastDataUrl: null }
 };
-if (!PRESETS[state.weather]) state.weather = 'night-rain';
+if (!PRESETS[state.weather] && state.weather !== 'dusk-to-night') state.weather = 'night-rain';
 if (!WEATHER_RULES[state.weather]) state.weather = 'night-rain';
 
 const hud = createHud({ events: {} });
@@ -45,18 +50,65 @@ function fail(msg) {
   window.__play = { ready: false, error: String(msg) };
 }
 
+// ---------- 本地存档：最佳记录 + 跨局见闻录 + 存档码 ----------
+function defaultBest() { return { runs: 0, chronicle: [], bestEnding: null, bestTime: null, bestTimeSec: null }; }
 function loadBest() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || { runs: 0 }; } catch (e) { return { runs: 0 }; }
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (raw && typeof raw === 'object') return { ...defaultBest(), ...raw, chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [] };
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_STORE_KEY) || 'null');
+    if (legacy && typeof legacy === 'object') return { ...defaultBest(), ...legacy, chronicle: [] };
+  } catch (e) { /* 隐私模式/禁用存储时静默降级 */ }
+  return defaultBest();
+}
+function writeBest(best) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(best)); return true; } catch (e) { return false; }
 }
 function saveBest(ending, st) {
+  const best = loadBest();
+  best.runs = (best.runs || 0) + 1;
+  if (ending.id === 'decent' || !best.bestEnding) best.bestEnding = ending.title;
+  if (!best.bestTimeSec || st.clockSec < best.bestTimeSec) { best.bestTimeSec = st.clockSec; best.bestTime = formatClock(st.clockSec); }
+  for (const c of st.chronicle || []) if (!best.chronicle.includes(c)) best.chronicle.push(c);
+  writeBest(best);
+  return best;
+}
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64decode(code) {
+  const s = code.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((code.length + 3) % 4);
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function checksum(str) { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h.toString(36); }
+function exportSaveCode() {
+  const b = loadBest();
+  const payload = { v: 1, c: b.chronicle || [], e: b.bestEnding || '', t: b.bestTime || '', ts: b.bestTimeSec || 0, r: b.runs || 0 };
+  const body = b64encode(JSON.stringify(payload));
+  return 'SZDQ1-' + body + '.' + checksum(body);
+}
+function importSaveCode(code) {
   try {
-    const best = loadBest();
-    best.runs = (best.runs || 0) + 1;
-    if (ending.id === 'decent' || !best.bestEnding) best.bestEnding = ending.title;
-    if (!best.bestTime || st.clockSec < best.bestTimeSec) { best.bestTimeSec = st.clockSec; best.bestTime = formatClock(st.clockSec); }
-    localStorage.setItem(STORE_KEY, JSON.stringify(best));
-    return best;
-  } catch (e) { return null; }
+    const raw = String(code || '').trim();
+    const m = /^SZDQ1-([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(raw);
+    if (!m) return { ok: false, error: '存档码格式不正确（应以 SZDQ1- 开头）' };
+    if (checksum(m[1]) !== m[2]) return { ok: false, error: '存档码校验失败（可能复制不完整）' };
+    const p = JSON.parse(b64decode(m[1]));
+    if (!p || p.v !== 1 || !Array.isArray(p.c)) return { ok: false, error: '存档码版本不支持' };
+    const b = loadBest();
+    for (const c of p.c) if (typeof c === 'string' && c && !b.chronicle.includes(c)) b.chronicle.push(c);
+    b.runs = Math.max(b.runs || 0, Number(p.r) || 0);
+    if (p.e && (!b.bestEnding || p.e === '体面的一天')) b.bestEnding = String(p.e).slice(0, 40);
+    if (typeof p.ts === 'number' && p.ts > 0 && (!b.bestTimeSec || p.ts < b.bestTimeSec)) { b.bestTimeSec = p.ts; b.bestTime = String(p.t || formatClock(p.ts)).slice(0, 8); }
+    writeBest(b);
+    return { ok: true, chronicle: b.chronicle, runs: b.runs };
+  } catch (e) { return { ok: false, error: '存档码解析失败' }; }
 }
 
 async function main() {
@@ -77,7 +129,7 @@ async function main() {
   renderer.info.autoReset = false;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.07, 520);
+  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.07, 620);
   camera.position.set(-0.95, 1.62, 8.9);
   camera.lookAt(-2.15, 2.55, -30);
 
@@ -90,17 +142,56 @@ async function main() {
 
   hud.setLoaderText('读取游戏配置（与团结引擎共用 JSON）…');
   const cfg = await loadGameConfig();
+  hud.setConfig(cfg);
   hud.fire('config', cfg);
-  if (cfg.events && Object.keys(cfg.events).length) {
-    // hud 持有 cfg 引用用于事件名称映射
-    try { hud.cfgRef = cfg; } catch (e) {}
-  }
 
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  hud.setLoaderText('加载 CC0 PBR 贴图 / 搭建 228m 街道…');
-  const world = await buildWorld(scene, renderer, { aniso });
+  hud.setLoaderText('搭建 852m S3 长街（270+ 间底商 / 路灯 / 软装）…');
+  const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
   world.hero.rotation.order = 'YXZ';
   world.hero.position.set(ROUTE.startX, 0, ROUTE.startZ);
+
+  // ---------- 第一人称 3D 仪表盘（挂在主角车把上，随速度/电量/时钟刷新） ----------
+  const dashCanvas = document.createElement('canvas');
+  dashCanvas.width = 256; dashCanvas.height = 128;
+  const dashCtx = dashCanvas.getContext('2d');
+  const dashTex = new THREE.CanvasTexture(dashCanvas);
+  dashTex.colorSpace = THREE.SRGBColorSpace;
+  dashTex.anisotropy = Math.min(4, aniso);
+  const dashMat = new THREE.MeshBasicMaterial({ map: dashTex, toneMapped: false, fog: false });
+  const dashPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.085), dashMat);
+  dashPlane.position.set(0, 1.14, -0.295);
+  dashPlane.rotation.x = -0.24;
+  const dashHousing = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.105, 0.035), new THREE.MeshStandardMaterial({ color: 0x0b0d11, roughness: 0.45, metalness: 0.5 }));
+  dashHousing.position.set(0, 1.135, -0.32);
+  dashHousing.rotation.x = -0.24;
+  world.hero.add(dashHousing); world.hero.add(dashPlane);
+  let lastDashText = '';
+  function drawDash(st, weatherShort) {
+    const speed = Math.round(st.speed * 3.6);
+    const key = `${speed}|${Math.round(st.battery)}|${formatClock(st.clockSec)}|${weatherShort}`;
+    if (key === lastDashText) return;
+    lastDashText = key;
+    const g = dashCtx;
+    g.fillStyle = '#050b12'; g.fillRect(0, 0, 256, 128);
+    const grd = g.createLinearGradient(0, 0, 0, 128);
+    grd.addColorStop(0, 'rgba(40,190,255,.18)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 128);
+    g.strokeStyle = 'rgba(95,216,255,.75)'; g.lineWidth = 3; g.strokeRect(4, 4, 248, 120);
+    g.fillStyle = '#8fe6ff'; g.font = 'bold 78px "Segoe UI", Arial, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+    g.fillText(String(speed), 168, 88);
+    g.font = 'bold 16px "Segoe UI", Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = '#7fa8c4'; g.fillText('km/h', 176, 86);
+    // 电量条
+    g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(190, 20, 48, 10);
+    g.fillStyle = st.eco ? '#ffc266' : '#35d6b8'; g.fillRect(190, 20, 48 * Math.max(0, Math.min(1, st.battery / 100)), 10);
+    g.fillStyle = '#9db0c5'; g.font = '13px "Segoe UI", Arial, sans-serif'; g.textAlign = 'left';
+    g.fillText(`电量 ${Math.round(st.battery)}%`, 178, 46);
+    g.fillText(`${formatClock(st.clockSec)} · ${weatherShort}`, 14, 112);
+    // 转向/状态灯
+    g.fillStyle = st.speed > 0.2 ? '#5fd8ff' : '#35506a'; g.beginPath(); g.arc(232, 86, 6, 0, Math.PI * 2); g.fill();
+    dashTex.needsUpdate = true;
+  }
+  drawDash({ speed: 0, battery: cfg.batteryStartPercent, clockSec: 18 * 3600, eco: false }, '雨');
 
   hud.setLoaderText('预计算环境光照（PMREM）…');
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -148,12 +239,11 @@ async function main() {
   composer.addPass(gradePass);
   composer.addPass(outputPass);
 
-  function applyPreset(key) {
-    if (!PRESETS[key]) key = 'night-rain';
-    const p = PRESETS[key];
-    state.presetKey = key;
+  let lastTimeBlend = -1;
+  function applyPresetObject(p, uiKey) {
+    state.presetKey = uiKey;
     world.applyPreset(p);
-    scene.environment = envMaps[p.env] || null;
+    scene.environment = envMaps[p.env] || envMaps['night-rain'] || null;
     bloomPass.strength = p.bloom.strength;
     bloomPass.radius = p.bloom.radius;
     bloomPass.threshold = p.bloom.threshold;
@@ -170,22 +260,35 @@ async function main() {
     gtaoPass.enabled = state.features.ao;
     gtaoPass.blendIntensity = p.ao ?? 0.85;
     audio.setRain(p.rain);
-    hud.setWeatherUI(key === state.weather ? state.weather : key);
+    hud.setWeatherUI(uiKey);
+  }
+  function applyTimeOfDay(force = false) {
+    const f = sim.timeNorm();
+    if (!force && Math.abs(f - lastTimeBlend) < 0.004) return;
+    lastTimeBlend = f;
+    const p = blendPresets(PRESETS['dusk-wet'], PRESETS['night-rain'], f);
+    applyPresetObject(p, 'dusk-to-night');
+  }
+  function applyPreset(key) {
+    if (key === 'dusk-to-night') { applyTimeOfDay(true); return; }
+    if (!PRESETS[key]) key = 'night-rain';
+    applyPresetObject(PRESETS[key], key);
   }
 
-  // 模拟与车流
+  // 模拟 / 车流 / 行人
   const seed = Number(params.get('seed') || 20261217);
   const sim = createSim(cfg, { seed, weather: state.weather });
-  const traffic = createTraffic(scene, { seed: seed ^ 0x9e3779b9, count: 7 });
-
-  // 自适应画质：默认开 GTAO；低端可通过 ?ao=0 或暂停菜单关闭
+  const traffic = createTraffic(scene, { seed: seed ^ 0x9e3779b9, count: 12 });
+  const pedestrians = createPedestrians(scene, { seed: seed ^ 0x51ed270b, count: 14 });
   if (params.get('ao') === '0') state.features.ao = false;
 
   // ---------- 相机 ----------
   const cam = { pos: new THREE.Vector3(-4.6, 1.9, 3.4), look: new THREE.Vector3(-7.1, 1.0, -12), fov: 52, shake: 0 };
   const _v = new THREE.Vector3(), _look = new THREE.Vector3();
-  const CAM_LABELS = { chase: '追尾', first: '第一人称', far: '远景追尾' };
+  const CAM_LABELS = { chase: '追尾', first: '第一人称', far: '远景追尾', 'cine-side': '电影·侧移', 'cine-front': '电影·迎面' };
+  const CINE_MODES = ['cine-side', 'cine-front'];
   let menuT = 0;
+  let photoDrag = null;
 
   function resetCamera() {
     const st = sim.state;
@@ -195,29 +298,76 @@ async function main() {
     cam.fov = 58; cam.shake = 0;
   }
 
+  function startCinematic(kind) {
+    if (state.phase !== 'playing' || state.photoMode) return false;
+    const mode = CINE_MODES.includes(kind) ? kind : 'cine-side';
+    state.cameraMode = mode;
+    state.cineTimer = 3.0;
+    hud.setCamUI(CAM_LABELS[mode]);
+    bumpReflection(40);
+    return true;
+  }
+  function nextCinematic() {
+    if (state.phase !== 'playing' || state.photoMode) return false;
+    const idx = CINE_MODES.indexOf(state.cameraMode);
+    return startCinematic(CINE_MODES[(idx + 1) % CINE_MODES.length]);
+  }
+
   function updateCamera(dt) {
     const st = sim.state;
     const h = st.heading;
     const fx = -Math.sin(h), fz = -Math.cos(h);
     const rx = Math.cos(h), rz = -Math.sin(h);
+    if (state.photoMode && state.phase === 'playing') {
+      const ph = state.photo;
+      const ce = Math.cos(ph.el), se = Math.sin(ph.el);
+      _v.set(st.x + Math.sin(ph.az) * ce * ph.dist, 1.05 + se * ph.dist, st.z + Math.cos(ph.az) * ce * ph.dist);
+      cam.pos.lerp(_v, 1 - Math.exp(-dt * 10));
+      cam.look.lerp(_look.set(st.x, 1.05, st.z), 1 - Math.exp(-dt * 12));
+      camera.position.copy(cam.pos);
+      camera.lookAt(cam.look);
+      camera.fov = THREE.MathUtils.damp(camera.fov, 48, 5, dt);
+      camera.updateProjectionMatrix();
+      return;
+    }
     if (state.phase === 'menu' || state.phase === 'result') {
       menuT += dt;
       const drift = Math.sin(menuT * 0.14) * 0.45;
-      cam.pos.lerp(_v.set(-1.25 + drift, 1.72, 8.9), 1 - Math.exp(-dt * 2.5));
-      cam.look.lerp(_look.set(-2.35 + drift * 0.5, 2.35, -30), 1 - Math.exp(-dt * 2.5));
+      cam.pos.lerp(_v.set(-1.25 + drift, 1.72, STREET.zNear - 33.1), 1 - Math.exp(-dt * 2.5));
+      cam.look.lerp(_look.set(-2.35 + drift * 0.5, 2.35, STREET.zNear - 72), 1 - Math.exp(-dt * 2.5));
       camera.position.copy(cam.pos);
       camera.lookAt(cam.look);
       camera.fov = THREE.MathUtils.damp(camera.fov, 54, 3, dt);
       camera.updateProjectionMatrix();
       return;
     }
+    if (state.cineTimer > 0) {
+      state.cineTimer = Math.max(0, state.cineTimer - dt);
+      if (state.cineTimer === 0) {
+        state.cameraMode = 'chase';
+        hud.setCamUI(CAM_LABELS.chase);
+        bumpReflection(30);
+      }
+    }
     const norm = Math.max(0, Math.min(1, st.speed / (cfg.maxSpeedKmh / 3.6)));
     const mode = state.cameraMode;
-    if (mode === 'first') {
+    if (mode === 'cine-side') {
+      // 电影镜头 1：低机位侧向跟拍（≤3s，自动回追尾）
+      _v.set(st.x + rx * 5.4 - fx * 2.4, 0.86 + Math.sin(sim.state.wheelAngle * 0.05) * 0.02, st.z + rz * 5.4 - fz * 2.4);
+      cam.pos.lerp(_v, 1 - Math.exp(-dt * 4.6));
+      _look.set(st.x + fx * 0.6, 1.02, st.z + fz * 0.6);
+      cam.look.lerp(_look, 1 - Math.exp(-dt * 9));
+    } else if (mode === 'cine-front') {
+      // 电影镜头 2：车头前上方倒拍迎面镜头（≤3s）
+      _v.set(st.x + fx * 6.4 + rx * 1.25, 1.32, st.z + fz * 6.4 + rz * 1.25);
+      cam.pos.lerp(_v, 1 - Math.exp(-dt * 5.5));
+      _look.set(st.x + fx * 0.4, 1.05, st.z + fz * 0.4);
+      cam.look.lerp(_look, 1 - Math.exp(-dt * 10));
+    } else if (mode === 'first') {
       const bob = Math.sin(sim.state.wheelAngle * 0.09) * 0.008 * norm;
-      _v.set(st.x + fx * 0.08 + rx * 0.02, 1.36 + bob, st.z + fz * 0.08 + rz * 0.02);
+      _v.set(st.x + rx * 0.02, 1.34 + bob, st.z + fz * 0.02 - 0.04);
       cam.pos.lerp(_v, 1 - Math.exp(-dt * 16));
-      _look.set(st.x + fx * 12, 1.22 + bob, st.z + fz * 12);
+      _look.set(st.x + fx * 12, 0.94 + bob, st.z + fz * 12);
       cam.look.lerp(_look, 1 - Math.exp(-dt * 12));
     } else if (input.state.lookBack) {
       _v.set(st.x + fx * 4.5 + rx * 0.4, 1.95, st.z + fz * 4.5 + rz * 0.4);
@@ -242,15 +392,74 @@ async function main() {
     }
     camera.position.copy(cam.pos);
     camera.lookAt(cam.look);
-    const baseFov = mode === 'first' ? 66 : mode === 'far' ? 56 : 58;
-    const targetFov = baseFov + norm * (mode === 'first' ? 8 : 9) - (input.state.brake > 0 ? 1.5 : 0);
+    const baseFov = mode === 'first' ? 72 : mode === 'far' ? 56 : mode === 'cine-side' ? 44 : mode === 'cine-front' ? 42 : 58;
+    const targetFov = baseFov + norm * (mode === 'first' ? 8 : mode === 'chase' || mode === 'far' ? 9 : 2) - (input.state.brake > 0 ? 1.5 : 0);
     cam.fov = THREE.MathUtils.damp(cam.fov, targetFov, 4, dt);
     camera.fov = cam.fov;
     camera.updateProjectionMatrix();
   }
 
+  // ---------- 拍照模式 ----------
+  function setPhotoMode(on) {
+    if (state.phase !== 'playing' && on) return false;
+    state.photoMode = !!on;
+    document.body.classList.toggle('photo-mode', state.photoMode);
+    hud.setPhotoUI(state.photoMode, state.photo.count);
+    if (state.photoMode) {
+      // 从当前相机方向初始化轨道角度
+      const st = sim.state;
+      const dx = cam.pos.x - st.x, dz = cam.pos.z - st.z;
+      state.photo.az = Math.atan2(dx, dz);
+      state.photo.el = Math.max(0.12, Math.min(1.1, Math.asin(Math.max(-0.9, Math.min(0.9, (cam.pos.y - 1.05) / Math.max(1, Math.hypot(dx, dz, cam.pos.y - 1.05)))))));
+      state.photo.dist = Math.max(3.2, Math.min(9, Math.hypot(dx, dz, cam.pos.y - 1.05)));
+    }
+    return state.photoMode;
+  }
+  function photoOrbit(dx, dy) {
+    state.photo.az -= dx * 0.006;
+    state.photo.el = Math.max(0.06, Math.min(1.25, state.photo.el + dy * 0.004));
+    return { az: state.photo.az, el: state.photo.el };
+  }
+  function photoZoom(delta) {
+    state.photo.dist = Math.max(2.2, Math.min(11, state.photo.dist + delta));
+    return state.photo.dist;
+  }
+  function photoCapture() {
+    if (!state.photoMode && state.phase !== 'playing') return null;
+    renderer.render(scene, camera); // 保证缓冲区是当前帧
+    let url = '';
+    try { url = canvas.toDataURL('image/jpeg', 0.92); } catch (e) { return null; }
+    state.photo.lastDataUrl = url;
+    state.photo.count++;
+    hud.setPhotoUI(state.photoMode, state.photo.count);
+    hud.flash('photo');
+    try {
+      const a = document.createElement('a');
+      a.href = url; a.download = `szdq-photo-${String(state.photo.count).padStart(2, '0')}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) { /* 无下载权限的环境忽略 */ }
+    return { count: state.photo.count, length: url.length, prefix: url.slice(0, 23) };
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!state.photoMode) return;
+    photoDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!state.photoMode || !photoDrag || e.pointerId !== photoDrag.id) return;
+    photoOrbit(e.clientX - photoDrag.x, e.clientY - photoDrag.y);
+    photoDrag.x = e.clientX; photoDrag.y = e.clientY;
+  });
+  const endPhotoDrag = () => { photoDrag = null; };
+  canvas.addEventListener('pointerup', endPhotoDrag);
+  canvas.addEventListener('pointercancel', endPhotoDrag);
+  canvas.addEventListener('wheel', (e) => {
+    if (!state.photoMode) return;
+    e.preventDefault();
+    photoZoom(e.deltaY * 0.003);
+  }, { passive: false });
+
   // ---------- 事件与音频反馈 ----------
-  let toastCooldown = 0;
   function handleResultFeedback(res, eventId) {
     if (!res) return;
     if (res.text) hud.toast(res.text, res.kind || 'info', 3200);
@@ -261,19 +470,18 @@ async function main() {
     else if (res.visual === 'golden') hud.flash('golden');
     else if (res.visual === 'drone' || res.visual === 'police') audio.drone();
   }
-
   sim.on('event', (ev) => {
-    if (ev.kind === 'auto') {
-      handleResultFeedback(ev.result, ev.id);
+    if (ev.kind === 'auto') handleResultFeedback(ev.result, ev.id);
+    else if (ev.kind === 'choice' && ev.id === 'T03' && state.phase === 'playing' && !state.photoMode && state.cameraMode === 'chase') {
+      // 逆行迎面事件自动切一次电影·迎面镜头（≤3s），增加临场感
+      startCinematic('cine-front');
     }
   });
-  sim.on('eventResolved', (ev) => {
-    handleResultFeedback(ev.result, ev.id);
-  });
+  sim.on('eventResolved', (ev) => handleResultFeedback(ev.result, ev.id));
   sim.on('toast', (t) => hud.toast(t.text, t.kind || 'info', 3000));
   sim.on('weather', (w) => {
     state.weather = w;
-    applyPreset(w);
+    if (w === 'dusk-to-night') { lastTimeBlend = -1; applyPreset(w); } else applyPreset(w);
     hud.setWeatherUI(w);
   });
   sim.on('crash', () => { audio.sting('bad'); cam.shake = 1.1; hud.flash('crash'); });
@@ -281,30 +489,54 @@ async function main() {
   let best = null;
   sim.on('finish', (ending) => {
     state.phase = 'result';
+    if (state.photoMode) setPhotoMode(false);
+    state.cineTimer = 0;
     best = saveBest(ending, sim.state);
     audio.update(0, 0);
-    setTimeout(() => {
-      if (state.phase === 'result') hud.showResult(ending, sim.state, best);
-    }, 420);
-    setTimeout(() => { if (state.phase === 'result') hud.showResult(ending, sim.state, best); }, 1600);
+    const show = () => {
+      if (state.phase === 'result') hud.showResult(ending, sim.state, best, { allChronicle: best.chronicle, saveCode: exportSaveCode() });
+    };
+    setTimeout(show, 420);
+    setTimeout(show, 1600);
   });
 
   // ---------- HUD 事件绑定 ----------
-  hud.on('weather', (w) => { if (WEATHER_RULES[w]) { state.weather = w; applyPreset(w); sim.setWeather(w); } });
+  hud.on('weather', (w) => {
+    if (!WEATHER_RULES[w]) return;
+    state.weather = w;
+    if (w === 'dusk-to-night') lastTimeBlend = -1;
+    sim.setWeather(w);
+    applyPreset(w);
+    hud.setWeatherUI(w);
+  });
   hud.on('start', () => startRun());
   hud.on('pause', () => togglePause());
   hud.on('resume', () => togglePause(false));
   hud.on('restart', () => startRun(true));
-  hud.on('menu', () => { state.phase = 'menu'; hud.showStart(); });
+  hud.on('menu', () => { state.phase = 'menu'; setPhotoMode(false); hud.showStart(); });
   hud.on('mute', () => { const m = audio.toggleMute(); hud.setMuteUI(m); });
+  hud.on('music', () => { const on = audio.toggleMusic(); hud.setMusicUI(on); });
   hud.on('quality', () => {
     state.features.ao = !state.features.ao;
     gtaoPass.enabled = state.features.ao;
     hud.setQualityUI(state.features.ao);
   });
   hud.on('camera', () => cycleCamera());
-  hud.on('choose', (i) => {
-    if (sim.activeEvent) sim.choose(i);
+  hud.on('choose', (i) => { if (sim.activeEvent) sim.choose(i); });
+  hud.on('interact', () => { sim.interact(); });
+  hud.on('copyCode', () => {
+    const code = exportSaveCode();
+    try {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      hud.toast('存档码已复制', 'good', 1800);
+    } catch (e) { hud.toast('当前环境无法访问剪贴板，请手动选择复制', 'warn', 2200); }
+  });
+  hud.on('importCode', (code) => {
+    const r = importSaveCode(code);
+    if (r.ok) {
+      hud.toast(`存档已导入：见闻录 ${r.chronicle.length} 条，共 ${r.runs} 局`, 'good', 2600);
+      if (hud.el.saveInput) hud.el.saveInput.value = '';
+    } else hud.toast(r.error || '存档码无效', 'bad', 2600);
   });
 
   let forceReflFrames = 0;
@@ -312,12 +544,18 @@ async function main() {
 
   function cycleCamera() {
     const order = ['chase', 'first', 'far'];
-    state.cameraMode = order[(order.indexOf(state.cameraMode) + 1) % order.length];
+    if (CINE_MODES.includes(state.cameraMode)) {
+      state.cineTimer = 0; state.cameraMode = 'chase';
+    } else {
+      state.cameraMode = order[(order.indexOf(state.cameraMode) + 1) % order.length];
+      state.cineTimer = 0;
+    }
     hud.setCamUI(CAM_LABELS[state.cameraMode]);
     bumpReflection(50);
   }
 
   function togglePause(force) {
+    if (state.photoMode) { if (force !== false) setPhotoMode(false); return; }
     if (state.phase !== 'playing' && state.phase !== 'paused') return;
     const wantPause = force === undefined ? state.phase === 'playing' : !!force;
     if (wantPause) { state.phase = 'paused'; state.paused = true; hud.showPause(true); }
@@ -327,11 +565,19 @@ async function main() {
   function startRun(restart = false) {
     audio.start().catch(() => {});
     if (state.phase === 'paused') hud.showPause(false);
+    if (state.photoMode) setPhotoMode(false);
+    state.cineTimer = 0;
+    state.cameraMode = 'chase';
+    hud.setCamUI(CAM_LABELS.chase);
     sim.reset({ weather: state.weather });
+    state.weather = sim.state.weather;
+    if (state.weather === 'dusk-to-night') lastTimeBlend = -1;
     applyPreset(state.weather);
     sim.start();
     state.phase = 'playing'; state.paused = false;
+    lastTimeBlend = -1;
     hud.hideEvent();
+    hud.setShopPrompt(null);
     hud.showPlaying();
     hud.setWeatherUI(state.weather);
     resetCamera();
@@ -342,13 +588,26 @@ async function main() {
 
   // ---------- 输入边沿 ----------
   function handleEdges() {
+    if (input.consume('photo')) {
+      if (state.photoMode) setPhotoMode(false);
+      else if (state.phase === 'playing' && !state.paused) setPhotoMode(true);
+    }
+    if (state.photoMode) {
+      if (input.consume('capture')) photoCapture();
+      if (input.consume('pause')) setPhotoMode(false);
+      // 拍照时吞掉其余边沿，避免误触发游戏操作
+      for (const k of ['camera', 'mute', 'horn', 'interact', 'cinematic']) input.consume(k);
+      input.consume('choice');
+      return;
+    }
     if (input.consume('camera')) cycleCamera();
+    if (input.consume('cinematic')) nextCinematic();
     if (input.consume('pause')) {
       if (state.phase === 'playing' || state.phase === 'paused') togglePause();
     }
     if (input.consume('mute')) { const m = audio.toggleMute(); hud.setMuteUI(m); }
     if (input.consume('horn')) { audio.horn(); cam.shake = Math.min(cam.shake + 0.12, 0.4); }
-    if (input.consume('photo')) document.body.classList.toggle('touch');
+    if (input.consume('interact')) { if (state.phase === 'playing') sim.interact(); }
     const choice = input.consume('choice');
     if (choice && sim.activeEvent) sim.choose(choice - 1);
   }
@@ -364,7 +623,7 @@ async function main() {
     let steps = 0;
     while (acc >= FIXED_DT && steps < 6) {
       acc -= FIXED_DT; steps++;
-      if (state.phase === 'playing') {
+      if (state.phase === 'playing' && !state.photoMode) {
         const inp = input.state;
         sim.step(FIXED_DT, { throttle: inp.throttle, brake: inp.brake, steer: inp.steer });
       }
@@ -373,15 +632,14 @@ async function main() {
   }
 
   function checkCollisions() {
+    if (!state.collisions) return;
     const st = sim.state;
-    if (st.phase !== 'riding') return;
-    // 轻碰 AI 电动车
+    if (st.phase !== 'riding' || state.photoMode) return;
     for (const a of traffic.items) {
       if (Math.abs(a.x - st.x) < 0.55 && Math.abs(a.z - st.z) < 1.05) {
         if (sim.crash('bike')) return;
       }
     }
-    // 来车（world.car 在 world.update 中更新位置）
     if (world.car && Math.abs(world.car.position.x - st.x) < 1.05 && Math.abs(world.car.position.z - st.z) < 2.3) {
       sim.crash('car');
     }
@@ -393,34 +651,39 @@ async function main() {
     world.hero.rotation.set(0, st.heading, st.lean);
     world.hero.userData.wheels[0].rotation.x = st.wheelAngle;
     world.hero.userData.wheels[1].rotation.x = st.wheelAngle;
+    // 第一人称：隐藏烟灰风挡与骑手身体（避免穿模糊镜头），只留车把、手机仪表与前叉；其他视角恢复
+    const u = world.hero.userData;
+    const firstPerson = state.cameraMode === 'first';
+    if (u.shield) u.shield.visible = !firstPerson;
+    if (u.rider) u.rider.visible = !firstPerson;
   }
 
   function renderFrame(dt) {
-    // 菜单/结算时场景时间继续缓慢流动（雨、霓虹、车流），但不推进游戏状态
-    const simRunning = state.phase === 'playing' && !state.paused;
+    const simRunning = state.phase === 'playing' && !state.paused && !state.photoMode;
     const vdt = state.phase === 'paused' ? 0 : dt;
     worldTime += vdt;
     gtaoPass._renderGBuffer = state.paused || (frameNo++ % 2 === 0);
     syncHero();
     updateCamera(vdt || 0.016);
+    if (state.phase === 'playing' || state.phase === 'paused') {
+      if (state.weather === 'dusk-to-night' && sim.state.weather === 'dusk-to-night') applyTimeOfDay(false);
+    }
+    drawDash(sim.state, (WEATHER_LABELS[sim.state.weather] || '').slice(0, 4));
     const forceRefl = forceReflFrames > 0;
     if (forceRefl) forceReflFrames--;
-    const viewState = { paused: state.phase === 'paused' || forceRefl, playMode: true };
+    const viewState = { paused: state.phase === 'paused' || state.photoMode || forceRefl, playMode: true };
     world.update(vdt, worldTime, camera, viewState);
     if (state.phase !== 'paused') traffic.update(vdt, sim.state);
+    if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime);
     if (simRunning) checkCollisions();
 
-    // HUD / 事件显示
     const st = sim.state;
     if (state.phase === 'playing' || state.phase === 'paused') {
       hud.update(st, sim.currentWeatherRule());
-      if (sim.activeEvent) {
-        hud.renderActiveEvent(sim.activeEvent);
-      } else if (sim.banner) {
-        hud.renderBannerEvent(sim.banner);
-      } else {
-        hud.hideEvent();
-      }
+      hud.setShopPrompt(state.phase === 'playing' && !state.photoMode ? st.shopPrompt : null);
+      if (sim.activeEvent) hud.renderActiveEvent(sim.activeEvent);
+      else if (sim.banner) hud.renderBannerEvent(sim.banner);
+      else hud.hideEvent();
     }
     gradePass.uniforms.uTime.value = worldTime;
     renderer.info.reset();
@@ -435,14 +698,15 @@ async function main() {
     const dt = Math.min(rawDt, 0.05);
     handleEdges();
     const inp = input.sample();
-    if (state.phase === 'playing') stepSim(dt);
+    if (state.phase === 'playing' && !state.photoMode) stepSim(dt);
     else acc = 0;
-    renderFrame(now === undefined ? dt : dt);
+    renderFrame(dt);
 
-    // 音频更新（播放中才随速度变化）
-    if (state.phase === 'playing') {
+    if (state.phase === 'playing' && !state.photoMode) {
       const load = inp.throttle > 0.05 ? 1 : inp.brake > 0.05 ? 0 : 0.35;
       audio.update(sim.state.speed * 3.6, load);
+    } else if (state.phase === 'menu' || state.phase === 'result') {
+      audio.update(0, 0);
     }
     if (rawDt > 0) { fpsAcc += 1 / Math.max(rawDt, 0.0001); fpsCount++; }
     statAcc += rawDt;
@@ -451,7 +715,7 @@ async function main() {
       frames.fps = state.fps = fpsCount ? fpsAcc / fpsCount : 0;
       fpsAcc = 0; fpsCount = 0;
     }
-    window.__play && window.__play.ready && (window.__play._tick = (window.__play._tick || 0) + 1);
+    if (window.__play) window.__play._tick = (window.__play._tick || 0) + 1;
     requestAnimationFrame(loop);
   }
 
@@ -460,10 +724,10 @@ async function main() {
   sim.setWeather(state.weather);
   hud.setWeatherUI(state.weather);
   hud.setMuteUI(false);
+  hud.setMusicUI(true);
   hud.setQualityUI(state.features.ao);
   hud.setCamUI(CAM_LABELS[state.cameraMode]);
   if (state.testMode) {
-    // 自动化测试：跳过开始界面，直接可操作（仍可调用 API）
     hud.hideLoader();
     hud.showPlaying();
     sim.start();
@@ -477,25 +741,46 @@ async function main() {
   lastT = performance.now();
   requestAnimationFrame(loop);
 
+  // PWA：离线缓存（?nosw=1 关闭，自动化测试默认关闭以隔离缓存）
+  if ('serviceWorker' in navigator && !params.has('nosw') && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
   // ---------- 自动化 / 调试 API ----------
   window.__play = {
     ready: true,
-    version: '0.1.0',
+    version: '0.2.0',
     start: () => startRun(),
     restart: () => startRun(true),
     pause: () => togglePause(true),
     resume: () => togglePause(false),
-    setWeather(w) { if (WEATHER_RULES[w]) { state.weather = w; applyPreset(w); sim.setWeather(w); } },
-    setCamera(mode) { if (CAM_LABELS[mode]) { state.cameraMode = mode; hud.setCamUI(CAM_LABELS[mode]); } },
+    setWeather(w) { if (WEATHER_RULES[w]) { state.weather = w; sim.setWeather(w); applyPreset(w); hud.setWeatherUI(w); } },
+    setCamera(mode) { if (CAM_LABELS[mode]) { state.cameraMode = mode; state.cineTimer = CINE_MODES.includes(mode) ? 3.0 : 0; hud.setCamUI(CAM_LABELS[mode]); bumpReflection(30); } },
+    cinematic(kind) { return startCinematic(kind); },
     setInput(obj) { input.setVirtual(obj); },
     key(name, on) { input.key(name, on); },
+    press(name) { input.press(name); },
     triggerEvent(id) { return sim.triggerEvent(id); },
     setAutoEvents(v) { sim.setAutoEvents(v); },
     choose(i) { return sim.activeEvent ? sim.choose(i) : null; },
-    teleport(z, x) { sim.state.z = Number(z); if (x !== undefined) sim.state.x = Number(x); bumpReflection(40); },
+    teleport(z, x) { sim.state.z = Number(z); if (x !== undefined) sim.state.x = Number(x); sim.state.invuln = Math.max(sim.state.invuln, 0.9); sim.state.shopPrompt = sim.findNearbyShop(); bumpReflection(40); },
+    setCollisions(v) { state.collisions = !!v; },
     setHeading(h) { sim.state.heading = Number(h); bumpReflection(30); },
+    setSpeed(kmh) { sim.state.speed = Math.max(0, Math.min(cfg.maxSpeedKmh, Number(kmh) || 0)) / 3.6; },
+    setClock(sec) { sim.state.clockSec = Number(sec) || 18 * 3600; lastTimeBlend = -1; },
+    interact() { return sim.interact(); },
     crash(reason) { return sim.crash(reason); },
     finish() { sim.state.z = ROUTE.endZ - 0.05; sim.finish(); },
+    setPhoto(on) { return setPhotoMode(on); },
+    photoOrbit(dx, dy) { return photoOrbit(dx, dy); },
+    photoZoom(d) { return photoZoom(d); },
+    photoCapture() { return photoCapture(); },
+    photoState() { return { on: state.photoMode, ...state.photo, lastDataUrl: state.photo.lastDataUrl ? state.photo.lastDataUrl.length : 0 }; },
+    musicToggle() { const on = audio.toggleMusic(); hud.setMusicUI(on); return on; },
+    exportSaveCode: () => exportSaveCode(),
+    importSaveCode: (code) => importSaveCode(code),
+    getChronicle() { return loadBest().chronicle || []; },
+    resetSave() { try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(LEGACY_STORE_KEY); } catch (e) {} return true; },
     getState() { return JSON.parse(JSON.stringify(sim.state)); },
     getEvent() {
       if (sim.activeEvent) return { kind: 'choice', id: sim.activeEvent.id, timer: sim.activeEvent.timer, choices: sim.activeEvent.choices.map(c => ({ id: c.id, label: c.label, consequence: c.consequence })) };
@@ -510,18 +795,28 @@ async function main() {
         status: document.getElementById('status-val').textContent,
         wallet: document.getElementById('wallet').textContent,
         clock: document.getElementById('clock').textContent,
+        weather: document.getElementById('weather-name').textContent,
         routePos: document.getElementById('route-pos').textContent,
+        routeDest: document.getElementById('route-dest').textContent,
         eventVisible: !document.getElementById('event-banner').classList.contains('hidden'),
         eventTitle: document.getElementById('event-title').textContent,
+        eventDesc: document.getElementById('event-desc').textContent,
         resultVisible: !document.getElementById('result-screen').classList.contains('hidden'),
         resultEnding: document.getElementById('result-ending').textContent,
         pauseVisible: !document.getElementById('pause-screen').classList.contains('hidden'),
-        startVisible: !document.getElementById('start-screen').classList.contains('hidden')
+        startVisible: !document.getElementById('start-screen').classList.contains('hidden'),
+        photoVisible: !document.getElementById('photo-ui').classList.contains('hidden'),
+        shopPromptVisible: !document.getElementById('shop-prompt').classList.contains('hidden'),
+        shopPromptText: document.getElementById('shop-prompt').textContent,
+        saveCode: document.getElementById('save-code').textContent,
+        chronicleAll: document.getElementById('result-chronicle-all').textContent,
+        bodyClass: document.body.className
       };
     },
-    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, camera: state.cameraMode, phase: state.phase, ao: state.features.ao }; },
+    getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode }; },
     audioState() { return audio.state(); },
-    worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, traffic: traffic.items.map(a => ({ x: a.x, z: a.z })) }; }
+    worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; }
   };
 }
 

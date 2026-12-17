@@ -11,7 +11,8 @@ const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.wav': 'audio/wav', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'
+  '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm'
 };
 
 function startServer(root = REPO_ROOT) {

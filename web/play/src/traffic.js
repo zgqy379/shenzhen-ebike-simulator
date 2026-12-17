@@ -61,7 +61,7 @@ export function createTraffic(scene, { seed = 4242, count = 7 } = {}) {
   for (let i = 0; i < count; i++) {
     const group = makeBike(i);
     const a = { group, wheels: group.userData.wheels };
-    place(a, -16 - i * 12 - rnd() * 6);
+    place(a, ROUTE.startZ - 13 - i * 14 - rnd() * 6);
     items.push(a);
   }
 
@@ -78,10 +78,17 @@ export function createTraffic(scene, { seed = 4242, count = 7 } = {}) {
       } else {
         a.x += (a.laneX - a.x) * (1 - Math.exp(-0.8 * dt));
       }
-      // 循环：跑到尽头或落在玩家身后太远处时，从前方重新进入
-      if (a.z < ROUTE.endZ - 4) a.z = ROUTE.startZ - 6 - rnd() * 60;
-      else if (a.z > player.z + 26) a.z = player.z - 34 - rnd() * 50;
-      if (a.z > ROUTE.startZ + 6) a.z = ROUTE.startZ - 8 - rnd() * 40;
+      // 循环：始终在玩家前方再生（适配 800 m 长路线）
+      if (a.z < player.z - 85 || a.z < ROUTE.endZ + 4) {
+        a.z = player.z - 22 - rnd() * 48;
+        if (a.z > ROUTE.startZ - 2) a.z = ROUTE.startZ - 12 - rnd() * 20;
+        a.lane = rnd() < 0.32 ? 1 : 0;
+        a.laneX = a.lane === 0 ? -7.8 + rnd() * 1.7 : 0.4 + rnd() * 4.2;
+        a.x = a.laneX;
+        a.speed = a.delivery ? 4.8 + rnd() * 2.6 : 3.3 + rnd() * 1.9;
+      }
+      if (a.z < player.z - 85) a.z = player.z - 30;
+      if (a.z > player.z + 30) a.z = Math.max(ROUTE.endZ + 10, player.z - 20 - rnd() * 40);
       a.group.position.set(a.x, 0, a.z);
       a.group.rotation.y = 0.02 * Math.sin(t * 1.3 + a.phase);
       a.group.rotation.z = 0.015 * Math.sin(t * 2.1 + a.phase);
