@@ -33,6 +33,17 @@ public static class M0AmbientProbe
     private static int _frame;
     private static double _playEnterTicks;
 
+    // 输出电平采样（AudioListener.GetOutputData 拿混音输出，验证"真的出声"且静音归零）
+    private static readonly float[] _meter = new float[1024];
+    private static double _meterSumSq;
+    private static float _meterPeak;
+    private static long _meterSamples;
+    private static double _mutedSumSq;
+    private static float _mutedPeak;
+    private static long _mutedSamples;
+    private static int _muteFrame;
+    private static double _muteEnterTicks;
+
     private static string OutDir
     {
         get { return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "验收", "M0", "环境声层-20261217")); }
@@ -126,9 +137,29 @@ public static class M0AmbientProbe
         if (stage == "settling")
         {
             _frame++;
+            SampleOutput(false);
             double sincePlay = _playEnterTicks > 0 ? (DateTime.UtcNow.Ticks - _playEnterTicks) / (double)TimeSpan.TicksPerSecond : 0.0;
             if (_frame < WarmupFrames || sincePlay < SettleSeconds) return;
 
+            // 进入静音段：切 M 键静音后继续采样，验证实际输出归零
+            M0Sfx.ToggleMute();
+            _muteFrame = 0;
+            _muteEnterTicks = DateTime.UtcNow.Ticks;
+            SessionState.SetString(KeyStage, "measuring-muted");
+            Debug.Log(Marker + " normal output sampled: rmsDb=" + RmsDb(_meterSumSq, _meterSamples).ToString("F1", CultureInfo.InvariantCulture)
+                      + " peakDb=" + PeakDb(_meterPeak).ToString("F1", CultureInfo.InvariantCulture)
+                      + " samples=" + _meterSamples + "; muted, sampling...");
+            return;
+        }
+
+        if (stage == "measuring-muted")
+        {
+            // 按墙钟等 DSP 缓冲刷新：静音后先跳过 0.2 s 过渡缓冲，再采样 0.4 s
+            double sinceMute = _muteEnterTicks > 0 ? (DateTime.UtcNow.Ticks - _muteEnterTicks) / (double)TimeSpan.TicksPerSecond : 0.0;
+            if (sinceMute >= 0.2) SampleOutput(true);
+            _muteFrame++;
+            if (sinceMute < 0.6) return;
+            M0Sfx.ToggleMute(); // 恢复非静音，Evaluate 里还会再做一次切换断言
             bool ok = Evaluate();
             SessionState.SetBool(KeyOk, ok);
             SessionState.SetString(KeyStage, "stopping-play");
@@ -137,6 +168,40 @@ public static class M0AmbientProbe
             Debug.Log(Marker + " evaluated; pass=" + ok + "; stop play requested");
             return;
         }
+    }
+
+    private static void SampleOutput(bool muted)
+    {
+        AudioListener.GetOutputData(_meter, 0);
+        for (int i = 0; i < _meter.Length; i++)
+        {
+            float v = _meter[i];
+            float a = v < 0f ? -v : v;
+            if (muted)
+            {
+                _mutedSumSq += (double)v * v;
+                if (a > _mutedPeak) _mutedPeak = a;
+                _mutedSamples++;
+            }
+            else
+            {
+                _meterSumSq += (double)v * v;
+                if (a > _meterPeak) _meterPeak = a;
+                _meterSamples++;
+            }
+        }
+    }
+
+    private static double RmsDb(double sumSq, long count)
+    {
+        if (count <= 0 || sumSq <= 0.0) return -120.0;
+        return 10.0 * Math.Log10(sumSq / count);
+    }
+
+    private static double PeakDb(double peak)
+    {
+        if (peak <= 0.0) return -120.0;
+        return 20.0 * Math.Log10(peak);
     }
 
     private static bool Evaluate()
@@ -200,12 +265,30 @@ public static class M0AmbientProbe
         bool muteOk = beforeMute > 0.99f && mutedOk && unmutedOk;
 
         bool layerCountOk = layerCount == 3;
+
+        // 输出电平：非静音段混音 RMS 应在合理区间且不削波；静音段输出应归零
+        double normalRmsDb = RmsDb(_meterSumSq, _meterSamples);
+        double normalPeakDb = PeakDb(_meterPeak);
+        double mutedRmsDb = RmsDb(_mutedSumSq, _mutedSamples);
+        double mutedPeakDb = PeakDb(_mutedPeak);
+        bool outputAudible = _meterSamples > 0 && normalRmsDb > -45.0 && normalRmsDb < -3.0;
+        bool outputNoClip = _meterPeak > 0.001f && _meterPeak < 0.999f;
+        bool mutedSilent = _mutedSamples > 0 && (mutedRmsDb <= -70.0 || mutedRmsDb < normalRmsDb - 25.0);
+
         bool pass = installed && started && layerCountOk && presentCount == 3 && playingCount == 3
                     && clipsOk && sourcesOk && loopsOk && spatialOk && lengthsOk && playingOk && volumesOk && timesOk
-                    && fade >= 0.999f && muteOk;
+                    && fade >= 0.999f && muteOk && outputAudible && outputNoClip && mutedSilent;
+
+        JsonValue meterJson = JsonValue.NewObject();
+        meterJson.Set("normalRmsDbfs", JsonValue.Number(Math.Round(normalRmsDb, 2)));
+        meterJson.Set("normalPeakDbfs", JsonValue.Number(Math.Round(normalPeakDb, 2)));
+        meterJson.Set("mutedRmsDbfs", JsonValue.Number(Math.Round(mutedRmsDb, 2)));
+        meterJson.Set("mutedPeakDbfs", JsonValue.Number(Math.Round(mutedPeakDb, 2)));
+        meterJson.Set("normalSamples", JsonValue.Number(_meterSamples));
+        meterJson.Set("mutedSamples", JsonValue.Number(_mutedSamples));
 
         JsonValue root = JsonValue.NewObject();
-        root.Set("generatedBy", JsonValue.String("M0AmbientProbe（编辑器 Play 模式，批处理）"));
+        root.Set("generatedBy", JsonValue.String("M0AmbientProbe（编辑器 Play 模式，批处理；输出电平来自 AudioListener.GetOutputData）"));
         root.Set("unityVersion", JsonValue.String(Application.unityVersion));
         root.Set("scene", JsonValue.String(ScenePath));
         root.Set("sampleRate", JsonValue.Number(AudioSettings.outputSampleRate));
@@ -215,6 +298,7 @@ public static class M0AmbientProbe
         root.Set("fadeProgress", JsonValue.Number(Math.Round(fade, 3)));
         root.Set("playingCount", JsonValue.Number(playingCount));
         root.Set("muteToggle", JsonValue.Bool(muteOk));
+        root.Set("outputMeter", meterJson);
 
         JsonValue checks = JsonValue.NewObject();
         checks.Set("installed", JsonValue.Bool(installed));
@@ -230,6 +314,9 @@ public static class M0AmbientProbe
         checks.Set("timeAdvancing", JsonValue.Bool(timesOk));
         checks.Set("fadeComplete", JsonValue.Bool(fade >= 0.999f));
         checks.Set("muteToggleOk", JsonValue.Bool(muteOk));
+        checks.Set("outputAudible", JsonValue.Bool(outputAudible));
+        checks.Set("outputNoClip", JsonValue.Bool(outputNoClip));
+        checks.Set("mutedOutputSilent", JsonValue.Bool(mutedSilent));
         root.Set("checks", checks);
         root.Set("pass", JsonValue.Bool(pass));
 
