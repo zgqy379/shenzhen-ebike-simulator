@@ -199,4 +199,4 @@
 - `main.js` 接线：`setSection/setPhase/setPaused/setPhotoMode/setActiveEvent`、`eventCue`、`outcome`、`crash`、UI 音（点击/确认/返回）、`photoShutter`、`payment`（toast 文本 `/^在「/` 的 good 时）；保留旧 `audioState()` 字段。
 - PWA：`precache-manifest.json` **133 项**（移除 `../../音频/电机声/ride_40s.wav`，加 `./audio/manifest.json` + 48 ogg；逐项检查 0 缺失）；`sw.js` 缓存名 `szdq-web-play-v6`，CORE 含 `./audio/manifest.json`；`static-server.cjs` 增 `.ogg`/`.mp3` MIME。
 - 回归：`play-smoke.cjs` **55 项**（新增 48 资产全解码、分层配乐随路段、五段环境层+暴雨、电机频率线性、新国标喇叭、T03 cue、支付音效）；普通 GPU 55/55、0 错误、81.2 FPS / 1476 calls / 1.13M tris；本地 lite 55/55；PWA cache 133 项离线 18 源通过。证据 `验收/M0/Web音频升级-20261217/`（`result.json`、`result-lite.json`、`audio-manifest.json`、`preview.json`、`audio-demo-preview.mp3`、23 截图、`验收报告.md`）；经验 `经验沉淀/2026-12-17-Web五层音频系统与无头AudioContext时钟.md`。
-- 听感/配乐审美/真机扬声器与移动自动播放策略**未验证**，最终以用户试听为准；GitHub Actions 新提交的 run 待推送后确认。
+- 听感/配乐审美/真机扬声器与移动自动播放策略**未验证**，最终以用户试听为准；GitHub Actions `Web Play Smoke` run `50095506670`（head `4930823`）success：55/55、0 错误，job 3 分 03 秒（旧基线 `50087258477` 48/48）。
