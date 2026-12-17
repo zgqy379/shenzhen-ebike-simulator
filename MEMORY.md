@@ -154,3 +154,20 @@
 - **Web 成品线 S3 完整版（2026-12-17 晚）**：`web/play` 现为 852 m 长街（`STREET` 在 `buildWorld({street:'s3'})` 开头被改写为 `zNear=58,zFar=-794,length=852,centerZ=-368`；showcase 仍 228 m）；800 m 路线 startZ=42→endZ=-758；122 栋楼 / 281 招牌 / 12 AI 车 / 14 行人 / 7 店铺。新增：第 4 时段 `dusk-to-night`（`presets.js` `blendPresets`，时钟 18:00→19:15 插值，刹车 1.2→1.4）、第一人称 3D 仪表（`hero.userData.{shield,screen,rider}` 在 first 视角隐藏风挡+骑手；相机 y=1.34/FOV72）、`C` 电影镜头 `cine-side`/`cine-front`（3 s 自动回追尾，T03 自动切迎面）、程序化 Lo-fi 配乐（`audio.js`，76 BPM 四小节，`musicOn/musicStep`）、`pedestrians.js`（14 人 InstancedMesh 4 draw call）、`SHOP_SPOTS` 7 店按 E 互动、`Tab` 拍照模式（`setPhotoMode/photoOrbit/photoZoom/photoCapture`，导出 JPEG）、跨局见闻录 `szdq_web_best_v2` + `SZDQ1-…` 存档码（`exportSaveCode/importSaveCode`）、PWA（`manifest.webmanifest`/`icon.svg`/`sw.js`/`precache-manifest.json` 76 项，`?nosw=1` 关闭）、CI `.github/workflows/web-play.yml`（未实跑）。
 - **Web play 测试与性能坑**：`play-smoke.cjs` 40 项、输出目录 `验收/M0/Web成品线-S3-20261217/`；先 `setAutoEvents(false); setCollisions(false)` 防车流碰撞干扰事件断言；`getChronicle()` 读 localStorage（结算才写），局内见闻读 `getState().chronicle`；事件暂停冻结基线要在 Esc 后等 200 ms 再取；`teleport` 会给 0.9 s `invuln`，测 `crash` 前等 1 s。性能上：排水格栅合并、`shopSpill` 按材质合并、长街反射每 3 帧、真实路灯点光只留 6 盏动态对准最近路灯（`uLampPos` 只有 6 灯位+主角/车 2 位），桌面 AMD 核显 55.4 FPS。首访页面不受 SW 控制，离线必须预缓存全量资源（precache-manifest）。
 - Web 成品线未做/未验证：KTX2/Draco（缺转码工具与 WASM）、真机移动 GPU 帧率、GitHub Actions 实跑、高模角色/骨骼动画/GI/SSR/开放世界街区、录制编曲配乐。
+
+## Windows 端 W2（2026-12-17 深夜实测）
+- 平面反射不可嵌套 `RenderSingleCamera`（共享 renderer renderBlocks 被破坏→全黑+索引越界）；改手动 `context.Cull`+`DrawRenderers`+`DrawSkybox`+斜近裁剪防自反馈
+- 平面叠加 quad 不显示先查**背面剔除**（Euler(-90) 正面朝下）→shader `Cull Off`；预乘 alpha 配 `Blend One OneMinusSrcAlpha`（SrcAlpha 会二次乘 a）
+- 夜天空盒勿用真实地标 HDRI（shanghai_bund 含可识别地标违红线 3.4 且绿霓虹穿帮）→程序化夜空；探针加 greenRatio<0.4% 防回归
+- TuanjieGI 100 条 Shader error=其 compute kernel include HDRP 头（工程无 HDRP）；`m_EnableTuanjieGI` 开关对照仍 100→模块自带无害噪声；URP-only 实时 GI 不可用，走烘焙/探针
+- **dc 超标开放**：CinematicLook 开启 +350 dc（稳态中位 ~714 超 600）；realtimeReflectionProbes=0 对照未降→非探针每帧重渲；根因留 W3（疑运行时材质克隆破坏 SRP Batcher）
+- 看板编号撞号 recurring：Windows 线 W0=#17/W1=#18/W2=#19，并行 Web 线重用同号，历史行不改只追加
+- **引擎环境声层（2026-12-17）**：三层常驻环境声在 `Resources/Audio/Ambient`（`bed_city_low_30s` −33 LUFS / `amb_main_road_day_30s` −26 / `music_main_loop_32s` −21，文件已归一，音量 1.0 即对齐路由表），`AmbientSoundscape` 运行时自动安装（DontDestroyOnLoad，同 dspTime 起播 + 2 s 淡入），开关 `-m0-ambient-off` / `-m0-ambient-nomusic`，M 键静音走 `AudioListener.volume`；探针 `M0AmbientProbe.Run` 16 项（含 `AudioListener.GetOutputData` 输出电平：正常 RMS −22.2 dBFS / 峰值 −10.0 dBFS，静音 −120 dBFS；批处理 Play 下 `sampleRate=48000`，`AudioSource.time` 可推进），构建内看 `Player.log` 的 `[M0Ambient] started/fade complete`；新导入 WAV 的 `.meta` 仍会被团结写成 Base64 guid（`M0AmbientSetup` 里 Refresh 后用 AssetDatabase hex 回写）；批处理构建必须带 `-buildTarget StandaloneWindows64`（活动目标留在 WebGL 时会定义 `UNITY_TUANJIEGI` 但不引用 `UnityEngine.TuanjieGIModule.dll` → URP 126 条 CS1069）；并行会话未完成脚本的编译错误会卡住整个编辑器程序集（本轮为 `M1HandfeelProbe.cs` 补了一行 `using UnityEditor.SceneManagement;`）
+## Web 成品线五段章节与 Draco（2026-12-17 晚）
+
+- 入口 `web/play/index.html`；自动回归 `cd web/checks && node play-smoke.cjs` → 48/48，输出 `验收/M0/Web成品线-五段章节-20261217/`。
+- 五段：S1 写字楼园区出口（限速 10）/ S2 商务区辅道（25）/ S3 主干道（25）/ S4 电子市场步行街（推车 ≤6 km/h、不耗电、超速触发 R04）/ S5 城中村深巷（车道 x∈[-8.05,-5.65]、限速 10）；场景件在 `web/showcase/src/sections.js`，按 z 只显示当前段 ±24 m。
+- 事件库 46（`web/play/src/events46.js` 34 扩展 + `game/Assets/Config` 12 M1；自动 20 / 选择 26），按五段事件池调度；结局 7 个，新增「夜宵局」（心态≥60、无罚款、19:30 前、见闻含「夜宵局」）。
+- 图生3D：已生成 `delivery_box`、`scooter`（`资产/图生3D/raw/*_sf3d_8k.glb`）；Web 端 GLB 经 `gltf-transform draco` 压缩并由本地 `DRACOLoader` 解码（解码器 `web/showcase/vendor/jsm/libs/draco/`，Apache 2.0；须保留 “Powered by Stability AI”）。`rider_scooter / food_cart / street_tree / delivery_trike` 待 SF3D 匿名 ZeroGPU 日配额恢复（约 2026-12-18 晚）后补，当前程序化兜底且 `SF3D_AVAILABLE` 门控避免 404。
+- PWA 缓存 `szdq-web-play-v4`，`precache-manifest.json` 83 项；CI `web-play.yml` 只本地校验 YAML，未在 GitHub Actions 实跑；`adb` 不在 PATH，真机未验证；KTX2 未做（无 `toktx`）。
+- 共享机器性能读数受外部 node/msedge 进程（CPU 66–95%）影响，夜雨采样 22–36 FPS 波动，不能当稳定基线。

@@ -9,12 +9,13 @@ import { buildWorld, STREET } from '../../showcase/src/world.js';
 import { GRADE_SHADER } from '../../showcase/src/shaders.js';
 import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
 import { loadGameConfig, WEATHER_LABELS } from './config.js';
-import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock } from './sim.js';
+import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock, sectionAt, SECTIONS } from './sim.js';
 import { createInput } from './input.js';
 import { createHud } from './hud.js';
 import { createAudio } from './audio.js';
 import { createTraffic } from './traffic.js';
 import { createPedestrians } from './pedestrians.js';
+import { buildSections, loadGLTFModel, SF3D_AVAILABLE } from '../../showcase/src/sections.js';
 
 const params = new URLSearchParams(location.search);
 const FIXED_DT = 1 / 60;
@@ -148,6 +149,9 @@ async function main() {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   hud.setLoaderText('搭建 852m S3 长街（270+ 间底商 / 路灯 / 软装）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
+  // 五段路线场景件（S1 园区 / S2 辅道 / S3 三分离 / S4 步行街 / S5 城中村深巷）+ 图生3D 资产摆放
+  let sections = null;
+  try { sections = await buildSections(scene, { aniso, street: 's3' }); } catch (e) { console.warn('sections failed', e); }
   world.hero.rotation.order = 'YXZ';
   world.hero.position.set(ROUTE.startX, 0, ROUTE.startZ);
 
@@ -278,7 +282,10 @@ async function main() {
   // 模拟 / 车流 / 行人
   const seed = Number(params.get('seed') || 20261217);
   const sim = createSim(cfg, { seed, weather: state.weather });
-  const traffic = createTraffic(scene, { seed: seed ^ 0x9e3779b9, count: 12 });
+  // 图生3D 骑手+电鸡模型替换 AI 车流（加载失败自动回退程序化车）
+  let riderModel = null;
+  if (SF3D_AVAILABLE.includes('rider_scooter')) { try { riderModel = await loadGLTFModel('rider_scooter_sf3d_8k.glb', { aniso, targetHeight: 1.72 }); } catch (e) {} }
+  const traffic = createTraffic(scene, { seed: seed ^ 0x9e3779b9, count: 12, model: riderModel });
   const pedestrians = createPedestrians(scene, { seed: seed ^ 0x51ed270b, count: 14 });
   if (params.get('ao') === '0') state.features.ao = false;
 
@@ -485,6 +492,11 @@ async function main() {
     hud.setWeatherUI(w);
   });
   sim.on('crash', () => { audio.sting('bad'); cam.shake = 1.1; hud.flash('crash'); });
+  sim.on('section', (sec) => {
+    if (state.phase !== 'playing') return;
+    if (sec.push) hud.toast(`${sec.id} ${sec.name} · 步行街禁行电动车，已自动下车推行`, 'warn', 3400);
+    else hud.toast(`${sec.id} ${sec.name} · ${sec.hint}`, 'info', 2600);
+  });
 
   let best = null;
   sim.on('finish', (ending) => {
@@ -673,6 +685,8 @@ async function main() {
     if (forceRefl) forceReflFrames--;
     const viewState = { paused: state.phase === 'paused' || state.photoMode || forceRefl, playMode: true };
     world.update(vdt, worldTime, camera, viewState);
+    if (sections) sections.update(vdt, worldTime, camera, sim.state);
+    if (world.car) world.car.visible = sim.state.z > -655;
     if (state.phase !== 'paused') traffic.update(vdt, sim.state);
     if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime);
     if (simRunning) checkCollisions();
@@ -749,7 +763,7 @@ async function main() {
   // ---------- 自动化 / 调试 API ----------
   window.__play = {
     ready: true,
-    version: '0.2.0',
+    version: '0.3.0',
     start: () => startRun(),
     restart: () => startRun(true),
     pause: () => togglePause(true),
@@ -763,7 +777,9 @@ async function main() {
     triggerEvent(id) { return sim.triggerEvent(id); },
     setAutoEvents(v) { sim.setAutoEvents(v); },
     choose(i) { return sim.activeEvent ? sim.choose(i) : null; },
-    teleport(z, x) { sim.state.z = Number(z); if (x !== undefined) sim.state.x = Number(x); sim.state.invuln = Math.max(sim.state.invuln, 0.9); sim.state.shopPrompt = sim.findNearbyShop(); bumpReflection(40); },
+    teleport(z, x) { sim.state.z = Number(z); if (x !== undefined) sim.state.x = Number(x); sim.state.invuln = Math.max(sim.state.invuln, 0.9); sim.state.shopPrompt = sim.findNearbyShop(); sim.setSection(sectionAt(sim.state.z).id, true); resetCamera(); bumpReflection(40); },
+    getSections() { return { current: sim.state.section, visited: sim.state.visitedSections.slice(), pushing: sim.state.pushing, models: sections ? sections.modelStats : null, visible: sections ? Object.fromEntries(Object.entries(sections.groups).map(([k, g]) => [k, g.visible])) : null, counts: sections ? Object.fromEntries(Object.entries(sections.groups).map(([k, g]) => [k, g.children.length])) : null, rootParent: sections && sections.root.parent ? sections.root.parent.type : null, rootVisible: sections ? sections.root.visible : null }; },
+    setSection(id) { sim.setSection(id); },
     setCollisions(v) { state.collisions = !!v; },
     setHeading(h) { sim.state.heading = Number(h); bumpReflection(30); },
     setSpeed(kmh) { sim.state.speed = Math.max(0, Math.min(cfg.maxSpeedKmh, Number(kmh) || 0)) / 3.6; },
@@ -798,6 +814,10 @@ async function main() {
         weather: document.getElementById('weather-name').textContent,
         routePos: document.getElementById('route-pos').textContent,
         routeDest: document.getElementById('route-dest').textContent,
+        routeZone: document.getElementById('route-zone') ? document.getElementById('route-zone').textContent : '',
+        routeHint: document.getElementById('route-hint') ? document.getElementById('route-hint').textContent : '',
+        pushOn: document.getElementById('push-badge') ? document.getElementById('push-badge').classList.contains('on') : false,
+        section: sim.state.section, pushing: sim.state.pushing,
         eventVisible: !document.getElementById('event-banner').classList.contains('hidden'),
         eventTitle: document.getElementById('event-title').textContent,
         eventDesc: document.getElementById('event-desc').textContent,
@@ -815,6 +835,12 @@ async function main() {
     },
     getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },
     stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode }; },
+    // 自检用：同一浏览器会话内切换反射 RT 尺寸做 A/B，避免不同会话间的机器负载差异。
+    debugReflectionSize(w, h) {
+      const rt = world.road.reflector.getRenderTarget();
+      rt.setSize(w | 0, h | 0);
+      return { width: rt.width, height: rt.height };
+    },
     audioState() { return audio.state(); },
     worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; }
   };

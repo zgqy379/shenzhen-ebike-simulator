@@ -8,7 +8,8 @@ const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
 
-const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', 'Web成品线-S3-20261217');
+// SZDQ_SMOKE_OUT 仅改证据落盘目录，便于自检 before/after 对照；默认路径保持不变。
+const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', process.env.SZDQ_SMOKE_OUT || 'Web成品线-五段章节-20261217');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const CHANNEL = process.env.PW_CHANNEL || 'msedge';
 
@@ -60,7 +61,7 @@ async function main() {
 
     const cfgInfo = await page.evaluate(() => window.__play.getConfig());
     rec.metrics.config = { sources: cfgInfo.sources.length, errors: cfgInfo.errors, events: cfgInfo.events.length, values: cfgInfo.values };
-    check('config: 读取 game/Assets/Config 成功', cfgInfo.sources.length >= 4 && cfgInfo.events.length >= 12, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
+    check('config: 读取 game/Assets/Config 成功（12 M1 + 34 扩展 = 46 事件）', cfgInfo.sources.length >= 4 && cfgInfo.events.length === 46, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
     check('config: 参数与需求基准一致', cfgInfo.values.maxSpeedKmh === 25 && cfgInfo.values.accelTime0to20s === 4.5 && cfgInfo.values.brakeDistance20DryM === 3.2 && cfgInfo.values.minTurnRadiusM === 1.8 && cfgInfo.values.maxLeanDeg === 18 && cfgInfo.values.batteryStartPercent === 40, cfgInfo.values);
 
     const wi = await page.evaluate(() => window.__play.worldInfo());
@@ -87,10 +88,18 @@ async function main() {
     check('ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）', st.speed * 3.6 < 20, { speedKmh: +(st.speed * 3.6).toFixed(1) });
     await shot(page, '02-骑行-雨夜.png', '雨夜骑行：追尾镜头、HUD、湿路反射、800m 长街');
 
-    await sleep(4800);
+    await sleep(2600);
+    st = await page.evaluate(() => window.__play.getState());
+    rec.metrics.s1LimitKmh = +(st.speed * 3.6).toFixed(2);
+    check('section: S1 园区出口限速 10 km/h（按住 W 到底也不超）', st.speed * 3.6 <= 10.05 && st.speed * 3.6 > 8, { speedKmh: rec.metrics.s1LimitKmh, section: st.section });
+    // 切到 S3 主干道测试新国标 25 km/h 硬上限 + 刹车
+    await page.keyboard.up('w');
+    await page.evaluate(() => { window.__play.teleport(-300, -7.0); window.__play.setHeading(0); window.__play.setSpeed(0); });
+    await page.keyboard.down('w');
+    await sleep(6000);
     st = await page.evaluate(() => window.__play.getState());
     rec.metrics.topSpeedKmh = +(st.speed * 3.6).toFixed(2);
-    check('ride: 最高速度硬上限 ≤ 25 km/h', st.speed * 3.6 <= 25.05 && st.speed * 3.6 > 22, { speedKmh: +(st.speed * 3.6).toFixed(2) });
+    check('ride: S3 最高速度硬上限 ≤ 25 km/h', st.speed * 3.6 <= 25.05 && st.speed * 3.6 > 22, { speedKmh: +(st.speed * 3.6).toFixed(2), section: st.section });
     const zBeforeBrake = st.z;
     await page.keyboard.up('w');
     await page.keyboard.down('s');
@@ -98,7 +107,7 @@ async function main() {
     await page.keyboard.up('s');
     st = await page.evaluate(() => window.__play.getState());
     rec.metrics.afterBrake = { speedKmh: +(st.speed * 3.6).toFixed(2), dz: +(st.z - zBeforeBrake).toFixed(2) };
-    check('ride: 刹车减速（暴雨 ×1.4 制动距离）', st.speed * 3.6 < 10, { speedKmh: +(st.speed * 3.6).toFixed(2) });
+    check('ride: 刹车减速（雨夜 ×1.4 制动距离）', st.speed * 3.6 < 10, { speedKmh: +(st.speed * 3.6).toFixed(2) });
 
     // 转向与倾角
     const xBefore = st.x;
@@ -130,6 +139,60 @@ async function main() {
     const cam3 = (await page.evaluate(() => window.__play.stats())).camera;
     await page.keyboard.up('w');
     check('camera: V 在追尾/第一人称/远景间切换', cam1 === 'first' && cam2 === 'far' && cam3 === 'chase', { cam1, cam2, cam3, firstPos: camPosFirst.map(v => +v.toFixed(2)) });
+
+    // 五段场景装配 + 图生3D 资产加载（scooter 为 Draco 压缩 GLB，验证 DRACOLoader 解码链路）
+    const secInfo = await page.evaluate(() => window.__play.getSections());
+    rec.metrics.sections = { models: secInfo.models, counts: secInfo.counts, visible: secInfo.visible, rootParent: secInfo.rootParent };
+    check('sections: 五段场景装配 + SF3D 电鸡（Draco）解码加载成功', secInfo.models && secInfo.models.scooter === true && secInfo.rootVisible === true && secInfo.rootParent === 'Scene' && secInfo.counts && Object.keys(secInfo.counts).length === 5 && Object.values(secInfo.visible).some(Boolean), { models: secInfo.models, counts: secInfo.counts, visible: secInfo.visible });
+
+    // ===== 五段路线：S4 步行街（R04 限行 + 推行）、S5 深巷收窄 + 五段专属场景截图 =====
+    await page.evaluate(() => { window.__play.setWeather('dusk-wet'); window.__play.teleport(-516, -7.0); window.__play.setHeading(0); window.__play.setCamera('chase'); window.__play.setSpeed(22); });
+    await page.keyboard.down('w');
+    await sleep(500);
+    await page.keyboard.up('w');
+    await sleep(700);
+    const evR04 = await page.evaluate(() => window.__play.getEvent());
+    st = await page.evaluate(() => window.__play.getState());
+    check('section: 超速驶入 S4 步行街触发 R04「误入一级限行区」', st.section === 'S4' && evR04 && evR04.id === 'R04' && evR04.kind === 'choice' && evR04.choices.length === 2, { section: st.section, z: +st.z.toFixed(1), event: evR04 && evR04.id });
+    await shot(page, '15-S4-误入步行街-R04.png', 'S4 电子市场步行街入口：牌楼 + 限行公告牌 + R04 事件（掉头 / 下车推行）');
+    if (evR04 && evR04.id === 'R04') {
+      await page.evaluate(() => window.__play.choose(1));
+      await sleep(300);
+      st = await page.evaluate(() => window.__play.getState());
+      const hR04 = await page.evaluate(() => window.__play.getHud());
+      check('section: 选择推行 → 进入推车模式（限速 6 km/h、HUD 推行徽标、解锁「限行区」）', st.pushing === true && st.section === 'S4' && st.speed * 3.6 <= 6.05 && hR04.pushOn === true && hR04.routeZone.includes('S4') && st.chronicle.includes('限行区'), { pushing: st.pushing, speedKmh: +(st.speed * 3.6).toFixed(2), pushOn: hR04.pushOn, chronicle: st.chronicle });
+    }
+    const batBefore = (await page.evaluate(() => window.__play.getState())).battery;
+    await page.keyboard.down('w');
+    await sleep(1600);
+    await page.keyboard.up('w');
+    st = await page.evaluate(() => window.__play.getState());
+    check('section: S4 步行街电门无效（推行 ≤ 6 km/h、不耗电）', st.speed * 3.6 <= 6.05 && st.battery === batBefore && st.pushing === true, { speedKmh: +(st.speed * 3.6).toFixed(2), batteryBefore: batBefore, batteryAfter: st.battery });
+    await page.evaluate(() => window.__play.teleport(-546, -7.15));
+    await sleep(900);
+    await shot(page, '16-S4-步行街-灯笼与地砖.png', 'S4 步行街中段：灯笼串、地砖铺装、摊位遮阳棚、霓虹竖招、推行徽标');
+
+    await page.evaluate(() => { window.__play.teleport(-690, -5.0); window.__play.setHeading(0); });
+    await page.keyboard.down('w');
+    await sleep(1500);
+    await page.keyboard.up('w');
+    st = await page.evaluate(() => window.__play.getState());
+    const hS5 = await page.evaluate(() => window.__play.getHud());
+    check('section: S5 深巷车道收窄 + 限速 10 km/h', st.section === 'S5' && st.x <= -5.65 + 0.02 && st.x >= -8.06 && st.speed * 3.6 <= 10.05 && hS5.section === 'S5' && hS5.pushOn === false, { section: st.section, x: +st.x.toFixed(2), speedKmh: +(st.speed * 3.6).toFixed(2), routeHint: hS5.routeHint });
+    await sleep(500);
+    await shot(page, '17-S5-城中村深巷.png', 'S5 城中村深巷：握手楼夹墙、晾衣杆、空调外机、竖招牌、肠粉摊与家门口');
+
+    await page.evaluate(() => { window.__play.setWeather('dusk-wet'); window.__play.teleport(40, -7.15); window.__play.setHeading(0); });
+    await sleep(900);
+    await shot(page, '18-S1-写字楼园区出口.png', 'S1 写字楼园区出口：园区门架、道闸、保安亭、充电桩棚、导视牌与停放的电鸡');
+    await page.evaluate(() => window.__play.teleport(-96, -7.15));
+    await sleep(900);
+    await shot(page, '19-S2-商务区辅道.png', 'S2 商务区辅道：公交站台/候车亭、地铁口、咖啡外摆、绿篱花箱与停放车辆');
+    await page.evaluate(() => window.__play.teleport(-268, -7.15));
+    await sleep(900);
+    await shot(page, '19b-S3-路牌门架与人行天桥.png', 'S3 主干道三分离：蓝色路牌门架、人行天桥、隔离花箱护栏');
+    await page.evaluate(() => { window.__play.setWeather('night-rain'); window.__play.teleport(-50, -7.0); window.__play.setHeading(0); });
+    await sleep(400);
 
     // 音频 + 基础配乐
     await page.keyboard.press('f');
@@ -170,7 +233,7 @@ async function main() {
     await page.evaluate(() => window.__play.setCamera('chase'));
     st = await page.evaluate(() => window.__play.getState());
     ev = await page.evaluate(() => window.__play.getEvent());
-    check('event: 数字键 3 选择后事件解决并扣状态', !ev && st.eventsResolved === 1 && st.status === stBefore.status - 15, { eventsResolved: st.eventsResolved, statusBefore: stBefore.status, statusAfter: st.status });
+    check('event: 数字键 3 选择后事件解决并扣状态', !ev && st.eventsResolved === stBefore.eventsResolved + 1 && st.status === stBefore.status - 15, { eventsResolvedBefore: stBefore.eventsResolved, eventsResolvedAfter: st.eventsResolved, statusBefore: stBefore.status, statusAfter: st.status });
 
     // 事件：自动型 W01 暴雨切换天气
     await page.evaluate(() => window.__play.setWeather('day-clear'));
@@ -238,14 +301,17 @@ async function main() {
     await sleep(600);
     const cine1 = await page.evaluate(() => window.__play.getCamera());
     await shot(page, '12-电影镜头-侧移.png', '电影镜头 1：低机位侧向跟拍（≤3s 自动回追尾）');
-    await sleep(2800);
+    let cineFellBack = true;
+    try {
+      await page.waitForFunction(() => window.__play.getCamera().mode === 'chase', null, { timeout: 8000 });
+    } catch { cineFellBack = false; }
     const cineAfter = (await page.evaluate(() => window.__play.getCamera())).mode;
     await page.evaluate(() => window.__play.cinematic('cine-front'));
     await sleep(550);
     const cine2 = await page.evaluate(() => window.__play.getCamera());
     await shot(page, '12b-电影镜头-迎面.png', '电影镜头 2：车头前上方倒拍迎面镜头');
     await page.keyboard.up('w');
-    check('cinematic: C 触发侧移镜头且 3s 自动回落；cine-front 可独立触发', cine1.mode === 'cine-side' && cine1.cineTimer > 0 && cine1.cineTimer <= 3.01 && cineAfter === 'chase' && cine2.mode === 'cine-front' && cine2.cineTimer > 0 && cine2.cineTimer <= 3.01, { side: cine1.mode, sideTimer: +cine1.cineTimer.toFixed(2), after: cineAfter, front: cine2.mode, frontTimer: +cine2.cineTimer.toFixed(2) });
+    check('cinematic: C 触发侧移镜头且 3s 自动回落；cine-front 可独立触发', cine1.mode === 'cine-side' && cine1.cineTimer > 0 && cine1.cineTimer <= 3.01 && cineFellBack && cineAfter === 'chase' && cine2.mode === 'cine-front' && cine2.cineTimer > 0 && cine2.cineTimer <= 3.01, { side: cine1.mode, sideTimer: +cine1.cineTimer.toFixed(2), fellBack: cineFellBack, after: cineAfter, front: cine2.mode, frontTimer: +cine2.cineTimer.toFixed(2) });
     await page.evaluate(() => window.__play.setCamera('chase'));
 
     // 拍照模式
@@ -408,6 +474,47 @@ async function main() {
     await octx.close();
   } catch (e) {
     check('pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载', false, String(e && e.message ? e.message : e));
+  }
+
+  // ================= 46 事件库全量扫测 + 扩展结局「夜宵局」 =================
+  try {
+    const ectx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ep = await ectx.newPage();
+    attach(ep, 'events');
+    await ep.goto(`${base}?test=1&weather=night-rain&seed=4242&nosw=1`, { waitUntil: 'load', timeout: 60000 });
+    await ep.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
+    const sweep = await ep.evaluate(() => {
+      const p = window.__play; p.setAutoEvents(false); p.setCollisions(false);
+      const ids = p.getConfig().events;
+      const missing = [], autoIds = [], choiceIds = [];
+      let badChoice = null;
+      for (const id of ids) {
+        p.triggerEvent(id);
+        const ev = p.getEvent();
+        if (!ev || ev.id !== id) { missing.push(id); continue; }
+        if (ev.kind === 'choice') { choiceIds.push(id); const res = p.choose(0); if (!res) badChoice = id; }
+        else autoIds.push(id);
+      }
+      return { total: ids.length, missing, auto: autoIds.length, choice: choiceIds.length, autoIds, badChoice, resolved: p.getState().eventsResolved };
+    });
+    rec.metrics.eventLibrary = sweep;
+    check('events: 46 事件库全部可触发（12 M1 + 34 扩展）', sweep.total === 46 && sweep.missing.length === 0 && sweep.auto + sweep.choice === 46 && !sweep.badChoice && sweep.resolved === sweep.choice, sweep);
+    await ep.evaluate(() => { window.__play.restart(); window.__play.setAutoEvents(false); window.__play.setCollisions(false); window.__play.setClock(18 * 3600 + 20 * 60); });
+    await sleep(500);
+    await ep.evaluate(() => { window.__play.triggerEvent('P02'); });
+    await sleep(250);
+    const p02ev = await ep.evaluate(() => window.__play.getEvent());
+    await ep.evaluate(() => window.__play.choose(0));
+    await sleep(250);
+    const p02 = await ep.evaluate(() => { const s = window.__play.getState(); window.__play.finish(); return { chronicle: s.chronicle, status: s.status, fines: s.fines, clockSec: s.clockSec }; });
+    await ep.waitForFunction(() => window.__play.getHud().resultVisible === true, null, { timeout: 8000 });
+    await sleep(250);
+    const res2 = await ep.evaluate(() => window.__play.getHud());
+    check('ending: 答应同事夜宵局 → 结算结局「夜宵局」', p02ev && p02ev.id === 'P02' && p02ev.choices.length === 2 && p02.chronicle.includes('夜宵局') && res2.resultEnding === '夜宵局', { event: p02ev && p02ev.id, ...p02, ending: res2.resultEnding });
+    await shot(ep, '20-结局-夜宵局.png', '扩展结局：答应同事夜宵局 → 结算「夜宵局」（P02 + 见闻录）');
+    await ectx.close();
+  } catch (e) {
+    check('events: 46 事件库与扩展结局', false, String(e && e.message ? e.message : e));
   }
 
   await browser.close();
