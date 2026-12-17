@@ -106,6 +106,10 @@ public static class M0ArtWorldBuilder
         ConfigureTexture(TexDir + "/sign_tea.png", false, false, true);
         ConfigureTexture(TexDir + "/sign_service.png", false, false, true);
         ConfigureTexture(TexDir + "/sign_notice.png", false, false, true);
+        ConfigureTexture(TexDir + "/sign_v_tea.png", false, false, true);
+        ConfigureTexture(TexDir + "/sign_v_food.png", false, false, true);
+        ConfigureTexture(TexDir + "/sign_v_service.png", false, false, true);
+        ConfigureTexture(TexDir + "/sign_v_conv.png", false, false, true);
         ConfigureTexture(TexDir + "/skyline_windows.png", false, false, false);
 
         string cc0 = "Assets/Textures/CC0";
@@ -133,10 +137,20 @@ public static class M0ArtWorldBuilder
             new Color(0.82f, 0.82f, 0.82f), 0.60f, 0.0f, 0.95f, new Color(0.94f, 0.98f, 1f));
         MakeSingleTextured("M0Art_ShopShutter", TexDir + "/shop_shutter.png", Vector2.one,
             new Color(0.86f, 0.86f, 0.86f), 0.36f, 0.25f);
+        // 2026-12-17 深度优化：按业态区分橱窗（奶茶/餐饮/便利店/修车铺），打破整街重复书架感
+        MakeSingleTextured("M0Art_ShopTea", TexDir + "/shop_tea.png", Vector2.one,
+            new Color(0.84f, 0.84f, 0.84f), 0.58f, 0.0f, 1.00f, new Color(0.92f, 1f, 0.98f));
+        MakeSingleTextured("M0Art_ShopFood", TexDir + "/shop_food.png", Vector2.one,
+            new Color(0.84f, 0.82f, 0.80f), 0.56f, 0.0f, 1.15f, new Color(1f, 0.93f, 0.84f));
+        MakeSingleTextured("M0Art_ShopConv", TexDir + "/shop_conv.png", Vector2.one,
+            new Color(0.86f, 0.86f, 0.86f), 0.60f, 0.0f, 1.05f, new Color(0.96f, 1f, 1f));
+        MakeSingleTextured("M0Art_ShopRepair", TexDir + "/shop_repair.png", Vector2.one,
+            new Color(0.82f, 0.82f, 0.80f), 0.42f, 0.0f, 0.55f, new Color(1f, 0.94f, 0.84f));
         Solid("M0Art_FabricRed", new Color(0.40f, 0.07f, 0.055f), 0.0f, 0.30f);
         Solid("M0Art_FabricGreen", new Color(0.055f, 0.20f, 0.14f), 0.0f, 0.30f);
         Solid("M0Art_Wood", new Color(0.21f, 0.145f, 0.085f), 0.0f, 0.30f);
-        Solid("M0Art_Foliage", new Color(0.075f, 0.155f, 0.065f), 0.0f, 0.22f);
+        Solid("M0Art_Foliage", new Color(0.065f, 0.145f, 0.060f), 0.0f, 0.22f);
+        Solid("M0Art_FoliageLight", new Color(0.150f, 0.235f, 0.082f), 0.0f, 0.24f);
         MakePuddle("M0Art_Puddle");
         Solid("M0Art_SignalRed", new Color(0.35f, 0.03f, 0.02f), 0.0f, 0.45f, new Color(1.00f, 0.10f, 0.06f), 2.6f);
         Solid("M0Art_SignalGreen", new Color(0.04f, 0.30f, 0.12f), 0.0f, 0.45f, new Color(0.08f, 0.92f, 0.42f), 2.2f);
@@ -150,7 +164,12 @@ public static class M0ArtWorldBuilder
         MakeSign("M0Art_SignFood", TexDir + "/sign_food.png");
         MakeSign("M0Art_SignTea", TexDir + "/sign_tea.png");
         MakeSign("M0Art_SignService", TexDir + "/sign_service.png");
+        MakeSign("M0Art_SignConv", TexDir + "/sign_conv.png");
         MakeSign("M0Art_SignNotice", TexDir + "/sign_notice.png");
+        MakeSign("M0Art_SignVTea", TexDir + "/sign_v_tea.png");
+        MakeSign("M0Art_SignVFood", TexDir + "/sign_v_food.png");
+        MakeSign("M0Art_SignVService", TexDir + "/sign_v_service.png");
+        MakeSign("M0Art_SignVConv", TexDir + "/sign_v_conv.png");
         MakeSkyline("M0Art_Skyline", TexDir + "/skyline_windows.png");
 
         // 车漆 / 衣着 / 头盔变体（场景生成器实例化精细电鸡时替换材质）
@@ -289,11 +308,11 @@ public static class M0ArtWorldBuilder
     private static Material MakePuddle(string key)
     {
         Material m = NewMat(key);
-        Color c = new Color(0.10f, 0.14f, 0.18f, 0.42f);
+        Color c = new Color(0.10f, 0.13f, 0.17f, 0.30f);
         m.SetColor("_BaseColor", c);
         m.SetColor("_Color", c);
-        m.SetFloat("_Metallic", 0.15f);
-        m.SetFloat("_Smoothness", 0.95f);
+        m.SetFloat("_Metallic", 0.06f);
+        m.SetFloat("_Smoothness", 0.78f);
         m.SetFloat("_Surface", 1f);
         m.SetFloat("_Blend", 0f);
         m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
@@ -334,15 +353,15 @@ public static class M0ArtWorldBuilder
         Material m = NewMat(key);
         m.SetTexture("_BaseMap", tex);
         m.SetTexture("_MainTex", tex);
-        m.SetTextureScale("_BaseMap", new Vector2(2.4f, 6.5f));
-        m.SetTextureScale("_MainTex", new Vector2(2.4f, 6.5f));
-        m.SetColor("_BaseColor", new Color(0.72f, 0.78f, 0.90f));
-        m.SetColor("_Color", new Color(0.72f, 0.78f, 0.90f));
-        m.SetFloat("_Metallic", 0.25f);
-        m.SetFloat("_Smoothness", 0.55f);
+        m.SetTextureScale("_BaseMap", new Vector2(1.6f, 4.2f));
+        m.SetTextureScale("_MainTex", new Vector2(1.6f, 4.2f));
+        m.SetColor("_BaseColor", new Color(0.62f, 0.68f, 0.82f));
+        m.SetColor("_Color", new Color(0.62f, 0.68f, 0.82f));
+        m.SetFloat("_Metallic", 0.20f);
+        m.SetFloat("_Smoothness", 0.50f);
         m.SetTexture("_EmissionMap", tex);
-        m.SetTextureScale("_EmissionMap", new Vector2(2.4f, 6.5f));
-        m.SetColor("_EmissionColor", new Color(0.85f, 0.82f, 0.74f));
+        m.SetTextureScale("_EmissionMap", new Vector2(1.6f, 4.2f));
+        m.SetColor("_EmissionColor", new Color(0.55f, 0.53f, 0.48f));
         m.EnableKeyword("_EMISSION");
         m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         EditorUtility.SetDirty(m);
@@ -383,7 +402,7 @@ public static class M0ArtWorldBuilder
 
         private bool CastShadows(string key)
         {
-            return !(key.Contains("Glass") || key.Contains("Sign") || key.Contains("ShopLit")
+            return !(key.Contains("Glass") || key.Contains("Sign") || key.Contains("Shop")
                      || key.Contains("Skyline") || key.Contains("Puddle") || key.Contains("RoadPaint")
                      || key.Contains("ReflectYellow"));
         }
@@ -561,7 +580,95 @@ public static class M0ArtWorldBuilder
         }
 
         if (d.type == 2) BuildGlassTower(b, d, faceX, width, zMid, rng, index);
-        else BuildMasonryBuilding(b, d, faceX, width, zMid, rng, index);
+        else
+        {
+            BuildMasonryBuilding(b, d, faceX, width, zMid, rng, index);
+            // 2026-12-17 运行时验收：路口两侧的 4 栋转角楼山墙（z=90 / z=110 的端面）
+            // 原先是整块无窗素墙，在事件镜头里占掉半屏、像没做完；给临路口的端面补窗格/空调/管线。
+            if (Mathf.Abs(d.z1 - 90f) < 0.05f) BuildGableFacade(b, d, d.z1, 1f, rng);
+            if (Mathf.Abs(d.z0 - 110f) < 0.05f) BuildGableFacade(b, d, d.z0, -1f, rng);
+        }
+    }
+
+    /// <summary>路口可见的楼栋端墙（山墙）立面细节：窗框+玻璃+窗台+空调+落水管+底部墙裙。</summary>
+    private static void BuildGableFacade(Batch b, BuildingDef d, float zFace, float nz, System.Random rng)
+    {
+        Material frame = Mat("M0Art_FrameDark");
+        Material trim = Mat("M0Art_TrimConcrete");
+        float xMin = d.side > 0 ? FaceX + 0.85f : -(FaceX + d.depth - 0.85f);
+        float span = d.depth - 1.7f;
+        float xMid = xMin + span * 0.5f;
+        int cols = Mathf.Max(2, Mathf.RoundToInt(span / 2.6f));
+        float colW = span / cols;
+        float floorH = 2.86f;
+        int floors = Mathf.Max(1, Mathf.FloorToInt((d.h - 5.0f) / floorH));
+
+        // 一层以上腰线，压住整面素墙的空白感。
+        b.Box(trim, new Vector3(xMid, 4.34f, zFace + nz * 0.06f), new Vector3(span + 0.55f, 0.22f, 0.14f));
+        for (int f = 0; f < floors; f++)
+        {
+            float yBase = 4.25f + f * floorH;
+            float yc = yBase + 1.32f;
+            for (int c = 0; c < cols; c++)
+            {
+                float x = xMin + colW * (c + 0.5f);
+                b.Box(frame, new Vector3(x, yc, zFace + nz * 0.055f), new Vector3(1.42f, 1.46f, 0.10f));
+                double r = rng.NextDouble();
+                Material gm = r < 0.16 ? Mat("M0Art_GlassLitWarm") : (r < 0.24 ? Mat("M0Art_GlassLitCool") : Mat("M0Art_GlassDark"));
+                b.Box(gm, new Vector3(x, yc, zFace + nz * 0.105f), new Vector3(1.24f, 1.28f, 0.045f));
+                b.Box(frame, new Vector3(x, yc, zFace + nz * 0.13f), new Vector3(0.055f, 1.26f, 0.035f));
+                b.Box(trim, new Vector3(x, yc - 0.78f, zFace + nz * 0.13f), new Vector3(1.54f, 0.08f, 0.16f));
+                if (f > 0 && rng.NextDouble() < 0.30)
+                {
+                    float ax = x + (rng.NextDouble() < 0.5 ? 0.35f : -0.35f);
+                    b.Box(frame, new Vector3(ax, yBase + 0.22f, zFace + nz * 0.24f), new Vector3(0.62f, 0.40f, 0.32f));
+                    b.Box(trim, new Vector3(ax, yBase + 0.02f, zFace + nz * 0.20f), new Vector3(0.66f, 0.04f, 0.38f));
+                }
+            }
+        }
+        // 落水管与底部墙裙。
+        for (int e = 0; e < 2; e++)
+        {
+            float px = e == 0 ? xMin + 0.18f : xMin + span - 0.18f;
+            b.Cyl(Mat("M0Art_TrimMetal"), new Vector3(px, (d.h + 4.0f) * 0.5f, zFace + nz * 0.10f), 0.075f, d.h - 4.0f);
+        }
+        // 底层墙裙改为水泥压顶 + 一扇歇业卷闸（转角楼侧面常见状态），避免整块深色平板。
+        b.Box(trim, new Vector3(xMid, 0.28f, zFace + nz * 0.05f), new Vector3(span + 0.2f, 0.56f, 0.10f));
+        b.Box(trim, new Vector3(xMid, 3.78f, zFace + nz * 0.05f), new Vector3(span + 0.2f, 0.24f, 0.10f));
+        float sx = xMin + span * 0.55f;
+        b.Box(frame, new Vector3(sx, 1.85f, zFace + nz * 0.07f), new Vector3(4.60f, 2.90f, 0.10f));
+        b.Box(Mat("M0Art_ShopShutter"), new Vector3(sx, 1.82f, zFace + nz * 0.125f), new Vector3(4.28f, 2.58f, 0.03f));
+        b.Box(frame, new Vector3(xMin + span * 0.16f, 1.48f, zFace + nz * 0.08f), new Vector3(0.96f, 2.16f, 0.08f));
+        b.Box(Mat("M0Art_Wood"), new Vector3(xMin + span * 0.16f, 1.48f, zFace + nz * 0.125f), new Vector3(0.78f, 1.98f, 0.03f));
+        b.Box(Mat("M0Art_TrimMetal"), new Vector3(xMin + span - 0.9f, 1.72f, zFace + nz * 0.09f), new Vector3(0.62f, 0.85f, 0.10f));
+        // 卷闸上方小侧招。
+        b.Box(frame, new Vector3(xMin + span * 0.16f, 3.12f, zFace + nz * 0.075f), new Vector3(0.48f, 0.90f, 0.06f));
+        b.Box(Mat("M0Art_SignVConv"), new Vector3(xMin + span * 0.16f, 3.12f, zFace + nz * 0.11f), new Vector3(0.40f, 0.80f, 0.03f));
+    }
+
+    private static Material ShopMaterial(int style)
+    {
+        if (style == 0) return Mat("M0Art_ShopTea");
+        if (style == 1) return Mat("M0Art_ShopFood");
+        if (style == 2) return Mat("M0Art_ShopConv");
+        if (style == 3) return Mat("M0Art_ShopRepair");
+        return Mat("M0Art_ShopShutter");
+    }
+
+    private static Material SignMaterial(int style)
+    {
+        if (style == 0) return Mat("M0Art_SignTea");
+        if (style == 1) return Mat("M0Art_SignFood");
+        if (style == 2) return Mat("M0Art_SignConv");
+        return Mat("M0Art_SignService");
+    }
+
+    private static Material VerticalSignMaterial(int style)
+    {
+        if (style == 0) return Mat("M0Art_SignVTea");
+        if (style == 1) return Mat("M0Art_SignVFood");
+        if (style == 2) return Mat("M0Art_SignVConv");
+        return Mat("M0Art_SignVService");
     }
 
     private static void BuildGlassTower(Batch b, BuildingDef d, float faceX, float width, float zMid, System.Random rng, int index)
@@ -579,18 +686,19 @@ public static class M0ArtWorldBuilder
         for (int i = 0; i < bays; i++)
         {
             float cz = d.z0 + bw * (i + 0.5f);
-            bool cool = (i + index) % 3 != 1;
-            bool shutter = ((i * 2 + index) % 7) == 5;
-            Material glassMat = shutter ? Mat("M0Art_ShopShutter") : Mat(cool ? "M0Art_ShopLitCool" : "M0Art_ShopLitWarm");
+            int style = (i + index * 2) % 5;
+            if (style == 4 && (i + index) % 2 == 0) style = 2; // 玻璃塔裙房少卷闸
+            bool shutter = style == 4;
+            Material glassMat = shutter ? Mat("M0Art_ShopShutter") : ShopMaterial(style);
             b.Box(glassMat, new Vector3(faceX - d.side * 0.15f, 1.85f, cz), new Vector3(0.08f, 2.9f, bw - 0.55f));
             b.Box(frame, new Vector3(faceX - d.side * 0.20f, 0.24f, cz), new Vector3(0.12f, 0.42f, bw - 0.42f));
             b.Box(frame, new Vector3(faceX - d.side * 0.20f, 3.42f, cz), new Vector3(0.12f, 0.28f, bw - 0.42f));
             b.Box(frame, new Vector3(faceX - d.side * 0.20f, 1.85f, cz), new Vector3(0.10f, 3.1f, 0.14f));
-            if (i % 2 == 0)
+            if (i % 2 == 0 && !shutter)
             {
-                // 橱窗海报/灯箱条
+                // 橱窗海报/灯箱条（按业态选灯箱字）
                 b.Box(Mat("M0Art_SignService"), new Vector3(faceX - d.side * 0.21f, 3.92f, cz), new Vector3(0.10f, 0.46f, bw - 1.3f));
-                b.Quad(Mat("M0Art_SignTea"), new Vector3(faceX - d.side * 0.27f, 3.92f, cz), new Vector3(-d.side, 0f, 0f), bw - 1.36f, 0.42f);
+                b.Quad(SignMaterial(style), new Vector3(faceX - d.side * 0.27f, 3.92f, cz), new Vector3(-d.side, 0f, 0f), bw - 1.36f, 0.42f);
             }
         }
         // 塔楼幕墙：按楼层、开间生成玻璃面板 + 竖梃 + 层间腰带
@@ -641,8 +749,10 @@ public static class M0ArtWorldBuilder
         for (int i = 0; i < bays; i++)
         {
             float cz = d.z0 + bw * (i + 0.5f);
-            int style = (index * 3 + i) % 4;
-            Material shopMat = style == 3 ? Mat("M0Art_ShopShutter") : (style == 0 ? Mat("M0Art_ShopLitCool") : Mat("M0Art_ShopLitWarm"));
+            int[] shopCycle = { 0, 1, 2, 0, 3, 4 }; // 奶茶/餐饮/便利店为主，修车铺与卷闸各 1/6
+            int style = shopCycle[(index * 2 + i) % shopCycle.Length];
+            bool shut = style == 4;
+            Material shopMat = ShopMaterial(style);
             // 橱窗/卷闸门
             b.Box(shopMat, new Vector3(faceX - d.side * 0.06f, 1.72f, cz), new Vector3(0.08f, 2.35f, bw - 0.95f));
             // 门框竖梃 / 门扇
@@ -652,19 +762,31 @@ public static class M0ArtWorldBuilder
             b.Box(frame, new Vector3(faceX - d.side * 0.10f, 0.56f, cz), new Vector3(0.14f, 0.14f, bw - 0.55f));
             if (i % 2 == 1)
                 b.Box(frame, new Vector3(faceX - d.side * 0.09f, 1.72f, cz + bw * 0.12f), new Vector3(0.09f, 2.44f, 0.10f));
-            // 雨棚
-            Material awn = (index + i) % 3 == 0 ? Mat("M0Art_FabricGreen") : Mat("M0Art_FabricRed");
-            b.Box(awn, new Vector3(faceX - d.side * 0.38f, 3.03f, cz), new Vector3(0.78f, 0.065f, bw - 0.42f), Quaternion.Euler(0f, 0f, d.side * 12f));
+            // 雨棚（卷闸歇业档口收起雨棚）
+            if (!shut)
+            {
+                Material awn = style == 0 ? Mat("M0Art_FabricGreen") : (style == 1 ? Mat("M0Art_FabricRed") : ((index + i) % 2 == 0 ? Mat("M0Art_FabricGreen") : Mat("M0Art_FabricRed")));
+                b.Box(awn, new Vector3(faceX - d.side * 0.38f, 3.03f, cz), new Vector3(0.78f, 0.065f, bw - 0.42f), Quaternion.Euler(0f, 0f, d.side * 12f));
+            }
             // 店招底板 + 灯箱字
             b.Box(frame, new Vector3(faceX - d.side * 0.12f, 3.52f, cz), new Vector3(0.14f, 0.80f, bw - 0.54f));
-            Material signMat = style == 0 ? Mat("M0Art_SignService") : (style == 1 ? Mat("M0Art_SignTea") : Mat("M0Art_SignFood"));
-            b.Quad(signMat, new Vector3(faceX - d.side * 0.20f, 3.52f, cz), new Vector3(-d.side, 0f, 0f), bw - 0.66f, 0.70f);
-            // 每两间加竖向侧招
-            if (i % 2 == 0)
+            if (!shut)
+            {
+                Material signMat = SignMaterial(style);
+                b.Quad(signMat, new Vector3(faceX - d.side * 0.20f, 3.52f, cz), new Vector3(-d.side, 0f, 0f), bw - 0.66f, 0.70f);
+            }
+            // 每两间加竖向侧招（竖排文字贴图 + 金属挑架）
+            if (i % 2 == 0 && !shut)
             {
                 float sz = cz - bw * 0.5f + 0.28f;
-                b.Box(Mat("M0Art_SignTea"), new Vector3(faceX - d.side * 0.42f, 5.4f, sz), new Vector3(0.52f, 1.9f, 0.10f));
-                b.Box(frame, new Vector3(faceX - d.side * 0.42f, 5.4f, sz), new Vector3(0.58f, 2.0f, 0.07f));
+                float sx0 = faceX - d.side * 0.42f;
+                // 双面独立 Quad（正读文字、两面朝向正确），外挑厚度由暗色边框盒提供
+                b.Box(frame, new Vector3(sx0, 5.4f, sz), new Vector3(0.58f, 2.0f, 0.080f));
+                Material vSign = VerticalSignMaterial(style);
+                b.Quad(vSign, new Vector3(sx0, 5.4f, sz - 0.044f), new Vector3(0f, 0f, -1f), 0.52f, 1.90f);
+                b.Quad(vSign, new Vector3(sx0, 5.4f, sz + 0.044f), new Vector3(0f, 0f, 1f), 0.52f, 1.90f);
+                for (int bk = 0; bk < 2; bk++)
+                    b.Box(metal, new Vector3(faceX - d.side * 0.20f, 4.86f + bk * 1.08f, sz), new Vector3(0.26f, 0.04f, 0.04f));
             }
         }
 
@@ -802,12 +924,57 @@ public static class M0ArtWorldBuilder
             if (i % 4 == 0)
                 b.Box(Mat("M0Art_GlassLitCool"), new Vector3(x, h * 0.55f, z - d * 0.5f - 0.05f), new Vector3(0.5f, h * 0.55f, 0.08f));
         }
-        // 街道两端补一栋横向收口建筑，避免雾中空掉
-        b.Box(sky, new Vector3(-19f, 22f, 206f), new Vector3(22f, 44f, 14f));
-        b.Box(sky, new Vector3(19f, 26f, 208f), new Vector3(22f, 52f, 14f));
+        // 街道两端收口建筑：用真实立面构件（腰带/竖向分格/玻璃窗/屋顶设备）替代整面噪点贴图
+        BuildEndCap(b, -19f, 206f, 22f, 44f, 14f, rng, 0);
+        BuildEndCap(b, 19f, 208f, 22f, 52f, 14f, rng, 1);
         // 街道起点收口建筑后撤到 z=-22 以外，避免镜头后方/近景背景出现贴脸高楼
-        b.Box(sky, new Vector3(-26f, 20f, -24f), new Vector3(24f, 40f, 14f));
-        b.Box(sky, new Vector3(26f, 24f, -26f), new Vector3(24f, 48f, 14f));
+        BuildEndCap(b, -26f, -25f, 24f, 40f, 14f, rng, 2);
+        BuildEndCap(b, 26f, -27f, 24f, 48f, 14f, rng, 3);
+    }
+
+    private static void BuildEndCap(Batch b, float x, float z, float w, float h, float depth, System.Random rng, int seed)
+    {
+        float face = z - depth * 0.5f;   // 朝向来路（-Z）的立面
+        b.Box(Mat("M0Art_WallConcrete"), new Vector3(x, h * 0.5f, z), new Vector3(w, h, depth));
+        // 屋顶女儿墙 + 设备层 + 天线
+        b.Box(Mat("M0Art_TrimConcrete"), new Vector3(x, h + 0.35f, z), new Vector3(w + 0.4f, 0.7f, depth + 0.4f));
+        b.Box(Mat("M0Art_WallConcrete"), new Vector3(x - w * 0.18f, h + 1.5f, z + 1.5f), new Vector3(w * 0.34f, 2.4f, depth * 0.42f));
+        b.Cyl(Mat("M0Art_FrameDark"), new Vector3(x + w * 0.22f, h + 3.2f, z), 0.10f, 4.4f);
+        // 立面：层间腰带 + 竖向分格 + 玻璃窗，形成有深度的楼身
+        float y0 = 4.2f;
+        int floors = Mathf.Max(2, Mathf.FloorToInt((h - y0 - 1.2f) / 3.15f));
+        float fh = (h - y0 - 1.0f) / floors;
+        int cols = Mathf.Max(3, Mathf.FloorToInt(w / 3.1f));
+        float cw = w / cols;
+        for (int f = 0; f <= floors; f++)
+            b.Box(Mat("M0Art_TrimConcrete"), new Vector3(x, y0 + f * fh, face - 0.10f), new Vector3(w + 0.12f, 0.26f, 0.32f));
+        for (int c = 0; c <= cols; c++)
+        {
+            float cx = x - w * 0.5f + c * cw;
+            b.Box(Mat("M0Art_WallConcrete"), new Vector3(cx, (h + 3.4f) * 0.5f, face - 0.06f), new Vector3(0.42f, h - 3.4f, 0.26f));
+        }
+        for (int f = 0; f < floors; f++)
+        {
+            float wy = y0 + f * fh + fh * 0.55f;
+            for (int c = 0; c < cols; c++)
+            {
+                float cx = x - w * 0.5f + (c + 0.5f) * cw;
+                double r = rng.NextDouble();
+                Material gm = r < 0.10 ? Mat("M0Art_GlassLitWarm") : (r < 0.17 ? Mat("M0Art_GlassLitCool") : Mat("M0Art_GlassDark"));
+                b.Box(gm, new Vector3(cx, wy, face - 0.16f), new Vector3(cw * 0.68f, fh * 0.52f, 0.08f));
+                // 窗框竖梃与窗台
+                b.Box(Mat("M0Art_FrameDark"), new Vector3(cx, wy, face - 0.20f), new Vector3(0.06f, fh * 0.56f, 0.04f));
+                b.Box(Mat("M0Art_TrimConcrete"), new Vector3(cx, wy - fh * 0.29f, face - 0.20f), new Vector3(cw * 0.76f, 0.07f, 0.12f));
+            }
+        }
+        // 底层基座深色墙裙 + 少量亮窗
+        b.Box(Mat("M0Art_WallConcrete"), new Vector3(x, y0 * 0.5f, face - 0.04f), new Vector3(w, y0, 0.10f));
+        for (int c = 0; c < cols; c++)
+        {
+            float cx = x - w * 0.5f + (c + 0.5f) * cw;
+            Material gm = ((c + seed) % 3 == 0) ? Mat("M0Art_GlassLitWarm") : Mat("M0Art_GlassDark");
+            b.Box(gm, new Vector3(cx, 1.9f, face - 0.10f), new Vector3(cw * 0.62f, 2.4f, 0.08f));
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -889,20 +1056,29 @@ public static class M0ArtWorldBuilder
             b.Cyl(Mat("M0Art_Wood"), (p0 + p1) * 0.5f, 0.085f, Vector3.Distance(p0, p1),
                 Quaternion.FromToRotation(Vector3.up, (p1 - p0).normalized));
         }
-        // 树冠：多球团块，避免单调棒棒糖
-        float cy = baseY + trunkH + 1.15f;
-        float var = 0.85f + (seed % 5) * 0.06f;
+        // 树池金属篦子（4 根横条）
+        for (int g = -1; g <= 1; g++)
+            b.Box(Mat("M0Art_FrameDark"), new Vector3(x, baseY + 0.092f, z + g * 0.24f), new Vector3(0.84f, 0.018f, 0.055f));
+        // 树冠：9 团大小/冷暖错落的枝叶团块，打破「叠球」轮廓
+        float cy = baseY + trunkH + 1.05f;
+        float var = 0.86f + (seed % 5) * 0.055f;
         Vector3[] offsets =
         {
-            new Vector3(0f, 0.15f, 0f), new Vector3(0.72f, -0.25f, 0.38f), new Vector3(-0.58f, -0.18f, 0.48f),
-            new Vector3(0.15f, 0.38f, -0.62f), new Vector3(-0.28f, -0.55f, -0.35f),
+            new Vector3(0.02f, 0.28f, -0.05f), new Vector3(0.64f, -0.02f, 0.34f), new Vector3(-0.58f, 0.08f, 0.42f),
+            new Vector3(0.18f, 0.52f, -0.48f), new Vector3(-0.34f, -0.42f, -0.34f), new Vector3(0.72f, -0.38f, -0.22f),
+            new Vector3(-0.78f, -0.20f, -0.08f), new Vector3(-0.08f, -0.56f, 0.52f), new Vector3(0.36f, 0.12f, 0.68f),
         };
-        float[] sizes = { 2.05f, 1.55f, 1.50f, 1.42f, 1.32f };
+        float[] sizes = { 1.55f, 1.32f, 1.38f, 1.18f, 1.22f, 1.05f, 1.12f, 1.08f, 1.00f };
         for (int i = 0; i < offsets.Length; i++)
         {
             Vector3 p = new Vector3(x + offsets[i].x * var, cy + offsets[i].y * var, z + offsets[i].z * var);
             float dm = sizes[i] * var;
-            b.Sphere(Mat("M0Art_Foliage"), p, new Vector3(dm, dm * 0.82f, dm * 1.05f));
+            Material leaf = (i == 0 || i == 3 || i == 6) ? Mat("M0Art_FoliageLight") : Mat("M0Art_Foliage");
+            b.Sphere(leaf, p, new Vector3(dm * 1.06f, dm * 0.78f, dm * 1.02f));
+            // 第二层小絮团增加轮廓起伏
+            if (i < 4)
+                b.Sphere(Mat("M0Art_Foliage"), p + new Vector3(0.16f * (i % 2 == 0 ? 1f : -1f), dm * 0.30f, -0.12f),
+                    new Vector3(dm * 0.56f, dm * 0.48f, dm * 0.58f));
         }
     }
 

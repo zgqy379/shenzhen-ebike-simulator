@@ -12,7 +12,7 @@
     "深圳电鸡模拟器-需求文档.md 10.4 语音与方言（语音层口径）",
     "深圳电鸡模拟器-需求文档.md 10.5 混音与移动端限制（采样率 / 整体 −16 LUFS / 通道分档 / 语音独立通道）",
     "音频/M1五层/manifest.json（36 条素材的层、用途、实测响度、峰值、循环与许可）",
-    "音频/M1五层/manifest.json 混音参考（分层目标响度、unity 总线 −15.1 LUFS、主总线配平 −0.9 dB、配平后 −16.0 LUFS）",
+    "音频/M1五层/manifest.json 混音参考（分层目标响度、unity 总线 −14.8 LUFS、主总线配平 −1.2 dB、配平后 −16.0 LUFS）",
     "game/Assets/Config/Events/*.json（12 个事件的 audio.primaryId 与 feedback.sfx）",
     "规划/M1-内容型垂直切片-设计方案.md §4.3 音频（引擎原生音频系统，不引 Wwise / FMOD）",
     "决策记录.md 2026-12-13（电机声啸叫主频 30.5047 Hz 每 km/h）",
@@ -37,9 +37,9 @@
     "master": {
       "group": "Master",
       "volumeParam": "master.volumeDb",
-      "defaultDb": -0.9,
+      "defaultDb": -1.2,
       "origin": "measured",
-      "evidence": "音频/M1五层/manifest.json 混音参考：主总线配平增益 −0.9 dB，四层 unity 相加实测 −15.1 LUFS，配平后实测 −16.0 LUFS。",
+      "evidence": "音频/M1五层/manifest.json 混音参考：主总线配平增益 -1.2 dB，四层 unity 相加实测 -14.8 LUFS，配平后实测 -16.0 LUFS。",
       "effects": [
         {
           "type": "BrickwallLimiter",
@@ -48,7 +48,7 @@
           "attackMs": 0.1,
           "releaseMs": 60.0,
           "origin": "suggested",
-          "note": "天花板 −0.5 dBFS 取自 manifest 的事件层峰值上限；unity 混音的实测峰值是 −2.98 dBFS，所以限幅器正常不动作，只是安全网。attack / release 待实测。"
+          "note": "天花板 −0.5 dBFS 取自 manifest 的事件层峰值上限；unity 混音的实测峰值是 −3.64 dBFS，所以限幅器正常不动作，只是安全网。attack / release 待实测。"
         }
       ],
       "requirements": [
@@ -292,9 +292,9 @@
   "volumeParams": [
     {
       "key": "master.volumeDb",
-      "defaultDb": -0.9,
+      "defaultDb": -1.2,
       "origin": "measured",
-      "evidence": "manifest 混音参考：主总线配平增益 −0.9 dB，配平后实测 −16.0 LUFS",
+      "evidence": "manifest 混音参考：主总线配平增益 -1.2 dB，配平后实测 -16.0 LUFS",
       "note": "需求 10.5 的整体 −16 LUFS 由这一档实现。"
     },
     {
@@ -959,13 +959,13 @@
         "bitDepth": 16,
         "channels": 1,
         "loudnessI": -20.0,
-        "loudnessMMax": -19.398,
-        "peakDbfs": -9.83,
-        "rmsDbfs": -19.77,
+        "loudnessMMax": -19.195,
+        "peakDbfs": -9.01,
+        "rmsDbfs": -19.37,
         "lraLu": 0.0,
         "judgementBasis": "整体响度 I",
         "targetLufs": -20.0,
-        "normalizationGainDb": -4.0,
+        "normalizationGainDb": -1.5,
         "peakCeilingDbfs": -1.0,
         "source": "音频/M1五层/manifest.json#文件[id=veh_accel_1p6s]",
         "rawMeasurement": "音频/M1五层/测量/ebur128_veh_accel_1p6s.txt"
@@ -1035,13 +1035,13 @@
         "bitDepth": 16,
         "channels": 1,
         "loudnessI": -20.0,
-        "loudnessMMax": -15.503,
-        "peakDbfs": -2.71,
-        "rmsDbfs": -21.44,
+        "loudnessMMax": -15.218,
+        "peakDbfs": -2.27,
+        "rmsDbfs": -20.13,
         "lraLu": 0.0,
         "judgementBasis": "整体响度 I",
         "targetLufs": -20.0,
-        "normalizationGainDb": 10.8,
+        "normalizationGainDb": 13.3,
         "peakCeilingDbfs": -1.0,
         "source": "音频/M1五层/manifest.json#文件[id=veh_brake_1p5s]",
         "rawMeasurement": "音频/M1五层/测量/ebur128_veh_brake_1p5s.txt"
@@ -2509,14 +2509,14 @@
         "sampleRateHz": 44100,
         "bitDepth": 16,
         "channels": 1,
-        "loudnessI": -16.7,
+        "loudnessI": -16.9,
         "loudnessMMax": -16.001,
-        "peakDbfs": -6.91,
-        "rmsDbfs": -16.4,
+        "peakDbfs": -6.51,
+        "rmsDbfs": -16.29,
         "lraLu": 0.0,
         "judgementBasis": "瞬时最大值 M",
         "targetLufs": -16.0,
-        "normalizationGainDb": -6.9,
+        "normalizationGainDb": -6.5,
         "peakCeilingDbfs": -0.5,
         "source": "音频/M1五层/manifest.json#文件[id=ev_t02_group_start_2p6s]",
         "rawMeasurement": "音频/M1五层/测量/ebur128_ev_t02_group_start_2p6s.txt"
@@ -3246,10 +3246,10 @@
     "sourceManifest": "音频/M1五层/manifest.json",
     "sourceManifestFileCount": 36,
     "mixReference": {
-      "unityBusLufs": -15.1,
-      "masterTrimDb": -0.9,
+      "unityBusLufs": -14.8,
+      "masterTrimDb": -1.2,
       "finalLufs": -16.0,
-      "finalPeakDbfs": -2.98
+      "finalPeakDbfs": -3.64
     }
   }
 }

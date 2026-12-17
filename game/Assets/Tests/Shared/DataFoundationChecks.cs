@@ -381,8 +381,8 @@ namespace SZDQ.Tests.Shared
             RouteObject stopB = plan.Find("StopLine_B");
             if (stopA != null && stopB != null)
             {
-                r.ExpectEq("Route/几何 停止线 A 位置", stopA.Z, 6.35);
-                r.ExpectEq("Route/几何 停止线 B 位置", stopB.Z, 193.65);
+                r.ExpectEq("Route/几何 停止线 A 位置", stopA.Z, 93.65);
+                r.ExpectEq("Route/几何 停止线 B 位置", stopB.Z, 106.35);
                 r.ExpectEq("Route/几何 停止线跨度", stopA.SX, 7.0);
                 r.ExpectEq("Route/几何 停止线厚度", stopA.SZ, 0.45);
             }

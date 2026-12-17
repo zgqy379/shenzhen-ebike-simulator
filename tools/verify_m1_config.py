@@ -357,7 +357,9 @@ def main():
 
     # ---------- C10 ----------
     bad10 = []
-    guid_re = re.compile(r'^guid:\s*([0-9a-fA-F]{32})\s*$', re.M)
+    # 团结引擎 2022.3 新格式会把 guid 写成 56 位 Base64（55 字符 + '='，GUID 加密）；同时兼容旧版 32 位十六进制。
+    # 两种格式都要求全仓唯一；仅旧版十六进制要求全小写。
+    guid_re = re.compile(r'^guid:\s*([0-9a-fA-F]{32}|[A-Za-z0-9+/]{55}=)\s*$', re.M)
     all_guids = {}
     scanned = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -373,11 +375,11 @@ def main():
                 continue
             m = guid_re.search(txt)
             if not m:
-                bad10.append('%s 没有合法的 32 位 guid' % os.path.relpath(p, ROOT))
+                bad10.append('%s 没有合法的 guid（32 位十六进制或团结 56 位 Base64）' % os.path.relpath(p, ROOT))
                 continue
             g = m.group(1)
-            if g != g.lower():
-                bad10.append('%s 的 guid 不是小写十六进制' % os.path.relpath(p, ROOT))
+            if len(g) == 32 and g != g.lower():
+                bad10.append('%s 的旧版 guid 不是小写十六进制' % os.path.relpath(p, ROOT))
             all_guids.setdefault(g, []).append(os.path.relpath(p, ROOT))
     for g, paths in sorted(all_guids.items()):
         if len(paths) > 1:
@@ -398,7 +400,7 @@ def main():
         for b in bad10:
             fail('C10', b)
     else:
-        ok('C10', '扫描 %d 个 .meta：guid 全为 32 位小写十六进制且仓库内唯一；新建目录每个文件与文件夹都有 .meta'
+        ok('C10', '扫描 %d 个 .meta：guid 合法（32 位十六进制或团结 56 位 Base64）且仓库内唯一；新建目录每个文件与文件夹都有 .meta'
            % scanned)
 
     # ---------- C11 ----------
