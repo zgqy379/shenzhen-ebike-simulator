@@ -15,8 +15,15 @@ node web/checks/static-server.cjs
 ## 操作
 
 - 键盘：`W/↑` 油门，`S/↓/空格` 刹车，`A/D` 或 `←/→` 转向，`F` 鸣笛，`E` 店铺互动，`C` 电影镜头，`Q` 回头，`V` 视角（追尾/第一人称/远景），`Tab` 拍照模式（`Enter` 拍摄），`1/2/3` 选择事件选项，`Esc/P` 暂停，`M` 静音
-- 触屏：左下虚拟摇杆转向，右下油门 / 刹车 / 鸣笛踏板；店铺提示胶囊可直接点
+- 触屏：左下虚拟摇杆转向，右下油门 / 刹车 / 鸣笛踏板；店铺提示（`E` 键帽按钮）可直接点
 - 手柄：左摇杆转向，RT 油门，LT 刹车，X 鸣笛，Y 视角，A 互动，B 电影镜头
+
+## 界面视觉（收工 · 路牌与仪表）
+
+- 2026-12-17 重设计：暖黑 `#0c0b0a/#15130f` 底 + 纸白 `#f2ece0` + 单一琥珀 `#f6b51d`（危险红 / 绿 / 蓝灰仅作语义色）；去掉深蓝玻璃卡、青紫渐变、胶囊 chip、发光阴影与 26px 大圆角。
+- 字体：大标题用 `UI设计/字体/SmileySans-Oblique.ttf`（得意黑），数字/英文小标签用 `UI设计/字体/Barlow-SemiBold.ttf`；两枚字体已加入预缓存，不依赖外网。
+- 开始 / 暂停 / 结算为左侧海报/收据式排版，场景只做左深右浅压暗；HUD 去卡片化（渐变暗角 + 左侧琥珀竖线路线条 + 细线电量/心态条 + 大号速度数字）；事件卡为矩形深底 + 左 4px 类别色条 + 数字键帽选项行；触屏摇杆/踏板保留原热区，改用纸白/琥珀/红配色；`body.touch` 下开始界面隐藏键位表并压缩排版，横屏一屏可见主按钮。
+- 全部 DOM ID、`body.touch`/`body.photo-mode` 类、`#weather-choice .chip.active` 约定与 `window.__play` API 保持不变。
 
 ## 已实现（五段章节版）
 
@@ -32,7 +39,7 @@ node web/checks/static-server.cjs
 | 店铺互动 | 7 家沿街店铺（糖水铺/柠檬茶/牛肉丸/猪脚饭/肠粉/便利店/烧烤）：减速 ≤8.5 km/h 靠近提示，按 E 消费加心态/耗时，每店一次 |
 | 拍照模式 | `Tab` 暂停 + 隐藏 HUD + 取景框；拖动旋转、滚轮缩放、`Enter` 导出 JPEG 下载 |
 | 存档 | 跨局 localStorage 见闻录 + 最佳记录；`SZDQ1-…` 校验存档码导出/导入（开始界面可粘贴恢复） |
-| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **83 项**全量预缓存，含 Draco 解码器与压缩 GLB；缓存名 `szdq-web-play-v4`）；当前离线刷新可完整加载 |
+| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（`precache-manifest.json` **85 项**全量预缓存，含 Draco 解码器、压缩 GLB 与两枚 UI 字体；缓存名 `szdq-web-play-v5`）；当前离线刷新可完整加载 |
 | 图生3D | `scooter_sf3d_8k.glb` 已接入 S1/S2/S4 停放车（Draco 压缩 345 KB，`DRACOLoader` 本地解码）；`delivery_box_sf3d_8k.glb` Draco 226 KB；其余 4 件（骑手/摊车/行道树/三轮）受 SF3D 匿名 ZeroGPU 日配额限制，暂用程序化兜底并已在 `SF3D_AVAILABLE` 门控避免 404 |
 | 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo` 等 |
 

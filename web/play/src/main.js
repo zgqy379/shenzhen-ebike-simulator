@@ -147,7 +147,7 @@ async function main() {
   hud.fire('config', cfg);
 
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  hud.setLoaderText('搭建 852m S3 长街（270+ 间底商 / 路灯 / 软装）…');
+  hud.setLoaderText('搭建五段街景（S1 园区 → S5 白石洲深巷）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
   // 五段路线场景件（S1 园区 / S2 辅道 / S3 三分离 / S4 步行街 / S5 城中村深巷）+ 图生3D 资产摆放
   let sections = null;

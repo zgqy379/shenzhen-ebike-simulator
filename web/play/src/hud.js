@@ -93,11 +93,11 @@ export function createHud(cfg) {
       if (!el.shopPrompt) return;
       if (!spot) { el.shopPrompt.classList.add('hidden'); return; }
       el.shopPrompt.classList.remove('hidden');
-      el.shopPrompt.innerHTML = `<b>E 购买</b>${spot.name} · ${spot.item} ¥${spot.cost}（心态 +${spot.status}）`;
+      el.shopPrompt.innerHTML = `<kbd>E</kbd><span>购买 ${spot.name} · ${spot.item} ¥${spot.cost}（心态 +${spot.status}）</span>`;
     },
     setPhotoUI(on, count = 0) {
       if (el.photoUI) el.photoUI.classList.toggle('hidden', !on);
-      if (el.photoCount) el.photoCount.textContent = on ? `PHOTO MODE · ${count} 张` : 'PHOTO MODE';
+      if (el.photoCount) el.photoCount.textContent = on ? `拍照模式 · ${count} 张` : '拍照模式';
     },
     setMusicUI(on) { if (el.btnMusic) el.btnMusic.textContent = on ? '配乐：开' : '配乐：关'; },
     setWeatherUI(key) {
@@ -106,7 +106,7 @@ export function createHud(cfg) {
       document.querySelectorAll('#weather-choice [data-weather], #pause-weather [data-weather]').forEach(b => b.classList.toggle('active', b.dataset.weather === key));
     },
     setMuteUI(muted) {
-      if (el.btnMute) el.btnMute.textContent = muted ? '静' : '声';
+      if (el.btnMute) el.btnMute.textContent = muted ? '静音' : '声音';
       if (el.btnMute2) el.btnMute2.textContent = muted ? '声音：关' : '声音：开';
     },
     setQualityUI(aoOn) { if (el.btnQuality) el.btnQuality.textContent = aoOn ? '画质：高（GTAO 开）' : '画质：标准（GTAO 关）'; },
@@ -151,7 +151,7 @@ export function createHud(cfg) {
       if (el.banner.dataset.eventId !== active.id) {
         el.banner.dataset.eventId = active.id;
         el.evChoices.innerHTML = active.choices.map((c, i) =>
-          `<button class="ev-choice" data-choice="${i}"><kbd>${i + 1}</kbd>${c.label}<small>${c.consequence || ''}</small></button>`).join('');
+          `<button class="ev-choice" data-choice="${i}"><kbd>${i + 1}</kbd><span class="ev-body"><span class="ev-label">${c.label}</span><small>${c.consequence || ''}</small></span></button>`).join('');
         el.evChoices.querySelectorAll('[data-choice]').forEach(b => b.addEventListener('click', () => fire('choose', Number(b.dataset.choice))));
       }
     },
