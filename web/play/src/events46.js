@@ -1,4 +1,4 @@
-// Web 成品线扩展事件库：把需求第 7 章的 46 个事件补齐（M1 配置源只提供 12 个）。
+// Web 成品线扩展事件库：把需求第 7 章的 46 个事件补齐（M1 配置源只提供 12 个），并追加 12 个季节/天气/时段事件，共 58 个。
 // 结构与 game/Assets/Config/Events/*.json 对齐：id/name/category/categoryLabel/trigger/feedback/choices/durationSeconds。
 const CAT = { traffic: '交通类', rule: '规则类', weather: '天气类', people: '人物类', accident: '意外类', scenery: '风景类' };
 const mk = (id, name, category, trigger, desc, choices) => ({
@@ -12,7 +12,7 @@ const mk = (id, name, category, trigger, desc, choices) => ({
   webExtended: true
 });
 
-// 34 个新增事件（12 个 M1 事件来自 game/Assets/Config/Events）
+// 46 个新增事件（12 个 M1 事件来自 game/Assets/Config/Events，共 58 个）
 export const EXTRA_EVENTS = {
   T05: mk('T05', '公交车进站，乘客下车横穿', 'traffic', 'S2 公交站', '公交车进站挡住去路，下车乘客从车头前横穿。', [
     ['减速让行', '停在站台前等乘客过完，损失一点时间'],
@@ -113,7 +113,30 @@ export const EXTRA_EVENTS = {
   F03: mk('F03', '海湾与跨海大桥', 'scenery', 'S3 特定位置', '楼宇缝隙尽头，海湾和跨海大桥亮起一串灯。', null),
   F04: mk('F04', '城中村“一线天”与晾衣杆', 'scenery', 'S5 / S6', '握手楼之间只露出一线天，竹竿上晾着的衣服在风里晃。', null),
   F05: mk('F05', '深夜肠粉摊的热气', 'scenery', 'S5/S6 深夜局', '肠粉摊蒸笼掀开，一团白汽腾腾升起。', null),
-  F06: mk('F06', '雨后彩虹', 'scenery', '暴雨后', '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', null)
+  F06: mk('F06', '雨后彩虹', 'scenery', '暴雨后', '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', null),
+
+  // ===== 四季 / 全天候追加 12 事件（春木棉、夏雷雨与凤凰木、秋晴空与簕杜鹃、冬湿冷与打边炉；雨天白线、回南天刹车、雨天卖伞、糖炒栗子） =====
+  W07: mk('W07', '午后雷阵雨', 'weather', '夏季晴/多云白天', '刚才还晒得发烫，转眼乌云压过来，豆大的雨点砸在车把上。', null),
+  W08: mk('W08', '台风白色预警', 'weather', '夏秋台风季', '手机弹出台风白色预警，沿街商铺开始收棚，风一阵紧过一阵。', null),
+  W09: mk('W09', '冬日湿冷海风', 'weather', '冬季', '冬天不下雪，海风裹着湿气往领口里钻，手指有点僵。', null),
+  A07: mk('A07', '雨天白线打滑', 'accident', '雨天 / 积水路面', '斑马线白漆一沾水像抹了油，后轮轻轻摆了一下。', [
+    ['稳住车把，轻点后刹', '车身晃了一下稳住，慢慢压过白线'],
+    ['一把捏死后刹', '后轮横着甩出去，连人带车摔在白线旁']
+  ]),
+  A08: mk('A08', '回南天刹车发软', 'accident', '春季回南天', '潮气钻进刹车线管，第一下捏闸有点软。', null),
+  P11: mk('P11', '雨天卖伞阿婆', 'people', '雨天 S2 / S4 / S5', '地铁口阿婆举着一排透明塑料伞，冲你喊：“靓仔，十蚊一把。”', [
+    ['买一把（10 元）', '伞柄还带着阿婆手心的温度'],
+    ['摆摆手', '雨点顺着帽檐往下滴，你继续往前骑']
+  ]),
+  P12: mk('P12', '秋夜糖炒栗子', 'people', '秋冬傍晚 / 夜间 S3–S5', '路口糖炒栗子的锅冒着焦糖香，纸袋在灯下泛着油光。', [
+    ['来一袋（8 元）', '热乎乎的栗子，把秋夜的风都压下去了'],
+    ['闻闻味儿就走', '闻了两口香气，继续往回赶']
+  ]),
+  F07: mk('F07', '木棉花开', 'scenery', '春季晴天', '木棉不知什么时候开了，一树橙红砸在灰白的楼群之间。', null),
+  F08: mk('F08', '凤凰花开', 'scenery', '夏季晴天', '凤凰木烧了一树红，蝉声把午后的路拉得很长。', null),
+  F09: mk('F09', '秋日晴空', 'scenery', '秋季晴天', '秋天的深圳难得通透，远处的梧桐山轮廓清清楚楚。', null),
+  F10: mk('F10', '簕杜鹃爬满阳台', 'scenery', '春秋 S4 / S5', '城中村的阳台被簕杜鹃压弯了腰，紫红一片从防盗网里溢出来。', null),
+  F11: mk('F11', '冬夜打边炉', 'scenery', '冬季夜晚 S5', '巷口打边炉的蒸汽糊了半条街，玻璃窗上全是水汽。', null)
 };
 
 // 新事件的选择后果（顺序与 EXTRA_EVENTS[id].choices 一致）
@@ -226,17 +249,38 @@ export const EXTRA_OUTCOMES = {
   F03: [{ status: 5, wallet: 0, time: 0, text: '楼宇缝隙尽头，海湾和跨海大桥亮起一串灯。', kind: 'good', visual: 'golden', chronicle: '海湾与跨海大桥' }],
   F04: [{ status: 3, wallet: 0, time: 0, text: '握手楼之间只露出一线天，晾衣杆上的衣服在风里晃。', kind: 'good', chronicle: '一线天与晾衣杆' }],
   F05: [{ status: 8, wallet: 0, time: 0, text: '蒸笼掀开，一团白汽升起来，是深夜巷口最暖的一盏灯。', kind: 'good', chronicle: '深夜肠粉摊' }],
-  F06: [{ status: 5, wallet: 0, time: 0, text: '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', kind: 'good', visual: 'golden', chronicle: '雨后彩虹' }]
+  F06: [{ status: 5, wallet: 0, time: 0, text: '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', kind: 'good', visual: 'golden', chronicle: '雨后彩虹' }],
+  A07: [
+    { status: 1, wallet: 0, time: 4, text: '你稳住车把，轻点后刹，后轮在斑马线前轻轻摆了一下停住。', kind: 'good' },
+    { status: -15, wallet: 0, time: 12, text: '后刹一把捏死，后轮横着甩出去，你连人带车摔在白线旁。', kind: 'bad', visual: 'crash' }
+  ],
+  P11: [
+    { status: 6, wallet: -10, spend: true, time: 3, text: '你买了一把透明塑料伞。阿婆连声道谢，伞柄还带着她手心的温度。', kind: 'good', chronicle: '雨天买伞' },
+    { status: 0, wallet: 0, time: 0, text: '你摆摆手，雨点顺着帽檐往下滴。', kind: 'info' }
+  ],
+  P12: [
+    { status: 10, wallet: -8, spend: true, time: 3, text: '纸袋里的糖炒栗子烫手，剥开一颗，甜味把秋夜的风都压下去了。', kind: 'good', chronicle: '糖炒栗子' },
+    { status: 0, wallet: 0, time: 0, text: '你闻了闻锅里的焦糖香，继续往回赶。', kind: 'info' }
+  ]
 };
 
 // 无选择事件：自动生效的结果
 export const EXTRA_AUTO = {
   R03: { status: -5, wallet: -300, time: 6, text: '“您已闯红灯，罚款 300 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' },
   R07: { status: -2, wallet: 0, time: 6, text: '“头盔戴好，反光镜也调一调。” 检查通过，口头提醒。', kind: 'warn' },
-  W03: { status: -3, wallet: 0, time: 6, text: '一阵横风扫过来，你压低身体把稳车把。', kind: 'warn' },
-  W04: { status: -2, wallet: 0, time: 4, text: '镜片起了雾，墙面和地面都湿漉漉的。', kind: 'warn' },
-  W05: { status: -4, wallet: 0, time: 4, text: '电池温度过高，控制器自动降了功率。', kind: 'warn', battery: -3 },
-  W06: { status: -3, wallet: 0, time: 5, text: '一道闪电过后，整条街的灯暗了一瞬。', kind: 'warn', visual: 'rain' },
+  W03: { status: -3, wallet: 0, time: 6, text: '一阵横风扫过来，你压低身体把稳车把。', kind: 'warn', climate: { condition: 'typhoon' } },
+  W04: { status: -2, wallet: 0, time: 4, text: '镜面起了雾，墙面和地面都湿漉漉的。', kind: 'warn', climate: { condition: 'humid' } },
+  W05: { status: -4, wallet: 0, time: 4, text: '太阳晒得电池发烫，控制器自动降了功率。', kind: 'warn', battery: -3, climate: { time: 'day', condition: 'clear' } },
+  W06: { status: -3, wallet: 0, time: 5, text: '一道闪电劈开天幕，整条街的灯暗了一瞬，雷声才追上来。', kind: 'warn', visual: 'rain', climate: { condition: 'thunder' } },
+  W07: { status: -2, wallet: 0, time: 0, text: '午后雷阵雨说来就来，豆大的雨点砸在车把上，路面转眼积起水光。', kind: 'warn', visual: 'rain', climate: { condition: 'thunder' } },
+  W08: { status: -1, wallet: 0, time: 4, text: '台风白色预警弹出，沿街商铺开始收棚，横风一阵紧过一阵。', kind: 'warn', climate: { condition: 'typhoon' } },
+  W09: { status: -1, wallet: 0, time: 2, text: '冬天不下雪，海风裹着湿气往领口里钻，手指有点僵。', kind: 'warn', climate: { condition: 'cloudy' } },
+  A08: { status: -2, wallet: 0, time: 3, text: '回南天的潮气钻进刹车线管，第一下捏闸有点软，你赶紧放慢车速。', kind: 'warn' },
+  F07: { status: 4, wallet: 0, time: 0, text: '木棉不知什么时候开了，一树橙红砸在灰白的楼群之间。', kind: 'good', visual: 'petals', chronicle: '木棉花开' },
+  F08: { status: 4, wallet: 0, time: 0, text: '凤凰木烧了一树红，蝉声把午后的路拉得很长。', kind: 'good', visual: 'petals', chronicle: '凤凰花开' },
+  F09: { status: 5, wallet: 0, time: 0, text: '秋天的深圳难得通透，远处的梧桐山轮廓清清楚楚。', kind: 'good', visual: 'golden', chronicle: '秋日晴空' },
+  F10: { status: 3, wallet: 0, time: 0, text: '城中村的阳台被簕杜鹃压弯了腰，紫红一片从防盗网里溢出来。', kind: 'good', chronicle: '簕杜鹃爬满阳台' },
+  F11: { status: 6, wallet: 0, time: 0, text: '巷口打边炉的蒸汽糊了半条街，玻璃窗上全是水汽。', kind: 'good', chronicle: '冬夜打边炉' },
   A01: { status: -6, wallet: -8, spend: true, time: 20, text: '后轮彻底瘪了。你推着车找到修车铺，花了 8 块钱。', kind: 'bad', visual: 'crash', chronicle: '推车找修车铺' },
   A02: { status: -5, wallet: 0, time: 15, text: '电量归零，你只能推着车走完剩下的路。', kind: 'bad' },
   A03: { status: -3, wallet: 0, time: 5, text: '手机黑屏了，接下来的路只能靠路牌和记忆。', kind: 'warn' },
@@ -245,20 +289,60 @@ export const EXTRA_AUTO = {
   F03: { status: 5, wallet: 0, time: 0, text: '楼宇缝隙尽头，海湾和跨海大桥亮起一串灯。', kind: 'good', visual: 'golden', chronicle: '海湾与跨海大桥' },
   F04: { status: 3, wallet: 0, time: 0, text: '握手楼之间只露出一线天，晾衣杆上的衣服在风里晃。', kind: 'good', chronicle: '一线天与晾衣杆' },
   F05: { status: 8, wallet: 0, time: 0, text: '蒸笼掀开，一团白汽升起来，是深夜巷口最暖的一盏灯。', kind: 'good', chronicle: '深夜肠粉摊' },
-  F06: { status: 5, wallet: 0, time: 0, text: '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', kind: 'good', visual: 'golden', chronicle: '雨后彩虹' }
+  F06: { status: 5, wallet: 0, time: 0, text: '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', kind: 'good', visual: 'golden', chronicle: '雨后彩虹', climate: { condition: 'clear' } }
 };
 
 export const EXTRA_DEFAULT_CHOICE = {
   T05: 0, T06: 0, T07: 0, T08: 0, T09: 1, T10: 0,
-  R04: 1, R08: 1, W02: 1,
+  R04: 1, R08: 1, W02: 1, A07: 0, P11: 1, P12: 1,
   P01: 1, P02: 1, P03: 1, P04: 1, P05: 2, P06: 0, P07: 1, P08: 0, P09: 0, P10: 0
 };
 
-// 各段事件池（需求 7.2–7.7 触发场景映射到 Web 五段路线）
+// 事件 × 季节/时段/天气适配（只约束自动轮换；调试 triggerEvent 仍可强制触发任意事件）
+export const EVENT_CONTEXT = {
+  W01: { conditions: ['storm', 'thunder', 'light-rain', 'typhoon'] },
+  W02: { conditions: ['storm', 'thunder', 'light-rain', 'humid', 'typhoon'] },
+  W03: { seasons: ['summer', 'autumn'] },
+  W04: { seasons: ['spring'] },
+  W05: { seasons: ['summer'], times: ['day', 'golden'], conditions: ['clear', 'cloudy'] },
+  W06: { seasons: ['summer', 'spring', 'autumn'], conditions: ['storm', 'thunder', 'typhoon', 'cloudy'] },
+  W07: { seasons: ['summer'], times: ['day', 'golden', 'blue'], conditions: ['clear', 'cloudy'] },
+  W08: { seasons: ['summer', 'autumn'], conditions: ['clear', 'cloudy', 'typhoon', 'humid'] },
+  W09: { seasons: ['winter'], conditions: ['clear', 'cloudy', 'light-rain', 'humid'] },
+  F01: { times: ['golden', 'blue'], conditions: ['clear', 'cloudy', 'light-rain'] },
+  F02: { times: ['blue', 'night'] },
+  F03: { times: ['blue', 'night'] },
+  F05: { times: ['night', 'late'] },
+  F06: { conditions: ['light-rain', 'cloudy', 'humid', 'storm', 'thunder'] },
+  F07: { seasons: ['spring'], times: ['day', 'golden'], conditions: ['clear', 'cloudy'] },
+  F08: { seasons: ['summer'], times: ['day', 'golden'], conditions: ['clear', 'cloudy'] },
+  F09: { seasons: ['autumn'], times: ['day', 'golden'], conditions: ['clear', 'cloudy'] },
+  F10: { seasons: ['autumn', 'spring'], times: ['day', 'golden', 'blue'] },
+  F11: { seasons: ['winter'], times: ['blue', 'night', 'late'] },
+  A07: { conditions: ['light-rain', 'storm', 'thunder', 'typhoon', 'humid'] },
+  A08: { seasons: ['spring'], conditions: ['humid', 'light-rain', 'cloudy'] },
+  P04: { times: ['golden', 'blue', 'night', 'late'] },
+  P07: { times: ['golden', 'blue', 'night'] },
+  P08: { times: ['night', 'late'] },
+  P11: { conditions: ['light-rain', 'storm', 'thunder', 'typhoon'] },
+  P12: { seasons: ['autumn', 'winter'], times: ['blue', 'night', 'late'] },
+  T09: { times: ['night', 'late'] }
+};
+
+export function eventMatchesClimate(id, ctx) {
+  const rule = EVENT_CONTEXT[id];
+  if (!rule || !ctx) return true;
+  if (rule.seasons && !rule.seasons.includes(ctx.season)) return false;
+  if (rule.times && !rule.times.includes(ctx.time)) return false;
+  if (rule.conditions && !rule.conditions.includes(ctx.condition)) return false;
+  return true;
+}
+
+// 各段事件池（需求 7.2–7.7 触发场景映射到 Web 五段路线；含四季/天气/时段事件）
 export const SECTION_EVENT_POOLS = {
-  S1: ['F01', 'P02', 'R07', 'T01', 'F02'],
-  S2: ['T05', 'T06', 'T07', 'T09', 'T10', 'R02', 'R08', 'P02', 'P06', 'T01', 'T03', 'T04'],
-  S3: ['R01', 'T03', 'T02', 'W01', 'T04', 'A05', 'F01', 'F02', 'T01', 'R06', 'R02', 'R05', 'R03', 'R07', 'W03', 'W04', 'W05', 'W06', 'P06', 'F03', 'F06', 'T10', 'P01'],
-  S4: ['R04', 'T10', 'T06', 'P07', 'P06', 'A06', 'T04', 'F06', 'T05', 'W01'],
-  S5: ['T08', 'T09', 'P04', 'P05', 'P09', 'P10', 'P03', 'F04', 'F05', 'W02', 'A01', 'A02', 'A03', 'R07', 'R06', 'T03', 'P08']
+  S1: ['F01', 'P02', 'R07', 'T01', 'F02', 'F07', 'F09'],
+  S2: ['T05', 'T06', 'T07', 'T09', 'T10', 'R02', 'R08', 'P02', 'P06', 'T01', 'T03', 'T04', 'W07', 'W08', 'P11', 'A07', 'F10'],
+  S3: ['R01', 'T03', 'T02', 'W01', 'T04', 'A05', 'F01', 'F02', 'T01', 'R06', 'R02', 'R05', 'R03', 'R07', 'W03', 'W04', 'W05', 'W06', 'P06', 'F03', 'F06', 'T10', 'P01', 'W07', 'W08', 'W09', 'F07', 'F08', 'F09', 'F10', 'A07', 'A08', 'P12'],
+  S4: ['R04', 'T10', 'T06', 'P07', 'P06', 'A06', 'T04', 'F06', 'T05', 'W01', 'P11', 'P12', 'F10', 'W07', 'W09', 'A08'],
+  S5: ['T08', 'T09', 'P04', 'P05', 'P09', 'P10', 'P03', 'F04', 'F05', 'W02', 'A01', 'A02', 'A03', 'R07', 'R06', 'T03', 'P08', 'W07', 'W08', 'W09', 'F10', 'F11', 'A07', 'A08', 'P11', 'P12']
 };

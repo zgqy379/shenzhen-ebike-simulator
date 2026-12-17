@@ -75,7 +75,7 @@ async function main() {
 
     const cfgInfo = await page.evaluate(() => window.__play.getConfig());
     rec.metrics.config = { sources: cfgInfo.sources.length, errors: cfgInfo.errors, events: cfgInfo.events.length, values: cfgInfo.values };
-    check('config: 读取 game/Assets/Config 成功（12 M1 + 34 扩展 = 46 事件）', cfgInfo.sources.length >= 4 && cfgInfo.events.length === 46, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
+    check('config: 读取 game/Assets/Config 成功（12 M1 + 46 扩展 = 58 事件）', cfgInfo.sources.length >= 4 && cfgInfo.events.length === 58, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
     check('config: 参数与需求基准一致', cfgInfo.values.maxSpeedKmh === 25 && cfgInfo.values.accelTime0to20s === 4.5 && cfgInfo.values.brakeDistance20DryM === 3.2 && cfgInfo.values.minTurnRadiusM === 1.8 && cfgInfo.values.maxLeanDeg === 18 && cfgInfo.values.batteryStartPercent === 40, cfgInfo.values);
 
     const wi = await page.evaluate(() => window.__play.worldInfo());
@@ -83,7 +83,7 @@ async function main() {
     check('world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位', wi.route.length >= 800 && wi.street.length >= 850 && wi.buildings > 100 && wi.signs > 200 && wi.pedestrians >= 12 && wi.traffic >= 10 && wi.shops >= 6, rec.metrics.world);
 
     await sleep(700);
-    await shot(page, '01-开始界面.png', '开始界面：800m S3 长街、四时段天气选择、操作说明、存档码导入');
+    await shot(page, '01-开始界面.png', '开始界面：800m S3 长街、经典四场景选择、操作说明、存档码导入（经典雨夜入口）');
     check('ui: 加载后显示开始界面', (await page.evaluate(() => window.__play.getHud().startVisible)) === true);
 
     await page.click('#btn-start', { timeout: SLOW_TIMEOUT });
@@ -374,7 +374,7 @@ async function main() {
     const pausedHud = await page.evaluate(() => window.__play.getHud());
     check('pause: Esc 打开暂停面板', pausedHud.pauseVisible === true);
     check('pause: 暂停时事件倒计时冻结', ev2a && ev2 && Math.abs(ev2a.timer - ev2.timer) < 0.01 && ev2.timer <= ev1.timer + 0.001, { beforePause: ev1 && +ev1.timer.toFixed(2), pausedA: ev2a && +ev2a.timer.toFixed(2), pausedB: ev2 && +ev2.timer.toFixed(2) });
-    await shot(page, '05-暂停面板.png', '暂停面板：四时段天气切换、画质开关、声音/配乐开关、继续/重开');
+    await shot(page, '05-暂停面板.png', '暂停面板：四季/五时段/七种天气 + 经典四场景切换、画质开关、声音/配乐开关、继续/重开');
     await page.click('#btn-resume');
     await sleep(450);
     const ev3 = await page.evaluate(() => window.__play.getEvent());
@@ -517,6 +517,12 @@ async function main() {
     attach(mp, 'mobile');
     await mp.goto(`${base}?weather=night-rain&seed=777&touch=1&nosw=1${LITE ? '&ao=0&dpr=0.75&lite=1' : ''}`, { waitUntil: 'load', timeout: LITE ? 120000 : 60000 });
     await mp.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
+    const mStart = await mp.evaluate(() => {
+      const p = document.querySelector('#start-screen .panel');
+      const b = document.getElementById('btn-start').getBoundingClientRect();
+      return { startTop: Math.round(b.top), startBottom: Math.round(b.bottom), vh: innerHeight, scrollH: p.scrollHeight, clientH: p.clientHeight, rows: document.querySelectorAll('#start-screen .climate-row').length };
+    });
+    check('mobile: 844×390 开始界面四行气候选择与主按钮同屏，不出现内部滚动', mStart.rows === 4 && mStart.startBottom <= mStart.vh - 16 && mStart.startTop >= 0 && mStart.scrollH <= mStart.clientH + 1, mStart);
     await mp.tap('#btn-start', { timeout: SLOW_TIMEOUT });
     await sleep(LITE ? 1400 : 900);
     await mp.evaluate(() => { window.__play.setAutoEvents(false); window.__play.setCollisions(false); });
@@ -581,7 +587,7 @@ async function main() {
     check('pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载', false, String(e && e.message ? e.message : e));
   }
 
-  // ================= 46 事件库全量扫测 + 扩展结局「夜宵局」 =================
+  // ================= 58 事件库全量扫测 + 扩展结局「夜宵局」 =================
   try {
     const ectx = await browser.newContext({ viewport: VIEW_PWA });
     const ep = await ectx.newPage();
@@ -605,7 +611,7 @@ async function main() {
       return { total: ids.length, missing, auto: autoIds.length, choice: choiceIds.length, autoIds, badChoice, resolved: p.getState().eventsResolved };
     });
     rec.metrics.eventLibrary = sweep;
-    check('events: 46 事件库全部可触发（12 M1 + 34 扩展）', sweep.total === 46 && sweep.missing.length === 0 && sweep.auto + sweep.choice === 46 && !sweep.badChoice && sweep.resolved === sweep.choice, sweep);
+    check('events: 58 事件库全部可触发（12 M1 + 46 扩展，含四季/天气新事件）', sweep.total === 58 && sweep.missing.length === 0 && sweep.auto + sweep.choice === 58 && !sweep.badChoice && sweep.resolved === sweep.choice, sweep);
     await ep.evaluate(() => { window.__play.restart(); window.__play.setAutoEvents(false); window.__play.setCollisions(false); window.__play.setClock(18 * 3600 + 20 * 60); });
     await sleep(500);
     await ep.evaluate(() => { window.__play.triggerEvent('P02'); });
@@ -621,7 +627,242 @@ async function main() {
     await shot(ep, '20-结局-夜宵局.png', '扩展结局：答应同事夜宵局 → 结算「夜宵局」（P02 + 见闻录）');
     await ectx.close();
   } catch (e) {
-    check('events: 46 事件库与扩展结局', false, String(e && e.message ? e.message : e));
+    check('events: 58 事件库与扩展结局', false, String(e && e.message ? e.message : e));
+  }
+
+  // ================= 气候系统：默认日景 + 四季 × 五时段 × 七种天气 + 事件联动 =================
+  try {
+    const cctx = await browser.newContext({ viewport: VIEW });
+    const cp = await cctx.newPage();
+    cp.setDefaultTimeout(SLOW_TIMEOUT);
+    cp.setDefaultNavigationTimeout(LITE ? 120000 : 60000);
+    attach(cp, 'climate');
+    await cp.goto(`${base}?seed=20261218&nosw=1${Q_LITE}`, { waitUntil: 'load', timeout: LITE ? 120000 : 60000 });
+    await cp.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 120000 });
+    await sleep(800);
+
+    // 1) 无参数默认：夏 · 白天 · 晴
+    const def0 = await cp.evaluate(() => { const p = window.__play; return { w: p.getWeather(), c: p.getClimate(), hud: p.getHud() }; });
+    rec.metrics.climateDefault = { selection: def0.w.selection, label: def0.w.meta && def0.w.meta.label, current: def0.c.current, fx: def0.c.fx };
+    check('climate: 无参数默认进入「夏 · 白天 · 晴」日景（不再默认雨夜）',
+      def0.w.weather === 'climate' && def0.w.selection && def0.w.selection.season === 'summer' && def0.w.selection.time === 'day' && def0.w.selection.weather === 'clear' &&
+      def0.w.meta && def0.w.meta.label === '夏 · 白天 · 晴' && def0.c.current && def0.c.current.combo === true && def0.c.current.env === 'day-clear' &&
+      def0.c.current.exposure >= 1.4 && def0.c.current.sun >= 9 && def0.c.current.rain === 0 && def0.c.brakeMul === 1 && def0.c.fx.motes > 0 && def0.hud.startVisible === true,
+      { selection: def0.w.selection, label: def0.w.meta && def0.w.meta.label, current: def0.c.current, fx: def0.c.fx, clockStart: def0.hud.clock });
+    await shot(cp, '21-开始界面-默认夏白天晴.png', '无参数默认：夏 · 白天 · 晴（浅色渐变菜单让出右侧日景街道，含四季/五时段/七种天气选择）');
+
+    // 2) 开始菜单 chip：春 / 黄昏 / 小雨
+    await cp.evaluate(() => window.__play.resetSave());
+    await cp.click('#season-choice [data-season="spring"]');
+    await cp.click('#time-choice [data-time="golden"]');
+    await cp.click('#condition-choice [data-condition="light-rain"]');
+    await sleep(500);
+    const menuPick = await cp.evaluate(() => ({ w: window.__play.getWeather(), c: window.__play.getClimate(), hud: window.__play.getHud(), st: window.__play.getState(), kicker: document.getElementById('start-kicker').textContent }));
+    check('climate: 开始菜单点击 春/黄昏/小雨 → 选择与 HUD/开场标语同步且时钟跳到 17:20',
+      menuPick.w.selection && menuPick.w.selection.season === 'spring' && menuPick.w.selection.time === 'golden' && menuPick.w.selection.weather === 'light-rain' &&
+      menuPick.w.meta.label === '春 · 黄昏 · 小雨' && menuPick.c.current.rain >= 0.28 && menuPick.c.brakeMul === 1.2 &&
+      menuPick.st.clockSec === 17 * 3600 + 20 * 60 && menuPick.hud.weather === '春 · 黄昏 · 小雨' && menuPick.kicker.includes('春 · 黄昏 · 小雨') && menuPick.c.current.season === 'spring' && menuPick.c.current.timeKey === 'golden',
+      { selection: menuPick.w.selection, label: menuPick.w.meta && menuPick.w.meta.label, stateClockSec: menuPick.st.clockSec, kicker: menuPick.kicker, weatherHud: menuPick.hud.weather, brakeMul: menuPick.c.brakeMul });
+
+    // 回到夏·白天·晴并开始骑行
+    await cp.evaluate(() => window.__play.setClimate({ season: 'summer', time: 'day', condition: 'clear' }, true));
+    await cp.click('#btn-start', { timeout: SLOW_TIMEOUT });
+    await sleep(LITE ? 1400 : 900);
+    await cp.evaluate(() => { const p = window.__play; p.setAutoEvents(false); p.setCollisions(false); p.teleport(-300, -7.0); p.setHeading(0); });
+    await cp.keyboard.down('w');
+    await sleep(1700);
+    const dayHud = await cp.evaluate(() => ({ hud: window.__play.getHud(), st: window.__play.getState(), cs: window.__play.stats() }));
+    await shot(cp, '22-骑行-夏白天晴.png', '默认日景骑行：夏 · 白天 · 晴——蓝天、阳光投影、明亮沥青路面与沿街底商');
+    await cp.keyboard.up('w');
+    check('climate: 骑行 HUD 时钟/天气与 combo 状态一致（15:3x · 夏 · 白天 · 晴）',
+      /^15:3\d$/.test(dayHud.hud.clock) && dayHud.hud.weather === '夏 · 白天 · 晴' && dayHud.st.weather === 'climate' && dayHud.cs.weather === 'climate' && dayHud.cs.climate === '夏 · 白天 · 晴',
+      { clock: dayHud.hud.clock, weatherHud: dayHud.hud.weather, stWeather: dayHud.st.weather, statsWeather: dayHud.cs.weather, statsClimate: dayHud.cs.climate });
+
+    // 3) 暂停面板 chip：冬 / 蓝调 / 小雨
+    await cp.keyboard.press('Escape');
+    await sleep(300);
+    await cp.click('#pause-season [data-season="winter"]');
+    await cp.click('#pause-time [data-time="blue"]');
+    await cp.click('#pause-condition [data-condition="light-rain"]');
+    await sleep(500);
+    const pausePick = await cp.evaluate(() => ({ w: window.__play.getWeather(), c: window.__play.getClimate(), hud: window.__play.getHud() }));
+    await shot(cp, '30-暂停面板-气候切换.png', '暂停面板：四季/五时段/七种天气 + 经典四场景四行 chips（当前 冬 · 蓝调 · 小雨）');
+    await cp.click('#btn-resume');
+    await sleep(500);
+    const pauseAfter = await cp.evaluate(() => window.__play.getHud());
+    check('climate: 暂停面板切换 冬/蓝调/小雨 → 湿路反光、刹车 ×1.2、HUD 同步并恢复骑行',
+      pausePick.w.selection && pausePick.w.selection.season === 'winter' && pausePick.w.selection.time === 'blue' && pausePick.w.selection.weather === 'light-rain' &&
+      pausePick.w.meta.label === '冬 · 蓝调 · 小雨' && pausePick.c.current.rain >= 0.28 && pausePick.c.current.wetness >= 0.74 && pausePick.c.current.reflect >= 0.78 && pausePick.c.brakeMul === 1.2 &&
+      pausePick.c.foliage === 'winter' && pausePick.hud.pauseVisible === true && pauseAfter.pauseVisible === false && pauseAfter.weather === '冬 · 蓝调 · 小雨' && pauseAfter.clock === '18:05',
+      { selection: pausePick.w.selection, label: pausePick.w.meta && pausePick.w.meta.label, current: pausePick.c.current, brakeMul: pausePick.c.brakeMul, foliage: pausePick.c.foliage, hudAfter: pauseAfter.weather, clockAfter: pauseAfter.clock });
+    await cp.evaluate(() => { const p = window.__play; p.teleport(-430, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await cp.keyboard.down('w');
+    await sleep(1500);
+    await shot(cp, '25-冬-蓝调-小雨.png', '冬 · 蓝调 · 小雨：冷蓝海风天色、湿亮反光路面、路灯与车灯提前亮起');
+    await cp.keyboard.up('w');
+
+    // 4) 四季：树冠染色 + 季节粒子
+    const seasonRes = await cp.evaluate(() => {
+      const p = window.__play; const out = {};
+      for (const s of ['spring', 'summer', 'autumn', 'winter']) {
+        p.setClimate({ season: s, time: 'day', condition: 'clear' }, true);
+        p.renderNow(); // 让气候粒子/树冠染色在下一帧生效后再取样
+        const c = p.getClimate();
+        out[s] = { petals: c.fx.petals, leaves: c.fx.leaves, motes: c.fx.motes, debris: c.fx.debris, foliage: c.foliage, sun: c.current.sun, exposure: c.current.exposure, env: c.current.env, season: c.current.season };
+      }
+      return out;
+    });
+    rec.metrics.climateSeasons = seasonRes;
+    check('climate: 四季切换 → 树冠染色与季节粒子（春花瓣 72+浮尘 20 / 夏浮尘 32 / 秋落叶 54 / 冬无叶）',
+      seasonRes.spring.petals === 72 && seasonRes.spring.motes === 20 && seasonRes.spring.foliage === 'spring' && seasonRes.spring.season === 'spring' &&
+      seasonRes.summer.petals === 0 && seasonRes.summer.motes === 32 && seasonRes.summer.foliage === 'summer' &&
+      seasonRes.autumn.leaves === 54 && seasonRes.autumn.foliage === 'autumn' && seasonRes.autumn.season === 'autumn' &&
+      seasonRes.winter.foliage === 'winter' && seasonRes.winter.petals === 0 && seasonRes.winter.leaves === 0 && seasonRes.winter.sun < seasonRes.summer.sun, seasonRes);
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'spring', time: 'day', condition: 'clear' }, true); p.teleport(-430, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await cp.keyboard.down('w');
+    await sleep(1500);
+    await shot(cp, '23-春-白天-晴.png', '春 · 白天 · 晴：木棉花瓣飘落、嫩绿树冠与明亮日景');
+    await cp.keyboard.up('w');
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'autumn', time: 'day', condition: 'clear' }, true); p.teleport(-530, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await cp.keyboard.down('w');
+    await sleep(1500);
+    await shot(cp, '24-秋-白天-晴.png', '秋 · 白天 · 晴：金黄树冠与飘落秋叶、通透暖阳');
+    await cp.keyboard.up('w');
+
+    // 5) 五时段：太阳光强单调递减 + 时钟/环境对应
+    const timeRes = await cp.evaluate(() => {
+      const p = window.__play; const out = {};
+      for (const t of ['day', 'golden', 'blue', 'night', 'late']) {
+        p.setClimate({ season: 'summer', time: t, condition: 'clear' }, true);
+        p.renderNow();
+        const c = p.getClimate();
+        out[t] = { sun: c.current.sun, exposure: c.current.exposure, env: c.current.env, timeKey: c.current.timeKey, clock: p.getHud().clock, hud: p.getHud().weather };
+      }
+      return out;
+    });
+    rec.metrics.climateTimes = timeRes;
+    check('climate: 五时段（白天/黄昏/蓝调/入夜/深夜）→ 太阳光强单调递减，时钟 15:30→17:20→18:05→19:30→22:30',
+      timeRes.day.clock === '15:30' && timeRes.golden.clock === '17:20' && timeRes.blue.clock === '18:05' && timeRes.night.clock === '19:30' && timeRes.late.clock === '22:30' &&
+      timeRes.day.hud === '夏 · 白天 · 晴' && timeRes.golden.hud === '夏 · 黄昏 · 晴' && timeRes.blue.hud === '夏 · 蓝调 · 晴' && timeRes.night.hud === '夏 · 入夜 · 晴' && timeRes.late.hud === '夏 · 深夜 · 晴' &&
+      timeRes.day.env === 'day-clear' && timeRes.golden.env === 'dusk-wet' && timeRes.blue.env === 'night-rain' && timeRes.night.env === 'night-rain' && timeRes.late.env === 'night-rain' &&
+      timeRes.day.sun > timeRes.golden.sun && timeRes.golden.sun > timeRes.blue.sun && timeRes.blue.sun > timeRes.night.sun && timeRes.night.sun > timeRes.late.sun &&
+      timeRes.day.exposure > 1.4 && timeRes.day.exposure > timeRes.golden.exposure && timeRes.golden.exposure > timeRes.blue.exposure,
+      timeRes);
+
+    // 6) 七种天气：雨量 / 湿度 / 风 / 反光 / 刹车 / 闪电 / 粒子
+    const condRes = await cp.evaluate(() => {
+      const p = window.__play; p.setClimate({ season: 'summer', time: 'day', condition: 'clear' }, true);
+      const out = {};
+      for (const k of ['clear', 'cloudy', 'light-rain', 'storm', 'thunder', 'typhoon', 'humid']) {
+        p.setClimate({ condition: k }, true);
+        p.renderNow();
+        const c = p.getClimate(); const h = p.getHud();
+        out[k] = { rain: c.current.rain, wetness: c.current.wetness, wind: c.current.wind, reflect: c.current.reflect, sun: c.current.sun, exposure: c.current.exposure, env: c.current.env, brakeMul: c.brakeMul, lightning: !!(c.meta && c.meta.lightning), debris: c.fx.debris, hud: h.weather, label: c.meta && c.meta.label };
+      }
+      return out;
+    });
+    rec.metrics.climateConditions = condRes;
+    check('climate: 七种天气（晴/阴/小雨/暴雨/雷暴/台风前/回南天）→ 雨量/湿度/风/反光/刹车/闪电/粒子各异',
+      condRes.clear.rain === 0 && condRes.clear.env === 'day-clear' && condRes.clear.brakeMul === 1 && condRes.clear.lightning === false && condRes.clear.label === '夏 · 白天 · 晴' &&
+      condRes.cloudy.rain === 0 && condRes.cloudy.wetness >= 0.2 && condRes.cloudy.brakeMul === 1.05 && condRes.cloudy.sun < 3 && condRes.cloudy.env === 'dusk-wet' &&
+      condRes['light-rain'].rain >= 0.28 && condRes['light-rain'].wetness >= 0.74 && condRes['light-rain'].reflect >= 0.78 && condRes['light-rain'].brakeMul === 1.2 && condRes['light-rain'].lightning === false &&
+      condRes.storm.rain >= 0.88 && condRes.storm.wetness === 1 && condRes.storm.brakeMul === 1.4 && condRes.storm.lightning === true && condRes.storm.debris === 18 && condRes.storm.env === 'night-rain' &&
+      condRes.thunder.rain >= 0.82 && condRes.thunder.brakeMul === 1.4 && condRes.thunder.lightning === true && condRes.thunder.exposure > 1.2 && condRes.thunder.exposure < 1.4 && condRes.thunder.sun >= 3 &&
+      condRes.typhoon.rain >= 0.38 && condRes.typhoon.wind >= 0.6 && condRes.typhoon.brakeMul === 1.25 && condRes.typhoon.debris === 46 && condRes.typhoon.lightning === false &&
+      condRes.humid.rain <= 0.05 && condRes.humid.wetness >= 0.9 && condRes.humid.reflect >= 0.85 && condRes.humid.brakeMul === 1.15 && condRes.humid.lightning === false && condRes.humid.label === '夏 · 白天 · 回南天',
+      condRes);
+
+    // 7) 事件库 × 气候上下文过滤
+    const elig = await cp.evaluate(() => {
+      const p = window.__play;
+      const snap = (sel) => {
+        p.setClimate(sel, true);
+        const out = {};
+        for (const id of ['W01', 'W04', 'W07', 'W08', 'W09', 'F02', 'F06', 'F07', 'F08', 'F09', 'F10', 'F11', 'A07', 'A08', 'P11', 'P12']) out[id] = p.climateEventEligible(id);
+        return out;
+      };
+      return {
+        summerDayClear: snap({ season: 'summer', time: 'day', condition: 'clear' }),
+        springDayClear: snap({ season: 'spring', time: 'day', condition: 'clear' }),
+        springDayHumid: snap({ season: 'spring', time: 'day', condition: 'humid' }),
+        autumnDayClear: snap({ season: 'autumn', time: 'day', condition: 'clear' }),
+        winterNightClear: snap({ season: 'winter', time: 'night', condition: 'clear' })
+      };
+    });
+    rec.metrics.climateEligibility = elig;
+    check('climate: 事件库按季节/时段/天气过滤（夏白天=雷阵雨/凤凰花；春=木棉/回南天；秋=晴空；冬夜=打边炉）',
+      elig.summerDayClear.W07 === true && elig.summerDayClear.F08 === true && elig.summerDayClear.F07 === false && elig.summerDayClear.F09 === false && elig.summerDayClear.W01 === false && elig.summerDayClear.F06 === false && elig.summerDayClear.F02 === false &&
+      elig.springDayClear.F07 === true && elig.springDayClear.W04 === true && elig.springDayClear.A08 === false && elig.springDayClear.F08 === false &&
+      elig.springDayHumid.A08 === true && elig.springDayHumid.F06 === true && elig.springDayHumid.A07 === true && elig.springDayHumid.P11 === false && elig.springDayHumid.F07 === false &&
+      elig.autumnDayClear.F09 === true && elig.autumnDayClear.F10 === true && elig.autumnDayClear.W08 === true && elig.autumnDayClear.F11 === false && elig.autumnDayClear.P12 === false &&
+      elig.winterNightClear.W09 === true && elig.winterNightClear.F11 === true && elig.winterNightClear.P12 === true && elig.winterNightClear.F10 === false && elig.winterNightClear.W08 === false && elig.winterNightClear.F08 === false,
+      elig);
+
+    // 8) 画面截图：夏白天雷暴（闪电定格）、春白天回南天、秋入夜台风前
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'summer', time: 'day', condition: 'thunder' }, true); p.teleport(-300, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await cp.keyboard.down('w');
+    await sleep(1500);
+    await cp.evaluate(() => window.__play.lightning(0.45));
+    await sleep(950);
+    await shot(cp, '26-夏-白天-雷暴-闪电.png', '夏 · 白天 · 雷暴：白昼灰蓝云层与湿亮路面不压成深夜 + 闪电瞬时补光（0.45 强度定格取证）');
+    await cp.evaluate(() => window.__play.clearLightning());
+    await cp.keyboard.up('w');
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'spring', time: 'day', condition: 'humid' }, true); p.teleport(-480, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await cp.keyboard.down('w');
+    await sleep(1500);
+    await shot(cp, '27-春-白天-回南天.png', '春 · 白天 · 回南天：白雾潮气、玻璃般湿反光与低饱和天色');
+    await cp.keyboard.up('w');
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'autumn', time: 'night', condition: 'typhoon' }, true); p.teleport(-430, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await cp.keyboard.down('w');
+    await sleep(1500);
+    await shot(cp, '28-秋-入夜-台风前.png', '秋 · 入夜 · 台风前：风压阴云、纸屑碎物横飞、霓虹与湿路反光');
+    await cp.keyboard.up('w');
+
+    // 9) 事件联动：W07 午后雷阵雨 → 2.2s 过渡到雷暴
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'summer', time: 'day', condition: 'clear' }, true); p.teleport(-300, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await sleep(400);
+    await cp.evaluate(() => window.__play.triggerEvent('W07'));
+    await sleep(800);
+    const w07mid = await cp.evaluate(() => { const c = window.__play.getClimate(); const t = document.getElementById('toast'); return { trans: c.transition, selection: c.selection, label: c.meta && c.meta.label, stWeather: window.__play.getState().weather, toast: t ? t.textContent : '' }; });
+    await cp.waitForFunction(() => { const c = window.__play.getClimate(); return c.transition === false && c.current && c.current.condition === 'thunder'; }, null, { timeout: WAIT_TIMEOUT });
+    await sleep(350);
+    const w07done = await cp.evaluate(() => { const c = window.__play.getClimate(); const s = window.__play.getState(); return { trans: c.transition, meta: c.meta && c.meta.label, current: c.current, brakeMul: c.brakeMul, hud: window.__play.getHud().weather, status: s.status, weather: s.weather, fx: c.fx }; });
+    check('climate: 事件 W07 午后雷阵雨 → 2.2s 平滑过渡到 夏·白天·雷暴（曝光 1.25 可读、刹车 ×1.4、提示条）',
+      w07mid.trans === true && w07mid.selection && w07mid.selection.weather === 'thunder' && w07mid.label === '夏 · 白天 · 雷暴' && w07mid.stWeather === 'climate' &&
+      w07mid.toast.length > 0 && (w07mid.toast.includes('雷暴') || w07mid.toast.includes('雷阵雨') || w07mid.toast.includes('天气突变')) &&
+      w07done.trans === false && w07done.meta === '夏 · 白天 · 雷暴' && w07done.current.condition === 'thunder' && w07done.current.timeKey === 'day' && w07done.current.exposure > 1.2 && w07done.current.exposure < 1.4 &&
+      w07done.current.sun >= 3 && w07done.brakeMul === 1.4 && w07done.weather === 'climate' && w07done.hud === '夏 · 白天 · 雷暴' && w07done.status < 70,
+      { mid: w07mid, done: w07done });
+
+    // 10) 事件联动：F06 雨后彩虹 → 雨停转晴 + 彩虹弧 20s
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'summer', time: 'day', condition: 'light-rain' }, true); p.teleport(-300, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await sleep(400);
+    await cp.evaluate(() => window.__play.triggerEvent('F06'));
+    await sleep(800);
+    const f06mid = await cp.evaluate(() => { const c = window.__play.getClimate(); return { label: c.meta && c.meta.label, condition: c.meta && c.meta.weather, trans: c.transition, rainbowVisible: c.fx.rainbowVisible, rainbowSec: c.fx.rainbowSec }; });
+    await cp.waitForFunction(() => { const c = window.__play.getClimate(); return c.transition === false && c.current && c.current.condition === 'clear'; }, null, { timeout: WAIT_TIMEOUT });
+    await sleep(500);
+    const f06done = await cp.evaluate(() => { const c = window.__play.getClimate(); const s = window.__play.getState(); return { trans: c.transition, meta: c.meta && c.meta.label, current: c.current, rainbowVisible: c.fx.rainbowVisible, rainbowSec: c.fx.rainbowSec, env: c.current.env, rain: c.current.rain, hud: window.__play.getHud().weather, chronicle: s.chronicle }; });
+    await shot(cp, '29-事件-雨后彩虹.png', '事件 F06 雨后彩虹：雨停转晴，彩虹弧横跨楼缝天空（20s 渐隐）');
+    check('climate: 事件 F06 雨后彩虹 → 雨停转晴（夏·白天·晴）+ 彩虹弧可见 + 见闻录',
+      f06mid.condition === 'clear' && f06mid.label === '夏 · 白天 · 晴' && f06mid.rainbowVisible === true && f06mid.rainbowSec > 0 &&
+      f06done.trans === false && f06done.meta === '夏 · 白天 · 晴' && f06done.current.condition === 'clear' && f06done.env === 'day-clear' && f06done.rain === 0 &&
+      f06done.rainbowVisible === true && f06done.rainbowSec > 0 && f06done.hud === '夏 · 白天 · 晴' && f06done.chronicle.includes('雨后彩虹'),
+      { mid: f06mid, done: { ...f06done, chronicle: f06done.chronicle.slice(-4) } });
+
+    // 11) 事件联动：F07 木棉花开 → 春季花瓣爆发 + 见闻录
+    await cp.evaluate(() => { const p = window.__play; p.setClimate({ season: 'spring', time: 'day', condition: 'clear' }, true); p.teleport(-430, -7.0); p.setHeading(0); p.setSpeed(0); });
+    await sleep(500);
+    const f07before = await cp.evaluate(() => { const c = window.__play.getClimate(); return { petals: c.fx.petals, chron: window.__play.getState().chronicle }; });
+    await cp.evaluate(() => window.__play.triggerEvent('F07'));
+    await sleep(700);
+    const f07after = await cp.evaluate(() => { const c = window.__play.getClimate(); const s = window.__play.getState(); return { petals: c.fx.petals, label: c.meta && c.meta.label, chron: s.chronicle, status: s.status }; });
+    check('climate: 事件 F07 木棉花开 → 春·白天·晴花瓣爆发（56 片）+ 见闻录',
+      f07before.petals === 72 && !f07before.chron.includes('木棉花开') && f07after.petals === 56 && f07after.label === '春 · 白天 · 晴' && f07after.chron.includes('木棉花开'),
+      { before: { petals: f07before.petals }, after: { petals: f07after.petals, label: f07after.label, chron: f07after.chron.slice(-4) } });
+    await cctx.close();
+  } catch (e) {
+    check('climate: 四季 × 五时段 × 七种天气系统', false, String(e && e.message ? e.message : e));
   }
 
   await browser.close();

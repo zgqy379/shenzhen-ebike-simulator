@@ -58,6 +58,19 @@
     padding: calc(20px + var(--safe-t)) clamp(20px, 6vw, 96px) calc(20px + var(--safe-b)) calc(clamp(20px, 6vw, 96px) + var(--safe-l));
     background: linear-gradient(90deg, rgba(7, 7, 6, .96) 0%, rgba(7, 7, 6, .88) 36%, rgba(7, 7, 6, .52) 64%, rgba(7, 7, 6, .16) 100%); }
   .overlay.hidden { display: none; }
+  /* 开始界面：右侧留出大面积场景，让默认「夏·白天·晴」的日景直接透出来（不再压成夜色） */
+  #start-screen { background: linear-gradient(90deg, rgba(7, 7, 6, .96) 0%, rgba(7, 7, 6, .92) 34%, rgba(7, 7, 6, .74) 46%, rgba(7, 7, 6, .2) 58%, rgba(7, 7, 6, 0) 70%); }
+  #start-screen .panel { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); max-height: calc(100vh - 28px); }
+  #start-screen h1.brand { font-size: clamp(40px, 5.2vw, 68px); margin: 8px 0 4px; }
+  #start-screen .lead { margin-top: 10px; font-size: 13.5px; line-height: 1.72; }
+  #start-screen .start-route { margin-top: 12px; }
+  #start-screen .start-meta { margin-top: 8px; }
+  #start-screen .divider { margin: 12px 0 10px; }
+  #start-screen .keys { margin-top: 10px; gap: 4px 24px; font-size: 11.5px; }
+  #start-screen .import-row { margin-top: 10px; }
+  #start-screen .btn-primary { margin-top: 12px; padding: 11px 16px; font-size: 20px; }
+  #start-screen .climate-row .choice-row .chip { padding: 6px 10px 6px 0; }
+  body.touch #start-screen h1.brand { font-size: 32px; }
   .panel { width: min(640px, 92vw); max-height: 94vh; overflow: auto; padding: 6px 4px 6px 0; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
   .kicker { font-family: var(--digit); font-size: 11px; letter-spacing: .12em; color: var(--amber); }
   .label { display: block; font-size: 11px; color: var(--faint); letter-spacing: .04em; margin-top: 2px; }
@@ -81,6 +94,12 @@
   .choice-row .chip { border: 0; border-bottom: 2px solid transparent; background: none; border-radius: 0; padding: 8px 22px 8px 0; margin: 0; font-size: 13px; color: var(--dim); transition: color .15s, border-color .15s; }
   .choice-row .chip:hover { color: var(--paper); }
   .choice-row .chip.active { color: var(--paper); border-bottom-color: var(--amber); font-weight: 700; }
+  .climate-row { display: flex; align-items: flex-start; gap: 4px; margin-top: 1px; }
+  .climate-row > .label { flex: 0 0 34px; margin-top: 10px; font-size: 11px; color: var(--faint); letter-spacing: .04em; }
+  .climate-row .choice-row { flex: 1; min-width: 0; margin-top: 0; }
+  .climate-row .choice-row .chip { padding: 7px 10px 7px 0; font-size: 12.5px; }
+  .climate-row.legacy { margin-top: 5px; padding-top: 3px; border-top: 1px dashed var(--line); }
+  .climate-row.legacy .choice-row .chip { font-size: 11.5px; color: var(--faint); }
   .settings-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .chip { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); background: rgba(242, 236, 224, .04); border-radius: 4px; padding: 8px 12px; font-size: 12px; color: var(--dim); transition: border-color .15s, color .15s, background .15s; }
   .chip:hover { border-color: var(--paper); color: var(--paper); }
@@ -279,6 +298,18 @@
     body.touch .telemetry { top: calc(96px + var(--safe-t)); transform: scale(.68); }
     body.touch #toast { top: calc(60px + var(--safe-t)); left: 46%; }
     .hint-bar { display: none; }
+    /* 触屏横屏（如 844×390）：开始界面隐去导语与英文副标，四行气候 chips 压缩到一屏，主按钮不被挤出视口 */
+    body.touch #start-screen .panel { max-height: calc(100vh - 16px); padding-top: 0; padding-bottom: 0; }
+    body.touch #start-screen .lead, body.touch #start-screen .brand-en { display: none; }
+    body.touch #start-screen h1.brand { font-size: 27px; margin: 3px 0 2px; }
+    body.touch #start-screen .start-route { margin-top: 6px; }
+    body.touch #start-screen .start-meta { margin-top: 4px; font-size: 10px; }
+    body.touch #start-screen .divider { margin: 5px 0 3px; }
+    body.touch #start-screen .climate-row { margin-top: 0; }
+    body.touch #start-screen .climate-row > .label { margin-top: 5px; font-size: 10px; flex-basis: 30px; }
+    body.touch #start-screen .climate-row .choice-row .chip { padding: 4px 8px 4px 0; font-size: 11.5px; }
+    body.touch #start-screen .climate-row.legacy { margin-top: 2px; padding-top: 1px; }
+    body.touch #start-screen .btn-primary { margin-top: 6px; padding: 7px 12px; font-size: 17px; }
   }
 </style>
 </head>
@@ -298,7 +329,7 @@
       <div class="weather-chip" id="weather-chip"><i></i><span id="weather-name">雨夜霓虹</span></div>
       <div class="clock-card">
         <div class="time" id="clock">18:00</div>
-        <div class="day">周四 · 下班</div>
+        <div class="day" id="clock-day">夏 · 白天 · 下班</div>
       </div>
       <button class="icon-btn" id="btn-cam" title="切换视角 (V)">视角</button>
       <button class="icon-btn" id="btn-mute" title="静音 (M)">声音</button>
@@ -350,10 +381,10 @@
 <!-- 开始界面 -->
 <div id="start-screen" class="overlay hidden">
   <div class="panel">
-    <div class="kicker">深圳 · 18:00 下班路</div>
+    <div class="kicker" id="start-kicker">深圳 · 夏 · 白天 · 下班路</div>
     <h1 class="brand">深圳电鸡模拟器</h1>
     <div class="brand-en">SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M</div>
-    <p class="lead">晚上六点，刚下班。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。<br>不赶时间，就慢慢骑。</p>
+    <p class="lead" id="start-lead">下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。<br>不赶时间，就慢慢骑。</p>
     <div class="start-route">
       <div class="stop"><b>S1</b>园区出口</div>
       <div class="stop"><b>S2</b>商务辅道</div>
@@ -361,14 +392,43 @@
       <div class="stop"><b>S4</b>步行街 · 推车</div>
       <div class="stop"><b>S5</b>白石洲深巷</div>
     </div>
-    <div class="start-meta">800 m · 46 个事件 · 7 家路边店 · 7 种结局</div>
+    <div class="start-meta">800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气</div>
     <div class="divider"></div>
-    <span class="label">天气 / 时段</span>
-    <div class="choice-row" id="weather-choice">
-      <button class="chip active" data-weather="night-rain">雨夜霓虹</button>
-      <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
-      <button class="chip" data-weather="day-clear">晴日街景</button>
-      <button class="chip" data-weather="dusk-to-night">黄昏 → 入夜</button>
+    <div class="climate-row"><span class="label">季节</span>
+      <div class="choice-row" id="season-choice">
+        <button class="chip" data-season="spring">春</button>
+        <button class="chip" data-season="summer">夏</button>
+        <button class="chip" data-season="autumn">秋</button>
+        <button class="chip" data-season="winter">冬</button>
+      </div>
+    </div>
+    <div class="climate-row"><span class="label">时段</span>
+      <div class="choice-row" id="time-choice">
+        <button class="chip" data-time="day">白天</button>
+        <button class="chip" data-time="golden">黄昏</button>
+        <button class="chip" data-time="blue">蓝调</button>
+        <button class="chip" data-time="night">入夜</button>
+        <button class="chip" data-time="late">深夜</button>
+      </div>
+    </div>
+    <div class="climate-row"><span class="label">天气</span>
+      <div class="choice-row" id="condition-choice">
+        <button class="chip" data-condition="clear">晴</button>
+        <button class="chip" data-condition="cloudy">阴</button>
+        <button class="chip" data-condition="light-rain">小雨</button>
+        <button class="chip" data-condition="storm">暴雨</button>
+        <button class="chip" data-condition="thunder">雷暴</button>
+        <button class="chip" data-condition="typhoon">台风前</button>
+        <button class="chip" data-condition="humid">回南天</button>
+      </div>
+    </div>
+    <div class="climate-row legacy"><span class="label">经典</span>
+      <div class="choice-row" id="weather-choice">
+        <button class="chip" data-weather="night-rain">雨夜霓虹</button>
+        <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
+        <button class="chip" data-weather="day-clear">晴日街景</button>
+        <button class="chip" data-weather="dusk-to-night">黄昏 → 入夜</button>
+      </div>
     </div>
     <div class="keys">
       <div><b>W / ↑</b> 油门</div><div><b>S / ↓ / 空格</b> 刹车</div>
@@ -395,14 +455,43 @@
   <div class="panel">
     <div class="kicker">暂停</div>
     <h2>已暂停</h2>
-    <div class="sub">18:00 起算的下班路，不赶时间。</div>
+    <div class="sub">下班路，不赶时间。可随时切换季节、时段与天气。</div>
     <div class="divider"></div>
-    <span class="label">天气 / 时段</span>
-    <div class="choice-row" id="pause-weather">
-      <button class="chip" data-weather="night-rain">雨夜霓虹</button>
-      <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
-      <button class="chip" data-weather="day-clear">晴日街景</button>
-      <button class="chip" data-weather="dusk-to-night">黄昏 → 入夜</button>
+    <div class="climate-row"><span class="label">季节</span>
+      <div class="choice-row" id="pause-season">
+        <button class="chip" data-season="spring">春</button>
+        <button class="chip" data-season="summer">夏</button>
+        <button class="chip" data-season="autumn">秋</button>
+        <button class="chip" data-season="winter">冬</button>
+      </div>
+    </div>
+    <div class="climate-row"><span class="label">时段</span>
+      <div class="choice-row" id="pause-time">
+        <button class="chip" data-time="day">白天</button>
+        <button class="chip" data-time="golden">黄昏</button>
+        <button class="chip" data-time="blue">蓝调</button>
+        <button class="chip" data-time="night">入夜</button>
+        <button class="chip" data-time="late">深夜</button>
+      </div>
+    </div>
+    <div class="climate-row"><span class="label">天气</span>
+      <div class="choice-row" id="pause-condition">
+        <button class="chip" data-condition="clear">晴</button>
+        <button class="chip" data-condition="cloudy">阴</button>
+        <button class="chip" data-condition="light-rain">小雨</button>
+        <button class="chip" data-condition="storm">暴雨</button>
+        <button class="chip" data-condition="thunder">雷暴</button>
+        <button class="chip" data-condition="typhoon">台风前</button>
+        <button class="chip" data-condition="humid">回南天</button>
+      </div>
+    </div>
+    <div class="climate-row legacy"><span class="label">经典</span>
+      <div class="choice-row" id="pause-weather">
+        <button class="chip" data-weather="night-rain">雨夜霓虹</button>
+        <button class="chip" data-weather="dusk-wet">黄昏雨后</button>
+        <button class="chip" data-weather="day-clear">晴日街景</button>
+        <button class="chip" data-weather="dusk-to-night">黄昏 → 入夜</button>
+      </div>
     </div>
     <div class="settings-row">
       <button class="chip" id="btn-quality">画质：高（GTAO 开）</button>
@@ -439,7 +528,7 @@
 </div>
 
 <div id="loader">
-  <div class="tag">深圳 · 18:00</div>
+  <div class="tag">深圳 · 下班路</div>
   <div class="title">深圳电鸡模拟器</div>
   <div class="bar"><i></i></div>
   <div id="loader-text">正在装车…</div>

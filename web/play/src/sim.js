@@ -2,7 +2,7 @@
 // 固定步长由 main.js 以 1/60 s 调用 step(dt, input)；本文件内所有数值来自 game/Assets/Config（由 config.js 读入）
 // 或需求文档 5.3 / 4.2 / 4.4 基准值，且带明确出处。
 import { getChoiceOutcomes } from './config.js';
-import { EXTRA_EVENTS, EXTRA_OUTCOMES, EXTRA_AUTO, EXTRA_DEFAULT_CHOICE, SECTION_EVENT_POOLS } from './events46.js';
+import { EXTRA_EVENTS, EXTRA_OUTCOMES, EXTRA_AUTO, EXTRA_DEFAULT_CHOICE, SECTION_EVENT_POOLS, eventMatchesClimate } from './events46.js';
 
 // Web 五段路线（需求 6.2 五段结构在 800 m 上压缩呈现）：S1 园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街（禁行，只能推行）→ S5 城中村深巷到家
 export const SECTIONS = [
@@ -116,7 +116,7 @@ export function computeEnding(s) {
 
 export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {}) {
   const rnd = mulberry32(seed);
-  // 合并 Web 扩展事件库（34 个）到 M1 配置源（12 个），共 46 个事件
+  // 合并 Web 扩展事件库（46 个）到 M1 配置源（12 个），共 58 个事件
   if (cfg && cfg.events) for (const [id, doc] of Object.entries(EXTRA_EVENTS)) if (!cfg.events[id]) cfg.events[id] = doc;
   const startClock = parseClock(cfg.clockStart, 18 * 3600);
   const st = {
@@ -136,7 +136,9 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   let autoEvents = true;
   let activeEvent = null; // { id, doc, choices, outcomes, timer, total, elapsed, slow, auto, bannerOnly }
   let banner = null;      // { id, title, desc, timer }
-  const listeners = { weather: [], event: [], eventResolved: [], toast: [], finish: [], crash: [] };
+  let climateRule = null; // 组合气候规则（季节×时段×天气），存在时 st.weather='climate'，优先于 WEATHER_RULES
+  let climateCtx = null;  // { season, time, condition } 用于事件自动轮换上下文过滤
+  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [] };
   const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
   const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
 
@@ -145,6 +147,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     return Math.max(0, Math.min(1, (st.clockSec - 18 * 3600) / (75 * 60)));
   }
   function currentWeatherRule() {
+    if (st.weather === 'climate' && climateRule) return climateRule;
     const base = WEATHER_RULES[st.weather] || WEATHER_RULES['night-rain'];
     if (st.weather === 'dusk-to-night') {
       const t = timeNorm();
@@ -154,11 +157,12 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   }
 
   function reset(opts = {}) {
-    if (opts.weather) st.weather = opts.weather;
+    if (opts.climateRule) { climateRule = opts.climateRule; climateCtx = opts.climateCtx || climateCtx; st.weather = 'climate'; }
+    else if (opts.weather) { st.weather = opts.weather; climateRule = null; climateCtx = null; }
     Object.assign(st, {
       phase: 'ready', section: 'S1', pushing: false, r04Shown: false, visitedSections: ['S1'], x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
       wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
-      wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
+      wallet: cfg.walletStartYuan, clockSec: typeof opts.clockSec === 'number' ? opts.clockSec : startClock, rideSec: 0,
       fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
       eventsResolved: 0, chronicle: [], lastEventId: null, eco: false, finishedAt: null,
       shopsVisited: [], shopPrompt: null, purchased: 0
@@ -202,6 +206,16 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   function pickAutoEvent() {
     const sec = sectionAt(st.z);
     const pool = SECTION_EVENT_POOLS[sec.id] || EVENT_CYCLE;
+    const ctx = climateCtx;
+    // 第一轮：同时满足「不与上个事件重复」和「季节/时段/天气上下文」
+    if (ctx) {
+      for (let k = 0; k < pool.length; k++) {
+        const idx = (eventCursor + k) % pool.length;
+        const id = pool[idx];
+        if (id && id !== st.lastEventId && eventDoc(id) && eventMatchesClimate(id, ctx)) { eventCursor = (idx + 1) % pool.length; return id; }
+      }
+    }
+    // 第二轮：上下文无匹配时放宽为仅去重，避免事件断档
     for (let k = 0; k < pool.length; k++) {
       const idx = (eventCursor + k) % pool.length;
       const id = pool[idx];
@@ -242,8 +256,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (EXTRA_AUTO[id]) return resolveValues(EXTRA_AUTO[id]);
     if (id === 'R06') return resolveValues({ status: -5, wallet: -50, time: 8, text: '逆行被逮个正着，罚款 50，心态 -5。', kind: 'bad', visual: 'police', chronicle: null });
     if (id === 'W01') return resolveValues({ status: -2, wallet: 0, time: 0, text: '暴雨来了。视线变差，刹车距离 ×1.4，路面反光。', kind: 'warn', visual: 'rain', chronicle: null, weather: 'night-rain' });
-    if (id === 'F01') return resolveValues({ status: 5, wallet: 0, time: 0, text: '晚霞刚好落在楼缝里。你放慢了一点速度。', kind: 'good', visual: 'golden', chronicle: null });
-    if (id === 'F02') return resolveValues({ status: 3, wallet: 0, time: 0, text: '写字楼群开始亮灯，玻璃幕墙一层层亮了。', kind: 'good', visual: 'lights', chronicle: CHRONICLE_FALLBACK.F02 });
+    if (id === 'F01') return resolveValues({ status: 5, wallet: 0, time: 0, text: '晚霞刚好落在楼缝里。你放慢了一点速度。', kind: 'good', visual: 'golden', chronicle: null, climate: { time: 'golden', condition: 'clear' } });
+    if (id === 'F02') return resolveValues({ status: 3, wallet: 0, time: 0, text: '写字楼群开始亮灯，玻璃幕墙一层层亮了。', kind: 'good', visual: 'lights', chronicle: CHRONICLE_FALLBACK.F02, climate: { time: 'night', condition: 'cloudy' } });
     if (id === 'T01') return resolveValues({ status: 0, wallet: 0, time: 0, text: '一个外卖骑手从机动车道飞驰而过，尾灯一眨眼就没影了。', kind: 'info', visual: null, chronicle: CHRONICLE_FALLBACK.T01 });
     return resolveValues({ status: 0, wallet: 0, time: 0, text: '', kind: 'info', visual: null, chronicle: null });
   }
@@ -256,13 +270,14 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (o.battery) st.battery = Math.max(0, st.battery + o.battery);
     if (typeof o.batterySet === 'number') st.battery = Math.max(0, Math.min(100, o.batterySet));
     if (o.wallet < 0 && !o.spend) st.fines += 1;
-    if (o.weather) { st.weather = o.weather; emit('weather', st.weather, currentWeatherRule()); }
+    if (o.weather) { st.weather = o.weather; climateRule = null; climateCtx = null; emit('weather', st.weather, currentWeatherRule()); }
+    if (o.climate && st.weather === 'climate') emit('climate', o.climate);
     if (o.chronicle && !st.chronicle.includes(o.chronicle)) st.chronicle.push(o.chronicle);
     return {
       statusDelta: st.status - statusBefore,
       walletDelta: st.wallet - walletBefore,
       text: o.text, kind: o.kind || 'info', visual: o.visual || null,
-      chronicle: o.chronicle || null, batteryDelta: o.battery || 0
+      chronicle: o.chronicle || null, batteryDelta: o.battery || 0, climate: o.climate || null
     };
   }
 
@@ -483,7 +498,14 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     get eventTimer() { return eventTimer; },
     currentWeatherRule, maxSpeedMs, on,
     setAutoEvents(v) { autoEvents = !!v; },
-    setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; emit('weather', w, currentWeatherRule()); } },
+    setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; climateRule = null; climateCtx = null; emit('weather', w, currentWeatherRule()); } },
+    // 组合气候（季节×时段×天气）：只更新模拟侧规则与上下文，不主动 emit，避免与 main 的 UI 状态互相回声
+    setClimate(rule, ctx) {
+      climateRule = rule || null; climateCtx = ctx || null;
+      if (climateRule) st.weather = 'climate';
+      else if (st.weather === 'climate') st.weather = 'night-rain';
+    },
+    climateContext() { return climateCtx; },
     setSection(id, silent = false) { const s = SECTIONS.find(x => x.id === id); if (s) { st.section = s.id; if (!st.visitedSections.includes(s.id)) st.visitedSections.push(s.id); if (!silent) emit('section', s, null); } }
   };
 }
