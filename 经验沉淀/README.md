@@ -15,4 +15,4 @@
 - 2026-12-14 web 干湿路面与电机响应对照实验（实验台数值模型、干湿差异量级、重复运行离散度）：`2026-12-14-web干湿路面与电机响应对照实验.md`
 - 2026-12-15 M0 场景引用修复与交通池 / AI 初速修复（场景 guid 断链、Base64 meta、池不序列化、Bee 代理变量冲突）：`2026-12-15-M0场景引用修复与交通池修复.md`
 - 2026-12-16 M0 写实度验证三张对比图（仅程序化 / +CC0 扫描材质 / +HDRI，Play 渲染到 RT、Base64 meta 再修）：`2026-12-16-写实度三张对比图.md`
-- 2026-12-17 引擎环境声层（底噪/环境/配乐）与自动验证（Resources/Audio/Ambient、AmbientSoundscape 自动安装、M0AmbientProbe 13 项、构建内 Player.log 三组开关）：`2026-12-17-引擎环境声层与自动验证.md`
+- 2026-12-17 引擎环境声层（底噪/环境/配乐）与自动验证（Resources/Audio/Ambient、AmbientSoundscape 自动安装、M0AmbientProbe 16 项、构建内 Player.log 三组开关）：`2026-12-17-引擎环境声层与自动验证.md`
