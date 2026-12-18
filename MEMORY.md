@@ -49,7 +49,7 @@
 - 需要登录态、Cookie 或人工登录的真实站点操作，用本机 ego(lite) 真实浏览器；不用无头浏览器或临时 profile 替代
 - 浏览器里只导航和点入口，不填表、不提交；需要人操作时把控制权交还用户
 - 生图用内置生图服务，不切换到其它生图服务
-- 团结引擎个人版许可每 3 天至少登录一次 Tuanjie Hub 保持激活（2026-12-15 核实；超过 3 天需在 Hub 重新获取，免费）。约定：人工每 2–3 天打开一次 Hub 刷新；agent 在引擎任务前读 `C:/ProgramData/Tuanjie/Tuanjie_lic.ulf` 的 `StopDate` / `UpdateDate`，临近到期提醒人工；出包前确认许可有效，避免在过期窗口构建带回 trial 水印；不要多设备频繁切换登录
+- 团结引擎个人版许可每 3 天至少登录一次 Tuanjie Hub 保持激活（2026-12-15 核实；超过 3 天需在 Hub 重新获取，免费）。约定：人工每 2–3 天打开一次 Hub 刷新；agent 在引擎任务前读 `C:/ProgramData/Tuanjie/Tuanjie_lic.ulf` 的 `StopDate` / `UpdateDate`，临近到期提醒人工；出包前确认许可有效，避免在过期窗口构建带回 trial 水印；不要多设备频繁切换登录。**2026-12-19 已落地静默续期**：`tools/tuanjie-license-refresh.ps1`（剩余 <48h 才以 `-WindowStyle Hidden` 启动 Hub，轮询 ULF mtime/StopDate 前进后关闭当次进程；日志 `.temp/tuanjie-license-refresh.log`；退出码 0=已刷新/无需处理、3=未到阈值跳过、1=失败）+ Windows 计划任务 `SZDQ-TuanjieLicenseRefresh`（每日 03:20，pwsh `-WindowStyle Hidden`）。实测（2026-12-19）隐藏启动全程无可见窗口、ULF StopDate 前进约 4 分钟，人工不再需要定期手动开 Hub。注意：`Tuanjie.Licensing.Client.exe --update-ulf` 需 accessToken/账号密码、`--syncEntitlements` 报缺 `licensingServiceBaseUrl`，两条命令行路径均不可用
 
 ## 美术硬约束
 
