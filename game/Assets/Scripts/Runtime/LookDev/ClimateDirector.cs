@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -43,6 +45,13 @@ public static class ClimateCatalog
     public static readonly float[] WeatherFogMul = { 1.0f, 1.6f, 2.2f, 3.0f, 3.6f, 2.2f, 3.0f };
     public static readonly string[] WeatherFogHex = { "#9aa7b5", "#9aa7b5", "#5f7184", "#6f8090", "#6f8090", "#7f8f9c", "#a6b3b8" };
     public static readonly float[] WeatherFogMix = { 0f, 0.65f, 0.65f, 0.85f, 0.85f, 0.55f, 0.78f };
+    /// <summary>环境光强度倍数（天气压暗环境层；晴 1.0）。v1.1 按探针 meanLum 标定：阴~56、小雨~52、暴雨/雷暴~41、台风前~49、回南天~57。</summary>
+    public static readonly float[] WeatherAmbientMul = { 1.0f, 0.93f, 0.90f, 0.78f, 0.77f, 0.85f, 0.88f };
+    /// <summary>ColorAdjustments 增量（叠加在当段 TimeOfDay Volume 的 ColorAdjustments 之上；晴全 0 不改原观感）。v1.1 待标定。</summary>
+    public static readonly float[] WeatherPostExposureDelta = { 0f, -0.11f, -0.15f, -0.32f, -0.34f, -0.22f, -0.22f };
+    public static readonly float[] WeatherContrastDelta = { 0f, -3f, 0f, 2f, 2f, 0f, -4f };
+    public static readonly float[] WeatherSaturationDelta = { 0f, -8f, -10f, -14f, -14f, -12f, -18f };
+    public static readonly string[] WeatherFilterHex = { "#ffffff", "#e6ecf2", "#dfe7ee", "#d5dde6", "#d5dde6", "#d8e0e8", "#e2e7e8" };
 
     public static int SeasonIndex(string id) { return Array.IndexOf(SeasonIds, id); }
     public static int TimeIndex(string id) { return Array.IndexOf(TimeIds, id); }
@@ -107,11 +116,24 @@ public sealed class ClimateDirector : MonoBehaviour
     public int Flashes { get; private set; }
     public Color FoliageColor { get; private set; }
     public int FoliageMaterials { get; private set; }
+    public float RainRate { get; private set; }
+    public int RainParticleCount { get { return _rain != null ? _rain.particleCount : 0; } }
+    public bool RainActive { get { return _rain != null && _rain.isPlaying && RainRate > 0.001f; } }
+    public bool WeatherVolumeActive { get { return _weatherVol != null && _colorAdj != null; } }
+    public float EffectivePostExposure { get; private set; }
 
     private TimeOfDayDriver _tod;
     private Light _sun;
     private Color _baseSunColor;
     private Color _baseFogColor;
+    private float _baseAmbientIntensity = 1f;
+    private Volume _weatherVol;
+    private VolumeProfile _weatherProfile;
+    private ColorAdjustments _colorAdj;
+    private Volume _todVolFrom;
+    private Volume _todVolTo;
+    private ParticleSystem _rain;
+    private ParticleSystemRenderer _rainRenderer;
     private float _flashTimer;
     private float _flashLeft;
     private int _flashCount;
@@ -204,6 +226,7 @@ public sealed class ClimateDirector : MonoBehaviour
         _baseSunColor = _sun != null ? _sun.color : Color.white;
         BaseFogDensity = RenderSettings.fogDensity;
         _baseFogColor = RenderSettings.fogColor;
+        _baseAmbientIntensity = RenderSettings.ambientIntensity;
 
         Wetness = ClimateCatalog.WetnessFor(time, weather);
         BrakeMul = ClimateCatalog.WeatherBrakeMul[(int)weather];
@@ -218,6 +241,10 @@ public sealed class ClimateDirector : MonoBehaviour
 
         // 季节：树冠染色（只克隆 M0Art_Foliage* 两种材质，不改资产）
         ApplySeasonTint(season);
+
+        // v1.1：天气调色 Volume（叠加在时段 ColorAdjustments 之上）与雨幕粒子
+        EnsureWeatherVolume();
+        EnsureRain();
 
         _rng = new System.Random(20261218);
         _flashLeft = 0f;
@@ -305,6 +332,11 @@ public sealed class ClimateDirector : MonoBehaviour
             }
             if (_flashLeft > 0f) _flashLeft -= dt;
         }
+        if (_rain != null)
+        {
+            Camera cam = Camera.main;
+            if (cam != null) _rain.transform.position = cam.transform.position;
+        }
         ApplyWeather();
     }
 
@@ -336,6 +368,129 @@ public sealed class ClimateDirector : MonoBehaviour
         RenderSettings.fogDensity = BaseFogDensity * ClimateCatalog.WeatherFogMul[wi];
         RenderSettings.fogColor = Color.Lerp(_baseFogColor, ClimateCatalog.Hex(ClimateCatalog.WeatherFogHex[wi]), ClimateCatalog.WeatherFogMix[wi]);
         EffectiveFogDensity = RenderSettings.fogDensity;
+
+        // 环境光压暗（时段驱动把 ambientIntensity 写在 RenderSettings 上，这里按天气乘倍数）
+        RenderSettings.ambientIntensity = _baseAmbientIntensity * ClimateCatalog.WeatherAmbientMul[wi];
+
+        // 天气调色：叠加在当段 TimeOfDay Volume 的 ColorAdjustments 之上（晴的增量全 0，不改变原观感）
+        if (_colorAdj != null)
+        {
+            float basePe, baseCt, baseSa;
+            Color baseFilter;
+            ReadTodColorBase(out basePe, out baseCt, out baseSa, out baseFilter);
+            float pe = basePe + ClimateCatalog.WeatherPostExposureDelta[wi];
+            _colorAdj.postExposure.value = pe;
+            _colorAdj.contrast.value = Mathf.Clamp(baseCt + ClimateCatalog.WeatherContrastDelta[wi], -100f, 100f);
+            _colorAdj.saturation.value = Mathf.Clamp(baseSa + ClimateCatalog.WeatherSaturationDelta[wi], -100f, 100f);
+            Color f = baseFilter * ClimateCatalog.Hex(ClimateCatalog.WeatherFilterHex[wi]);
+            f.a = 1f;
+            _colorAdj.colorFilter.value = f;
+            EffectivePostExposure = pe;
+        }
+
+        // 雨幕粒子：雨量 0 则停（回南天 0.03 只是凝结水汽，不落雨条；小雨及以上才发射）
+        RainRate = ClimateCatalog.WeatherRain[wi];
+        float rainEmit = RainRate >= 0.1f ? RainRate : 0f;
+        if (_rain != null)
+        {
+            var em = _rain.emission;
+            em.rateOverTime = rainEmit * 3200f;
+            if (rainEmit > 0f) { if (!_rain.isPlaying) _rain.Play(); }
+            // 无雨天气：立即清空残留雨滴（StopEmittingAndClear），否则上一场天气的雨条会继续飘落约 0.9s，
+            // 探针在切换锚点后 34 帧内截图会把残雨拍进"回南天"等无雨画面。
+            else if (_rain.isPlaying || _rain.particleCount > 0)
+                _rain.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
         Flashes = _flashCount;
+    }
+
+    private void EnsureWeatherVolume()
+    {
+        if (_weatherVol != null) return;
+        GameObject go = new GameObject("M0_ClimateVolume");
+        _weatherVol = go.AddComponent<Volume>();
+        _weatherVol.isGlobal = true;
+        _weatherVol.priority = 22f; // 高于时段驱动的 20/21，叠加在其 ColorAdjustments 之上
+        _weatherProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+        _weatherProfile.name = "M0_ClimateVolumeProfile";
+        _weatherVol.sharedProfile = _weatherProfile;
+        _colorAdj = _weatherProfile.Add<ColorAdjustments>(true);
+    }
+
+    private void ReadTodColorBase(out float postExposure, out float contrast, out float saturation, out Color filter)
+    {
+        postExposure = 0f; contrast = 0f; saturation = 0f; filter = Color.white;
+        if (_todVolFrom == null)
+        {
+            GameObject g = GameObject.Find("M0_TimeOfDayVol_From");
+            if (g != null) _todVolFrom = g.GetComponent<Volume>();
+        }
+        if (_todVolTo == null)
+        {
+            GameObject g = GameObject.Find("M0_TimeOfDayVol_To");
+            if (g != null) _todVolTo = g.GetComponent<Volume>();
+        }
+        float wSum = 0f, pe = 0f, ct = 0f, sa = 0f, r = 0f, gg = 0f, b = 0f;
+        AccumulateTodColor(_todVolFrom, ref wSum, ref pe, ref ct, ref sa, ref r, ref gg, ref b);
+        AccumulateTodColor(_todVolTo, ref wSum, ref pe, ref ct, ref sa, ref r, ref gg, ref b);
+        if (wSum > 0.0001f)
+        {
+            postExposure = pe / wSum; contrast = ct / wSum; saturation = sa / wSum;
+            filter = new Color(r / wSum, gg / wSum, b / wSum, 1f);
+        }
+    }
+
+    private static void AccumulateTodColor(Volume v, ref float wSum, ref float pe, ref float ct, ref float sa, ref float r, ref float g, ref float b)
+    {
+        if (v == null || v.sharedProfile == null) return;
+        float w = v.weight;
+        if (w <= 0.0001f) return;
+        ColorAdjustments ca;
+        if (!v.sharedProfile.TryGet(out ca)) return;
+        pe += ca.postExposure.value * w;
+        ct += ca.contrast.value * w;
+        sa += ca.saturation.value * w;
+        Color f = ca.colorFilter.value;
+        r += f.r * w; g += f.g * w; b += f.b * w;
+        wSum += w;
+    }
+
+    private void EnsureRain()
+    {
+        if (_rain != null) return;
+        GameObject go = new GameObject("M0_ClimateRain");
+        go.transform.SetParent(transform, false);
+        _rain = go.AddComponent<ParticleSystem>();
+        var main = _rain.main;
+        main.loop = true;
+        main.playOnAwake = false;
+        main.startLifetime = 0.9f;
+        main.startSpeed = 18f;
+        main.startSize = 0.02f; // 宽（Stretch 模式：宽=startSize，长≈startSize*lengthScale=0.48m）
+        main.maxParticles = 4000;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.startColor = new Color(0.80f, 0.86f, 0.94f, 0.34f);
+        main.gravityModifier = 0.02f;
+        var em = _rain.emission;
+        em.enabled = true;
+        em.rateOverTime = 0f;
+        var shape = _rain.shape;
+        shape.enabled = true;
+        shape.shapeType = ParticleSystemShapeType.Box;
+        // 注意：shape.rotation=(90,0,0) 把局部 Y 映射到世界 Z、局部 Z 映射到世界 -Y（粒子朝下落）。
+        // 所以"水平薄板"要用局部 (X=24, Y=24, Z=0.5)：世界 X=24、Z=24、Y 厚 0.5（v1.1 首版写成 (18,0.1,18) 成了垂直于 Z 的薄幕，全落在相机所在的 z 平面上看不见）。
+        shape.scale = new Vector3(24f, 24f, 0.5f);
+        shape.position = new Vector3(0f, 9f, 0f);
+        shape.rotation = new Vector3(90f, 0f, 0f);
+        _rainRenderer = go.GetComponent<ParticleSystemRenderer>();
+        _rainRenderer.renderMode = ParticleSystemRenderMode.Stretch;
+        _rainRenderer.lengthScale = 24f;
+        _rainRenderer.velocityScale = 0.02f;
+        Shader sh = Shader.Find("Sprites/Default");
+        if (sh != null) _rainRenderer.sharedMaterial = new Material(sh);
+        _rainRenderer.shadowCastingMode = ShadowCastingMode.Off;
+        _rainRenderer.receiveShadows = false;
+        _rain.Stop();
+        Debug.Log("[Climate] rain system ready; shader=" + (sh != null ? sh.name : "null"));
     }
 }
