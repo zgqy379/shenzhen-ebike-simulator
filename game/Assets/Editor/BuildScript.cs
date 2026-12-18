@@ -118,6 +118,8 @@ public static class BuildScript
     {
         var dir = Environment.GetEnvironmentVariable("SZDQ_WIN_BUILD_DIR");
         if (string.IsNullOrEmpty(dir)) throw new Exception("BuildWindowsW3 需要环境变量 SZDQ_WIN_BUILD_DIR");
+        // P2 起：打包前重建 Resources/ConfigBundle.json，保证新增配置（Rules/sections.json 等）进包，与 WebGL 构建同一口径。
+        if (!ConfigBundleBuilder.Build()) throw new InvalidOperationException("Windows-W3 配置 bundle 生成失败，取消构建");
         Build("Windows-W3", ResolveTarget("StandaloneWindows64", "StandaloneWindows"), Path.Combine(dir, "ShenzhenEbikeSim.exe"));
     }
 

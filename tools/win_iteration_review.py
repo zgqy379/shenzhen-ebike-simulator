@@ -14,7 +14,7 @@
     python tools/win_iteration_review.py --build-log .build-logs/win-iter/build.log --run-log .build-logs/win-iter/run-storm-wet.log
 
 默认输入：
-    - 4 份探针 JSON：W1 时段光照 / W2 湿路反射 / W3 城区亮度与日景 / P1 气候系统
+    - 5 份探针 JSON：W1 时段光照 / W2 湿路反射 / W3 城区亮度与日景 / P1 气候系统 / P2 五段章节与规则
     - 构建日志：.build-logs/win-iter/build*.log 里最新一份
     - 包内运行日志：.build-logs/win-iter/run*.log（全部）
     - game/ProjectSettings/GraphicsSettings.asset 的 m_AlwaysIncludedShaders
@@ -29,6 +29,8 @@
        必须出现 [Climate] applied(。
     6. SZDQ/LightPool 与 SZDQ/WetRoadOverlay 两个 shader 的 guid 必须出现在
        GraphicsSettings.asset 的 m_AlwaysIncludedShaders 里（结构检查，不依赖日志）。
+    7. 每份包内运行日志必须出现 [Section] loaded( 且 [Section] enter 覆盖 S1–S5 五段
+       （P2 五段章节：sections.json 进了 ConfigBundle，SectionDirector 在包里把五段都走了一遍）。
 """
 import argparse
 import datetime
@@ -47,10 +49,12 @@ PROBES = [
     ("W2 湿路反射", "W2-湿路反射-20261217/win-wetroad-probe.json"),
     ("W3 城区亮度与日景", "W3-城区亮度与日景-20261217/win-tod-probe.json"),
     ("P1 气候系统", "P1-气候系统-20261218/win-climate-probe.json"),
+    ("P2 五段章节与规则", "P2-五段章节与规则-20261218/win-section-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
 CLIMATE_NAME_HINTS = ("climate", "storm", "rain", "thunder", "typhoon", "humid", "clear", "cloudy")
+REQUIRED_SECTIONS = ("S1", "S2", "S3", "S4", "S5")
 POOLS_MIN = 18
 
 
@@ -107,6 +111,23 @@ def check_probes(checks, metrics):
                     "fogDensity": a.get("fogDensity"),
                 }
                 for a in anchors if a.get("season") == "summer"
+            }
+        if label == "P2 五段章节与规则":
+            secs = j.get("sections", []) or []
+            run = j.get("routeRun", {}) or {}
+            metrics["sections"] = {
+                "loadStatus": j.get("loadStatus"),
+                "ids": [s.get("id") for s in secs],
+                "limitsKmh": [s.get("limitKmh") for s in secs],
+                "push": [s.get("push") for s in secs],
+                "narrow": [s.get("narrow") for s in secs],
+                "routeCompleted": run.get("completed"),
+                "routeSeconds": run.get("durationSeconds"),
+                "maxSpeedKmhBySection": run.get("maxSpeedKmhBySection"),
+                "s4SettledSpeedKmh": run.get("s4SettledSpeedKmh"),
+                "odometerM": run.get("odometerM"),
+                "travelM": run.get("travelM"),
+                "batteryS4Delta": j.get("measurements", {}).get("s4BatteryDelta"),
             }
 
 
@@ -180,6 +201,20 @@ def check_runs(checks, metrics, run_logs):
             info["climate"] = cl
             checks.append({"name": "包内运行 %s：气候已应用（[Climate] applied(...)）" % name, "ok": cl is not None,
                            "detail": {"line": cl}})
+        # P2 五段章节：loaded + 五段 enter 全覆盖 + 切段序列严格单调（无边界抖动回跳）
+        sec_loaded = "[Section] loaded(" in text and "source=bundle" in text
+        entered = sorted(set(re.findall(r"\[Section\] enter (S\d)\b", text)))
+        missing_secs = [s for s in REQUIRED_SECTIONS if s not in entered]
+        ok_sec = sec_loaded and not missing_secs
+        info["sectionLoaded"] = sec_loaded
+        info["sectionsEntered"] = entered
+        checks.append({"name": "包内运行 %s：五段章节加载（bundle）并依次进入 S1–S5" % name, "ok": ok_sec,
+                       "detail": {"loaded": sec_loaded, "entered": entered, "missing": missing_secs}})
+        seq = re.findall(r"\[Section\] enter (S\d)\b", text)
+        ok_seq = seq == list(REQUIRED_SECTIONS)
+        info["sectionSequence"] = seq
+        checks.append({"name": "包内运行 %s：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）" % name, "ok": ok_seq,
+                       "detail": {"sequence": seq}})
         runs[name] = info
     metrics["runs"] = runs
 

@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T06:01:44.062Z",
+  "ranAt": "2026-12-18T07:29:34.324Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 13,
-    "passed": 13,
+    "total": 18,
+    "passed": 18,
     "failed": 0
   },
   "errors": [],
@@ -45,6 +45,16 @@
         "path": "P1-气候系统-20261218/win-climate-probe.json",
         "pass": true,
         "subChecks": 11,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P2 五段章节与规则：pass=true 且 32 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P2-五段章节与规则-20261218/win-section-probe.json",
+        "pass": true,
+        "subChecks": 32,
         "failed": []
       }
     },
@@ -91,6 +101,34 @@
       }
     },
     {
+      "name": "包内运行 run-clear-wet.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
       "name": "包内运行 run-storm-wet.log：CinematicLook applied 且 pools>=18",
       "ok": true,
       "detail": {
@@ -107,6 +145,34 @@
       "ok": true,
       "detail": {
         "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
       }
     }
   ],
@@ -130,6 +196,11 @@
       "P1 气候系统": {
         "pass": true,
         "subChecks": 11,
+        "failed": []
+      },
+      "P2 五段章节与规则": {
+        "pass": true,
+        "subChecks": 32,
         "failed": []
       }
     },
@@ -198,6 +269,50 @@
         "fogDensity": 0.021
       }
     },
+    "sections": {
+      "loadStatus": "loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0)",
+      "ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "limitsKmh": [
+        10,
+        25,
+        25,
+        6,
+        10
+      ],
+      "push": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "narrow": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "routeCompleted": true,
+      "routeSeconds": 56.100013732910156,
+      "maxSpeedKmhBySection": {
+        "S1": 10,
+        "S2": 25,
+        "S3": 25,
+        "S4": 25,
+        "S5": 10
+      },
+      "s4SettledSpeedKmh": 6,
+      "odometerM": 194.99710083007812,
+      "travelM": 195.026123046875,
+      "batteryS4Delta": 0
+    },
     "alwaysIncludedShaders": [
       {
         "shader": "LightPool",
@@ -220,13 +335,43 @@
         "log": "run-clear-wet.log",
         "pools": 18,
         "wetRoadReady": true,
-        "climate": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴"
+        "climate": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
       },
       "run-storm-wet.log": {
         "log": "run-storm-wet.log",
         "pools": 18,
         "wetRoadReady": true,
-        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
       }
     }
   }

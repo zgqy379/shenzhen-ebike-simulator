@@ -259,3 +259,13 @@
 - 暂停面板行程统一用 `st.rideSec`（不是 `clockSec`，后者会到 940:21 量级）；城市回路线后要即时刷新 turn 提示。
 - 低端探测口径：本机无真机 GPU，SwiftShader/CPU 4x 节流在无头下均会挂起，未产出 `low-gpu-probe.json`，不要伪造低端帧率结论。
 - 评审报告迭代 2：`验收/M0/迭代闭环/评审报告-迭代2.md`；专家复测目录 `验收/M0/专家团试玩-20261218/专家/*/复测报告-迭代2.md` 与 `复测结论-迭代2.json`。
+
+## Windows 端 P2 五段章节与真实里程（2026-12-18 实测）
+
+- 路线 800 m，路线米 ≈ 世界 z × 4.016（m0demo：`routeStartZ=0.4, routeEndZ=199.6, routeScale≈4.016, bikeLaneCenterX=4.4, bikeLaneWidthM=1.8`）；世界 z 段边界 S1→S2 25.80 / S2→S3 65.64 / S3→S4 140.34 / S4→S5 175.20。`sections.json`（`Assets/Config/Rules/sections.json`，guid `11fc564d09f24fbd81f6cc39ca58a367`）打包进 ConfigBundle，运行时由 `SectionDirector` 读，`worlds` 目前只有 `m0demo` 绑定（其它场景 `no-world-binding` 不启用）。
+- 段规则：S1 限 10 / S2、S3 限 25 / S4 推行 ≤6（0.9 m/s² 自动推行到 6 km/h，超限按 4.5 m/s² 回落，电机停响）/ S5 限 10 且横向钳位 [3.6, 5.2]、碰边 1.5 m/s。切段滞回 `SwitchHysteresisM=1.0` 路线米；日志 `[Section] loaded(... hysteresisRouteM=1.0); source=bundle,sections=5`、`[Section] enter Sx worldZ=... routeM=... entrySpeedKmh=...`。
+- 真实里程：`RiderController.DistanceMeters` 与耗电按固定步刚体真实水平位移（`_lastFixedPos`/`movedM`，`Teleport`/`ResetTrip` 同步基准点）；被顶住/到墙后不增长。`M0EventRideBridge.FinishDistanceM=194.5f`（路线 195.6 m；兜底 `FinishPositionZ=199.3 && SpeedKmh<0.5`）。包内走完约 63 s、结算里程 195 m。
+- AI 车流物理阻挡：非机动车道 AI 两列（x 3.95 / 4.85，BoxCollider 0.72×1.40×1.90，12–22 km/h，临停 1.5–3 s）会顶慢/顶停玩家（实测 t≈20 s 把玩家从 x 4.40 碰偏到 4.71）；记 W-PLAY-02 待玩法评审。
+- 探针/门禁：`WinSectionProbe.Run` 32 项（`routeOdometerRealDisplacement` 要求 `|DistanceMeters − (endZ−4)| ≤ 3.0`）；`tools/win_iteration_review.py` 18 项，要求每份 run 日志含 `[Section] loaded(` 且 `source=bundle`、`[Section] enter S1–S5` 全覆盖且序列严格 S1→S2→S3→S4→S5。
+- 打包/取证坑：新增脚本后首次打包可能瞬态 `error CS`（Bee 增量重试），重打即可，以 `build.log` 无 `error CS` 且 `result=Succeeded` 为准；`M0LoopAutoDriver` 每秒打 `[M0LoopAutoDiag] t= z= x= kmh= odo= sec=` 可核里程与段；包内截图会覆盖 `build\Logs\`，要存档须先 copy 再跑下一档；构建日志被进程锁时用共享读。
+- 已知遗留（open）：W-PLAY-02 AI 物理阻挡、W-ART-06 S4/S5 无对应街景与收窄视觉（仍 M0Demo 写字楼商街）、W-QA-03 悬空 guid（`EB_电鸡精细.prefab` 30 个 hex guid 仅 14 匹配）、W-QA-08 Web `sim.js` 仍自带 SECTIONS 常量未读 `sections.json`。

@@ -40,6 +40,32 @@ public class RiderController : MonoBehaviour
     [Range(1f, 2f)]
     public float wetnessFactor = 1f;
 
+    [Header("分路段规则（P2 · 由 SectionDirector 注入；默认关闭 = 仅新国标 25 km/h 硬上限）")]
+    [Tooltip("分路段限速 km/h；<=0 表示不启用（仍受 maxSpeedKmh 硬上限约束）。")]
+    public float sectionLimitKmh = 0f;
+
+    [Tooltip("S4 步行街推行模式：电门无效，脚蹬自动 0.9 m/s² 加速到段限速，超限 4.5 m/s² 自然回落，刹车可停。")]
+    public bool pushMode = false;
+
+    [Tooltip("推行路段不耗电（true 时跳过电量扣减，Web sim.js 470–471 行）。")]
+    public bool suppressBatteryDrain = false;
+
+    [Tooltip("推行自动加速，m/s²（web/play/src/sim.js 440 行 0.9）。")]
+    public float pushAccelMps2 = 0.9f;
+
+    [Tooltip("推行时超限回落减速度，m/s²（web/play/src/sim.js 439 行 4.5）。")]
+    public float pushOverLimitDecelMps2 = 4.5f;
+
+    [Header("分路段横向钳制（P2 · S5 深巷收窄，Web sim.js 460–466 行）")]
+    [Tooltip("打开后把车横向限制在 lateralMinX..lateralMaxX 内，碰边立刻限速 lateralEdgeSpeedCapMs。")]
+    public bool lateralClampEnabled = false;
+
+    public float lateralMinX = -8f;
+    public float lateralMaxX = 8f;
+
+    [Tooltip("碰到横向边界时的限速，m/s。Web 为 1.5 m/s（5.4 km/h）。")]
+    public float lateralEdgeSpeedCapMs = 1.5f;
+
     [Header("转向")]
     [Tooltip("低速满舵的最小转弯半径，米（验收 2.5：1.8 ±10%）。")]
     public float minTurnRadiusM = 1.8f;
@@ -102,6 +128,7 @@ public class RiderController : MonoBehaviour
     private float _driveLoad;       // 本帧驱动负载，给电机声用
     private bool _configured;
     private float _initialBatteryPercent;
+    private Vector3 _lastFixedPos; // 上一物理步的位置（里程/耗电按真实位移累计，不用内部车速积分）
 
     // ---------------- 对外只读状态（HUD、电机声、验收脚本都读这里） ----------------
 
@@ -160,12 +187,25 @@ public class RiderController : MonoBehaviour
         }
     }
 
+    /// <summary>当前生效的最高车速 km/h：新国标硬上限与分路段限速取小（未启用分路段规则时即 maxSpeedKmh）。</summary>
+    public float EffectiveMaxSpeedKmh
+    {
+        get { return sectionLimitKmh > 0f ? Mathf.Min(maxSpeedKmh, sectionLimitKmh) : maxSpeedKmh; }
+    }
+
+    /// <summary>是否处于 S4 推行模式（电门无效、自动推行、不耗电）。</summary>
+    public bool PushMode
+    {
+        get { return pushMode; }
+    }
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody>();
         if (visualRoot == null && transform.childCount > 0) visualRoot = transform.GetChild(0);
         _initialBatteryPercent = batteryPercent;
         ConfigureBody();
+        _lastFixedPos = _rb != null ? _rb.position : transform.position;
     }
 
     /// <summary>
@@ -176,6 +216,7 @@ public class RiderController : MonoBehaviour
     {
         DistanceMeters = 0f;
         batteryPercent = _initialBatteryPercent;
+        _lastFixedPos = _rb != null ? _rb.position : transform.position;
     }
 
     private void ConfigureBody()
@@ -199,6 +240,26 @@ public class RiderController : MonoBehaviour
         wetnessFactor = Mathf.Clamp(factor, 1f, 2f);
     }
 
+    /// <summary>
+    /// 注入分路段规则（由 SectionDirector 在切段时调用；P2 五段章节）。
+    /// limitKmh 与 maxSpeedKmh 取小作为硬上限；push=true 时走推行分支（电门无效）；drainBattery=false 时推行不耗电。
+    /// </summary>
+    public void SetSectionRule(float limitKmh, bool push, bool drainBattery)
+    {
+        sectionLimitKmh = Mathf.Max(0f, limitKmh);
+        pushMode = push;
+        suppressBatteryDrain = !drainBattery;
+    }
+
+    /// <summary>设置横向钳制（S5 深巷收窄）：enabled=false 时关闭并恢复整条路段边界。</summary>
+    public void SetLateralClamp(bool enabled, float minX, float maxX, float edgeSpeedCapMs)
+    {
+        lateralClampEnabled = enabled;
+        lateralMinX = enabled ? Mathf.Min(minX, maxX) : -8f;
+        lateralMaxX = enabled ? Mathf.Max(minX, maxX) : 8f;
+        lateralEdgeSpeedCapMs = Mathf.Max(0f, edgeSpeedCapMs);
+    }
+
     /// <summary>切换自动化测试驱动。验收脚本用它替代键鼠输入。</summary>
     public void SetAutoDrive(bool on, float throttle, float brake, float steer)
     {
@@ -220,6 +281,7 @@ public class RiderController : MonoBehaviour
             _rb.angularVelocity = Vector3.zero;
         }
         transform.SetPositionAndRotation(position, rotation);
+        _lastFixedPos = position;
         _speedMs = 0f;
         _steerSmooth = 0f;
         _leanDeg = 0f;
@@ -246,8 +308,30 @@ public class RiderController : MonoBehaviour
         float steerRate = Time.deltaTime / Mathf.Max(0.02f, steerResponseSeconds);
         _steerSmooth = Mathf.MoveTowards(_steerSmooth, steerInput, steerRate);
 
-        // 电机声的负载：只在真正给油时为正，滑行与刹车都是 0（离线结论：滑行 L=0）。
-        _driveLoad = Mathf.Clamp01(_throttle);
+        // 电机声的负载：只在真正给油时为正，滑行与刹车都是 0（离线结论：滑行 L=0）；S4 推行时电机不工作。
+        _driveLoad = (pushMode || suppressBatteryDrain) ? 0f : Mathf.Clamp01(_throttle);
+
+        // S5 收窄的显示帧兜底：FixedUpdate 开头钳一次，物理步进后还会越出 v*dt（约 3 cm），
+        // 在 Update / LateUpdate 再拉回并把速度压到碰边限速，保证屏幕上的车不探出车道边线。
+        ApplyLateralClamp();
+    }
+
+    private void LateUpdate()
+    {
+        ApplyLateralClamp();
+    }
+
+    /// <summary>S5 深巷收窄的横向钳制：越界拉回并把车速压到碰边限速（Web sim.js 460–466 行）。</summary>
+    private void ApplyLateralClamp()
+    {
+        if (!lateralClampEnabled || _rb == null) return;
+        Vector3 p = _rb.position;
+        float cx = Mathf.Clamp(p.x, lateralMinX, lateralMaxX);
+        if (cx != p.x)
+        {
+            _rb.position = new Vector3(cx, p.y, p.z);
+            _speedMs = Mathf.Min(_speedMs, lateralEdgeSpeedCapMs);
+        }
     }
 
     private void FixedUpdate()
@@ -255,6 +339,21 @@ public class RiderController : MonoBehaviour
         ConfigureBody();
         float dt = Time.fixedDeltaTime;
         if (dt <= 0f) return;
+
+        // ---- 真实位移（里程 / 耗电口径，2026-12-18 P2 打包实跑修复） ----
+        // 问题：非机动车道被 AI 车流或围挡顶住时，内部车速 _speedMs 仍被油门顶在 25 km/h，
+        // 旧口径 `DistanceMeters += _speedMs * dt` 会在原地空转里虚增里程（实测 HUD 240 m 而车停在 z=140.34），
+        // 还会让 M0 事件闭环的终点结算提前误触发。
+        // 口径：按刚体上一物理步的真实位移（水平面）累计；Teleport / ResetTrip 会同步基准点，不把瞬移算成里程。
+        Vector3 curPos = _rb != null ? _rb.position : transform.position;
+        Vector3 stepDelta = curPos - _lastFixedPos;
+        stepDelta.y = 0f;
+        float movedM = stepDelta.magnitude;
+        _lastFixedPos = curPos;
+
+        // ---- 分路段横向钳制（S5 深巷收窄；Web sim.js 460–466 行：x < xMin 或 x > xMax 时拉回并把速度压到 1.5 m/s） ----
+        // 放在整段边界钳制之前：先把车收进车道内，再让路段边界兜底。
+        ApplyLateralClamp();
 
         // ---- 路段边界：M0 道路只有 200m，越界就停在边界并把速度清零 ----
         // 放在纵向推进之前：本帧若已在边界外，先把位置拉回并把速度归零，避免速度继续把车推出路面。
@@ -270,10 +369,29 @@ public class RiderController : MonoBehaviour
             }
         }
 
+        // 生效最高车速：新国标硬上限与分路段限速取小（Web sim.js 422 行）。
         float vMax = maxSpeedKmh / 3.6f;
+        if (sectionLimitKmh > 0f) vMax = Mathf.Min(vMax, sectionLimitKmh / 3.6f);
 
-        // ---- 纵向：加速 / 制动 / 滑行 ----
-        if (_brake > 0f)
+        // ---- 纵向：加速 / 制动 / 滑行 / S4 推行 ----
+        if (pushMode)
+        {
+            // S4 步行街推行（Web sim.js 436–440 行）：电门无效；刹车可停；超限按 4.5 m/s² 回落；否则脚蹬自动加速到段限速。
+            if (_brake > 0f)
+            {
+                float decel = (BrakeDecelMps2Dry / Mathf.Max(1f, wetnessFactor)) * _brake;
+                _speedMs = Mathf.MoveTowards(_speedMs, 0f, decel * dt);
+            }
+            else if (_speedMs > vMax)
+            {
+                _speedMs = Mathf.Max(vMax, _speedMs - pushOverLimitDecelMps2 * dt);
+            }
+            else
+            {
+                _speedMs = Mathf.Min(vMax, _speedMs + pushAccelMps2 * dt);
+            }
+        }
+        else if (_brake > 0f)
         {
             // 湿滑让制动距离变长：减速度按 wetnessFactor 折算，干地基准由验收表反推。
             float decel = (BrakeDecelMps2Dry / Mathf.Max(1f, wetnessFactor)) * _brake;
@@ -324,11 +442,12 @@ public class RiderController : MonoBehaviour
             visualRoot.localRotation = Quaternion.Euler(0f, 0f, _leanDeg);
         }
 
-        // ---- 里程与电量 ----
-        DistanceMeters += _speedMs * dt;
-        if (batteryDrainPercentPerKm > 0f)
+        // ---- 里程与电量（按真实位移，见 FixedUpdate 开头的 movedM） ----
+        DistanceMeters += movedM;
+        // 推行路段不耗电（Web sim.js 470–471 行：if (!sec.push) 才扣电量）。
+        if (!suppressBatteryDrain && batteryDrainPercentPerKm > 0f)
         {
-            batteryPercent = Mathf.Clamp(batteryPercent - (_speedMs * dt / 1000f) * batteryDrainPercentPerKm, 0f, 100f);
+            batteryPercent = Mathf.Clamp(batteryPercent - (movedM / 1000f) * batteryDrainPercentPerKm, 0f, 100f);
         }
     }
 }

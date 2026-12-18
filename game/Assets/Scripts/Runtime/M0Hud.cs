@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 
 /// <summary>
@@ -83,10 +84,12 @@ public class M0Hud : MonoBehaviour
         float s = Screen.height / 720f;
         float x = 18f * s;
         float y = 16f * s;
-        float w = 250f * s;
+        float w = 272f * s;
         ClimateDirector climate = ClimateDirector.Instance;
         bool climateOn = climate != null && climate.Applied;
-        float h = (climateOn ? 196f : 170f) * s;
+        SectionDirector sections = SectionDirector.Instance;
+        bool sectionOn = sections != null && sections.Active && sections.Current != null;
+        float h = ((climateOn ? 196f : 170f) + (sectionOn ? 20f : 0f)) * s;
 
         GUI.DrawTexture(new Rect(x - 8f * s, y - 8f * s, w, h), _panel);
 
@@ -99,8 +102,14 @@ public class M0Hud : MonoBehaviour
             y += 20f * s;
         }
 
+        if (sectionOn)
+        {
+            GUI.Label(new Rect(x, y, w, 20f * s), "路段  " + SectionLine(sections), _line);
+            y += 20f * s;
+        }
+
         float speed = rider.SpeedKmh;
-        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("速度  {0,5:F1} / {1:F0} km/h", speed, rider.maxSpeedKmh), _line);
+        GUI.Label(new Rect(x, y, w, 20f * s), string.Format("速度  {0,5:F1} / {1:F0} km/h", speed, rider.EffectiveMaxSpeedKmh), _line);
         y += 20f * s;
 
         GUI.Label(new Rect(x, y, w, 20f * s), string.Format("倾角  {0,5:F1}°  (上限 {1:F0}°)", rider.LeanAngleDeg, rider.maxLeanDeg), _line);
@@ -127,5 +136,14 @@ public class M0Hud : MonoBehaviour
             string hint = "W 加速   S / 空格 刹车   A D 转向   鼠标右键 环视   F1 隐藏   " + (M0Sfx.Muted ? "M 开声" : "M 静音");
             GUI.Label(new Rect(18f * s, Screen.height - 30f * s, Screen.width - 36f * s, 22f * s), hint, _line);
         }
+    }
+
+    private static string SectionLine(SectionDirector sections)
+    {
+        SectionDef sec = sections.Current;
+        string tail = sec.Push
+            ? "推行 ≤" + sec.LimitKmh.ToString("0", CultureInfo.InvariantCulture)
+            : "限速 " + sec.LimitKmh.ToString("0", CultureInfo.InvariantCulture);
+        return sec.Id + " " + sec.Name + " · " + tail;
     }
 }

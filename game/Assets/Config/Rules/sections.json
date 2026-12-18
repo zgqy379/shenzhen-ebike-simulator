@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "Windows 同步 Web · P2 五段章节与规则（2026-12-18，agent 生成）",
+  "generatorNote": "五段章节与分段规则的公共数据源（Web 与团结引擎共读）。数值逐项抄自 web/play/src/sim.js 的 SECTIONS / ROUTE / step()；Web 用 zNear/zFar/xMinWeb/xMaxWeb（原始世界坐标），Windows 用 startM/endM（路线距离 0–800 m）+ worlds 绑定把 800 m 路线等比映射到 M0Demo 的 200 m 路段（routeScale=800/199.2≈4.016 路线米/世界米，速度与时间不压缩）。S1 的 Web 起点 46 在出生点 42 之后 4 m，路线距离从出生点起算，S1 记 0–102 m。",
+  "id": "sections",
+  "title": "五段章节与分段规则",
+  "description": "S1 写字楼园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街（禁行电动车，只能推行）→ S5 城中村深巷。",
+  "sources": [
+    "web/play/src/sim.js SECTIONS（8–14 行）/ sectionAt（15–18 行）/ ROUTE（20–29 行）",
+    "web/play/src/sim.js step()：分路段限速 420–449 行、横向边界 460–466 行、推行不耗电 470–471 行",
+    "深圳电鸡模拟器-需求文档.md 6.2 五段结构；6.6 S5 最窄处仅容一车"
+  ],
+  "route": {
+    "lengthM": 800,
+    "startZ": 42,
+    "endZ": -758,
+    "startX": -7.15,
+    "bikeLaneL": -8.15,
+    "bikeLaneR": -5.75,
+    "roadMaxX": 7.3,
+    "laneCenterX": -7.0,
+    "hardMaxSpeedKmh": 25
+  },
+  "pushRule": {
+    "throttleEnabled": false,
+    "autoAccelMps2": 0.9,
+    "overLimitDecelMps2": 4.5,
+    "batteryDrain": false,
+    "source": "web/play/src/sim.js 436–440 行（推行分支）与 470–471 行（推行不耗电）"
+  },
+  "narrowRule": {
+    "to": "bikeLane",
+    "insetM": 0.1,
+    "edgeSpeedCapMps": 1.5,
+    "source": "web/play/src/sim.js 460–466 行：S5 把可骑范围收窄到非机动车道内 10 cm（Web xMin=-8.05、xMax=-5.65），碰到边界限速 1.5 m/s（5.4 km/h）"
+  },
+  "worlds": {
+    "m0demo": {
+      "scene": "Assets/Scenes/M0Demo.unity",
+      "routeStartZ": 0.4,
+      "routeEndZ": 199.6,
+      "bikeLaneCenterX": 4.4,
+      "bikeLaneWidthM": 1.8,
+      "note": "M0Demo 200 m 路段的骑手可达 z 区间 [0.4, 199.6] 映射到 800 m 路线（routeScale=800/199.2≈4.016 路线米/世界米）；非机动车道中心 x=4.4、宽 1.8 m（M0SceneBuilder 的 NonMotorLaneCenterX / NonMotorLaneWidthM）。"
+    }
+  },
+  "items": [
+    {
+      "id": "S1",
+      "index": 1,
+      "name": "写字楼园区出口",
+      "startM": 0,
+      "endM": 102,
+      "limitKmh": 10,
+      "push": false,
+      "narrow": false,
+      "zNear": 46,
+      "zFar": -60,
+      "hint": "园区路 · 限速 10"
+    },
+    {
+      "id": "S2",
+      "index": 2,
+      "name": "商务区辅道",
+      "startM": 102,
+      "endM": 262,
+      "limitKmh": 25,
+      "push": false,
+      "narrow": false,
+      "zNear": -60,
+      "zFar": -220,
+      "hint": "辅道 · 公交站"
+    },
+    {
+      "id": "S3",
+      "index": 3,
+      "name": "主干道三分离",
+      "startM": 262,
+      "endM": 562,
+      "limitKmh": 25,
+      "push": false,
+      "narrow": false,
+      "zNear": -220,
+      "zFar": -520,
+      "hint": "三分离 · 天桥与无人机"
+    },
+    {
+      "id": "S4",
+      "index": 4,
+      "name": "电子市场步行街",
+      "startM": 562,
+      "endM": 702,
+      "limitKmh": 6,
+      "push": true,
+      "narrow": false,
+      "zNear": -520,
+      "zFar": -660,
+      "hint": "步行街 · 请下车推行"
+    },
+    {
+      "id": "S5",
+      "index": 5,
+      "name": "城中村深巷",
+      "startM": 702,
+      "endM": 800,
+      "limitKmh": 10,
+      "push": false,
+      "narrow": true,
+      "zNear": -660,
+      "zFar": -758,
+      "xMinWeb": -8.05,
+      "xMaxWeb": -5.65,
+      "hint": "深巷 · 家就在前面"
+    }
+  ]
+}
