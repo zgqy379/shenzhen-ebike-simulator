@@ -42,8 +42,12 @@ public sealed class M0EventRideBridge : MonoBehaviour
     /// <summary>违规态最长累积时间；超过仍未被事件消费就复位，避免无限挂违章。</summary>
     private const float MaxViolationSeconds = 6f;
 
-    /// <summary>终点判定：里程到 198 m，或已顶到 199.6 m 的围挡且停住。</summary>
-    private const float FinishDistanceM = 198f;
+    /// <summary>终点判定：真实里程到 194.5 m（起点 z=4 → 约 z=198.5 m），或已顶到 199.6 m 的围挡且停住。</summary>
+    /// <remarks>
+    /// 2026-12-18 P2 打包实跑修正：旧值 198 m 是内部车速积分口径下凑出来的；RiderController 改成按真实位移记里程后，
+    /// 起点到尽头围挡满打满算只有 195.6 m，198 m 永远到不了。按真实几何改 194.5 m，兜底仍是「到围挡前 1 m 且停住」。
+    /// </remarks>
+    private const float FinishDistanceM = 194.5f;
     private const float FinishPositionZ = 199.3f;
 
     private RiderController _rider;
@@ -149,7 +153,7 @@ public sealed class M0EventRideBridge : MonoBehaviour
 
         Debug.Log("[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 " + _rider.name
             + "，定点触发区间 " + TriggerZoneStartM.ToString("F0") + "–" + TriggerZoneEndM.ToString("F0") + " m"
-            + "，终点 " + FinishDistanceM.ToString("F0") + " m");
+            + "，终点 " + FinishDistanceM.ToString("F1") + " m（真实里程，约世界 z=198.5）");
     }
 
     private void OnDestroy()

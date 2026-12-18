@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ using UnityEngine;
 /// 用途：不抢桌面焦点、不依赖键鼠注入，走 RiderController.SetAutoDrive 与 M0EventRideBridge 公共入口，
 /// 自动跑完「起步 → R01 呈现 → 自动选第一分支 → 结算 → 再来一次」，并用 ScreenCapture 落盘游戏内截图。
 /// 可选参数：-m0-event-autorestart（结算后自动点再来一次）、-m0-event-autoquit（跑完退出并写完成标记）。
+/// P2 起：接管到 SectionDirector 的切段，每进一段补一张带 HUD 的截图 m0-auto-sec-&lt;段id&gt;.png（S4 推行等 1.9 s 待车速落到 6 km/h）。
 /// 默认不启用，对正常玩法与构建零影响。
 /// </summary>
 public sealed class M0LoopAutoDriver : MonoBehaviour
@@ -26,6 +28,8 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     private bool _restarted;
     private float _resolvedAt = -1f;
     private float _summaryAt = -1f;
+    private float _lastDiagAt = -1f;
+    private string _lastSectionId = string.Empty;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -58,6 +62,34 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     {
         if (_rider == null) _rider = FindObjectOfType<RiderController>();
         if (_rider != null && _driving) _rider.SetAutoDrive(true, 1f, 0f, 0f);
+
+        // P2：切段取证——每进一段补一张带 HUD 的截图（S4 推行等车速落到 6 km/h 再拍）。
+        SectionDirector sections = SectionDirector.Instance;
+        if (sections != null && sections.Active && _driving)
+        {
+            string sid = sections.CurrentId;
+            if (!string.IsNullOrEmpty(sid) && sid != _lastSectionId)
+            {
+                _lastSectionId = sid;
+                float delay = sections.Pushing ? 1.9f : 0.7f;
+                StartCoroutine(DelayedShot("m0-auto-sec-" + sid, delay));
+                Debug.Log("[M0LoopAuto] 进入路段 " + sid + " " + sections.Current.Name
+                    + "，限速 " + sections.LimitKmh.ToString("0") + (sections.Pushing ? "（推行）" : "")
+                    + "，计划截图 m0-auto-sec-" + sid);
+            }
+        }
+
+        // P2 取证：每秒一行遥测（位置 / 内部车速 / 真实里程），用来核对「里程≈真实位移」并诊断被 AI 车流顶住等卡点。
+        if (_driving && _rider != null && Time.unscaledTime - _lastDiagAt >= 1f)
+        {
+            _lastDiagAt = Time.unscaledTime;
+            SectionDirector sd = SectionDirector.Instance;
+            Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                "[M0LoopAutoDiag] t={0:F1} z={1:F2} x={2:F2} kmh={3:F1} odo={4:F1} sec={5}",
+                Time.unscaledTime - _startAt, _rider.transform.position.z, _rider.transform.position.x,
+                _rider.SpeedKmh, _rider.DistanceMeters, sd != null && sd.Active ? sd.CurrentId : "-"));
+        }
+
         if (_bridge == null)
         {
             _bridge = FindObjectOfType<M0EventRideBridge>();
