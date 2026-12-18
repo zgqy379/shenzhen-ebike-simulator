@@ -66,7 +66,7 @@ const state = {
 
 const hud = createHud({ events: {} });
 const audio = createAudio();
-const input = createInput({ onAnyGesture: () => { audio.start().catch(() => {}); } });
+const input = createInput({ onAnyGesture: () => { audio.start().catch(() => {}); }, canPhotoTab: () => state.phase === 'playing' && (state.photoMode || !state.paused) });
 if (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || params.get('touch') === '1')) document.body.classList.add('touch');
 
 function fail(msg) {
@@ -782,6 +782,8 @@ async function main() {
     resetCamera();
     bumpReflection(70);
     lastT = performance.now();
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+    queueOnboarding();
     window.__play && (window.__play.ready = true);
   }
 
@@ -814,6 +816,32 @@ async function main() {
 
   // ---------- 固定步长循环 ----------
   let lastT = performance.now();
+  let lastWarnToast = 0, lastWarnKey = '';
+  let onboardTimers = [];
+  function computeRuleWarn(st, sec, kmh) {
+    if (st.wrongWayTime > 0.45) return { key: 'wrongway', text: '逆行 · 请立即掉头', kind: 'bad' };
+    if (st.offLaneTime > 0.5) return { key: 'offlane', text: '驶入机动车道 · 靠右回到非机动车道', kind: 'warn' };
+    if (kmh > sec.limitKmh + 1.2) return { key: 'speed-' + sec.id, text: `超速 · ${sec.id} 限速 ${sec.limitKmh} km/h（当前 ${Math.round(kmh)}）`, kind: 'warn' };
+    return { key: '', text: '', kind: 'warn' };
+  }
+  // 新手引导：首次游玩依次给出三条轻量提示（不阻塞操作；只弹一次）
+  function queueOnboarding() {
+    for (const t of onboardTimers) clearTimeout(t);
+    onboardTimers = [];
+    let seen = false;
+    try { seen = !!localStorage.getItem('szdq_onboard_v1'); localStorage.setItem('szdq_onboard_v1', '1'); } catch (e) { /* 隐私模式：每局提示一次 */ }
+    if (seen) return;
+    const hints = [
+      [1500, '靠右走非机动车道 · 别上机动车道、别逆行', 'info'],
+      [7600, '按左上角限速骑行：S1 / S5 限速 10，S2 / S3 限速 25', 'info'],
+      [14200, '路边店铺减速到 8 km/h 以下，按 E 买点东西回心态', 'info']
+    ];
+    for (const [ms, text, kind] of hints) {
+      onboardTimers.push(setTimeout(() => {
+        if (state.phase === 'playing' && !state.paused && !state.photoMode && !sim.activeEvent && !sim.banner) hud.toast(text, kind, 3000);
+      }, ms));
+    }
+  }
   let acc = 0, worldTime = 0, frameNo = 0;
   let fpsAcc = 0, fpsCount = 0, statAcc = 0;
   const frames = { calls: 0, tris: 0, fps: 0 };
@@ -900,6 +928,13 @@ async function main() {
       if (sim.activeEvent) hud.renderActiveEvent(sim.activeEvent);
       else if (sim.banner) hud.renderBannerEvent(sim.banner);
       else hud.hideEvent();
+      // 规则预警（超速 / 逆行 / 驶入机动车道）
+      const warn = state.phase === 'playing' && !state.photoMode ? computeRuleWarn(st, sectionAt(st.z), st.speed * 3.6) : { key: '', text: '', kind: 'warn' };
+      hud.setRuleWarn(warn.text, warn.kind);
+      if (warn.key && warn.key !== lastWarnKey && performance.now() - lastWarnToast > 5000 && !sim.activeEvent && !sim.banner) {
+        lastWarnToast = performance.now(); lastWarnKey = warn.key; hud.toast(warn.text, warn.kind, 2000);
+      }
+      if (!warn.key) lastWarnKey = '';
     }
     gradePass.uniforms.uTime.value = worldTime;
     if (!doRender) return;
@@ -1080,6 +1115,8 @@ async function main() {
         shopPromptText: document.getElementById('shop-prompt').textContent,
         saveCode: document.getElementById('save-code').textContent,
         chronicleAll: document.getElementById('result-chronicle-all').textContent,
+        ruleWarn: document.getElementById('rule-warn') ? document.getElementById('rule-warn').textContent : '',
+        hudHidden: document.getElementById('hud').classList.contains('hidden'),
         bodyClass: document.body.className
       };
     },

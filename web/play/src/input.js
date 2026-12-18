@@ -1,5 +1,5 @@
 // 输入抽象层（需求 5.1）：所有平台统一到 转向 / 油门 / 刹车 / 鸣笛 / 回头看 / 视角切换 / 选择 / 暂停。
-export function createInput({ onAnyGesture } = {}) {
+export function createInput({ onAnyGesture, canPhotoTab } = {}) {
   const state = {
     throttle: 0, brake: 0, steer: 0,
     left: false, right: false,
@@ -24,7 +24,10 @@ export function createInput({ onAnyGesture } = {}) {
 
   window.addEventListener('keydown', (e) => {
     const tag = e.target && e.target.tagName;
-    if (tag && /input|textarea/i.test(tag)) return;
+    if (tag && /input|textarea|select/i.test(tag)) return;
+    // 键盘可达性（2026-12-18）：焦点在按钮/链接上时，Space / Enter / Tab 交还原生行为（激活、走焦点顺序）
+    const onControl = !!(e.target && e.target.closest && e.target.closest('button, a, [role="button"]'));
+    if (onControl && (e.code === 'Space' || e.code === 'Enter' || e.code === 'Tab')) return;
     gesture();
     const k = keyMap[e.code];
     if (k) { keyState[k] = true; e.preventDefault(); return; }
@@ -39,9 +42,15 @@ export function createInput({ onAnyGesture } = {}) {
     else if (e.code === 'KeyE') edges.interact = true;
     else if (e.code === 'KeyC') edges.cinematic = true;
     else if (e.code === 'Enter') edges.capture = true;
-    else if (e.code === 'Tab') { e.preventDefault(); edges.photo = true; }
+    else if (e.code === 'Tab') {
+      // Tab=拍照仅在游玩中生效；菜单/暂停/结算界面让 Tab 正常在可聚焦控件间移动
+      const allow = typeof canPhotoTab === 'function' ? !!canPhotoTab() : true;
+      if (allow) { e.preventDefault(); edges.photo = true; }
+    }
   });
   window.addEventListener('keyup', (e) => {
+    const onControl = !!(e.target && e.target.closest && e.target.closest('button, a, [role="button"]'));
+    if (onControl && (e.code === 'Space' || e.code === 'Enter')) return;
     const k = keyMap[e.code];
     if (k) { keyState[k] = false; e.preventDefault(); }
     if (e.code === 'KeyF') state.horn = false;

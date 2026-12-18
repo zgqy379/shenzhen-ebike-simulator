@@ -1,0 +1,67 @@
+{
+  "persona": "资深游戏 UI/UX 设计师（主机 / PC / 移动端），深圳电鸡模拟器专家试玩团 · UI/UX 视觉与信息架构专家",
+  "date": "2026-12-18",
+  "round": "迭代1 复测",
+  "verdict": "通过（带少量遗留项）：首轮 25 条中 15 已修复、6 部分修复、4 未修复；城市开始/暂停/结算 HUD 透出、暂停缺面板、触屏速度簇撞踏板、emoji、热区偏小、单位大小写、小字对比度、结算残留状态等硬伤已收敛；剩余集中在经典顶部天气重复、键位提示常驻、事件编号外露、暂停面板缺行程数据及两模式结算版式/文案一致性。",
+  "resolved": [
+    {"id": "UI-01", "status": "已修复", "evidence": "C01/D01/D04 JSON：hud shown=false opacity 0；C-01/D-01 自检 vis=hidden op=0；开始面板背后无路线卡/小地图/速度簇/操作按钮"},
+    {"id": "UI-02", "status": "已修复", "evidence": "C09 JSON：hud/top-actions/route-card/mini-card/speed-cluster/hint-bar 全 shown=false op=0；D-05 结算无 HUD 透出"},
+    {"id": "UI-03", "status": "已修复", "evidence": "C07 暂停面板含继续骑行/重新开始/结束并退出；JSON pause-screen shown=true、hudVis=hidden、三按钮 true；D-03 通过；触屏 D09 三钮高 44px"},
+    {"id": "UI-04", "status": "已修复", "evidence": "D02 度量 speed-cluster y126-198、pad y308-372 无交叠；D-07 overlaps=[]；截图速度簇与 ◀▶ 分离"},
+    {"id": "UI-05", "status": "已修复", "evidence": "C02/D02 ride-meta 纯文字「白天 · 晴 · 15:30 · 电影画质」；D-02 emoji=false；emoji 清零"},
+    {"id": "UI-06", "status": "已修复", "evidence": "T-02 经典 chips 44×44；D-08 顶栏四钮 86/50/85/50×44、踏板 64×64；btn-primary 48/56px"},
+    {"id": "UI-07", "status": "已修复", "evidence": "C02/D02/C09 速度单位统一小写 km/h"},
+    {"id": "UI-10", "status": "已修复", "evidence": "X-01：经典 faintOnBg 6.72/subOnBg 9.16，城市 7.21/9.34；A14 标签 ct6.74；A03 后果 ct6.51，均 ≥4.5"},
+    {"id": "UI-13", "status": "已修复", "evidence": "C01/D01 第 4 格「4 时段氛围」；D-02 modes=自由兜风/路线挑战·计时、emoji=false"},
+    {"id": "UI-18", "status": "已修复", "evidence": "C02/C05/C06 ride-meta：白天/入夜/雨夜；无「暮/夜骑」单字词组"},
+    {"id": "UI-21", "status": "已修复", "evidence": "A14 JSON event-banner/shop-prompt/toast 全 shown=false op=0；结算无事件卡/店铺提示残留"},
+    {"id": "UI-22", "status": "已修复", "evidence": "C09 23.3、touch-result 31.1、city-result 25.4 km/h；评级格「—」兜底；D-05 avg=25.4 rating=A best 行就位"},
+    {"id": "UI-23", "status": "已修复", "evidence": "A01 brand-en ct6.74（首轮 3.97）"},
+    {"id": "UI-24", "status": "已修复", "evidence": "C01 kicker「真实地图模式 · 自由兜风 / 路线挑战」；无 WEB 成品线/OSM 2026-12/具体楼宇名"},
+    {"id": "UI-25", "status": "已修复", "evidence": "B01/B04/D01 JSON touch-ui shown=false；开始/暂停/结算面板背后无摇杆/踏板透出"}
+  ],
+  "open": [
+    {"id": "UI-08", "status": "未修复", "evidence": "A02/B02/A13 截图 weather-chip「夏 · 白天 · 晴」与时钟卡 day「夏 · 白天 · 下班」同屏重复；JSON 两 textEls 并列", "suggestion": "时钟卡只留时间+时段，天气词并入 weather-chip"},
+    {"id": "UI-11", "status": "未修复", "evidence": "A02/D02 hint-bar 仍常驻全量键位；无自动淡出/开关证据", "suggestion": "起步数秒后淡出，仅保留当前模式键位，提供显示开关"},
+    {"id": "UI-17", "status": "未修复", "evidence": "A03 事件头「交通类 T03」、B03 与 classic-touch-event「人物类 P01」仍外露；JSON A03 textEls T03 fs11", "suggestion": "事件编号移入标题括号或隐藏，事件头只留类别+倒计时"},
+    {"id": "UI-20", "status": "未修复", "evidence": "A07/B04 暂停面板只有气候 chips+画质/声音/配乐+继续/重开，无进度/电量/心态/用时行", "suggestion": "面板顶部加一行精简行程数据（里程/进度/电量/心态/用时）"},
+    {"id": "UI-09", "status": "部分修复", "evidence": "A01 开始刻度 S2「商务辅道」、S3「三分离」；HUD 已为「商务区辅道」「主干道三分离」，开始刻度未同步", "suggestion": "站名单数据源，开始界面同步改名"},
+    {"id": "UI-12", "status": "部分修复", "evidence": "A11 shop-prompt shown=true；A05 prompt+toast 同屏；A12 已隐藏；A08 第一人称 3D 仪表与 HUD 速度/电量双显", "suggestion": "出半径即隐藏提示；toast 互斥；第一人称 telemetry 只留钱包/心态"},
+    {"id": "UI-14", "status": "部分修复", "evidence": "C02/D02 路线卡主标题仍「无名支路」；已新增「目标 回白石洲」", "suggestion": "兜底显示走廊主路深南大道，无名时降级只显示下一段"},
+    {"id": "UI-15", "status": "部分修复", "evidence": "C09 结算居中 560px 深卡，A14 经典左侧收据式；已共用琥珀顶条+发丝线网格语言，对齐方式与版面规格仍不一致", "suggestion": "统一面板对齐与间距/字号档位"},
+    {"id": "UI-16", "status": "部分修复", "evidence": "B01 触屏开始已隐藏 rules-tip/start-route；B05 竖屏右侧仍亮天空，S5 站名落亮背景对比偏低，chips 换行到亮区", "suggestion": "竖屏均匀深色背板，站名不裁切、chips 不落亮背景"},
+    {"id": "UI-19", "status": "部分修复", "evidence": "city.html 203 minimap 画布属性 220×220，CSS 170×170（触屏 124×124），属性与 CSS 未对齐", "suggestion": "画布属性按 DPR 与 CSS 尺寸对齐"}
+  ],
+  "newFindings": [
+    {"id": "UI-R-01", "level": "P2", "title": "城市退出确认框主按钮「继续骑」与暂停面板「继续骑行」不一致，像被截断", "evidence": "D03 截图；city.html 299 #btn-confirm-cancel 文案「继续骑」；JSON D03 textEls「继续骑」fs14", "suggestion": "统一为「继续骑行」"},
+    {"id": "UI-R-02", "level": "P2", "title": "城市结算副文重复网格里程/用时/评级数据", "evidence": "city-result-1440x810.png、C09 截图；JSON C09 sub 复述 7.8 km/18:20/评级 A，与下方三格重复", "suggestion": "副文只留情绪/场景描述，数据格承担里程/用时/评级"},
+    {"id": "UI-R-03", "level": "P3", "title": "城市触屏顶栏 4 钮置底中与踏板同处底部行，窄屏可能挤压", "evidence": "D02 度量 top-actions 295.76×44 y326；pad-left x18、pad-right x688；当前 844 无重叠（D-07）", "suggestion": "窄屏断点下顶栏收图标钮或换行到顶部"},
+    {"id": "UI-R-04", "level": "P3", "title": "城市开始骑手格标签「三角面写实骑手」语序拗口", "evidence": "C01/D01 截图；JSON textEls「35k / 三角面写实骑手」", "suggestion": "标签改「写实骑手 · 35k 面」，数字与名词不混排"}
+  ],
+  "metricsBefore": {
+    "P0": 0,
+    "P1": 6,
+    "P2": 15,
+    "P3": 4,
+    "total": 25,
+    "scores": {"视觉层级": 7, "可读性": 6, "一致性": 5, "可发现性": 6, "移动端适配": 5, "细节": 6}
+  },
+  "metricsAfter": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 6,
+    "P3": 2,
+    "resolved": 15,
+    "partial": 6,
+    "open": 4,
+    "newFindings": 4,
+    "scores": {"视觉层级": 8, "可读性": 7, "一致性": 7, "可发现性": 7, "移动端适配": 7, "细节": 7}
+  },
+  "unverified": [
+    "未跑独立 Playwright 探针；对比度/热区/遮挡取自重采 JSON 与截图互证，未真机校色",
+    "触屏为无头 844×390 / 390×844 模拟，未真机点按；安全区、触控反馈、手掌遮挡未验证",
+    "城市均速来自本轮采集路径；长时间自动骑行 soak 与低亮 GPU 可读性未测",
+    "WebGL 失败、路线数据加载失败、存档码解析失败、网络异常等空态/错误态本轮未覆盖",
+    "已知限制（行人仅 walk、车流剪影、门架牌偏大、低端 GPU 未测、真实立面贴图未还原）不计入新发现"
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "persona": "核心玩法与手感专家：做过多款动作/竞速/开放世界系统设计的资深策划，同时代表第一次打开游戏的普通玩家；基于采集截图、UI 度量、源码核对与轻量探针实测评审。",
+  "scores": {
+    "核心循环": { "classic": 6, "city": 4, "note": "经典闭环完整但单薄；城市只有出发→到达。" },
+    "上手引导": { "classic": 5, "city": 4, "note": "桌面键位全但密；触屏首局缺情境指引。" },
+    "操控手感": { "classic": 6, "city": 5, "note": "经典参数贴需求基准；城市起步偏冲、无转向回正。" },
+    "镜头与速度感": { "classic": 6, "city": 6, "note": "FOV 随速与电影镜头落地；第一人称挡镜、城市骑手偏小。" },
+    "事件节奏": { "classic": 6, "city": 2, "note": "经典有慢动作决策缓冲但密度低；城市无事件。" },
+    "规则传达": { "classic": 4, "city": 3, "note": "限速/违规/推车规则藏在小字缺预警；城市基本无规则可传达。" },
+    "店铺互动": { "classic": 4, "city": 1, "note": "经典提示不锚定、回报薄；城市无店铺。" },
+    "结算与重玩": { "classic": 4, "city": 3, "note": "结局框架在但缺进度对比；城市仅三项数据。" },
+    "两模式定位与一致性": { "classic": 4, "city": 4, "note": "分工没在界面讲清，按键集与暂停形态不一致。" }
+  },
+  "highlights": [
+    {
+      "title": "经典五段规则链路跑通",
+      "evidence": "probe-result.json classicSectionS4/classicSectionS5/classicAfterChoice；截图 A10、A14；0 控制台错误。"
+    },
+    {
+      "title": "事件决策有缓冲与具体反馈",
+      "evidence": "A03、A04；probe-result.json classicEventT03/classicAfterChoice（T03 倒计时 5.83s，三选项后果简述，选择后 toast 具体文案）。"
+    },
+    {
+      "title": "气候×时段×天气覆盖广且有落地效果",
+      "evidence": "A12 黄昏 S5、A13 入夜暴雨；README:39-40（雨天反光/撑伞/闪电补光）。"
+    },
+    {
+      "title": "城市导航三件套齐全",
+      "evidence": "C01–C06；playtest-metrics.json cityHud（小地图/路线卡/剩余里程/进度条/速度簇，四时段三档画质）。"
+    },
+    {
+      "title": "触屏基础链路落地并验证",
+      "evidence": "B02、B03、D02、D03；probe-result.json cityAfterExit.startVisible=true（摇杆/踏板/事件卡可点/暂停/退出回开始）。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "P&S-01",
+      "severity": "P1",
+      "area": "上手引导",
+      "title": "新手引导不足，触屏首局缺情境提示",
+      "evidence": "A01 键位表；index.html:436-447、index.html:246；B01、B02 触屏无键位表；city.html:117；probe-result.json classicAfterStart。",
+      "impact": "新玩家首局靠猜，事件选项与店铺互动容易整局漏掉。",
+      "suggestion": "首局前 30–60s 分步浮层（出发→靠近店铺按 E→事件按 1/2/3）；触屏事件选项行加大触控热区并高亮；首次出现的操作给一次角标提示。"
+    },
+    {
+      "id": "P&S-02",
+      "severity": "P1",
+      "area": "规则传达",
+      "title": "限速/压线/逆行缺可视化预警，违规只有事后事件",
+      "evidence": "sim.js:399 限速硬上限；sim.js:469-481 offLaneTime/wrongWayTime 2–2.5s 阈值；sim.js:457-460 R04；A02 routeHint「园区路·限速 10」；playtest-metrics.json classic-riding。",
+      "impact": "玩家不清楚自己是否违规，守规矩 vs 抄近道的核心张力没被传达。",
+      "suggestion": "速度表超本段限速变红/闪烁；压线 1s 先黄字提醒再触发事件；接近 S4 入口提前告示「步行街禁行电动车」。"
+    },
+    {
+      "id": "P&S-03",
+      "severity": "P1",
+      "area": "城市定位",
+      "title": "城市模式无规则/互动闭环，与经典割裂",
+      "evidence": "README:98-102；city_main.js 无事件/商店模块；C02–C06；C07 仅 toast；C09 结算仅里程/用时/均速；probe-result.json cityPaused。",
+      "impact": "玩家不知道城市模式该做什么，7.8km 长路段节奏单调，两套模式像半成品拼接。",
+      "suggestion": "开始界面讲清分工（经典=叙事事件局；真实地图=自由兜风/路线挑战）；补暂停面板；加少量路边打卡点/便利店或路线目标（最短用时、不偏离路线）。"
+    },
+    {
+      "id": "P&S-04",
+      "severity": "P1",
+      "area": "导航与触屏",
+      "title": "城市路线导航引导弱，触屏缺暂停/回路线按钮",
+      "evidence": "city_main.js:396 offRoute>17；city_main.js:459 KeyR；city_main.js:475-480 touch pads；city.html:167-168；probe-result.json cityReady/cityAfterStart road=无名支路；D02、D03。",
+      "impact": "触屏玩家偏航后无法一键回路线也无法暂停；桌面玩家缺路口决策提示。",
+      "suggestion": "路名兜底用路段名；接近路口画转向箭头；触屏补暂停与「回路线」按钮。"
+    },
+    {
+      "id": "P&S-05",
+      "severity": "P1",
+      "area": "事件UI",
+      "title": "事件卡与 HUD/触控层大面积叠压",
+      "evidence": "度量 A03 hud/event-banner 169800；B03 hud/event-banner 147160、event-banner/touch-ui 147160；B02 多处 subOverlap；截图 A03、B03。",
+      "impact": "关键选项与速度/里程信息互相遮挡，触屏易误触油门/刹车。",
+      "suggestion": "事件弹出时速度簇/路线卡收为窄条；触控踏板在事件期间隐藏或下移；事件卡选项全宽排列。"
+    },
+    {
+      "id": "P&S-06",
+      "severity": "P2",
+      "area": "店铺互动",
+      "title": "店铺提示不锚定店面，购买后无店面反馈",
+      "evidence": "A05、A06；sim.js:33-39 SHOP_SPOTS side；sim.js:342-359；度量 A05 subOverlap event-layer/shop-prompt。",
+      "impact": "玩家找不到该停在哪、买了什么；店铺存在感弱。",
+      "suggestion": "气泡贴到对应侧人行道/门头并高亮目标店面；购买后门头出已购标记或摊位动作；提示文案补左侧/右侧。"
+    },
+    {
+      "id": "P&S-07",
+      "severity": "P2",
+      "area": "店铺互动",
+      "title": "店铺互动回报薄，无选择层",
+      "evidence": "sim.js:350-357；A06 toast（心态+6/钱包-5/耽误4分钟，一次 E 直接消费）。",
+      "impact": "7 家店像 7 个一次性 buff，重访动力低。",
+      "suggestion": "每店 2–3 个选项（主食/小吃/饮料），形成心态/耗时/钱包权衡；至少购买后有摊位音效/动作反馈。"
+    },
+    {
+      "id": "P&S-08",
+      "severity": "P2",
+      "area": "事件节奏",
+      "title": "单局事件触达少，节奏偏疏",
+      "evidence": "sim.js:201 间隔表（S1 20–30s）；A14 化解事件 1 个；playtest-metrics.json classic-result eventsResolved=1；probe-result.json classicAfterChoice eventsResolved=1。",
+      "impact": "事件库厚度没被玩家感知，连续两局体验差异小。",
+      "suggestion": "缩短 S1/S2 间隔或提高同局事件密度；结算页标注本局命中 X/58、未解锁 Y；事件池按段更稳定轮转。"
+    },
+    {
+      "id": "P&S-09",
+      "severity": "P2",
+      "area": "结算与重玩",
+      "title": "结算重玩动力与进度反馈弱",
+      "evidence": "A14；hud.js:77-93；playtest-metrics.json classic-result resultEnding=平凡的一天、chronicleAll=0 条。",
+      "impact": "玩家打完一局不知道下一局目标。",
+      "suggestion": "结算页展示 7 结局解锁进度、距下一档结局的差距、推荐气候组合；最佳用时/均速做对比。"
+    },
+    {
+      "id": "P&S-10",
+      "severity": "P2",
+      "area": "镜头",
+      "title": "第一人称后视镜挡镜，仪表与 HUD 重复",
+      "evidence": "A08；main.js:491 first 分支；main.js:520 FOV 72。",
+      "impact": "第一人称可用度低，信息冗余。",
+      "suggestion": "后视镜缩小/半透或默认隐藏；仪表只保留一组，第一人称下精简 HUD。"
+    },
+    {
+      "id": "P&S-11",
+      "severity": "P2",
+      "area": "场景",
+      "title": "段间裁剪出现黑色星幕缝隙",
+      "evidence": "A03、A04 两侧黑色噪点面板；README:37 sections 按 z 只显示当前段 ±24m；probe-result.json classicSectionS4 sections.visible。",
+      "impact": "画面半成品感，尤其事件卡背景。",
+      "suggestion": "段间加远景楼群/雾幕遮缝，或扩大可见段范围；缝隙处贴统一天空/远景。"
+    },
+    {
+      "id": "P&S-12",
+      "severity": "P2",
+      "area": "触屏排版",
+      "title": "触屏/竖屏叠压与文字溢出",
+      "evidence": "度量 B02/B03/B05/D01/D02 subOverlap/overlapPairs；B05 竖屏 chips 叠字、按钮文字裁切；D01。",
+      "impact": "小屏可读性与触控准确率下降。",
+      "suggestion": "触屏事件/暂停时重排控件位置；竖屏先做最小可用或明确标注仅横屏；chips 限制两行内换行。"
+    },
+    {
+      "id": "P&S-13",
+      "severity": "P2",
+      "area": "一致性",
+      "title": "两模式操作口径与暂停形态不一致",
+      "evidence": "README:22 vs README:98；index.html:368-373 经典触屏鸣笛；city.html:167-168 城市触屏仅方向/刹/油；C07 城市暂停仅 toast。",
+      "impact": "跨模式切换时功能预期落空。",
+      "suggestion": "统一按钮集与暂停面板，缺失功能灰显或注明；城市补鸣笛/暂停/回路线触控入口。"
+    },
+    {
+      "id": "P&S-14",
+      "severity": "P2",
+      "area": "结算数据",
+      "title": "城市结算数据未校验，缺重玩目标",
+      "evidence": "C09 平均速度 2003.1 km/h；city_main.js:238-242 avg=total/(t/3600)；playtest-metrics.json city-result elapsed 13.97s、avg 2003.1。",
+      "impact": "结算数字可信度低，缺乏反复骑行的驱动。",
+      "suggestion": "记录个人最佳用时/均速并对比；对异常短时里程做兜底显示；补挑战目标（最快、最少偏离）。"
+    }
+  ],
+  "top5": [
+    {
+      "rank": 1,
+      "title": "新手情境引导 + 触屏事件选项热区",
+      "cost": "低",
+      "benefit": "高",
+      "note": "首局分步浮层讲清出发、店铺 E、事件 1/2/3；触屏选项行加大热区并高亮，降低首局流失与误触。"
+    },
+    {
+      "rank": 2,
+      "title": "规则可视化：超速/压线/逆行预警 + 限速常驻",
+      "cost": "中",
+      "benefit": "高",
+      "note": "速度表超限变红、压线先黄字提醒、S4 入口提前告示，把守规矩 vs 抄近道的张力落到 HUD。"
+    },
+    {
+      "rank": 3,
+      "title": "城市模式补齐定位与基础闭环",
+      "cost": "中高",
+      "benefit": "高",
+      "note": "开始界面讲清分工；补暂停面板、路口转向引导、触屏暂停/回路线入口；加少量打卡点或路线挑战目标。"
+    },
+    {
+      "rank": 4,
+      "title": "店铺锚定与回报分层",
+      "cost": "中",
+      "benefit": "中高",
+      "note": "气泡贴店面、目标店面高亮、购买后门头反馈；每店 2–3 个选项做心态/耗时/钱包权衡。"
+    },
+    {
+      "rank": 5,
+      "title": "结算进度与重玩目标",
+      "cost": "低",
+      "benefit": "中",
+      "note": "7 结局解锁进度、距下一档结局的差距、推荐气候组合、最佳用时/均速对比。"
+    }
+  ],
+  "unverified": [
+    "音频听感未验：无头环境仅验解码/总线/权重/电机数值，真实扬声器、真机 GPU 与手机扬声器未测。",
+    "城市结算用时/均速来自调试瞬移（elapsed 13.97s、avg 2003.1 km/h），不代表真实骑行；7.8km 真实时长与节奏未验。",
+    "事件库 58 个仅实测 T03 一条链路；其余事件分支、反馈文案、气候匹配未逐一验证。",
+    "触屏为无头 844×390 / 390×844 截图，非真机触摸；热区大小、误触、多指与竖屏握持未验。",
+    "A10/A12 第一人称与 A12 位置为采集脚本 setCamera('tail') 无效参数造成，已勘误不计缺陷。",
+    "行人仅 walk 步态、建筑贴路折返、车流剪影、门架偏大、低端真机未测为已知限制，未重复列为新发现。",
+    "探针走 lite=1 软件渲染通道，本报告不引用任何 FPS/帧率结论。"
+  ]
+}

@@ -1,0 +1,972 @@
+
+=== city-C01-开始界面-桌面.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 8
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+    - button.chip.active | "白天 15:30" | {"x":116,"y":494,"w":65,"h":31}
+    - button.chip | "黄昏 17:40" | {"x":197,"y":494,"w":65,"h":31}
+    - button.chip | "入夜 20:00" | {"x":279,"y":494,"w":65,"h":31}
+    - button.chip | "雨夜 21:10" | {"x":360,"y":494,"w":65,"h":31}
+    - a | "← 返回五段章节" | {"x":569,"y":675,"w":83,"h":18}
+  overlapPairs:
+    - hud × start-screen area=1166400
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18800
+    - hud × hint-bar area=10920
+    - start-screen × top-actions area=5697
+    - start-screen × route-card area=21896
+    - start-screen × mini-card area=39292
+    - start-screen × speed-cluster area=18800
+    - start-screen × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18800
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  start-screen({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":690,"w":188,"h":100})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 10
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+    * button.chip.active | "白天 15:30" | {"x":116,"y":494,"w":65,"h":31} fs=13 cr=16.72
+    * button.chip | "黄昏 17:40" | {"x":197,"y":494,"w":65,"h":31} fs=13 cr=9.34
+    * button.chip | "入夜 20:00" | {"x":279,"y":494,"w":65,"h":31} fs=13 cr=9.34
+    * button.chip | "雨夜 21:10" | {"x":360,"y":494,"w":65,"h":31} fs=13 cr=9.34
+    * button#btn-start.btn-primary | "开始下班 · 7.8 km" | {"x":72,"y":611,"w":580,"h":52} fs=22 cr=10.2
+    * a | "← 返回五段章节" | {"x":569,"y":675,"w":83,"h":18} fs=11.5 cr=9.34
+
+=== city-C02-骑行-白天.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18800
+    - hud × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18800
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":690,"w":188,"h":100})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C03-骑行-中段1800m.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18800
+    - hud × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18800
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":690,"w":188,"h":100})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C04-骑行-黄昏.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18612
+    - hud × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18612
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":691,"w":188,"h":99})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C05-骑行-入夜.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18612
+    - hud × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18612
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":691,"w":188,"h":99})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C06-骑行-雨夜.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18612
+    - hud × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18612
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":691,"w":188,"h":99})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C07-暂停.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18612
+    - hud × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18612
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × div#toast.show:已暂停 · 按 Esc 继续 area=4818
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  toast({"x":647,"y":24,"w":146,"h":33})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":691,"w":188,"h":99})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C08-隐藏界面H.json  [1440x810 dpr=1] body="hide-hud"
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "显示界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  containers: toast({"x":680,"y":24,"w":80,"h":33})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":691,"w":188,"h":99})
+  interactive: 4
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "显示界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+
+=== city-C09-终点结算.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27}
+  overlapPairs:
+    - hud × result-screen area=1166400
+    - hud × top-actions area=5697
+    - hud × route-card area=21896
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=18612
+    - hud × hint-bar area=10920
+    - result-screen × top-actions area=5697
+    - result-screen × route-card area=21896
+    - result-screen × mini-card area=39292
+    - result-screen × speed-cluster area=18612
+    - result-screen × hint-bar area=10920
+  subOverlaps:
+    - div.vignette: × div#route-card: area=21896
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=18612
+    - div.vignette: × div#hint-bar:油门刹车 · 转向 · 回到路线 area=10920
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  result-screen({"x":0,"y":0,"w":1440,"h":810})  top-actions({"x":1208,"y":761,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":119})  mini-card({"x":1230,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":691,"w":188,"h":99})  hint-bar({"x":538,"y":758,"w":364,"h":30})
+  interactive: 7
+    * canvas#scene | "" | {"x":0,"y":0,"w":1440,"h":810} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":1208,"y":761,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":1291,"y":761,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":1374,"y":761,"w":44,"h":27} fs=10.5 cr=16.72
+    * button#btn-again.btn-primary | "再骑一次" | {"x":471,"y":490,"w":310,"h":43} fs=18 cr=10.2
+    * button#btn-back-start.btn-ghost | "换个时段" | {"x":789,"y":490,"w":80,"h":43} fs=12.5 cr=16.14
+    * a.btn-ghost | "回五段章节" | {"x":877,"y":490,"w":93,"h":43} fs=12.5 cr=16.14
+
+=== city-D01-开始界面-移动横屏844x390.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 9
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":612,"y":267,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":695,"y":267,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":778,"y":267,"w":44,"h":27}
+    - button.chip.active | "白天 15:30" | {"x":86,"y":258,"w":65,"h":31}
+    - button.chip | "黄昏 17:40" | {"x":168,"y":258,"w":65,"h":31}
+    - button.chip | "入夜 20:00" | {"x":249,"y":258,"w":65,"h":31}
+    - button.chip | "雨夜 21:10" | {"x":330,"y":258,"w":65,"h":31}
+    - button#btn-start.btn-primary | "开始下班 · 7.8 km" | {"x":42,"y":297,"w":473,"h":37}
+    - a | "← 返回五段章节" | {"x":42,"y":367,"w":76,"h":17}
+  overlapPairs:
+    - hud × start-screen area=329160
+    - hud × top-actions area=5697
+    - hud × route-card area=19872
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=14288
+    - start-screen × top-actions area=5697
+    - start-screen × route-card area=19872
+    - start-screen × mini-card area=39292
+    - start-screen × speed-cluster area=14288
+  subOverlaps:
+    - div.vignette: × div#route-card: area=19872
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=14288
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × div#pad-left.touch-pad: area=8308
+    - div.vignette: × button:◀ area=3844
+    - div.vignette: × button:▶ area=3844
+    - div.vignette: × div#pad-right.touch-pad: area=8308
+    - div.vignette: × button:刹 area=3844
+    - div.vignette: × button:油 area=3844
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div#speed-cluster: × div#pad-left.touch-pad: area=7680
+    - div#speed-cluster: × button:◀ area=3360
+    - div#speed-cluster: × button:▶ area=3720
+  containers: hud({"x":0,"y":0,"w":844,"h":390})  start-screen({"x":0,"y":0,"w":844,"h":390})  top-actions({"x":612,"y":267,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":108})  mini-card({"x":634,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":294,"w":188,"h":76})
+  interactive: 14
+    * canvas#scene | "" | {"x":0,"y":0,"w":844,"h":390} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":612,"y":267,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":695,"y":267,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":778,"y":267,"w":44,"h":27} fs=10.5 cr=16.72
+    * button | "◀" | {"x":18,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "▶" | {"x":90,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "刹" | {"x":692,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "油" | {"x":764,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button.chip.active | "白天 15:30" | {"x":86,"y":258,"w":65,"h":31} fs=13 cr=16.72
+    * button.chip | "黄昏 17:40" | {"x":168,"y":258,"w":65,"h":31} fs=13 cr=9.34
+    * button.chip | "入夜 20:00" | {"x":249,"y":258,"w":65,"h":31} fs=13 cr=9.34
+    * button.chip | "雨夜 21:10" | {"x":330,"y":258,"w":65,"h":31} fs=13 cr=9.34
+    * button#btn-start.btn-primary | "开始下班 · 7.8 km" | {"x":42,"y":297,"w":473,"h":37} fs=18 cr=10.2
+    * a | "← 返回五段章节" | {"x":42,"y":367,"w":76,"h":17} fs=10.5 cr=9.34
+
+=== city-D02-骑行-移动横屏.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":612,"y":267,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":695,"y":267,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":778,"y":267,"w":44,"h":27}
+  overlapPairs:
+    - hud × top-actions area=5697
+    - hud × route-card area=19872
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=14288
+  subOverlaps:
+    - div.vignette: × div#route-card: area=19872
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=14288
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × div#pad-left.touch-pad: area=8308
+    - div.vignette: × button:◀ area=3844
+    - div.vignette: × button:▶ area=3844
+    - div.vignette: × div#pad-right.touch-pad: area=8308
+    - div.vignette: × button:刹 area=3844
+    - div.vignette: × button:油 area=3844
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div#speed-cluster: × div#pad-left.touch-pad: area=7680
+    - div#speed-cluster: × button:◀ area=3360
+    - div#speed-cluster: × button:▶ area=3720
+  containers: hud({"x":0,"y":0,"w":844,"h":390})  top-actions({"x":612,"y":267,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":108})  mini-card({"x":634,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":294,"w":188,"h":76})
+  interactive: 8
+    * canvas#scene | "" | {"x":0,"y":0,"w":844,"h":390} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":612,"y":267,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":695,"y":267,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":778,"y":267,"w":44,"h":27} fs=10.5 cr=16.72
+    * button | "◀" | {"x":18,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "▶" | {"x":90,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "刹" | {"x":692,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "油" | {"x":764,"y":310,"w":62,"h":62} fs=20 cr=16.72
+
+=== city-D03-点击退出后.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 9
+    - button#btn-quality.mini-btn | "画质：电影" | {"x":612,"y":267,"w":78,"h":27}
+    - button#btn-hud.mini-btn | "隐藏界面 H" | {"x":695,"y":267,"w":77,"h":27}
+    - button#btn-exit.mini-btn | "退出" | {"x":778,"y":267,"w":44,"h":27}
+    - button.chip.active | "白天 15:30" | {"x":86,"y":258,"w":65,"h":31}
+    - button.chip | "黄昏 17:40" | {"x":168,"y":258,"w":65,"h":31}
+    - button.chip | "入夜 20:00" | {"x":249,"y":258,"w":65,"h":31}
+    - button.chip | "雨夜 21:10" | {"x":330,"y":258,"w":65,"h":31}
+    - button#btn-start.btn-primary | "开始下班 · 7.8 km" | {"x":42,"y":297,"w":473,"h":37}
+    - a | "← 返回五段章节" | {"x":42,"y":367,"w":76,"h":17}
+  overlapPairs:
+    - hud × start-screen area=329160
+    - hud × top-actions area=5697
+    - hud × route-card area=19872
+    - hud × mini-card area=39292
+    - hud × speed-cluster area=14288
+    - start-screen × top-actions area=5697
+    - start-screen × route-card area=19872
+    - start-screen × mini-card area=39292
+    - start-screen × speed-cluster area=14288
+  subOverlaps:
+    - div.vignette: × div#route-card: area=19872
+    - div.vignette: × div#mini-card: area=39292
+    - div.vignette: × div#speed-cluster: area=14288
+    - div.vignette: × div#top-actions: area=5697
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div.vignette: × div#pad-left.touch-pad: area=8308
+    - div.vignette: × button:◀ area=3844
+    - div.vignette: × button:▶ area=3844
+    - div.vignette: × div#pad-right.touch-pad: area=8308
+    - div.vignette: × button:刹 area=3844
+    - div.vignette: × button:油 area=3844
+    - div.vignette: × button#btn-quality.mini-btn:画质：电影 area=2106
+    - div.vignette: × button#btn-hud.mini-btn:隐藏界面 H area=2079
+    - div.vignette: × button#btn-exit.mini-btn:退出 area=1188
+    - div#speed-cluster: × div#pad-left.touch-pad: area=7680
+    - div#speed-cluster: × button:◀ area=3360
+    - div#speed-cluster: × button:▶ area=3720
+  containers: hud({"x":0,"y":0,"w":844,"h":390})  start-screen({"x":0,"y":0,"w":844,"h":390})  top-actions({"x":612,"y":267,"w":211,"h":27})  route-card({"x":22,"y":18,"w":184,"h":108})  mini-card({"x":634,"y":18,"w":188,"h":209})  speed-cluster({"x":24,"y":294,"w":188,"h":76})
+  interactive: 14
+    * canvas#scene | "" | {"x":0,"y":0,"w":844,"h":390} fs=16 cr=16.72
+    * button#btn-quality.mini-btn | "画质：电影" | {"x":612,"y":267,"w":78,"h":27} fs=10.5 cr=16.72
+    * button#btn-hud.mini-btn | "隐藏界面 H" | {"x":695,"y":267,"w":77,"h":27} fs=10.5 cr=16.72
+    * button#btn-exit.mini-btn | "退出" | {"x":778,"y":267,"w":44,"h":27} fs=10.5 cr=10.81
+    * button | "◀" | {"x":18,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "▶" | {"x":90,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "刹" | {"x":692,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button | "油" | {"x":764,"y":310,"w":62,"h":62} fs=20 cr=16.72
+    * button.chip.active | "白天 15:30" | {"x":86,"y":258,"w":65,"h":31} fs=13 cr=16.72
+    * button.chip | "黄昏 17:40" | {"x":168,"y":258,"w":65,"h":31} fs=13 cr=9.34
+    * button.chip | "入夜 20:00" | {"x":249,"y":258,"w":65,"h":31} fs=13 cr=9.34
+    * button.chip | "雨夜 21:10" | {"x":330,"y":258,"w":65,"h":31} fs=13 cr=9.34
+    * button#btn-start.btn-primary | "开始下班 · 7.8 km" | {"x":42,"y":297,"w":473,"h":37} fs=18 cr=10.2
+    * a | "← 返回五段章节" | {"x":42,"y":367,"w":76,"h":17} fs=10.5 cr=9.34
+
+=== classic-A01-开始界面-桌面.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 26
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button.chip | "春" | {"x":124,"y":332,"w":23,"h":30}
+    - button.chip.active | "夏" | {"x":147,"y":332,"w":23,"h":30}
+    - button.chip | "秋" | {"x":169,"y":332,"w":23,"h":30}
+    - button.chip | "冬" | {"x":192,"y":332,"w":23,"h":30}
+    - button.chip.active | "白天" | {"x":124,"y":363,"w":35,"h":30}
+    - button.chip | "黄昏" | {"x":159,"y":363,"w":35,"h":30}
+    - button.chip | "蓝调" | {"x":194,"y":363,"w":35,"h":30}
+    - button.chip | "入夜" | {"x":229,"y":363,"w":35,"h":30}
+    - button.chip | "深夜" | {"x":264,"y":363,"w":35,"h":30}
+    - button.chip.active | "晴" | {"x":124,"y":394,"w":23,"h":30}
+    - button.chip | "阴" | {"x":147,"y":394,"w":23,"h":30}
+    - button.chip | "小雨" | {"x":169,"y":394,"w":35,"h":30}
+    - button.chip | "暴雨" | {"x":204,"y":394,"w":35,"h":30}
+    - button.chip | "雷暴" | {"x":239,"y":394,"w":35,"h":30}
+    - button.chip | "台风前" | {"x":274,"y":394,"w":48,"h":30}
+    - button.chip | "回南天" | {"x":322,"y":394,"w":48,"h":30}
+    - button.chip | "雨夜霓虹" | {"x":124,"y":433,"w":56,"h":29}
+    - button.chip | "黄昏雨后" | {"x":180,"y":433,"w":56,"h":29}
+    - button.chip | "晴日街景" | {"x":236,"y":433,"w":56,"h":29}
+    - button.chip | "黄昏 → 入夜" | {"x":292,"y":433,"w":74,"h":29}
+    - input#save-code-input | "" | {"x":86,"y":632,"w":574,"h":31}
+    - button#btn-import-code.chip | "导入" | {"x":668,"y":632,"w":54,"h":31}
+    - a#btn-city.city-entry | "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" | {"x":86,"y":729,"w":636,"h":36}
+  containers: start-screen({"x":0,"y":0,"w":1440,"h":810})
+  interactive: 27
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button.chip | "春" | {"x":124,"y":332,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "夏" | {"x":147,"y":332,"w":23,"h":30} fs=12.5 cr=17.03
+    * button.chip | "秋" | {"x":169,"y":332,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip | "冬" | {"x":192,"y":332,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "白天" | {"x":124,"y":363,"w":35,"h":30} fs=12.5 cr=17.03
+    * button.chip | "黄昏" | {"x":159,"y":363,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "蓝调" | {"x":194,"y":363,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "入夜" | {"x":229,"y":363,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "深夜" | {"x":264,"y":363,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "晴" | {"x":124,"y":394,"w":23,"h":30} fs=12.5 cr=17.03
+    * button.chip | "阴" | {"x":147,"y":394,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip | "小雨" | {"x":169,"y":394,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "暴雨" | {"x":204,"y":394,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "雷暴" | {"x":239,"y":394,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "台风前" | {"x":274,"y":394,"w":48,"h":30} fs=12.5 cr=9.33
+    * button.chip | "回南天" | {"x":322,"y":394,"w":48,"h":30} fs=12.5 cr=9.33
+    * button.chip | "雨夜霓虹" | {"x":124,"y":433,"w":56,"h":29} fs=11.5 cr=3.97
+    * button.chip | "黄昏雨后" | {"x":180,"y":433,"w":56,"h":29} fs=11.5 cr=3.97
+    * button.chip | "晴日街景" | {"x":236,"y":433,"w":56,"h":29} fs=11.5 cr=3.97
+    * button.chip | "黄昏 → 入夜" | {"x":292,"y":433,"w":74,"h":29} fs=11.5 cr=3.97
+    * input#save-code-input | "" | {"x":86,"y":632,"w":574,"h":31} fs=12 cr=17.03
+    * button#btn-import-code.chip | "导入" | {"x":668,"y":632,"w":54,"h":31} fs=12 cr=8.79
+    * button#btn-start.btn-primary | "开始骑行" | {"x":86,"y":675,"w":636,"h":46} fs=20 cr=10.26
+    * a#btn-city.city-entry | "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" | {"x":86,"y":729,"w":636,"h":36} fs=13 cr=10.24
+
+=== classic-A02-骑行-加速中-夏白天晴.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})
+  interactive: 3
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+
+=== classic-A03-事件卡-逆行电鸡.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+  overlapPairs:
+    - hud × event-banner area=169800
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  event-banner({"x":420,"y":423,"w":600,"h":283})
+  interactive: 6
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button.ev-choice | "1靠右让行让行安全" | {"x":440,"y":520,"w":563,"h":53} fs=12.5 cr=15.39
+    * button.ev-choice | "2鸣笛可能让对方减速" | {"x":440,"y":579,"w":563,"h":53} fs=12.5 cr=15.39
+    * button.ev-choice | "3对冲对冲则摔车" | {"x":440,"y":638,"w":563,"h":53} fs=12.5 cr=15.39
+
+=== classic-A04-事件结果-选择后.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+  subOverlaps:
+    - div.hud-top: × div#toast.show.good:往右让了一把，对方贴着护栏过去了 area=6608
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  toast({"x":602,"y":76,"w":236,"h":31})
+  interactive: 3
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+
+=== classic-A05-店铺互动提示.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 4
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button#shop-prompt.shop-prompt | "E购买 老街糖水铺 · 芝麻糊 ¥5（心态 +6）" | {"x":577,"y":577,"w":286,"h":37}
+  subOverlaps:
+    - div.hud-top: × div#toast.show.good:往右让了一把，对方贴着护栏过去了 area=6608
+    - div#event-layer: × button#shop-prompt.shop-prompt: area=5720
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  shop-prompt({"x":577,"y":577,"w":286,"h":37})  toast({"x":602,"y":76,"w":236,"h":31})
+  interactive: 4
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#shop-prompt.shop-prompt | "E购买 老街糖水铺 · 芝麻糊 ¥5（心态 +6）" | {"x":577,"y":577,"w":286,"h":37} fs=12.5 cr=16.72
+
+=== classic-A06-店铺购买后.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+  subOverlaps:
+    - div.hud-top: × div#toast.show.good:在「老街糖水铺」买了一份芝麻糊（ area=10976
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  toast({"x":524,"y":76,"w":392,"h":31})
+  interactive: 3
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+
+=== classic-A07-暂停面板.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 26
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button.chip | "春" | {"x":124,"y":315,"w":23,"h":32}
+    - button.chip.active | "夏" | {"x":147,"y":315,"w":23,"h":32}
+    - button.chip | "秋" | {"x":169,"y":315,"w":23,"h":32}
+    - button.chip | "冬" | {"x":192,"y":315,"w":23,"h":32}
+    - button.chip.active | "白天" | {"x":124,"y":348,"w":35,"h":32}
+    - button.chip | "黄昏" | {"x":159,"y":348,"w":35,"h":32}
+    - button.chip | "蓝调" | {"x":194,"y":348,"w":35,"h":32}
+    - button.chip | "入夜" | {"x":229,"y":348,"w":35,"h":32}
+    - button.chip | "深夜" | {"x":264,"y":348,"w":35,"h":32}
+    - button.chip.active | "晴" | {"x":124,"y":381,"w":23,"h":32}
+    - button.chip | "阴" | {"x":147,"y":381,"w":23,"h":32}
+    - button.chip | "小雨" | {"x":169,"y":381,"w":35,"h":32}
+    - button.chip | "暴雨" | {"x":204,"y":381,"w":35,"h":32}
+    - button.chip | "雷暴" | {"x":239,"y":381,"w":35,"h":32}
+    - button.chip | "台风前" | {"x":274,"y":381,"w":48,"h":32}
+    - button.chip | "回南天" | {"x":322,"y":381,"w":48,"h":32}
+    - button.chip | "雨夜霓虹" | {"x":124,"y":422,"w":56,"h":31}
+    - button.chip | "黄昏雨后" | {"x":180,"y":422,"w":56,"h":31}
+    - button.chip | "晴日街景" | {"x":236,"y":422,"w":56,"h":31}
+    - button.chip | "黄昏 → 入夜" | {"x":292,"y":422,"w":74,"h":31}
+    - button#btn-quality.chip | "画质：高（GTAO 开）" | {"x":86,"y":467,"w":146,"h":33}
+    - button#btn-mute2.chip | "声音：开" | {"x":241,"y":467,"w":74,"h":33}
+    - button#btn-music.chip | "配乐：开" | {"x":323,"y":467,"w":74,"h":33}
+  containers: pause-screen({"x":0,"y":0,"w":1440,"h":810})  toast({"x":524,"y":76,"w":392,"h":31})
+  interactive: 28
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button.chip | "春" | {"x":124,"y":315,"w":23,"h":32} fs=12.5 cr=9.33
+    * button.chip.active | "夏" | {"x":147,"y":315,"w":23,"h":32} fs=12.5 cr=17.03
+    * button.chip | "秋" | {"x":169,"y":315,"w":23,"h":32} fs=12.5 cr=9.33
+    * button.chip | "冬" | {"x":192,"y":315,"w":23,"h":32} fs=12.5 cr=9.33
+    * button.chip.active | "白天" | {"x":124,"y":348,"w":35,"h":32} fs=12.5 cr=17.03
+    * button.chip | "黄昏" | {"x":159,"y":348,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip | "蓝调" | {"x":194,"y":348,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip | "入夜" | {"x":229,"y":348,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip | "深夜" | {"x":264,"y":348,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip.active | "晴" | {"x":124,"y":381,"w":23,"h":32} fs=12.5 cr=17.03
+    * button.chip | "阴" | {"x":147,"y":381,"w":23,"h":32} fs=12.5 cr=9.33
+    * button.chip | "小雨" | {"x":169,"y":381,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip | "暴雨" | {"x":204,"y":381,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip | "雷暴" | {"x":239,"y":381,"w":35,"h":32} fs=12.5 cr=9.33
+    * button.chip | "台风前" | {"x":274,"y":381,"w":48,"h":32} fs=12.5 cr=9.33
+    * button.chip | "回南天" | {"x":322,"y":381,"w":48,"h":32} fs=12.5 cr=9.33
+    * button.chip | "雨夜霓虹" | {"x":124,"y":422,"w":56,"h":31} fs=11.5 cr=3.97
+    * button.chip | "黄昏雨后" | {"x":180,"y":422,"w":56,"h":31} fs=11.5 cr=3.97
+    * button.chip | "晴日街景" | {"x":236,"y":422,"w":56,"h":31} fs=11.5 cr=3.97
+    * button.chip | "黄昏 → 入夜" | {"x":292,"y":422,"w":74,"h":31} fs=11.5 cr=3.97
+    * button#btn-quality.chip | "画质：高（GTAO 开）" | {"x":86,"y":467,"w":146,"h":33} fs=12 cr=8.79
+    * button#btn-mute2.chip | "声音：开" | {"x":241,"y":467,"w":74,"h":33} fs=12 cr=8.79
+    * button#btn-music.chip | "配乐：开" | {"x":323,"y":467,"w":74,"h":33} fs=12 cr=8.79
+    * button#btn-resume.btn-primary | "继续骑行" | {"x":86,"y":518,"w":536,"h":53} fs=21 cr=10.26
+    * button#btn-restart-pause.btn-ghost | "重新开始" | {"x":632,"y":518,"w":90,"h":53} fs=13 cr=17.03
+
+=== classic-A08-第一人称视角.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})
+  interactive: 3
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+
+=== classic-A09-拍照模式.json  [1440x810 dpr=1] body="photo-mode"
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  containers: photo-ui({"x":0,"y":0,"w":1440,"h":810})
+
+=== classic-A10-S4步行街-推车.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})
+  interactive: 3
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+
+=== classic-A11-S5城中村深巷.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 4
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37}
+  subOverlaps:
+    - div#event-layer: × button#shop-prompt.shop-prompt: area=5460
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  shop-prompt({"x":583,"y":577,"w":273,"h":37})
+  interactive: 4
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37} fs=12.5 cr=16.72
+
+=== classic-A12-黄昏-S2商务区辅道.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 4
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37}
+  subOverlaps:
+    - div#event-layer: × button#shop-prompt.shop-prompt: area=5460
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  shop-prompt({"x":583,"y":577,"w":273,"h":37})
+  interactive: 4
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37} fs=12.5 cr=16.72
+
+=== classic-A13-入夜-暴雨.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 4
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37}
+  subOverlaps:
+    - div#event-layer: × button#shop-prompt.shop-prompt: area=5460
+  containers: hud({"x":0,"y":0,"w":1440,"h":810})  shop-prompt({"x":583,"y":577,"w":273,"h":37})
+  interactive: 4
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37} fs=12.5 cr=16.72
+
+=== classic-A14-结算界面.json  [1440x810 dpr=1] body=""
+  doc scroll: w=1440 cw=1440 h=810 ch=810  overflowX=false overflowY=false
+  smallTargets (<40px): 5
+    - button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38}
+    - button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37}
+    - button#btn-copy-code.chip | "复制存档码" | {"x":634,"y":534,"w":77,"h":28}
+  containers: result-screen({"x":0,"y":0,"w":1440,"h":810})  shop-prompt({"x":583,"y":577,"w":273,"h":37})
+  interactive: 7
+    * button#btn-cam.icon-btn | "视角" | {"x":1269,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":1323,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":1378,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#shop-prompt.shop-prompt | "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）" | {"x":583,"y":577,"w":273,"h":37} fs=12.5 cr=16.72
+    * button#btn-copy-code.chip | "复制存档码" | {"x":634,"y":534,"w":77,"h":28} fs=11 cr=7.93
+    * button#btn-again.btn-primary | "再骑一局" | {"x":86,"y":589,"w":536,"h":53} fs=21 cr=10.26
+    * button#btn-result-menu.btn-ghost | "回到开始" | {"x":632,"y":589,"w":90,"h":53} fs=13 cr=17.03
+
+=== classic-B01-开始界面-移动横屏844x390.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 25
+    - button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38}
+    - button.chip | "春" | {"x":85,"y":165,"w":20,"h":25}
+    - button.chip.active | "夏" | {"x":104,"y":165,"w":20,"h":25}
+    - button.chip | "秋" | {"x":124,"y":165,"w":20,"h":25}
+    - button.chip | "冬" | {"x":143,"y":165,"w":20,"h":25}
+    - button.chip.active | "白天" | {"x":85,"y":190,"w":31,"h":25}
+    - button.chip | "黄昏" | {"x":116,"y":190,"w":31,"h":25}
+    - button.chip | "蓝调" | {"x":147,"y":190,"w":31,"h":25}
+    - button.chip | "入夜" | {"x":178,"y":190,"w":31,"h":25}
+    - button.chip | "深夜" | {"x":209,"y":190,"w":31,"h":25}
+    - button.chip.active | "晴" | {"x":85,"y":215,"w":20,"h":25}
+    - button.chip | "阴" | {"x":104,"y":215,"w":20,"h":25}
+    - button.chip | "小雨" | {"x":124,"y":215,"w":31,"h":25}
+    - button.chip | "暴雨" | {"x":155,"y":215,"w":31,"h":25}
+    - button.chip | "雷暴" | {"x":186,"y":215,"w":31,"h":25}
+    - button.chip | "台风前" | {"x":217,"y":215,"w":43,"h":25}
+    - button.chip | "回南天" | {"x":259,"y":215,"w":43,"h":25}
+    - button.chip | "雨夜霓虹" | {"x":85,"y":244,"w":54,"h":25}
+    - button.chip | "黄昏雨后" | {"x":139,"y":244,"w":54,"h":25}
+    - button.chip | "晴日街景" | {"x":193,"y":244,"w":54,"h":25}
+    - button.chip | "黄昏 → 入夜" | {"x":247,"y":244,"w":72,"h":25}
+    - button#btn-start.btn-primary | "开始骑行" | {"x":51,"y":275,"w":636,"h":34}
+    - a#btn-city.city-entry | "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" | {"x":51,"y":316,"w":636,"h":31}
+  overlapPairs:
+    - start-screen × touch-ui area=329160
+  containers: start-screen({"x":0,"y":0,"w":844,"h":390})  touch-ui({"x":0,"y":0,"w":844,"h":390})
+  interactive: 28
+    * button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-throttle.pedal | "油门" | {"x":730,"y":226,"w":94,"h":94} fs=13 cr=11.22
+    * button#btn-brake.pedal | "刹车" | {"x":644,"y":284,"w":80,"h":80} fs=13 cr=13.96
+    * button#btn-horn.pedal | "鸣笛" | {"x":766,"y":156,"w":56,"h":56} fs=11 cr=16.85
+    * button.chip | "春" | {"x":85,"y":165,"w":20,"h":25} fs=11.5 cr=9.33
+    * button.chip.active | "夏" | {"x":104,"y":165,"w":20,"h":25} fs=11.5 cr=17.03
+    * button.chip | "秋" | {"x":124,"y":165,"w":20,"h":25} fs=11.5 cr=9.33
+    * button.chip | "冬" | {"x":143,"y":165,"w":20,"h":25} fs=11.5 cr=9.33
+    * button.chip.active | "白天" | {"x":85,"y":190,"w":31,"h":25} fs=11.5 cr=17.03
+    * button.chip | "黄昏" | {"x":116,"y":190,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip | "蓝调" | {"x":147,"y":190,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip | "入夜" | {"x":178,"y":190,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip | "深夜" | {"x":209,"y":190,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip.active | "晴" | {"x":85,"y":215,"w":20,"h":25} fs=11.5 cr=17.03
+    * button.chip | "阴" | {"x":104,"y":215,"w":20,"h":25} fs=11.5 cr=9.33
+    * button.chip | "小雨" | {"x":124,"y":215,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip | "暴雨" | {"x":155,"y":215,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip | "雷暴" | {"x":186,"y":215,"w":31,"h":25} fs=11.5 cr=9.33
+    * button.chip | "台风前" | {"x":217,"y":215,"w":43,"h":25} fs=11.5 cr=9.33
+    * button.chip | "回南天" | {"x":259,"y":215,"w":43,"h":25} fs=11.5 cr=9.33
+    * button.chip | "雨夜霓虹" | {"x":85,"y":244,"w":54,"h":25} fs=11.5 cr=3.97
+    * button.chip | "黄昏雨后" | {"x":139,"y":244,"w":54,"h":25} fs=11.5 cr=3.97
+    * button.chip | "晴日街景" | {"x":193,"y":244,"w":54,"h":25} fs=11.5 cr=3.97
+    * button.chip | "黄昏 → 入夜" | {"x":247,"y":244,"w":72,"h":25} fs=11.5 cr=3.97
+    * button#btn-start.btn-primary | "开始骑行" | {"x":51,"y":275,"w":636,"h":34} fs=17 cr=10.26
+    * a#btn-city.city-entry | "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" | {"x":51,"y":316,"w":636,"h":31} fs=12 cr=10.24
+
+=== classic-B02-骑行-移动横屏.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38}
+  overlapPairs:
+    - hud × touch-ui area=329160
+  subOverlaps:
+    - div.hud-top: × div#touch-ui: area=57794
+    - div.telemetry: × div#touch-ui: area=18080
+    - div#event-layer: × div#touch-ui: area=28600
+    - div#event-layer: × div#joy-zone.joy-zone: area=3190
+  containers: hud({"x":0,"y":0,"w":844,"h":390})  touch-ui({"x":0,"y":0,"w":844,"h":390})
+  interactive: 6
+    * button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-throttle.pedal | "油门" | {"x":730,"y":226,"w":94,"h":94} fs=13 cr=11.22
+    * button#btn-brake.pedal | "刹车" | {"x":644,"y":284,"w":80,"h":80} fs=13 cr=13.96
+    * button#btn-horn.pedal | "鸣笛" | {"x":766,"y":156,"w":56,"h":56} fs=11 cr=16.85
+
+=== classic-B03-事件卡-移动横屏.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 3
+    - button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38}
+  overlapPairs:
+    - hud × event-banner area=147160
+    - hud × touch-ui area=329160
+    - event-banner × touch-ui area=147160
+  subOverlaps:
+    - div.hud-top: × div#event-layer: area=1040
+    - div.hud-top: × div#touch-ui: area=57794
+    - div.telemetry: × div#event-layer: area=8814
+    - div.telemetry: × div#touch-ui: area=18080
+    - div#event-layer: × div#touch-ui: area=147160
+    - div#event-layer: × div#joy-zone.joy-zone: area=7656
+  containers: hud({"x":0,"y":0,"w":844,"h":390})  event-banner({"x":94,"y":83,"w":520,"h":283})  touch-ui({"x":0,"y":0,"w":844,"h":390})
+  interactive: 9
+    * button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button.ev-choice | "1靠右让行让行安全" | {"x":114,"y":180,"w":483,"h":53} fs=12.5 cr=15.39
+    * button.ev-choice | "2鸣笛可能让对方减速" | {"x":114,"y":239,"w":483,"h":53} fs=12.5 cr=15.39
+    * button.ev-choice | "3对冲对冲则摔车" | {"x":114,"y":298,"w":483,"h":53} fs=12.5 cr=15.39
+    * button#btn-throttle.pedal | "油门" | {"x":730,"y":226,"w":94,"h":94} fs=13 cr=11.22
+    * button#btn-brake.pedal | "刹车" | {"x":644,"y":284,"w":80,"h":80} fs=13 cr=13.96
+    * button#btn-horn.pedal | "鸣笛" | {"x":766,"y":156,"w":56,"h":56} fs=11 cr=16.85
+
+=== classic-B04-暂停-移动横屏.json  [844x390 dpr=2] body="touch"
+  doc scroll: w=844 cw=844 h=390 ch=390  overflowX=false overflowY=false
+  smallTargets (<40px): 26
+    - button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38}
+    - button.chip | "春" | {"x":89,"y":135,"w":35,"h":30}
+    - button.chip.active | "夏" | {"x":123,"y":135,"w":35,"h":30}
+    - button.chip | "秋" | {"x":158,"y":135,"w":35,"h":30}
+    - button.chip | "冬" | {"x":192,"y":135,"w":35,"h":30}
+    - button.chip.active | "白天" | {"x":89,"y":166,"w":47,"h":30}
+    - button.chip | "黄昏" | {"x":136,"y":166,"w":47,"h":30}
+    - button.chip | "蓝调" | {"x":183,"y":166,"w":47,"h":30}
+    - button.chip | "入夜" | {"x":230,"y":166,"w":47,"h":30}
+    - button.chip | "深夜" | {"x":277,"y":166,"w":47,"h":30}
+    - button.chip.active | "晴" | {"x":89,"y":197,"w":35,"h":30}
+    - button.chip | "阴" | {"x":123,"y":197,"w":35,"h":30}
+    - button.chip | "小雨" | {"x":158,"y":197,"w":47,"h":30}
+    - button.chip | "暴雨" | {"x":205,"y":197,"w":47,"h":30}
+    - button.chip | "雷暴" | {"x":252,"y":197,"w":47,"h":30}
+    - button.chip | "台风前" | {"x":299,"y":197,"w":60,"h":30}
+    - button.chip | "回南天" | {"x":358,"y":197,"w":60,"h":30}
+    - button.chip | "雨夜霓虹" | {"x":89,"y":236,"w":68,"h":29}
+    - button.chip | "黄昏雨后" | {"x":157,"y":236,"w":68,"h":29}
+    - button.chip | "晴日街景" | {"x":225,"y":236,"w":68,"h":29}
+    - button.chip | "黄昏 → 入夜" | {"x":293,"y":236,"w":86,"h":29}
+    - button#btn-quality.chip | "画质：高（GTAO 开）" | {"x":51,"y":279,"w":146,"h":33}
+    - button#btn-mute2.chip | "声音：开" | {"x":205,"y":279,"w":74,"h":33}
+    - button#btn-music.chip | "配乐：开" | {"x":287,"y":279,"w":74,"h":33}
+  overlapPairs:
+    - pause-screen × touch-ui area=329160
+  containers: pause-screen({"x":0,"y":0,"w":844,"h":390})  touch-ui({"x":0,"y":0,"w":844,"h":390})  toast({"x":270,"y":60,"w":236,"h":31})
+  interactive: 31
+    * button#btn-cam.icon-btn | "视角" | {"x":673,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":727,"y":17,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":782,"y":17,"w":46,"h":38} fs=12 cr=16.08
+    * button#btn-throttle.pedal | "油门" | {"x":730,"y":226,"w":94,"h":94} fs=13 cr=11.22
+    * button#btn-brake.pedal | "刹车" | {"x":644,"y":284,"w":80,"h":80} fs=13 cr=13.96
+    * button#btn-horn.pedal | "鸣笛" | {"x":766,"y":156,"w":56,"h":56} fs=11 cr=16.85
+    * button.chip | "春" | {"x":89,"y":135,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "夏" | {"x":123,"y":135,"w":35,"h":30} fs=12.5 cr=17.03
+    * button.chip | "秋" | {"x":158,"y":135,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "冬" | {"x":192,"y":135,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "白天" | {"x":89,"y":166,"w":47,"h":30} fs=12.5 cr=17.03
+    * button.chip | "黄昏" | {"x":136,"y":166,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip | "蓝调" | {"x":183,"y":166,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip | "入夜" | {"x":230,"y":166,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip | "深夜" | {"x":277,"y":166,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "晴" | {"x":89,"y":197,"w":35,"h":30} fs=12.5 cr=17.03
+    * button.chip | "阴" | {"x":123,"y":197,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "小雨" | {"x":158,"y":197,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip | "暴雨" | {"x":205,"y":197,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip | "雷暴" | {"x":252,"y":197,"w":47,"h":30} fs=12.5 cr=9.33
+    * button.chip | "台风前" | {"x":299,"y":197,"w":60,"h":30} fs=12.5 cr=9.33
+    * button.chip | "回南天" | {"x":358,"y":197,"w":60,"h":30} fs=12.5 cr=9.33
+    * button.chip | "雨夜霓虹" | {"x":89,"y":236,"w":68,"h":29} fs=11.5 cr=3.97
+    * button.chip | "黄昏雨后" | {"x":157,"y":236,"w":68,"h":29} fs=11.5 cr=3.97
+    * button.chip | "晴日街景" | {"x":225,"y":236,"w":68,"h":29} fs=11.5 cr=3.97
+    * button.chip | "黄昏 → 入夜" | {"x":293,"y":236,"w":86,"h":29} fs=11.5 cr=3.97
+    * button#btn-quality.chip | "画质：高（GTAO 开）" | {"x":51,"y":279,"w":146,"h":33} fs=12 cr=8.79
+    * button#btn-mute2.chip | "声音：开" | {"x":205,"y":279,"w":74,"h":33} fs=12 cr=8.79
+    * button#btn-music.chip | "配乐：开" | {"x":287,"y":279,"w":74,"h":33} fs=12 cr=8.79
+    * button#btn-resume.btn-primary | "继续骑行" | {"x":51,"y":340,"w":536,"h":43} fs=19 cr=10.26
+    * button#btn-restart-pause.btn-ghost | "重新开始" | {"x":597,"y":330,"w":90,"h":53} fs=13 cr=17.03
+
+=== classic-B05-开始界面-竖屏390x844.json  [390x844 dpr=2] body="touch"
+  doc scroll: w=390 cw=390 h=844 ch=844  overflowX=false overflowY=false
+  smallTargets (<40px): 24
+    - button#btn-cam.icon-btn | "视角" | {"x":328,"y":14,"w":46,"h":38}
+    - button#btn-mute.icon-btn | "声音" | {"x":273,"y":60,"w":46,"h":38}
+    - button#btn-pause.icon-btn | "暂停" | {"x":328,"y":60,"w":46,"h":38}
+    - button.chip | "春" | {"x":61,"y":293,"w":23,"h":30}
+    - button.chip.active | "夏" | {"x":84,"y":293,"w":23,"h":30}
+    - button.chip | "秋" | {"x":106,"y":293,"w":23,"h":30}
+    - button.chip | "冬" | {"x":129,"y":293,"w":23,"h":30}
+    - button.chip.active | "白天" | {"x":61,"y":324,"w":35,"h":30}
+    - button.chip | "黄昏" | {"x":96,"y":324,"w":35,"h":30}
+    - button.chip | "蓝调" | {"x":131,"y":324,"w":35,"h":30}
+    - button.chip | "入夜" | {"x":166,"y":324,"w":35,"h":30}
+    - button.chip | "深夜" | {"x":201,"y":324,"w":35,"h":30}
+    - button.chip.active | "晴" | {"x":61,"y":355,"w":23,"h":30}
+    - button.chip | "阴" | {"x":84,"y":355,"w":23,"h":30}
+    - button.chip | "小雨" | {"x":106,"y":355,"w":35,"h":30}
+    - button.chip | "暴雨" | {"x":141,"y":355,"w":35,"h":30}
+    - button.chip | "雷暴" | {"x":176,"y":355,"w":35,"h":30}
+    - button.chip | "台风前" | {"x":211,"y":355,"w":48,"h":30}
+    - button.chip | "回南天" | {"x":259,"y":355,"w":48,"h":30}
+    - button.chip | "雨夜霓虹" | {"x":61,"y":394,"w":56,"h":29}
+    - button.chip | "黄昏雨后" | {"x":117,"y":394,"w":56,"h":29}
+    - button.chip | "晴日街景" | {"x":173,"y":394,"w":56,"h":29}
+    - button.chip | "黄昏 → 入夜" | {"x":229,"y":394,"w":74,"h":29}
+    - a#btn-city.city-entry | "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" | {"x":23,"y":487,"w":339,"h":31}
+  overlapPairs:
+    - start-screen × touch-ui area=329160
+  containers: start-screen({"x":0,"y":0,"w":390,"h":844})  touch-ui({"x":0,"y":0,"w":390,"h":844})
+  interactive: 28
+    * button#btn-cam.icon-btn | "视角" | {"x":328,"y":14,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-mute.icon-btn | "声音" | {"x":273,"y":60,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-pause.icon-btn | "暂停" | {"x":328,"y":60,"w":46,"h":38} fs=12 cr=17.03
+    * button#btn-throttle.pedal | "油门" | {"x":276,"y":680,"w":94,"h":94} fs=13 cr=11.22
+    * button#btn-brake.pedal | "刹车" | {"x":190,"y":738,"w":80,"h":80} fs=13 cr=13.96
+    * button#btn-horn.pedal | "鸣笛" | {"x":312,"y":610,"w":56,"h":56} fs=11 cr=16.85
+    * button.chip | "春" | {"x":61,"y":293,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "夏" | {"x":84,"y":293,"w":23,"h":30} fs=12.5 cr=17.03
+    * button.chip | "秋" | {"x":106,"y":293,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip | "冬" | {"x":129,"y":293,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "白天" | {"x":61,"y":324,"w":35,"h":30} fs=12.5 cr=17.03
+    * button.chip | "黄昏" | {"x":96,"y":324,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "蓝调" | {"x":131,"y":324,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "入夜" | {"x":166,"y":324,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "深夜" | {"x":201,"y":324,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip.active | "晴" | {"x":61,"y":355,"w":23,"h":30} fs=12.5 cr=17.03
+    * button.chip | "阴" | {"x":84,"y":355,"w":23,"h":30} fs=12.5 cr=9.33
+    * button.chip | "小雨" | {"x":106,"y":355,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "暴雨" | {"x":141,"y":355,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "雷暴" | {"x":176,"y":355,"w":35,"h":30} fs=12.5 cr=9.33
+    * button.chip | "台风前" | {"x":211,"y":355,"w":48,"h":30} fs=12.5 cr=9.33
+    * button.chip | "回南天" | {"x":259,"y":355,"w":48,"h":30} fs=12.5 cr=9.33
+    * button.chip | "雨夜霓虹" | {"x":61,"y":394,"w":56,"h":29} fs=11.5 cr=3.97
+    * button.chip | "黄昏雨后" | {"x":117,"y":394,"w":56,"h":29} fs=11.5 cr=3.97
+    * button.chip | "晴日街景" | {"x":173,"y":394,"w":56,"h":29} fs=11.5 cr=3.97
+    * button.chip | "黄昏 → 入夜" | {"x":229,"y":394,"w":74,"h":29} fs=11.5 cr=3.97
+    * button#btn-start.btn-primary | "开始骑行" | {"x":23,"y":435,"w":339,"h":46} fs=20 cr=10.26
+    * a#btn-city.city-entry | "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" | {"x":23,"y":487,"w":339,"h":31} fs=12 cr=10.24

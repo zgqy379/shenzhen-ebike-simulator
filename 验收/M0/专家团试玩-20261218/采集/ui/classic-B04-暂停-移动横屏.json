@@ -1,0 +1,986 @@
+{
+ "at": "2026-12-18T04:42:03.398Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n    下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。不赶时间，就慢慢骑。\n    \n      S1园区出口\n      S2商务辅道\n      S3三分离\n      S4步行街 · 推车\n      S5白石洲深巷\n    \n    800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n    规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      W / ↑ 油门S / ↓ / 空格 刹车\n      A D / ← → 转向F 鸣笛\n      Q 回头看V 切换视角\n      C 电影镜头E 店铺互动\n      Tab 拍照模式（游玩中）1 2 3 事件选择\n      Esc 暂停M 静音\n    \n    \n      触屏 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛\n      手柄 左摇杆转向 · RT 油门 · LT 刹车\n    \n    \n      \n      导入\n    \n    开始骑行\n    真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+  },
+  "pause-screen": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": "已暂停\n季节\n春\n夏\n秋\n冬\n时段\n白天\n黄昏\n蓝调\n入夜\n深夜\n天气\n晴\n阴\n小雨\n暴雨\n雷暴\n台风前\n回南天\n经典\n雨夜霓虹\n黄昏雨后\n晴日街景\n黄昏 → 入夜\n画质：高（GTAO 开）\n声音：开\n配乐：开\n继续骑行\n重新开始"
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "到家了\n    平凡的一天\n    18:32 到家。把车停进楼下，充电器插上。\n    \n    \n    \n    —复制存档码\n    \n      再骑一局\n      回到开始"
+  },
+  "event-banner": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 207,
+    "y": 270,
+    "w": 430,
+    "h": 112
+   }
+  },
+  "photo-ui": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "touch-ui": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "loader": {
+   "shown": false,
+   "display": "none",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "shop-prompt": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 270,
+    "y": 60,
+    "w": 236,
+    "h": 31
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 30,
+ "textEls": [
+  {
+   "sel": "h2#pause-title",
+   "text": "已暂停",
+   "rect": {
+    "x": 51,
+    "y": 35,
+    "w": 636,
+    "h": 26
+   },
+   "fs": 22,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.22px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "季节",
+   "rect": {
+    "x": 51,
+    "y": 70,
+    "w": 32,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "春",
+   "rect": {
+    "x": 87,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "夏",
+   "rect": {
+    "x": 135,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "秋",
+   "rect": {
+    "x": 183,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "冬",
+   "rect": {
+    "x": 231,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "时段",
+   "rect": {
+    "x": 51,
+    "y": 114,
+    "w": 32,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天",
+   "rect": {
+    "x": 87,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏",
+   "rect": {
+    "x": 135,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "蓝调",
+   "rect": {
+    "x": 183,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜",
+   "rect": {
+    "x": 231,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "深夜",
+   "rect": {
+    "x": 279,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "天气",
+   "rect": {
+    "x": 51,
+    "y": 158,
+    "w": 32,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "晴",
+   "rect": {
+    "x": 87,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "阴",
+   "rect": {
+    "x": 135,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "小雨",
+   "rect": {
+    "x": 183,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "暴雨",
+   "rect": {
+    "x": 231,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "雷暴",
+   "rect": {
+    "x": 279,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "台风前",
+   "rect": {
+    "x": 327,
+    "y": 158,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "回南天",
+   "rect": {
+    "x": 376,
+    "y": 158,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "经典",
+   "rect": {
+    "x": 51,
+    "y": 206,
+    "w": 32,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜霓虹",
+   "rect": {
+    "x": 87,
+    "y": 206,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏雨后",
+   "rect": {
+    "x": 145,
+    "y": 206,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "晴日街景",
+   "rect": {
+    "x": 203,
+    "y": 206,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 → 入夜",
+   "rect": {
+    "x": 261,
+    "y": 206,
+    "w": 72,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-quality.chip",
+   "text": "画质：高（GTAO 开）",
+   "rect": {
+    "x": 51,
+    "y": 255,
+    "w": 146,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 8.79,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-mute2.chip",
+   "text": "声音：开",
+   "rect": {
+    "x": 201,
+    "y": 255,
+    "w": 74,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 8.79,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-music.chip",
+   "text": "配乐：开",
+   "rect": {
+    "x": 279,
+    "y": 255,
+    "w": 74,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 8.79,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-resume.btn-primary",
+   "text": "继续骑行",
+   "rect": {
+    "x": 51,
+    "y": 315,
+    "w": 534,
+    "h": 44
+   },
+   "fs": 16,
+   "fw": "400",
+   "color": "rgb(22, 18, 10)",
+   "contrast": 10.26,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-restart-pause.btn-ghost",
+   "text": "重新开始",
+   "rect": {
+    "x": 593,
+    "y": 305,
+    "w": 94,
+    "h": 44
+   },
+   "fs": 16,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "button.chip",
+   "text": "春",
+   "rect": {
+    "x": 87,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "夏",
+   "rect": {
+    "x": 135,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "秋",
+   "rect": {
+    "x": 183,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "冬",
+   "rect": {
+    "x": 231,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天",
+   "rect": {
+    "x": 87,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏",
+   "rect": {
+    "x": 135,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "蓝调",
+   "rect": {
+    "x": 183,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜",
+   "rect": {
+    "x": 231,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "深夜",
+   "rect": {
+    "x": 279,
+    "y": 114,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "晴",
+   "rect": {
+    "x": 87,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "阴",
+   "rect": {
+    "x": 135,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "小雨",
+   "rect": {
+    "x": 183,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "暴雨",
+   "rect": {
+    "x": 231,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "雷暴",
+   "rect": {
+    "x": 279,
+    "y": 158,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "台风前",
+   "rect": {
+    "x": 327,
+    "y": 158,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "回南天",
+   "rect": {
+    "x": 376,
+    "y": 158,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜霓虹",
+   "rect": {
+    "x": 87,
+    "y": 206,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏雨后",
+   "rect": {
+    "x": 145,
+    "y": 206,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "晴日街景",
+   "rect": {
+    "x": 203,
+    "y": 206,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 → 入夜",
+   "rect": {
+    "x": 261,
+    "y": 206,
+    "w": 72,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-quality.chip",
+   "text": "画质：高（GTAO 开）",
+   "rect": {
+    "x": 51,
+    "y": 255,
+    "w": 146,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 8.79,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-mute2.chip",
+   "text": "声音：开",
+   "rect": {
+    "x": 201,
+    "y": 255,
+    "w": 74,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 8.79,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-music.chip",
+   "text": "配乐：开",
+   "rect": {
+    "x": 279,
+    "y": 255,
+    "w": 74,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 8.79,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-resume.btn-primary",
+   "text": "继续骑行",
+   "rect": {
+    "x": 51,
+    "y": 315,
+    "w": 534,
+    "h": 44
+   },
+   "fs": 16,
+   "contrast": 10.26,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-restart-pause.btn-ghost",
+   "text": "重新开始",
+   "rect": {
+    "x": 593,
+    "y": 305,
+    "w": 94,
+    "h": 44
+   },
+   "fs": 16,
+   "contrast": 17.03,
+   "disabled": false
+  }
+ ],
+ "smallTargets": [],
+ "lowContrast": [],
+ "id": "classic-B04-暂停-移动横屏",
+ "label": "经典五段 · 触屏暂停面板"
+}

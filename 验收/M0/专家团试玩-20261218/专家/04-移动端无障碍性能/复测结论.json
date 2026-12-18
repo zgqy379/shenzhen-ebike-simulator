@@ -1,0 +1,78 @@
+{
+  "verdict": "通过（带残留）：首轮 3 个 P0 全部落地，主干触屏/键盘/布局链路实测可用；剩余 1 个 P1（经典暂停短横屏溢出）与若干 P2 语义/动效/竖屏项，不阻断核心流程。",
+  "p0Remaining": [],
+  "p1Remaining": ["M-R-01"],
+  "resolved": [
+    { "id": "M-01", "status": "resolved", "evidence": "retest-result.json flows.classicKeyboard：Tab 焦点在按钮间移动，Enter 后 afterEnter=riding，evVisible=true，pauseVisible=true；input.js L29-30/L45-49 焦点控件交还原生、Tab 拍照仅游玩中生效。残留：Tab 首项为城市入口锚点，轨迹有一次 body 回弹。" },
+    { "id": "M-02", "status": "resolved", "evidence": "city-landscape.ride.controls：#btn-pause 50×44；flows.city-landscape.pause.visible=true，按钮=继续骑行/重新开始/结束并退出；confirm.visible=true；city.html L212/L264-287，city_main.js L572-578/L596-616。截图 city-touch-pause-844x390.png、D03-退出确认.png。" },
+    { "id": "M-03", "status": "resolved", "evidence": "经典开始 22 控件 0 个 <44（chips 44×44、主按钮 636×48、城市入口 636×44）；城市顶栏 44 高、踏板 64×64。残留：返回锚点 80×36/87×37（见 M-R-02）。" },
+    { "id": "M-04", "status": "resolved", "evidence": "city-landscape.ride.containers：speed-cluster x14 y126 w147 h72；pad-left x18 y308 w138 h64、pad-right x688 y308，无垂直重叠；city.html L142/L143。截图 city-touch-ride-844x390.png。" },
+    { "id": "M-05", "status": "resolved", "evidence": "index.html L253 触屏事件层 width:min(432px,51vw) 居中，event-layer pointer-events:none；B03 截图卡片左右不再压摇杆/踏板，选项全宽 44+ 高。" },
+    { "id": "M-06", "status": "partial", "evidence": "aria 节点数 经典 11 / 城市 19；icon aria-label、dialog role/aria-modal/aria-labelledby、toast/规则预警 aria-live、group aria-label 已补。残留：chips 无 aria-pressed、经典 canvas 无 tabindex、摇杆无 slider 语义（M-R-03）。" },
+    { "id": "M-07", "status": "partial", "evidence": "两页 CSS prefers-reduced-motion 媒体查询已加（探针 rmCss=true）；src 内无 reduced-motion matchMedia，JS 抖动/闪白/粒子/雨线未随偏好关闭（M-R-04）。" },
+    { "id": "M-08", "status": "resolved", "evidence": "inspect-retest 输出：非激活 chips cr 9.33、active 17.03、legacy 四项 6.74（≥4.5）；--faint .62（index.html L22）。" },
+    { "id": "M-09", "status": "partial", "evidence": "竖屏开始 doc 844/844 一屏不滚动，chips 44×44、主按钮 339×48 入镜；无横屏提示浮层，竖屏骑行态未实测（M-R-06）。" },
+    { "id": "M-10", "status": "resolved", "evidence": "retest-result.json offline：核心壳 75 项 6.01MB 安装缓存，资源 79 项 32.18MB 激活后后台预热，合计 38.19MB。" },
+    { "id": "M-11", "status": "resolved", "evidence": "截图 classic-touch-result-844x390.png、retest-classic-844x390.png：标题/双行网格/见闻录/存档码/再骑一局/回到开始全入镜；城市结算面板 560×265 y63 底 328，按钮 y270 h44；竖屏 343×477 y183 底 660。" },
+    { "id": "M-12", "status": "resolved", "evidence": "两页 viewport meta = width=device-width, initial-scale=1, viewport-fit=cover；无 user-scalable=no / maximum-scale。" },
+    { "id": "M-13", "status": "partial", "evidence": "城市 error-box 含 #btn-retry 重新加载（city.html L326）；经典 #loader.error 仍纯红字文本无重试按钮（M-R-05）。" },
+    { "id": "M-14", "status": "resolved", "evidence": "confirm-screen 可见，按钮 继续骑/退出到开始界面；city_main.js L614-616 取消回暂停态、确认回开始。截图 D03/D04。" },
+    { "id": "M-15", "status": "open", "evidence": "retest-classic-panels.json 844x390.pause：panel sh=430 > vh=390；继续骑行 y382 h48（底 430）、重新开始 y372 h58（底 430），动作按钮落在折叠线以下，高度 48 vs 58 未对齐。详见 M-R-01。" },
+    { "id": "M-16", "status": "resolved", "evidence": "city.html L14 定义 --safe-l/--safe-r；route-card/mini-card/pad-left/pad-right 定位引用安全区左右内边距。" },
+    { "id": "M-17", "status": "resolved", "evidence": "开始/结算/暂停/确认态 HUD 由 :has() 规则 visibility:hidden + pointer-events:none；城市开始 Tab 序列不再先落顶栏 HUD 控件。残留：未用 inert/焦点循环封装（M-R-03 附带项）。" },
+    { "id": "M-18", "status": "resolved", "evidence": "并入 M-17：遮罩态 HUD 控件不可见不可点，焦点顺序回到面板内。" }
+  ],
+  "open": [
+    { "id": "M-15", "status": "open", "note": "经典暂停短横屏面板溢出 + 按钮错位，转 M-R-01 跟踪。" },
+    { "id": "M-06", "status": "partial", "note": "aria-pressed / canvas tabindex / 摇杆 slider 语义未齐。" },
+    { "id": "M-07", "status": "partial", "note": "JS 动效未挂 reduced-motion 偏好。" },
+    { "id": "M-09", "status": "partial", "note": "竖屏无横屏提示，竖屏骑行未实测。" },
+    { "id": "M-13", "status": "partial", "note": "经典错误态无重试按钮。" }
+  ],
+  "newFindings": [
+    { "id": "M-R-01", "level": "P1", "title": "经典暂停面板 844×390 短横屏纵向溢出，动作按钮落在折叠线以下且高度未对齐", "evidence": "retest-classic-panels.json 844x390.pause：panel scrollHeight 430 > 视口 390；继续骑行 538×48 y382，重新开始 90×58 y372；两按钮底 430，需内部滚动才可达。" },
+    { "id": "M-R-02", "level": "P2", "title": "城市返回五段章节锚点热区仍低于 44px", "evidence": "retest-result.json city start controls：横屏 80×36 y332，竖屏 87×37 y806，为城市唯一 <44 控件。" },
+    { "id": "M-R-03", "level": "P2", "title": "选中态与画面焦点语义未补齐（aria-pressed / canvas tabindex / 摇杆 slider / inert）", "evidence": "chips 无 aria-pressed；index.html L366 canvas 有 aria-label 无 tabindex；摇杆无 role=slider；遮罩态未用 inert 封装。" },
+    { "id": "M-R-04", "level": "P2", "title": "reduced-motion 仅 CSS 兜底，JS 抖动/闪白/粒子/雨线未随系统偏好关闭", "evidence": "web/play/src 无 matchMedia('(prefers-reduced-motion: reduce)')；hud.js L201-212 闪白、main.js L512/597/638 抖动、climate_fx.js L136-216 粒子未挂偏好。" },
+    { "id": "M-R-05", "level": "P2", "title": "经典加载失败错误态无重试按钮", "evidence": "index.html L57 #loader.error 仅红字文本；城市已有 #btn-retry（city.html L326）。" },
+    { "id": "M-R-06", "level": "P2", "title": "竖屏无横屏提示浮层，竖屏骑行布局未实测", "evidence": "B05 竖屏开始一屏放下；无 orientation 提示；探针竖屏上下文未进入骑行。" },
+    { "id": "M-R-07", "level": "P3", "title": "城市小地图在 844 宽触屏占比仍偏大（观察项）", "evidence": "844 不触发 ≤720px 媒体查询，mini-card 保持 188×209（右上 22% 宽、54% 高）；city.html L144-148。" }
+  ],
+  "metricsBefore": {
+    "classicStartUnder44": "25/28",
+    "cityStartUnder44": "12/16",
+    "ariaNodes": "classic 0 / city 0",
+    "cityTouchPauseEntry": "无",
+    "padSpeedClusterOverlapPx2": "8308（◀3360 / ▶3720）",
+    "legacyChipContrast": 3.97,
+    "viewportZoom": "user-scalable=no + maximum-scale=1",
+    "reducedMotion": "无 CSS 无 JS",
+    "hudHiddenOnOverlay": "否，HUD 与面板叠放、子按钮可点",
+    "classicResultLandscape": "主按钮落在折叠线以下",
+    "cityExitConfirm": "无确认，直接退回开始",
+    "offlineCache": "单清单 154 项 38.17MB 一次性缓存"
+  },
+  "metricsAfter": {
+    "classicStartUnder44": "0/22",
+    "cityStartUnder44": "1/8（仅剩返回锚点）",
+    "ariaNodes": "classic 11 / city 19",
+    "cityTouchPauseEntry": "有（btn-pause 50×44，暂停面板三键）",
+    "padSpeedClusterOverlapPx2": "无垂直重叠（速度簇 y126 h72；踏板 y308 h64）",
+    "legacyChipContrast": 6.74,
+    "viewportZoom": "已移除 user-scalable=no / maximum-scale",
+    "reducedMotion": "CSS 媒体查询已加；JS 动效未挂偏好",
+    "hudHiddenOnOverlay": "是，:has() 规则隐藏 HUD + 子按钮 pointer-events:none",
+    "classicResultLandscape": "标题/网格/存档码/动作按钮全入镜",
+    "cityExitConfirm": "confirm-screen 确认浮层（继续骑 / 退出到开始界面）",
+    "offlineCache": "核心壳 75 项 6.01MB + 资源 79 项 32.18MB 后台预热，合计 38.19MB"
+  },
+  "unverified": [
+    "真机触屏（iOS Safari / Android Chrome）触摸延迟、手势冲突、字体回退、安全区表现未测。",
+    "帧率/发热未复测；城市电影画质在低端机的表现仍待真机；?lite=1 非玩家路径。",
+    "竖屏骑行态 HUD/踏板/事件卡布局未实测，结论为推断。",
+    "经典结算横屏探针存在状态机时序差（偶发读成 0×0），以迭代闭环截图为准。",
+    "读屏端到端未验（无 NVDA/VoiceOver 环境），aria 结论基于 DOM 静态检查。",
+    "SW 断网二次命中未在断网环境验证；分批预热的实际命中时序未复测。",
+    "加载时间受并发专家/核显/无头环境影响，不做排名结论。"
+  ]
+}

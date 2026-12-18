@@ -1,0 +1,464 @@
+
+########## landscape-844x390
+
+=== classic  body=touch doc={"sw":844,"cw":844,"sh":390,"ch":390} aria=0 rmCss=false rmMatch=false
+  controls=28 <44px=25
+    - button#btn-cam "视角" {"x":673,"y":17,"w":46,"h":38} fs=12 cr=17.03 missingName=false
+    - button#btn-mute "声音" {"x":727,"y":17,"w":46,"h":38} fs=12 cr=17.03 missingName=false
+    - button#btn-pause "暂停" {"x":782,"y":17,"w":46,"h":38} fs=12 cr=17.03 missingName=false
+    - button# "春" {"x":85,"y":165,"w":20,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "夏" {"x":104,"y":165,"w":20,"h":25} fs=11.5 cr=17.03 missingName=false
+    - button# "秋" {"x":124,"y":165,"w":20,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "冬" {"x":143,"y":165,"w":20,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "白天" {"x":85,"y":190,"w":31,"h":25} fs=11.5 cr=17.03 missingName=false
+    - button# "黄昏" {"x":116,"y":190,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "蓝调" {"x":147,"y":190,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "入夜" {"x":178,"y":190,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "深夜" {"x":209,"y":190,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "晴" {"x":85,"y":215,"w":20,"h":25} fs=11.5 cr=17.03 missingName=false
+    - button# "阴" {"x":104,"y":215,"w":20,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "小雨" {"x":124,"y":215,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "暴雨" {"x":155,"y":215,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "雷暴" {"x":186,"y":215,"w":31,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "台风前" {"x":217,"y":215,"w":43,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "回南天" {"x":259,"y":215,"w":43,"h":25} fs=11.5 cr=9.33 missingName=false
+    - button# "雨夜霓虹" {"x":85,"y":244,"w":54,"h":25} fs=11.5 cr=3.97 missingName=false
+    - button# "黄昏雨后" {"x":139,"y":244,"w":54,"h":25} fs=11.5 cr=3.97 missingName=false
+    - button# "晴日街景" {"x":193,"y":244,"w":54,"h":25} fs=11.5 cr=3.97 missingName=false
+    - button# "黄昏 → 入夜" {"x":247,"y":244,"w":72,"h":25} fs=11.5 cr=3.97 missingName=false
+    - button#btn-start "开始骑行" {"x":51,"y":275,"w":636,"h":34} fs=17 cr=10.26 missingName=false
+    - a#btn-city "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" {"x":51,"y":316,"w":636,"h":31} fs=12 cr=10.24 missingName=false
+  tabTrace:
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+  RIDE controls=28 <44=25 containers=hud{"x":0,"y":0,"w":844,"h":390} | start-screen{"x":0,"y":0,"w":844,"h":390} | event-banner{"x":94,"y":319,"w":520,"h":55} | touch-ui{"x":0,"y":0,"w":844,"h":390} | toast{"x":372,"y":54,"w":32,"h":16}
+    r- button#btn-cam "视角" {"x":673,"y":17,"w":46,"h":38}
+    r- button#btn-mute "声音" {"x":727,"y":17,"w":46,"h":38}
+    r- button#btn-pause "暂停" {"x":782,"y":17,"w":46,"h":38}
+    r- button# "春" {"x":85,"y":165,"w":20,"h":25}
+    r- button# "夏" {"x":104,"y":165,"w":20,"h":25}
+    r- button# "秋" {"x":124,"y":165,"w":20,"h":25}
+    r- button# "冬" {"x":143,"y":165,"w":20,"h":25}
+    r- button# "白天" {"x":85,"y":190,"w":31,"h":25}
+    r- button# "黄昏" {"x":116,"y":190,"w":31,"h":25}
+    r- button# "蓝调" {"x":147,"y":190,"w":31,"h":25}
+    r- button# "入夜" {"x":178,"y":190,"w":31,"h":25}
+    r- button# "深夜" {"x":209,"y":190,"w":31,"h":25}
+    r- button# "晴" {"x":85,"y":215,"w":20,"h":25}
+    r- button# "阴" {"x":104,"y":215,"w":20,"h":25}
+    r- button# "小雨" {"x":124,"y":215,"w":31,"h":25}
+    r- button# "暴雨" {"x":155,"y":215,"w":31,"h":25}
+    r- button# "雷暴" {"x":186,"y":215,"w":31,"h":25}
+    r- button# "台风前" {"x":217,"y":215,"w":43,"h":25}
+    r- button# "回南天" {"x":259,"y":215,"w":43,"h":25}
+    r- button# "雨夜霓虹" {"x":85,"y":244,"w":54,"h":25}
+    r- button# "黄昏雨后" {"x":139,"y":244,"w":54,"h":25}
+    r- button# "晴日街景" {"x":193,"y":244,"w":54,"h":25}
+    r- button# "黄昏 → 入夜" {"x":247,"y":244,"w":72,"h":25}
+    r- button#btn-start "开始骑行" {"x":51,"y":275,"w":636,"h":34}
+    r- a#btn-city "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" {"x":51,"y":316,"w":636,"h":31}
+
+=== city  body=touch doc={"sw":844,"cw":844,"sh":390,"ch":390} aria=0 rmCss=false rmMatch=false
+  controls=16 <44px=12
+    - button#btn-quality "画质：电影" {"x":612,"y":267,"w":78,"h":27} fs=10.5 cr=16.72 missingName=false
+    - button#btn-hud "隐藏界面 H" {"x":695,"y":267,"w":77,"h":27} fs=10.5 cr=16.72 missingName=false
+    - button#btn-exit "退出" {"x":778,"y":267,"w":44,"h":27} fs=10.5 cr=16.72 missingName=false
+    - button# "白天 15:30" {"x":86,"y":258,"w":65,"h":31} fs=13 cr=16.72 missingName=false
+    - button# "黄昏 17:40" {"x":168,"y":258,"w":65,"h":31} fs=13 cr=9.34 missingName=false
+    - button# "入夜 20:00" {"x":249,"y":258,"w":65,"h":31} fs=13 cr=9.34 missingName=false
+    - button# "雨夜 21:10" {"x":330,"y":258,"w":65,"h":31} fs=13 cr=9.34 missingName=false
+    - button#btn-start "开始下班 · 7.8 km" {"x":42,"y":297,"w":473,"h":37} fs=18 cr=10.2 missingName=false
+    - a# "← 返回五段章节" {"x":42,"y":367,"w":76,"h":17} fs=10.5 cr=9.34 missingName=false
+    - button#btn-again "再骑一次" {"x":173,"y":280,"w":310,"h":43} fs=18 cr=10.2 missingName=false
+    - button#btn-back-start "换个时段" {"x":491,"y":280,"w":80,"h":43} fs=12.5 cr=16.14 missingName=false
+    - a# "回五段章节" {"x":579,"y":280,"w":93,"h":43} fs=12.5 cr=16.14 missingName=false
+  tabTrace:
+    -> canvas#scene "" {"x":0,"y":0,"w":844,"h":390}
+    -> button#btn-quality "画质：电影" {"x":612,"y":267,"w":78,"h":27}
+    -> button#btn-hud "隐藏界面 H" {"x":695,"y":267,"w":77,"h":27}
+    -> button#btn-exit "退出" {"x":778,"y":267,"w":44,"h":27}
+    -> button# "◀" {"x":18,"y":310,"w":62,"h":62}
+    -> button# "▶" {"x":90,"y":310,"w":62,"h":62}
+    -> button# "刹" {"x":692,"y":310,"w":62,"h":62}
+    -> button# "油" {"x":764,"y":310,"w":62,"h":62}
+    -> button# "白天 15:30" {"x":86,"y":258,"w":65,"h":31}
+    -> button# "黄昏 17:40" {"x":168,"y":258,"w":65,"h":31}
+    -> button# "入夜 20:00" {"x":249,"y":258,"w":65,"h":31}
+    -> button# "雨夜 21:10" {"x":330,"y":258,"w":65,"h":31}
+  RIDE controls=16 <44=12 containers=hud{"x":0,"y":0,"w":844,"h":390} | start-screen{"x":0,"y":0,"w":844,"h":390} | result-screen{"x":0,"y":0,"w":844,"h":390} | top-actions{"x":612,"y":267,"w":211,"h":27} | route-card{"x":22,"y":18,"w":184,"h":108} | mini-card{"x":634,"y":18,"w":188,"h":209} | speed-cluster{"x":24,"y":294,"w":188,"h":76} | toast{"x":406,"y":18,"w":32,"h":16}
+    r- button#btn-quality "画质：电影" {"x":612,"y":267,"w":78,"h":27}
+    r- button#btn-hud "隐藏界面 H" {"x":695,"y":267,"w":77,"h":27}
+    r- button#btn-exit "退出" {"x":778,"y":267,"w":44,"h":27}
+    r- button# "白天 15:30" {"x":86,"y":258,"w":65,"h":31}
+    r- button# "黄昏 17:40" {"x":168,"y":258,"w":65,"h":31}
+    r- button# "入夜 20:00" {"x":249,"y":258,"w":65,"h":31}
+    r- button# "雨夜 21:10" {"x":330,"y":258,"w":65,"h":31}
+    r- button#btn-start "开始下班 · 7.8 km" {"x":42,"y":297,"w":473,"h":37}
+    r- a# "← 返回五段章节" {"x":42,"y":367,"w":76,"h":17}
+    r- button#btn-again "再骑一次" {"x":173,"y":280,"w":310,"h":43}
+    r- button#btn-back-start "换个时段" {"x":491,"y":280,"w":80,"h":43}
+    r- a# "回五段章节" {"x":579,"y":280,"w":93,"h":43}
+
+########## portrait-390x844
+
+=== classic  body=touch doc={"sw":390,"cw":390,"sh":844,"ch":844} aria=0 rmCss=false rmMatch=false
+  controls=28 <44px=24
+    - button#btn-cam "视角" {"x":328,"y":14,"w":46,"h":38} fs=12 cr=17.03 missingName=false
+    - button#btn-mute "声音" {"x":273,"y":60,"w":46,"h":38} fs=12 cr=17.03 missingName=false
+    - button#btn-pause "暂停" {"x":328,"y":60,"w":46,"h":38} fs=12 cr=17.03 missingName=false
+    - button# "春" {"x":61,"y":293,"w":23,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "夏" {"x":84,"y":293,"w":23,"h":30} fs=12.5 cr=17.03 missingName=false
+    - button# "秋" {"x":106,"y":293,"w":23,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "冬" {"x":129,"y":293,"w":23,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "白天" {"x":61,"y":324,"w":35,"h":30} fs=12.5 cr=17.03 missingName=false
+    - button# "黄昏" {"x":96,"y":324,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "蓝调" {"x":131,"y":324,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "入夜" {"x":166,"y":324,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "深夜" {"x":201,"y":324,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "晴" {"x":61,"y":355,"w":23,"h":30} fs=12.5 cr=17.03 missingName=false
+    - button# "阴" {"x":84,"y":355,"w":23,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "小雨" {"x":106,"y":355,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "暴雨" {"x":141,"y":355,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "雷暴" {"x":176,"y":355,"w":35,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "台风前" {"x":211,"y":355,"w":48,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "回南天" {"x":259,"y":355,"w":48,"h":30} fs=12.5 cr=9.33 missingName=false
+    - button# "雨夜霓虹" {"x":61,"y":394,"w":56,"h":29} fs=11.5 cr=3.97 missingName=false
+    - button# "黄昏雨后" {"x":117,"y":394,"w":56,"h":29} fs=11.5 cr=3.97 missingName=false
+    - button# "晴日街景" {"x":173,"y":394,"w":56,"h":29} fs=11.5 cr=3.97 missingName=false
+    - button# "黄昏 → 入夜" {"x":229,"y":394,"w":74,"h":29} fs=11.5 cr=3.97 missingName=false
+    - a#btn-city "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" {"x":23,"y":487,"w":339,"h":31} fs=12 cr=10.24 missingName=false
+  tabTrace:
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+    -> body#undefined "" undefined
+  RIDE controls=28 <44=24 containers=hud{"x":0,"y":0,"w":390,"h":844} | start-screen{"x":0,"y":0,"w":390,"h":844} | event-banner{"x":43,"y":773,"w":242,"h":55} | touch-ui{"x":0,"y":0,"w":390,"h":844} | toast{"x":179,"y":70,"w":32,"h":16}
+    r- button#btn-cam "视角" {"x":328,"y":14,"w":46,"h":38}
+    r- button#btn-mute "声音" {"x":273,"y":60,"w":46,"h":38}
+    r- button#btn-pause "暂停" {"x":328,"y":60,"w":46,"h":38}
+    r- button# "春" {"x":61,"y":293,"w":23,"h":30}
+    r- button# "夏" {"x":84,"y":293,"w":23,"h":30}
+    r- button# "秋" {"x":106,"y":293,"w":23,"h":30}
+    r- button# "冬" {"x":129,"y":293,"w":23,"h":30}
+    r- button# "白天" {"x":61,"y":324,"w":35,"h":30}
+    r- button# "黄昏" {"x":96,"y":324,"w":35,"h":30}
+    r- button# "蓝调" {"x":131,"y":324,"w":35,"h":30}
+    r- button# "入夜" {"x":166,"y":324,"w":35,"h":30}
+    r- button# "深夜" {"x":201,"y":324,"w":35,"h":30}
+    r- button# "晴" {"x":61,"y":355,"w":23,"h":30}
+    r- button# "阴" {"x":84,"y":355,"w":23,"h":30}
+    r- button# "小雨" {"x":106,"y":355,"w":35,"h":30}
+    r- button# "暴雨" {"x":141,"y":355,"w":35,"h":30}
+    r- button# "雷暴" {"x":176,"y":355,"w":35,"h":30}
+    r- button# "台风前" {"x":211,"y":355,"w":48,"h":30}
+    r- button# "回南天" {"x":259,"y":355,"w":48,"h":30}
+    r- button# "雨夜霓虹" {"x":61,"y":394,"w":56,"h":29}
+    r- button# "黄昏雨后" {"x":117,"y":394,"w":56,"h":29}
+    r- button# "晴日街景" {"x":173,"y":394,"w":56,"h":29}
+    r- button# "黄昏 → 入夜" {"x":229,"y":394,"w":74,"h":29}
+    r- a#btn-city "真实地图模式 · 车公庙 → 白石洲 · 7.8 km →" {"x":23,"y":487,"w":339,"h":31}
+
+=== city  body=touch doc={"sw":390,"cw":390,"sh":844,"ch":844} aria=0 rmCss=false rmMatch=false
+  controls=16 <44px=8
+    - button#btn-quality "画质：电影" {"x":168,"y":721,"w":78,"h":27} fs=10.5 cr=16.72 missingName=false
+    - button#btn-hud "隐藏界面 H" {"x":251,"y":721,"w":77,"h":27} fs=10.5 cr=16.72 missingName=false
+    - button#btn-exit "退出" {"x":334,"y":721,"w":44,"h":27} fs=10.5 cr=16.72 missingName=false
+    - button# "白天 15:30" {"x":44,"y":492,"w":65,"h":31} fs=13 cr=17.06 missingName=false
+    - button# "黄昏 17:40" {"x":125,"y":492,"w":65,"h":31} fs=13 cr=9.53 missingName=false
+    - button# "入夜 20:00" {"x":207,"y":492,"w":65,"h":31} fs=13 cr=9.53 missingName=false
+    - button# "雨夜 21:10" {"x":44,"y":523,"w":65,"h":31} fs=13 cr=9.53 missingName=false
+    - a# "← 返回五段章节" {"x":0,"y":764,"w":83,"h":18} fs=11.5 cr=9.53 missingName=false
+  tabTrace:
+    -> canvas#scene "" {"x":0,"y":0,"w":390,"h":844}
+    -> button#btn-quality "画质：电影" {"x":168,"y":721,"w":78,"h":27}
+    -> button#btn-hud "隐藏界面 H" {"x":251,"y":721,"w":77,"h":27}
+    -> button#btn-exit "退出" {"x":334,"y":721,"w":44,"h":27}
+    -> button# "◀" {"x":18,"y":764,"w":62,"h":62}
+    -> button# "▶" {"x":90,"y":764,"w":62,"h":62}
+    -> button# "刹" {"x":238,"y":764,"w":62,"h":62}
+    -> button# "油" {"x":310,"y":764,"w":62,"h":62}
+    -> button# "白天 15:30" {"x":44,"y":492,"w":65,"h":31}
+    -> button# "黄昏 17:40" {"x":125,"y":492,"w":65,"h":31}
+    -> button# "入夜 20:00" {"x":207,"y":492,"w":65,"h":31}
+    -> button# "雨夜 21:10" {"x":44,"y":523,"w":65,"h":31}
+  RIDE controls=16 <44=8 containers=hud{"x":0,"y":0,"w":390,"h":844} | start-screen{"x":0,"y":0,"w":390,"h":844} | result-screen{"x":0,"y":0,"w":390,"h":844} | top-actions{"x":168,"y":721,"w":211,"h":27} | route-card{"x":22,"y":18,"w":184,"h":108} | mini-card{"x":230,"y":18,"w":138,"h":159} | speed-cluster{"x":24,"y":748,"w":188,"h":76} | toast{"x":179,"y":18,"w":32,"h":16}
+    r- button#btn-quality "画质：电影" {"x":168,"y":721,"w":78,"h":27}
+    r- button#btn-hud "隐藏界面 H" {"x":251,"y":721,"w":77,"h":27}
+    r- button#btn-exit "退出" {"x":334,"y":721,"w":44,"h":27}
+    r- button# "白天 15:30" {"x":44,"y":492,"w":65,"h":31}
+    r- button# "黄昏 17:40" {"x":125,"y":492,"w":65,"h":31}
+    r- button# "入夜 20:00" {"x":207,"y":492,"w":65,"h":31}
+    r- button# "雨夜 21:10" {"x":44,"y":523,"w":65,"h":31}
+    r- a# "← 返回五段章节" {"x":0,"y":764,"w":83,"h":18}
+
+########## flows
+{
+ "classicKeyboard": {
+  "kStart": {
+   "startVisible": true,
+   "focusable": [
+    "视角",
+    "声音",
+    "暂停",
+    "春",
+    "夏",
+    "秋",
+    "冬",
+    "白天",
+    "黄昏",
+    "蓝调",
+    "入夜",
+    "深夜",
+    "晴",
+    "阴",
+    "小雨",
+    "暴雨",
+    "雷暴",
+    "台风前",
+    "回南天",
+    "雨夜霓虹",
+    "黄昏雨后",
+    "晴日街景",
+    "黄昏 → 入夜",
+    "",
+    "导入",
+    "开始骑行",
+    "真实地图模式 · 车公庙 → 白石洲 · 7.8"
+   ]
+  },
+  "kTabs": [
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   },
+   {
+    "tag": "body",
+    "name": ""
+   }
+  ],
+  "afterEnter": "ready",
+  "evVisible": true,
+  "pauseVisible": true,
+  "resultVisible": false,
+  "afterAgain": "riding",
+  "kErr": []
+ },
+ "cityResult-landscape-844x390": {
+  "panel": {
+   "x": 142,
+   "y": 38,
+   "w": 560,
+   "h": 314
+  },
+  "vh": 390,
+  "vw": 844,
+  "btns": [
+   {
+    "name": "再骑一次",
+    "rect": {
+     "x": 173,
+     "y": 280,
+     "w": 310,
+     "h": 43
+    }
+   },
+   {
+    "name": "换个时段",
+    "rect": {
+     "x": 491,
+     "y": 280,
+     "w": 80,
+     "h": 43
+    }
+   },
+   {
+    "name": "回五段章节",
+    "rect": {
+     "x": 579,
+     "y": 280,
+     "w": 93,
+     "h": 43
+    }
+   }
+  ],
+  "doc": {
+   "sh": 390,
+   "ch": 390
+  }
+ },
+ "cityResult-portrait-390x844": {
+  "panel": {
+   "x": 27,
+   "y": 245,
+   "w": 335,
+   "h": 354
+  },
+  "vh": 844,
+  "vw": 390,
+  "btns": [
+   {
+    "name": "再骑一次",
+    "rect": {
+     "x": 58,
+     "y": 506,
+     "w": 85,
+     "h": 64
+    }
+   },
+   {
+    "name": "换个时段",
+    "rect": {
+     "x": 151,
+     "y": 506,
+     "w": 80,
+     "h": 64
+    }
+   },
+   {
+    "name": "回五段章节",
+    "rect": {
+     "x": 239,
+     "y": 506,
+     "w": 93,
+     "h": 64
+    }
+   }
+  ],
+  "doc": {
+   "sh": 844,
+   "ch": 844
+  }
+ }
+}
+
+########## offline
+{
+ "count": 154,
+ "totalBytes": 40022431,
+ "totalMB": 38.17,
+ "missing": [],
+ "largest": [
+  {
+   "u": "../showcase/assets/tex/asphalt_02_nor_gl.jpg",
+   "size": 4943950
+  },
+  {
+   "u": "../showcase/assets/tex/asphalt_02_Diffuse.jpg",
+   "size": 3075676
+  },
+  {
+   "u": "../../UI设计/字体/SmileySans-Oblique.ttf",
+   "size": 2629764
+  },
+  {
+   "u": "../showcase/assets/tex/asphalt_02_Rough.jpg",
+   "size": 2230457
+  },
+  {
+   "u": "../showcase/assets/tex/asphalt_02_AO.jpg",
+   "size": 2039487
+  },
+  {
+   "u": "../vendor/three.module.js",
+   "size": 1272972
+  },
+  {
+   "u": "../showcase/assets/tex/brick_wall_006_Diffuse.jpg",
+   "size": 1107155
+  },
+  {
+   "u": "../showcase/assets/tex/brick_wall_006_nor_gl.jpg",
+   "size": 1052217
+  },
+  {
+   "u": "../showcase/assets/tex/brushed_concrete_nor_gl.jpg",
+   "size": 849228
+  },
+  {
+   "u": "../showcase/assets/tex/brushed_concrete_Diffuse.jpg",
+   "size": 847278
+  },
+  {
+   "u": "./assets/people/AirTraveller.glb",
+   "size": 802208
+  },
+  {
+   "u": "../showcase/assets/tex/metal_plate_Rough.jpg",
+   "size": 775206
+  }
+ ]
+}

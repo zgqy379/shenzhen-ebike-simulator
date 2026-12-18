@@ -1,0 +1,257 @@
+{
+  "persona": "资深游戏 UI/UX 设计师（主机 / PC / 移动端），深圳电鸡模拟器专家试玩团 · UI/UX 视觉与信息架构专家",
+  "date": "2026-12-18",
+  "scope": "web/play/index.html（经典五段章节）与 web/play/city.html（真实地图开放街区）全部界面；证据为 31 张无头采集截图 + ui/*.json 度量",
+  "scores": {
+    "视觉层级": 7,
+    "可读性": 6,
+    "一致性": 5,
+    "可发现性": 6,
+    "移动端适配": 5,
+    "细节": 6
+  },
+  "conclusion": "双模式已落地统一的「路牌与仪表」纪实风格，桌面 HUD 层级与事件卡设计是强项；主要欠账集中在城市模式开始/暂停/结算三块界面 HUD 未隐藏、暂停无面板、触屏速度簇与踏板碰撞，以及跨模式单位/术语/版式的一致性收敛。",
+  "highlights": [
+    "配色材质统一落地：暖黑 #0c0b0a/#15130f + 纸白 #f2ece0 + 单一琥珀 #f6b51d，无玻璃卡/渐变/发光/大圆角，纪实通勤风贯穿两模式",
+    "事件卡层级成立：左 4px 类别色条 + 数字键帽 + 选项文案 + 后果小字，类别语义一眼可辨，倒计时右上角醒目（A03）",
+    "经典 HUD 显隐闭环完整：开始/暂停/结算盖 HUD，骑行去卡片化，路线卡/速度簇/钱包分区清楚，夜雨黄昏暗角托底保证纸白数字可读",
+    "拍照模式克制：四角取景框 + 顶部计数 + 底部操作条，HUD 全隐不挡主体（A09）",
+    "城市信息三区架构清楚：左上路线卡、右上小地图、左下速度簇，78px 速度数字重心明确，雨夜入夜场景可读（C02/C05/C06）",
+    "S4 推车状态三层呼应：章节名 + 限速提示 + 琥珀「推行中」徽标，步行街规则传达清楚（A10）",
+    "跨模式第一眼同源：城市开始面板数据条/时段 chips/键位表/琥珀主按钮与经典同构（C01）"
+  ],
+  "issues": [
+    {
+      "id": "UI-01",
+      "severity": "P1",
+      "area": "城市开始界面",
+      "title": "开始界面 HUD 全套未隐藏，透出在开始面板背后",
+      "evidence": "C01/D01/D03 截图可见右上小地图、右下画质/隐藏/退出、左下速度簇、底部提示条；JSON C01 containers shown: hud,start-screen,top-actions,route-card,mini-card,speed-cluster,hint-bar；overlapPairs hud×start-screen 1,166,400；经典 showStart() 会隐藏 #hud，city 无对应处理",
+      "impact": "开始面板右侧 HUD 卡片直接露在场景上，抢开始界面视觉重心，信息层级混乱",
+      "suggestion": "backToStart()/开始态把 #hud 整体隐藏（与经典一致），或 start-screen shown 时隐藏 hud 子容器"
+    },
+    {
+      "id": "UI-02",
+      "severity": "P1",
+      "area": "城市结算界面",
+      "title": "结算界面 HUD 未隐藏，从 .82 模糊背板后透出",
+      "evidence": "C09 截图四周残留 HUD 卡片轮廓与左下 0 KM/H、右下按钮；JSON C09 containers shown: hud,result-screen,top-actions,route-card,mini-card,speed-cluster,hint-bar；overlapPairs hud×result-screen 1,166,400；经典由 :has(#result-screen) 把 #hud opacity 0，city 缺规则",
+      "impact": "结算页残留路线卡/小地图/速度簇/操作按钮，干扰结局信息阅读，状态不干净",
+      "suggestion": "finishRide() 隐藏 HUD，或补 CSS body:has(#result-screen:not(.hidden)) #hud{opacity:0}"
+    },
+    {
+      "id": "UI-03",
+      "severity": "P1",
+      "area": "城市暂停",
+      "title": "暂停无面板，HUD 与操作按钮在暂停态仍可点，无继续/重开/返回入口",
+      "evidence": "C07 截图仅居中 toast「已暂停 · 按 Esc 继续」，HUD 全套仍在；city_main.js 484-489 togglePause() 只切 state.paused + toast；JSON C07 containers shown: hud,toast,top-actions,route-card,mini-card,speed-cluster,hint-bar",
+      "impact": "暂停后玩家找不到继续/重开/退出入口；右下画质/隐藏/退出按钮仍可误触；触屏玩家看不到 Esc 提示",
+      "suggestion": "补与经典同构的暂停面板（继续骑行/重新开始/返回开始），暂停时隐藏 HUD 操作按钮，触屏面板给大号「继续」钮"
+    },
+    {
+      "id": "UI-04",
+      "severity": "P1",
+      "area": "城市触屏 HUD",
+      "title": "速度簇与左转踏板碰撞，◀▶ 被速度数字压住",
+      "evidence": "D02 截图左下 0 KM/H 压住 ◀▶；JSON D02 subOverlaps speed-cluster×pad-left 7,680、×◀ 3,360、×▶ 3,720；pad button 62×62 at x18/90 y310",
+      "impact": "触屏转向钮被遮挡，转向可操作性下降；左下区域信息与控件打架",
+      "suggestion": "触屏下速度簇上移收窄（参考经典 body.touch .telemetry scale(.74) 定位到左上），左踏板下移到底部安全区，两者不重叠"
+    },
+    {
+      "id": "UI-05",
+      "severity": "P1",
+      "area": "城市 HUD 图标",
+      "title": "状态词使用语义 emoji，违反单色线性 SVG 图标约定",
+      "evidence": "C02 截图 ride-meta「☀ 晴」；city_main.js 268/399 拼 L.emoji；JSON C02 textEls「☀ 晴」ct10.81；项目约定 UI 图标禁用 emoji",
+      "impact": "与纪实通勤风的单色线性语言不一致，emoji 跨设备字形差异影响观感",
+      "suggestion": "换成单色线性 SVG 时段图标，或去掉 emoji 只留纯文字「白天/黄昏/入夜/雨夜」"
+    },
+    {
+      "id": "UI-06",
+      "severity": "P1",
+      "area": "移动端热区",
+      "title": "触控目标偏小：chips 20-35×25px、城市 mini-btn 44-78×27px",
+      "evidence": "JSON B01 smallTargets 季节 20×25、时段 31×25、天气 20-43×25；JSON C01/C02/D02 mini-btn 78×27/77×27/44×27；需求文档小屏触控目标 ≥56dp",
+      "impact": "触屏点按易误触；桌面薄按钮也降低可点感",
+      "suggestion": "触屏 chips 高度 ≥44px、横向间距 ≥8px；mini-btn 高度 ≥36px；退出钮宽度 ≥56px"
+    },
+    {
+      "id": "UI-07",
+      "severity": "P2",
+      "area": "跨模式一致性",
+      "title": "速度单位大小写不一致：经典 km/h、城市 HUD KM/H、城市结算 km/h",
+      "evidence": "index.html 345「km/h」；city.html 157「KM/H」；city.html 215 结算标签「平均速度 km/h」；JSON A02/C02/C09 textEls",
+      "impact": "两模式切换观感断裂，城市自身 HUD 与结算也矛盾",
+      "suggestion": "全局统一为 km/h（HUD/结算/两模式）"
+    },
+    {
+      "id": "UI-08",
+      "severity": "P2",
+      "area": "经典顶部 HUD",
+      "title": "天气芯片与时钟卡字段重复（季节/时段说两遍）",
+      "evidence": "A02/A03 截图 weather-chip「夏 · 白天 · 晴」与 clock-card day「夏 · 白天 · 下班」并列；JSON 两 textEls 同屏",
+      "impact": "顶部信息冗余，时钟卡语义被稀释",
+      "suggestion": "时钟卡只留时间+时段；天气点与天气词并入 weather-chip，或合并为一行"
+    },
+    {
+      "id": "UI-09",
+      "severity": "P2",
+      "area": "经典开始界面",
+      "title": "路线站名文案不一致且晦涩：S2「商务辅道」vs HUD「商务区辅道」；S3「三分离」无上下文",
+      "evidence": "A01 截图路线刻度行；index.html 392-396；JSON A01 textEls「商务辅道」",
+      "impact": "玩家看不懂 S3 指什么；开始界面与 HUD 站名对不上",
+      "suggestion": "开始界面与 HUD 站名共用一份数据源；S3 改为可读名（如「机非三分离道」）"
+    },
+    {
+      "id": "UI-10",
+      "severity": "P2",
+      "area": "可读性对比度",
+      "title": "结算/事件/数据格小标签对比度偏低（3.97-5.17，10.5px）",
+      "evidence": "JSON A14 结算标签 fs10.5 ct3.97；A03 后果小字/T03 ct4.01；C09 结算标签 ct5.17；C01 数据格标签 ct5.36",
+      "impact": "小标签在深底上偏弱，余量不足，夜间/低亮屏幕更难读",
+      "suggestion": "标签色提到 ≥#c9c0b0（对比度 ≥4.5），或标签字号 ≥11px"
+    },
+    {
+      "id": "UI-11",
+      "severity": "P2",
+      "area": "经典 HUD",
+      "title": "右下键位提示常驻全量 12 键，占用视野",
+      "evidence": "A02 截图 hint-bar；JSON A02 textEls fs10.5 ct5.48 长串键位",
+      "impact": "熟练玩家视野被占；新手需要但常驻噪音大",
+      "suggestion": "起步约 8s 后自动淡出，只保留当前模式相关键位；提供显示键位提示开关"
+    },
+    {
+      "id": "UI-12",
+      "severity": "P2",
+      "area": "店铺提示/第一人称",
+      "title": "店铺提示长距离驻留并压 3D 仪表；旧 toast 与提示同屏；第一人称仪表与 HUD 速度重复",
+      "evidence": "A11/A12/A13 截图 shop-prompt 压仪表；JSON A11/A12/A13 containers shown shop-prompt；A05 subOverlap event-layer×shop-prompt 5,720；A06 hud-top×toast 10,976；A08 速度/电量两处显示",
+      "impact": "提示遮挡仪表与视野；反馈信息堆积；第一人称速度重复显示",
+      "suggestion": "出触发半径即隐藏提示；toast 与店铺提示互斥；第一人称 telemetry 只留仪表未覆盖项（钱包/心态）"
+    },
+    {
+      "id": "UI-13",
+      "severity": "P2",
+      "area": "城市开始界面",
+      "title": "数据格文案错误/含糊：「7 天气/时段氛围」（实际仅 4 时段无天气）；「35k 三角面写实骑手」语序拗口",
+      "evidence": "C01/D01 截图；city.html 180-185；JSON C01 textEls「7 / 天气 / 时段氛围」「35k / 三角面写实骑手」",
+      "impact": "信息不准确，标签语序影响阅读",
+      "suggestion": "第 4 格改「4 时段氛围」；骑手格标签改「写实骑手 · 35k 面」；数字与标签不混排"
+    },
+    {
+      "id": "UI-14",
+      "severity": "P2",
+      "area": "城市路线卡",
+      "title": "兜底路名「无名支路」当作主路名展示",
+      "evidence": "C02/D02 截图路线卡主标题「无名支路」；city_main.js 396 roadNameAt 兜底；JSON C02 textEls「无名支路」fs32",
+      "impact": "主标题不可读，数据缺口被暴露给玩家",
+      "suggestion": "兜底名按走廊主路「深南大道」显示；无名时降级只显示下一段"
+    },
+    {
+      "id": "UI-15",
+      "severity": "P2",
+      "area": "跨模式一致性",
+      "title": "两模式结算版式不一致：城市居中 560px 深卡，经典左侧收据式",
+      "evidence": "C09 截图居中卡；city.html 98-109；对比 A14 左侧收据面板",
+      "impact": "跨模式切换观感断裂，数据栏规格不统一",
+      "suggestion": "统一面板对齐、底色、发丝线规格（建议都用左侧收据式，或都用居中卡并同步间距/字号）"
+    },
+    {
+      "id": "UI-16",
+      "severity": "P2",
+      "area": "竖屏兜底",
+      "title": "竖屏开始界面压暗不足：文案/芯片压在未压暗街景上，站名裁切，按钮被路面线穿过",
+      "evidence": "B05 截图（390×844）；JSON B05 containers start-screen,touch-ui；doc 390×844",
+      "impact": "竖屏下可读差、视觉杂乱；虽锁定横屏，兜底体验偏弱",
+      "suggestion": "竖屏 overlay 用均匀深色背板；路线刻度行换行或缩字号；站名不裁切；chips 不落到亮背景"
+    },
+    {
+      "id": "UI-17",
+      "severity": "P2",
+      "area": "事件卡",
+      "title": "事件编号 T03 直接外露给玩家，偏调试信息",
+      "evidence": "A03 截图事件头「交通类 T03 4.8s」；hud.js 166 evName=active.id；JSON A03 textEls「T03」fs11 ct4.01",
+      "impact": "编号与类别/标题层级重复，玩家无需求",
+      "suggestion": "编号移入标题括号或隐藏；事件头只留类别+倒计时"
+    },
+    {
+      "id": "UI-18",
+      "severity": "P2",
+      "area": "城市 HUD",
+      "title": "时段标签晦涩且不统一：暮 / 夜骑 / 雨夜 单字与词组混用",
+      "evidence": "C04/C05/C06 截图 ride-meta；city_main.js 268；JSON 对应 textEls「暮」「夜骑」「雨夜」",
+      "impact": "标签体系不一致，单字「暮」可读性差",
+      "suggestion": "统一为 白天/黄昏/入夜/雨夜"
+    },
+    {
+      "id": "UI-19",
+      "severity": "P3",
+      "area": "城市小地图",
+      "title": "小地图画布属性 220×220 与 CSS 170×170 不一致，DPR 下轻微模糊",
+      "evidence": "city.html 32-33；JSON C02 mini-card 188×209、minimap 170×170",
+      "impact": "地图底图缩放模糊，精度损失",
+      "suggestion": "画布属性与 CSS 尺寸对齐，按 DPR 放大渲染再 CSS 缩回"
+    },
+    {
+      "id": "UI-20",
+      "severity": "P2",
+      "area": "经典暂停面板",
+      "title": "暂停面板缺当前行程状态（进度/电量/心态/用时）",
+      "evidence": "A07/B04 截图；index.html 458-514；JSON A07 textEls 无行程数据",
+      "impact": "暂停时玩家无法核对状态，面板信息单薄",
+      "suggestion": "面板顶部加一行精简行程数据（里程/进度/电量/心态/用时），口径与结算一致"
+    },
+    {
+      "id": "UI-21",
+      "severity": "P2",
+      "area": "经典结算",
+      "title": "结算 DOM 残留事件卡与店铺提示状态（视觉被盖住，状态未清理）",
+      "evidence": "JSON A14 containers shown result-screen,shop-prompt；playtest-metrics classic-result shopPromptVisible=true、shopPromptText「E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）」",
+      "impact": "状态残留影响后续局与自动化断言；DOM 不干净",
+      "suggestion": "showResult() 时 hideEvent() + 清 shopPrompt；结算态不残留事件/店铺节点状态"
+    },
+    {
+      "id": "UI-22",
+      "severity": "P2",
+      "area": "城市结算",
+      "title": "平均速度 2003.1 km/h 失真（强制终点调试口径）",
+      "evidence": "C09 截图结算格 2003.1；city_main.js 242 距离/用时；JSON C09 textEls「2003.1」；验收报告记为模拟耗时口径 1807.6",
+      "impact": "玩家看到两千 km/h 会困惑；调试口径数值不该留给普通玩家",
+      "suggestion": "真实骑行时长下复核均速口径；异常高位兜底显示「—」；标签注明含离路线探索"
+    },
+    {
+      "id": "UI-23",
+      "severity": "P3",
+      "area": "经典开始界面",
+      "title": "英文副标对比度 3.97、11.5px，装饰性但可读差",
+      "evidence": "JSON A01 textEls brand-en fs11.5 ct3.97",
+      "impact": "装饰文字发灰发虚",
+      "suggestion": "副标对比度提到 ≥5，或进一步降为 10px 弱化"
+    },
+    {
+      "id": "UI-24",
+      "severity": "P3",
+      "area": "城市开始界面",
+      "title": "kicker「WEB 成品线 · 真实地图模式 · OSM 2026-12」偏开发标注",
+      "evidence": "C01 截图；city.html 174；JSON C01 textEls fs11 ct10.81",
+      "impact": "面向玩家的副标题信息弱，开发阶段标识外露",
+      "suggestion": "kicker 改玩家可读信息（如「车公庙 → 白石洲 · 下班线」），OSM 署名留给底部 foot"
+    },
+    {
+      "id": "UI-25",
+      "severity": "P3",
+      "area": "触屏节点残留",
+      "title": "开始/暂停/结算面板背后触控控件（摇杆/踏板）仍渲染",
+      "evidence": "JSON B01/B04/D01 interactive pedal/joy-zone/pad；overlap start/pause-screen×touch-ui 329,160",
+      "impact": "DOM 多余；虽被面板盖住不可点，但增加状态维护成本",
+      "suggestion": "开始/暂停/结算态隐藏 #touch-ui，进入骑行再显示"
+    }
+  ],
+  "top5": [
+    "UI-01",
+    "UI-02",
+    "UI-03",
+    "UI-04",
+    "UI-05"
+  ]
+}

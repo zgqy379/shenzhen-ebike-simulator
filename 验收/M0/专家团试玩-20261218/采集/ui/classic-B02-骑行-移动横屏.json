@@ -1,0 +1,662 @@
+{
+ "at": "2026-12-18T04:42:00.251Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n    下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。不赶时间，就慢慢骑。\n    \n      S1园区出口\n      S2商务辅道\n      S3三分离\n      S4步行街 · 推车\n      S5白石洲深巷\n    \n    800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n    规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      W / ↑ 油门S / ↓ / 空格 刹车\n      A D / ← → 转向F 鸣笛\n      Q 回头看V 切换视角\n      C 电影镜头E 店铺互动\n      Tab 拍照模式（游玩中）1 2 3 事件选择\n      Esc 暂停M 静音\n    \n    \n      触屏 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛\n      手柄 左摇杆转向 · RT 油门 · LT 刹车\n    \n    \n      \n      导入\n    \n    开始骑行\n    真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "到家了\n    平凡的一天\n    18:32 到家。把车停进楼下，充电器插上。\n    \n    \n    \n    —复制存档码\n    \n      再骑一局\n      回到开始"
+  },
+  "event-banner": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 207,
+    "y": 327,
+    "w": 430,
+    "h": 55
+   }
+  },
+  "photo-ui": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "touch-ui": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "loader": {
+   "shown": false,
+   "display": "none",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "shop-prompt": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 259,
+    "y": 54,
+    "w": 258,
+    "h": 31
+   }
+  }
+ },
+ "overlapPairs": [
+  {
+   "a": "hud",
+   "b": "touch-ui",
+   "area": 329160
+  }
+ ],
+ "subOverlaps": [
+  {
+   "a": "div.hud-top:",
+   "b": "div#touch-ui:",
+   "area": 57794
+  },
+  {
+   "a": "div.telemetry:",
+   "b": "div#touch-ui:",
+   "area": 18080
+  },
+  {
+   "a": "div#event-layer:",
+   "b": "div#touch-ui:",
+   "area": 23650
+  }
+ ],
+ "textCount": 24,
+ "textEls": [
+  {
+   "sel": "div.chapter",
+   "text": "第一章 · 下班回家 ·",
+   "rect": {
+    "x": 26,
+    "y": 20,
+    "w": 218,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "0.3px",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "span#route-zone",
+   "text": "S1 写字楼园区出口",
+   "rect": {
+    "x": 117,
+    "y": 20,
+    "w": 88,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "700",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 11.02,
+   "letterSpacing": "0.3px",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "h1",
+   "text": "科苑路 → 白石洲城中村",
+   "rect": {
+    "x": 26,
+    "y": 36,
+    "w": 218,
+    "h": 16
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.28px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#route-pos",
+   "text": "0 m",
+   "rect": {
+    "x": 26,
+    "y": 66,
+    "w": 16,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "0.2px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#route-hint",
+   "text": "园区路 · 限速 10",
+   "rect": {
+    "x": 94,
+    "y": 66,
+    "w": 71,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "0.2px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#route-dest",
+   "text": "800 m",
+   "rect": {
+    "x": 217,
+    "y": 66,
+    "w": 27,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "0.2px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#weather-name",
+   "text": "夏 · 白天 · 晴",
+   "rect": {
+    "x": 488,
+    "y": 29,
+    "w": 68,
+    "h": 15
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#clock.time",
+   "text": "15:31",
+   "rect": {
+    "x": 576,
+    "y": 15,
+    "w": 78,
+    "h": 26
+   },
+   "fs": 26,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.52px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#clock-day.day",
+   "text": "夏 · 白天 · 下班",
+   "rect": {
+    "x": 576,
+    "y": 44,
+    "w": 78,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "0.44px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-cam.icon-btn",
+   "text": "视角",
+   "rect": {
+    "x": 673,
+    "y": 14,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "600",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.24px",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "button#btn-mute.icon-btn",
+   "text": "声音",
+   "rect": {
+    "x": 727,
+    "y": 14,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "600",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.24px",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "button#btn-pause.icon-btn",
+   "text": "暂停",
+   "rect": {
+    "x": 782,
+    "y": 14,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "600",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.24px",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "span#speed",
+   "text": "0",
+   "rect": {
+    "x": 22,
+    "y": 103,
+    "w": 23,
+    "h": 40
+   },
+   "fs": 64,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "-0.64px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.unit",
+   "text": "km/h",
+   "rect": {
+    "x": 51,
+    "y": 131,
+    "w": 20,
+    "h": 10
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.name",
+   "text": "电量",
+   "rect": {
+    "x": 22,
+    "y": 154,
+    "w": 19,
+    "h": 10
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#battery-val.val",
+   "text": "40%",
+   "rect": {
+    "x": 129,
+    "y": 154,
+    "w": 29,
+    "h": 10
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.name",
+   "text": "心态",
+   "rect": {
+    "x": 22,
+    "y": 168,
+    "w": 19,
+    "h": 10
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#status-val.val",
+   "text": "70",
+   "rect": {
+    "x": 129,
+    "y": 168,
+    "w": 29,
+    "h": 10
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "钱包",
+   "rect": {
+    "x": 22,
+    "y": 189,
+    "w": 15,
+    "h": 10
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#wallet",
+   "text": "¥ 50",
+   "rect": {
+    "x": 136,
+    "y": 188,
+    "w": 21,
+    "h": 13
+   },
+   "fs": 16,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 11.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#event-cat.cat",
+   "text": "事件",
+   "rect": {
+    "x": 227,
+    "y": 341,
+    "w": 24,
+    "h": 15
+   },
+   "fs": 11.5,
+   "fw": "700",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.69,
+   "letterSpacing": "0.46px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-throttle.pedal",
+   "text": "油门",
+   "rect": {
+    "x": 730,
+    "y": 226,
+    "w": 94,
+    "h": 94
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 11.22,
+   "letterSpacing": "0.78px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-brake.pedal",
+   "text": "刹车",
+   "rect": {
+    "x": 644,
+    "y": 284,
+    "w": 80,
+    "h": 80
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 13.96,
+   "letterSpacing": "0.78px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-horn.pedal",
+   "text": "鸣笛",
+   "rect": {
+    "x": 766,
+    "y": 156,
+    "w": 56,
+    "h": 56
+   },
+   "fs": 11,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.85,
+   "letterSpacing": "0.66px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "button#btn-cam.icon-btn",
+   "text": "视角",
+   "rect": {
+    "x": 673,
+    "y": 14,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 17.03,
+   "disabled": false,
+   "title": "切换视角 (V) · 当前：追尾"
+  },
+  {
+   "sel": "button#btn-mute.icon-btn",
+   "text": "声音",
+   "rect": {
+    "x": 727,
+    "y": 14,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 17.03,
+   "disabled": false,
+   "title": "静音 (M)"
+  },
+  {
+   "sel": "button#btn-pause.icon-btn",
+   "text": "暂停",
+   "rect": {
+    "x": 782,
+    "y": 14,
+    "w": 46,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 17.03,
+   "disabled": false,
+   "title": "暂停 (Esc)"
+  },
+  {
+   "sel": "button#btn-throttle.pedal",
+   "text": "油门",
+   "rect": {
+    "x": 730,
+    "y": 226,
+    "w": 94,
+    "h": 94
+   },
+   "fs": 13,
+   "contrast": 11.22,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-brake.pedal",
+   "text": "刹车",
+   "rect": {
+    "x": 644,
+    "y": 284,
+    "w": 80,
+    "h": 80
+   },
+   "fs": 13,
+   "contrast": 13.96,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-horn.pedal",
+   "text": "鸣笛",
+   "rect": {
+    "x": 766,
+    "y": 156,
+    "w": 56,
+    "h": 56
+   },
+   "fs": 11,
+   "contrast": 16.85,
+   "disabled": false
+  }
+ ],
+ "smallTargets": [],
+ "lowContrast": [],
+ "id": "classic-B02-骑行-移动横屏",
+ "label": "经典五段 · 触屏骑行 HUD 与虚拟摇杆/踏板"
+}

@@ -1,0 +1,734 @@
+{
+ "at": "2026-12-18T04:42:35.661Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": "真实地图模式 · 自由兜风 / 路线挑战\n车公庙\n→ 白石洲\n玩法\n自由兜风\n路线挑战 · 计时\n自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。\n7.8 km\nOSRM 实测路线\n368\nOSM 建筑轮廓\n35k\n写实骑手模型\n4\n时段氛围\n时段\n白天 15:30\n黄昏 17:40\n入夜 20:00\n雨夜 21:10\n开始兜风 · 7.8 km\n← 返回五段章节"
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 232,
+    "y": 24,
+    "w": 380,
+    "h": 33
+   }
+  },
+  "top-actions": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 280,
+    "y": 326,
+    "w": 285,
+    "h": 44
+   }
+  },
+  "route-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 254,
+    "h": 108
+   }
+  },
+  "mini-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 634,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 14,
+    "y": 126,
+    "w": 147,
+    "h": 72
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 26,
+ "textEls": [
+  {
+   "sel": "div.kicker",
+   "text": "真实地图模式 · 自由兜风 / 路线挑战",
+   "rect": {
+    "x": 42,
+    "y": 22,
+    "w": 600,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h1#start-title.brand",
+   "text": "车公庙",
+   "rect": {
+    "x": 42,
+    "y": 38,
+    "w": 600,
+    "h": 59
+   },
+   "fs": 30,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.3px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "em",
+   "text": "→ 白石洲",
+   "rect": {
+    "x": 42,
+    "y": 64,
+    "w": 103,
+    "h": 36
+   },
+   "fs": 30,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.3px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "玩法",
+   "rect": {
+    "x": 42,
+    "y": 115,
+    "w": 34,
+    "h": 16
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 7.21,
+   "letterSpacing": "0.88px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "自由兜风",
+   "rect": {
+    "x": 86,
+    "y": 101,
+    "w": 60,
+    "h": 44
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "路线挑战 · 计时",
+   "rect": {
+    "x": 160,
+    "y": 101,
+    "w": 105,
+    "h": 44
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#mode-desc.mode-desc",
+   "text": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+   "rect": {
+    "x": 86,
+    "y": 147,
+    "w": 556,
+    "h": 16
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "7.8",
+   "rect": {
+    "x": 42,
+    "y": 172,
+    "w": 144,
+    "h": 17
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.14px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "small",
+   "text": "km",
+   "rect": {
+    "x": 60,
+    "y": 174,
+    "w": 19,
+    "h": 14
+   },
+   "fs": 11.7,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.14px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "OSRM 实测路线",
+   "rect": {
+    "x": 42,
+    "y": 196,
+    "w": 74,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 7.21,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "368",
+   "rect": {
+    "x": 192,
+    "y": 172,
+    "w": 144,
+    "h": 17
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.14px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "OSM 建筑轮廓",
+   "rect": {
+    "x": 192,
+    "y": 196,
+    "w": 67,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 7.21,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "35k",
+   "rect": {
+    "x": 342,
+    "y": 172,
+    "w": 144,
+    "h": 17
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.14px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "写实骑手模型",
+   "rect": {
+    "x": 342,
+    "y": 196,
+    "w": 62,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 7.21,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "4",
+   "rect": {
+    "x": 492,
+    "y": 172,
+    "w": 144,
+    "h": 17
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.14px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "时段氛围",
+   "rect": {
+    "x": 492,
+    "y": 196,
+    "w": 42,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 7.21,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "时段",
+   "rect": {
+    "x": 42,
+    "y": 236,
+    "w": 34,
+    "h": 16
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 7.21,
+   "letterSpacing": "0.88px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 86,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 170,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 253,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 336,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始兜风 · 7.8 km",
+   "rect": {
+    "x": 42,
+    "y": 272,
+    "w": 600,
+    "h": 56
+   },
+   "fs": 17,
+   "fw": "400",
+   "color": "rgb(26, 18, 4)",
+   "contrast": 10.2,
+   "letterSpacing": "0.68px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "a",
+   "text": "← 返回五段章节",
+   "rect": {
+    "x": 42,
+    "y": 332,
+    "w": 80,
+    "h": 36
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 335,
+    "y": 137,
+    "w": 174,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 313,
+    "y": 165,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 410,
+    "y": 236,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器真实地图场景",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "自由兜风",
+   "rect": {
+    "x": 86,
+    "y": 101,
+    "w": 60,
+    "h": 44
+   },
+   "fs": 13,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "路线挑战 · 计时",
+   "rect": {
+    "x": 160,
+    "y": 101,
+    "w": 105,
+    "h": 44
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 86,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 170,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 253,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 336,
+    "y": 222,
+    "w": 69,
+    "h": 44
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始兜风 · 7.8 km",
+   "rect": {
+    "x": 42,
+    "y": 272,
+    "w": 600,
+    "h": 56
+   },
+   "fs": 17,
+   "contrast": 10.2,
+   "disabled": false
+  },
+  {
+   "sel": "a",
+   "text": "← 返回五段章节",
+   "rect": {
+    "x": 42,
+    "y": 332,
+    "w": 80,
+    "h": 36
+   },
+   "fs": 10,
+   "contrast": 9.34,
+   "disabled": false,
+   "href": "./index.html"
+  }
+ ],
+ "smallTargets": [
+  {
+   "sel": "a",
+   "text": "← 返回五段章节",
+   "rect": {
+    "x": 42,
+    "y": 332,
+    "w": 80,
+    "h": 36
+   }
+  }
+ ],
+ "lowContrast": [],
+ "id": "city-D04-确认退出后-回到开始界面",
+ "label": "真实地图 · 确认退出后回到开始界面"
+}

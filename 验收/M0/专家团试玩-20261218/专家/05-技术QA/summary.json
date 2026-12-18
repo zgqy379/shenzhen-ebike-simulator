@@ -1,0 +1,135 @@
+{
+  "persona": "技术 QA / 边界状态猎手：资深游戏 QA 负责人，探索性测试与状态机缺陷",
+  "counts": { "p0": 1, "p1": 2, "p2": 4, "p3": 4 },
+  "highlights": [
+    "经典五段状态机自测通过：开始/暂停/拍照/结算叠层互斥、事件倒计时冻结、拍照进出视角恢复、非法存档码拦截均正常。",
+    "城市模式暂停未冻结车流与雨线（行人已冻结），与经典模式暂停语义不一致。",
+    "城市结算均速公式口径错误且无钳制，演示局出现 27985.3 km/h / 采集局 2003.1 km/h 的荒谬数值。",
+    "城市触屏没有暂停入口；触屏隐藏界面后无可见恢复途径，接近软锁。",
+    "城市开始界面与结算界面 HUD 整体漏出，缺失经典模式对应的 CSS 隐藏规则。"
+  ],
+  "issues": [
+    {
+      "id": "QA-03",
+      "severity": "P0",
+      "area": "城市/数值",
+      "title": "结算平均速度数值荒谬且口径错误（27985.3 km/h）",
+      "repro": "打开 city.html 开始骑行，送达终点触发结算，查看结算卡平均速度；探针：start → teleport(total-39) → finish。",
+      "expected": "均速按实际行驶里程/有效骑行时长计算，极端值钳制在通勤合理量级（0–33 km/h 附近）。",
+      "actual": "elapsed=0.73s 时显示 27985.3 km/h；采集局 elapsed=13.97s 显示 2003.1 km/h。里程取固定全程 7.77km，未按实际行驶里程，时长过短时仅 Math.max(1, elapsed) 兜底，无上限保护。",
+      "evidence": "qa-probe-result.json → city.a3_result.texts.avg / city.a3_avgRecompute；evidence/city-a3-result.png；采集/city/C09-终点结算.png；web/play/src/city_main.js:235-242",
+      "suggestion": "里程改用实际行驶里程；时长过短不展示均速；均速加上限钳制并在 UI 标注口径。"
+    },
+    {
+      "id": "QA-01",
+      "severity": "P1",
+      "area": "城市/状态机",
+      "title": "暂停未冻结车流与雨线（行人已冻结）",
+      "repro": "城市骑行中记录车流 s、行人坐标、雨线采样 → pause() 静置 2.2–2.6s 后再次采样对比。",
+      "expected": "暂停即世界冻结：车流、行人、雨线、时间全部停住，与经典模式一致。",
+      "actual": "车流 2.6s 内最大位移 18.20m、平均 11.17m；雨线 2.2s 内采样最大位移 34.55、平均 14.15；行人最大差 0.05 已冻结，主角 elapsed/s 已冻结。",
+      "evidence": "qa-probe-result.json → city.a2_pauseFreeze；qa-diag3.cjs 输出；evidence/city-a2-pause.png、evidence/diag3-rain-pause.png；web/play/src/city_main.js:422、:424-436；对照 web/play/src/main.js:892-893",
+      "suggestion": "updateFx 中对 traffic.update 与雨线更新加 paused 守卫（dt=0），与行人处理对齐。"
+    },
+    {
+      "id": "QA-02",
+      "severity": "P1",
+      "area": "城市/触屏",
+      "title": "触屏设备没有暂停入口",
+      "repro": "触屏形态（?touch=1, hasTouch）进入骑行，遍历 #hud 内全部按钮。",
+      "expected": "触屏提供可见暂停按钮，点击进入与桌面一致的暂停状态。",
+      "actual": "顶部仅 画质/隐藏界面/退出 三个按钮，无暂停按钮；触屏无 Esc/P 键，城市模式无法暂停。",
+      "evidence": "qa-probe-result.json → touch.b1_topActions / touch.b2_rideButtons；采集/city/D02-骑行-移动横屏.png；web/play/city.html:162-168；web/play/src/city_main.js:455-462；对照经典 web/play/index.html:339",
+      "suggestion": "在触屏顶部或右下触控区增加暂停按钮，复用现有 togglePause()。"
+    },
+    {
+      "id": "QA-04",
+      "severity": "P2",
+      "area": "城市/叠层",
+      "title": "开始界面背后 HUD 全部漏出",
+      "repro": "加载城市模式等待就绪，不进入骑行，读取 #hud 及子部件计算样式与矩形。",
+      "expected": "开始界面只保留开始面板，HUD 与触控件隐藏。",
+      "actual": "路线卡、小地图、速度表、顶部按钮、提示条全部 opacity:1、矩形非零；触屏下刹/油/转向按钮也显示在开始面板上。",
+      "evidence": "qa-probe-result.json → city.a1_startHud；evidence/city-a1-start.png；采集/city/C01-开始界面-桌面.png、采集/city/D01-开始界面-移动横屏844x390.png；web/play/city.html:17-18,172；对照 web/play/index.html:131",
+      "suggestion": "补 #hud.hidden { opacity:0; pointer-events:none; } 或用 body class 统一控制 HUD 显隐。"
+    },
+    {
+      "id": "QA-05",
+      "severity": "P2",
+      "area": "城市/叠层",
+      "title": "结算界面背后 HUD 仍可见",
+      "repro": "城市骑到终点触发结算，读取结算卡背后 HUD 部件样式。",
+      "expected": "结算时隐藏骑行 HUD（与经典模式一致）。",
+      "actual": "结算面板已显示，#hud 及路线卡/小地图/速度表/顶部按钮/提示条仍 opacity:1、矩形非零，从半透明遮罩后透出。",
+      "evidence": "qa-probe-result.json → city.a3_resultHud；evidence/city-a3-result.png；采集/city/C09-终点结算.png；web/play/city.html:98；对照 web/play/index.html:261-262",
+      "suggestion": "补 :has(#result-screen:not(.hidden)) #hud { opacity:0; pointer-events:none; }，或在 finishRide 中显式隐藏 HUD。"
+    },
+    {
+      "id": "QA-06",
+      "severity": "P2",
+      "area": "城市/触屏",
+      "title": "触屏隐藏界面后无恢复途径（软锁）",
+      "repro": "触屏骑行中点「隐藏界面 H」，枚举页面可见可点控件。",
+      "expected": "触屏隐藏 HUD 后保留可见恢复入口，或点按屏幕边缘可恢复。",
+      "actual": "body 加 hide-hud 后 #hud 整体 opacity:0/pointer-events:none，恢复按钮随之隐藏；触屏无 H 键，屏幕无任何可见控件可恢复，只能刷新页面。",
+      "evidence": "qa-probe-result.json → touch.b3_afterHide；evidence/city-b3-touch-hidden.png；web/play/src/city_main.js:483；web/play/city.html:17",
+      "suggestion": "将显示/隐藏切换控件移出 #hud 常驻，或在隐藏态显示低透明度悬浮恢复按钮。"
+    },
+    {
+      "id": "QA-07",
+      "severity": "P2",
+      "area": "城市/交互",
+      "title": "退出无二次确认直接丢进度；缺暂停菜单",
+      "repro": "骑行过程中点「退出」(#btn-exit)。",
+      "expected": "退出前二次确认；暂停态提供继续/退出/画质/时段的暂停菜单。",
+      "actual": "直接回开始界面，不结算不保留；城市无独立暂停面板，暂停仅一条 toast，退出/暂停/画质挤在顶部三个小按钮。",
+      "evidence": "采集/city/D03-点击退出后.png、采集/city/C07-暂停.png；web/play/src/city_main.js:468,474；web/play/city.html:162-166",
+      "suggestion": "退出走二次确认；补轻量暂停面板收纳继续/退出/画质/时段。"
+    },
+    {
+      "id": "QA-08",
+      "severity": "P3",
+      "area": "城市/交互",
+      "title": "暂停态顶部操作按钮未禁用",
+      "repro": "暂停城市骑行后，依次点顶部画质/隐藏界面/退出。",
+      "expected": "暂停态除继续外操作纳入暂停菜单；破坏性退出项需确认。",
+      "actual": "暂停状态三个按钮仍可点击生效，可切换画质、隐藏 HUD、直接退出；暂停未形成受控模态层。",
+      "evidence": "qa-probe-result.json → city.a2_pauseFreeze.state.paused=true；web/play/src/city_main.js:469-474",
+      "suggestion": "暂停态条件禁用按钮，或统一由暂停面板发出操作指令。"
+    },
+    {
+      "id": "QA-09",
+      "severity": "P3",
+      "area": "城市/状态残留",
+      "title": "退出回开始界面后 elapsed 骑行时长残留",
+      "repro": "开始骑行静置片刻 → 点退出回开始界面 → 读取 __city.getState()。",
+      "expected": "退出时一并重置 elapsed 与速度/偏航等临时量。",
+      "actual": "phase 回 ready、主角位置已由 placeHeroAt 重置，但 state.elapsed 未清零（探针退出后 elapsed=0.18 残留）；下一局 startRide 才重置。",
+      "evidence": "qa-probe-result.json → city.a4_afterExit；web/play/src/city_main.js:230-234（未重置 elapsed）、:222（startRide 重置）",
+      "suggestion": "backToStart 内补 state.elapsed=0; hero.speed=0;。"
+    },
+    {
+      "id": "QA-10",
+      "severity": "P3",
+      "area": "经典/状态残留",
+      "title": "结算事件卡 DOM 状态残留",
+      "repro": "经典模式触发 T03 事件卡后直接到家结算，读取结算后 HUD 状态。",
+      "expected": "结算时清理事件卡 DOM（隐藏横幅、清空选项与标题）。",
+      "actual": "结算后 eventVisible 仍 true，eventTitle/desc 保留旧事件；showResult 未调用 hideEvent()。正式渲染路径随 #hud 隐藏，视觉不可见，但 DOM 状态与界面不一致。",
+      "evidence": "qa-probe-result.json → classic.a4_result.afterFinish.hud；web/play/src/main.js:647-660；web/play/src/hud.js:71-95,192",
+      "suggestion": "finish 处理器中补调 hud.hideEvent()。"
+    },
+    {
+      "id": "QA-11",
+      "severity": "P3",
+      "area": "城市/交互",
+      "title": "暂停提示 toast 位于 HUD 内，隐藏界面后暂停状态不可见",
+      "repro": "骑行中先按 H 隐藏界面，再按 Esc/P 暂停。",
+      "expected": "暂停提示脱离 HUD 层级，隐藏界面时仍以最小化方式提示暂停态。",
+      "actual": "暂停 toast 是 #hud 子节点，随 HUD 一起被 hide-hud 隐藏；此时看不到暂停提示，也无暂停态视觉标记。",
+      "evidence": "web/play/city.html:169；web/play/src/city_main.js:437",
+      "suggestion": "toast 移到 #hud 之外，或暂停时临时解除 hide-hud 对提示条的隐藏。"
+    }
+  ],
+  "top5": ["QA-03", "QA-01", "QA-02", "QA-04", "QA-05"]
+}

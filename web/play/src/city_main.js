@@ -21,32 +21,46 @@ const LOOKS = {
     label: '白天 15:30', time: '15:30', skyTop: 0x2a6fd6, skyHor: 0xcfe4f5, fog: 0xc6dcec, fogDensity: 0.00072,
     sun: 0xfff4e2, sunI: 3.85, sunPos: [45, 82, -36], hemiSky: 0xc4ddff, hemiGround: 0x8c7c66, hemiI: 1.38,
     exposure: 1.06, emissive: 0.045, glow: 0.0, lamp: 0.2, head: 16, wet: 0, rain: 0,
-    bounceWarm: [0xffe0b6, 4.0], bounceCool: [0x9dc4ff, 2.8], ssrOpacity: 0.32, cloud: 0.34, bloom: 0.3, emoji: '☀'
+    bounceWarm: [0xffe0b6, 4.0], bounceCool: [0x9dc4ff, 2.8], ssrOpacity: 0.32, cloud: 0.34, bloom: 0.3, brief: '白天 · 晴'
   },
   dusk: {
     label: '黄昏 17:40', time: '17:40', skyTop: 0x24365f, skyHor: 0xf2a25f, fog: 0xc98f68, fogDensity: 0.00125,
     sun: 0xffb26b, sunI: 2.7, sunPos: [78, 16, 12], hemiSky: 0x8ca2cf, hemiGround: 0x6b5646, hemiI: 0.82,
     exposure: 1.04, emissive: 0.55, glow: 0.42, lamp: 1.55, head: 38, wet: 0.12, rain: 0,
-    bounceWarm: [0xffb478, 4.2], bounceCool: [0x7c94d8, 3.0], ssrOpacity: 0.48, cloud: 0.46, bloom: 0.55, emoji: '霞'
+    bounceWarm: [0xffb478, 4.2], bounceCool: [0x7c94d8, 3.0], ssrOpacity: 0.48, cloud: 0.46, bloom: 0.55, brief: '黄昏'
   },
   night: {
     label: '入夜 20:00', time: '20:00', skyTop: 0x040812, skyHor: 0x152238, fog: 0x0d1524, fogDensity: 0.00155,
     sun: 0x9ab8ee, sunI: 0.34, sunPos: [-30, 60, 25], hemiSky: 0x2b426e, hemiGround: 0x2a2222, hemiI: 0.78,
     exposure: 1.12, emissive: 1.55, glow: 0.9, lamp: 2.7, head: 85, wet: 0.1, rain: 0,
-    bounceWarm: [0xff8a5c, 5.2], bounceCool: [0x5fb6ff, 5.0], ssrOpacity: 0.56, cloud: 0.22, bloom: 0.86, emoji: '夜'
+    bounceWarm: [0xff8a5c, 5.2], bounceCool: [0x5fb6ff, 5.0], ssrOpacity: 0.56, cloud: 0.22, bloom: 0.86, brief: '入夜'
   },
   rain: {
     label: '雨夜 21:10', time: '21:10', skyTop: 0x03060d, skyHor: 0x0f1a2b, fog: 0x0a1220, fogDensity: 0.0027,
     sun: 0x8ba9dd, sunI: 0.24, sunPos: [-25, 55, 25], hemiSky: 0x263b61, hemiGround: 0x221c1e, hemiI: 0.68,
     exposure: 1.17, emissive: 1.85, glow: 1.0, lamp: 3.0, head: 95, wet: 0.92, rain: 0.52,
-    bounceWarm: [0xff8658, 6.2], bounceCool: [0x62b8ff, 6.0], ssrOpacity: 0.72, cloud: 0.12, bloom: 0.95, emoji: '雨'
+    bounceWarm: [0xff8658, 6.2], bounceCool: [0x62b8ff, 6.0], ssrOpacity: 0.72, cloud: 0.12, bloom: 0.95, brief: '雨夜'
   }
 };
+
+// 定位：城市模式 = 「自由兜风 / 路线挑战」。两种玩法共用同一条 7.8 km 真实走廊：
+//   free      自由兜风：不赶时间，可离开路线钻进支路，到白石洲 B口即完成；
+//   challenge 路线挑战：沿路线尽快骑到终点，按有效用时评 S / A / B / C，并记录本地最佳。
+const MODE_INFO = {
+  free: { name: '自由兜风', kicker: '自由兜风 · 车公庙 → 白石洲', goal: '回白石洲', btn: '开始兜风 · 7.8 km', desc: '自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。', rideGoal: '自由兜风 · 不限时' },
+  challenge: { name: '路线挑战', kicker: '路线挑战 · 计时中', goal: '终点 · 白石洲 B口', btn: '开始挑战 · 7.8 km', desc: '路线挑战：沿路线尽快骑到白石洲 B口，按有效用时评 S（≤16:00）/ A（≤20:00）/ B（≤26:00）/ C，记录本地最佳。', rideGoal: '评级 S ≤16:00' }
+};
+const MAX_KMH = 33.1;            // 33 km/h 解限（9.2 m/s → 33.1 km/h），均速不会超过它
+const MIN_AVG_SEC = 30;          // 有效骑行不足 30 s 视为演示/异常，均速与评级显示「—」
+const CHALLENGE_TIERS = [{ id: 'S', sec: 16 * 60 }, { id: 'A', sec: 20 * 60 }, { id: 'B', sec: 26 * 60 }];
+const BEST_KEY = 'szdq_city_best_v1';
 
 const state = {
   ready: false, phase: 'ready', time: 'day', quality: 'movie', lite: params.get('lite') === '1',
   paused: false, collisions: params.get('collisions') !== '0', hideHud: false,
-  elapsed: 0, audioOn: false
+  elapsed: 0, audioOn: false,
+  mode: params.get('mode') === 'challenge' ? 'challenge' : 'free',
+  confirmOpen: false, result: null
 };
 const hero = { x: 0, z: 0, heading: 0, speed: 0, lean: 0, wheelAngle: 0, s: 0, lat: 6.9, offRoute: false, crashT: 0, finished: false };
 const input = { throttle: 0, brake: 0, steer: 0 };
@@ -88,9 +102,17 @@ function setLoader(text, pct) {
 }
 function fail(msg) {
   console.error('[city]', msg);
-  const box = $('error-box'); if (box) { box.style.display = 'block'; box.textContent = String(msg); }
+  const box = $('error-box'); if (box) { box.style.display = 'block'; const m = $('error-msg'); if (m) m.textContent = String(msg); }
+  const rb = $('btn-retry'); if (rb) rb.onclick = () => location.reload();
   window.__city = { ready: false, error: String(msg) };
 }
+function loadBest() {
+  try { const raw = JSON.parse(localStorage.getItem(BEST_KEY) || 'null'); if (raw && typeof raw === 'object') return { freeRuns: raw.freeRuns || 0, challengeRuns: raw.challengeRuns || 0, bestSec: typeof raw.bestSec === 'number' ? raw.bestSec : null, bestRating: raw.bestRating || null }; } catch (e) { /* 隐私模式忽略 */ }
+  return { freeRuns: 0, challengeRuns: 0, bestSec: null, bestRating: null };
+}
+function saveBest(next) { try { localStorage.setItem(BEST_KEY, JSON.stringify(next)); } catch (e) { /* 忽略 */ } }
+function fmtSec(t) { const s = Math.max(0, Math.round(t)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+function ratingFor(t) { for (const tier of CHALLENGE_TIERS) if (t <= tier.sec) return tier.id; return 'C'; }
 
 function makeSky() {
   const geo = new THREE.SphereGeometry(950, 32, 16);
@@ -217,30 +239,94 @@ function resetToRoute() {
   toast('已回到最近路线 · ' + roadNameAt(city, q.s), 1800);
 }
 
+let onboardShown = false;
+function setMode(mode) {
+  if (!MODE_INFO[mode]) return state.mode;
+  state.mode = mode;
+  document.querySelectorAll('#cli-mode .chip').forEach(c => c.classList.toggle('active', c.dataset.mode === mode));
+  const info = MODE_INFO[mode];
+  if (UI['btn-start']) UI['btn-start'].textContent = info.btn;
+  if (UI['mode-desc']) UI['mode-desc'].textContent = info.desc;
+  syncModeLabels();
+  return state.mode;
+}
+function syncModeLabels() {
+  const info = MODE_INFO[state.mode];
+  if (UI['route-kicker']) UI['route-kicker'].textContent = state.phase === 'finished' ? `${info.name} · 已完成` : info.kicker;
+  if (UI['route-goal']) UI['route-goal'].textContent = info.goal;
+  if (UI['ride-goal']) UI['ride-goal'].textContent = info.rideGoal;
+}
+function resetInputs() { pressed.clear(); virtual.throttle = virtual.brake = virtual.left = virtual.right = false; input.throttle = input.brake = input.steer = 0; }
+function showOverlay(id, on) { const el = $(id); if (el) el.classList.toggle('hidden', !on); }
+
 function startRide() {
   if (state.phase === 'finished') state.phase = 'ready';
-  state.elapsed = 0; hero.finished = false;
+  state.elapsed = 0; state.paused = false; state.confirmOpen = false; hero.finished = false; hero.speed = 0; hero.lean = 0;
+  state.result = null;
+  resetInputs();
   placeHeroAt(START_S, 6.9);
   snapCamera();
-  state.phase = 'playing'; state.paused = false;
-  $('start-screen').classList.add('hidden'); $('result-screen').classList.add('hidden');
-  $('hud').classList.remove('hidden');
+  state.phase = 'playing';
+  showOverlay('start-screen', false); showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
+  if (state.hideHud) toggleHud(); else $('hud').classList.remove('hidden');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  syncModeLabels(); updateHud(true);
   window.__city && (window.__city.phase = 'playing');
+  if (!onboardShown) { onboardShown = true; setTimeout(() => { if (state.phase === 'playing' && !state.paused) toast('规则：靠右走非机动车道 · 支路可自由探索 · 按 R 回到最近路线', 3600); }, 900); }
 }
 function backToStart() {
-  state.phase = 'ready'; state.paused = false;
-  $('result-screen').classList.add('hidden'); $('hud').classList.add('hidden'); $('start-screen').classList.remove('hidden');
+  state.phase = 'ready'; state.paused = false; state.confirmOpen = false; state.elapsed = 0; hero.speed = 0; hero.finished = false;
+  resetInputs();
+  showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
+  $('hud').classList.add('hidden'); showOverlay('start-screen', true);
+  if (state.hideHud) toggleHud();
   placeHeroAt(START_S, 6.9); snapCamera();
+  syncModeLabels(); updateHud(true);
+  window.__city && (window.__city.phase = 'ready');
 }
 function finishRide() {
   if (state.phase !== 'playing') return;
-  state.phase = 'finished'; hero.speed = 0; hero.finished = true;
-  const t = Math.max(1, state.elapsed);
-  const mm = Math.floor(t / 60), ss = Math.floor(t % 60);
-  $('r-dist').textContent = (city.total / 1000).toFixed(1) + ' km';
-  $('r-time').textContent = `${mm}:${String(ss).padStart(2, '0')}`;
-  $('r-avg').textContent = (city.total / 1000 / (t / 3600)).toFixed(1);
-  $('result-screen').classList.remove('hidden');
+  state.phase = 'finished'; state.paused = false; state.confirmOpen = false; hero.speed = 0; hero.finished = true;
+  resetInputs();
+  showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
+  const km = city.total / 1000;
+  const t = Math.max(0, state.elapsed);
+  const isChallenge = state.mode === 'challenge';
+  // 均速口径（2026-12-18 决策）：实际里程 ÷ 有效骑行时长（不含暂停），物理上限 33.1 km/h；有效时长 < 30 s 显示「—」
+  const timed = t >= MIN_AVG_SEC;
+  const avg = timed ? Math.min(MAX_KMH, km / (t / 3600)) : null;
+  const rating = isChallenge && timed ? ratingFor(t) : '—';
+  $('r-dist').textContent = km.toFixed(1) + ' km';
+  $('r-time').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  $('r-avg').textContent = avg == null ? '—' : avg.toFixed(1);
+  $('r-rating').textContent = rating;
+  $('r-rating-label').textContent = isChallenge ? '挑战评级' : '评级（仅挑战）';
+  $('result-title').textContent = isChallenge ? '路线挑战完成' : '兜风到家';
+  $('result-sub').textContent = isChallenge
+    ? `7.8 km 车公庙 → 白石洲，有效用时 ${fmtSec(t)}${rating !== '—' ? ' · 评级 ' + rating : ''}。${timed ? '沿路线一路向前，没有白拧的每一把电门。' : '骑行时间过短，本局不计入评级。'}`
+    : `不赶时间，7.8 km 的回家路兜完了，路上看了 ${Math.max(1, Math.round(t / 60))} 分钟的风景。${timed ? '' : '骑行时间过短，暂不计算均速。'}`;
+  // 本地最佳：挑战记最快用时与评级，兜风记完成次数
+  const best = loadBest();
+  let bestLine = '';
+  if (isChallenge) {
+    if (timed) {
+      best.challengeRuns = (best.challengeRuns || 0) + 1;
+      const isPB = best.bestSec == null || t < best.bestSec;
+      if (isPB) { best.bestSec = Math.round(t); best.bestRating = rating; }
+      saveBest(best);
+      bestLine = `路线挑战最佳：${fmtSec(best.bestSec)} · 评级 ${best.bestRating || '—'} · 已挑战 ${best.challengeRuns} 次${isPB ? ' · 本局刷新最佳' : ''}`;
+    } else {
+      bestLine = best.bestSec != null ? `路线挑战最佳：${fmtSec(best.bestSec)} · 评级 ${best.bestRating || '—'}` : '路线挑战最佳：暂无有效记录（需有效骑行 ≥ 30 秒）';
+    }
+  } else {
+    if (timed) { best.freeRuns = (best.freeRuns || 0) + 1; saveBest(best); }
+    const tail = best.bestSec != null ? ` · 路线挑战最佳 ${fmtSec(best.bestSec)}（${best.bestRating || '—'}）` : ' · 试试「路线挑战」留下计时记录';
+    bestLine = timed ? `自由兜风完成 ${best.freeRuns} 次${tail}` : `自由兜风：骑行不足 30 秒，本次不计入记录${tail}`;
+  }
+  $('result-best').textContent = bestLine;
+  state.result = { mode: state.mode, km, elapsed: +t.toFixed(2), avg: avg == null ? null : +avg.toFixed(1), rating, timed, best };
+  syncModeLabels();
+  showOverlay('result-screen', true);
 }
 
 function applyLook(key) {
@@ -263,9 +349,9 @@ function applyLook(key) {
   if (rainLines) { rainLines.visible = L.rain > 0; rainLines.material.opacity = L.rain; }
   if (ssrPass) ssrPass.opacity = L.ssrOpacity;
   if (bloomPass) bloomPass.strength = L.bloom;
-  document.querySelectorAll('#cli-time .chip').forEach(c => c.classList.toggle('active', c.dataset.time === state.time));
+  document.querySelectorAll('#cli-time .chip, #pause-time .chip').forEach(c => c.classList.toggle('active', c.dataset.time === state.time));
   if (UI['ride-time']) UI['ride-time'].textContent = L.time;
-  if (UI['ride-mode']) UI['ride-mode'].textContent = `${L.emoji} ${state.time === 'day' ? '晴' : state.time === 'dusk' ? '暮' : state.time === 'rain' ? '雨夜' : '夜骑'}`;
+  if (UI['ride-mode']) UI['ride-mode'].textContent = L.brief;
 }
 
 function applyQuality(q) {
@@ -396,10 +482,15 @@ function updateHud(force = false) {
   UI['route-road'].textContent = hero.offRoute ? '自由探索中' : road;
   let next = null; for (const b of city.segBounds) if (b.s0 > hero.s + 3) { next = b.name; break; }
   UI['route-next'].textContent = next || '白石洲 B口';
-  UI['ride-mode'].textContent = hero.offRoute ? '自由探索' : `${LOOKS[state.time].emoji} ${state.time === 'day' ? '晴' : state.time === 'rain' ? '雨夜' : state.time === 'dusk' ? '暮' : '夜骑'}`;
+  const brief = (LOOKS[state.time] || LOOKS.day).brief;
+  UI['ride-mode'].textContent = hero.offRoute ? `${brief} · 自由探索` : brief;
   UI['mini-km'].textContent = ((city.total - hero.s) / 1000).toFixed(1) + ' km';
+  if (UI['ride-timer']) UI['ride-timer'].textContent = `用时 ${fmtSec(state.elapsed)}`;
+  if (UI['route-kicker']) UI['route-kicker'].textContent = state.phase === 'finished' ? `${MODE_INFO[state.mode].name} · 已完成` : (state.mode === 'challenge' && state.paused ? '路线挑战 · 已暂停' : MODE_INFO[state.mode].kicker);
   drawMiniMap(force);
 }
+
+function worldFrozen() { return state.paused || state.confirmOpen || state.phase !== 'playing'; }
 
 function updateFx(dt, t) {
   const L = LOOKS[state.time];
@@ -418,10 +509,11 @@ function updateFx(dt, t) {
     rider.holder.rotation.z = -hero.lean * 0.42;
   }
   if (riderFallback) riderFallback.visible = !rider;
-  if (peds) peds.update(dt, hero.s, t, state.paused || state.phase !== 'playing');
-  if (traffic) traffic.update(dt, hero.s);
-  // 雨
-  if (rainLines && rainLines.visible && dt > 0) {
+  const frozen = worldFrozen();
+  if (peds && !frozen) peds.update(dt, hero.s, t, false);
+  if (traffic && !frozen) traffic.update(dt, hero.s);
+  // 雨：暂停 / 退出确认时冻结雨线（不再下落）
+  if (rainLines && rainLines.visible && dt > 0 && !frozen) {
     const n = rainVel.length;
     for (let i = 0; i < n; i++) {
       rainPos[i * 6 + 1] -= rainVel[i] * dt; rainPos[i * 6 + 4] -= rainVel[i] * dt;
@@ -453,16 +545,21 @@ function renderFrame(dt, doRender = true) {
 
 function bindInput() {
   window.addEventListener('keydown', (e) => {
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+      const tag = e.target && e.target.tagName;
+      if (!(tag === 'BUTTON' && e.code === 'Space')) e.preventDefault();
+    }
     if (e.repeat) return;
+    if (state.confirmOpen) { if (e.code === 'Escape' || e.code === 'KeyP') closeConfirm(); return; }
     pressed.add(e.code);
-    if (e.code === 'KeyR') { if (state.phase === 'playing') { resetToRoute(); } }
+    if (e.code === 'KeyR') { if (state.phase === 'playing' && !state.paused) { resetToRoute(); } }
     if (e.code === 'KeyH') toggleHud();
     if (e.code === 'Escape' || e.code === 'KeyP') togglePause();
   });
   window.addEventListener('keyup', (e) => pressed.delete(e.code));
-  window.addEventListener('blur', () => pressed.clear());
-  document.querySelectorAll('#cli-time .chip').forEach(c => c.addEventListener('click', () => { applyLook(c.dataset.time); }));
+  window.addEventListener('blur', () => { pressed.clear(); virtual.throttle = virtual.brake = virtual.left = virtual.right = false; });
+  document.querySelectorAll('#cli-time .chip, #pause-time .chip').forEach(c => c.addEventListener('click', () => applyLook(c.dataset.time)));
+  document.querySelectorAll('#cli-mode .chip').forEach(c => c.addEventListener('click', () => setMode(c.dataset.mode)));
   $('btn-start').addEventListener('click', startRide);
   $('btn-again').addEventListener('click', startRide);
   $('btn-back-start').addEventListener('click', backToStart);
@@ -471,7 +568,14 @@ function bindInput() {
     applyQuality(order[(order.indexOf(state.quality) + 1) % order.length]);
   });
   $('btn-hud').addEventListener('click', toggleHud);
-  $('btn-exit').addEventListener('click', backToStart);
+  $('btn-restore-hud').addEventListener('click', toggleHud);
+  $('btn-pause').addEventListener('click', () => togglePause());
+  $('btn-exit').addEventListener('click', askExit);
+  $('btn-resume').addEventListener('click', () => togglePause(false));
+  $('btn-restart-city').addEventListener('click', () => { showOverlay('pause-screen', false); startRide(); });
+  $('btn-quit-city').addEventListener('click', askExit);
+  $('btn-confirm-cancel').addEventListener('click', closeConfirm);
+  $('btn-confirm-exit').addEventListener('click', () => { state.confirmOpen = false; showOverlay('confirm-screen', false); backToStart(); });
   document.querySelectorAll('.touch-pad button').forEach(b => {
     const k = b.dataset.k;
     const on = (e) => { e.preventDefault(); virtual[k] = true; };
@@ -480,12 +584,36 @@ function bindInput() {
   });
   if (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || params.get('touch') === '1')) document.body.classList.add('touch');
 }
-function toggleHud() { state.hideHud = !state.hideHud; document.body.classList.toggle('hide-hud', state.hideHud); if (UI['btn-hud']) UI['btn-hud'].textContent = state.hideHud ? '显示界面 H' : '隐藏界面 H'; }
-function togglePause() {
-  if (state.phase !== 'playing' && !state.paused) return;
-  if (state.phase === 'finished') return;
-  state.paused = !state.paused;
-  toast(state.paused ? '已暂停 · 按 Esc 继续' : '继续骑行', 1600);
+function toggleHud() {
+  state.hideHud = !state.hideHud;
+  document.body.classList.toggle('hide-hud', state.hideHud);
+  if (UI['btn-hud']) UI['btn-hud'].textContent = state.hideHud ? '显示界面' : '隐藏界面';
+  const rb = $('btn-restore-hud'); if (rb) rb.setAttribute('aria-hidden', state.hideHud ? 'false' : 'true');
+}
+// 真正的暂停：冻结物理、车流、行人与雨线，并弹出暂停面板（触屏与键盘都可到达）
+function togglePause(force) {
+  if (state.confirmOpen) return;
+  if (state.phase !== 'playing' && state.phase !== 'paused') return;
+  const wantPause = force === undefined ? !state.paused : !!force;
+  if (wantPause === state.paused) { showOverlay('pause-screen', state.paused); return; }
+  state.paused = wantPause;
+  resetInputs();
+  showOverlay('pause-screen', state.paused);
+  if (UI['btn-pause']) UI['btn-pause'].textContent = state.paused ? '继续' : '暂停';
+  updateHud(true);
+}
+function askExit() {
+  if (state.phase !== 'playing') return;
+  state.confirmOpen = true; state.confirmFromPaused = state.paused;
+  resetInputs();
+  const sub = $('confirm-sub');
+  if (sub) sub.textContent = state.mode === 'challenge' ? '路线挑战还没到终点，现在退出不会保存本局成绩。' : `才骑了 ${Math.round(hero.s)} m（全程 7.8 km），现在退出不保存本局记录。`;
+  showOverlay('pause-screen', false); showOverlay('confirm-screen', true);
+}
+function closeConfirm() {
+  if (!state.confirmOpen) return;
+  state.confirmOpen = false; showOverlay('confirm-screen', false);
+  if (state.confirmFromPaused && state.phase === 'playing') { state.paused = true; showOverlay('pause-screen', true); }
 }
 
 function setupResize() {
@@ -504,7 +632,9 @@ async function main() {
     'speed-num': $('speed-num'), 'speed-fill': $('speed-fill'), 'btn-quality': $('btn-quality'), 'ride-quality': $('ride-quality'),
     'ride-time': $('ride-time'), 'ride-mode': $('ride-mode'), 'route-progress': $('route-progress'), 'route-left': $('route-left'),
     'route-road': $('route-road'), 'route-next': $('route-next'), 'prog-km': $('prog-km'), 'prog-pct': $('prog-pct'), 'mini-km': $('mini-km'),
-    'btn-hud': $('btn-hud'), 'toast': $('toast')
+    'btn-hud': $('btn-hud'), 'toast': $('toast'),
+    'route-kicker': $('route-kicker'), 'route-goal': $('route-goal'), 'ride-timer': $('ride-timer'), 'ride-goal': $('ride-goal'),
+    'btn-start': $('btn-start'), 'mode-desc': $('mode-desc')
   });
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: true });
@@ -629,6 +759,8 @@ async function main() {
   applyLook(tParam);
   miniCtx = $('minimap').getContext('2d');
   bindInput();
+  setMode(state.mode);
+  if (state.mode === 'challenge') syncModeLabels();
 
   // 预热一帧
   updateFx(0, 0); updateCamera(0.016); updateHud(true); snapCamera(); updateCamera(0.016);
@@ -640,8 +772,10 @@ async function main() {
   $('start-screen').classList.remove('hidden');
   state.ready = true;
   window.__city = {
-    ready: true, version: '0.1.0',
+    ready: true, version: '0.2.0',
     start: () => startRide(), restart: () => { startRide(); }, backToStart,
+    setMode(m) { return setMode(m === 'challenge' ? 'challenge' : 'free'); },
+    getMode: () => state.mode,
     setTime(key) { if (LOOKS[key]) applyLook(key); return state.time; },
     getTime: () => state.time,
     setQuality(q) { if (['movie', 'balanced', 'fast'].includes(q)) applyQuality(q); return state.quality; },
@@ -650,15 +784,30 @@ async function main() {
     setInput(o = {}) { Object.assign(input, o); },
     key(name, on) { if (on) pressed.add(name); else pressed.delete(name); },
     setCollisions(v) { state.collisions = !!v; },
-    pause() { if (state.phase === 'playing') { state.paused = true; } },
-    resume() { state.paused = false; },
+    pause() { if (state.phase === 'playing' && !state.paused) togglePause(true); return state.paused; },
+    resume() { if (state.paused) togglePause(false); return state.paused; },
+    togglePause() { togglePause(); return state.paused; },
+    askExit() { askExit(); return state.confirmOpen; },
+    closeConfirm() { closeConfirm(); return state.confirmOpen; },
+    setElapsed(sec) { state.elapsed = Math.max(0, Number(sec) || 0); updateHud(true); return state.elapsed; },
+    getResult() { return state.result ? JSON.parse(JSON.stringify(state.result)) : null; },
+    getBest() { return loadBest(); },
+    resetBest() { try { localStorage.removeItem(BEST_KEY); } catch (e) {} return true; },
     finish() { placeHeroAt(city.total - 39, 6.9); finishRide(); },
     renderNow() { renderFrame(0.016, true); return true; },
     renderFrame: (dt = 0.016) => renderFrame(dt, true),
-    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused }; },
-    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168 }; },
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused, mode: state.mode }; },
+    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168 }; },
     cityInfo() { return { ...map.info(), ssrSelects: map.ssrSelects.map(o => o.name), ssrEnabled: !!(ssrPass && ssrPass.enabled), gtaoEnabled: !!(gtaoPass && gtaoPass.enabled), ssrOpacity: ssrPass ? ssrPass.opacity : 0 }; },
     peopleInfo() { return peds.info(); },
+    trafficInfo() { return { count: traffic.items.length }; },
+    // 暂停冻结取证：车流位置快照 / 雨线首顶点快照
+    freezeSample() {
+      const tv = traffic.items.slice(0, 3).map(it => +it.s.toFixed(3));
+      const rp = rainPos ? [+rainPos[0].toFixed(3), +rainPos[1].toFixed(3), +rainPos[2].toFixed(3)] : null;
+      const pd = peds.items.slice(0, 2).map(it => +it.holder.position.x.toFixed(3));
+      return { trafficS: tv, rain: rp, pedsX: pd, elapsed: +state.elapsed.toFixed(2) };
+    },
     riderInfo() { return rider ? { ...rider.stats, loaded: true } : { loaded: false }; },
     trafficInfo() { return { count: traffic.items.length }; },
     riderBones() { return rider ? Object.fromEntries(Object.entries(rider.bones).map(([k, b]) => [k, b ? b.name : null])) : {}; },
@@ -668,7 +817,7 @@ async function main() {
     setRiderPos(x, y, z) { if (rider) { rider.holder.position.set(x, y, z); return true; } return false; },
     heroFocus() { camSnap = true; snapCamera(); return true; },
     hud(v) { state.hideHud = v === false ? !state.hideHud : !!v; if (v === undefined) toggleHud(); else document.body.classList.toggle('hide-hud', state.hideHud); return state.hideHud; },
-    getHud() { return { speed: soft('speed-num'), road: soft('route-road'), left: soft('route-left'), progress: soft('prog-pct'), pct: soft('prog-pct'), quality: soft('ride-quality'), resultVisible: !$('result-screen').classList.contains('hidden'), startVisible: !$('start-screen').classList.contains('hidden') }; },
+    getHud() { return { speed: soft('speed-num'), road: soft('route-road'), left: soft('route-left'), progress: soft('prog-pct'), pct: soft('prog-pct'), quality: soft('ride-quality'), kicker: soft('route-kicker'), timer: soft('ride-timer'), rating: soft('r-rating'), avg: soft('r-avg'), dist: soft('r-dist'), rtime: soft('r-time'), best: soft('result-best'), mode: state.mode, modeDesc: soft('mode-desc'), startBtn: soft('btn-start'), modeChip: soft('ride-mode'), resultVisible: !$('result-screen').classList.contains('hidden'), startVisible: !$('start-screen').classList.contains('hidden'), pauseVisible: !$('pause-screen').classList.contains('hidden'), confirmVisible: !$('confirm-screen').classList.contains('hidden'), hudHidden: ($('hud') ? $('hud').classList.contains('hidden') : true) || document.body.classList.contains('hide-hud') || ['start-screen', 'result-screen', 'pause-screen', 'confirm-screen'].some(id => $(id) && !$(id).classList.contains('hidden')), restoreVisible: (() => { const r = $('btn-restore-hud'); if (!r) return false; const cs = getComputedStyle(r); return cs.display !== 'none' && cs.visibility !== 'hidden'; })() }; },
     debugPose() { return rider ? { offsets: rider.offsets, holderRot: rider.holder.rotation.toArray(), holderPos: rider.holder.position.toArray(), joints: rider.debugJoints ? rider.debugJoints() : null } : null; },
     _passes: { gtaoPass, ssrPass, bloomPass, renderPass, outputPass, cleanPass },
     _objs: { peds, traffic, map, scene, heroRoot, rider, sky, rainLines },
@@ -681,7 +830,7 @@ async function main() {
     const dt = Math.min(raw, 0.05);
     updatePhysics(dt);
     if (!state.lite) renderFrame(dt, true);
-    else { updateFx(dt, now / 1000); updateCamera(dt); }
+    else { updateFx(dt, now / 1000); updateCamera(dt); updateHud(); }
     if (raw > 0) { fpsAcc += 1 / Math.max(raw, 0.0001); fpsCnt++; }
     statAcc += raw;
     if (statAcc > 0.5) { statAcc = 0; frames.fps = fpsCnt ? fpsAcc / fpsCnt : 0; fpsAcc = 0; fpsCnt = 0; }

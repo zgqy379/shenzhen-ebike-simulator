@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-17T17:56:59.804Z",
-  "url": "http://127.0.0.1:54950/web/play/city.html?nosw=1",
+  "ranAt": "2026-12-18T04:38:02.684Z",
+  "url": "http://127.0.0.1:57132/web/play/city.html?nosw=1",
   "lite": false,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 3538,
-        "version": "0.1.0"
+        "loadMs": 3357,
+        "version": "0.2.0"
       }
     },
     {
@@ -101,8 +101,23 @@
         "progress": "1%",
         "pct": "1%",
         "quality": "电影画质",
+        "kicker": "自由兜风 · 车公庙 → 白石洲",
+        "timer": "用时 00:00",
+        "rating": "",
+        "avg": "",
+        "dist": "",
+        "rtime": "",
+        "best": "",
+        "mode": "free",
+        "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+        "startBtn": "开始兜风 · 7.8 km",
+        "modeChip": "白天 · 晴",
         "resultVisible": false,
-        "startVisible": true
+        "startVisible": true,
+        "pauseVisible": false,
+        "confirmVisible": false,
+        "hudHidden": true,
+        "restoreVisible": false
       }
     },
     {
@@ -141,6 +156,30 @@
       "detail": null
     },
     {
+      "name": "mode: 开始界面提供「自由兜风 / 路线挑战 · 计时」两档玩法（默认自由兜风）",
+      "ok": true,
+      "detail": [
+        {
+          "k": "free",
+          "t": "自由兜风",
+          "active": true
+        },
+        {
+          "k": "challenge",
+          "t": "路线挑战 · 计时",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），并注明「静音原型」与数据署名",
+      "ok": true,
+      "detail": {
+        "emoji": false,
+        "kicker": "真实地图模式 · 自由兜风 / 路线挑战"
+      }
+    },
+    {
       "name": "start: 点击开始 → 进入骑行（起始里程 40m、速度 0、HUD 显示）",
       "ok": true,
       "detail": {
@@ -158,8 +197,23 @@
         "progress": "1%",
         "pct": "1%",
         "quality": "电影画质",
+        "kicker": "自由兜风 · 车公庙 → 白石洲",
+        "timer": "用时 00:01",
+        "rating": "",
+        "avg": "",
+        "dist": "",
+        "rtime": "",
+        "best": "",
+        "mode": "free",
+        "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+        "startBtn": "开始兜风 · 7.8 km",
+        "modeChip": "白天 · 晴",
         "resultVisible": false,
-        "startVisible": false
+        "startVisible": false,
+        "pauseVisible": false,
+        "confirmVisible": false,
+        "hudHidden": false,
+        "restoreVisible": false
       }
     },
     {
@@ -168,7 +222,7 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3849,
+        "lit": 3868,
         "routeColored": 719
       }
     },
@@ -176,9 +230,9 @@
       "name": "ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）",
       "ok": true,
       "detail": {
-        "speedKmh": 32.6,
-        "s": 54.33720492561877,
-        "ds": 14.3,
+        "speedKmh": 32.3,
+        "s": 54.0363879213774,
+        "ds": 14,
         "lateral": 6.9,
         "road": "无名支路"
       }
@@ -188,8 +242,8 @@
       "ok": true,
       "detail": {
         "headingBefore": 1.777,
-        "headingAfter": 1.911,
-        "delta": 0.134
+        "headingAfter": 1.917,
+        "delta": 0.14
       }
     },
     {
@@ -208,7 +262,7 @@
       "detail": {
         "time": "day",
         "rideTime": "15:30",
-        "mode": "☀ 晴",
+        "mode": "白天 · 晴",
         "rainVisible": false,
         "rainOpacity": 0,
         "lights": 4
@@ -220,7 +274,7 @@
       "detail": {
         "time": "dusk",
         "rideTime": "17:40",
-        "mode": "霞 暮",
+        "mode": "黄昏",
         "rainVisible": false,
         "rainOpacity": 0,
         "lights": 4
@@ -232,7 +286,7 @@
       "detail": {
         "time": "night",
         "rideTime": "20:00",
-        "mode": "夜 夜骑",
+        "mode": "入夜",
         "rainVisible": false,
         "rainOpacity": 0,
         "lights": 4
@@ -244,17 +298,27 @@
       "detail": {
         "time": "rain",
         "rideTime": "21:10",
-        "mode": "雨 雨夜",
+        "mode": "雨夜",
         "rainVisible": true,
         "rainOpacity": 0.52,
         "lights": 4
       }
     },
     {
+      "name": "copy: 时段标签为纯文字（白天 · 晴 / 黄昏 / 入夜 / 雨夜），无 emoji",
+      "ok": true,
+      "detail": {
+        "day": "白天 · 晴",
+        "dusk": "黄昏",
+        "night": "入夜",
+        "rain": "雨夜"
+      }
+    },
+    {
       "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
       "ok": true,
       "detail": {
-        "fps": 63.1,
+        "fps": 62.6,
         "calls": 535,
         "tris": 973598,
         "quality": "movie",
@@ -262,30 +326,139 @@
       }
     },
     {
-      "name": "ui: H 键隐藏/恢复 HUD",
+      "name": "ui: H 键隐藏 HUD 后出现「显示界面」浮钮，点它即可恢复（不再软锁）",
       "ok": true,
       "detail": {
-        "hid": true,
-        "shown": true
+        "hid": {
+          "hide": true,
+          "restore": true
+        },
+        "shown": {
+          "hide": false,
+          "restore": false,
+          "speed": "0"
+        }
       }
     },
     {
-      "name": "ui: Esc 暂停/继续",
+      "name": "pause: Esc 弹出真正的暂停面板（继续 / 重新开始 / 结束并退出），HUD 隐藏",
       "ok": true,
       "detail": {
-        "p1": true,
-        "p2": false
+        "paused": true,
+        "pauseVisible": true,
+        "hudHidden": true
       }
     },
     {
-      "name": "finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss、均速）",
+      "name": "pause: 暂停 1.2s 内车流 / 行人 / 雨线 / 计时全部冻结",
+      "ok": true,
+      "detail": {
+        "traffic": [
+          [
+            308.19,
+            412.787,
+            357.273
+          ],
+          [
+            308.19,
+            412.787,
+            357.273
+          ]
+        ],
+        "rain": [
+          [
+            3018.358,
+            11.559,
+            295.978
+          ],
+          [
+            3018.358,
+            11.559,
+            295.978
+          ]
+        ],
+        "peds": [
+          [
+            2868.783,
+            2888.638
+          ],
+          [
+            2868.783,
+            2888.638
+          ]
+        ],
+        "elapsed": [
+          16.53,
+          16.53
+        ]
+      }
+    },
+    {
+      "name": "pause: 点「继续骑行」→ 恢复骑行，面板收起，HUD 回来",
+      "ok": true,
+      "detail": {
+        "paused": false,
+        "pauseVisible": false,
+        "hudHidden": false
+      }
+    },
+    {
+      "name": "exit: 骑行中点「退出」先弹确认，不直接丢进度；取消后继续骑行",
+      "ok": true,
+      "detail": {
+        "confirmShown": true,
+        "pausedAfterCancel": false
+      }
+    },
+    {
+      "name": "exit: 暂停面板点「结束并退出」同样走二次确认",
+      "ok": true,
+      "detail": {
+        "confirmVisible": true,
+        "phase": "playing"
+      }
+    },
+    {
+      "name": "exit: 确认退出 → 回到开始界面、elapsed 归零、HUD 隐藏",
+      "ok": true,
+      "detail": {
+        "phase": "ready",
+        "elapsed": 0,
+        "start": true
+      }
+    },
+    {
+      "name": "finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss）",
       "ok": true,
       "detail": {
         "dist": "7.8 km",
-        "time": "0:16",
-        "avg": "1682.5",
+        "time": "0:00",
+        "avg": "—",
+        "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 16.61
+        "elapsedBefore": 0.97,
+        "mode": "free"
+      }
+    },
+    {
+      "name": "finish: 有效时长 < 30s 时均速显示「—」而非荒谬值（旧口径曾显示 27985.3 km/h）",
+      "ok": true,
+      "detail": {
+        "avg": "—",
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 0.97,
+          "avg": null,
+          "rating": "—",
+          "timed": false,
+          "best": {
+            "freeRuns": 0,
+            "challengeRuns": 0,
+            "bestSec": null,
+            "bestRating": null
+          }
+        }
       }
     },
     {
@@ -294,15 +467,86 @@
       "detail": {
         "phase": "playing",
         "s": 40.00000000000016,
-        "elapsed": 0.73
+        "elapsed": 0.71
       }
     },
     {
-      "name": "finish: 点「换个时段」→ 回到开始界面（phase=ready、HUD 隐藏）",
+      "name": "finish: 均速 = 实际里程 ÷ 有效时长（20:00 → 23.3 km/h），不超过 33.1 km/h 上限；自由兜风不评级",
+      "ok": true,
+      "detail": {
+        "avg": "23.3",
+        "time": "20:00",
+        "rating": "—"
+      }
+    },
+    {
+      "name": "finish: 均速钳制上限 33.1 km/h（60s 骑完 → 显示 33.1 而非 466.4）",
+      "ok": true,
+      "detail": {
+        "avg": "33.1"
+      }
+    },
+    {
+      "name": "mode: 开始界面可切到「路线挑战 · 计时」（按钮/说明/HUD 目标同步变化）",
+      "ok": true,
+      "detail": {
+        "mode": "challenge",
+        "btn": "开始挑战 · 7.8 km",
+        "desc": "路线挑战：沿路线尽快骑到白石洲 B口，按有效用时评 S（≤16:00）/ A（≤20:00）/ B（≤26:00）/ C，记录本地最佳。",
+        "kicker": "路线挑战 · 计时中",
+        "goal": "评级 S ≤16:00"
+      }
+    },
+    {
+      "name": "challenge: 18:20（1100s）→ 评级 A，写入本地最佳 18:20",
+      "ok": true,
+      "detail": {
+        "rating": "A",
+        "time": "18:20",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 1,
+          "bestSec": 1100,
+          "bestRating": "A"
+        },
+        "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳"
+      }
+    },
+    {
+      "name": "challenge: HUD 显示计时与目标；15:00（900s）→ 评级 S 并刷新最佳（PB）",
+      "ok": true,
+      "detail": {
+        "timer": {
+          "timer": "用时 00:01",
+          "kicker": "路线挑战 · 计时中",
+          "goal": "评级 S ≤16:00"
+        },
+        "rating": "S",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        },
+        "best": "路线挑战最佳：15:00 · 评级 S · 已挑战 2 次 · 本局刷新最佳"
+      }
+    },
+    {
+      "name": "finish: 回到开始界面（phase=ready、HUD 隐藏），可切回「自由兜风」",
       "ok": true,
       "detail": {
         "phase": "ready",
-        "start": true
+        "start": true,
+        "mode": "free"
+      }
+    },
+    {
+      "name": "mode: 自由兜风 HUD 显示「自由兜风」定位与不限时目标",
+      "ok": true,
+      "detail": {
+        "mode": "free",
+        "kicker": "自由兜风 · 车公庙 → 白石洲",
+        "goal": "自由兜风 · 不限时"
       }
     },
     {
@@ -343,12 +587,20 @@
       "label": "雨夜 21:10：650 条雨丝、湿路面 SSR 反射增强、暖色光晕"
     },
     {
+      "file": "07-暂停面板.png",
+      "label": "城市模式暂停面板：继续骑行 / 重新开始 / 结束并退出 + 时段切换"
+    },
+    {
       "file": "06-终点结算.png",
-      "label": "终点结算：白石洲 B口 · 7.8 km 真实地图里程、骑行用时、平均速度"
+      "label": "终点结算：白石洲 B口 · 7.8 km 真实地图里程、有效用时、均速口径"
+    },
+    {
+      "file": "08-挑战结算.png",
+      "label": "路线挑战结算：有效用时、均速、评级与本地最佳"
     }
   ],
   "metrics": {
-    "loadMs": 3538,
+    "loadMs": 3357,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -454,17 +706,33 @@
     },
     "quality": "movie",
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startUi": {
+      "modes": [
+        {
+          "k": "free",
+          "t": "自由兜风",
+          "active": true
+        },
+        {
+          "k": "challenge",
+          "t": "路线挑战 · 计时",
+          "active": false
+        }
+      ],
+      "kicker": "真实地图模式 · 自由兜风 / 路线挑战",
+      "emoji": false
+    },
     "drive": {
-      "speedKmh": 32.6,
-      "s": 54.33720492561877,
-      "ds": 14.3,
+      "speedKmh": 32.3,
+      "s": 54.0363879213774,
+      "ds": 14,
       "lateral": 6.9,
       "road": "无名支路"
     },
     "turn": {
       "headingBefore": 1.777,
-      "headingAfter": 1.911,
-      "delta": 0.134
+      "headingAfter": 1.917,
+      "delta": 0.14
     },
     "resetRoute": {
       "offLateral": 40,
@@ -475,7 +743,7 @@
     "look_day": {
       "time": "day",
       "rideTime": "15:30",
-      "mode": "☀ 晴",
+      "mode": "白天 · 晴",
       "rainVisible": false,
       "rainOpacity": 0,
       "lights": 4
@@ -483,7 +751,7 @@
     "look_dusk": {
       "time": "dusk",
       "rideTime": "17:40",
-      "mode": "霞 暮",
+      "mode": "黄昏",
       "rainVisible": false,
       "rainOpacity": 0,
       "lights": 4
@@ -491,7 +759,7 @@
     "look_night": {
       "time": "night",
       "rideTime": "20:00",
-      "mode": "夜 夜骑",
+      "mode": "入夜",
       "rainVisible": false,
       "rainOpacity": 0,
       "lights": 4
@@ -499,30 +767,98 @@
     "look_rain": {
       "time": "rain",
       "rideTime": "21:10",
-      "mode": "雨 雨夜",
+      "mode": "雨夜",
       "rainVisible": true,
       "rainOpacity": 0.52,
       "lights": 4
     },
     "perf": {
-      "fps": 63.1,
+      "fps": 62.6,
       "calls": 535,
       "tris": 973598,
       "quality": "movie",
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
+    "pause": {
+      "pa": {
+        "trafficS": [
+          308.19,
+          412.787,
+          357.273
+        ],
+        "rain": [
+          3018.358,
+          11.559,
+          295.978
+        ],
+        "pedsX": [
+          2868.783,
+          2888.638
+        ],
+        "elapsed": 16.53
+      },
+      "pb": {
+        "trafficS": [
+          308.19,
+          412.787,
+          357.273
+        ],
+        "rain": [
+          3018.358,
+          11.559,
+          295.978
+        ],
+        "pedsX": [
+          2868.783,
+          2888.638
+        ],
+        "elapsed": 16.53
+      },
+      "elapsedA": 16.53,
+      "elapsedB": 16.53
+    },
     "result": {
       "dist": "7.8 km",
-      "time": "0:16",
-      "avg": "1682.5",
+      "time": "0:00",
+      "avg": "—",
+      "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 16.61
+      "elapsedBefore": 0.97,
+      "mode": "free"
+    },
+    "challenge": {
+      "first": {
+        "time": "18:20",
+        "rating": "A",
+        "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 1,
+          "bestSec": 1100,
+          "bestRating": "A"
+        }
+      },
+      "second": {
+        "timer": {
+          "timer": "用时 00:01",
+          "kicker": "路线挑战 · 计时中",
+          "goal": "评级 S ≤16:00"
+        },
+        "rating": "S",
+        "best": "路线挑战最佳：15:00 · 评级 S · 已挑战 2 次 · 本局刷新最佳",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        }
+      }
     }
   },
   "fatal": null,
   "summary": {
-    "total": 30,
-    "passed": 30,
+    "total": 45,
+    "passed": 45,
     "failed": 0,
     "consoleErrors": 0,
     "pageErrors": 0,

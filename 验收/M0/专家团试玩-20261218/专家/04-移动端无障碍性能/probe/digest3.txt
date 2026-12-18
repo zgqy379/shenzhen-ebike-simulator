@@ -1,0 +1,390 @@
+
+########## landscape-844x390
+
+=== classic START doc={"sw":844,"cw":844,"sh":390,"ch":390} aria=11 rmCss=true meta=width=device-width, initial-scale=1, viewport-fit=cover
+  controls=22 <44=0
+  dialogs: [{"id":"start-screen","modal":"true","labelled":true},{"id":"pause-screen","modal":"true","labelled":true},{"id":"result-screen","modal":"true","labelled":true}]
+  tabTrace: btn-city → body → button → button → button → button → button → button → button → button → button → button
+  RIDE controls=22 <44=0
+    c- joy-zone shown=false {"x":20,"y":234,"w":132,"h":132}
+    c- btn-throttle shown=false {"x":730,"y":226,"w":94,"h":94}
+    c- btn-brake shown=false {"x":644,"y":284,"w":80,"h":80}
+    c- btn-horn shown=false {"x":766,"y":156,"w":56,"h":56}
+
+=== city START doc={"sw":844,"cw":844,"sh":390,"ch":390} aria=19 rmCss=true meta=width=device-width, initial-scale=1, viewport-fit=cover
+  controls=8 <44=1
+    - a# "← 返回五段章节" {"x":42,"y":332,"w":80,"h":36} fs=10 cr=9.34
+  dialogs: [{"id":"start-screen","modal":"true","labelled":true},{"id":"pause-screen","modal":"true","labelled":true},{"id":"confirm-screen","modal":"true","labelled":true},{"id":"result-screen","modal":"true","labelled":true}]
+  tabTrace: scene → button → button → button → button → button → button → btn-start → a → body → scene → button
+  RIDE controls=8 <44=1
+    r- a# "← 返回五段章节" {"x":42,"y":332,"w":80,"h":36}
+    c- route-card shown=false {"x":22,"y":18,"w":255,"h":108}
+    c- mini-card shown=false {"x":634,"y":18,"w":188,"h":209}
+    c- speed-cluster shown=false {"x":14,"y":126,"w":147,"h":72}
+    c- top-actions shown=false {"x":274,"y":326,"w":296,"h":44}
+    c- pad-left shown=false {"x":18,"y":308,"w":138,"h":64}
+    c- pad-right shown=false {"x":688,"y":308,"w":138,"h":64}
+
+########## portrait-390x844
+
+=== classic START doc={"sw":390,"cw":390,"sh":844,"ch":844} aria=11 rmCss=true meta=width=device-width, initial-scale=1, viewport-fit=cover
+  controls=22 <44=0
+  dialogs: [{"id":"start-screen","modal":"true","labelled":true},{"id":"pause-screen","modal":"true","labelled":true},{"id":"result-screen","modal":"true","labelled":true}]
+  tabTrace: btn-city → body → button → button → button → button → button → button → button → button → button → button
+  RIDE controls=22 <44=0
+    c- joy-zone shown=false {"x":20,"y":688,"w":132,"h":132}
+    c- btn-throttle shown=false {"x":276,"y":680,"w":94,"h":94}
+    c- btn-brake shown=false {"x":190,"y":738,"w":80,"h":80}
+    c- btn-horn shown=false {"x":312,"y":610,"w":56,"h":56}
+
+=== city START doc={"sw":390,"cw":390,"sh":844,"ch":844} aria=19 rmCss=true meta=width=device-width, initial-scale=1, viewport-fit=cover
+  controls=8 <44=1
+    - a# "← 返回五段章节" {"x":0,"y":806,"w":87,"h":37} fs=11 cr=9.54
+  dialogs: [{"id":"start-screen","modal":"true","labelled":true},{"id":"pause-screen","modal":"true","labelled":true},{"id":"confirm-screen","modal":"true","labelled":true},{"id":"result-screen","modal":"true","labelled":true}]
+  tabTrace: scene → button → button → button → button → button → button → btn-start → a → body → scene → button
+  RIDE controls=8 <44=1
+    r- a# "← 返回五段章节" {"x":0,"y":797,"w":87,"h":37}
+    c- route-card shown=false {"x":10,"y":18,"w":218,"h":136}
+    c- mini-card shown=false {"x":230,"y":18,"w":138,"h":159}
+    c- speed-cluster shown=false {"x":14,"y":150,"w":139,"h":69}
+    c- top-actions shown=false {"x":294,"y":200,"w":86,"h":194}
+    c- pad-left shown=false {"x":18,"y":762,"w":138,"h":64}
+    c- pad-right shown=false {"x":234,"y":762,"w":138,"h":64}
+
+########## flows
+{
+ "classicKeyboard": {
+  "kbStart": {
+   "startVisible": true,
+   "focusable": [
+    "视角",
+    "声音",
+    "暂停",
+    "春",
+    "夏",
+    "秋",
+    "冬",
+    "白天",
+    "黄昏",
+    "蓝调",
+    "入夜",
+    "深夜",
+    "晴",
+    "阴",
+    "小雨",
+    "暴雨",
+    "雷暴",
+    "台风前",
+    "回南天",
+    "雨夜霓虹",
+    "黄昏雨后",
+    "晴日街景",
+    "黄昏 → 入夜",
+    "",
+    "导入",
+    "开始骑行",
+    "真实地图模式 · 自由兜风 / 路线挑战"
+   ]
+  },
+  "kbTabs": [
+   {
+    "tag": "a",
+    "id": "btn-city",
+    "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7"
+   },
+   {
+    "tag": "body",
+    "name": "",
+    "id": ""
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "春"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "夏"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "秋"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "冬"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "白天"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "黄昏"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "蓝调"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "入夜"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "深夜"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "晴"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "阴"
+   },
+   {
+    "tag": "button",
+    "id": "",
+    "name": "小雨"
+   }
+  ],
+  "afterEnter": "riding",
+  "evVisible": true,
+  "pauseVisible": true
+ },
+ "city-landscape-844x390": {
+  "ride": {
+   "viewport": {
+    "w": 844,
+    "h": 390,
+    "dpr": 2
+   },
+   "body": "touch",
+   "doc": {
+    "sw": 844,
+    "cw": 844,
+    "sh": 390,
+    "ch": 390
+   },
+   "controls": [
+    {
+     "tag": "button",
+     "id": "btn-quality",
+     "cls": "mini-btn",
+     "name": "画质：电影",
+     "rect": {
+      "x": 274,
+      "y": 326,
+      "w": 86,
+      "h": 44
+     },
+     "fs": 11.5,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "btn-pause",
+     "cls": "mini-btn",
+     "name": "暂停",
+     "rect": {
+      "x": 368,
+      "y": 326,
+      "w": 50,
+      "h": 44
+     },
+     "fs": 11.5,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "btn-hud",
+     "cls": "mini-btn",
+     "name": "隐藏界面 H",
+     "rect": {
+      "x": 427,
+      "y": 326,
+      "w": 85,
+      "h": 44
+     },
+     "fs": 11.5,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "btn-exit",
+     "cls": "mini-btn",
+     "name": "退出",
+     "rect": {
+      "x": 520,
+      "y": 326,
+      "w": 50,
+      "h": 44
+     },
+     "fs": 11.5,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "cls": "",
+     "name": "◀",
+     "rect": {
+      "x": 18,
+      "y": 308,
+      "w": 64,
+      "h": 64
+     },
+     "fs": 20,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "cls": "",
+     "name": "▶",
+     "rect": {
+      "x": 92,
+      "y": 308,
+      "w": 64,
+      "h": 64
+     },
+     "fs": 20,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "cls": "",
+     "name": "刹",
+     "rect": {
+      "x": 688,
+      "y": 308,
+      "w": 64,
+      "h": 64
+     },
+     "fs": 20,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "cls": "",
+     "name": "油",
+     "rect": {
+      "x": 762,
+      "y": 308,
+      "w": 64,
+      "h": 64
+     },
+     "fs": 20,
+     "cr": 16.72,
+     "missingName": false,
+     "ariaLabel": true,
+     "ariaPressed": null
+    }
+   ],
+   "containers": {
+    "hud": {
+     "shown": true,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390
+     },
+     "pe": "none",
+     "vis": "visible"
+    },
+    "start-screen": {
+     "shown": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390
+     },
+     "pe": "none",
+     "vis": "hidden"
+    },
+    "pause-screen": {
+     "shown": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390
+     },
+     "pe": "none",
+     "vis": "hidden"
+    },
+    "result-screen": {
+     "shown": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390
+     },
+     "pe": "none",
+     "vis": "hidden"
+    },
+    "confirm-screen": {
+     "shown": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 844,
+      "h": 390
+     },
+     "pe": "none",
+     "vis": "hidden"
+    },
+    "top-actions": {
+     "shown": true,
+     "rect": {
+      "x": 274,
+      "y": 326,
+      "w": 296,
+      "h": 44
+     },
+     "pe": "auto",
+     "vis": "visible"
+    },
+    "route-card": {
+     "shown": true,
+     "rect": {
+
+########## offline
+core 6.01 assets 32.18 total 38.19
+core largest: ../../UI设计/字体/SmileySans-Oblique.ttf=2568KB | ../vendor/three.module.js=1243KB | ../showcase/vendor/jsm/libs/draco/draco_decoder.js=703KB | ../showcase/vendor/jsm/libs/draco/draco_decoder.wasm=279KB | ./data/city-route.json=162KB | ../showcase/vendor/jsm/loaders/GLTFLoader.js=106KB | ../../UI设计/字体/Barlow-SemiBold.ttf=106KB | ../showcase/src/world.js=103KB | ./src/main.js=58KB | ../showcase/vendor/jsm/libs/draco/draco_wasm_wrapper.js=57KB

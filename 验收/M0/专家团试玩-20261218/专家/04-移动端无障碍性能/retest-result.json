@@ -1,0 +1,4496 @@
+{
+ "viewports": {
+  "landscape-844x390": {
+   "classic": {
+    "start": {
+     "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "春",
+       "rect": {
+        "x": 85,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "夏",
+       "rect": {
+        "x": 129,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "秋",
+       "rect": {
+        "x": 173,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "冬",
+       "rect": {
+        "x": 217,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天",
+       "rect": {
+        "x": 85,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏",
+       "rect": {
+        "x": 129,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "蓝调",
+       "rect": {
+        "x": 173,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜",
+       "rect": {
+        "x": 217,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "深夜",
+       "rect": {
+        "x": 261,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "晴",
+       "rect": {
+        "x": 85,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "阴",
+       "rect": {
+        "x": 129,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "小雨",
+       "rect": {
+        "x": 173,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "暴雨",
+       "rect": {
+        "x": 217,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雷暴",
+       "rect": {
+        "x": 261,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "台风前",
+       "rect": {
+        "x": 305,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "回南天",
+       "rect": {
+        "x": 349,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜霓虹",
+       "rect": {
+        "x": 85,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏雨后",
+       "rect": {
+        "x": 139,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "晴日街景",
+       "rect": {
+        "x": 193,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 → 入夜",
+       "rect": {
+        "x": 247,
+        "y": 226,
+        "w": 72,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始骑行",
+       "rect": {
+        "x": 51,
+        "y": 276,
+        "w": 636,
+        "h": 48
+       },
+       "fs": 17,
+       "cr": 10.26,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "cls": "city-entry",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+       "rect": {
+        "x": 51,
+        "y": 330,
+        "w": 636,
+        "h": 44
+       },
+       "fs": 12,
+       "cr": 10.24,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "event-banner": {
+       "shown": false,
+       "rect": {
+        "x": 207,
+        "y": 327,
+        "w": 430,
+        "h": 55
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "touch-ui": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "joy-zone": {
+       "shown": false,
+       "rect": {
+        "x": 20,
+        "y": 234,
+        "w": 132,
+        "h": 132
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "btn-throttle": {
+       "shown": false,
+       "rect": {
+        "x": 730,
+        "y": 226,
+        "w": 94,
+        "h": 94
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-brake": {
+       "shown": false,
+       "rect": {
+        "x": 644,
+        "y": 284,
+        "w": 80,
+        "h": 80
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-horn": {
+       "shown": false,
+       "rect": {
+        "x": 766,
+        "y": 156,
+        "w": 56,
+        "h": 56
+       },
+       "pe": "none",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 11,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true,
+     "tabTrace": [
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7"
+      },
+      {
+       "tag": "body",
+       "name": "",
+       "id": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "春"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "夏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "秋"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "冬"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "蓝调"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "深夜"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "晴"
+      }
+     ]
+    },
+    "ride": {
+     "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "春",
+       "rect": {
+        "x": 85,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "夏",
+       "rect": {
+        "x": 129,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "秋",
+       "rect": {
+        "x": 173,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "冬",
+       "rect": {
+        "x": 217,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天",
+       "rect": {
+        "x": 85,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏",
+       "rect": {
+        "x": 129,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "蓝调",
+       "rect": {
+        "x": 173,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜",
+       "rect": {
+        "x": 217,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "深夜",
+       "rect": {
+        "x": 261,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "晴",
+       "rect": {
+        "x": 85,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "阴",
+       "rect": {
+        "x": 129,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "小雨",
+       "rect": {
+        "x": 173,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "暴雨",
+       "rect": {
+        "x": 217,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雷暴",
+       "rect": {
+        "x": 261,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "台风前",
+       "rect": {
+        "x": 305,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "回南天",
+       "rect": {
+        "x": 349,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜霓虹",
+       "rect": {
+        "x": 85,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏雨后",
+       "rect": {
+        "x": 139,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "晴日街景",
+       "rect": {
+        "x": 193,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 → 入夜",
+       "rect": {
+        "x": 247,
+        "y": 226,
+        "w": 72,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始骑行",
+       "rect": {
+        "x": 51,
+        "y": 276,
+        "w": 636,
+        "h": 48
+       },
+       "fs": 17,
+       "cr": 10.26,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "cls": "city-entry",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+       "rect": {
+        "x": 51,
+        "y": 330,
+        "w": 636,
+        "h": 44
+       },
+       "fs": 12,
+       "cr": 10.24,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "event-banner": {
+       "shown": false,
+       "rect": {
+        "x": 207,
+        "y": 327,
+        "w": 430,
+        "h": 55
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "touch-ui": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "joy-zone": {
+       "shown": false,
+       "rect": {
+        "x": 20,
+        "y": 234,
+        "w": 132,
+        "h": 132
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "btn-throttle": {
+       "shown": false,
+       "rect": {
+        "x": 730,
+        "y": 226,
+        "w": 94,
+        "h": 94
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-brake": {
+       "shown": false,
+       "rect": {
+        "x": 644,
+        "y": 284,
+        "w": 80,
+        "h": 80
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-horn": {
+       "shown": false,
+       "rect": {
+        "x": 766,
+        "y": 156,
+        "w": 56,
+        "h": 56
+       },
+       "pe": "none",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 11,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true
+    },
+    "errs": []
+   },
+   "city": {
+    "start": {
+     "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "自由兜风",
+       "rect": {
+        "x": 86,
+        "y": 101,
+        "w": 60,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 16.72,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "路线挑战 · 计时",
+       "rect": {
+        "x": 160,
+        "y": 101,
+        "w": 105,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天 15:30",
+       "rect": {
+        "x": 86,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 16.72,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 17:40",
+       "rect": {
+        "x": 170,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜 20:00",
+       "rect": {
+        "x": 253,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜 21:10",
+       "rect": {
+        "x": 336,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始兜风 · 7.8 km",
+       "rect": {
+        "x": 42,
+        "y": 272,
+        "w": 600,
+        "h": 56
+       },
+       "fs": 17,
+       "cr": 10.2,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "cls": "",
+       "name": "← 返回五段章节",
+       "rect": {
+        "x": 42,
+        "y": 332,
+        "w": 80,
+        "h": 36
+       },
+       "fs": 10,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "confirm-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "top-actions": {
+       "shown": false,
+       "rect": {
+        "x": 274,
+        "y": 326,
+        "w": 296,
+        "h": 44
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "route-card": {
+       "shown": false,
+       "rect": {
+        "x": 22,
+        "y": 18,
+        "w": 254,
+        "h": 108
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "mini-card": {
+       "shown": false,
+       "rect": {
+        "x": 634,
+        "y": 18,
+        "w": 188,
+        "h": 209
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "speed-cluster": {
+       "shown": false,
+       "rect": {
+        "x": 14,
+        "y": 126,
+        "w": 147,
+        "h": 72
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "pad-left": {
+       "shown": false,
+       "rect": {
+        "x": 18,
+        "y": 308,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "pad-right": {
+       "shown": false,
+       "rect": {
+        "x": 688,
+        "y": 308,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 19,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "confirm-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true,
+     "tabTrace": [
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 17:40"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜 20:00"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜 21:10"
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始兜风 · 7.8 km"
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "name": "← 返回五段章节"
+      },
+      {
+       "tag": "body",
+       "name": "",
+       "id": ""
+      },
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风"
+      }
+     ]
+    },
+    "ride": {
+     "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "自由兜风",
+       "rect": {
+        "x": 86,
+        "y": 101,
+        "w": 60,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 16.72,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "路线挑战 · 计时",
+       "rect": {
+        "x": 160,
+        "y": 101,
+        "w": 105,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天 15:30",
+       "rect": {
+        "x": 86,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 16.72,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 17:40",
+       "rect": {
+        "x": 170,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜 20:00",
+       "rect": {
+        "x": 253,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜 21:10",
+       "rect": {
+        "x": 336,
+        "y": 222,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始兜风 · 7.8 km",
+       "rect": {
+        "x": 42,
+        "y": 272,
+        "w": 600,
+        "h": 56
+       },
+       "fs": 17,
+       "cr": 10.2,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "cls": "",
+       "name": "← 返回五段章节",
+       "rect": {
+        "x": 42,
+        "y": 332,
+        "w": 80,
+        "h": 36
+       },
+       "fs": 10,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "confirm-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "top-actions": {
+       "shown": false,
+       "rect": {
+        "x": 274,
+        "y": 326,
+        "w": 296,
+        "h": 44
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "route-card": {
+       "shown": false,
+       "rect": {
+        "x": 22,
+        "y": 18,
+        "w": 255,
+        "h": 108
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "mini-card": {
+       "shown": false,
+       "rect": {
+        "x": 634,
+        "y": 18,
+        "w": 188,
+        "h": 209
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "speed-cluster": {
+       "shown": false,
+       "rect": {
+        "x": 14,
+        "y": 126,
+        "w": 147,
+        "h": 72
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "pad-left": {
+       "shown": false,
+       "rect": {
+        "x": 18,
+        "y": 308,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "pad-right": {
+       "shown": false,
+       "rect": {
+        "x": 688,
+        "y": 308,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 19,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "confirm-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true
+    },
+    "errs": []
+   }
+  },
+  "portrait-390x844": {
+   "classic": {
+    "start": {
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "春",
+       "rect": {
+        "x": 61,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "夏",
+       "rect": {
+        "x": 105,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "秋",
+       "rect": {
+        "x": 149,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "冬",
+       "rect": {
+        "x": 193,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天",
+       "rect": {
+        "x": 61,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏",
+       "rect": {
+        "x": 105,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "蓝调",
+       "rect": {
+        "x": 149,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜",
+       "rect": {
+        "x": 193,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "深夜",
+       "rect": {
+        "x": 237,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "晴",
+       "rect": {
+        "x": 61,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "阴",
+       "rect": {
+        "x": 105,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "小雨",
+       "rect": {
+        "x": 149,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "暴雨",
+       "rect": {
+        "x": 193,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雷暴",
+       "rect": {
+        "x": 237,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "台风前",
+       "rect": {
+        "x": 281,
+        "y": 419,
+        "w": 46,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "回南天",
+       "rect": {
+        "x": 61,
+        "y": 463,
+        "w": 46,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜霓虹",
+       "rect": {
+        "x": 61,
+        "y": 516,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏雨后",
+       "rect": {
+        "x": 115,
+        "y": 516,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "晴日街景",
+       "rect": {
+        "x": 169,
+        "y": 516,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 → 入夜",
+       "rect": {
+        "x": 223,
+        "y": 516,
+        "w": 72,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始骑行",
+       "rect": {
+        "x": 23,
+        "y": 572,
+        "w": 339,
+        "h": 48
+       },
+       "fs": 20,
+       "cr": 10.26,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "cls": "city-entry",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+       "rect": {
+        "x": 23,
+        "y": 626,
+        "w": 339,
+        "h": 44
+       },
+       "fs": 12,
+       "cr": 10.24,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "event-banner": {
+       "shown": false,
+       "rect": {
+        "x": 96,
+        "y": 781,
+        "w": 199,
+        "h": 55
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "touch-ui": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "joy-zone": {
+       "shown": false,
+       "rect": {
+        "x": 20,
+        "y": 688,
+        "w": 132,
+        "h": 132
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "btn-throttle": {
+       "shown": false,
+       "rect": {
+        "x": 276,
+        "y": 680,
+        "w": 94,
+        "h": 94
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-brake": {
+       "shown": false,
+       "rect": {
+        "x": 190,
+        "y": 738,
+        "w": 80,
+        "h": 80
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-horn": {
+       "shown": false,
+       "rect": {
+        "x": 312,
+        "y": 610,
+        "w": 56,
+        "h": 56
+       },
+       "pe": "none",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 11,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true,
+     "tabTrace": [
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7"
+      },
+      {
+       "tag": "body",
+       "name": "",
+       "id": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "春"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "夏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "秋"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "冬"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "蓝调"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "深夜"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "晴"
+      }
+     ]
+    },
+    "ride": {
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "春",
+       "rect": {
+        "x": 61,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "夏",
+       "rect": {
+        "x": 105,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "秋",
+       "rect": {
+        "x": 149,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "冬",
+       "rect": {
+        "x": 193,
+        "y": 329,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天",
+       "rect": {
+        "x": 61,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏",
+       "rect": {
+        "x": 105,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "蓝调",
+       "rect": {
+        "x": 149,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜",
+       "rect": {
+        "x": 193,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "深夜",
+       "rect": {
+        "x": 237,
+        "y": 374,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "晴",
+       "rect": {
+        "x": 61,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "阴",
+       "rect": {
+        "x": 105,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "小雨",
+       "rect": {
+        "x": 149,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "暴雨",
+       "rect": {
+        "x": 193,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雷暴",
+       "rect": {
+        "x": 237,
+        "y": 419,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "台风前",
+       "rect": {
+        "x": 281,
+        "y": 419,
+        "w": 46,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "回南天",
+       "rect": {
+        "x": 61,
+        "y": 463,
+        "w": 46,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜霓虹",
+       "rect": {
+        "x": 61,
+        "y": 516,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏雨后",
+       "rect": {
+        "x": 115,
+        "y": 516,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "晴日街景",
+       "rect": {
+        "x": 169,
+        "y": 516,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 → 入夜",
+       "rect": {
+        "x": 223,
+        "y": 516,
+        "w": 72,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始骑行",
+       "rect": {
+        "x": 23,
+        "y": 572,
+        "w": 339,
+        "h": 48
+       },
+       "fs": 20,
+       "cr": 10.26,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "cls": "city-entry",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+       "rect": {
+        "x": 23,
+        "y": 626,
+        "w": 339,
+        "h": 44
+       },
+       "fs": 12,
+       "cr": 10.24,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "event-banner": {
+       "shown": false,
+       "rect": {
+        "x": 96,
+        "y": 781,
+        "w": 199,
+        "h": 55
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "touch-ui": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "joy-zone": {
+       "shown": false,
+       "rect": {
+        "x": 20,
+        "y": 688,
+        "w": 132,
+        "h": 132
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "btn-throttle": {
+       "shown": false,
+       "rect": {
+        "x": 276,
+        "y": 680,
+        "w": 94,
+        "h": 94
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-brake": {
+       "shown": false,
+       "rect": {
+        "x": 190,
+        "y": 738,
+        "w": 80,
+        "h": 80
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "btn-horn": {
+       "shown": false,
+       "rect": {
+        "x": 312,
+        "y": 610,
+        "w": 56,
+        "h": 56
+       },
+       "pe": "none",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 11,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true
+    },
+    "errs": []
+   },
+   "city": {
+    "start": {
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "自由兜风",
+       "rect": {
+        "x": 44,
+        "y": 230,
+        "w": 60,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 17.07,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "路线挑战 · 计时",
+       "rect": {
+        "x": 118,
+        "y": 230,
+        "w": 105,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天 15:30",
+       "rect": {
+        "x": 44,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 17.07,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 17:40",
+       "rect": {
+        "x": 127,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜 20:00",
+       "rect": {
+        "x": 211,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜 21:10",
+       "rect": {
+        "x": 44,
+        "y": 556,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始兜风 · 7.8 km",
+       "rect": {
+        "x": 0,
+        "y": 696,
+        "w": 351,
+        "h": 56
+       },
+       "fs": 22,
+       "cr": 10.2,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "cls": "",
+       "name": "← 返回五段章节",
+       "rect": {
+        "x": 0,
+        "y": 806,
+        "w": 87,
+        "h": 37
+       },
+       "fs": 11,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "confirm-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "top-actions": {
+       "shown": false,
+       "rect": {
+        "x": 294,
+        "y": 200,
+        "w": 86,
+        "h": 194
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "route-card": {
+       "shown": false,
+       "rect": {
+        "x": 10,
+        "y": 18,
+        "w": 218,
+        "h": 136
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "mini-card": {
+       "shown": false,
+       "rect": {
+        "x": 230,
+        "y": 18,
+        "w": 138,
+        "h": 159
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "speed-cluster": {
+       "shown": false,
+       "rect": {
+        "x": 14,
+        "y": 150,
+        "w": 139,
+        "h": 69
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "pad-left": {
+       "shown": false,
+       "rect": {
+        "x": 18,
+        "y": 762,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "pad-right": {
+       "shown": false,
+       "rect": {
+        "x": 234,
+        "y": 762,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 19,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "confirm-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true,
+     "tabTrace": [
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 17:40"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜 20:00"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜 21:10"
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始兜风 · 7.8 km"
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "name": "← 返回五段章节"
+      },
+      {
+       "tag": "body",
+       "name": "",
+       "id": ""
+      },
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风"
+      }
+     ]
+    },
+    "ride": {
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "自由兜风",
+       "rect": {
+        "x": 44,
+        "y": 221,
+        "w": 60,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 17.07,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "路线挑战 · 计时",
+       "rect": {
+        "x": 118,
+        "y": 221,
+        "w": 105,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip active",
+       "name": "白天 15:30",
+       "rect": {
+        "x": 44,
+        "y": 503,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 17.07,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "黄昏 17:40",
+       "rect": {
+        "x": 127,
+        "y": 503,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "入夜 20:00",
+       "rect": {
+        "x": 211,
+        "y": 503,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "cls": "chip",
+       "name": "雨夜 21:10",
+       "rect": {
+        "x": 44,
+        "y": 547,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "cls": "btn-primary",
+       "name": "开始兜风 · 7.8 km",
+       "rect": {
+        "x": 0,
+        "y": 687,
+        "w": 351,
+        "h": 56
+       },
+       "fs": 22,
+       "cr": 10.2,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "cls": "",
+       "name": "← 返回五段章节",
+       "rect": {
+        "x": 0,
+        "y": 797,
+        "w": 87,
+        "h": 37
+       },
+       "fs": 11,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null
+      }
+     ],
+     "containers": {
+      "hud": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "start-screen": {
+       "shown": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "auto",
+       "vis": "visible"
+      },
+      "pause-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "result-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "confirm-screen": {
+       "shown": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "top-actions": {
+       "shown": false,
+       "rect": {
+        "x": 294,
+        "y": 200,
+        "w": 86,
+        "h": 194
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "route-card": {
+       "shown": false,
+       "rect": {
+        "x": 10,
+        "y": 18,
+        "w": 218,
+        "h": 136
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "mini-card": {
+       "shown": false,
+       "rect": {
+        "x": 230,
+        "y": 18,
+        "w": 138,
+        "h": 159
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "speed-cluster": {
+       "shown": false,
+       "rect": {
+        "x": 14,
+        "y": 150,
+        "w": 139,
+        "h": 69
+       },
+       "pe": "none",
+       "vis": "hidden"
+      },
+      "pad-left": {
+       "shown": false,
+       "rect": {
+        "x": 18,
+        "y": 762,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      },
+      "pad-right": {
+       "shown": false,
+       "rect": {
+        "x": 234,
+        "y": 762,
+        "w": 138,
+        "h": 64
+       },
+       "pe": "auto",
+       "vis": "hidden"
+      }
+     },
+     "ariaCount": 19,
+     "dialogs": [
+      {
+       "id": "start-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "pause-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "confirm-screen",
+       "modal": "true",
+       "labelled": true
+      },
+      {
+       "id": "result-screen",
+       "modal": "true",
+       "labelled": true
+      }
+     ],
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "hudHiddenByOverlay": true
+    },
+    "errs": []
+   }
+  }
+ },
+ "flows": {
+  "classicKeyboard": {
+   "kbStart": {
+    "startVisible": true,
+    "focusable": [
+     "视角",
+     "声音",
+     "暂停",
+     "春",
+     "夏",
+     "秋",
+     "冬",
+     "白天",
+     "黄昏",
+     "蓝调",
+     "入夜",
+     "深夜",
+     "晴",
+     "阴",
+     "小雨",
+     "暴雨",
+     "雷暴",
+     "台风前",
+     "回南天",
+     "雨夜霓虹",
+     "黄昏雨后",
+     "晴日街景",
+     "黄昏 → 入夜",
+     "",
+     "导入",
+     "开始骑行",
+     "真实地图模式 · 自由兜风 / 路线挑战"
+    ]
+   },
+   "kbTabs": [
+    {
+     "tag": "a",
+     "id": "btn-city",
+     "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7"
+    },
+    {
+     "tag": "body",
+     "name": "",
+     "id": ""
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "春"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "夏"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "秋"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "冬"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "白天"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "黄昏"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "蓝调"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "入夜"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "深夜"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "晴"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "阴"
+    },
+    {
+     "tag": "button",
+     "id": "",
+     "name": "小雨"
+    }
+   ],
+   "afterEnter": "riding",
+   "evVisible": true,
+   "pauseVisible": true
+  },
+  "city-landscape-844x390": {
+   "ride": {
+    "viewport": {
+     "w": 844,
+     "h": 390,
+     "dpr": 2
+    },
+    "body": "touch",
+    "doc": {
+     "sw": 844,
+     "cw": 844,
+     "sh": 390,
+     "ch": 390
+    },
+    "controls": [
+     {
+      "tag": "button",
+      "id": "btn-quality",
+      "cls": "mini-btn",
+      "name": "画质：电影",
+      "rect": {
+       "x": 274,
+       "y": 326,
+       "w": 86,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "btn-pause",
+      "cls": "mini-btn",
+      "name": "暂停",
+      "rect": {
+       "x": 368,
+       "y": 326,
+       "w": 50,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "btn-hud",
+      "cls": "mini-btn",
+      "name": "隐藏界面 H",
+      "rect": {
+       "x": 427,
+       "y": 326,
+       "w": 85,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "btn-exit",
+      "cls": "mini-btn",
+      "name": "退出",
+      "rect": {
+       "x": 520,
+       "y": 326,
+       "w": 50,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "◀",
+      "rect": {
+       "x": 18,
+       "y": 308,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "▶",
+      "rect": {
+       "x": 92,
+       "y": 308,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "刹",
+      "rect": {
+       "x": 688,
+       "y": 308,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "油",
+      "rect": {
+       "x": 762,
+       "y": 308,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     }
+    ],
+    "containers": {
+     "hud": {
+      "shown": true,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 844,
+       "h": 390
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "start-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 844,
+       "h": 390
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "pause-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 844,
+       "h": 390
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "result-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 844,
+       "h": 390
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "confirm-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 844,
+       "h": 390
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "top-actions": {
+      "shown": true,
+      "rect": {
+       "x": 274,
+       "y": 326,
+       "w": 296,
+       "h": 44
+      },
+      "pe": "auto",
+      "vis": "visible"
+     },
+     "route-card": {
+      "shown": true,
+      "rect": {
+       "x": 22,
+       "y": 18,
+       "w": 254,
+       "h": 108
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "mini-card": {
+      "shown": true,
+      "rect": {
+       "x": 634,
+       "y": 18,
+       "w": 188,
+       "h": 209
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "speed-cluster": {
+      "shown": true,
+      "rect": {
+       "x": 14,
+       "y": 126,
+       "w": 147,
+       "h": 72
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "pad-left": {
+      "shown": true,
+      "rect": {
+       "x": 18,
+       "y": 308,
+       "w": 138,
+       "h": 64
+      },
+      "pe": "auto",
+      "vis": "visible"
+     },
+     "pad-right": {
+      "shown": true,
+      "rect": {
+       "x": 688,
+       "y": 308,
+       "w": 138,
+       "h": 64
+      },
+      "pe": "auto",
+      "vis": "visible"
+     }
+    },
+    "ariaCount": 19,
+    "dialogs": [
+     {
+      "id": "start-screen",
+      "modal": "true",
+      "labelled": true
+     },
+     {
+      "id": "pause-screen",
+      "modal": "true",
+      "labelled": true
+     },
+     {
+      "id": "confirm-screen",
+      "modal": "true",
+      "labelled": true
+     },
+     {
+      "id": "result-screen",
+      "modal": "true",
+      "labelled": true
+     }
+    ],
+    "rmCss": true,
+    "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+    "hudHiddenByOverlay": true
+   },
+   "pause": {
+    "visible": true,
+    "buttons": [
+     "白天 15:30",
+     "黄昏 17:40",
+     "入夜 20:00",
+     "雨夜 21:10",
+     "继续骑行",
+     "重新开始",
+     "结束并退出"
+    ]
+   },
+   "confirm": {
+    "visible": true,
+    "buttons": [
+     "继续骑",
+     "退出到开始界面"
+    ]
+   },
+   "resultPanel": {
+    "panel": {
+     "x": 142,
+     "y": 63,
+     "w": 560,
+     "h": 265,
+     "sh": 261
+    },
+    "vh": 390,
+    "btns": [
+     {
+      "name": "再骑一次",
+      "rect": {
+       "x": 161,
+       "y": 270,
+       "w": 288,
+       "h": 44
+      }
+     },
+     {
+      "name": "换个时段 / 玩法",
+      "rect": {
+       "x": 457,
+       "y": 270,
+       "w": 122,
+       "h": 44
+      }
+     },
+     {
+      "name": "回五段章节",
+      "rect": {
+       "x": 587,
+       "y": 270,
+       "w": 96,
+       "h": 44
+      }
+     }
+    ]
+   }
+  },
+  "city-portrait-390x844": {
+   "ride": {
+    "viewport": {
+     "w": 390,
+     "h": 844,
+     "dpr": 2
+    },
+    "body": "touch",
+    "doc": {
+     "sw": 390,
+     "cw": 390,
+     "sh": 844,
+     "ch": 844
+    },
+    "controls": [
+     {
+      "tag": "button",
+      "id": "btn-quality",
+      "cls": "mini-btn",
+      "name": "画质：电影",
+      "rect": {
+       "x": 294,
+       "y": 200,
+       "w": 86,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "btn-pause",
+      "cls": "mini-btn",
+      "name": "暂停",
+      "rect": {
+       "x": 294,
+       "y": 250,
+       "w": 86,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "btn-hud",
+      "cls": "mini-btn",
+      "name": "隐藏界面 H",
+      "rect": {
+       "x": 294,
+       "y": 300,
+       "w": 86,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "btn-exit",
+      "cls": "mini-btn",
+      "name": "退出",
+      "rect": {
+       "x": 294,
+       "y": 350,
+       "w": 86,
+       "h": 44
+      },
+      "fs": 11.5,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "◀",
+      "rect": {
+       "x": 18,
+       "y": 762,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "▶",
+      "rect": {
+       "x": 92,
+       "y": 762,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "刹",
+      "rect": {
+       "x": 234,
+       "y": 762,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     },
+     {
+      "tag": "button",
+      "id": "",
+      "cls": "",
+      "name": "油",
+      "rect": {
+       "x": 308,
+       "y": 762,
+       "w": 64,
+       "h": 64
+      },
+      "fs": 20,
+      "cr": 16.72,
+      "missingName": false,
+      "ariaLabel": true,
+      "ariaPressed": null
+     }
+    ],
+    "containers": {
+     "hud": {
+      "shown": true,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "start-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "pause-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "result-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "confirm-screen": {
+      "shown": false,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "pe": "none",
+      "vis": "hidden"
+     },
+     "top-actions": {
+      "shown": true,
+      "rect": {
+       "x": 294,
+       "y": 200,
+       "w": 86,
+       "h": 194
+      },
+      "pe": "auto",
+      "vis": "visible"
+     },
+     "route-card": {
+      "shown": true,
+      "rect": {
+       "x": 10,
+       "y": 18,
+       "w": 218,
+       "h": 136
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "mini-card": {
+      "shown": true,
+      "rect": {
+       "x": 230,
+       "y": 18,
+       "w": 138,
+       "h": 159
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "speed-cluster": {
+      "shown": true,
+      "rect": {
+       "x": 14,
+       "y": 150,
+       "w": 139,
+       "h": 69
+      },
+      "pe": "none",
+      "vis": "visible"
+     },
+     "pad-left": {
+      "shown": true,
+      "rect": {
+       "x": 18,
+       "y": 762,
+       "w": 138,
+       "h": 64
+      },
+      "pe": "auto",
+      "vis": "visible"
+     },
+     "pad-right": {
+      "shown": true,
+      "rect": {
+       "x": 234,
+       "y": 762,
+       "w": 138,
+       "h": 64
+      },
+      "pe": "auto",
+      "vis": "visible"
+     }
+    },
+    "ariaCount": 19,
+    "dialogs": [
+     {
+      "id": "start-screen",
+      "modal": "true",
+      "labelled": true
+     },
+     {
+      "id": "pause-screen",
+      "modal": "true",
+      "labelled": true
+     },
+     {
+      "id": "confirm-screen",
+      "modal": "true",
+      "labelled": true
+     },
+     {
+      "id": "result-screen",
+      "modal": "true",
+      "labelled": true
+     }
+    ],
+    "rmCss": true,
+    "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+    "hudHiddenByOverlay": true
+   },
+   "pause": {
+    "visible": true,
+    "buttons": [
+     "白天 15:30",
+     "黄昏 17:40",
+     "入夜 20:00",
+     "雨夜 21:10",
+     "继续骑行",
+     "重新开始",
+     "结束并退出"
+    ]
+   },
+   "confirm": {
+    "visible": true,
+    "buttons": [
+     "继续骑",
+     "退出到开始界面"
+    ]
+   },
+   "resultPanel": {
+    "panel": {
+     "x": 23,
+     "y": 183,
+     "w": 343,
+     "h": 477,
+     "sh": 473
+    },
+    "vh": 844,
+    "btns": [
+     {
+      "name": "再骑一次",
+      "rect": {
+       "x": 52,
+       "y": 536,
+       "w": 162,
+       "h": 46
+      }
+     },
+     {
+      "name": "换个时段 / 玩法",
+      "rect": {
+       "x": 222,
+       "y": 536,
+       "w": 116,
+       "h": 46
+      }
+     },
+     {
+      "name": "回五段章节",
+      "rect": {
+       "x": 52,
+       "y": 590,
+       "w": 93,
+       "h": 46
+      }
+     }
+    ]
+   }
+  }
+ },
+ "offline": {
+  "core": {
+   "count": 75,
+   "bytes": 6304185,
+   "mb": 6.01,
+   "missing": 0,
+   "largest": [
+    {
+     "u": "../../UI设计/字体/SmileySans-Oblique.ttf",
+     "size": 2629764
+    },
+    {
+     "u": "../vendor/three.module.js",
+     "size": 1272972
+    },
+    {
+     "u": "../showcase/vendor/jsm/libs/draco/draco_decoder.js",
+     "size": 719410
+    },
+    {
+     "u": "../showcase/vendor/jsm/libs/draco/draco_decoder.wasm",
+     "size": 285747
+    },
+    {
+     "u": "./data/city-route.json",
+     "size": 165589
+    },
+    {
+     "u": "../showcase/vendor/jsm/loaders/GLTFLoader.js",
+     "size": 108522
+    },
+    {
+     "u": "../../UI设计/字体/Barlow-SemiBold.ttf",
+     "size": 108348
+    },
+    {
+     "u": "../showcase/src/world.js",
+     "size": 105913
+    },
+    {
+     "u": "./src/main.js",
+     "size": 59003
+    },
+    {
+     "u": "../showcase/vendor/jsm/libs/draco/draco_wasm_wrapper.js",
+     "size": 58763
+    }
+   ]
+  },
+  "assets": {
+   "count": 79,
+   "bytes": 33742657,
+   "mb": 32.18,
+   "missing": 0,
+   "largest": [
+    {
+     "u": "../showcase/assets/tex/asphalt_02_nor_gl.jpg",
+     "size": 4943950
+    },
+    {
+     "u": "../showcase/assets/tex/asphalt_02_Diffuse.jpg",
+     "size": 3075676
+    },
+    {
+     "u": "../showcase/assets/tex/asphalt_02_Rough.jpg",
+     "size": 2230457
+    },
+    {
+     "u": "../showcase/assets/tex/asphalt_02_AO.jpg",
+     "size": 2039487
+    },
+    {
+     "u": "../showcase/assets/tex/brick_wall_006_Diffuse.jpg",
+     "size": 1107155
+    },
+    {
+     "u": "../showcase/assets/tex/brick_wall_006_nor_gl.jpg",
+     "size": 1052217
+    },
+    {
+     "u": "../showcase/assets/tex/brushed_concrete_nor_gl.jpg",
+     "size": 849228
+    },
+    {
+     "u": "../showcase/assets/tex/brushed_concrete_Diffuse.jpg",
+     "size": 847278
+    },
+    {
+     "u": "./assets/people/AirTraveller.glb",
+     "size": 802208
+    },
+    {
+     "u": "../showcase/assets/tex/metal_plate_Rough.jpg",
+     "size": 775206
+    }
+   ]
+  },
+  "totalMB": 38.19
+ }
+}

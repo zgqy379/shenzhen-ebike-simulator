@@ -1,0 +1,1671 @@
+{
+ "at": "2026-12-18T00:18:14.351Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": "WEB 成品线 · 真实地图模式 · OSM 2026-12\n车公庙\n→ 白石洲\n下班不走五段样板街，走真实的那条深南大道。沿 OpenStreetMap 实测的 7.8 km 走廊，骑电鸡穿过 368 栋真实建筑轮廓：东海国际中心、招商银行大厦、竹子林、白石洲。可以沿路线回家，也可以拐进任意一条小路。\n车公庙地铁站 B口\n深南大道\n白石洲地铁站 B口\n7.8 km\nOSRM 实测路线\n368\nOSM 建筑轮廓\n35k\n三角面写实骑手\n7\n天气 / 时段氛围\n时段\n白天 15:30\n黄昏 17:40\n入夜 20:00\n雨夜 21:10\n开始下班 · 7.8 km\n真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 仅作原型演示\n← 返回五段章节"
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": "到家 · 白石洲地铁站 B口\n下班打卡完成\n从写字楼到城中村，7.8 km 的真实深圳。今天也是平安到家的一天。\n7.8 km\n真实地图里程\n—\n骑行用时\n—\n平均速度 km/h\n再骑一次\n换个时段\n回五段章节"
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 406,
+    "y": 18,
+    "w": 32,
+    "h": 16
+   }
+  },
+  "top-actions": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 612,
+    "y": 267,
+    "w": 211,
+    "h": 27
+   }
+  },
+  "route-card": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 184,
+    "h": 108
+   }
+  },
+  "mini-card": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 634,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 24,
+    "y": 294,
+    "w": 188,
+    "h": 76
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ },
+ "overlapPairs": [
+  {
+   "a": "hud",
+   "b": "start-screen",
+   "area": 329160
+  },
+  {
+   "a": "hud",
+   "b": "top-actions",
+   "area": 5697
+  },
+  {
+   "a": "hud",
+   "b": "route-card",
+   "area": 19872
+  },
+  {
+   "a": "hud",
+   "b": "mini-card",
+   "area": 39292
+  },
+  {
+   "a": "hud",
+   "b": "speed-cluster",
+   "area": 14288
+  },
+  {
+   "a": "start-screen",
+   "b": "top-actions",
+   "area": 5697
+  },
+  {
+   "a": "start-screen",
+   "b": "route-card",
+   "area": 19872
+  },
+  {
+   "a": "start-screen",
+   "b": "mini-card",
+   "area": 39292
+  },
+  {
+   "a": "start-screen",
+   "b": "speed-cluster",
+   "area": 14288
+  }
+ ],
+ "subOverlaps": [
+  {
+   "a": "div.vignette:",
+   "b": "div#route-card:",
+   "area": 19872
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#mini-card:",
+   "area": 39292
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#speed-cluster:",
+   "area": 14288
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#top-actions:",
+   "area": 5697
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-quality.mini-btn:画质：电影",
+   "area": 2106
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-hud.mini-btn:隐藏界面 H",
+   "area": 2079
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-exit.mini-btn:退出",
+   "area": 1188
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#pad-left.touch-pad:",
+   "area": 8308
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:◀",
+   "area": 3844
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:▶",
+   "area": 3844
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#pad-right.touch-pad:",
+   "area": 8308
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:刹",
+   "area": 3844
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:油",
+   "area": 3844
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-quality.mini-btn:画质：电影",
+   "area": 2106
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-hud.mini-btn:隐藏界面 H",
+   "area": 2079
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-exit.mini-btn:退出",
+   "area": 1188
+  },
+  {
+   "a": "div#speed-cluster:",
+   "b": "div#pad-left.touch-pad:",
+   "area": 7680
+  },
+  {
+   "a": "div#speed-cluster:",
+   "b": "button:◀",
+   "area": 3360
+  },
+  {
+   "a": "div#speed-cluster:",
+   "b": "button:▶",
+   "area": 3720
+  }
+ ],
+ "textCount": 65,
+ "textEls": [
+  {
+   "sel": "div#route-kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 40,
+    "y": 28,
+    "w": 166,
+    "h": 13
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "1.68px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#route-road",
+   "text": "无名支路",
+   "rect": {
+    "x": 40,
+    "y": 44,
+    "w": 166,
+    "h": 24
+   },
+   "fs": 22,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.44px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "下一段",
+   "rect": {
+    "x": 40,
+    "y": 72,
+    "w": 83,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#route-next",
+   "text": "泰然五路",
+   "rect": {
+    "x": 77,
+    "y": 73,
+    "w": 46,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "剩余",
+   "rect": {
+    "x": 135,
+    "y": 72,
+    "w": 57,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#route-left",
+   "text": "7.7 km",
+   "rect": {
+    "x": 161,
+    "y": 73,
+    "w": 32,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#prog-km",
+   "text": "0.0 / 7.8 km",
+   "rect": {
+    "x": 40,
+    "y": 104,
+    "w": 57,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.6px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#prog-pct",
+   "text": "1%",
+   "rect": {
+    "x": 193,
+    "y": 104,
+    "w": 13,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.6px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#mini-n",
+   "text": "N",
+   "rect": {
+    "x": 789,
+    "y": 33,
+    "w": 20,
+    "h": 20
+   },
+   "fs": 9,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "OSM 实景走廊",
+   "rect": {
+    "x": 643,
+    "y": 203,
+    "w": 64,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#mini-km",
+   "text": "7.7 km",
+   "rect": {
+    "x": 786,
+    "y": 205,
+    "w": 27,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#speed-num",
+   "text": "0",
+   "rect": {
+    "x": 42,
+    "y": 294,
+    "w": 29,
+    "h": 48
+   },
+   "fs": 52,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "-1.04px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#speed-unit",
+   "text": "KM/H",
+   "rect": {
+    "x": 79,
+    "y": 326,
+    "w": 34,
+    "h": 14
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "1.2px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#ride-meta",
+   "text": "· ·",
+   "rect": {
+    "x": 42,
+    "y": 356,
+    "w": 170,
+    "h": 14
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#ride-mode",
+   "text": "☀ 晴",
+   "rect": {
+    "x": 42,
+    "y": 356,
+    "w": 24,
+    "h": 13
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#ride-time",
+   "text": "15:30",
+   "rect": {
+    "x": 75,
+    "y": 356,
+    "w": 29,
+    "h": 13
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#ride-quality",
+   "text": "电影画质",
+   "rect": {
+    "x": 113,
+    "y": 356,
+    "w": 45,
+    "h": 13
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-quality.mini-btn",
+   "text": "画质：电影",
+   "rect": {
+    "x": 612,
+    "y": 267,
+    "w": 78,
+    "h": 27
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.63px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-hud.mini-btn",
+   "text": "隐藏界面 H",
+   "rect": {
+    "x": 695,
+    "y": 267,
+    "w": 77,
+    "h": 27
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.63px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-exit.mini-btn",
+   "text": "退出",
+   "rect": {
+    "x": 778,
+    "y": 267,
+    "w": 44,
+    "h": 27
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.63px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "◀",
+   "rect": {
+    "x": 18,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "▶",
+   "rect": {
+    "x": 90,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "刹",
+   "rect": {
+    "x": 692,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "油",
+   "rect": {
+    "x": 764,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "WEB 成品线 · 真实地图模式 · OSM 2026-12",
+   "rect": {
+    "x": 42,
+    "y": 18,
+    "w": 473,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "1.98px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h1.brand",
+   "text": "车公庙",
+   "rect": {
+    "x": 42,
+    "y": 36,
+    "w": 473,
+    "h": 63
+   },
+   "fs": 32,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.32px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "em",
+   "text": "→ 白石洲",
+   "rect": {
+    "x": 42,
+    "y": 63,
+    "w": 110,
+    "h": 38
+   },
+   "fs": 32,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.32px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "p.lead",
+   "text": "下班不走五段样板街，走。沿 OpenStreetMap 实测的 走廊，骑电鸡穿过 368 栋真实建筑轮廓：东海国际中心、招商银行大厦、竹子林、白石洲。可以沿路线回家，也可以拐进任意",
+   "rect": {
+    "x": 42,
+    "y": 105,
+    "w": 473,
+    "h": 52
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "真实的那条深南大道",
+   "rect": {
+    "x": 169,
+    "y": 105,
+    "w": 104,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "600",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "7.8 km",
+   "rect": {
+    "x": 421,
+    "y": 105,
+    "w": 38,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "600",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "车公庙地铁站 B口",
+   "rect": {
+    "x": 59,
+    "y": 172,
+    "w": 95,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "深南大道",
+   "rect": {
+    "x": 220,
+    "y": 172,
+    "w": 48,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "白石洲地铁站 B口",
+   "rect": {
+    "x": 334,
+    "y": 172,
+    "w": 95,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "7.8",
+   "rect": {
+    "x": 42,
+    "y": 203,
+    "w": 112,
+    "h": 18
+   },
+   "fs": 15,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.15px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "small",
+   "text": "km",
+   "rect": {
+    "x": 61,
+    "y": 205,
+    "w": 20,
+    "h": 16
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.15px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "OSRM 实测路线",
+   "rect": {
+    "x": 42,
+    "y": 228,
+    "w": 74,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.36,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "368",
+   "rect": {
+    "x": 160,
+    "y": 203,
+    "w": 112,
+    "h": 18
+   },
+   "fs": 15,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.15px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "OSM 建筑轮廓",
+   "rect": {
+    "x": 160,
+    "y": 228,
+    "w": 67,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.36,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "35k",
+   "rect": {
+    "x": 279,
+    "y": 203,
+    "w": 112,
+    "h": 18
+   },
+   "fs": 15,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.15px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "三角面写实骑手",
+   "rect": {
+    "x": 279,
+    "y": 228,
+    "w": 73,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.36,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "7",
+   "rect": {
+    "x": 397,
+    "y": 203,
+    "w": 112,
+    "h": 18
+   },
+   "fs": 15,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.15px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "天气 / 时段氛围",
+   "rect": {
+    "x": 397,
+    "y": 228,
+    "w": 72,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.36,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "时段",
+   "rect": {
+    "x": 42,
+    "y": 266,
+    "w": 34,
+    "h": 16
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.36,
+   "letterSpacing": "0.88px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 86,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 168,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 249,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 330,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始下班 · 7.8 km",
+   "rect": {
+    "x": 42,
+    "y": 297,
+    "w": 473,
+    "h": 37
+   },
+   "fs": 18,
+   "fw": "400",
+   "color": "rgb(26, 18, 4)",
+   "contrast": 10.2,
+   "letterSpacing": "0.72px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 仅作原型演示",
+   "rect": {
+    "x": 42,
+    "y": 340,
+    "w": 388,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "a",
+   "text": "← 返回五段章节",
+   "rect": {
+    "x": 42,
+    "y": 367,
+    "w": 76,
+    "h": 17
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "到家 · 白石洲地铁站 B口",
+   "rect": {
+    "x": 173,
+    "y": 69,
+    "w": 498,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.44,
+   "letterSpacing": "1.98px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "下班打卡完成",
+   "rect": {
+    "x": 173,
+    "y": 89,
+    "w": 498,
+    "h": 51
+   },
+   "fs": 42,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.rsub",
+   "text": "从写字楼到城中村，7.8 km 的真实深圳。今天也是平安到家的一天。",
+   "rect": {
+    "x": 173,
+    "y": 144,
+    "w": 498,
+    "h": 19
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-dist",
+   "text": "7.8 km",
+   "rect": {
+    "x": 173,
+    "y": 196,
+    "w": 158,
+    "h": 29
+   },
+   "fs": 24,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "真实地图里程",
+   "rect": {
+    "x": 173,
+    "y": 232,
+    "w": 63,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.17,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-time",
+   "text": "—",
+   "rect": {
+    "x": 339,
+    "y": 196,
+    "w": 158,
+    "h": 29
+   },
+   "fs": 24,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "骑行用时",
+   "rect": {
+    "x": 339,
+    "y": 232,
+    "w": 42,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.17,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-avg",
+   "text": "—",
+   "rect": {
+    "x": 505,
+    "y": 196,
+    "w": 158,
+    "h": 29
+   },
+   "fs": 24,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "平均速度 km/h",
+   "rect": {
+    "x": 505,
+    "y": 232,
+    "w": 70,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(139, 133, 119)",
+   "contrast": 5.17,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-again.btn-primary",
+   "text": "再骑一次",
+   "rect": {
+    "x": 173,
+    "y": 280,
+    "w": 310,
+    "h": 43
+   },
+   "fs": 18,
+   "fw": "400",
+   "color": "rgb(26, 18, 4)",
+   "contrast": 10.2,
+   "letterSpacing": "0.72px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-back-start.btn-ghost",
+   "text": "换个时段",
+   "rect": {
+    "x": 491,
+    "y": 280,
+    "w": 80,
+    "h": 43
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "a.btn-ghost",
+   "text": "回五段章节",
+   "rect": {
+    "x": 579,
+    "y": 280,
+    "w": 93,
+    "h": 43
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 333,
+    "y": 137,
+    "w": 178,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.98px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 313,
+    "y": 165,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 410,
+    "y": 236,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-quality.mini-btn",
+   "text": "画质：电影",
+   "rect": {
+    "x": 612,
+    "y": 267,
+    "w": 78,
+    "h": 27
+   },
+   "fs": 10.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-hud.mini-btn",
+   "text": "隐藏界面 H",
+   "rect": {
+    "x": 695,
+    "y": 267,
+    "w": 77,
+    "h": 27
+   },
+   "fs": 10.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-exit.mini-btn",
+   "text": "退出",
+   "rect": {
+    "x": 778,
+    "y": 267,
+    "w": 44,
+    "h": 27
+   },
+   "fs": 10.5,
+   "contrast": 10.81,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "◀",
+   "rect": {
+    "x": 18,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "▶",
+   "rect": {
+    "x": 90,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "刹",
+   "rect": {
+    "x": 692,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "油",
+   "rect": {
+    "x": 764,
+    "y": 310,
+    "w": 62,
+    "h": 62
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 86,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 168,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 249,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 330,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   },
+   "fs": 13,
+   "contrast": 9.34,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始下班 · 7.8 km",
+   "rect": {
+    "x": 42,
+    "y": 297,
+    "w": 473,
+    "h": 37
+   },
+   "fs": 18,
+   "contrast": 10.2,
+   "disabled": false
+  },
+  {
+   "sel": "a",
+   "text": "← 返回五段章节",
+   "rect": {
+    "x": 42,
+    "y": 367,
+    "w": 76,
+    "h": 17
+   },
+   "fs": 10.5,
+   "contrast": 9.34,
+   "disabled": false,
+   "href": "./index.html"
+  }
+ ],
+ "smallTargets": [
+  {
+   "sel": "button#btn-quality.mini-btn",
+   "text": "画质：电影",
+   "rect": {
+    "x": 612,
+    "y": 267,
+    "w": 78,
+    "h": 27
+   }
+  },
+  {
+   "sel": "button#btn-hud.mini-btn",
+   "text": "隐藏界面 H",
+   "rect": {
+    "x": 695,
+    "y": 267,
+    "w": 77,
+    "h": 27
+   }
+  },
+  {
+   "sel": "button#btn-exit.mini-btn",
+   "text": "退出",
+   "rect": {
+    "x": 778,
+    "y": 267,
+    "w": 44,
+    "h": 27
+   }
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 86,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   }
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 168,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   }
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 249,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   }
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 330,
+    "y": 258,
+    "w": 65,
+    "h": 31
+   }
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始下班 · 7.8 km",
+   "rect": {
+    "x": 42,
+    "y": 297,
+    "w": 473,
+    "h": 37
+   }
+  },
+  {
+   "sel": "a",
+   "text": "← 返回五段章节",
+   "rect": {
+    "x": 42,
+    "y": 367,
+    "w": 76,
+    "h": 17
+   }
+  }
+ ],
+ "lowContrast": [],
+ "id": "city-D03-点击退出后",
+ "label": "真实地图 · 触屏骑行中点「退出」后的界面"
+}
