@@ -220,9 +220,8 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   }
   function place(it, heroS, first = false) {
     const dir = it.dir;
-    const ahead = dir > 0 ? (18 + rnd() * 58) : -(18 + rnd() * 58);
-    it.s = Math.max(2, Math.min(city.total - 2, heroS + (first ? (rnd() * 2 - 1) * 70 : ahead)));
-    if (first) it.s = Math.max(2, Math.min(city.total - 2, heroS + (rnd() * 2 - 1) * 70));
+    const ahead = dir > 0 ? (8 + rnd() * 40) : -(8 + rnd() * 40);
+    it.s = Math.max(2, Math.min(city.total - 2, heroS + (first ? (rnd() * 2 - 1) * 46 : ahead)));
     it.lane = 9.5 + rnd() * 1.1;
     it.speed = 1.05 + rnd() * 0.55;
     const sp = spotAt(it.s, it.side, it.lane);
@@ -279,7 +278,7 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   };
 }
 
-/** 轻量 AI 车流（R4 细节）：8 个 InstancedMesh 组成可辨认的电鸡 + 骑手（前后双轮、前挡板、座垫、尾箱、头灯、尾灯、彩色衣帽），沿路线双向循环 */
+/** 轻量 AI 车流（R4 细节 + R5 动效）：可辨认的电鸡 + 骑手（前后双轮、前挡板、座垫、尾箱、头灯/尾灯、双臂、头盔与面部、彩色衣帽），沿路线双向循环并带轻微车身晃动与头灯光斑 */
 export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
   const rnd0 = seed >>> 0;
   let s0 = rnd0;
@@ -294,15 +293,30 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
   const wheelGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.09, 12); wheelGeo.rotateZ(Math.PI / 2);
   const wheel = mk(wheelGeo, new THREE.MeshStandardMaterial({ color: 0x101113, roughness: 0.94 }), N * 2);
   const torso = mk(new THREE.CapsuleGeometry(0.19, 0.44, 3, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86 })); // 骑手躯干
-  const head = mk(new THREE.SphereGeometry(0.17, 12, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62 }));        // 头盔 / 头
+  // R5：头盔（压扁半球）+ 面部小球 + 双臂；替代 R4 的“桃色圆球头 + 胶囊无手臂”
+  const helmetGeo = new THREE.SphereGeometry(0.185, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.64); helmetGeo.scale(1, 0.82, 1.05);
+  const helmet = mk(helmetGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.12, side: THREE.DoubleSide }));
+  const face = mk(new THREE.SphereGeometry(0.132, 10, 8), new THREE.MeshStandardMaterial({ color: 0xc99873, roughness: 0.78 }));
+  const arm = mk(new THREE.CylinderGeometry(0.05, 0.058, 1, 6), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88 }), N * 2);
   const tail = mk(new THREE.BoxGeometry(0.28, 0.07, 0.045), new THREE.MeshBasicMaterial({ color: 0xff3a2a, toneMapped: false }));         // 尾灯
   const light = mk(new THREE.BoxGeometry(0.17, 0.10, 0.045), new THREE.MeshBasicMaterial({ color: 0xfff0c4, toneMapped: false }));        // 头灯
+  // 头灯在湿/干路面上的暖色光斑（单实例化，贴地加色；夜间/雨夜可见度更高）
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 1, 64, 64, 62);
+    gr.addColorStop(0, 'rgba(255,238,200,.85)'); gr.addColorStop(.28, 'rgba(255,224,174,.42)'); gr.addColorStop(.62, 'rgba(255,212,150,.14)'); gr.addColorStop(1, 'rgba(255,200,130,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const glowGeo = new THREE.PlaneGeometry(1, 1); glowGeo.rotateX(-Math.PI / 2);
+  const glow = mk(glowGeo, new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), N);
+  glow.renderOrder = 2;
   const col = new THREE.Color();
-  // 车漆 / 尾箱 / 衣服 / 头盔-肤色：均提高明度与区分度，不再是一团黑疙瘩
+  // 车漆 / 尾箱 / 衣服 / 头盔：明度与区分度更高，仍保持城市通勤低饱和色系
   const palette = [0xe8e6e0, 0x6d7680, 0xb8352a, 0x3c6f9e, 0xd6b04a, 0x45a291, 0x8d949c, 0xe5e2da];
   const cargoPal = [0xd6b04a, 0x343a42, 0xe2ded4, 0x3c6f9e, 0x8d949c, 0xb8352a, 0xd6b04a, 0x4b535c];
-  const clothPal = [0xe8e3d8, 0x8ea2b8, 0xd0a24a, 0xb44a40, 0x6f8a72, 0xd6d2c8, 0x4a6fa0, 0xc9c3b6];
-  const headPal = [0xd9a77f, 0xe8e4dc, 0xc23c32, 0x356aa0, 0xd6b04a, 0x2e3238, 0xd9a77f, 0xe8e4dc];
+  const clothPal = [0xdcd7ca, 0x8ea2b8, 0xc99b4a, 0xa8483f, 0x6f8a72, 0xcfcbc0, 0x4a6fa0, 0xbdb7aa];
+  const headPal = [0xe8e4dc, 0xc23c32, 0x356aa0, 0xd6b04a, 0x2e3238, 0x45a291, 0xe8e4dc, 0xb8352a];
   const items = [];
   for (let i = 0; i < N; i++) {
     const dir = i % 2 ? 1 : -1;
@@ -310,15 +324,19 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
     const pc = palette[Math.floor(rnd() * palette.length)];
     body.setColorAt(i, col.setHex(pc)); shield.setColorAt(i, col);
     cargo.setColorAt(i, col.setHex(cargoPal[Math.floor(rnd() * cargoPal.length)]));
-    torso.setColorAt(i, col.setHex(clothPal[Math.floor(rnd() * clothPal.length)]));
-    head.setColorAt(i, col.setHex(headPal[Math.floor(rnd() * headPal.length)]));
+    const cloth = clothPal[Math.floor(rnd() * clothPal.length)];
+    torso.setColorAt(i, col.setHex(cloth)); arm.setColorAt(i * 2, col); arm.setColorAt(i * 2 + 1, col);
+    helmet.setColorAt(i, col.setHex(headPal[Math.floor(rnd() * headPal.length)]));
   }
-  for (const m of [body, shield, cargo, torso, head]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), E = new THREE.Euler();
+  for (const m of [body, shield, cargo, torso, arm, helmet]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Qg = new THREE.Quaternion(), P = new THREE.Vector3(), Pg = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), Sg = new THREE.Vector3(1.7, 1, 2.8), E = new THREE.Euler(), Eg = new THREE.Euler();
+  const UP = new THREE.Vector3(0, 1, 0), DV = new THREE.Vector3(), SD = new THREE.Vector3();
+  let tt = 0;
   function update(dt, heroS) {
+    tt += dt;
     for (let i = 0; i < N; i++) {
       const it = items[i];
-      it.s += it.speed * dt;
+      it.s += it.speed * (1 + 0.07 * Math.sin(tt * 1.9 + i * 1.7)) * dt;
       if (it.s > heroS + 150) it.s -= 300;
       if (it.s < heroS - 150) it.s += 300;
       it.s = Math.max(1, Math.min(city.total - 1, it.s));
@@ -326,7 +344,8 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
       const fx = it.dir * p.tx, fz = it.dir * p.tz;
       const yaw = Math.atan2(fx, fz);
       const x = p.x + p.rx * it.lane, z = p.z + p.rz * it.lane;
-      Q.setFromEuler(E.set(0, yaw, 0));
+      const lean = Math.sin(tt * 2.6 + it.phase * 60 + i) * 0.022; // R5 动效：轻微左右晃动，不再是刚体滑动
+      Q.setFromEuler(E.set(0, yaw, lean));
       const put = (mesh, idx, d, y) => { P.set(x + fx * d, y, z + fz * d); M.compose(P, Q, S); mesh.setMatrixAt(idx, M); };
       put(body, i, 0, 0.56);
       put(shield, i, 0.52, 0.86);
@@ -335,13 +354,28 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
       put(wheel, i * 2, 0.58, 0.28);
       put(wheel, i * 2 + 1, -0.58, 0.28);
       put(torso, i, -0.15, 1.16);
-      put(head, i, -0.10, 1.66);
+      put(helmet, i, -0.13, 1.655);
+      put(face, i, -0.045, 1.60);
       put(tail, i, -0.845, 0.62);
       put(light, i, 0.635, 0.80);
+      // 双臂：肩 → 车把（沿前向/右向求向量，用圆柱从肩连到手）
+      const rvx = fz, rvz = -fx;
+      for (let q = 0; q < 2; q++) {
+        const sgn = q ? 1 : -1;
+        const shx = x + fx * -0.02 + rvx * (sgn * 0.205), shy = 1.36, shz = z + fz * -0.02 + rvz * (sgn * 0.205);
+        const hx = x + fx * 0.36 + rvx * (sgn * 0.22), hy = 1.03, hz = z + fz * 0.36 + rvz * (sgn * 0.22);
+        DV.set(hx - shx, hy - shy, hz - shz); const len = DV.length() || 0.01; DV.divideScalar(len);
+        Qg.setFromUnitVectors(UP, DV); Pg.set((shx + hx) / 2, (shy + hy) / 2, (shz + hz) / 2); SD.set(1, len, 1);
+        M.compose(Pg, Qg, SD); arm.setMatrixAt(i * 2 + q, M);
+      }
+      // 头灯光斑（只随朝向 yaw，不随车身晃动）
+      Qg.setFromEuler(Eg.set(0, yaw, 0)); Pg.set(x + fx * 1.85, 0.107, z + fz * 1.85);
+      M.compose(Pg, Qg, Sg); glow.setMatrixAt(i, M);
     }
     body.instanceMatrix.needsUpdate = true; shield.instanceMatrix.needsUpdate = true; cargo.instanceMatrix.needsUpdate = true;
-    seat.instanceMatrix.needsUpdate = true; wheel.instanceMatrix.needsUpdate = true;
-    torso.instanceMatrix.needsUpdate = true; head.instanceMatrix.needsUpdate = true; tail.instanceMatrix.needsUpdate = true; light.instanceMatrix.needsUpdate = true;
+    seat.instanceMatrix.needsUpdate = true; wheel.instanceMatrix.needsUpdate = true; torso.instanceMatrix.needsUpdate = true;
+    helmet.instanceMatrix.needsUpdate = true; face.instanceMatrix.needsUpdate = true; arm.instanceMatrix.needsUpdate = true;
+    tail.instanceMatrix.needsUpdate = true; light.instanceMatrix.needsUpdate = true; glow.instanceMatrix.needsUpdate = true;
   }
   return { items, update };
 }
