@@ -1,0 +1,93 @@
+Mono path[0] = '<GAME_ROOT>/Build/Windows-W3/ShenzhenEbikeSim_Data/Managed'
+Mono config path = '<GAME_ROOT>/Build/Windows-W3/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path <GAME_ROOT>/Build/Windows-W3/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.260 seconds
+- Finished resetting the current domain, in  0.004 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+
+<RI> Initialized touch support.
+
+UnloadTime: 0.928000 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=0, tails=15, probes=4)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 36 / 条目 241 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 198 m
+[M0-FPS] 0.0 fps
+[M1-PERF] fps=0.3 frameMs=3060.91 drawCalls=0 triangles=0 p99Ms=3060.91 low1Fps=0.3 maxMs=3060.9
+[M0-FPS] 112.3 fps
+[M1-PERF] fps=56.6 frameMs=17.67 drawCalls=749 triangles=1939307 p99Ms=58.42 low1Fps=1.5 maxMs=1268.6
+[M0-FPS] 116.0 fps
+[M1-PERF] fps=116.5 frameMs=8.58 drawCalls=678 triangles=1823815 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 94.6 fps
+[M1-PERF] fps=108.5 frameMs=9.22 drawCalls=644 triangles=1782405 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 108.9 fps
+[M1-PERF] fps=106.5 frameMs=9.39 drawCalls=592 triangles=1706609 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 116.0 fps
+[M1-PERF] fps=117.8 frameMs=8.49 drawCalls=592 triangles=1706609 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 112.3 fps
+[M1-PERF] fps=118.8 frameMs=8.42 drawCalls=592 triangles=1706609 p99Ms=8.35 low1Fps=68.5 maxMs=16.7
+[M0-FPS] 102.7 fps
+[M1-PERF] fps=113.2 frameMs=8.84 drawCalls=592 triangles=1706609 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 116.0 fps
+[M1-PERF] fps=117.5 frameMs=8.51 drawCalls=558 triangles=1665201 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=558 triangles=1665201 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 108.9 fps
+[M1-PERF] fps=115.5 frameMs=8.66 drawCalls=592 triangles=1706609 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 112.3 fps
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=592 triangles=1706609 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=575 triangles=1685905 p99Ms=8.35 low1Fps=119.8 maxMs=8.4
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.5 frameMs=8.44 drawCalls=575 triangles=1685905 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=110.5 frameMs=9.05 drawCalls=550 triangles=1657525 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=115.5 frameMs=8.66 drawCalls=558 triangles=1665201 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 112.3 fps
+[M1-PERF] fps=115.5 frameMs=8.66 drawCalls=590 triangles=1679237 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 102.7 fps
+[M1-PERF] fps=116.2 frameMs=8.61 drawCalls=559 triangles=1641233 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=96.9 frameMs=10.32 drawCalls=617 triangles=1739661 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=609 triangles=1727313 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M1-PERF60] seconds=60.1 frames=6378 avgFps=106.0 p99Ms=16.69 low1Fps=11.8 maxMs=3060.9 minFpsFromMaxFrame=0.3 dcMax=749 triMax=1939307
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=591 triangles=1692923 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=591 triangles=1692923 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.2 frameMs=8.46 drawCalls=546 triangles=1637751 p99Ms=16.69 low1Fps=59.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=539 triangles=1617125 p99Ms=8.35 low1Fps=95.8 maxMs=16.7

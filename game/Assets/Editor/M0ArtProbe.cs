@@ -125,7 +125,13 @@ public static class M0ArtProbe
 
     private static string OutDir
     {
-        get { return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", OutRel)); }
+        get
+        {
+            // W3 自检改进：可把探针产物写到独立目录，避免覆盖既有轮次证据；默认值不变。
+            string overrideDir = Environment.GetEnvironmentVariable("SZDQ_W3_ART_PROBE_DIR");
+            if (!string.IsNullOrEmpty(overrideDir)) return Path.GetFullPath(overrideDir);
+            return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", OutRel));
+        }
     }
 
     private static void OnUpdate()
