@@ -1,0 +1,1171 @@
+{
+  "ranAt": "2026-12-18T17:47:15.282Z",
+  "url": "http://127.0.0.1:56539/web/play/city.html?nosw=1",
+  "lite": false,
+  "checks": [
+    {
+      "name": "load: 真实地图页面加载完成",
+      "ok": true,
+      "detail": {
+        "loadMs": 9403,
+        "version": "0.3.0"
+      }
+    },
+    {
+      "name": "map: OSRM 路线 7.8 km（7773.7 m）",
+      "ok": true,
+      "detail": {
+        "routeM": 7773.7
+      }
+    },
+    {
+      "name": "map: OSM 走廊规模（368 建筑 / 547 道路 / 76 绿地 / 17 水系 / 544 树 / 259 路灯 / 17 路牌）",
+      "ok": true,
+      "detail": {
+        "routeM": 7773.7,
+        "buildings": 368,
+        "roads": 547,
+        "greens": 76,
+        "waters": 17,
+        "trees": 544,
+        "lamps": 259,
+        "signs": 17,
+        "lane": {
+          "dashes": 3352,
+          "turnDashesSkipped": 104,
+          "subdiv": 6
+        },
+        "rhythm": {
+          "markers": 25,
+          "shelters": 9
+        },
+        "rhythmProps": 34,
+        "buildingMeshes": 4,
+        "drawRootChildren": 179,
+        "bounds": {
+          "minx": -3380,
+          "maxx": 3084,
+          "minz": -382,
+          "maxz": 372
+        },
+        "ssrSelects": [
+          "road-surface",
+          "side-roads"
+        ],
+        "ssrEnabled": true,
+        "gtaoEnabled": true,
+        "ssrOpacity": 0.3
+      }
+    },
+    {
+      "name": "map: 建筑按材质合并网格（≤ 6 个 draw mesh）+ SSR 反射体为路面与侧路",
+      "ok": true,
+      "detail": {
+        "buildingMeshes": 4,
+        "ssrSelects": [
+          "road-surface",
+          "side-roads"
+        ]
+      }
+    },
+    {
+      "name": "map(迭代4): 车道虚线细分并在转弯口让出（不切角）+ 长直路节奏道具（里程牌 ≥ 20 / 候车亭 ≥ 6）",
+      "ok": true,
+      "detail": {
+        "lane": {
+          "dashes": 3352,
+          "turnDashesSkipped": 104,
+          "subdiv": 6
+        },
+        "rhythm": {
+          "markers": 25,
+          "shelters": 9
+        }
+      }
+    },
+    {
+      "name": "rider: 高模主角骑手 + 骨骼就位（≥ 30k 三角面、蒙皮网格、≥ 18 骨骼）",
+      "ok": true,
+      "detail": {
+        "tris": 35114,
+        "skinned": 7,
+        "bones": 20
+      }
+    },
+    {
+      "name": "people: 9 个 CC0 行人 GLB 全部加载并激活（每个 1.5k–6k 三角面，含 walk/idle clip）",
+      "ok": true,
+      "detail": {
+        "models": 9,
+        "active": 22,
+        "clips": [
+          "attack",
+          "death",
+          "hit",
+          "idle",
+          "run",
+          "walk",
+          "special"
+        ]
+      }
+    },
+    {
+      "name": "traffic: 街面车流 10 辆实例化车辆",
+      "ok": true,
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "ui: 加载完成后进入开始界面（loader 隐藏、HUD 隐藏）",
+      "ok": true,
+      "detail": {
+        "speed": "0",
+        "road": "泰然三路 → 泰然五路 支路口",
+        "left": "7.7 km",
+        "progress": "1%",
+        "pct": "1%",
+        "quality": "电影画质",
+        "kicker": "自由兜风 · 车公庙 → 白石洲",
+        "timer": "用时 00:00",
+        "rating": "",
+        "avg": "",
+        "dist": "",
+        "rtime": "",
+        "best": "",
+        "mode": "free",
+        "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+        "startBtn": "开始兜风 · 7.8 km",
+        "modeChip": "白天 · 晴",
+        "resultVisible": false,
+        "startVisible": true,
+        "pauseVisible": false,
+        "confirmVisible": false,
+        "hudHidden": true,
+        "restoreVisible": false
+      }
+    },
+    {
+      "name": "ui: 开始按钮可用",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "quality: 默认「电影画质」档且 SSR + GTAO 已启用（SSR 步数封顶 128）",
+      "ok": true,
+      "detail": {
+        "q": "movie",
+        "ssr": true,
+        "gtao": true
+      }
+    },
+    {
+      "name": "quality: 均衡档 = GTAO 开、SSR 关",
+      "ok": true,
+      "detail": {
+        "q": "balanced",
+        "ssr": false,
+        "gtao": true
+      }
+    },
+    {
+      "name": "quality: 流畅档 = GTAO/SSR 全关",
+      "ok": true,
+      "detail": {
+        "q": "fast"
+      }
+    },
+    {
+      "name": "quality: 切回电影档",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "mode: 开始界面提供「自由兜风 / 路线挑战 · 计时」两档玩法（默认自由兜风）",
+      "ok": true,
+      "detail": [
+        {
+          "k": "free",
+          "t": "自由兜风",
+          "active": true
+        },
+        {
+          "k": "challenge",
+          "t": "路线挑战 · 计时",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），注明合成鸣笛音与数据署名",
+      "ok": true,
+      "detail": {
+        "emoji": false,
+        "kicker": "真实地图模式 · 自由兜风 / 路线挑战",
+        "foot": "真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 城市模式含合成鸣笛音，其余音频见五段章节\n← 返回五段章节"
+      }
+    },
+    {
+      "name": "copy(迭代4): 开始界面键位说明含 E 进店 / F 鸣笛 / V 视角 / T 拍照",
+      "ok": true,
+      "detail": {
+        "keyHelp": "W / ↑ 油门（33 km/h 解限）\nS / ↓ / 空格 刹车\nA D / ← → 转向（可离路线自由探索）\nR 回到最近路线\nE 进店聊聊 / 补给 · F 鸣笛\nT 拍照模式\nV 切视角：追尾 / 第一人称 / 远景\nEsc / P 暂停\nH 隐藏 / 显示界面"
+      }
+    },
+    {
+      "name": "start: 点击开始 → 进入骑行（起始里程 40m、速度 0、HUD 显示）",
+      "ok": true,
+      "detail": {
+        "phase": "playing",
+        "s": 40.00000000000016
+      }
+    },
+    {
+      "name": "hud: 初始读数（0 km/h、路名、剩余里程 ≈ 7.7 km、进度 1%）",
+      "ok": true,
+      "detail": {
+        "speed": "0",
+        "road": "泰然三路 → 泰然五路 支路口",
+        "left": "7.7 km",
+        "progress": "1%",
+        "pct": "1%",
+        "quality": "电影画质",
+        "kicker": "自由兜风 · 车公庙 → 白石洲",
+        "timer": "用时 00:00",
+        "rating": "",
+        "avg": "",
+        "dist": "",
+        "rtime": "",
+        "best": "",
+        "mode": "free",
+        "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+        "startBtn": "开始兜风 · 7.8 km",
+        "modeChip": "白天 · 晴",
+        "resultVisible": false,
+        "startVisible": false,
+        "pauseVisible": false,
+        "confirmVisible": false,
+        "hudHidden": false,
+        "restoreVisible": false
+      }
+    },
+    {
+      "name": "minimap: 220×220 小地图已绘制（底图 + 琥珀色路线）",
+      "ok": true,
+      "detail": {
+        "w": 220,
+        "h": 220,
+        "lit": 3850,
+        "routeColored": 719
+      }
+    },
+    {
+      "name": "ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）",
+      "ok": true,
+      "detail": {
+        "speedKmh": 32.3,
+        "s": 54.24238079463651,
+        "ds": 14.2,
+        "lateral": 6.9,
+        "road": "泰然三路 → 泰然五路 支路口"
+      }
+    },
+    {
+      "name": "ride: 按住 A 转向 → 车头朝向变化 ≥ 0.1 rad",
+      "ok": true,
+      "detail": {
+        "headingBefore": 1.777,
+        "headingAfter": 1.929,
+        "delta": 0.152
+      }
+    },
+    {
+      "name": "ride: 偏离路线（lat 40m）按 R 进入骑回过程（非瞬移），约 2.6s 骑回路线（|lat| ≤ 7.4、offRoute=false）",
+      "ok": true,
+      "detail": {
+        "offLateral": 40,
+        "offFlag": true,
+        "midReturning": true,
+        "midLateral": 38.71,
+        "backLateral": 6.9,
+        "backOff": false
+      }
+    },
+    {
+      "name": "look: day 时段切换（时间 15:30、雨丝隐藏、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "day",
+        "rideTime": "15:30",
+        "mode": "白天 · 晴",
+        "rainVisible": false,
+        "rainOpacity": 0,
+        "lights": 4
+      }
+    },
+    {
+      "name": "look: dusk 时段切换（时间 17:40、雨丝隐藏、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "dusk",
+        "rideTime": "17:40",
+        "mode": "黄昏",
+        "rainVisible": false,
+        "rainOpacity": 0,
+        "lights": 4
+      }
+    },
+    {
+      "name": "look: night 时段切换（时间 20:00、雨丝隐藏、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "night",
+        "rideTime": "20:00",
+        "mode": "入夜",
+        "rainVisible": false,
+        "rainOpacity": 0,
+        "lights": 4
+      }
+    },
+    {
+      "name": "look: rain 时段切换（时间 21:10、雨丝显示、场景光源在位数）",
+      "ok": true,
+      "detail": {
+        "time": "rain",
+        "rideTime": "21:10",
+        "mode": "雨夜",
+        "rainVisible": true,
+        "rainOpacity": 0.3224,
+        "lights": 4
+      }
+    },
+    {
+      "name": "copy: 时段标签为纯文字（白天 · 晴 / 黄昏 / 入夜 / 雨夜），无 emoji",
+      "ok": true,
+      "detail": {
+        "day": "白天 · 晴",
+        "dusk": "黄昏",
+        "night": "入夜",
+        "rain": "雨夜"
+      }
+    },
+    {
+      "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
+      "ok": false,
+      "detail": {
+        "fps": 20.2,
+        "calls": 651,
+        "tris": 1552876,
+        "quality": "movie",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "name": "ui: H 键隐藏 HUD 后出现「显示界面」浮钮，点它即可恢复（不再软锁）",
+      "ok": true,
+      "detail": {
+        "hid": {
+          "hide": true,
+          "restore": true
+        },
+        "shown": {
+          "hide": false,
+          "restore": false,
+          "speed": "0"
+        }
+      }
+    },
+    {
+      "name": "pause: Esc 弹出真正的暂停面板（继续 / 重新开始 / 结束并退出），HUD 隐藏",
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "pauseVisible": true,
+        "hudHidden": true
+      }
+    },
+    {
+      "name": "pause: 暂停 1.2s 内车流 / 行人 / 雨线 / 计时全部冻结",
+      "ok": true,
+      "detail": {
+        "traffic": [
+          [
+            309.995,
+            383.94,
+            355.139
+          ],
+          [
+            309.995,
+            383.94,
+            355.139
+          ]
+        ],
+        "rain": [
+          [
+            3003.563,
+            12.933,
+            292.347
+          ],
+          [
+            3003.563,
+            12.933,
+            292.347
+          ]
+        ],
+        "peds": [
+          [
+            2870.008,
+            2886.309
+          ],
+          [
+            2870.008,
+            2886.309
+          ]
+        ],
+        "elapsed": [
+          16.16,
+          16.16
+        ]
+      }
+    },
+    {
+      "name": "pause: 点「继续骑行」→ 恢复骑行，面板收起，HUD 回来",
+      "ok": true,
+      "detail": {
+        "paused": false,
+        "pauseVisible": false,
+        "hudHidden": false
+      }
+    },
+    {
+      "name": "exit: 骑行中点「退出」先弹确认，不直接丢进度；取消后继续骑行",
+      "ok": true,
+      "detail": {
+        "confirmShown": true,
+        "pausedAfterCancel": false
+      }
+    },
+    {
+      "name": "exit: 暂停面板点「结束并退出」同样走二次确认",
+      "ok": true,
+      "detail": {
+        "confirmVisible": true,
+        "phase": "playing"
+      }
+    },
+    {
+      "name": "exit: 确认退出 → 回到开始界面、elapsed 归零、HUD 隐藏",
+      "ok": true,
+      "detail": {
+        "phase": "ready",
+        "elapsed": 0,
+        "start": true
+      }
+    },
+    {
+      "name": "finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss）",
+      "ok": true,
+      "detail": {
+        "dist": "7.8 km",
+        "time": "0:00",
+        "avg": "—",
+        "rating": "—",
+        "phase": "finished",
+        "elapsedBefore": 0.73,
+        "mode": "free"
+      }
+    },
+    {
+      "name": "finish: 有效时长 < 30s 时均速显示「—」而非荒谬值（旧口径曾显示 27985.3 km/h）",
+      "ok": true,
+      "detail": {
+        "avg": "—",
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 0.73,
+          "avg": null,
+          "rating": "—",
+          "timed": false,
+          "best": {
+            "freeRuns": 0,
+            "challengeRuns": 0,
+            "bestSec": null,
+            "bestRating": null
+          },
+          "stamps": [],
+          "stops": [],
+          "encounters": [],
+          "hornCount": 0,
+          "photoCount": 0,
+          "view": "chase"
+        }
+      }
+    },
+    {
+      "name": "finish: 点「再骑一次」→ 回到起点重新骑行（s≈40、elapsed 归零）",
+      "ok": true,
+      "detail": {
+        "phase": "playing",
+        "s": 40.00000000000016,
+        "elapsed": 0.49
+      }
+    },
+    {
+      "name": "finish: 均速 = 实际里程 ÷ 有效时长（20:00 → 23.3 km/h），不超过 33.1 km/h 上限；自由兜风不评级",
+      "ok": true,
+      "detail": {
+        "avg": "23.3",
+        "time": "20:00",
+        "rating": "—"
+      }
+    },
+    {
+      "name": "finish: 均速钳制上限 33.1 km/h（60s 骑完 → 显示 33.1 而非 466.4）",
+      "ok": true,
+      "detail": {
+        "avg": "33.1"
+      }
+    },
+    {
+      "name": "mode: 开始界面可切到「路线挑战 · 计时」（按钮/说明/HUD 目标同步变化）",
+      "ok": true,
+      "detail": {
+        "mode": "challenge",
+        "btn": "开始挑战 · 7.8 km",
+        "desc": "路线挑战：沿路线尽快骑到白石洲 B口，按有效用时评 S（≤16:00）/ A（≤20:00）/ B（≤26:00）/ C，记录本地最佳。",
+        "kicker": "路线挑战 · 计时中",
+        "goal": "评级 S ≤16:00"
+      }
+    },
+    {
+      "name": "challenge: 18:20（1100s）→ 评级 A，写入本地最佳 18:20",
+      "ok": true,
+      "detail": {
+        "rating": "A",
+        "time": "18:20",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 1,
+          "bestSec": 1100,
+          "bestRating": "A"
+        },
+        "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳"
+      }
+    },
+    {
+      "name": "challenge: HUD 显示计时与目标；15:00（900s）→ 评级 S 并刷新最佳（PB）",
+      "ok": true,
+      "detail": {
+        "timer": {
+          "timer": "用时 00:00",
+          "kicker": "路线挑战 · 计时中",
+          "goal": "评级 S ≤16:00"
+        },
+        "rating": "S",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        },
+        "best": "路线挑战最佳：15:00 · 评级 S · 已挑战 2 次 · 本局刷新最佳"
+      }
+    },
+    {
+      "name": "finish: 回到开始界面（phase=ready、HUD 隐藏），可切回「自由兜风」",
+      "ok": true,
+      "detail": {
+        "phase": "ready",
+        "start": true,
+        "mode": "free"
+      }
+    },
+    {
+      "name": "mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）",
+      "ok": true,
+      "detail": {
+        "mode": "free",
+        "kicker": "自由兜风 · 车公庙 → 白石洲",
+        "goal": "打卡 0/7"
+      }
+    },
+    {
+      "name": "iter4: 靠近路边店显示「按 E 进店」；按 E 打开对话分支（店名/店主台词，未直接记补给）",
+      "ok": true,
+      "detail": {
+        "prompt": "按 E 进店 · 车公庙 24H 便利店（矿泉水）",
+        "dlg": {
+          "vis": true,
+          "title": "车公庙 24H 便利店",
+          "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+          "inter": {
+            "view": "chase",
+            "hornCount": 0,
+            "photoOn": false,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.55,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": {
+              "stop": "cp1",
+              "asked": false,
+              "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+              "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+            },
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "inert": false
+        }
+      }
+    },
+    {
+      "name": "iter4: 对话分支「问路」给出下一段指引，面板保持打开且不消耗补给",
+      "ok": true,
+      "detail": {
+        "reply": "店主：“出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。”",
+        "dialogue": {
+          "stop": "cp1",
+          "asked": true,
+          "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+          "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+        }
+      }
+    },
+    {
+      "name": "iter4: 对话选择「补给」→ 记录歇脚 1/3、关闭对话、提示含店名",
+      "ok": true,
+      "detail": {
+        "col": {
+          "stamps": [],
+          "stops": [
+            "cp1"
+          ],
+          "stampTotal": 7,
+          "stopTotal": 3,
+          "prompt": null,
+          "returning": false
+        },
+        "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3"
+      }
+    },
+    {
+      "name": "iter4: F 键鸣笛 → 计数器 +1，触屏「喇叭」按钮在 DOM 中可用",
+      "ok": true,
+      "detail": {
+        "before": 0,
+        "after": 1,
+        "btn": true
+      }
+    },
+    {
+      "name": "iter4: V 键循环三种视角（追尾 → 第一人称隐藏车身 → 远景 → 追尾），按钮文字同步",
+      "ok": true,
+      "detail": {
+        "v1": {
+          "view": "first",
+          "heroVisible": false,
+          "label": "视角：第一人称"
+        },
+        "v2": "far",
+        "v3": "chase"
+      }
+    },
+    {
+      "name": "iter4: T 键进入拍照模式（隐藏 HUD、显示拍照栏）；可环绕/缩放/拍一张（计数+1）；T 退出恢复 HUD",
+      "ok": true,
+      "detail": {
+        "ph": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 0,
+            "photo": {
+              "az": 1.199,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "photoUi": true,
+          "body": true,
+          "hudOp": "0",
+          "hudVis": "hidden"
+        },
+        "ph2": {
+          "o": {
+            "az": 0.869,
+            "el": 0.348,
+            "dist": 8.2
+          },
+          "z": 7.2,
+          "c": {
+            "count": 1,
+            "bytes": 1429122
+          },
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 1,
+            "photo": {
+              "az": 0.869,
+              "el": 0.348,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          }
+        },
+        "ph3": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 1,
+            "photo": {
+              "az": 0.869,
+              "el": 0.348,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "photoUi": false,
+          "body": false,
+          "hudOp": "1",
+          "hudVis": "visible"
+        }
+      }
+    },
+    {
+      "name": "iter4: 路遇事件弹出（暂停用时，1.2 选项按钮可点）→ 选择后记录、关闭并重排下次触发",
+      "ok": true,
+      "detail": {
+        "title": "并排的外卖小哥",
+        "el": [
+          2.72,
+          2.72
+        ],
+        "encDone": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 1,
+            "photo": {
+              "az": 0.869,
+              "el": 0.348,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [
+              {
+                "id": "courier",
+                "choice": "点点头"
+              }
+            ],
+            "encounterNext": 46.9,
+            "heroVisible": true
+          },
+          "hidden": true,
+          "toast": "“走咯，前面路口见。”"
+        }
+      }
+    },
+    {
+      "name": "iter4: 结算补充「路遇 1 次」与 interactions 字段（hornCount/photoCount/encounters/view）",
+      "ok": true,
+      "detail": {
+        "extra": "沿途打卡 0 / 7 · 路边补给 1 / 3 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家",
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 2.88,
+          "avg": null,
+          "rating": "—",
+          "timed": false,
+          "best": {
+            "freeRuns": 2,
+            "challengeRuns": 2,
+            "bestSec": 900,
+            "bestRating": "S"
+          },
+          "stamps": [],
+          "stops": [
+            "cp1"
+          ],
+          "encounters": [
+            {
+              "id": "courier",
+              "choice": "点点头"
+            }
+          ],
+          "hornCount": 1,
+          "photoCount": 1,
+          "view": "chase"
+        }
+      }
+    },
+    {
+      "name": "net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求",
+      "ok": true,
+      "detail": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedResponses": 0,
+        "external": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "file": "01-开始界面.png",
+      "label": "开始界面：真实地图模式 · 车公庙 B口 → 白石洲 B口 · 7.8 km · 时段选择"
+    },
+    {
+      "file": "02-骑行-白天.png",
+      "label": "白天 15:30：晴空、日照阴影、玻璃幕墙、路灯与车道线"
+    },
+    {
+      "file": "03-骑行-黄昏.png",
+      "label": "黄昏 17:40：暖橙天际、夕阳侧光、窗灯与车灯亮起"
+    },
+    {
+      "file": "04-骑行-入夜.png",
+      "label": "入夜 20:00：深蓝夜空、窗灯点阵、车头光锥与路面霓虹反射"
+    },
+    {
+      "file": "05-骑行-雨夜.png",
+      "label": "雨夜 21:10：650 条雨丝、湿路面 SSR 反射增强、暖色光晕"
+    },
+    {
+      "file": "07-暂停面板.png",
+      "label": "城市模式暂停面板：继续骑行 / 重新开始 / 结束并退出 + 时段切换"
+    },
+    {
+      "file": "06-终点结算.png",
+      "label": "终点结算：白石洲 B口 · 7.8 km 真实地图里程、有效用时、均速口径"
+    },
+    {
+      "file": "08-挑战结算.png",
+      "label": "路线挑战结算：有效用时、均速、评级与本地最佳"
+    },
+    {
+      "file": "09-路边店对话.png",
+      "label": "迭代 4：城市路边店轻量对话分支（问路回复 + 补给/先走）"
+    },
+    {
+      "file": "10-视角-第一人称.png",
+      "label": "迭代 4：城市第一人称视角（隐藏车身，仪表/街道前方视野）"
+    },
+    {
+      "file": "11-视角-远景.png",
+      "label": "迭代 4：城市远景视角（更高更远，看清车道与街景层次）"
+    },
+    {
+      "file": "12-拍照模式.png",
+      "label": "迭代 4：城市拍照模式（隐藏 HUD、可拖拽环绕/缩放/拍一张）"
+    }
+  ],
+  "metrics": {
+    "loadMs": 9403,
+    "city": {
+      "routeM": 7773.7,
+      "buildings": 368,
+      "roads": 547,
+      "greens": 76,
+      "waters": 17,
+      "trees": 544,
+      "lamps": 259,
+      "signs": 17,
+      "lane": {
+        "dashes": 3352,
+        "turnDashesSkipped": 104,
+        "subdiv": 6
+      },
+      "rhythm": {
+        "markers": 25,
+        "shelters": 9
+      },
+      "rhythmProps": 34,
+      "buildingMeshes": 4,
+      "drawRootChildren": 179,
+      "bounds": {
+        "minx": -3380,
+        "maxx": 3084,
+        "minz": -382,
+        "maxz": 372
+      },
+      "ssrSelects": [
+        "road-surface",
+        "side-roads"
+      ],
+      "ssrEnabled": true,
+      "gtaoEnabled": true,
+      "ssrOpacity": 0.3
+    },
+    "rider": {
+      "tris": 35114,
+      "skinned": 7,
+      "bones": 20,
+      "clips": 0,
+      "loaded": true
+    },
+    "people": {
+      "models": [
+        "OfficeLady",
+        "ItEngineer",
+        "SecurityGuard",
+        "DeliveryRider",
+        "OfficeWorker",
+        "Student",
+        "GrandmaShopper",
+        "FoodCourier",
+        "AirTraveller"
+      ],
+      "active": 22,
+      "total": 22,
+      "clips": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "run",
+        "walk",
+        "special"
+      ],
+      "tris": [
+        [
+          "OfficeLady",
+          2372,
+          1
+        ],
+        [
+          "ItEngineer",
+          2858,
+          1
+        ],
+        [
+          "SecurityGuard",
+          2820,
+          1
+        ],
+        [
+          "DeliveryRider",
+          2918,
+          1
+        ],
+        [
+          "OfficeWorker",
+          2176,
+          1
+        ],
+        [
+          "Student",
+          2116,
+          1
+        ],
+        [
+          "GrandmaShopper",
+          2984,
+          1
+        ],
+        [
+          "FoodCourier",
+          2886,
+          1
+        ],
+        [
+          "AirTraveller",
+          4752,
+          1
+        ]
+      ]
+    },
+    "quality": "movie",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startUi": {
+      "modes": [
+        {
+          "k": "free",
+          "t": "自由兜风",
+          "active": true
+        },
+        {
+          "k": "challenge",
+          "t": "路线挑战 · 计时",
+          "active": false
+        }
+      ],
+      "kicker": "真实地图模式 · 自由兜风 / 路线挑战",
+      "emoji": false
+    },
+    "drive": {
+      "speedKmh": 32.3,
+      "s": 54.24238079463651,
+      "ds": 14.2,
+      "lateral": 6.9,
+      "road": "泰然三路 → 泰然五路 支路口"
+    },
+    "turn": {
+      "headingBefore": 1.777,
+      "headingAfter": 1.929,
+      "delta": 0.152
+    },
+    "resetRoute": {
+      "offLateral": 40,
+      "offFlag": true,
+      "midReturning": true,
+      "midLateral": 38.71,
+      "backLateral": 6.9,
+      "backOff": false
+    },
+    "look_day": {
+      "time": "day",
+      "rideTime": "15:30",
+      "mode": "白天 · 晴",
+      "rainVisible": false,
+      "rainOpacity": 0,
+      "lights": 4
+    },
+    "look_dusk": {
+      "time": "dusk",
+      "rideTime": "17:40",
+      "mode": "黄昏",
+      "rainVisible": false,
+      "rainOpacity": 0,
+      "lights": 4
+    },
+    "look_night": {
+      "time": "night",
+      "rideTime": "20:00",
+      "mode": "入夜",
+      "rainVisible": false,
+      "rainOpacity": 0,
+      "lights": 4
+    },
+    "look_rain": {
+      "time": "rain",
+      "rideTime": "21:10",
+      "mode": "雨夜",
+      "rainVisible": true,
+      "rainOpacity": 0.3224,
+      "lights": 4
+    },
+    "perf": {
+      "fps": 20.2,
+      "calls": 651,
+      "tris": 1552876,
+      "quality": "movie",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "pause": {
+      "pa": {
+        "trafficS": [
+          309.995,
+          383.94,
+          355.139
+        ],
+        "rain": [
+          3003.563,
+          12.933,
+          292.347
+        ],
+        "pedsX": [
+          2870.008,
+          2886.309
+        ],
+        "elapsed": 16.16
+      },
+      "pb": {
+        "trafficS": [
+          309.995,
+          383.94,
+          355.139
+        ],
+        "rain": [
+          3003.563,
+          12.933,
+          292.347
+        ],
+        "pedsX": [
+          2870.008,
+          2886.309
+        ],
+        "elapsed": 16.16
+      },
+      "elapsedA": 16.16,
+      "elapsedB": 16.16
+    },
+    "result": {
+      "dist": "7.8 km",
+      "time": "0:00",
+      "avg": "—",
+      "rating": "—",
+      "phase": "finished",
+      "elapsedBefore": 0.73,
+      "mode": "free"
+    },
+    "challenge": {
+      "first": {
+        "time": "18:20",
+        "rating": "A",
+        "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 1,
+          "bestSec": 1100,
+          "bestRating": "A"
+        }
+      },
+      "second": {
+        "timer": {
+          "timer": "用时 00:00",
+          "kicker": "路线挑战 · 计时中",
+          "goal": "评级 S ≤16:00"
+        },
+        "rating": "S",
+        "best": "路线挑战最佳：15:00 · 评级 S · 已挑战 2 次 · 本局刷新最佳",
+        "saved": {
+          "freeRuns": 2,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        }
+      }
+    }
+  },
+  "fatal": null,
+  "summary": {
+    "total": 55,
+    "passed": 54,
+    "failed": 1,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0
+  }
+}

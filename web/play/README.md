@@ -120,3 +120,13 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - 城市：无名支路前后路名兜底、转向提示、触屏「回路线」、遮罩 inert/aria-hidden、toast 移出 HUD、自由兜风隐藏走表、结算副文去数字重复。
 - 音频/PWA：evR02Stop（ev_r02_stop.ogg）、build-precache 自动裁剪缺失项、manifest 名「深圳电鸡模拟器 · 下班回家」。
 - 回归：play-smoke GPU 68/68、lite 68/68；city-smoke GPU 45/45、lite 42/42；iteration-review 43/43；综合报告 `验收/M0/迭代闭环/评审报告-迭代2.md`。
+
+## 视觉迭代 R1–R7：对齐 GTA6 参考截图（2026-12-18）
+
+- **目标与边界**：以 4 张 GTA6 截图为构图/光影/色彩/氛围参考，对 `city.html` 做 7 轮迭代（结构→光影→材质→细节→动效→细节收尾→结构与氛围补口）；GTA6 仅作风格目标，**不宣称达到 GTA6/3A 级**。
+- **检查点**：`5d9c5db`(R1) → `90d866f`(R2) → `84420dc`(R3) → `0fcdfc2`(R4) → `654e5be`(R5) → `2472275`(R6) → `fa14603`(R7)。
+- **R5–R7 改动**：雨线/斜雨幕/涟漪、streakTex 纯像素 alpha 重写、底商明暗相间、leaf 自发光、车流头盔/双臂/头灯、路灯光晕压暗；行人高度、倒影去涂抹、主角补光去饱和、底商字体混用、白天曝光；R7 行人改程序化成人比例 InstancedMesh（约 1.68 m、头身比约 1:7、5 实例网格约 6 draw calls，保留原 GLB 统计与 `holder` 接口；draw calls 约 726→658、tris 1.785M→1.56M），倒影沿行车方向拖尾并按 03/05/07 真实店招补竖向倒影，周期倒影只贴右侧路缘。
+- **最终评审**：独立评审无 P0/P1，余 5 条 P2（倒影条纹/亮核、行人站位偏僵缺接地影、边缘切字、06 塔顶黄块/05 海报彩格/云吞面重复、04 右树偏黑/青竖招字糊/06 白天略平）记 M1，可收尾。
+- **验证**：`visual-loop-capture` 7/7、errors=0、交互回归全 true、baselineDusk 23.7 fps、heap 50–61 MB 无持续增长；`city-smoke` GPU 54/55（仅 perf 电影画质 20.2<24 既有 flake）；`iteration-review` 57/58（仅 classic T-01 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。
+- **证据与经验**：`验收/M0/迭代闭环/视觉迭代-20261218/视觉迭代报告-R1-R7.md`（`shots/` 7 张、`refs/` 4 张、`reviews/` R2–R7）；`经验沉淀/2026-12-18-视觉迭代R1-R7.md`；固定机位脚本 `web/checks/visual-loop-capture.cjs`。
+- **未验证**：真实手机 GPU 帧率/发热、多指触控、读屏；本机 FPS 漂移大，只作同机前后对照。

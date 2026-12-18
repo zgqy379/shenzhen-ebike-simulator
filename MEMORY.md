@@ -344,3 +344,13 @@
 - 构建/门禁：终版 `build.log` `result=Succeeded sizeMB=254.12 time=00:02:07.12 errors=100 warnings=1068`，`error CS` 0 行（新增 CharactersLibrary 后首遍曾瞬态 CS0234，Bee 同进程追加编译恢复）；包体较 P5 +79.28 MB；门禁 `tools/win_iteration_review.py` 现 47/47（当前 2 份 P6 日志；`PED_PARTS=28/PED_MATERIALS=16/FX_DC_DELTA_MAX=70`；`PEDS_RE` 含 skeletal/walkAnims；`check_p6_probe` 3 项；正式记录 `review-2026-12-18T16-28-13-367Z.json`）。旧 P3–P5 包内日志已移到 `.build-logs/win-iter/archive-pre-p6/`，问题清单路径同步；门禁只检当前包日志。
 - 边界/遗留：Gobkit 行人 Q 版 3 头身与写实骑手/街景风格割裂（W-ART-10，P2，open）；Push 右手 IK 余量小（0.054 vs 0.06）；探针/包内日志证明规则与数值，最终成品观感需用户看；P5 听感签收仍待用户（W-AUDIO-01）；团结许可 2026-12-21 前不催续期。下一包 P7 三档画质/包体瘦身。
 - 坑：详见 `经验沉淀/2026-12-18-P6角色与动画.md`（byteStride 丢失致蒙皮爆炸、update tick 读旧 RT、伞挂 holder 连带隐藏、JSON 裸布尔 True、Tuanjie 重复启动慢导致内部超时、失败中间 review 记录要清理）。
+
+## 2026-12-18 Web 城市模式视觉迭代 R1–R7（实测）
+
+- 目标与流程：以 4 张 GTA6 截图为参考迭代 `web/play/city.html`；固定 7 机位脚本 `node web/checks/visual-loop-capture.cjs <tag>`（输出 `.box-agent-scratch/visual-loop/shots-<tag>/`，7 图 + `result.json`，记录每机位 fps/calls/tris/heap、baselineDusk 与交互回归）；独立评审子 Agent `o_000bXQK9jXT` 只看截图+参考图（绝对路径），评审原文读其 `system/trajectory.jsonl` 末条 assistant；归档 `验收/M0/迭代闭环/视觉迭代-20261218/`（`视觉迭代报告-R1-R7.md`、`shots/` R7 7 图、`refs/` 4 图、`reviews/` R2–R7）。
+- 提交：R1 `5d9c5db`（结构）→ R2 `90d866f`（光影）→ R3 `84420dc`（材质）→ R4 `0fcdfc2`（细节）→ R5 `654e5be`（动效/雨夜）→ R6 `2472275`（细节收尾）→ R7 `fa14603`（行人与倒影）；均在本地 main，未 push。
+- R7 关键代码：`characters.js` `createCityPedestrians` 保留原 9 GLB 加载 + `info()` 统计 + `holder`（pedsX/暂停冻结接口），视觉改 5 个 InstancedMesh（torso/head/hair/legs/arms，约 6 draw calls），成人比例约 1.68m、头身比约 1:7、摆臂摆腿 + bob；`city_map.js` `buildStreaking` 的 `addStreak(s0,side,latAbs,len,w,color,mul,gray)` 沿切线 `yaw=atan2(p.tx,p.tz)`，亮端 +s、中心前移；重点街段 03 s313 琥珀/302 紫/291 青、05·07 s655 琥珀/645 青/636 绿（lat 5.2，宽≥3.2，mul .74）；signSpots lat 5.8 mul .66；周期底商只 +side lat 6.4 mul .46。
+- 关键性能：R7 draw calls 约 658→550–696（R6 约 726），tris 1.785M→约 1.56M，baselineDusk 23.7 fps（本机 AMD 核显漂移大 12–39 fps，只作同机前后对照）。
+- R7 评审：无 P0/P1，仅 5 条 P2（倒影条纹/亮核、行人站位偏僵缺接地影、01/03/05 边缘切字、06 塔顶黄块与 05 海报彩格/云吞面同屏重复、04 右树偏黑/青竖招字糊/06 白天略平）→ 记 M1，可收尾。
+- R7 回归：capture 7/7 errors=0 交互全 true；`city-smoke` GPU 54/55（唯一失败 `perf: 电影画质 fps 20.2≥24`，R5 同款既有 flake，证据 `验收/M0/迭代闭环/visual-r7-smoke/`）；`iteration-review` 57/58（唯一失败 T-01 经典开始面板 403>374 旧项，0 控制台/网络错）；`play-smoke` GPU 68/69（classic 同款旧项，0 控制台错）；LF `CRLF files: none`。这 3 个失败均与 R7 两个改动文件无关，未隐藏、未改无关文件。
+- 坑：Gobkit 行人本身就是 Q 版，缩 GLB 无效；倒影画布 `destination-in/out` 会废 alpha，须纯像素算 alpha；路灯 `glowMesh` 259 个地面光晕会成底部巨型琥珀块；倒影必须沿切线且处于镜头可见侧；`city-smoke`/`iteration-review`/`play-smoke` 共同写结果 JSON，按 GPU 最后跑覆盖 lite。
