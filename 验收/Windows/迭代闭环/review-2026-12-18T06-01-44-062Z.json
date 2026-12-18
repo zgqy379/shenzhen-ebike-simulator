@@ -1,0 +1,233 @@
+{
+  "ranAt": "2026-12-18T06:01:44.062Z",
+  "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "探针 W1 时段光照：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W1-时段光照-20261217/win-tod-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 W2 湿路反射：pass=true 且 4 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W2-湿路反射-20261217/win-wetroad-probe.json",
+        "pass": true,
+        "subChecks": 4,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 W3 城区亮度与日景：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W3-城区亮度与日景-20261217/win-tod-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P1 气候系统：pass=true 且 11 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P1-气候系统-20261218/win-climate-probe.json",
+        "pass": true,
+        "subChecks": 11,
+        "failed": []
+      }
+    },
+    {
+      "name": "shader LightPool 已列入 GraphicsSettings 的 Always Included Shaders",
+      "ok": true,
+      "detail": {
+        "guid": "9c1e5a7b3d2f4c6e8a0b1d3f5e7c9a2b"
+      }
+    },
+    {
+      "name": "shader WetRoadOverlay 已列入 GraphicsSettings 的 Always Included Shaders",
+      "ok": true,
+      "detail": {
+        "guid": "4f6d8b2a1c3e5f7091b2d4e6f8a0c2e4"
+      }
+    },
+    {
+      "name": "构建日志：result=Succeeded 且 error CS 行数为 0",
+      "ok": true,
+      "detail": {
+        "log": ".build-logs\\win-iter\\build.log",
+        "result": "Succeeded",
+        "errorCS": 0
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：湿路叠加层就绪（[WetRoad] overlay ready）",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴"
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：湿路叠加层就绪（[WetRoad] overlay ready）",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    }
+  ],
+  "metrics": {
+    "probes": {
+      "W1 时段光照": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "W2 湿路反射": {
+        "pass": true,
+        "subChecks": 4,
+        "failed": []
+      },
+      "W3 城区亮度与日景": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "P1 气候系统": {
+        "pass": true,
+        "subChecks": 11,
+        "failed": []
+      }
+    },
+    "climate": {
+      "clear": {
+        "label": "夏 · 白天 · 晴",
+        "meanLum": 67.59,
+        "saturation": 0.3229,
+        "postExposure": 0.03,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.007
+      },
+      "cloudy": {
+        "label": "夏 · 白天 · 阴",
+        "meanLum": 51.32,
+        "saturation": 0.4143,
+        "postExposure": -0.08,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.0112
+      },
+      "light-rain": {
+        "label": "夏 · 白天 · 小雨",
+        "meanLum": 46.75,
+        "saturation": 0.4332,
+        "postExposure": -0.12,
+        "rainParticles": 575,
+        "rainActive": true,
+        "fogDensity": 0.0154
+      },
+      "storm": {
+        "label": "夏 · 白天 · 暴雨",
+        "meanLum": 37.92,
+        "saturation": 0.4623,
+        "postExposure": -0.29,
+        "rainParticles": 1984,
+        "rainActive": true,
+        "fogDensity": 0.021
+      },
+      "thunder": {
+        "label": "夏 · 白天 · 雷暴",
+        "meanLum": 38.07,
+        "saturation": 0.4673,
+        "postExposure": -0.31,
+        "rainParticles": 2414,
+        "rainActive": true,
+        "fogDensity": 0.0252
+      },
+      "typhoon": {
+        "label": "夏 · 白天 · 台风前",
+        "meanLum": 44.23,
+        "saturation": 0.4242,
+        "postExposure": -0.19,
+        "rainParticles": 1480,
+        "rainActive": true,
+        "fogDensity": 0.0154
+      },
+      "humid": {
+        "label": "夏 · 白天 · 回南天",
+        "meanLum": 54.24,
+        "saturation": 0.3366,
+        "postExposure": -0.19,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.021
+      }
+    },
+    "alwaysIncludedShaders": [
+      {
+        "shader": "LightPool",
+        "guid": "9c1e5a7b3d2f4c6e8a0b1d3f5e7c9a2b",
+        "alwaysIncluded": true
+      },
+      {
+        "shader": "WetRoadOverlay",
+        "guid": "4f6d8b2a1c3e5f7091b2d4e6f8a0c2e4",
+        "alwaysIncluded": true
+      }
+    ],
+    "build": {
+      "log": "build.log",
+      "result": "Succeeded",
+      "errorCS": 0
+    },
+    "runs": {
+      "run-clear-wet.log": {
+        "log": "run-clear-wet.log",
+        "pools": 18,
+        "wetRoadReady": true,
+        "climate": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴"
+      },
+      "run-storm-wet.log": {
+        "log": "run-storm-wet.log",
+        "pools": 18,
+        "wetRoadReady": true,
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    }
+  }
+}

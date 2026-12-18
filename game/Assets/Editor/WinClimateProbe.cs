@@ -86,6 +86,11 @@ public static class WinClimateProbe
     private static readonly float[] _foliageG = new float[AnchorCount];
     private static readonly int[] _foliageMats = new int[AnchorCount];
     private static readonly bool[] _applied = new bool[AnchorCount];
+    private static readonly float[] _postExposure = new float[AnchorCount];
+    private static readonly float[] _rainRate = new float[AnchorCount];
+    private static readonly int[] _rainParticles = new int[AnchorCount];
+    private static readonly bool[] _rainActive = new bool[AnchorCount];
+    private static readonly bool[] _weatherVolActive = new bool[AnchorCount];
 
     private sealed class ImgMetrics
     {
@@ -217,7 +222,10 @@ public static class WinClimateProbe
                       + (_metrics[_anchor] != null ? _metrics[_anchor].meanLum.ToString("F1", CultureInfo.InvariantCulture) : "null")
                       + "; sun=" + _sunIntensity[_anchor].ToString("F2", CultureInfo.InvariantCulture)
                       + "; fog=" + _fogDensity[_anchor].ToString("F4", CultureInfo.InvariantCulture)
-                      + "; wetness=" + _wetness[_anchor].ToString("F2", CultureInfo.InvariantCulture));
+                      + "; wetness=" + _wetness[_anchor].ToString("F2", CultureInfo.InvariantCulture)
+                      + "; pe=" + _postExposure[_anchor].ToString("F2", CultureInfo.InvariantCulture)
+                      + "; rain=" + _rainRate[_anchor].ToString("F2", CultureInfo.InvariantCulture)
+                      + "/" + _rainParticles[_anchor]);
 
             _anchor++;
             _frame = 0;
@@ -260,8 +268,48 @@ public static class WinClimateProbe
         _foliageR[i] = _climate.FoliageColor.r;
         _foliageG[i] = _climate.FoliageColor.g;
         _foliageMats[i] = _climate.FoliageMaterials;
+        _postExposure[i] = _climate.EffectivePostExposure;
+        _rainRate[i] = _climate.RainRate;
+        _rainParticles[i] = _climate.RainParticleCount;
+        _rainActive[i] = _climate.RainActive;
+        _weatherVolActive[i] = _climate.WeatherVolumeActive;
         RiderController rider = UnityEngine.Object.FindObjectOfType<RiderController>();
         _riderWet[i] = rider != null ? rider.wetnessFactor : -1f;
+        if (i == 3) LogRainDiagnostics();
+    }
+
+    private static void LogRainDiagnostics()
+    {
+        ParticleSystem ps = UnityEngine.Object.FindObjectOfType<ParticleSystem>();
+        if (ps == null) { Debug.Log(Marker + " rainDiag: no ParticleSystem"); return; }
+        ParticleSystemRenderer r = ps.GetComponent<ParticleSystemRenderer>();
+        Camera cam = Camera.main;
+        var main = ps.main;
+        var shape = ps.shape;
+        string s = "rainDiag: isPlaying=" + ps.isPlaying + "; count=" + ps.particleCount
+                   + "; isVisible=" + (r != null ? r.isVisible.ToString() : "null")
+                   + "; enabled=" + (r != null ? r.enabled.ToString() : "null")
+                   + "; boundsCenter=" + (r != null ? r.bounds.center.ToString("F2") : "-")
+                   + "; boundsSize=" + (r != null ? r.bounds.size.ToString("F2") : "-")
+                   + "; mat=" + (r != null && r.sharedMaterial != null && r.sharedMaterial.shader != null ? r.sharedMaterial.shader.name + "/q" + r.sharedMaterial.renderQueue : "null")
+                   + "; renderMode=" + (r != null ? r.renderMode.ToString() + "/len" + r.lengthScale + "/vel" + r.velocityScale : "-")
+                   + "; cam=" + (cam != null ? cam.transform.position.ToString("F2") : "null")
+                   + "; psPos=" + ps.transform.position.ToString("F2")
+                   + "; psScale=" + ps.transform.lossyScale.ToString("F2")
+                   + "; psRot=" + ps.transform.eulerAngles.ToString("F1")
+                   + "; speed=" + main.startSpeed.constant.ToString("F2")
+                   + "; life=" + main.startLifetime.constant.ToString("F2")
+                   + "; size=" + main.startSize.constant.ToString("F3")
+                   + "; shapeScale=" + shape.scale.ToString("F2")
+                   + "; shapeRot=" + shape.rotation.ToString("F1")
+                   + "; shapePos=" + shape.position.ToString("F2")
+                   + "; shapeType=" + shape.shapeType;
+        ParticleSystem.Particle[] buf = new ParticleSystem.Particle[4];
+        int n = ps.GetParticles(buf);
+        for (int k = 0; k < Mathf.Min(n, 4); k++)
+            s += " | p" + k + " pos=" + buf[k].position.ToString("F2") + " vel=" + buf[k].velocity.ToString("F2")
+                 + " size=" + buf[k].GetCurrentSize(ps).ToString("F3") + " col=" + buf[k].startColor.ToString();
+        Debug.Log(Marker + " " + s);
     }
 
     // ---------------- 截图与指标（与 WinTimeOfDayProbe 同口径） ----------------
@@ -377,8 +425,22 @@ public static class WinClimateProbe
                             && _foliageR[7] > _foliageR[0] + 0.004f && _foliageG[0] > _foliageG[7] + 0.004f;
         bool distinctOk = existOk && Math.Abs(_metrics[0].meanLum - _metrics[2].meanLum) > 0.5
                           && Math.Abs(_metrics[0].meanLum - _metrics[3].meanLum) > 0.5;
+        // v1.1 天气观感：有雨锚点（小雨/暴雨/雷暴/台风前）雨幕粒子在发射且有粒子；晴/阴/回南天无雨（切到无雨立即清空残留）
+        bool rainOk = existOk
+                      && _rainActive[2] && _rainParticles[2] > 0
+                      && _rainActive[3] && _rainParticles[3] > 0
+                      && _rainActive[4] && _rainParticles[4] > 0
+                      && _rainActive[5] && _rainParticles[5] > 0
+                      && !_rainActive[0] && _rainParticles[0] == 0
+                      && !_rainActive[1]
+                      && !_rainActive[6] && _rainParticles[6] == 0;
+        // v1.1 天气调色：天气 Volume 已生效；暴雨曝光比晴低 0.2EV 以上、阴也比晴低
+        bool gradingOk = existOk && _weatherVolActive[0] && _weatherVolActive[3]
+                         && _postExposure[3] < _postExposure[0] - 0.2f
+                         && _postExposure[1] < _postExposure[0] - 0.05f;
 
-        bool pass = existOk && appliedOk && stateOk && fogDeepeningOk && sunDimOk && lumDimOk && lightningOk && seasonTintOk && distinctOk;
+        bool pass = existOk && appliedOk && stateOk && fogDeepeningOk && sunDimOk && lumDimOk && lightningOk && seasonTintOk && distinctOk
+                    && rainOk && gradingOk;
 
         JsonValue root = JsonValue.NewObject();
         root.Set("generatedBy", JsonValue.String("WinClimateProbe（编辑器 Play 渲染到 RT，固定机位九锚点：夏×白天×七天气 + 秋/冬×白天×晴）"));
@@ -412,6 +474,11 @@ public static class WinClimateProbe
             a.Set("foliageR", JsonValue.Number(Math.Round(_foliageR[i], 4)));
             a.Set("foliageG", JsonValue.Number(Math.Round(_foliageG[i], 4)));
             a.Set("foliageMaterials", JsonValue.Number(_foliageMats[i]));
+            a.Set("weatherVolumeActive", JsonValue.Bool(_weatherVolActive[i]));
+            a.Set("effectivePostExposure", JsonValue.Number(Math.Round(_postExposure[i], 3)));
+            a.Set("rainRate", JsonValue.Number(Math.Round(_rainRate[i], 3)));
+            a.Set("rainParticles", JsonValue.Number(_rainParticles[i]));
+            a.Set("rainActive", JsonValue.Bool(_rainActive[i]));
             a.Set("metrics", MetricsToJson(_metrics[i]));
             anchors.Add(a);
         }
@@ -427,6 +494,8 @@ public static class WinClimateProbe
         checks.Set("lightningFiredStormThunder", JsonValue.Bool(lightningOk));
         checks.Set("seasonFoliageTint", JsonValue.Bool(seasonTintOk));
         checks.Set("anchorsDistinct", JsonValue.Bool(distinctOk));
+        checks.Set("rainParticlesActive", JsonValue.Bool(rainOk));
+        checks.Set("weatherGradingActive", JsonValue.Bool(gradingOk));
         root.Set("checks", checks);
         root.Set("pass", JsonValue.Bool(pass));
 
