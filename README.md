@@ -4,12 +4,20 @@
 
 ## 当前阶段
 
-M0 工程链路已打通、M1 逻辑框架在途（截至 2026-12-15，细节以 `任务看板.md` 为准）。团结引擎 1.11.3 个人版为短效滚动授权（每 3 天至少登录一次 Tuanjie Hub 保持激活，免费可续；2026-12-15 实测有效至 12-18）；`game/` 为 URP 工程，Windows、Android（含 arm64+x86_64 多架构）与 OpenHarmony 安装包均已在本机构建产出，Android 模拟器可安装运行（**模拟器数据不作真机性能基线**；当前无安卓/鸿蒙/iOS 真机，鸿蒙包未完成正式签名与真机验证）。M1 数据底座、配置、事件、Agent 与装配接线以纯 C# 程序集落地，离线自检 713 项通过（SelfCheck 245、事件 386、Agent 82），但引擎内集成运行与真机验收尚未完成。需求文档 v0.4、UI 原型、概念图、音频与 CC0 材质资产已产出。
+截至 2026-12-19（细节以 `任务看板.md` 最后几节为准）：
+
+- **引擎与授权**：`game/` 为团结引擎 1.11.3 的 URP 工程；ULF 个人版是短效滚动授权，需保持 Tuanjie Hub 登录，批处理日志实测有效至 **2026-12-21 13:48**（不要按旧文档的 12-18 判断）。Windows、Android（含 arm64+x86_64 多架构）与 OpenHarmony 安装包均已在本机构建产出，iOS 只出未签名 Xcode 工程；Android 模拟器数据**不作真机性能基线**。
+- **真机现状**：已在 **OPPO Pad 3 Pro 高档平板**做 M1 性能与 30 min soak 实测（证据 `验收/M1/真机-OPPO-Pad3Pro-20261215/`）；**仍缺中端 Android 基准机**，鸿蒙正式签名与 iOS 真机未验证；移动端性能硬门槛仍未解除。
+- **Windows 线**：迭代闭环已完成 P1–P6 六轮——P1 气候系统 v1.1（四季×五时段×七天气）、P2 五段章节与真实位移里程、P3 事件库 58 条 + 7 结局、P4 气候特效与街景生命、P5 五层音频（48 项 Vorbis 资源 + AudioDirector）、P6 角色与动画（Antony 68 关节骑手 IK 三姿态 + 9 行人骨骼撑伞投影 + 车壳曲面）。最新门禁 `tools/win_iteration_review.py` **47/47**、P6 角色探针 **15/15**、P5 音频探针 **21/21**。证据见 `验收/Windows/迭代闭环/` 与 `验收/Windows/P1-气候系统-20261218/` 至 `P6-角色与动画-20261218/`。**P5 听感签收待用户试听**。
+- **Web 线**：`web/play/` 已迭代 4 轮，含 800 m 经典线与独立真实地图开放街区 `city.html`（车公庙→白石洲 **7.8 km**，OSRM/OSM 走廊，高模 IK 骑手与行人骨骼动画，SSR+GTAO+Bloom 三档画质，PWA v9 两层预缓存）。最终回归：`play-smoke` **69/69**、`city-smoke` **55/55**、`iteration-review` **58/58**，5 位专家迭代 4 复测归档于 `验收/M0/专家团试玩-20261218/`；GitHub Actions `Web Play Smoke` run `50318567234` **success**。本轮 Web 性能自检证据在 `验收/M0/Web自检改进-20261217/`。
+- **数据与台账**：M1 数据底座、配置、事件、Agent 与装配接线以纯 C# 程序集落地；2026-12-19 复跑离线门禁全绿：SelfCheck **266/0**、事件 386/0、Agent 82/0；资产台账 `game/Assets/Config/AssetLedger.json` 登记 **310** 项，`tools/verify_asset_ledger.py` **PASS（310 条 SHA-256 全一致）**；`CI/verify_project.py --root .` 为 **OK 28 / WARN 0 / FAIL 0**；`verify_m1_config` / `verify_audio_routing` / `verify_meta_guids` / `verify_no_secrets` 全部通过（`Rules/endings.json`、`Rules/events_library.json` 已补 `id`/`sources`）；`verify_m1_consistency` 保留 19 类已知口径冲突挂账。
+- **边界**：不宣称达到 3A / GTA6 级；中端 Android 与移动 GPU 帧率、真机触屏端到端、长时 soak、音频听感签收、CI 真机通道均未验证。需求文档 v0.4、UI 原型、概念图、音频与 CC0 材质资产已产出。
 
 ## 平台与引擎
 
 - 平台：Android / 鸿蒙 HarmonyOS / iOS / Windows / Web；平台优先级以需求文档 11.13 为准（Windows → Web → 移动端）；Linux 非必需
 - 主引擎：团结引擎（Tuanjie）
+- 依赖口径：`game/Packages/manifest.json` 声明 URP `14.0.6`，团结 1.11.3 内置实际解析为 `Library/PackageCache/com.unity.render-pipelines.universal@14.2.0-t1`（builtin 覆盖）；文档与探针以实际 14.2.0-t1 为准。
 - 约束：零预算；全球发行；规则数据驱动；主角深度自定义
 
 ## 开发方式
