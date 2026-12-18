@@ -86,19 +86,19 @@ export function computeEnding(s) {
   // 需求 4.4 失败与结局优先级
   if (s.crashes >= 3) return {
     id: 'no-ride', title: '今天不宜骑车',
-    sub: `${formatClock(s.clockSec)} 到家，车筐歪着，裤子破了两个洞。今天先这样吧。`
+    sub: `${formatClock(s.clockSec)} 到家，车筐歪着，裤子破了两个洞。今天先这样吧。车停好，明天再骑慢一点。`
   };
   if (s.battery <= 0 || s.wallet < 0) return {
     id: 'push-home', title: '推车回家',
-    sub: `电量和钱包都见底了。你推着车走完最后一段，楼道灯一闪一闪。`
+    sub: `电量和钱包都见底了。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。`
   };
   if (s.fines >= 2) return {
     id: 'fines', title: '罚款单',
-    sub: `一路被罚了 ${s.fines} 次。把车停好，你盯着手机里的扣款短信看了很久。`
+    sub: `一路被罚了 ${s.fines} 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。`
   };
   if (s.status < 30) return {
     id: 'rough', title: '狼狈的一天',
-    sub: `湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。`
+    sub: `湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。热水器要等一会儿，先坐吧。`
   };
   if (s.status >= 60 && s.fines === 0 && s.clockSec <= 19.5 * 3600 && Array.isArray(s.chronicle) && s.chronicle.includes('夜宵局')) return {
     id: 'midnight-snack', title: '夜宵局',
@@ -106,11 +106,11 @@ export function computeEnding(s) {
   };
   if (s.status >= 70 && s.fines === 0 && s.clockSec <= 19.5 * 3600) return {
     id: 'decent', title: '体面的一天',
-    sub: `${formatClock(s.clockSec)} 到家。没被罚，心态还在。把车推进楼道，充电器插上。`
+    sub: `${formatClock(s.clockSec)} 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。`
   };
   return {
     id: 'ordinary', title: '平凡的一天',
-    sub: `${formatClock(s.clockSec)} 到家。普通的下班路，普通的深圳夜晚。`
+    sub: `${formatClock(s.clockSec)} 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。`
   };
 }
 
@@ -128,17 +128,17 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
     fines: 0, crashes: 0, stun: 0, invuln: 0,
     offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
-    eventsResolved: 0, chronicle: [], lastEventId: null,
+    eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length,
     eco: false, finishedAt: null, shopsVisited: [], shopPrompt: null, purchased: 0
   };
-  let eventTimer = 7.5;
+  let eventTimer = 5.0;
   let eventCursor = 0;
   let autoEvents = true;
   let activeEvent = null; // { id, doc, choices, outcomes, timer, total, elapsed, slow, auto, bannerOnly }
   let banner = null;      // { id, title, desc, timer }
   let climateRule = null; // 组合气候规则（季节×时段×天气），存在时 st.weather='climate'，优先于 WEATHER_RULES
   let climateCtx = null;  // { season, time, condition } 用于事件自动轮换上下文过滤
-  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [] };
+  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [] };
   const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
   const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
 
@@ -164,10 +164,10 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
       wallet: cfg.walletStartYuan, clockSec: typeof opts.clockSec === 'number' ? opts.clockSec : startClock, rideSec: 0,
       fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
-      eventsResolved: 0, chronicle: [], lastEventId: null, eco: false, finishedAt: null,
+      eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length, eco: false, finishedAt: null,
       shopsVisited: [], shopPrompt: null, purchased: 0
     });
-    eventTimer = 7.5; eventCursor = 0; activeEvent = null; banner = null;
+    eventTimer = 5.0; eventCursor = 0; activeEvent = null; banner = null; shopChoice = null;
   }
 
   function start() {
@@ -198,7 +198,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
   function scheduleNext() {
     // 需求 7.8 各段事件间隔：S1 20–30 s，S2 12–18 s，S3 8–12 s，S4 12–18 s，S5 10–15 s
-    const ranges = { S1: [20, 30], S2: [12, 18], S3: [8, 12], S4: [12, 18], S5: [10, 15] };
+    const ranges = { S1: [10, 15], S2: [8, 12], S3: [6, 9], S4: [8, 12], S5: [8, 12] };
     const r = ranges[sectionAt(st.z).id] || [8, 12];
     eventTimer = r[0] + rnd() * (r[1] - r[0]);
   }
@@ -233,6 +233,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     const choices = (got.choices && got.choices.length) ? got.choices : (doc.choices || []);
     const list = EXTRA_OUTCOMES[id] || got.list || [];
     st.lastEventId = id;
+    if (Array.isArray(st.eventsSeen) && !st.eventsSeen.includes(id)) st.eventsSeen.push(id);
     if (!choices || choices.length === 0) {
       // 无选择事件：自动生效 + 仅展示横幅
       const outcome = autoOutcome(id);
@@ -302,6 +303,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   }
 
   function tickEvent(dt) {
+    if (shopChoice) return; // 店铺选择层打开时暂停事件计时，避免对话中被事件扣分
     if (banner) {
       banner.timer -= dt;
       if (banner.timer <= 0) banner = null;
@@ -339,10 +341,34 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     return null;
   }
 
+  // 店铺选择层（迭代 2 / P&S-07）：按 E 打开面板，2–3 个选项（买 / 不买），确认后才结算
+  let shopChoice = null;
   function interact() {
     const s = st.shopPrompt || findNearbyShop();
     if (!s) return null;
     if (st.shopsVisited.includes(s.id)) return null;
+    shopChoice = {
+      shop: s,
+      options: [
+        { id: 'buy', label: `来一份${s.item}`, desc: `心态 +${s.status} · 花 ¥${s.cost} · 耽误 ${s.clock} 分钟`, cost: s.cost },
+        { id: 'leave', label: '只是看看', desc: '不花钱，也不耽误时间', cost: 0 }
+      ]
+    };
+    emit('shopOpen', shopChoice);
+    return { id: s.id, ok: true, ask: true, shop: s, options: shopChoice.options };
+  }
+  function chooseShop(idx = 0) {
+    if (!shopChoice) return null;
+    const { shop: s, options } = shopChoice;
+    const opt = options[idx] || options[0];
+    shopChoice = null;
+    emit('shopClose');
+    if (activeEvent) activeEvent.timer = Math.max(activeEvent.timer, 3.0);
+    eventTimer = Math.max(eventTimer, 2.5);
+    if (opt.id !== 'buy') {
+      emit('toast', { text: `在「${s.name}」看了看，没买。`, kind: 'info' });
+      return { id: s.id, ok: true, bought: false };
+    }
     if (st.wallet < s.cost) {
       emit('toast', { text: `钱包只剩 ${st.wallet} 元，买不起${s.item}。`, kind: 'warn' });
       return { id: s.id, ok: false, reason: 'no-money' };
@@ -354,10 +380,10 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.purchased += 1;
     st.shopPrompt = null;
     const text = `在「${s.name}」买了一份${s.item}（¥${s.cost}）。心态 +${s.status}，耽误 ${s.clock} 分钟。`;
-    emit('toast', { text, kind: 'good' });
-    return { id: s.id, ok: true, item: s.item, cost: s.cost, status: s.status, clock: s.clock, text };
+    emit('toast', { text, kind: 'good', main: `在「${s.name}」买了${s.item}`, sub: `¥${s.cost} · 心态 +${s.status} · ${s.clock} 分钟` });
+    return { id: s.id, ok: true, bought: true, item: s.item, cost: s.cost, status: s.status, clock: s.clock, text };
   }
-
+  function cancelShop() { if (!shopChoice) return { ok: true }; shopChoice = null; emit('shopClose'); if (activeEvent) activeEvent.timer = Math.max(activeEvent.timer, 3.0); eventTimer = Math.max(eventTimer, 2.5); return { ok: true, cancelled: true }; }
   function crash(reason = 'collision') {
     if (st.phase !== 'riding' || st.invuln > 0) return false;
     st.speed = 0; st.stun = 1.0; st.invuln = 1.6;
@@ -374,7 +400,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.phase = 'finished';
     st.speed = 0;
     st.finishedAt = computeEnding(st);
-    activeEvent = null; banner = null;
+    activeEvent = null; banner = null; shopChoice = null;
     emit('finish', st.finishedAt);
   }
 
@@ -492,10 +518,11 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
   return {
     state: st, route: ROUTE,
-    reset, start, step, choose, triggerEvent, crash, finish, interact, findNearbyShop, timeNorm,
+    reset, start, step, choose, triggerEvent, crash, finish, interact, chooseShop, cancelShop, findNearbyShop, timeNorm,
     get activeEvent() { return activeEvent; },
     get banner() { return banner; },
     get eventTimer() { return eventTimer; },
+    get shopChoice() { return shopChoice; },
     currentWeatherRule, maxSpeedMs, on,
     setAutoEvents(v) { autoEvents = !!v; },
     setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; climateRule = null; climateCtx = null; emit('weather', w, currentWeatherRule()); } },

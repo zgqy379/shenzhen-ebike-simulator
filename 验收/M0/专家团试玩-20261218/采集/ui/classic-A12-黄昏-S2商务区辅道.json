@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T04:41:42.361Z",
+ "at": "2026-12-18T06:07:39.550Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "",
+ "bodyClasses": "keys-faded",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -49,7 +49,7 @@
     "w": 0,
     "h": 0
    },
-   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
+   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    进度 70 / 800 m · 电量 40% · 心态 76 · 用时 940:21 · 已化解 1 个事件\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
   },
   "result-screen": {
    "shown": false,
@@ -130,16 +130,16 @@
    "opacity": "0",
    "pointerEvents": "none",
    "rect": {
-    "x": 524,
+    "x": 566,
     "y": 70,
-    "w": 392,
+    "w": 309,
     "h": 31
    }
   }
  },
  "overlapPairs": [],
  "subOverlaps": [],
- "textCount": 26,
+ "textCount": 23,
  "textEls": [
   {
    "sel": "div.chapter",
@@ -244,23 +244,6 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "span#weather-name",
-   "text": "夏 · 黄昏 · 晴",
-   "rect": {
-    "x": 1084,
-    "y": 29,
-    "w": 68,
-    "h": 15
-   },
-   "fs": 12,
-   "fw": "400",
-   "color": "rgb(185, 176, 160)",
-   "contrast": 9.33,
-   "letterSpacing": "normal",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
    "sel": "div#clock.time",
    "text": "17:20",
    "rect": {
@@ -347,7 +330,7 @@
   },
   {
    "sel": "span#speed",
-   "text": "4",
+   "text": "3",
    "rect": {
     "x": 29,
     "y": 638,
@@ -499,25 +482,8 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "span#event-name",
-   "text": "T03",
-   "rect": {
-    "x": 486,
-    "y": 617,
-    "w": 20,
-    "h": 13
-   },
-   "fs": 11,
-   "fw": "400",
-   "color": "rgba(242, 236, 224, 0.62)",
-   "contrast": 6.7,
-   "letterSpacing": "0.55px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
    "sel": "span#event-timer.timer",
-   "text": "4.9s",
+   "text": "4.8s",
    "rect": {
     "x": 981,
     "y": 617,
@@ -565,26 +531,22 @@
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
-  },
-  {
-   "sel": "div.hint-bar",
-   "text": "W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · Tab 拍照 · M 静音 · Esc 暂停",
-   "rect": {
-    "x": 886,
-    "y": 775,
-    "w": 536,
-    "h": 19
-   },
-   "fs": 10.5,
-   "fw": "400",
-   "color": "rgba(242, 236, 224, 0.72)",
-   "contrast": 8.87,
-   "letterSpacing": "0.21px",
-   "overflowX": false,
-   "whiteSpace": "normal"
   }
  ],
  "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器骑行场景（方向键/WASD 操控，Tab 在控件间移动）",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "fs": 16,
+   "contrast": 17.03,
+   "disabled": false
+  },
   {
    "sel": "button#btn-cam.icon-btn",
    "text": "视角",

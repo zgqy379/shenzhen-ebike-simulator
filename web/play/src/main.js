@@ -61,7 +61,10 @@ const state = {
   lite: params.get('lite') === '1', // CI 无 GPU 软件渲染用：跳过逐帧 GL 绘制与后处理，仅按需 renderNow() 出图
   photoMode: false,
   collisions: true,
-  photo: { az: 0.72, el: 0.28, dist: 5.2, count: 0, lastDataUrl: null }
+  photo: { az: 0.72, el: 0.28, dist: 5.2, count: 0, lastDataUrl: null },
+  reducedMotion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+  onboard: null,
+  keysTimer: 0
 };
 
 const hud = createHud({ events: {} });
@@ -76,11 +79,11 @@ function fail(msg) {
 }
 
 // ---------- 本地存档：最佳记录 + 跨局见闻录 + 存档码 ----------
-function defaultBest() { return { runs: 0, chronicle: [], bestEnding: null, bestTime: null, bestTimeSec: null }; }
+function defaultBest() { return { runs: 0, chronicle: [], bestEnding: null, bestTime: null, bestTimeSec: null, endings: [] }; }
 function loadBest() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-    if (raw && typeof raw === 'object') return { ...defaultBest(), ...raw, chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [] };
+    if (raw && typeof raw === 'object') return { ...defaultBest(), ...raw, chronicle: Array.isArray(raw.chronicle) ? raw.chronicle : [], endings: Array.isArray(raw.endings) ? raw.endings : [] };
     const legacy = JSON.parse(localStorage.getItem(LEGACY_STORE_KEY) || 'null');
     if (legacy && typeof legacy === 'object') return { ...defaultBest(), ...legacy, chronicle: [] };
   } catch (e) { /* 隐私模式/禁用存储时静默降级 */ }
@@ -95,6 +98,10 @@ function saveBest(ending, st) {
   if (ending.id === 'decent' || !best.bestEnding) best.bestEnding = ending.title;
   if (!best.bestTimeSec || st.clockSec < best.bestTimeSec) { best.bestTimeSec = st.clockSec; best.bestTime = formatClock(st.clockSec); }
   for (const c of st.chronicle || []) if (!best.chronicle.includes(c)) best.chronicle.push(c);
+  if (!Array.isArray(best.endings)) best.endings = [];
+  let lastNewEnding = null;
+  if (ending && ending.title && !best.endings.includes(ending.title)) { best.endings.push(ending.title); lastNewEnding = ending.title; }
+  best.lastNewEnding = lastNewEnding;
   writeBest(best);
   return best;
 }
@@ -173,6 +180,8 @@ async function main() {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   hud.setLoaderText('搭建五段街景（S1 园区 → S5 白石洲深巷）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
+  // 段间兜底地面（迭代 2 / P&S-11）：一条连续的暗色地坪盖住 S1–S5 交界与尽头可能的缝隙
+  { const slab = new THREE.Mesh(new THREE.PlaneGeometry(140, 1050), new THREE.MeshStandardMaterial({ color: 0x0a0a0b, roughness: 0.96, metalness: 0.0 })); slab.rotation.x = -Math.PI / 2; slab.position.set(0, -0.045, -370); slab.receiveShadow = true; slab.name = 'ground-slab'; scene.add(slab); }
   if (state.lite && world.setReflections) world.setReflections(false);
   // 五段路线场景件（S1 园区 / S2 辅道 / S3 三分离 / S4 步行街 / S5 城中村深巷）+ 图生3D 资产摆放
   let sections = null;
@@ -592,15 +601,17 @@ async function main() {
     if (!res) return;
     if (res.text) hud.toast(res.text, res.kind || 'info', 3200);
     audio.outcome(res, eventId);
-    if (res.visual === 'rain') hud.flash('rain');
-    else if (res.visual === 'splash') hud.flash('splash');
-    else if (res.visual === 'crash') { hud.flash('crash'); cam.shake = 1.0; }
-    else if (res.visual === 'golden') hud.flash('golden');
-    else if (res.visual === 'petals') { hud.flash('golden'); climateFx.burst('petals'); }
-    else if (res.visual === 'leaves') { hud.flash('golden'); climateFx.burst('leaves'); }
-    else if (res.visual === 'lights') hud.flash('golden');
+    if (!state.reducedMotion) {
+      if (res.visual === 'rain') hud.flash('rain');
+      else if (res.visual === 'splash') hud.flash('splash');
+      else if (res.visual === 'crash') { hud.flash('crash'); cam.shake = 1.0; }
+      else if (res.visual === 'golden') hud.flash('golden');
+      else if (res.visual === 'petals') { hud.flash('golden'); climateFx.burst('petals'); }
+      else if (res.visual === 'leaves') { hud.flash('golden'); climateFx.burst('leaves'); }
+      else if (res.visual === 'lights') hud.flash('golden');
+    }
     if (eventId === 'F06') climateFx.setRainbow(20);
-    if (eventId === 'W06' || (res.climate && res.climate.condition === 'thunder')) triggerLightning();
+    if (!state.reducedMotion && (eventId === 'W06' || (res.climate && res.climate.condition === 'thunder'))) triggerLightning();
   }
   sim.on('event', (ev) => {
     audio.eventCue(ev.id);
@@ -615,6 +626,8 @@ async function main() {
     audio.setActiveEvent(null);
     handleResultFeedback(ev.result, ev.id);
   });
+  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); });
+  sim.on('shopClose', () => { hud.hideShop(); });
   sim.on('toast', (t) => {
     hud.toast(t.text, t.kind || 'info', 3000);
     if (t.kind === 'good' && /^在「/.test(t.text || '')) audio.payment();
@@ -635,7 +648,7 @@ async function main() {
     if (partial.condition === 'thunder' || partial.condition === 'typhoon') hud.toast(`天气突变 · ${state.climateMeta.label}`, 'warn', 2600);
     if (state.phase === 'playing' && partial.condition !== 'thunder') hud.flash('golden');
   });
-  sim.on('crash', () => { audio.crash(); cam.shake = 1.1; hud.flash('crash'); });
+  sim.on('crash', () => { audio.crash(); if (!state.reducedMotion) { cam.shake = 1.1; hud.flash('crash'); } });
   sim.on('section', (sec) => {
     audio.setSection(sec.id);
     if (state.phase !== 'playing') return;
@@ -653,8 +666,9 @@ async function main() {
     audio.setPhase('result');
     audio.update(0, 0, { phase: 'result', section: sim.state.section, activeEventId: null });
     const show = () => {
-      if (state.phase === 'result') hud.showResult(ending, sim.state, best, { allChronicle: best.chronicle, saveCode: exportSaveCode() });
+      if (state.phase === 'result') hud.showResult(ending, sim.state, best, { allChronicle: best.chronicle, saveCode: exportSaveCode(), endings: best.endings || [], newEnding: best.lastNewEnding || null });
     };
+    try { show(); } catch (e) { setTimeout(show, 60); }
     setTimeout(show, 420);
     setTimeout(show, 1600);
   });
@@ -699,6 +713,8 @@ async function main() {
   hud.on('camera', () => { cycleCamera(); audio.uiClick(); });
   hud.on('choose', (i) => { if (sim.activeEvent) { audio.uiConfirm(); sim.choose(i); } });
   hud.on('interact', () => { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); });
+  hud.on('shopChoose', (i) => { const r = sim.chooseShop(Number(i) || 0); audio[r && r.bought ? 'uiConfirm' : 'uiClick'](); });
+  hud.on('shopCancel', () => { audio.uiBack(); sim.cancelShop(); });
   hud.on('copyCode', () => {
     audio.uiClick();
     const code = exportSaveCode();
@@ -739,8 +755,8 @@ async function main() {
     if (state.phase !== 'playing' && state.phase !== 'paused') return;
     const wantPause = force === undefined ? state.phase === 'playing' : !!force;
     audio.uiClick();
-    if (wantPause) { state.phase = 'paused'; state.paused = true; audio.setPaused(true); hud.showPause(true); }
-    else { state.phase = 'playing'; state.paused = false; audio.setPaused(false); hud.showPause(false); lastT = performance.now(); }
+    if (wantPause) { if (sim.shopChoice) sim.cancelShop(); state.phase = 'paused'; state.paused = true; audio.setPaused(true); hud.showPause(true, sim.state); document.body.classList.remove('keys-faded'); }
+    else { state.phase = 'playing'; state.paused = false; audio.setPaused(false); hud.showPause(false); lastT = performance.now(); armKeysFade(); }
   }
 
   function startRun(restart = false) {
@@ -784,6 +800,7 @@ async function main() {
     lastT = performance.now();
     try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
     queueOnboarding();
+    armKeysFade();
     window.__play && (window.__play.ready = true);
   }
 
@@ -809,9 +826,11 @@ async function main() {
     }
     if (input.consume('mute')) { const m = audio.toggleMute(); hud.setMuteUI(m); audio.uiClick(); }
     if (input.consume('horn')) { audio.horn(); cam.shake = Math.min(cam.shake + 0.12, 0.4); }
-    if (input.consume('interact')) { if (state.phase === 'playing') { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); } }
+    if (input.consume('interact')) { if (state.phase === 'playing') { if (sim.shopChoice) { audio.uiConfirm(); sim.chooseShop(0); } else { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); } } }
     const choice = input.consume('choice');
-    if (choice && sim.activeEvent) { audio.uiConfirm(); sim.choose(choice - 1); }
+    if (shopPauseKey()) { /* Esc 关闭店铺面板 */ }
+    else if (choice && sim.shopChoice) { audio.uiConfirm(); sim.chooseShop(choice - 1); }
+    else if (choice && sim.activeEvent) { audio.uiConfirm(); sim.choose(choice - 1); }
   }
 
   // ---------- 固定步长循环 ----------
@@ -824,23 +843,36 @@ async function main() {
     if (kmh > sec.limitKmh + 1.2) return { key: 'speed-' + sec.id, text: `超速 · ${sec.id} 限速 ${sec.limitKmh} km/h（当前 ${Math.round(kmh)}）`, kind: 'warn' };
     return { key: '', text: '', kind: 'warn' };
   }
-  // 新手引导：首次游玩依次给出三条轻量提示（不阻塞操作；只弹一次）
+  // 新手引导（迭代 2 / PS-R-04）：按场景触发（起跑后 / 进入 S2 限速段 / 首次靠近店铺），被事件打断会保留待弹；支持「暂停→新手提示」重看
   function queueOnboarding() {
-    for (const t of onboardTimers) clearTimeout(t);
-    onboardTimers = [];
     let seen = false;
-    try { seen = !!localStorage.getItem('szdq_onboard_v1'); localStorage.setItem('szdq_onboard_v1', '1'); } catch (e) { /* 隐私模式：每局提示一次 */ }
-    if (seen) return;
-    const hints = [
-      [1500, '靠右走非机动车道 · 别上机动车道、别逆行', 'info'],
-      [7600, '按左上角限速骑行：S1 / S5 限速 10，S2 / S3 限速 25', 'info'],
-      [14200, '路边店铺减速到 8 km/h 以下，按 E 买点东西回心态', 'info']
-    ];
-    for (const [ms, text, kind] of hints) {
-      onboardTimers.push(setTimeout(() => {
-        if (state.phase === 'playing' && !state.paused && !state.photoMode && !sim.activeEvent && !sim.banner) hud.toast(text, kind, 3000);
-      }, ms));
-    }
+    try { seen = !!localStorage.getItem('szdq_onboard_v2'); } catch (e) { /* 隐私模式：每局提示一次 */ }
+    state.onboard = seen ? { done: true, base: true, section: true, shop: true, speed: true } : { done: false, base: false, section: false, shop: false, speed: false };
+  }
+  function armKeysFade() {
+    if (state.keysTimer) clearTimeout(state.keysTimer);
+    document.body.classList.remove('keys-faded');
+    state.keysTimer = setTimeout(() => { if (state.phase === 'playing' && !state.paused && !state.photoMode) document.body.classList.add('keys-faded'); }, 12000);
+  }
+  function updateOnboarding() {
+    const ob = state.onboard;
+    if (!ob || ob.done) return;
+    const st = sim.state;
+    if (state.phase !== 'playing' || state.paused || state.photoMode) return;
+    if (sim.activeEvent || sim.banner) return; // 等事件结束再弹（不丢提示）
+    if (sim.shopChoice) return;
+    const fire = (key, text) => { ob[key] = true; hud.toast(text, 'info', 3200); };
+    if (!ob.base && st.rideSec > 1.5) { fire('base', '靠右走非机动车道 · 别上机动车道、别逆行'); return; }
+    if (!ob.section && st.z <= -60) { fire('section', '进入 S2 商务区辅道：限速 25 km/h，注意左侧来车'); return; }
+    if (!ob.shop && st.shopPrompt) { fire('shop', '路边店铺：减速到 8 km/h 以下，按 E 打开菜单，可以买也可以只看不买'); return; }
+    if (!ob.speed && st.rideSec > 8 && st.speed * 3.6 > 18) { fire('speed', '按左上角限速骑行：S1 / S5 限速 10，S2 / S3 限速 25'); return; }
+    if (ob.base && ob.section && ob.shop && ob.speed) { ob.done = true; try { localStorage.setItem('szdq_onboard_v2', '1'); } catch (e) {} }
+  }
+  function shopPauseKey() {
+    // 店铺面板打开时 Esc 先关面板；返回 true 表示已消费
+    if (!sim.shopChoice) return false;
+    if (input.consume('pause')) { audio.uiBack(); sim.cancelShop(); return true; }
+    return false;
   }
   let acc = 0, worldTime = 0, frameNo = 0;
   let fpsAcc = 0, fpsCount = 0, statAcc = 0;
@@ -884,6 +916,9 @@ async function main() {
     const firstPerson = state.cameraMode === 'first';
     if (u.shield) u.shield.visible = !firstPerson;
     if (u.rider) u.rider.visible = !firstPerson;
+    if (u.mirrors) u.mirrors.forEach(m => { m.visible = !firstPerson; });
+    if (u.screen) u.screen.visible = !firstPerson;
+    if (typeof dashPlane !== 'undefined') { dashPlane.visible = !firstPerson; dashHousing.visible = !firstPerson; }
   }
 
   function renderFrame(dt, doRender = true) {
@@ -912,8 +947,9 @@ async function main() {
       wind: (state.currentPreset && state.currentPreset.wind) || metaFx.wind || 0,
       lightning: !!metaFx.lightning, paused: state.phase === 'paused' || state.photoMode, active: state.phase !== 'paused'
     });
-    if (fxRes.lightning) triggerLightning();
-    if (state.lightningPulse > 0) {
+    if (fxRes.lightning && !state.reducedMotion) triggerLightning();
+    if (state.reducedMotion) lightningLight.intensity = 0;
+    else if (state.lightningPulse > 0) {
       if (!state.lightningHold) state.lightningPulse = Math.max(0, state.lightningPulse - vdt);
       lightningLight.intensity = state.lightningHold ? 85 * state.lightningHold : Math.pow(state.lightningPulse / 0.42, 2) * 85;
     } else lightningLight.intensity = 0;
@@ -924,7 +960,9 @@ async function main() {
     const st = sim.state;
     if (state.phase === 'playing' || state.phase === 'paused') {
       hud.update(st, sim.currentWeatherRule());
-      hud.setShopPrompt(state.phase === 'playing' && !state.photoMode ? st.shopPrompt : null);
+      let shopPos = null;
+      if (st.shopPrompt) { try { const sx = st.shopPrompt.side === 'L' ? -6.2 : 6.2; _v.set(sx, 1.7, st.shopPrompt.z).project(camera); if (_v.z < 1 && isFinite(_v.x) && isFinite(_v.y)) shopPos = { x: Math.max(90, Math.min(window.innerWidth - 90, (_v.x * 0.5 + 0.5) * window.innerWidth)), y: Math.max(80, Math.min(window.innerHeight - 90, (-_v.y * 0.5 + 0.5) * window.innerHeight)) }; } catch (e) {} }
+      hud.setShopPrompt(state.phase === 'playing' && !state.photoMode && !sim.shopChoice ? st.shopPrompt : null, shopPos);
       if (sim.activeEvent) hud.renderActiveEvent(sim.activeEvent);
       else if (sim.banner) hud.renderBannerEvent(sim.banner);
       else hud.hideEvent();
@@ -935,6 +973,7 @@ async function main() {
         lastWarnToast = performance.now(); lastWarnKey = warn.key; hud.toast(warn.text, warn.kind, 2000);
       }
       if (!warn.key) lastWarnKey = '';
+      updateOnboarding();
     }
     gradePass.uniforms.uTime.value = worldTime;
     if (!doRender) return;
@@ -1061,6 +1100,8 @@ async function main() {
     triggerEvent(id) { return sim.triggerEvent(id); },
     setAutoEvents(v) { sim.setAutoEvents(v); },
     choose(i) { return sim.activeEvent ? sim.choose(i) : null; },
+    getAppPhase() { return state.phase; },
+    setInvuln(sec) { sim.state.invuln = Math.max(0, Number(sec) || 0); },
     teleport(z, x) { sim.state.z = Number(z); if (x !== undefined) sim.state.x = Number(x); sim.state.invuln = Math.max(sim.state.invuln, 0.9); sim.state.shopPrompt = sim.findNearbyShop(); sim.setSection(sectionAt(sim.state.z).id, true); resetCamera(); bumpReflection(40); },
     getSections() { return { current: sim.state.section, visited: sim.state.visitedSections.slice(), pushing: sim.state.pushing, models: sections ? sections.modelStats : null, visible: sections ? Object.fromEntries(Object.entries(sections.groups).map(([k, g]) => [k, g.visible])) : null, counts: sections ? Object.fromEntries(Object.entries(sections.groups).map(([k, g]) => [k, g.children.length])) : null, rootParent: sections && sections.root.parent ? sections.root.parent.type : null, rootVisible: sections ? sections.root.visible : null }; },
     setSection(id) { sim.setSection(id); },
@@ -1069,6 +1110,14 @@ async function main() {
     setSpeed(kmh) { sim.state.speed = Math.max(0, Math.min(cfg.maxSpeedKmh, Number(kmh) || 0)) / 3.6; },
     setClock(sec) { sim.state.clockSec = Number(sec) || 18 * 3600; lastTimeBlend = -1; },
     interact() { return sim.interact(); },
+    chooseShop(i) { return sim.chooseShop(i); },
+    cancelShop() { return sim.cancelShop(); },
+    shopChoice() { return sim.shopChoice; },
+    showHints() { try { localStorage.removeItem('szdq_onboard_v2'); } catch (e) {} queueOnboarding(); return true; },
+    getFirstPerson() { const u = world.hero.userData; return { cameraMode: state.cameraMode, mirrorsVisible: !!(u.mirrors && u.mirrors.some(m => m.visible)), dashVisible: !!(dashPlane && dashPlane.visible), screenVisible: !!(u.screen && u.screen.visible), shieldVisible: !!(u.shield && u.shield.visible) }; },
+    getOnboard() { return state.onboard ? { ...state.onboard } : null; },
+    getReducedMotion() { return state.reducedMotion; },
+    testFail(msg) { hud.fail(msg); return document.getElementById('loader-retry') ? getComputedStyle(document.getElementById('loader-retry')).display : ''; },
     crash(reason) { return sim.crash(reason); },
     finish() { sim.state.z = ROUTE.endZ - 0.05; sim.finish(); },
     setPhoto(on) { return setPhotoMode(on); },

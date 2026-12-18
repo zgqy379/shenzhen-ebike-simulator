@@ -1,0 +1,257 @@
+{
+  "ranAt": "2026-12-18T06:36:40.181Z",
+  "lite": false,
+  "summary": {
+    "total": 15,
+    "passed": 13,
+    "failed": 2,
+    "consoleErrors": 0
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "C-01 开始界面不透出 HUD（visibility hidden / opacity 0）",
+      "ok": true,
+      "detail": {
+        "vis": "hidden",
+        "op": "0"
+      }
+    },
+    {
+      "name": "C-02 开始界面展示规则提示与「自由兜风 / 路线挑战」入口",
+      "ok": true,
+      "detail": {
+        "rules": "规则：靠右走非机动车道 · 不逆行 · S4 步",
+        "city": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+      }
+    },
+    {
+      "name": "C-03 进入页面后焦点在开始按钮（键盘可直接 Enter 出发）",
+      "ok": true,
+      "detail": {
+        "active": "btn-start"
+      }
+    },
+    {
+      "name": "C-04 开始界面 Tab 键在按钮间正常走焦点（≥ 5 个不同控件，非全部落 body）",
+      "ok": true,
+      "detail": {
+        "uniq": 10,
+        "sample": [
+          {
+            "tag": "A",
+            "id": "btn-city",
+            "t": "真实地图模式 · 自由兜"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "t": "第一章 · 下班回家 ·"
+          },
+          {
+            "tag": "CANVAS",
+            "id": "scene",
+            "t": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "t": "春"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "t": "夏"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "t": "秋"
+          }
+        ]
+      }
+    },
+    {
+      "name": "C-05 骑行中 Tab 仍可进入 / 退出拍照模式（焦点不抢按钮）",
+      "ok": true,
+      "detail": {
+        "ph1": true,
+        "ph2": false
+      }
+    },
+    {
+      "name": "C-06 规则预警条已就位（#rule-warn），HUD 可见",
+      "ok": true,
+      "detail": {
+        "section": "S1"
+      }
+    },
+    {
+      "name": "C-08 店铺选择层：按 E 弹出面板（店名 + 2 个选项 + 不买出口），确认前钱包不变",
+      "ok": true,
+      "detail": {
+        "vis": true,
+        "name": "老街糖水铺",
+        "btns": [
+          "来一份芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
+          "只是看看不花钱，也不耽误时间不买"
+        ],
+        "wallet": 50,
+        "cancel": true
+      }
+    },
+    {
+      "name": "C-09 选「只是看看」：关闭面板、不扣钱、不计已访、不耗时",
+      "ok": true,
+      "detail": {
+        "vis": false,
+        "wallet": 50,
+        "purchased": 0
+      }
+    },
+    {
+      "name": "C-10 选「来一份」：扣 ¥5、心态 +6、记为已访并关闭面板",
+      "ok": false,
+      "detail": {
+        "wallet": [
+          50,
+          45
+        ],
+        "status": [
+          70,
+          61
+        ],
+        "purchased": 1
+      }
+    },
+    {
+      "name": "C-11 暂停面板展示本局行程数据（进度 / 电量 / 心态 / 用时 / 化解事件）",
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "text": "进度 64 / 800 m · 电量 40% · 心态 61 · 用时 933:30 · 已化解 0 个事件",
+        "shopHidden": true
+      }
+    },
+    {
+      "name": "C-12 第一人称隐藏后视镜 / 风挡 / 车把仪表（不再大黑盘与仪表重复），追尾视角恢复",
+      "ok": true,
+      "detail": {
+        "first": {
+          "cameraMode": "first",
+          "mirrorsVisible": false,
+          "dashVisible": false,
+          "screenVisible": false,
+          "shieldVisible": false
+        },
+        "chase": {
+          "cameraMode": "chase",
+          "mirrorsVisible": true,
+          "dashVisible": true,
+          "screenVisible": true,
+          "shieldVisible": true
+        }
+      }
+    },
+    {
+      "name": "C-13 事件头不再外露编号（T03/P01），顶部天气标签不与时钟卡重复",
+      "ok": true,
+      "detail": {
+        "evName": "",
+        "evDisp": "none",
+        "weatherDisp": "none",
+        "clock": "夏 · 白天 · 下班"
+      }
+    },
+    {
+      "name": "C-14 加载/WebGL 失败态出现可点的「重新加载」重试按钮（≥44 高）",
+      "ok": true,
+      "detail": {
+        "disp": "flex",
+        "err": true,
+        "h": 44,
+        "w": 94,
+        "text": "重新加载"
+      }
+    },
+    {
+      "name": "C-15 无障碍语义：chips 带 aria-pressed，画布可聚焦且有标签",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "fatal: 自检流程完整执行",
+      "ok": false,
+      "detail": "page.waitForFunction: Timeout 10000ms exceeded.\n    at classicDesktop (E:\\深圳电鸡模拟器\\web\\checks\\iteration-review.cjs:127:14)\n    at async E:\\深圳电鸡模拟器\\web\\checks\\iteration-review.cjs:297:16"
+    }
+  ],
+  "metrics": {
+    "classicStart": {
+      "startVis": "hidden",
+      "startOp": "0",
+      "active": "btn-start",
+      "rules": "规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行",
+      "rulesVisible": true,
+      "city": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+      "meta": "800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
+    },
+    "classicTab": [
+      {
+        "tag": "A",
+        "id": "btn-city",
+        "t": "真实地图模式 · 自由兜"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "t": "第一章 · 下班回家 ·"
+      },
+      {
+        "tag": "CANVAS",
+        "id": "scene",
+        "t": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "春"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "夏"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "秋"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "冬"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "白天"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "黄昏"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "蓝调"
+      }
+    ],
+    "classicPhoto": {
+      "ph1": true,
+      "ph2": false
+    }
+  },
+  "contrast": {},
+  "shots": []
+}

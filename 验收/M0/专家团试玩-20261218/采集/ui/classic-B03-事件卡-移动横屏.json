@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:42:01.365Z",
+ "at": "2026-12-18T06:08:00.549Z",
  "viewport": {
   "w": 844,
   "h": 390,
@@ -49,7 +49,7 @@
     "w": 0,
     "h": 0
    },
-   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
+   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
   },
   "result-screen": {
    "shown": false,
@@ -125,15 +125,15 @@
    }
   },
   "toast": {
-   "shown": true,
+   "shown": false,
    "display": "block",
-   "opacity": "1",
+   "opacity": "0",
    "pointerEvents": "none",
    "rect": {
-    "x": 259,
-    "y": 60,
-    "w": 258,
-    "h": 31
+    "x": 372,
+    "y": 54,
+    "w": 32,
+    "h": 16
    }
   }
  },
@@ -157,11 +157,6 @@
  "subOverlaps": [
   {
    "a": "div.hud-top:",
-   "b": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
-   "area": 6450
-  },
-  {
-   "a": "div.hud-top:",
    "b": "div#touch-ui:",
    "area": 57794
   },
@@ -174,14 +169,9 @@
    "a": "div#event-layer:",
    "b": "div#touch-ui:",
    "area": 121690
-  },
-  {
-   "a": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
-   "b": "div#touch-ui:",
-   "area": 7998
   }
  ],
- "textCount": 38,
+ "textCount": 35,
  "textEls": [
   {
    "sel": "div.chapter",
@@ -282,23 +272,6 @@
    "color": "rgb(185, 176, 160)",
    "contrast": 9.33,
    "letterSpacing": "0.2px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
-   "sel": "span#weather-name",
-   "text": "夏 · 白天 · 晴",
-   "rect": {
-    "x": 488,
-    "y": 29,
-    "w": 68,
-    "h": 15
-   },
-   "fs": 12,
-   "fw": "400",
-   "color": "rgb(185, 176, 160)",
-   "contrast": 9.33,
-   "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
   },
@@ -541,23 +514,6 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "span#event-name",
-   "text": "T03",
-   "rect": {
-    "x": 273,
-    "y": 106,
-    "w": 20,
-    "h": 13
-   },
-   "fs": 11,
-   "fw": "400",
-   "color": "rgba(242, 236, 224, 0.62)",
-   "contrast": 6.7,
-   "letterSpacing": "0.55px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
    "sel": "span#event-timer.timer",
    "text": "5.1s",
    "rect": {
@@ -762,23 +718,6 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "div#toast.show.info",
-   "text": "靠右走非机动车道 · 别上机动车道、别逆行",
-   "rect": {
-    "x": 259,
-    "y": 60,
-    "w": 258,
-    "h": 31
-   },
-   "fs": 12,
-   "fw": "400",
-   "color": "rgb(242, 236, 224)",
-   "contrast": 16.72,
-   "letterSpacing": "normal",
-   "overflowX": false,
-   "whiteSpace": "nowrap"
-  },
-  {
    "sel": "button#btn-throttle.pedal",
    "text": "油门",
    "rect": {
@@ -831,6 +770,19 @@
   }
  ],
  "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器骑行场景（方向键/WASD 操控，Tab 在控件间移动）",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "fs": 16,
+   "contrast": 17.03,
+   "disabled": false
+  },
   {
    "sel": "button#btn-cam.icon-btn",
    "text": "视角",

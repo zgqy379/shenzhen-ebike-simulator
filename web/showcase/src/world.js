@@ -170,17 +170,17 @@ const SHOPS = [
 ];
 
 const BLADE_SIGNS = [
-  { side: 'L', z: -7.5, y: 6.2, text: '夜市', color: '#ff4fa3', accent: '#54e8ff', h: 2.8 },
+  { side: 'L', z: -7.5, y: 6.2, text: '夜市', color: '#ffb347', accent: '#ffe066', h: 2.8 },
   { side: 'L', z: -21, y: 7.4, text: '电鸡维修', color: '#5cf2d0', accent: '#ffe066', h: 3.4 },
-  { side: 'L', z: -34, y: 6.0, text: '按摩', color: '#ff7a45', accent: '#ffd08a', h: 2.6 },
+  { side: 'L', z: -34, y: 6.0, text: '凉茶', color: '#ffb347', accent: '#fff0c2', h: 2.6 },
   { side: 'L', z: -49, y: 8.2, text: '烧烤', color: '#ff4d4d', accent: '#ffd166', h: 2.8 },
-  { side: 'L', z: -64, y: 6.6, text: '住宿', color: '#c86bff', accent: '#ffd6fb', h: 2.8 },
+  { side: 'L', z: -64, y: 6.6, text: '裁缝', color: '#9be7ff', accent: '#e8f8ff', h: 2.6 },
   { side: 'L', z: -82, y: 7.8, text: '糖水', color: '#ffbe5c', accent: '#fff0c2', h: 2.6 },
-  { side: 'L', z: -101, y: 6.4, text: '网咖', color: '#4dd2ff', accent: '#d0f4ff', h: 2.6 },
-  { side: 'L', z: -124, y: 8.0, text: '棋牌', color: '#ff5fa2', accent: '#7dfff0', h: 2.8 },
+  { side: 'L', z: -101, y: 6.4, text: '文具', color: '#4dd2ff', accent: '#d0f4ff', h: 2.6 },
+  { side: 'L', z: -124, y: 8.0, text: '茶室', color: '#8be8c8', accent: '#eafff6', h: 2.6 },
   { side: 'R', z: -12.5, y: 6.8, text: '深巷小食', color: '#ffcc55', accent: '#ff7a45', h: 3.6 },
   { side: 'R', z: -26, y: 5.9, text: '24H', color: '#4de8ff', accent: '#e8fbff', h: 2.4 },
-  { side: 'R', z: -40, y: 7.6, text: '足浴', color: '#ff6fb5', accent: '#ffe0f2', h: 2.8 },
+  { side: 'R', z: -40, y: 7.6, text: '修鞋', color: '#ffb347', accent: '#ffe8c2', h: 2.6 },
   { side: 'R', z: -55, y: 6.3, text: '便利店', color: '#5fe8ff', accent: '#ffe066', h: 3.2 },
   { side: 'R', z: -70, y: 7.9, text: '手机维修', color: '#67b8ff', accent: '#d6edff', h: 3.4 },
   { side: 'R', z: -88, y: 6.2, text: '电动车', color: '#6fffd6', accent: '#fff0a8', h: 3.2 },
@@ -839,7 +839,7 @@ function buildBuildings(scene, pbr, aniso) {
   bbCandidates.slice(0, 2).forEach((b, i) => {
     const text = i === 0 ? '城中村夜市' : '不夜城大排档';
     const sub = i === 0 ? '烧烤 · 糖水 · 24H' : '电鸡维修 · 深夜营业';
-    const color = i === 0 ? '#ff4fa3' : '#54e8ff';
+    const color = i === 0 ? '#ffb347' : '#54e8ff';
     const accent = i === 0 ? '#54e8ff' : '#ffd166';
     const bw = 8.6, bh = 2.15;
     const tex = makeSignTexture(text, { width: 1024, height: 240, color, accent, sub, dark: '#05070b', aniso });
@@ -1265,6 +1265,7 @@ function buildScooter(aniso) {
   }
   add(cylinderBetween([0, 0.5, -0.62], [0, 1.06, -0.43], 0.036, mats.darkMetal));
   add(cylinderBetween([-0.31, 1.07, -0.41], [0.31, 1.07, -0.41], 0.022, mats.darkMetal));
+  const mirrors = [];
   for (const s of [-1, 1]) {
     add(cylinderBetween([s * 0.25, 1.07, -0.41], [s * 0.33, 1.07, -0.41], 0.032, mats.rubber));
     add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.018, 0.028), mats.darkMetal)).position.set(s * 0.27, 1.04, -0.37);
@@ -1273,7 +1274,7 @@ function buildScooter(aniso) {
     const mirHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.028, 16), mats.plastic);
     mirHousing.rotation.x = PI / 2; mirHousing.position.set(s * 0.35, 1.26, -0.4); add(mirHousing);
     const mirGlass = new THREE.Mesh(new THREE.CircleGeometry(0.065, 16), mats.mirror);
-    mirGlass.position.set(s * 0.35, 1.26, -0.382); add(mirGlass);
+    mirGlass.position.set(s * 0.35, 1.26, -0.382); add(mirGlass); mirrors.push(mirHousing, mirGlass);
   }
   // 仪表
   const dash = add(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.06), mats.plastic));
@@ -1371,7 +1372,7 @@ function buildScooter(aniso) {
   boxAnchor.position.set(0, 0.765, 0.7);
   group.add(boxAnchor);
 
-  group.userData = { wheels: [wf, wr], boxAnchor, mats, shield, screen, rider };
+  group.userData = { wheels: [wf, wr], boxAnchor, mats, shield, screen, rider, mirrors };
   return group;
 }
 
@@ -1518,7 +1519,7 @@ function buildCar(aniso, glowTex) {
   addMesh(new THREE.BoxGeometry(0.085, 0.048, 0.02), chrome, 0, 0.62, 2.226);
   addMesh(new RoundedBoxGeometry(1.16, 0.13, 0.06, 2, 0.03), trim, 0, 0.375, 2.155);
   addMesh(new THREE.BoxGeometry(1.2, 0.02, 0.035), chrome, 0, 0.445, 2.168);
-  const plateMat = new THREE.MeshStandardMaterial({ map: makePlateTex('粤B·D6688', true), roughness: 0.55, metalness: 0.15 });
+  const plateMat = new THREE.MeshStandardMaterial({ map: makePlateTex('SZ·D6688', true), roughness: 0.55, metalness: 0.15 });
   addMesh(new THREE.PlaneGeometry(0.44, 0.14), plateMat, 0, 0.515, 2.232);
 
   const headMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 3.0, 2.3), toneMapped: false });

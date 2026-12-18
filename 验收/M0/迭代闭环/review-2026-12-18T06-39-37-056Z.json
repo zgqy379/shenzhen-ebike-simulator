@@ -1,0 +1,1365 @@
+{
+  "ranAt": "2026-12-18T06:39:37.056Z",
+  "lite": false,
+  "summary": {
+    "total": 43,
+    "passed": 42,
+    "failed": 1,
+    "consoleErrors": 0
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "C-01 开始界面不透出 HUD（visibility hidden / opacity 0）",
+      "ok": true,
+      "detail": {
+        "vis": "hidden",
+        "op": "0"
+      }
+    },
+    {
+      "name": "C-02 开始界面展示规则提示与「自由兜风 / 路线挑战」入口",
+      "ok": true,
+      "detail": {
+        "rules": "规则：靠右走非机动车道 · 不逆行 · S4 步",
+        "city": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+      }
+    },
+    {
+      "name": "C-03 进入页面后焦点在开始按钮（键盘可直接 Enter 出发）",
+      "ok": true,
+      "detail": {
+        "active": "btn-start"
+      }
+    },
+    {
+      "name": "C-04 开始界面 Tab 键在按钮间正常走焦点（≥ 5 个不同控件，非全部落 body）",
+      "ok": true,
+      "detail": {
+        "uniq": 10,
+        "sample": [
+          {
+            "tag": "A",
+            "id": "btn-city",
+            "t": "真实地图模式 · 自由兜"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "t": "第一章 · 下班回家 ·"
+          },
+          {
+            "tag": "CANVAS",
+            "id": "scene",
+            "t": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "t": "春"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "t": "夏"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "t": "秋"
+          }
+        ]
+      }
+    },
+    {
+      "name": "C-05 骑行中 Tab 仍可进入 / 退出拍照模式（焦点不抢按钮）",
+      "ok": true,
+      "detail": {
+        "ph1": true,
+        "ph2": false
+      }
+    },
+    {
+      "name": "C-06 规则预警条已就位（#rule-warn），HUD 可见",
+      "ok": true,
+      "detail": {
+        "section": "S1"
+      }
+    },
+    {
+      "name": "C-08 店铺选择层：按 E 弹出面板（店名 + 2 个选项 + 不买出口），确认前钱包不变",
+      "ok": true,
+      "detail": {
+        "vis": true,
+        "name": "老街糖水铺",
+        "btns": [
+          "来一份芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
+          "只是看看不花钱，也不耽误时间不买"
+        ],
+        "wallet": 50,
+        "cancel": true
+      }
+    },
+    {
+      "name": "C-09 选「只是看看」：关闭面板、不扣钱、不计已访、不耗时",
+      "ok": true,
+      "detail": {
+        "vis": false,
+        "wallet": 50,
+        "purchased": 0
+      }
+    },
+    {
+      "name": "C-10 选「来一份」：扣 ¥5、心态 +6、记为已访并关闭面板",
+      "ok": false,
+      "detail": {
+        "wallet": [
+          50,
+          45
+        ],
+        "status": [
+          70,
+          61
+        ],
+        "purchased": 1
+      }
+    },
+    {
+      "name": "C-11 暂停面板展示本局行程数据（进度 / 电量 / 心态 / 用时 / 化解事件）",
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "text": "进度 64 / 800 m · 电量 40% · 心态 61 · 用时 933:39 · 已化解 0 个事件",
+        "shopHidden": true
+      }
+    },
+    {
+      "name": "C-12 第一人称隐藏后视镜 / 风挡 / 车把仪表（不再大黑盘与仪表重复），追尾视角恢复",
+      "ok": true,
+      "detail": {
+        "first": {
+          "cameraMode": "first",
+          "mirrorsVisible": false,
+          "dashVisible": false,
+          "screenVisible": false,
+          "shieldVisible": false
+        },
+        "chase": {
+          "cameraMode": "chase",
+          "mirrorsVisible": true,
+          "dashVisible": true,
+          "screenVisible": true,
+          "shieldVisible": true
+        }
+      }
+    },
+    {
+      "name": "C-13 事件头不再外露编号（T03/P01），顶部天气标签不与时钟卡重复",
+      "ok": true,
+      "detail": {
+        "evName": "",
+        "evDisp": "none",
+        "weatherDisp": "none",
+        "clock": "夏 · 白天 · 下班"
+      }
+    },
+    {
+      "name": "C-14 加载/WebGL 失败态出现可点的「重新加载」重试按钮（≥44 高）",
+      "ok": true,
+      "detail": {
+        "disp": "flex",
+        "err": true,
+        "h": 44,
+        "w": 94,
+        "text": "重新加载"
+      }
+    },
+    {
+      "name": "C-15 无障碍语义：chips 带 aria-pressed，画布可聚焦且有标签",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "C-07 经典 844×390 结算：标题/数据/存档码/两按钮全部在一屏内，无需内部滚动（修复前按钮被挤出）",
+      "ok": true,
+      "detail": {
+        "vh": 390,
+        "panelScroll": 336,
+        "panelClient": 336,
+        "fit": true,
+        "btnAgainBottom": 356.828125,
+        "endingBottom": 80.65625
+      }
+    },
+    {
+      "name": "C-16 经典结算展示事件进度 X/58 与结局解锁 X/7",
+      "ok": true,
+      "detail": {
+        "text": "本局见闻：帮骑手送餐　|　事件进度 1 / 58 · 结局解锁 1 / 7（本局新解锁：平凡的一天）　|　本地最佳：平凡的一天 · 最快到家 15:35 · 共 1 局"
+      }
+    },
+    {
+      "name": "T-01 经典触屏 844×390 开始：四行气候 + 开始 + 城市入口同屏，无内部滚动",
+      "ok": true,
+      "detail": {
+        "vh": 390,
+        "rows": 4,
+        "btnBottom": 323.5,
+        "cityBottom": 373.5,
+        "panelScroll": 353,
+        "panelClient": 353,
+        "docScroll": 390,
+        "docClient": 390
+      }
+    },
+    {
+      "name": "T-02 经典触屏开始界面热区 ≥ 44×44（气候 chips / 开始 / 城市入口）",
+      "ok": true,
+      "detail": {
+        "count": 20,
+        "small": []
+      }
+    },
+    {
+      "name": "T-02b 触屏开始页规则摘要虽隐藏，但入口元信息一行保留「靠右行 · 不逆行 · 步行街推车」",
+      "ok": true,
+      "detail": {
+        "meta": "800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
+      }
+    },
+    {
+      "name": "T-03 经典触屏主控热区 ≥ 56×56（油门 / 刹车 / 鸣笛 = 需求 56dp）",
+      "ok": true,
+      "detail": [
+        "94×94",
+        "80×80",
+        "56×56"
+      ]
+    },
+    {
+      "name": "T-04 经典触屏骑行中开始界面已隐藏、HUD 可见",
+      "ok": true,
+      "detail": {
+        "start": false
+      }
+    },
+    {
+      "name": "T-05 经典触屏事件卡不与油门/刹车/鸣笛/摇杆重叠（修复前事件卡压住触控层）",
+      "ok": true,
+      "detail": {
+        "event": "P01",
+        "overlaps": []
+      }
+    },
+    {
+      "name": "T-06 经典触屏 844×390 结算：主/次按钮均在屏内且在折叠线以上，热区 ≥ 44",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "panelScroll": 366,
+        "panelClient": 366,
+        "again": {
+          "bottom": 373.84375,
+          "h": 48
+        },
+        "menu": {
+          "bottom": 373.84375,
+          "h": 58
+        }
+      }
+    },
+    {
+      "name": "T-07 经典触屏竖屏：显示横屏提示、无横向溢出、结算重玩按钮可及",
+      "ok": true,
+      "detail": {
+        "hintDisp": "block",
+        "hintText": "提示：横屏视野更宽、触控更顺手",
+        "overflowX": 0,
+        "again": {
+          "x": 23.390625,
+          "y": 637,
+          "w": 239.21875,
+          "h": 48,
+          "right": 262.609375,
+          "bottom": 685,
+          "vis": true
+        }
+      }
+    },
+    {
+      "name": "D-01 城市开始界面不透出 HUD（修复前 HUD 叠在开始卡片上）",
+      "ok": true,
+      "detail": {
+        "vis": "hidden",
+        "op": "0"
+      }
+    },
+    {
+      "name": "D-02 开始界面明示「自由兜风 / 路线挑战」，全页无 emoji、无开发期标注",
+      "ok": true,
+      "detail": {
+        "vis": "hidden",
+        "op": "0",
+        "modes": [
+          "自由兜风",
+          "路线挑战 · 计时"
+        ],
+        "emoji": false,
+        "kicker": "真实地图模式 · 自由兜风 / 路线挑战"
+      }
+    },
+    {
+      "name": "D-03 城市 Esc 弹出暂停面板（继续 / 重新开始 / 结束并退出），HUD 同时隐藏",
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "vis": "visible",
+        "op": "1",
+        "hudVis": "hidden",
+        "buttons": [
+          true,
+          true,
+          true
+        ],
+        "pauseVisible": true
+      }
+    },
+    {
+      "name": "D-12 城市兜风 HUD 不显示计时（与路线挑战区分），路线提示含转向",
+      "ok": true,
+      "detail": {
+        "timerDisp": "none",
+        "roads": [
+          "泰然三路",
+          "泰然三路 → 泰然五路 支路口",
+          "泰然五路",
+          "泰然四路",
+          "香蜜湖路辅路",
+          "香蜜湖路辅路 → 深南大道辅路 支路口",
+          "深南大道辅路",
+          "深南大道辅路 → 深南大道 支路口",
+          "深南大道",
+          "深南大道辅路支路口"
+        ],
+        "badRoad": [],
+        "turnText": "直行 · 距终点 7.7 km",
+        "turnArrow": "↑",
+        "turnVis": true,
+        "toastParent": "BODY"
+      }
+    },
+    {
+      "name": "D-13 城市路名兜底不再出现「无名支路」（改前后有名路段/辅路支路口）",
+      "ok": true,
+      "detail": {
+        "count": 10,
+        "sample": [
+          "泰然三路",
+          "泰然三路 → 泰然五路 支路口",
+          "泰然五路",
+          "泰然四路",
+          "香蜜湖路辅路",
+          "香蜜湖路辅路 → 深南大道辅路 支路口"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "name": "D-14 提示 toast 已移出 #hud 容器（隐藏 HUD 时仍可见）",
+      "ok": true,
+      "detail": {
+        "parent": "BODY"
+      }
+    },
+    {
+      "name": "D-15 偏航提示「回路线」+ resetToRoute 回正到路线（触屏有回路线按钮）",
+      "ok": true,
+      "detail": {
+        "a": {
+          "st": {
+            "phase": "playing",
+            "time": "day",
+            "quality": "movie",
+            "paused": false,
+            "confirmOpen": false,
+            "mode": "free",
+            "reducedMotion": false,
+            "turn": {
+              "arrow": "↺",
+              "text": "已偏航 · 按 R 回路线"
+            },
+            "elapsed": 1.71,
+            "speedKmh": 0,
+            "s": 800,
+            "total": 7773.7,
+            "lateral": 40,
+            "offRoute": true,
+            "road": "香蜜湖路辅路",
+            "x": 2730.1,
+            "z": -170.7,
+            "heading": 1.777,
+            "offRouteLimit": 168
+          },
+          "text": "已偏航 · 按 R 回路线"
+        },
+        "b": {
+          "st": {
+            "phase": "playing",
+            "time": "day",
+            "quality": "movie",
+            "paused": false,
+            "confirmOpen": false,
+            "mode": "free",
+            "reducedMotion": false,
+            "turn": {
+              "arrow": "↑",
+              "text": "已回到路线 · 深南大道辅路"
+            },
+            "elapsed": 1.71,
+            "speedKmh": 0,
+            "s": 1043.5378480829843,
+            "total": 7773.7,
+            "lateral": 7.4,
+            "offRoute": false,
+            "road": "深南大道辅路",
+            "x": 2730.3,
+            "z": -169.9,
+            "heading": 1.749,
+            "offRouteLimit": 168
+          },
+          "text": "已回到路线 · 深南大道辅路"
+        }
+      }
+    },
+    {
+      "name": "D-16 城市无障碍语义：模式/时段 chips 有 aria-pressed，隐藏的暂停层 inert",
+      "ok": true,
+      "detail": {
+        "chips": [
+          "true",
+          "false",
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "startInert": true,
+        "pauseInert": true
+      }
+    },
+    {
+      "name": "D-04 路线挑战 HUD：定位 kicker + 计时 + 目标（评级线）",
+      "ok": true,
+      "detail": {
+        "kicker": "路线挑战 · 计时中",
+        "timer": "用时 00:01",
+        "goal": "评级 S ≤16:00",
+        "mode": "challenge"
+      }
+    },
+    {
+      "name": "D-05 城市结算均速口径：18:20 → 25.4 km/h、评级 A、有本地最佳；结果页无 emoji",
+      "ok": true,
+      "detail": {
+        "time": "18:20",
+        "avg": "25.4",
+        "rating": "A",
+        "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳"
+      }
+    },
+    {
+      "name": "D-06 城市触屏 844×390 开始界面一屏内（主按钮不被挤出）+ 热区 ≥ 44",
+      "ok": true,
+      "detail": {
+        "btnBottom": 323.765625,
+        "vh": 390,
+        "scroll": [
+          366,
+          366
+        ],
+        "small": []
+      }
+    },
+    {
+      "name": "D-07 城市触屏骑行：速度簇不与 ◀▶ 重叠，顶部操作条不压方向/踏板/小地图（修复前速度簇压住 ◀）",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "D-08 城市触屏热区：顶部操作 4 键 ≥ 44（且暂停入口可点），方向/踏板 ≥ 56",
+      "ok": true,
+      "detail": {
+        "btns": [
+          {
+            "k": "#btn-quality",
+            "w": 86,
+            "h": 44,
+            "vis": true
+          },
+          {
+            "k": "#btn-pause",
+            "w": 50,
+            "h": 44,
+            "vis": true
+          },
+          {
+            "k": "#btn-hud",
+            "w": 74,
+            "h": 44,
+            "vis": true
+          },
+          {
+            "k": "#btn-exit",
+            "w": 50,
+            "h": 44,
+            "vis": true
+          }
+        ],
+        "pads": [
+          {
+            "w": 64,
+            "h": 64,
+            "t": "◀"
+          },
+          {
+            "w": 64,
+            "h": 64,
+            "t": "▶"
+          },
+          {
+            "w": 64,
+            "h": 64,
+            "t": "刹"
+          },
+          {
+            "w": 64,
+            "h": 64,
+            "t": "油"
+          }
+        ]
+      }
+    },
+    {
+      "name": "D-17 城市触屏「回路线」按钮可见且 ≥44 热区，小地图卡片收敛到 ≤150 宽，返回锚点 ≥44 高",
+      "ok": true,
+      "detail": {
+        "routeBtn": {
+          "x": 244.3828125,
+          "y": 326,
+          "w": 62.234375,
+          "h": 44,
+          "right": 306.6171875,
+          "bottom": 370,
+          "vis": true
+        },
+        "routeText": "回路线",
+        "mini": {
+          "x": 674,
+          "y": 18,
+          "w": 148,
+          "h": 171,
+          "right": 822,
+          "bottom": 189,
+          "vis": true
+        },
+        "startFoot": {
+          "x": 42.1875,
+          "y": 327.765625,
+          "w": 80.25,
+          "h": 44,
+          "right": 122.4375,
+          "bottom": 371.765625,
+          "vis": false
+        },
+        "toastParent": "BODY"
+      }
+    },
+    {
+      "name": "D-09 城市触屏有暂停入口：点「暂停」弹出面板，三键均在屏内且热区 ≥ 44（修复前触屏无暂停）",
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "btns": [
+          {
+            "k": "#btn-resume",
+            "h": 44,
+            "bottom": 282
+          },
+          {
+            "k": "#btn-restart-city",
+            "h": 44,
+            "bottom": 282
+          },
+          {
+            "k": "#btn-quit-city",
+            "h": 44,
+            "bottom": 282
+          }
+        ]
+      }
+    },
+    {
+      "name": "D-10 城市触屏隐藏界面后出现「显示界面」浮钮（≥44），一点即恢复（修复前隐藏后全黑软锁）",
+      "ok": true,
+      "detail": {
+        "hid": {
+          "hudVis": "hidden",
+          "restore": {
+            "display": "flex",
+            "vis": "visible",
+            "w": 74,
+            "h": 44
+          }
+        },
+        "restored": {
+          "hudVis": "visible",
+          "hudHidden": false,
+          "restoreDisplay": "none"
+        }
+      }
+    },
+    {
+      "name": "D-11 城市触屏 844×390 结算：核心数据与重玩按钮在屏内（无折叠线以下的操作）",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "scroll": [
+          239,
+          239
+        ],
+        "again": {
+          "bottom": 303.609375,
+          "h": 44
+        }
+      }
+    },
+    {
+      "name": "D-18 城市触屏竖屏：不横向溢出且结算主按钮可及",
+      "ok": true,
+      "detail": {
+        "hintDisp": "none",
+        "hintText": "",
+        "overflowX": 0,
+        "resultBtn": {
+          "x": 52.40625,
+          "y": 524.90625,
+          "w": 161.6875,
+          "h": 46,
+          "right": 214.09375,
+          "bottom": 570.90625,
+          "vis": true
+        }
+      }
+    },
+    {
+      "name": "X-01 对比度：弱化文字（--faint / 副文）对暖黑底 ≥ 4.5:1（修复前 --faint .45 仅 3.97）",
+      "ok": true,
+      "detail": {
+        "classic": {
+          "faintOnBg": 6.72,
+          "subOnBg": 9.16
+        },
+        "city": {
+          "subOnBg": 9.34,
+          "faintOnBg": 7.21
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "classicStart": {
+      "startVis": "hidden",
+      "startOp": "0",
+      "active": "btn-start",
+      "rules": "规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行",
+      "rulesVisible": true,
+      "city": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+      "meta": "800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
+    },
+    "classicTab": [
+      {
+        "tag": "A",
+        "id": "btn-city",
+        "t": "真实地图模式 · 自由兜"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "t": "第一章 · 下班回家 ·"
+      },
+      {
+        "tag": "CANVAS",
+        "id": "scene",
+        "t": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "春"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "夏"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "秋"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "冬"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "白天"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "黄昏"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "t": "蓝调"
+      }
+    ],
+    "classicPhoto": {
+      "ph1": true,
+      "ph2": false
+    },
+    "classicResult844": {
+      "vh": 390,
+      "panelScroll": 336,
+      "panelClient": 336,
+      "fit": true,
+      "btnAgainBottom": 356.828125,
+      "endingBottom": 80.65625
+    },
+    "classicTouchStart": {
+      "vh": 390,
+      "rows": 4,
+      "btnBottom": 323.5,
+      "cityBottom": 373.5,
+      "panelScroll": 353,
+      "panelClient": 353,
+      "docScroll": 390,
+      "docClient": 390
+    },
+    "classicTouchStartTargets": {
+      "#start-screen .chip": [
+        {
+          "w": 44,
+          "h": 44,
+          "t": "春"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "夏"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "秋"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "冬"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "白天"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "黄昏"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "蓝调"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "入夜"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "深夜"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "晴"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "阴"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "小雨"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "暴雨"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "雷暴"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "台风前"
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "t": "回南天"
+        },
+        {
+          "w": 54,
+          "h": 44,
+          "t": "雨夜霓虹"
+        },
+        {
+          "w": 54,
+          "h": 44,
+          "t": "黄昏雨后"
+        },
+        {
+          "w": 54,
+          "h": 44,
+          "t": "晴日街景"
+        },
+        {
+          "w": 72,
+          "h": 44,
+          "t": "黄昏 → 入夜"
+        }
+      ],
+      "#btn-start": [
+        {
+          "w": 636,
+          "h": 48,
+          "t": "开始骑行"
+        }
+      ],
+      "#btn-city": [
+        {
+          "w": 636,
+          "h": 44,
+          "t": "真实地图模式 · 自"
+        }
+      ],
+      "#start-screen .import-row .chip": []
+    },
+    "classicTouchRide": {
+      "throttle": {
+        "x": 730,
+        "y": 226,
+        "w": 94,
+        "h": 94,
+        "right": 824,
+        "bottom": 320,
+        "vis": true
+      },
+      "brake": {
+        "x": 644,
+        "y": 284,
+        "w": 80,
+        "h": 80,
+        "right": 724,
+        "bottom": 364,
+        "vis": true
+      },
+      "horn": {
+        "x": 766,
+        "y": 156,
+        "w": 56,
+        "h": 56,
+        "right": 822,
+        "bottom": 212,
+        "vis": true
+      },
+      "hudHidden": false
+    },
+    "classicTouchEvent": {
+      "event": "P01",
+      "banner": {
+        "x": 206.78125,
+        "y": 150.296875,
+        "w": 430.4375,
+        "h": 223.703125,
+        "right": 637.21875,
+        "bottom": 374,
+        "vis": true
+      },
+      "overlaps": []
+    },
+    "classicTouchResult": {
+      "vh": 390,
+      "again": {
+        "x": 50.625,
+        "y": 325.84375,
+        "w": 538,
+        "h": 48,
+        "right": 588.625,
+        "bottom": 373.84375,
+        "vis": true
+      },
+      "menu": {
+        "x": 596.625,
+        "y": 315.84375,
+        "w": 90,
+        "h": 58,
+        "right": 686.625,
+        "bottom": 373.84375,
+        "vis": true
+      },
+      "panelScroll": 366,
+      "panelClient": 366,
+      "fit": true
+    },
+    "cityStart": {
+      "vis": "hidden",
+      "op": "0",
+      "modes": [
+        "自由兜风",
+        "路线挑战 · 计时"
+      ],
+      "emoji": false,
+      "kicker": "真实地图模式 · 自由兜风 / 路线挑战"
+    },
+    "cityPause": {
+      "paused": true,
+      "vis": "visible",
+      "op": "1",
+      "hudVis": "hidden",
+      "buttons": [
+        true,
+        true,
+        true
+      ],
+      "pauseVisible": true
+    },
+    "cityChallengeHud": {
+      "kicker": "路线挑战 · 计时中",
+      "timer": "用时 00:01",
+      "goal": "评级 S ≤16:00",
+      "mode": "challenge"
+    },
+    "cityResult": {
+      "avg": "25.4",
+      "time": "18:20",
+      "rating": "A",
+      "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳",
+      "panel": {
+        "x": 440,
+        "y": 230.359375,
+        "w": 560,
+        "h": 349.265625,
+        "right": 1000,
+        "bottom": 579.625,
+        "vis": true
+      },
+      "btnAgain": {
+        "x": 469,
+        "y": 508.625,
+        "w": 278,
+        "h": 46,
+        "right": 747,
+        "bottom": 554.625,
+        "vis": true
+      },
+      "emoji": false
+    },
+    "cityTouchStart": {
+      "start": {
+        "vh": 390,
+        "btn": {
+          "x": 42.1875,
+          "y": 267.765625,
+          "w": 600,
+          "h": 56,
+          "right": 642.1875,
+          "bottom": 323.765625,
+          "vis": true
+        },
+        "panelScroll": 366,
+        "panelClient": 366
+      },
+      "targets": {
+        "#start-screen .chip": [
+          {
+            "w": 60,
+            "h": 44,
+            "t": "自由兜风"
+          },
+          {
+            "w": 105,
+            "h": 44,
+            "t": "路线挑战 · 计时"
+          },
+          {
+            "w": 69,
+            "h": 44,
+            "t": "白天 15:30"
+          },
+          {
+            "w": 69,
+            "h": 44,
+            "t": "黄昏 17:40"
+          },
+          {
+            "w": 69,
+            "h": 44,
+            "t": "入夜 20:00"
+          },
+          {
+            "w": 69,
+            "h": 44,
+            "t": "雨夜 21:10"
+          }
+        ],
+        "#btn-start": [
+          {
+            "w": 600,
+            "h": 56,
+            "t": "开始兜风 · 7.8"
+          }
+        ]
+      }
+    },
+    "cityTouchRide": {
+      "hudRect": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390,
+        "right": 844,
+        "bottom": 390,
+        "vis": true
+      },
+      "#speed-cluster": {
+        "x": 14,
+        "y": 158,
+        "w": 146.63999938964844,
+        "h": 72.40594482421875,
+        "right": 160.63999938964844,
+        "bottom": 230.40594482421875,
+        "vis": true
+      },
+      "#pad-left": {
+        "x": 18,
+        "y": 308,
+        "w": 138,
+        "h": 64,
+        "right": 156,
+        "bottom": 372,
+        "vis": true
+      },
+      "#pad-right": {
+        "x": 688,
+        "y": 308,
+        "w": 138,
+        "h": 64,
+        "right": 826,
+        "bottom": 372,
+        "vis": true
+      },
+      "#top-actions": {
+        "x": 244.3828125,
+        "y": 326,
+        "w": 355.234375,
+        "h": 44,
+        "right": 599.6171875,
+        "bottom": 370,
+        "vis": true
+      },
+      "#route-card": {
+        "x": 22,
+        "y": 18,
+        "w": 253.78125,
+        "h": 134.75,
+        "right": 275.78125,
+        "bottom": 152.75,
+        "vis": true
+      },
+      "#mini-card": {
+        "x": 674,
+        "y": 18,
+        "w": 148,
+        "h": 171,
+        "right": 822,
+        "bottom": 189,
+        "vis": true
+      },
+      "#hud": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390,
+        "right": 844,
+        "bottom": 390,
+        "vis": true
+      },
+      "#btn-quality": {
+        "x": 314.6171875,
+        "y": 326,
+        "w": 86.375,
+        "h": 44,
+        "right": 400.9921875,
+        "bottom": 370,
+        "vis": true
+      },
+      "#btn-pause": {
+        "x": 408.9921875,
+        "y": 326,
+        "w": 50.15625,
+        "h": 44,
+        "right": 459.1484375,
+        "bottom": 370,
+        "vis": true
+      },
+      "#btn-hud": {
+        "x": 467.1484375,
+        "y": 326,
+        "w": 74.3125,
+        "h": 44,
+        "right": 541.4609375,
+        "bottom": 370,
+        "vis": true
+      },
+      "#btn-exit": {
+        "x": 549.4609375,
+        "y": 326,
+        "w": 50.15625,
+        "h": 44,
+        "right": 599.6171875,
+        "bottom": 370,
+        "vis": true
+      }
+    },
+    "cityTouchTargets": {
+      "btns": [
+        {
+          "k": "#btn-quality",
+          "w": 86,
+          "h": 44,
+          "vis": true
+        },
+        {
+          "k": "#btn-pause",
+          "w": 50,
+          "h": 44,
+          "vis": true
+        },
+        {
+          "k": "#btn-hud",
+          "w": 74,
+          "h": 44,
+          "vis": true
+        },
+        {
+          "k": "#btn-exit",
+          "w": 50,
+          "h": 44,
+          "vis": true
+        }
+      ],
+      "pads": [
+        {
+          "w": 64,
+          "h": 64,
+          "t": "◀"
+        },
+        {
+          "w": 64,
+          "h": 64,
+          "t": "▶"
+        },
+        {
+          "w": 64,
+          "h": 64,
+          "t": "刹"
+        },
+        {
+          "w": 64,
+          "h": 64,
+          "t": "油"
+        }
+      ]
+    },
+    "cityTouchPause": {
+      "paused": true,
+      "vis": "visible",
+      "btns": [
+        {
+          "k": "#btn-resume",
+          "x": 161,
+          "y": 238.21875,
+          "w": 328,
+          "h": 44,
+          "right": 489,
+          "bottom": 282.21875,
+          "vis": true
+        },
+        {
+          "k": "#btn-restart-city",
+          "x": 497,
+          "y": 238.21875,
+          "w": 82,
+          "h": 44,
+          "right": 579,
+          "bottom": 282.21875,
+          "vis": true
+        },
+        {
+          "k": "#btn-quit-city",
+          "x": 587,
+          "y": 238.21875,
+          "w": 96,
+          "h": 44,
+          "right": 683,
+          "bottom": 282.21875,
+          "vis": true
+        }
+      ],
+      "vh": 390
+    },
+    "cityTouchHide": {
+      "hid": {
+        "hudVis": "hidden",
+        "restore": {
+          "display": "flex",
+          "vis": "visible",
+          "w": 74,
+          "h": 44
+        }
+      },
+      "restored": {
+        "hudVis": "visible",
+        "hudHidden": false,
+        "restoreDisplay": "none"
+      }
+    },
+    "cityTouchResult": {
+      "vh": 390,
+      "panelScroll": 239,
+      "panelClient": 239,
+      "fit": true,
+      "again": {
+        "x": 161,
+        "y": 259.609375,
+        "w": 288.234375,
+        "h": 44,
+        "right": 449.234375,
+        "bottom": 303.609375,
+        "vis": true
+      },
+      "rects": {
+        "result-kicker": {
+          "x": 161,
+          "y": 88.375,
+          "w": 522,
+          "h": 14,
+          "right": 683,
+          "bottom": 102.375,
+          "vis": true
+        },
+        "result-title": {
+          "x": 161,
+          "y": 104.375,
+          "w": 522,
+          "h": 33,
+          "right": 683,
+          "bottom": 137.375,
+          "vis": true
+        },
+        "result-sub": {
+          "x": 161,
+          "y": 139.375,
+          "w": 522,
+          "h": 21.4375,
+          "right": 683,
+          "bottom": 160.8125,
+          "vis": true
+        },
+        "result-grid": {
+          "x": 161,
+          "y": 168.8125,
+          "w": 522,
+          "h": 60,
+          "right": 683,
+          "bottom": 228.8125,
+          "vis": true
+        },
+        "result-best": {
+          "x": 161,
+          "y": 234.8125,
+          "w": 522,
+          "h": 16.796875,
+          "right": 683,
+          "bottom": 251.609375,
+          "vis": true
+        },
+        "btn-again": {
+          "x": 161,
+          "y": 259.609375,
+          "w": 288.234375,
+          "h": 44,
+          "right": 449.234375,
+          "bottom": 303.609375,
+          "vis": true
+        },
+        "btn-back-start": {
+          "x": 457.234375,
+          "y": 259.609375,
+          "w": 121.765625,
+          "h": 44,
+          "right": 579,
+          "bottom": 303.609375,
+          "vis": true
+        }
+      }
+    }
+  },
+  "contrast": {
+    "classic": {
+      "faintOnBg": 6.72,
+      "subOnBg": 9.16
+    },
+    "city": {
+      "subOnBg": 9.34,
+      "faintOnBg": 7.21
+    }
+  },
+  "shots": [
+    "classic-result-844x390.png",
+    "classic-touch-start-844x390.png",
+    "classic-touch-event-844x390.png",
+    "classic-touch-result-844x390.png",
+    "city-pause-1440x810.png",
+    "city-result-1440x810.png",
+    "city-touch-start-844x390.png",
+    "city-touch-ride-844x390.png",
+    "city-touch-pause-844x390.png",
+    "city-touch-result-844x390.png"
+  ]
+}

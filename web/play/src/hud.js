@@ -23,7 +23,8 @@ export function createHud(cfg) {
     saveCode: $('save-code'), saveInput: $('save-code-input'), btnCopyCode: $('btn-copy-code'),
     btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all'),
     clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead'),
-    ruleWarn: $('rule-warn')
+    ruleWarn: $('rule-warn'), loaderRetry: $('loader-retry'), pauseStats: $('pause-stats'),
+    shopScreen: $('shop-screen'), shopName: $('shop-name'), shopDesc: $('shop-desc'), shopChoices: $('shop-choices'), btnShopCancel: $('btn-shop-cancel')
   };
   let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
@@ -59,6 +60,10 @@ export function createHud(cfg) {
   el.btnCopyCode.addEventListener('click', () => fire('copyCode'));
   el.btnImportCode.addEventListener('click', () => fire('importCode', (el.saveInput.value || '').trim()));
   el.saveInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') fire('importCode', (el.saveInput.value || '').trim()); });
+  /* aria-pressed 初始同步（迭代 2 / M-R-03） */
+  document.querySelectorAll('.chip').forEach(c => { if (!c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', String(c.classList.contains('active'))); });
+  if (el.loaderRetry) el.loaderRetry.addEventListener('click', () => location.reload());
+  if (el.btnShopCancel) el.btnShopCancel.addEventListener('click', () => fire('shopCancel'));
 
   return {
     el, on, fire,
@@ -68,15 +73,17 @@ export function createHud(cfg) {
     fail(msg) { if (el.loaderText) el.loaderText.textContent = msg; if (el.loader) el.loader.classList.add('error'); },
     showStart() {
       el.start.classList.remove('hidden'); el.hud.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden');
-      this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
+      document.body.classList.remove('keys-faded');
+      this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
       setTimeout(() => { try { $('btn-start') && $('btn-start').focus({ preventScroll: true }); } catch (e) {} }, 60);
     },
-    showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); this.setRuleWarn(''); },
-    showPause(b) { el.pause.classList.toggle('hidden', !b); if (b) this.setRuleWarn(''); },
+    showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); this.setRuleWarn(''); this.hideShop(); document.body.classList.remove('keys-faded'); },
+    showPause(b, st) { el.pause.classList.toggle('hidden', !b); if (b) { this.setRuleWarn(''); this.hideShop(); if (el.pauseStats && st) el.pauseStats.textContent = `进度 ${Math.round(st.distance)} / 800 m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · 用时 ${String(Math.floor((st.rideSec || 0) / 60)).padStart(2, '0')}:${String(Math.floor((st.rideSec || 0) % 60)).padStart(2, '0')} · 已化解 ${st.eventsResolved} 个事件`; } },
     showResult(ending, st, best, extra = {}) {
       el.result.classList.remove('hidden');
       el.hud.classList.add('hidden');
-      this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
+      document.body.classList.remove('keys-faded');
+      this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
       el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村`;
       el.resultEnding.textContent = ending.title;
       el.resultSub.textContent = ending.sub;
@@ -93,6 +100,10 @@ export function createHud(cfg) {
       el.resultStats.innerHTML = stats.map(([k, v]) => `<div class="result-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
       const parts = [];
       if (st.chronicle.length) parts.push(`本局见闻：${st.chronicle.join('、')}`);
+      const seen = Array.isArray(st.eventsSeen) ? st.eventsSeen.length : (st.eventsResolved || 0);
+      const totalEv = st.eventTotal || 58;
+      const ends = (extra.endings || []);
+      parts.push(`事件进度 ${seen} / ${totalEv} · 结局解锁 ${ends.length} / 7${extra.newEnding ? `（本局新解锁：${extra.newEnding}）` : ''}`);
       if (best) parts.push(`本地最佳：${best.bestEnding || '—'} · 最快到家 ${best.bestTime || '—'} · 共 ${best.runs || 0} 局`);
       el.resultChronicle.textContent = parts.join('　|　');
       const all = extra.allChronicle || [];
@@ -114,6 +125,17 @@ export function createHud(cfg) {
       el.shopPrompt.classList.remove('hidden');
       el.shopPrompt.innerHTML = `<kbd>E</kbd><span>购买 ${spot.name} · ${spot.item} ¥${spot.cost}（心态 +${spot.status}）</span>`;
     },
+    showShop(choice) {
+      if (!el.shopScreen || !choice || !choice.shop) return;
+      const s = choice.shop;
+      el.shopName.textContent = s.name;
+      el.shopDesc.textContent = `${s.item} · ¥${s.cost} · 心态 +${s.status} · 耽误 ${s.clock} 分钟。停好车，再决定要不要来一份。`;
+      el.shopChoices.innerHTML = choice.options.map((o, i) => `<button class="shop-choice" data-shop-choice="${i}"><span><strong>${o.label}</strong><small>${o.desc}</small></span><b>${o.cost ? '¥' + o.cost : '不买'}</b></button>`).join('');
+      el.shopChoices.querySelectorAll('[data-shop-choice]').forEach(b => b.addEventListener('click', () => fire('shopChoose', Number(b.dataset.shopChoice))));
+      el.shopScreen.classList.remove('hidden');
+      try { const f = el.shopChoices.querySelector('button'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
+    },
+    hideShop() { if (el.shopScreen) el.shopScreen.classList.add('hidden'); },
     setPhotoUI(on, count = 0) {
       if (el.photoUI) el.photoUI.classList.toggle('hidden', !on);
       if (el.photoCount) el.photoCount.textContent = on ? `拍照模式 · ${count} 张` : '拍照模式';
@@ -129,10 +151,11 @@ export function createHud(cfg) {
       if (el.weatherName) el.weatherName.textContent = meta.label || '';
       if (el.clockDay) el.clockDay.textContent = `${meta.seasonLabel || ''} · ${meta.timeLabel || ''} · 下班`;
       if (el.startKicker) el.startKicker.textContent = `深圳 · ${meta.seasonLabel || ''} · ${meta.timeLabel || ''} · ${meta.weatherLabel || ''} · 下班路`;
-      document.querySelectorAll('#season-choice [data-season], #pause-season [data-season]').forEach(b => b.classList.toggle('active', b.dataset.season === meta.season));
-      document.querySelectorAll('#time-choice [data-time], #pause-time [data-time]').forEach(b => b.classList.toggle('active', b.dataset.time === meta.time));
-      document.querySelectorAll('#condition-choice [data-condition], #pause-condition [data-condition]').forEach(b => b.classList.toggle('active', b.dataset.condition === meta.weather));
-      document.querySelectorAll('#weather-choice [data-weather], #pause-weather [data-weather]').forEach(b => b.classList.toggle('active', !!legacyKey && b.dataset.weather === legacyKey));
+      const setP = (sel, fn) => document.querySelectorAll(sel).forEach(b => { const on = fn(b); b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+      setP('#season-choice [data-season], #pause-season [data-season]', b => b.dataset.season === meta.season);
+      setP('#time-choice [data-time], #pause-time [data-time]', b => b.dataset.time === meta.time);
+      setP('#condition-choice [data-condition], #pause-condition [data-condition]', b => b.dataset.condition === meta.weather);
+      setP('#weather-choice [data-weather], #pause-weather [data-weather]', b => !!legacyKey && b.dataset.weather === legacyKey);
     },
     setMuteUI(muted) {
       if (el.btnMute) el.btnMute.textContent = muted ? '静音' : '声音';
@@ -177,7 +200,7 @@ export function createHud(cfg) {
       const d = active.doc || {};
       el.banner.dataset.cat = d.category || 'rule';
       el.evCat.textContent = d.categoryLabel || ({ rule: '规则类', traffic: '交通类', weather: '天气类', people: '人物类', accident: '意外类', scenery: '风景类' }[d.category] || '事件');
-      el.evName.textContent = active.id;
+      el.evName.textContent = ''; // 事件编号不对外露（UI-17）
       el.evTitle.textContent = d.name || active.id;
       el.evDesc.textContent = (d.feedback && d.feedback.subtitle) || (d.trigger && d.trigger.conditions && d.trigger.conditions[0]) || d.name || '';
       el.evTimer.textContent = `${Math.max(0, active.timer).toFixed(1)}s`;
@@ -194,7 +217,7 @@ export function createHud(cfg) {
       const d = (cfgRef.events && cfgRef.events[banner.id]) || {};
       el.banner.dataset.cat = d.category || banner.category || 'info';
       el.evCat.textContent = d.categoryLabel || ({ traffic: '交通类', rule: '规则类', weather: '天气类', people: '人物类', scenery: '风景类', accident: '意外类' }[d.category] || '见闻');
-      el.evName.textContent = banner.id;
+      el.evName.textContent = '';
       el.evTitle.textContent = d.name || banner.title || banner.id;
       el.evDesc.textContent = banner.desc || d.feedback && d.feedback.subtitle || '';
       el.evTimer.textContent = `${Math.max(0, banner.timer).toFixed(1)}s`;

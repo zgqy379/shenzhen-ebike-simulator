@@ -1,0 +1,57 @@
+{
+  "persona": "资深游戏 UI/UX 设计师（主机 / PC / 移动端），深圳电鸡模拟器专家试玩团 · UI/UX 视觉与信息架构专家",
+  "date": "2026-12-18",
+  "round": "迭代2 复测",
+  "verdict": "通过（带少量遗留项）：迭代1 遗留 14 条中 10 已修复、3 部分修复、1 未修复。天气重复、事件编号外露、暂停行程数据、无名支路兜底、小地图尺寸、确认框文案、结算副文重复、骑手格标签等已闭环；剩余集中在经典开始界面站名未与 HUD 同步、城市键位提示仍常驻、两模式结算版式未对齐、竖屏背板与重复提示。",
+  "resolved": [
+    {"id": "UI-08", "status": "已修复", "evidence": "C-13 自检 weatherDisp=none、clock=「夏 · 白天 · 下班」；A02/A03/A13 截图顶部天气芯片已移除，只剩时钟卡 day"},
+    {"id": "UI-12", "status": "已修复", "evidence": "C-12 自检 first 视角 mirrors/dash/screen/shield 全 false，chase 恢复 true；A05 提示仅在店铺点出现，A11 S5「不夜城烧烤」为合法店铺点，未跨段驻留；第一人称仪表双显已消除"},
+    {"id": "UI-14", "status": "已修复", "evidence": "D-13 自检 bad=[]，采样泰然三路/泰然三路→泰然五路支路口/香蜜湖路辅路/深南大道辅路支路口；C02/D02 无「无名支路」"},
+    {"id": "UI-17", "status": "已修复", "evidence": "C-13 自检 evName=\"\"、evDisp=none；A03 事件头仅「交通类」+ 标题，B03/classic-touch-event 无 T03/P01 外露"},
+    {"id": "UI-19", "status": "已修复", "evidence": "D-17 自检触屏 mini-card 148×171、小地图 132px；city.html 194 touch 148/132；桌面 170px"},
+    {"id": "UI-20", "status": "已修复", "evidence": "A07 暂停面板行程行「进度 70/800 m · 电量 40% · 心态 76 · 用时 940:21 · 已化解 1 个事件」；C-11 paused=true/shopHidden=true；B04 触屏暂停同带行程数据"},
+    {"id": "UI-R-01", "status": "已修复", "evidence": "D03 确认框主按钮「继续骑行」；city.html 316 #btn-confirm-cancel 文案与暂停面板一致"},
+    {"id": "UI-R-02", "status": "已修复", "evidence": "city_main.js 308–310 副文只写场景/情绪；C09/city-result/city-touch-result 副文不复述里程/用时/评级，数据由四格承担"},
+    {"id": "UI-R-03", "status": "已修复", "evidence": "D-07 无重叠；D-17 回路线钮 62×44、卡片 148 宽；D-08 顶栏钮 86/50/74/50×44、踏板 64×64；D02 底部中排五钮与左右踏板分列"},
+    {"id": "UI-R-04", "status": "已修复", "evidence": "C01/D01 骑手格标签「写实骑手模型」；city.html 261 数字 35k 与名词不再混排"}
+  ],
+  "open": [
+    {"id": "UI-09", "status": "未修复", "evidence": "index.html 495–499 开始刻度硬编码 S1 园区出口/S2 商务辅道/S3 三分离/S4 步行街·推车/S5 白石洲深巷；sim.js 9–13 HUD 名为 S1 写字楼园区出口/S2 商务区辅道/S3 主干道三分离/S4 电子市场步行街/S5 城中村深巷，四段措辞不一致", "suggestion": "站名单数据源（以 sim.js 路段名为基准），开始刻度同步生成，去掉硬编码第二套文案"},
+    {"id": "UI-11", "status": "部分修复", "evidence": "经典侧 main.js 854 keysTimer 12000ms 到点 keys-faded 隐藏 hint-bar，hud.js 76/85 暂停/重开恢复；城市侧 city_main.js 无 keys-faded/定时器，C02/C03/C05/C06 JSON hint-bar 全 shown=true op=1 全程常驻", "suggestion": "城市侧补同样 12s 淡出（复用 keys-faded），暂停/重开恢复"},
+    {"id": "UI-15", "status": "部分修复", "evidence": "A14 经典左侧收据式 8 格 + 存档码行；C09/city-result 居中 560px 深卡 4 格；已共用琥珀顶条+发丝线网格+按钮语言，对齐方向/格数/版面规格仍不一致", "suggestion": "统一面板对齐方向与间距/字号档位（至少标题、副文、网格行距）"},
+    {"id": "UI-16", "status": "部分修复", "evidence": "T-07 经典竖屏 rotate-hint block、overflowX=0、重玩钮 239×48 可及；D-18 城市竖屏 overflowX=0、主钮 161×46 可及；但 B05 背板未压暗，按钮落亮天空/黄色双实线，chips 落亮背景，且提示两处重复", "suggestion": "竖屏均匀深色背板，站名/chips 不落亮背景；提示只保留一处"}
+  ],
+  "newFindings": [
+    {"id": "UI-R-05", "level": "P3", "title": "经典店铺选择层「只是看看」双出口冗余：选项行内一项 + 底部独立取消钮", "evidence": "A06 店铺选择层截图；hud.js 133 选项 leave 项 + 134 btnShopCancel；index.html 483 #btn-shop-cancel", "suggestion": "二选一：保留选项行内「只是看看」去掉底部独立钮，或选项行改为购买项、底部钮作唯一退出"},
+    {"id": "UI-R-06", "level": "P3", "title": "经典竖屏两处重复横屏提示，且背板未压暗致按钮对比偏低", "evidence": "B05-竖屏 390×844 截图；index.html 183 面板 ::after 提示 + 386/467 固定 #rotate-hint；T-07 hintDisp=block", "suggestion": "竖屏只保留一处提示；背板加深压暗，按钮/文字对比过 4.5:1"}
+  ],
+  "metricsBefore": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 6,
+    "P3": 2,
+    "resolved": 15,
+    "partial": 6,
+    "open": 4,
+    "newFindings": 4,
+    "scores": {"视觉层级": 8, "可读性": 7, "一致性": 7, "可发现性": 7, "移动端适配": 7, "细节": 7}
+  },
+  "metricsAfter": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 3,
+    "P3": 2,
+    "resolved": 10,
+    "partial": 3,
+    "open": 1,
+    "newFindings": 2,
+    "scores": {"视觉层级": 8, "可读性": 8, "一致性": 8, "可发现性": 7, "移动端适配": 7, "细节": 8}
+  },
+  "unverified": [
+    "暂停「用时」932:28/934:01/940:21 数值异常偏大，疑无头采集 elapsed 口径，真机实骑需复核计时是否正确（观察项，未计新 bug）",
+    "未跑独立 Playwright 探针；对比度/热区/遮挡取自重采 JSON 与截图互证；review-latest.json 43/43 通过，本轮未重跑 iteration-review.cjs",
+    "触屏为无头 844×390 / 390×844 模拟，未真机点按；<800px 窄屏断点、安全区、触控反馈、手掌遮挡未验证",
+    "WebGL 失败、路线数据加载失败、存档码解析失败、网络异常等空态/错误态本轮未覆盖",
+    "已知限制（行人仅 walk、车流剪影、门架牌偏大、低端 GPU 未测、真实立面贴图未还原）不计入新发现"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "verdict": "pass-with-observations",
+  "verdictText": "迭代1 遗留 3 条全部回填并复测通过；迭代2 新增功能面实测无阻断问题，仅留 2 条 P3 观察项（城市回路线后偏航文案未刷新、经典 toast 结构仍嵌套 HUD）。",
+  "p0Remaining": 0,
+  "p1Remaining": 0,
+  "p2Remaining": 0,
+  "p3Remaining": 0,
+  "resolved": [
+    {
+      "id": "QA-11",
+      "level": "P3",
+      "title": "非暂停类 toast 随 HUD 隐藏不可见（城市 toast 移出 #hud、fixed 定位）",
+      "status": "已修复",
+      "evidence": "城市隐藏 HUD 后触发回路线 toast：parent=BODY、position=fixed、z-index=26、show=true、opacity≈0.96，文案「已回到最近路线 · 泰然三路 → 泰然五路 支路口」；HUD 仍 visibility:hidden，恢复浮钮「显示界面」在屏。qa-retest2-result.json → city.toastWhileHidden / hudAfterHide；evidence/rt2-city-toast-hidden.png；源码 city.html:186,240,241。经典 toast 结构残留见 QA-R2-02。"
+    },
+    {
+      "id": "QA-R-01",
+      "level": "P3",
+      "title": "城市触屏按钮文案带键盘键名「H」",
+      "status": "已修复",
+      "evidence": "#btn-hud 文本「隐藏界面」、#btn-restore-hud 文本「显示界面」，无「H」键名；触屏顶栏同步。qa-retest2-result.json → city.labels / cityTouch.topActions；源码 city.html:234,241。"
+    },
+    {
+      "id": "QA-R-02",
+      "level": "P3",
+      "title": "不足 30s 自由兜风仍计入 freeRuns",
+      "status": "已修复",
+      "evidence": "10s 局 timed=false、freeRuns=0；60s 局 timed=true、freeRuns=1。qa-retest2-result.json → city.freeRuns；源码 city_main.js:299,325,327（if (timed) 才累加 freeRuns）。"
+    },
+    {
+      "id": "COV-shop",
+      "level": "覆盖项",
+      "title": "店铺选择层：打开/不买/购买/Esc 关闭/暂停时关闭",
+      "status": "已验证",
+      "evidence": "面板 2 选项（买/不买）+ 取消；不买钱包 50、purchased=0；买钱包 50→45、心态 70→76、purchased=1、面板关闭；Esc 关闭；暂停时先取消店铺再进暂停态（pauseVisible=true、shopChoice=null、面板隐藏）。qa-retest2-result.json → classic.shopOpen/shopLeave/shopBuy/shopEsc/shopPause；采集 classic/A06-店铺选择层.png；源码 sim.js:345-383、main.js:757,870-875。"
+    },
+    {
+      "id": "COV-event-density",
+      "level": "覆盖项",
+      "title": "事件密度与结算事件进度/结局解锁",
+      "status": "已验证",
+      "evidence": "首事件 5.0s；分段间隔 S1 10–15 / S2 8–12 / S3 6–9 / S4 8–12 / S5 8–12；事件总数 58。化解 1 事件后到家：结算行「事件进度 1 / 58 · 结局解锁 1 / 7（本局新解锁：平凡的一天）｜本地最佳…共 1 局」。qa-retest2-result.json → classic.eventConfig/result；evidence/rt2-classic-result.png；源码 sim.js:170,199-203、hud.js:101-110。"
+    },
+    {
+      "id": "COV-first-person",
+      "level": "覆盖项",
+      "title": "第一人称隐藏后视镜/仪表/屏幕/护盾，追尾恢复",
+      "status": "已验证",
+      "evidence": "first：mirrors/dash/screen/shield 全部 false；chase：全部 true。qa-retest2-result.json → classic.firstPerson/chasePerson；采集 classic/A08-第一人称视角.png。"
+    },
+    {
+      "id": "COV-nav",
+      "level": "覆盖项",
+      "title": "城市转向提示/偏航/回路线 + 触屏回路线按钮",
+      "status": "已验证",
+      "evidence": "偏航 40m：offRoute=true、提示 ↺「已偏航 · 按 R 回路线」；resetToRoute 后 offRoute=false、横向 7.4m、路名回深南大道辅路；触屏「回路线」按钮 58.7×36 可见。qa-retest2-result.json → city.offRoute/returnRoute、cityTouch.routeBtn；源码 city_main.js:236-240,819；city.html:231。"
+    },
+    {
+      "id": "COV-a11y",
+      "level": "覆盖项",
+      "title": "aria-pressed / 叠层 inert",
+      "status": "已验证",
+      "evidence": "模式/时段 chips aria-pressed 与选中态一致；开始/暂停/确认/结算叠层隐藏时 inert=true。qa-retest2-result.json → city.a11y；源码 city_main.js:263,792-793。"
+    },
+    {
+      "id": "COV-error-retry",
+      "level": "覆盖项",
+      "title": "加载/WebGL 失败态「重新加载」重试按钮",
+      "status": "已验证",
+      "evidence": "按钮 display=inline-flex、44×94、error 样式；点击 location.reload()。qa-retest2-result.json → classic.errorRetry；源码 hud.js:65,73、index.html:383-384,644。"
+    },
+    {
+      "id": "COV-portrait",
+      "level": "覆盖项",
+      "title": "竖屏 390×844 不横向溢出、结算主按钮可及",
+      "status": "已验证",
+      "evidence": "经典：overflowX=0，横屏提示 block，再骑一局 239.2×48 bottom 664.6 可见；城市：overflowX=0，主按钮 161.7×46 bottom 590.8 可见。qa-retest2-result.json → classicPortrait.overflow / cityTouch.portrait；evidence/rt2-classic-portrait.png。"
+    },
+    {
+      "id": "COV-freeze-regression",
+      "level": "覆盖项",
+      "title": "暂停冻结回归（事件密度提高后）",
+      "status": "已验证",
+      "evidence": "城市暂停 1.2s 内车流/行人/雨线/elapsed 位移 maxDelta=0，elapsed 0.33→0.33。qa-retest2-result.json → city.pauseFreeze；源码 city_main.js:515。"
+    }
+  ],
+  "open": [],
+  "newFindings": [
+    {
+      "id": "QA-R2-01",
+      "level": "P3",
+      "title": "城市回路线后偏航提示文案/箭头未刷新",
+      "evidence": "resetToRoute() 回到路线后 offRoute=false，但 turn 仍为 ↺「已偏航 · 按 R 回路线」，未刷新为直行或下一转向提示。qa-retest2-result.json → city.returnRoute。建议回路线复位后按当前路线方位重算 state.turn；低优先，不影响骑行安全。"
+    },
+    {
+      "id": "QA-R2-02",
+      "level": "P3",
+      "title": "经典 toast 结构仍嵌套在 #hud 内（城市已移出）",
+      "evidence": "index.html:412 #hud 开、455 #toast、465 闭；经典 toast 非 fixed 定位。经典无隐藏界面手势，toast 仅在开始/暂停/结算/拍照屏随 HUD 隐藏，实际可见性风险低；建议后续与城市对齐移出 HUD、统一 fixed 定位，记为结构债。"
+    }
+  ],
+  "metricsBefore": { "P0": 0, "P1": 0, "P2": 0, "P3": 1, "note": "迭代1 收尾：QA-11 部分修复开放；QA-R-01、QA-R-02 为迭代1 新发现 P3" },
+  "metricsAfter": { "P0": 0, "P1": 0, "P2": 0, "P3": 0, "newObservations": 2 },
+  "p0Cleared": true,
+  "regressionChecks": {
+    "consoleErrors": 0,
+    "reviewSelfCheck": "review-latest.json 43/43 通过，0 错误",
+    "smoke": "play-smoke GPU/lite 68/68；city GPU 45/45、lite 42/42（用户提供，未在本轮重跑）"
+  },
+  "unverified": [
+    "帧率/低端 GPU 表现：low-gpu-probe.json 不存在，集显/软件渲染长时表现未测；不做 FPS 结论。",
+    "城市里程口径：结算仍显示路线全长 7.8 km，未按实际行驶里程统计。",
+    "事件库全结局（7 种）、四季×五时段×七天气组合、46 事件逐条数值链未人工走查。",
+    "长时挂机、横竖屏动态切换、浏览器后退、localStorage 写坏/跨版本存档码对抗测试未覆盖。",
+    "城市竖屏横屏提示未呈现（设计取舍）；触屏振动/音效未测。",
+    "QA-R2-01、QA-R2-02 为建议级优化，未阻断本轮迭代闭环。"
+  ],
+  "evidenceFiles": [
+    "qa-retest2.cjs",
+    "qa-retest2-result.json",
+    "qa-diag5.cjs",
+    "qa-diag6.cjs",
+    "evidence/rt2-city-toast-hidden.png",
+    "evidence/rt2-city-touch.png",
+    "evidence/rt2-classic-result.png",
+    "evidence/rt2-classic-portrait.png"
+  ],
+  "crossReference": [
+    "验收/M0/迭代闭环/review-latest.json（43/43，0 错误）",
+    "验收/M0/专家团试玩-20261218/采集/ 33 张截图",
+    "web/play/{index,city}.html 与 src/{main,hud,input,sim,events46,city_main,city_map}.js"
+  ],
+  "probeErrors": []
+}

@@ -66,12 +66,12 @@ const EVENT_CUES = {
   T09: [c('evT01RiderPass', 0.46, 0, -0.25)],
   T10: [c('evT01RiderPass', 0.60, 0, 0.22)],
   R01: [c('evR01Drone', 0.68), c('evMegaphone', 0.50, 0.55, -0.1)],
-  R02: [c('evR02Police', 0.72)],
+  R02: [c('evR02Stop', 0.72)],
   R03: [c('evR06Fine', 0.58)],
   R04: [c('evR05WrongLane', 0.68)],
   R05: [c('evR05WrongLane', 0.68)],
   R06: [c('evR05WrongLane', 0.60)],
-  R07: [c('evR02Police', 0.50)],
+  R07: [c('evR02Stop', 0.50)],
   R08: [c('uiConfirm', 0.55, 0, 0, 'ui')],
   W01: [c('evW01RainSurge', 0.76)],
   W02: [c('evA05Splash', 0.65)],
@@ -101,7 +101,7 @@ const EVENT_CUES = {
 };
 const VISUAL_SFX = {
   rain: 'evW01RainSurge', splash: 'evA05Splash', golden: 'evF01Sunset', lights: 'evF02LightsShow',
-  police: 'evR02Police', drone: 'evR01Drone'
+  police: 'evR02Stop', drone: 'evR01Drone'
 };
 
 function releaseMoodOf(o) {

@@ -479,7 +479,7 @@ export function makeShopTexture(kind, aniso = 1) {
 function drawSign(g, width, height, text, opts = {}) {
   const {
     vertical = false,
-    color = '#ff4fa3',
+    color = '#f6b51d',
     accent = '#54e8ff',
     sub = '',
     dark = '#090b0f',

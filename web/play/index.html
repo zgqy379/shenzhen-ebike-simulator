@@ -180,7 +180,7 @@
   .rules-tip { margin-top: 6px; font-size: 11.5px; color: var(--dim); letter-spacing: .02em; }
   /* 竖屏提示（EXP-16）：仅开始界面给一行建议，不拦截、不弹窗 */
   @media (orientation: portrait) and (pointer: coarse) {
-    body.touch #start-screen .panel::after { content: "提示：横屏游玩视野更宽、触控更顺手"; display: block; margin-top: 8px; font-size: 12px; color: var(--amber); text-align: center; }
+    
   }
 
   /* event banner */
@@ -375,10 +375,39 @@
     #pause-screen .result-actions { margin-top: 6px; gap: 8px; }
     #pause-screen .result-actions .btn-primary, #pause-screen .result-actions .btn-ghost { min-height: 44px; height: 44px; padding: 6px 14px; font-size: 16px; }
   }
+  /* ---- 迭代 2：经典 UI 收口 ---- */
+  #weather-chip { display: none !important; } /* 顶部时钟卡已含「季节·时段」，不再重复天气标签（UI-08） */
+  #event-name { display: none; } /* 事件编号不对外露（UI-17），保留 DOM 供测 */
+  .hint-bar { transition: opacity .45s ease; }
+  body.keys-faded .hint-bar { opacity: 0; pointer-events: none; }
+  #loader-retry { display: none; margin-top: 4px; min-height: 44px; padding: 8px 20px; border: 1px solid var(--line-2); background: transparent; color: var(--paper); font-family: var(--body); font-size: 13px; cursor: pointer; }
+  #loader.error #loader-retry { display: inline-flex !important; align-items: center; }
+  .pause-stats { margin: 6px 0 2px; font-family: var(--digit); font-size: 11px; color: var(--dim); letter-spacing: .04em; }
+  #rotate-hint { display: none; position: fixed; left: 50%; bottom: calc(8px + var(--safe-b)); transform: translateX(-50%); z-index: 45; padding: 5px 12px; background: rgba(12, 11, 10, .88); border: 1px solid var(--line-2); color: var(--amber); font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate-hint { display: block; } }
+  /* 店铺选择层（2–3 个选项） */
+  #shop-screen { background: rgba(7, 7, 6, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 28; }
+  #shop-screen .panel { width: min(460px, 90vw); max-height: calc(100vh - 16px); overflow: auto; padding: 18px 22px; background: #12100d; border: 1px solid var(--line-2); border-top: 3px solid var(--amber); border-radius: 3px; }
+  #shop-screen .kicker { font-family: var(--digit); font-size: 10.5px; letter-spacing: .14em; color: var(--amber); }
+  #shop-screen h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 4px 0 2px; }
+  #shop-screen .sub { font-size: 12.5px; color: var(--dim); line-height: 1.6; margin-bottom: 10px; }
+  .shop-choices { display: flex; flex-direction: column; gap: 8px; }
+  .shop-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 9px 12px; text-align: left; background: rgba(242, 236, 224, .04); border: 1px solid var(--line); border-radius: 3px; color: var(--paper); font-family: var(--body); font-size: 13px; cursor: pointer; }
+  .shop-choice:hover, .shop-choice:focus-visible { border-color: var(--amber); }
+  .shop-choice small { display: block; color: var(--dim); font-size: 11px; margin-top: 2px; }
+  .shop-choice b { color: var(--amber); font-family: var(--digit); font-weight: 400; white-space: nowrap; }
+  #shop-screen .result-actions { margin-top: 10px; }
+  @media (max-height: 560px) {
+    #shop-screen .panel { padding: 10px 16px; }
+    #shop-screen h2 { font-size: 22px; }
+    #shop-screen .sub { font-size: 11px; margin-bottom: 6px; }
+    .shop-choices { gap: 6px; }
+    .shop-choice { min-height: 44px; padding: 6px 10px; font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
-<canvas id="scene" aria-label="深圳电鸡模拟器骑行场景"></canvas>
+<canvas id="scene" tabindex="0" aria-label="深圳电鸡模拟器骑行场景（方向键/WASD 操控，Tab 在控件间移动）"></canvas>
 
 <div id="hud" class="hidden">
   <div class="hud-top">
@@ -435,12 +464,24 @@
   </div>
 </div>
 <div id="flash"></div>
+<div id="rotate-hint">提示：横屏视野更宽、触控更顺手</div>
 
 <!-- 拍照模式 -->
 <div id="photo-ui" class="hidden">
   <div class="vf tl"></div><div class="vf tr"></div><div class="vf bl"></div><div class="vf br"></div>
   <div id="photo-count">拍照模式</div>
   <div id="photo-bar">拖动旋转 · 滚轮缩放 · Enter 拍照 · Tab 退出</div>
+</div>
+
+<!-- 店铺选择层（减速靠近 → 按 E 打开，2 个选项：买 / 不买） -->
+<div id="shop-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shop-name">
+  <div class="panel">
+    <div class="kicker">路边店铺</div>
+    <h2 id="shop-name">老街糖水铺</h2>
+    <div class="sub" id="shop-desc"></div>
+    <div class="shop-choices" id="shop-choices"></div>
+    <div class="result-actions"><button class="btn-ghost" id="btn-shop-cancel">只是看看，不买</button></div>
+  </div>
 </div>
 
 <!-- 开始界面 -->
@@ -451,11 +492,11 @@
     <div class="brand-en">SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M</div>
     <p class="lead" id="start-lead">下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。<br>不赶时间，就慢慢骑。</p>
     <div class="start-route">
-      <div class="stop"><b>S1</b>园区出口</div>
-      <div class="stop"><b>S2</b>商务辅道</div>
-      <div class="stop"><b>S3</b>三分离</div>
+      <div class="stop"><b>S1</b>写字楼园区出口</div>
+      <div class="stop"><b>S2</b>商务区辅道</div>
+      <div class="stop"><b>S3</b>主干道三分离</div>
       <div class="stop"><b>S4</b>步行街 · 推车</div>
-      <div class="stop"><b>S5</b>白石洲深巷</div>
+      <div class="stop"><b>S5</b>城中村深巷</div>
     </div>
     <div class="start-meta">800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车</div>
     <div class="rules-tip">规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行</div>
@@ -523,6 +564,7 @@
     <div class="kicker">暂停</div>
     <h2 id="pause-title">已暂停</h2>
     <div class="sub">下班路，不赶时间。可随时切换季节、时段与天气。</div>
+    <div class="pause-stats" id="pause-stats"></div>
     <div class="divider"></div>
     <div class="climate-row"><span class="label">季节</span>
       <div class="choice-row" id="pause-season">
@@ -599,6 +641,7 @@
   <div class="title">深圳电鸡模拟器</div>
   <div class="bar"><i></i></div>
   <div id="loader-text">正在装车…</div>
+  <button id="loader-retry" type="button">重新加载</button>
 </div>
 
 <script type="importmap">

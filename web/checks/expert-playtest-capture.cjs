@@ -249,7 +249,10 @@ async function classic(browser, port, capture, diag, pushErr) {
     await capture(page, 'classic', 'A05-店铺互动提示.png', '经典五段 · 靠近糖水铺的 E 互动提示');
     await page.keyboard.press('KeyE').catch(e => pushErr('classic shop E', e));
     await sleep(700);
-    await capture(page, 'classic', 'A06-店铺购买后.png', '经典五段 · 购买后 toast 与心态/钱包变化');
+    await capture(page, 'classic', 'A06-店铺选择层.png', '经典五段 · 店铺选择层（来一份 / 只是看看）');
+    await page.click('#shop-choices .shop-choice[data-shop-choice="0"]').catch(e => pushErr('classic shop choose', e));
+    await sleep(700);
+    await capture(page, 'classic', 'A06b-店铺购买后.png', '经典五段 · 购买后 toast 与心态/钱包变化');
     await page.keyboard.press('Escape').catch(e => pushErr('classic esc', e));
     await sleep(700);
     await capture(page, 'classic', 'A07-暂停面板.png', '经典五段 · 暂停面板');

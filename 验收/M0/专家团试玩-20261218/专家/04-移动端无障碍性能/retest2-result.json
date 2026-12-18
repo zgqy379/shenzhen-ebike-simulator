@@ -1,0 +1,3497 @@
+{
+ "viewports": {
+  "landscape-844x390": {
+   "classic": {
+    "start": {
+     "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "name": "春",
+       "rect": {
+        "x": 85,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "夏",
+       "rect": {
+        "x": 129,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "秋",
+       "rect": {
+        "x": 173,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "冬",
+       "rect": {
+        "x": 217,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天",
+       "rect": {
+        "x": 85,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏",
+       "rect": {
+        "x": 129,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "蓝调",
+       "rect": {
+        "x": 173,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜",
+       "rect": {
+        "x": 217,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "深夜",
+       "rect": {
+        "x": 261,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "晴",
+       "rect": {
+        "x": 85,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "阴",
+       "rect": {
+        "x": 129,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "小雨",
+       "rect": {
+        "x": 173,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "暴雨",
+       "rect": {
+        "x": 217,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雷暴",
+       "rect": {
+        "x": 261,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "台风前",
+       "rect": {
+        "x": 305,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "回南天",
+       "rect": {
+        "x": 349,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜霓虹",
+       "rect": {
+        "x": 85,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏雨后",
+       "rect": {
+        "x": 139,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "晴日街景",
+       "rect": {
+        "x": 193,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 → 入夜",
+       "rect": {
+        "x": 247,
+        "y": 226,
+        "w": 72,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始骑行",
+       "rect": {
+        "x": 51,
+        "y": 276,
+        "w": 636,
+        "h": 48
+       },
+       "fs": 17,
+       "cr": 10.26,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      },
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km ",
+       "rect": {
+        "x": 51,
+        "y": 330,
+        "w": 636,
+        "h": 44
+       },
+       "fs": 12,
+       "cr": 10.24,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      }
+     ],
+     "chips": [
+      {
+       "name": "春",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 85,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "夏",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 129,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "秋",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 173,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "冬",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 217,
+        "y": 90,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "白天",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 85,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 129,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "蓝调",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 173,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 217,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "深夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 261,
+        "y": 134,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "晴",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 85,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "阴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 129,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "小雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 173,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "暴雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 217,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "雷暴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 261,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "台风前",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 305,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "回南天",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 349,
+        "y": 178,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "雨夜霓虹",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 85,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏雨后",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 139,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       }
+      },
+      {
+       "name": "晴日街景",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 193,
+        "y": 226,
+        "w": 54,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏 → 入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 247,
+        "y": 226,
+        "w": 72,
+        "h": 44
+       }
+      },
+      {
+       "name": "导入",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "春",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "夏",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "秋",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "冬",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "白天",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "黄昏",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "蓝调",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "深夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "晴",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "阴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "小雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "暴雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "雷暴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "台风前",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "回南天",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "雨夜霓虹",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "黄昏雨后",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "晴日街景",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "黄昏 → 入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "画质：高（GTAO 开）",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "声音：开",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "配乐：开",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "复制存档码",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "canvasInfo": {
+      "tabindex": 0,
+      "ariaLabel": "深圳电鸡模拟器骑行场景（方向键/WASD 操控，Tab 在控件间移动）",
+      "role": null
+     },
+     "overlays": [
+      {
+       "id": "shop-screen",
+       "hidden": true,
+       "inert": false,
+       "ariaHidden": null
+      },
+      {
+       "id": "start-screen",
+       "hidden": false,
+       "inert": false,
+       "ariaHidden": null
+      },
+      {
+       "id": "pause-screen",
+       "hidden": true,
+       "inert": false,
+       "ariaHidden": null
+      },
+      {
+       "id": "result-screen",
+       "hidden": true,
+       "inert": false,
+       "ariaHidden": null
+      }
+     ],
+     "hintInfo": {
+      "display": "none",
+      "text": "提示：横屏视野更宽、触控更顺手"
+     },
+     "retryInfo": {
+      "exists": true,
+      "minHeight": "44px",
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "miniInfo": null,
+     "footInfo": null,
+     "ariaCount": 57,
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "tabTrace": [
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战"
+      },
+      {
+       "tag": "body",
+       "id": ""
+      },
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "春"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "夏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "秋"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "冬"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "蓝调"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "深夜"
+      }
+     ]
+    },
+    "rmState": {
+     "phase": "ready"
+    },
+    "errs": []
+   },
+   "city": {
+    "start": {
+     "viewport": {
+      "w": 844,
+      "h": 390,
+      "dpr": 2
+     },
+     "body": "touch mode-free",
+     "doc": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风",
+       "rect": {
+        "x": 86,
+        "y": 97,
+        "w": 60,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 16.72,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时",
+       "rect": {
+        "x": 160,
+        "y": 97,
+        "w": 105,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30",
+       "rect": {
+        "x": 86,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 16.72,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 17:40",
+       "rect": {
+        "x": 170,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜 20:00",
+       "rect": {
+        "x": 253,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜 21:10",
+       "rect": {
+        "x": 336,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始兜风 · 7.8 km",
+       "rect": {
+        "x": 42,
+        "y": 268,
+        "w": 600,
+        "h": 56
+       },
+       "fs": 17,
+       "cr": 10.2,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "name": "← 返回五段章节",
+       "rect": {
+        "x": 42,
+        "y": 328,
+        "w": 80,
+        "h": 44
+       },
+       "fs": 10,
+       "cr": 9.34,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      }
+     ],
+     "chips": [
+      {
+       "name": "自由兜风",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 86,
+        "y": 97,
+        "w": 60,
+        "h": 44
+       }
+      },
+      {
+       "name": "路线挑战 · 计时",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 160,
+        "y": 97,
+        "w": 105,
+        "h": 44
+       }
+      },
+      {
+       "name": "白天 15:30",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 86,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏 17:40",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 170,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "入夜 20:00",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 253,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "雨夜 21:10",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 336,
+        "y": 218,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "白天 15:30",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 205,
+        "y": 186,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏 17:40",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 288,
+        "y": 186,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "入夜 20:00",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 372,
+        "y": 186,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "雨夜 21:10",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 455,
+        "y": 186,
+        "w": 69,
+        "h": 44
+       }
+      }
+     ],
+     "canvasInfo": {
+      "tabindex": 0,
+      "ariaLabel": "深圳电鸡模拟器真实地图场景",
+      "role": null
+     },
+     "overlays": [
+      {
+       "id": "start-screen",
+       "hidden": false,
+       "inert": false,
+       "ariaHidden": "false"
+      },
+      {
+       "id": "pause-screen",
+       "hidden": true,
+       "inert": true,
+       "ariaHidden": "true"
+      },
+      {
+       "id": "confirm-screen",
+       "hidden": true,
+       "inert": true,
+       "ariaHidden": "true"
+      },
+      {
+       "id": "result-screen",
+       "hidden": true,
+       "inert": true,
+       "ariaHidden": "true"
+      }
+     ],
+     "hintInfo": null,
+     "retryInfo": {
+      "exists": false
+     },
+     "miniInfo": {
+      "rect": {
+       "x": 674,
+       "y": 18,
+       "w": 148,
+       "h": 171
+      }
+     },
+     "footInfo": {
+      "rect": {
+       "x": 42,
+       "y": 328,
+       "w": 80,
+       "h": 44
+      },
+      "h": 44
+     },
+     "ariaCount": 31,
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "tabTrace": [
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 17:40"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜 20:00"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜 21:10"
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始兜风 · 7.8 km"
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "name": "← 返回五段章节"
+      },
+      {
+       "tag": "body",
+       "id": ""
+      },
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30"
+      }
+     ]
+    },
+    "rmState": {
+     "reducedMotion": false,
+     "phase": "ready",
+     "paused": false
+    },
+    "errs": []
+   }
+  },
+  "portrait-390x844": {
+   "classic": {
+    "start": {
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+     },
+     "body": "touch",
+     "doc": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "name": "春",
+       "rect": {
+        "x": 61,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "夏",
+       "rect": {
+        "x": 105,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "秋",
+       "rect": {
+        "x": 149,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "冬",
+       "rect": {
+        "x": 193,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天",
+       "rect": {
+        "x": 61,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏",
+       "rect": {
+        "x": 105,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "蓝调",
+       "rect": {
+        "x": 149,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜",
+       "rect": {
+        "x": 193,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "深夜",
+       "rect": {
+        "x": 237,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "晴",
+       "rect": {
+        "x": 61,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 17.03,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "阴",
+       "rect": {
+        "x": 105,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "小雨",
+       "rect": {
+        "x": 149,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "暴雨",
+       "rect": {
+        "x": 193,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雷暴",
+       "rect": {
+        "x": 237,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "台风前",
+       "rect": {
+        "x": 281,
+        "y": 433,
+        "w": 46,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "回南天",
+       "rect": {
+        "x": 61,
+        "y": 477,
+        "w": 46,
+        "h": 44
+       },
+       "fs": 12.5,
+       "cr": 9.33,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜霓虹",
+       "rect": {
+        "x": 61,
+        "y": 530,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏雨后",
+       "rect": {
+        "x": 115,
+        "y": 530,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "晴日街景",
+       "rect": {
+        "x": 169,
+        "y": 530,
+        "w": 54,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 → 入夜",
+       "rect": {
+        "x": 223,
+        "y": 530,
+        "w": 72,
+        "h": 44
+       },
+       "fs": 11.5,
+       "cr": 6.74,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始骑行",
+       "rect": {
+        "x": 23,
+        "y": 586,
+        "w": 339,
+        "h": 48
+       },
+       "fs": 20,
+       "cr": 10.26,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      },
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km ",
+       "rect": {
+        "x": 23,
+        "y": 640,
+        "w": 339,
+        "h": 44
+       },
+       "fs": 12,
+       "cr": 10.24,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      }
+     ],
+     "chips": [
+      {
+       "name": "春",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 61,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "夏",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 105,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "秋",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 149,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "冬",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 193,
+        "y": 343,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "白天",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 61,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 105,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "蓝调",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 149,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 193,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "深夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 237,
+        "y": 388,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "晴",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 61,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "阴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 105,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "小雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 149,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "暴雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 193,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "雷暴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 237,
+        "y": 433,
+        "w": 44,
+        "h": 44
+       }
+      },
+      {
+       "name": "台风前",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 281,
+        "y": 433,
+        "w": 46,
+        "h": 44
+       }
+      },
+      {
+       "name": "回南天",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 61,
+        "y": 477,
+        "w": 46,
+        "h": 44
+       }
+      },
+      {
+       "name": "雨夜霓虹",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 61,
+        "y": 530,
+        "w": 54,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏雨后",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 115,
+        "y": 530,
+        "w": 54,
+        "h": 44
+       }
+      },
+      {
+       "name": "晴日街景",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 169,
+        "y": 530,
+        "w": 54,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏 → 入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 223,
+        "y": 530,
+        "w": 72,
+        "h": 44
+       }
+      },
+      {
+       "name": "导入",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "春",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "夏",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "秋",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "冬",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "白天",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "黄昏",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "蓝调",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "深夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "晴",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "阴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "小雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "暴雨",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "雷暴",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "台风前",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "回南天",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "雨夜霓虹",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "黄昏雨后",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "晴日街景",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "黄昏 → 入夜",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "画质：高（GTAO 开）",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "声音：开",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "配乐：开",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "name": "复制存档码",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "canvasInfo": {
+      "tabindex": 0,
+      "ariaLabel": "深圳电鸡模拟器骑行场景（方向键/WASD 操控，Tab 在控件间移动）",
+      "role": null
+     },
+     "overlays": [
+      {
+       "id": "shop-screen",
+       "hidden": true,
+       "inert": false,
+       "ariaHidden": null
+      },
+      {
+       "id": "start-screen",
+       "hidden": false,
+       "inert": false,
+       "ariaHidden": null
+      },
+      {
+       "id": "pause-screen",
+       "hidden": true,
+       "inert": false,
+       "ariaHidden": null
+      },
+      {
+       "id": "result-screen",
+       "hidden": true,
+       "inert": false,
+       "ariaHidden": null
+      }
+     ],
+     "hintInfo": {
+      "display": "block",
+      "text": "提示：横屏视野更宽、触控更顺手"
+     },
+     "retryInfo": {
+      "exists": true,
+      "minHeight": "44px",
+      "display": "none",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "miniInfo": null,
+     "footInfo": null,
+     "ariaCount": 57,
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "tabTrace": [
+      {
+       "tag": "a",
+       "id": "btn-city",
+       "name": "真实地图模式 · 自由兜风 / 路线挑战"
+      },
+      {
+       "tag": "body",
+       "id": ""
+      },
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "春"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "夏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "秋"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "冬"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "蓝调"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "深夜"
+      }
+     ]
+    },
+    "rmState": {
+     "phase": "ready"
+    },
+    "errs": []
+   },
+   "city": {
+    "start": {
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+     },
+     "body": "touch mode-free",
+     "doc": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+     },
+     "controls": [
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风",
+       "rect": {
+        "x": 44,
+        "y": 230,
+        "w": 60,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 17.07,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时",
+       "rect": {
+        "x": 118,
+        "y": 230,
+        "w": 105,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30",
+       "rect": {
+        "x": 44,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 17.07,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "true",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 17:40",
+       "rect": {
+        "x": 127,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜 20:00",
+       "rect": {
+        "x": 211,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜 21:10",
+       "rect": {
+        "x": 44,
+        "y": 556,
+        "w": 69,
+        "h": 44
+       },
+       "fs": 13,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": "false",
+       "tabIndex": 0
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始兜风 · 7.8 km",
+       "rect": {
+        "x": 0,
+        "y": 696,
+        "w": 351,
+        "h": 56
+       },
+       "fs": 22,
+       "cr": 10.2,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "name": "← 返回五段章节",
+       "rect": {
+        "x": 0,
+        "y": 806,
+        "w": 87,
+        "h": 44
+       },
+       "fs": 11,
+       "cr": 9.54,
+       "missingName": false,
+       "ariaLabel": false,
+       "ariaPressed": null,
+       "tabIndex": 0
+      }
+     ],
+     "chips": [
+      {
+       "name": "自由兜风",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 44,
+        "y": 230,
+        "w": 60,
+        "h": 44
+       }
+      },
+      {
+       "name": "路线挑战 · 计时",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 118,
+        "y": 230,
+        "w": 105,
+        "h": 44
+       }
+      },
+      {
+       "name": "白天 15:30",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 44,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏 17:40",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 127,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "入夜 20:00",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 211,
+        "y": 512,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "雨夜 21:10",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 44,
+        "y": 556,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "白天 15:30",
+       "pressed": "true",
+       "active": true,
+       "rect": {
+        "x": 96,
+        "y": 360,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "黄昏 17:40",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 180,
+        "y": 360,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "入夜 20:00",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 263,
+        "y": 360,
+        "w": 69,
+        "h": 44
+       }
+      },
+      {
+       "name": "雨夜 21:10",
+       "pressed": "false",
+       "active": false,
+       "rect": {
+        "x": 96,
+        "y": 404,
+        "w": 69,
+        "h": 44
+       }
+      }
+     ],
+     "canvasInfo": {
+      "tabindex": 0,
+      "ariaLabel": "深圳电鸡模拟器真实地图场景",
+      "role": null
+     },
+     "overlays": [
+      {
+       "id": "start-screen",
+       "hidden": false,
+       "inert": false,
+       "ariaHidden": "false"
+      },
+      {
+       "id": "pause-screen",
+       "hidden": true,
+       "inert": true,
+       "ariaHidden": "true"
+      },
+      {
+       "id": "confirm-screen",
+       "hidden": true,
+       "inert": true,
+       "ariaHidden": "true"
+      },
+      {
+       "id": "result-screen",
+       "hidden": true,
+       "inert": true,
+       "ariaHidden": "true"
+      }
+     ],
+     "hintInfo": null,
+     "retryInfo": {
+      "exists": false
+     },
+     "miniInfo": {
+      "rect": {
+       "x": 220,
+       "y": 18,
+       "w": 148,
+       "h": 167
+      }
+     },
+     "footInfo": {
+      "rect": {
+       "x": 0,
+       "y": 806,
+       "w": 87,
+       "h": 44
+      },
+      "h": 44
+     },
+     "ariaCount": 31,
+     "rmCss": true,
+     "viewportContent": "width=device-width, initial-scale=1, viewport-fit=cover",
+     "tabTrace": [
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "黄昏 17:40"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "入夜 20:00"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "雨夜 21:10"
+      },
+      {
+       "tag": "button",
+       "id": "btn-start",
+       "name": "开始兜风 · 7.8 km"
+      },
+      {
+       "tag": "a",
+       "id": "",
+       "name": "← 返回五段章节"
+      },
+      {
+       "tag": "body",
+       "id": ""
+      },
+      {
+       "tag": "canvas",
+       "id": "scene",
+       "name": ""
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "自由兜风"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "路线挑战 · 计时"
+      },
+      {
+       "tag": "button",
+       "id": "",
+       "name": "白天 15:30"
+      }
+     ]
+    },
+    "rmState": {
+     "reducedMotion": false,
+     "phase": "ready",
+     "paused": false
+    },
+    "errs": []
+   }
+  }
+ },
+ "flows": {
+  "classic-landscape-844x390": {
+   "ev": {
+    "visible": true,
+    "banner": {
+     "x": 207,
+     "y": 91,
+     "w": 430,
+     "h": 283
+    }
+   },
+   "pause": {
+    "visible": true,
+    "panel": {
+     "y": 21,
+     "h": 352,
+     "sh": 352
+    },
+    "vh": 390,
+    "btns": [
+     {
+      "name": "春",
+      "rect": {
+       "x": 87,
+       "y": 80,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "夏",
+      "rect": {
+       "x": 135,
+       "y": 80,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "秋",
+      "rect": {
+       "x": 183,
+       "y": 80,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "冬",
+      "rect": {
+       "x": 231,
+       "y": 80,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "白天",
+      "rect": {
+       "x": 87,
+       "y": 124,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "黄昏",
+      "rect": {
+       "x": 135,
+       "y": 124,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "蓝调",
+      "rect": {
+       "x": 183,
+       "y": 124,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "入夜",
+      "rect": {
+       "x": 231,
+       "y": 124,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "深夜",
+      "rect": {
+       "x": 279,
+       "y": 124,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "晴",
+      "rect": {
+       "x": 87,
+       "y": 168,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "阴",
+      "rect": {
+       "x": 135,
+       "y": 168,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "小雨",
+      "rect": {
+       "x": 183,
+       "y": 168,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "暴雨",
+      "rect": {
+       "x": 231,
+       "y": 168,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "雷暴",
+      "rect": {
+       "x": 279,
+       "y": 168,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "台风前",
+      "rect": {
+       "x": 327,
+       "y": 168,
+       "w": 46,
+       "h": 44
+      }
+     },
+     {
+      "name": "回南天",
+      "rect": {
+       "x": 376,
+       "y": 168,
+       "w": 46,
+       "h": 44
+      }
+     },
+     {
+      "name": "雨夜霓虹",
+      "rect": {
+       "x": 87,
+       "y": 216,
+       "w": 54,
+       "h": 44
+      }
+     },
+     {
+      "name": "黄昏雨后",
+      "rect": {
+       "x": 145,
+       "y": 216,
+       "w": 54,
+       "h": 44
+      }
+     },
+     {
+      "name": "晴日街景",
+      "rect": {
+       "x": 203,
+       "y": 216,
+       "w": 54,
+       "h": 44
+      }
+     },
+     {
+      "name": "黄昏 → 入夜",
+      "rect": {
+       "x": 261,
+       "y": 216,
+       "w": 72,
+       "h": 44
+      }
+     },
+     {
+      "name": "画质：高（GTAO 开）",
+      "rect": {
+       "x": 51,
+       "y": 265,
+       "w": 146,
+       "h": 44
+      }
+     },
+     {
+      "name": "声音：开",
+      "rect": {
+       "x": 201,
+       "y": 265,
+       "w": 74,
+       "h": 44
+      }
+     },
+     {
+      "name": "配乐：开",
+      "rect": {
+       "x": 279,
+       "y": 265,
+       "w": 74,
+       "h": 44
+      }
+     },
+     {
+      "name": "继续骑行",
+      "rect": {
+       "x": 51,
+       "y": 325,
+       "w": 534,
+       "h": 44
+      }
+     },
+     {
+      "name": "重新开始",
+      "rect": {
+       "x": 593,
+       "y": 315,
+       "w": 94,
+       "h": 44
+      }
+     }
+    ]
+   },
+   "result": {
+    "visible": false,
+    "panel": {
+     "y": 0,
+     "h": 0,
+     "sh": 0
+    },
+    "vh": 390,
+    "btns": [
+     {
+      "name": "复制存档码",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "name": "再骑一局",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "name": "回到开始",
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     }
+    ]
+   }
+  },
+  "city-landscape-844x390": {
+   "cityPause": {
+    "visible": true,
+    "buttons": [
+     "白天 15:30",
+     "黄昏 17:40",
+     "入夜 20:00",
+     "雨夜 21:10",
+     "继续骑行",
+     "重新开始",
+     "结束并退出"
+    ]
+   },
+   "confirm": {
+    "visible": true,
+    "buttons": [
+     "继续骑行",
+     "退出到开始界面"
+    ]
+   },
+   "cityResult": {
+    "visible": true,
+    "panel": {
+     "y": 73,
+     "h": 243,
+     "sh": 239
+    },
+    "vh": 390,
+    "btns": [
+     {
+      "name": "再骑一次",
+      "rect": {
+       "x": 161,
+       "y": 260,
+       "w": 288,
+       "h": 44
+      }
+     },
+     {
+      "name": "换个时段 / 玩法",
+      "rect": {
+       "x": 457,
+       "y": 260,
+       "w": 122,
+       "h": 44
+      }
+     },
+     {
+      "name": "回五段章节",
+      "rect": {
+       "x": 587,
+       "y": 260,
+       "w": 96,
+       "h": 44
+      }
+     }
+    ]
+   }
+  },
+  "classic-portrait-390x844": {
+   "ev": {
+    "visible": true,
+    "banner": {
+     "x": 96,
+     "y": 520,
+     "w": 199,
+     "h": 308
+    }
+   },
+   "pause": {
+    "visible": true,
+    "panel": {
+     "y": 16,
+     "h": 508,
+     "sh": 508
+    },
+    "vh": 844,
+    "btns": [
+     {
+      "name": "春",
+      "rect": {
+       "x": 61,
+       "y": 153,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "夏",
+      "rect": {
+       "x": 105,
+       "y": 153,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "秋",
+      "rect": {
+       "x": 149,
+       "y": 153,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "冬",
+      "rect": {
+       "x": 193,
+       "y": 153,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "白天",
+      "rect": {
+       "x": 61,
+       "y": 198,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "黄昏",
+      "rect": {
+       "x": 105,
+       "y": 198,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "蓝调",
+      "rect": {
+       "x": 149,
+       "y": 198,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "入夜",
+      "rect": {
+       "x": 193,
+       "y": 198,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "深夜",
+      "rect": {
+       "x": 237,
+       "y": 198,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "晴",
+      "rect": {
+       "x": 61,
+       "y": 243,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "阴",
+      "rect": {
+       "x": 105,
+       "y": 243,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "小雨",
+      "rect": {
+       "x": 149,
+       "y": 243,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "暴雨",
+      "rect": {
+       "x": 193,
+       "y": 243,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "雷暴",
+      "rect": {
+       "x": 237,
+       "y": 243,
+       "w": 44,
+       "h": 44
+      }
+     },
+     {
+      "name": "台风前",
+      "rect": {
+       "x": 281,
+       "y": 243,
+       "w": 46,
+       "h": 44
+      }
+     },
+     {
+      "name": "回南天",
+      "rect": {
+       "x": 61,
+       "y": 287,
+       "w": 46,
+       "h": 44
+      }
+     },
+     {
+      "name": "雨夜霓虹",
+      "rect": {
+       "x": 61,
+       "y": 340,
+       "w": 54,
+       "h": 44
+      }
+     },
+     {
+      "name": "黄昏雨后",
+      "rect": {
+       "x": 115,
+       "y": 340,
+       "w": 54,
+       "h": 44
+      }
+     },
+     {
+      "name": "晴日街景",
+      "rect": {
+       "x": 169,
+       "y": 340,
+       "w": 54,
+       "h": 44
+      }
+     },
+     {
+      "name": "黄昏 → 入夜",
+      "rect": {
+       "x": 223,
+       "y": 340,
+       "w": 72,
+       "h": 44
+      }
+     },
+     {
+      "name": "画质：高（GTAO 开）",
+      "rect": {
+       "x": 23,
+       "y": 398,
+       "w": 146,
+       "h": 44
+      }
+     },
+     {
+      "name": "声音：开",
+      "rect": {
+       "x": 178,
+       "y": 398,
+       "w": 74,
+       "h": 44
+      }
+     },
+     {
+      "name": "配乐：开",
+      "rect": {
+       "x": 260,
+       "y": 398,
+       "w": 74,
+       "h": 44
+      }
+     },
+     {
+      "name": "继续骑行",
+      "rect": {
+       "x": 23,
+       "y": 470,
+       "w": 239,
+       "h": 48
+      }
+     },
+     {
+      "name": "重新开始",
+      "rect": {
+       "x": 273,
+       "y": 460,
+       "w": 90,
+       "h": 58
+      }
+     }
+    ]
+   },
+   "result": {
+    "visible": true,
+    "panel": {
+     "y": 16,
+     "h": 655,
+     "sh": 655
+    },
+    "vh": 844,
+    "btns": [
+     {
+      "name": "复制存档码",
+      "rect": {
+       "x": 275,
+       "y": 536,
+       "w": 77,
+       "h": 44
+      }
+     },
+     {
+      "name": "再骑一局",
+      "rect": {
+       "x": 23,
+       "y": 617,
+       "w": 239,
+       "h": 48
+      }
+     },
+     {
+      "name": "回到开始",
+      "rect": {
+       "x": 273,
+       "y": 607,
+       "w": 90,
+       "h": 58
+      }
+     }
+    ]
+   }
+  },
+  "city-portrait-390x844": {
+   "cityPause": {
+    "visible": true,
+    "buttons": [
+     "白天 15:30",
+     "黄昏 17:40",
+     "入夜 20:00",
+     "雨夜 21:10",
+     "继续骑行",
+     "重新开始",
+     "结束并退出"
+    ]
+   },
+   "confirm": {
+    "visible": true,
+    "buttons": [
+     "继续骑行",
+     "退出到开始界面"
+    ]
+   },
+   "cityResult": {
+    "visible": true,
+    "panel": {
+     "y": 174,
+     "h": 496,
+     "sh": 492
+    },
+    "vh": 844,
+    "btns": [
+     {
+      "name": "再骑一次",
+      "rect": {
+       "x": 52,
+       "y": 545,
+       "w": 162,
+       "h": 46
+      }
+     },
+     {
+      "name": "换个时段 / 玩法",
+      "rect": {
+       "x": 222,
+       "y": 545,
+       "w": 116,
+       "h": 46
+      }
+     },
+     {
+      "name": "回五段章节",
+      "rect": {
+       "x": 52,
+       "y": 599,
+       "w": 93,
+       "h": 46
+      }
+     }
+    ]
+   }
+  }
+ },
+ "offline": {
+  "core": {
+   "count": 75,
+   "mb": 6.03,
+   "missing": 0
+  },
+  "assets": {
+   "count": 79,
+   "mb": 32.18,
+   "missing": 0
+  },
+  "totalMB": 38.21
+ }
+}
