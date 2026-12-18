@@ -187,6 +187,22 @@ async function main() {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   hud.setLoaderText('搭建五段街景（S1 园区 → S5 白石洲深巷）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
+  // 迭代 4（P&S-06 / PS-R2-02）：七家目标店铺的门头高亮描边（进店提示出现时脉动，已购后常亮弱光）
+  const shopHlMat = new THREE.MeshBasicMaterial({ color: 0xf6b51d, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const shopHighlights = new Map();
+  let lastShopAnchor = null;
+  for (const sp of SHOP_SPOTS) {
+    const grp = new THREE.Group(); grp.name = 'shop-highlight-' + sp.id;
+    const bars = [[5.96, 0.065, 0, 0.52], [5.96, 0.065, 0, -0.52], [0.065, 1.04, -2.98, 0], [0.065, 1.04, 2.98, 0]];
+    for (const [bw, bh, bx, by] of bars) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), shopHlMat);
+      m.position.set(bx, by, 0); m.renderOrder = 3; grp.add(m);
+    }
+    grp.position.set(sp.side === 'L' ? -6.14 : 6.14, 3.62, sp.z);
+    grp.rotation.y = Math.PI / 2;
+    grp.visible = false; grp.userData.spot = sp.id;
+    scene.add(grp); shopHighlights.set(sp.id, grp);
+  }
   // 段间兜底地面（迭代 2 / P&S-11）：一条连续的暗色地坪盖住 S1–S5 交界与尽头可能的缝隙
   { const slab = new THREE.Mesh(new THREE.PlaneGeometry(140, 1050), new THREE.MeshStandardMaterial({ color: 0x0a0a0b, roughness: 0.96, metalness: 0.0 })); slab.rotation.x = -Math.PI / 2; slab.position.set(0, -0.045, -370); slab.receiveShadow = true; slab.name = 'ground-slab'; scene.add(slab); }
   if (state.lite && world.setReflections) world.setReflections(false);
@@ -967,9 +983,22 @@ async function main() {
     const st = sim.state;
     if (state.phase === 'playing' || state.phase === 'paused') {
       hud.update(st, sim.currentWeatherRule());
-      let shopPos = null;
-      if (st.shopPrompt) { try { const sx = st.shopPrompt.side === 'L' ? -6.2 : 6.2; _v.set(sx, 1.7, st.shopPrompt.z).project(camera); if (_v.z < 1 && isFinite(_v.x) && isFinite(_v.y)) shopPos = { x: Math.max(90, Math.min(window.innerWidth - 90, (_v.x * 0.5 + 0.5) * window.innerWidth)), y: Math.max(80, Math.min(window.innerHeight - 90, (-_v.y * 0.5 + 0.5) * window.innerHeight)) }; } catch (e) {} }
+      let shopPos = null; lastShopAnchor = null;
+      if (st.shopPrompt) {
+        try {
+          // 气泡锚定到店铺门头上方（而非路中央/车尾），并记录投影原始点供自检
+          const sx = st.shopPrompt.side === 'L' ? -6.2 : 6.2;
+          _v.set(sx, 3.05, st.shopPrompt.z).project(camera);
+          if (_v.z < 1 && isFinite(_v.x) && isFinite(_v.y)) {
+            const rawX = (_v.x * 0.5 + 0.5) * window.innerWidth, rawY = (-_v.y * 0.5 + 0.5) * window.innerHeight;
+            shopPos = { x: Math.max(160, Math.min(window.innerWidth - 160, rawX)), y: Math.max(76, Math.min(window.innerHeight - 150, rawY)), rawX: Math.round(rawX), rawY: Math.round(rawY), clamped: rawX !== Math.max(160, Math.min(window.innerWidth - 160, rawX)) || rawY !== Math.max(76, Math.min(window.innerHeight - 150, rawY)), spot: st.shopPrompt.id };
+            lastShopAnchor = shopPos;
+          }
+        } catch (e) {}
+      }
       hud.setShopPrompt(state.phase === 'playing' && !state.photoMode && !sim.shopChoice ? st.shopPrompt : null, shopPos);
+      // 迭代 4：门头高亮——当前可进店的铺面脉动，已购店铺常亮弱光
+      { let any = false; for (const [id, grp] of shopHighlights) { const cur = !!(st.shopPrompt && st.shopPrompt.id === id); const vis = (st.shopsVisited || []).includes(id); grp.visible = !!(cur || vis); if (grp.visible) any = true; } shopHlMat.opacity = state.reducedMotion ? 0.8 : (0.58 + Math.sin(performance.now() / 210) * 0.3); shopHlMat.visible = any; }
       try {
         const marks = [];
         for (const id of (st.shopsVisited || [])) {
@@ -1195,7 +1224,9 @@ async function main() {
     },
     audioState() { return audio.state(); },
     pedestriansInfo() { return pedestrians.info(); },
-    worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; }
+    worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; },
+    shopHighlightInfo() { const visible = []; for (const [id, grp] of shopHighlights) if (grp.visible) visible.push(id); return { visible, target: sim.state.shopPrompt ? sim.state.shopPrompt.id : null, visited: [...(sim.state.shopsVisited || [])], opacity: +shopHlMat.opacity.toFixed(2), visibleMat: shopHlMat.visible, count: shopHighlights.size }; },
+    shopAnchorInfo() { const el = document.getElementById('shop-prompt'); return { anchor: lastShopAnchor ? { ...lastShopAnchor } : null, dataset: el ? { rawX: el.dataset.rawX || null, rawY: el.dataset.rawY || null, clamped: el.dataset.clamped || null } : null, rect: el ? (() => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, cx: (r.left + r.right) / 2 }; })() : null }; }
   };
 }
 

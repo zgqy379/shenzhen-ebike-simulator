@@ -1,0 +1,106 @@
+{
+  "role": "专家 3 · 深圳本地文化与叙事文案评审（在深圳骑电动车通勤多年的本地玩家 + 资深游戏叙事文案策划）",
+  "round": 4,
+  "reviewedAt": "2026-12-18",
+  "verdict": "有条件通过：新增店主对话、路遇文案在地自然、不说教不刻板，里程牌/候车亭布置合理；但招牌池检出 1 处真实电信品牌（中国移动，P1）与 2 处近似连锁字号（海王药房、嘉旺早餐，P2），另有方位、里程口径、店名一致性 3 条 P2 建议，收口后不阻断 M0。",
+  "score": {
+    "shenzhenFlavor": 8,
+    "languageAuthenticity": 8,
+    "narrativeConsistency": 9,
+    "compliance": 7
+  },
+  "resolved": [
+    { "id": "R3-03", "status": "备查升级为 actionable", "note": "迭代 3 仅备查的“燕南路骑楼”，本轮结合 OSM 走廊分段复核为方位不符，列入 ACT-03；非已修复。" }
+  ],
+  "open": [],
+  "actionable": [
+    {
+      "id": "ACT-01",
+      "level": "P1",
+      "category": "合规 / 招牌",
+      "title": "沿街招牌“中国移动 · 5G 营业厅”为真实电信品牌字号",
+      "evidence": "web/play/src/city_map.js L542：['中国移动', '5G 营业厅', '#0e1c2b', '#d8eeff', '#3d98e0']",
+      "suggestion": "改为虚构通名（如“通讯驿站 · 5G 营业厅”），去掉“中国移动”可读字号与品牌蓝；同排“电动车行 · 以旧换新”为通名可保留。"
+    },
+    {
+      "id": "ACT-02",
+      "level": "P2",
+      "category": "合规 / 招牌",
+      "title": "“海王药房”“嘉旺早餐”近似本地连锁字号",
+      "evidence": "web/play/src/city_map.js L540 海王药房·医保定点；L541 嘉旺早餐·豆浆·油条·包子",
+      "suggestion": "改虚构通名：药房“仁安药房 / 街坊药房”，早餐“街口早餐 / 楼下早餐档”；“医保定点”字样在虚构店名上一并弱化。是否构成法律意义商标近似由内容侧/法务最终判断。"
+    },
+    {
+      "id": "ACT-03",
+      "level": "P2",
+      "category": "地名 / 方位",
+      "title": "打卡点“华强北天桥”“燕南路骑楼”与凉茶铺回复不在车公庙→白石洲西行走廊",
+      "evidence": "web/play/src/city_main.js L60、L66；data/city-route.json 分段为深南大道/深南大道辅路/泰然三路/泰然四路/泰然五路/香蜜湖路辅路/无名支路；华强北、燕南路在走廊东侧",
+      "suggestion": "换沿线片区名（泰然天桥、香蜜湖路牌、华侨城骑楼方向）；若保留现名，注明打卡名为装饰性地名并核对真实方位。"
+    },
+    {
+      "id": "ACT-04",
+      "level": "P2",
+      "category": "文案 / 事实口径",
+      "title": "里程牌“x.x km”为起点累计里程，与路侧桩牌惯例口径不符",
+      "evidence": "web/play/src/city_map.js L612：牌面 roadNameAt + \"x.x km · 下一处见\"",
+      "suggestion": "改为“距白石洲 x.x km”或桩号式里程；“下一处见”可保留为口语尾缀，或改“前方路口”。"
+    },
+    {
+      "id": "ACT-05",
+      "level": "P2",
+      "category": "招牌一致性",
+      "title": "气泡目标名（肠粉王 / 不夜城烧烤 / 潮汕牛肉丸）与门头池不同名，锚定门头后仍可能穿帮",
+      "evidence": "web/play/src/sim.js SHOP_SPOTS L32-40；web/showcase/src/world.js SHOPS L153-169；自检 C-13/C-13b 门头高亮与气泡锚定已修",
+      "suggestion": "7 个目标店在门头池各锁定一块同名招牌；或气泡只显示品类（肠粉/烧烤/牛肉丸）不挂店名，避免名实不符。"
+    }
+  ],
+  "observations": [
+    { "id": "OBS-01", "level": "P3", "title": "便利店回复“跟着琥珀色虚线”点出 UI 配色，店主视角略出戏", "evidence": "city_main.js L65；引导带为 city_map.js L459 右侧非机动车道琥珀色虚线", "suggestion": "可改“跟着路边那条虚线路标走”。" },
+    { "id": "OBS-02", "level": "P3", "title": "里程牌“下一处见”口语尾缀，现实路侧牌少见", "evidence": "city_map.js L612", "suggestion": "不影响理解，列入打磨。" },
+    { "id": "OBS-03", "level": "观察", "title": "候车亭 9 座、里程牌约 25 块，间距 270/760 m，稀疏不堆砌；亭身无广告品牌", "evidence": "city_map.js L605-641；C03 截图中段 1800m 实景" },
+    { "id": "OBS-04", "level": "观察", "title": "结算“沿途打卡 x/7 · 路边补给 x/3 · 路遇 x 次”同排措辞一致；挑战模式不显示兜风闭环尾句", "evidence": "city_main.js L555；C09 截图" },
+    { "id": "OBS-05", "level": "观察", "title": "S5 深巷墙面仍零星可见白块（空调外机/筐体残留），属程序化立面已知限制", "evidence": "A11-S5 城中村深巷截图；真机清单 6:00-7:00 项", "suggestion": "待真机复核。" },
+    { "id": "OBS-06", "level": "观察", "title": "路遇/对话文案无网络梗、无说教、无刻板印象；方言词（后生仔、下火、回甘）使用克制", "evidence": "city_main.js ENCOUNTERS L70-74", "suggestion": "保留。" }
+  ],
+  "na": [
+    { "id": "CUL-13", "status": "不适用（M1 侧，仅记录）", "evidence": "F01.json L31 字幕未改；M1 未接引擎" },
+    { "id": "CUL-14", "status": "不适用（M1 侧，仅记录）", "evidence": "R01.json L31“上面那个在喊你靠边。”未改；M1 未接引擎" },
+    { "id": "CUL-19", "status": "不适用（M1 侧，仅记录）", "evidence": "F01.json/F02.json 字幕未动；Web 侧 F05 已改写，M1 未接引擎" }
+  ],
+  "metricsBefore": {
+    "shenzhenFlavor": 7,
+    "languageAuthenticity": 8,
+    "narrativeConsistency": 9,
+    "compliance": 8,
+    "resolved": 7,
+    "open": 0,
+    "naM1": 3,
+    "newFindings": 1
+  },
+  "metricsAfter": {
+    "shenzhenFlavor": 8,
+    "languageAuthenticity": 8,
+    "narrativeConsistency": 9,
+    "compliance": 7,
+    "openActionable": 5,
+    "observations": 6,
+    "naM1": 3
+  },
+  "severityStats": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "观察": 4
+  },
+  "unverified": [
+    "未用无头浏览器逐条触发 4 类路遇与 3 家店对话；文案基于源码、截图与自检 JSON（review-latest.json 57/57，0 控制台错误）复核，弹窗最终措辞以实机为准。",
+    "真机帧率、发热、触控手感、读屏（旁白/TalkBack）与全结局/全事件分支本轮无新数据；46.4 fps 为桌面核显、4.8 fps 为 SwiftShader 近似，不代表真机。",
+    "“海王药房/嘉旺早餐”是否构成法律意义商标近似，需内容侧/法务最终判断；本轮按可感知近似给出建议。",
+    "华强北/燕南路与 OSM 走廊的方位关系基于分段路名与地图常识判断，未逐条比对 OSM 几何坐标。",
+    "经典模式真实地名保留为拍板决策；需求 3.1 口径修订前不计合规扣分。",
+    "截图小字招牌受分辨率限制未逐字辨认；源码层面对话/路遇/候车亭道具未检出真实品牌。",
+    "已知限制未重复计入：行人仅 walk、车流剪影、门架牌偏大、不宣称 3A、建筑为 OSM 轮廓+程序化立面非实景还原。"
+  ]
+}

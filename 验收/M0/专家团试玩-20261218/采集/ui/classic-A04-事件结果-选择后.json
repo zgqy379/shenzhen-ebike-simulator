@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T10:04:48.399Z",
+ "at": "2026-12-18T14:29:59.927Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "keys-faded",
+ "bodyClasses": "",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -36,7 +36,7 @@
     "w": 0,
     "h": 0
    },
-   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n    下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。不赶时间，就慢慢骑。\n    \n      S1写字楼园区出口\n      S2商务区辅道\n      S3主干道三分离\n      S4步行街 · 推车\n      S5城中村深巷\n    \n    800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n    规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      W / ↑ 油门S / ↓ / 空格 刹车\n      A D / ← → 转向F 鸣笛\n      Q 回头看V 切换视角\n      C 电影镜头E 店铺互动\n      Tab 拍照模式（游玩中）1 2 3 事件选择\n      Esc 暂停M 静音\n    \n    \n      触屏 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛\n      手柄 左摇杆转向 · RT 油门 · LT 刹车\n    \n    \n      \n      导入\n    \n    开始骑行\n    真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n    下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。不赶时间，就慢慢骑。\n    \n      S1写字楼园区出口\n      S2商务区辅道\n      S3主干道三分离\n      S4电子市场步行街\n      S5城中村深巷\n    \n    800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n    规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      W / ↑ 油门S / ↓ / 空格 刹车\n      A D / ← → 转向F 鸣笛\n      Q 回头看V 切换视角\n      C 电影镜头E 店铺互动\n      Tab 拍照模式（游玩中）1 2 3 事件选择\n      Esc 暂停M 静音\n    \n    \n      触屏 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛\n      手柄 左摇杆转向 · RT 油门 · LT 刹车\n    \n    \n      \n      导入\n    \n    开始骑行\n    真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
   },
   "pause-screen": {
    "shown": false,
@@ -128,7 +128,7 @@
    "shown": true,
    "display": "block",
    "opacity": "1",
-   "pointerEvents": "none",
+   "pointerEvents": "auto",
    "rect": {
     "x": 602,
     "y": 76,
@@ -138,14 +138,8 @@
   }
  },
  "overlapPairs": [],
- "subOverlaps": [
-  {
-   "a": "div.hud-top:",
-   "b": "div#toast.show.good:往右让了一把，对方贴着护栏过去了",
-   "area": 6608
-  }
- ],
- "textCount": 24,
+ "subOverlaps": [],
+ "textCount": 25,
  "textEls": [
   {
    "sel": "div.chapter",
@@ -200,11 +194,11 @@
   },
   {
    "sel": "span#route-pos",
-   "text": "8 m",
+   "text": "12 m",
    "rect": {
     "x": 31,
     "y": 80,
-    "w": 18,
+    "w": 24,
     "h": 14
    },
    "fs": 11,
@@ -219,7 +213,7 @@
    "sel": "span#route-hint",
    "text": "园区路 · 限速 10",
    "rect": {
-    "x": 84,
+    "x": 87,
     "y": 80,
     "w": 78,
     "h": 14
@@ -251,7 +245,7 @@
   },
   {
    "sel": "div#clock.time",
-   "text": "15:34",
+   "text": "15:36",
    "rect": {
     "x": 1172,
     "y": 15,
@@ -535,6 +529,23 @@
    "color": "rgb(185, 176, 160)",
    "contrast": 9.05,
    "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.hint-bar",
+   "text": "W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · Tab 拍照 · M 静音 · Esc 暂停",
+   "rect": {
+    "x": 886,
+    "y": 775,
+    "w": 536,
+    "h": 19
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.72)",
+   "contrast": 8.87,
+   "letterSpacing": "0.21px",
    "overflowX": false,
    "whiteSpace": "normal"
   },

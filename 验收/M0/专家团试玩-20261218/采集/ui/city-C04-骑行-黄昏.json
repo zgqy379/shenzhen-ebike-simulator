@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:06:53.529Z",
+ "at": "2026-12-18T14:31:56.236Z",
  "viewport": {
   "w": 1440,
   "h": 810,
@@ -63,6 +63,18 @@
     "h": 810
    },
    "text": ""
+  },
+  "photo-ui": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
   },
   "loader": {
    "shown": false,
@@ -142,9 +154,9 @@
    "opacity": "1",
    "pointerEvents": "none",
    "rect": {
-    "x": 538,
+    "x": 446,
     "y": 758,
-    "w": 364,
+    "w": 548,
     "h": 30
    }
   }
@@ -173,7 +185,7 @@
   {
    "a": "hud",
    "b": "hint-bar",
-   "area": 10920
+   "area": 16440
   }
  ],
  "subOverlaps": [
@@ -194,8 +206,8 @@
   },
   {
    "a": "div.vignette:",
-   "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-   "area": 10920
+   "b": "div#hint-bar:油门刹车 · 转向 · 进店 ·",
+   "area": 16440
   },
   {
    "a": "div.vignette:",
@@ -243,7 +255,7 @@
    "area": 1692
   }
  ],
- "textCount": 35,
+ "textCount": 39,
  "textEls": [
   {
    "sel": "div#route-kicker",
@@ -621,11 +633,11 @@
   },
   {
    "sel": "div#hint-bar",
-   "text": "油门刹车 · 转向 · 回到路线 · 暂停 · 隐藏界面",
+   "text": "油门刹车 · 转向 · 进店 · 鸣笛 · 视角 · 拍照 · 回路线 · 暂停 · 隐藏界面",
    "rect": {
-    "x": 538,
+    "x": 446,
     "y": 758,
-    "w": 364,
+    "w": 548,
     "h": 30
    },
    "fs": 11.5,
@@ -640,7 +652,7 @@
    "sel": "b",
    "text": "W/S",
    "rect": {
-    "x": 551,
+    "x": 459,
     "y": 766,
     "w": 21,
     "h": 14
@@ -657,7 +669,7 @@
    "sel": "b",
    "text": "A/D",
    "rect": {
-    "x": 638,
+    "x": 546,
     "y": 766,
     "w": 20,
     "h": 14
@@ -672,9 +684,77 @@
   },
   {
    "sel": "b",
+   "text": "E",
+   "rect": {
+    "x": 608,
+    "y": 766,
+    "w": 7,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.89,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "b",
+   "text": "F",
+   "rect": {
+    "x": 657,
+    "y": 766,
+    "w": 6,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.89,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "b",
+   "text": "V",
+   "rect": {
+    "x": 705,
+    "y": 766,
+    "w": 7,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.89,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "b",
+   "text": "T",
+   "rect": {
+    "x": 755,
+    "y": 766,
+    "w": 7,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.89,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "b",
    "text": "R",
    "rect": {
-    "x": 700,
+    "x": 804,
     "y": 766,
     "w": 7,
     "h": 14
@@ -691,7 +771,7 @@
    "sel": "b",
    "text": "Esc",
    "rect": {
-    "x": 772,
+    "x": 864,
     "y": 766,
     "w": 19,
     "h": 14
@@ -708,7 +788,7 @@
    "sel": "b",
    "text": "H",
    "rect": {
-    "x": 833,
+    "x": 925,
     "y": 766,
     "w": 7,
     "h": 14

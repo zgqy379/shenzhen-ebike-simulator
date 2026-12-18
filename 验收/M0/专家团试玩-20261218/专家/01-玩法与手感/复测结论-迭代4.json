@@ -1,0 +1,165 @@
+{
+  "role": "01-玩法与手感",
+  "round": 4,
+  "reviewedAt": "2026-12-18",
+  "verdict": "迭代4 复测通过：城市侧鸣笛/三视角循环/拍照模式/路边店对话分支/4 条随机路遇在自由兜风与路线挑战两档可用，弹窗冻结物理与用时、不打断骑回主路；弯道虚线跳过切角，长直路补里程牌与候车亭；经典门头高亮、气泡锚定与已购常亮落地；S5 深巷长条白带、贴墙空调、管线入墙与巷尾封缝基本达标。无 P0 阻塞项。M1 残留：城市事件池规模与动态分支、路口导线/提前变道提示、拍照保存流程、少量画面残留。",
+  "score": 84,
+  "p0Remaining": 0,
+  "p1Remaining": ["P&S-03", "P&S-04"],
+  "p2Remaining": ["PS-R3-02", "PS-R3-04"],
+  "p3Remaining": ["PS-R2-05", "PS-R3-05"],
+  "resolved": [
+    {
+      "id": "P&S-06",
+      "status": "已修复（保留 P2 观察）",
+      "evidence": "main.js:190-205 七家门头琥珀色高亮描边；main.js:999-1009 气泡锚门头（探针 anchor x795.71/y170.58，锚点上沿、箭指锚点），已购店铺高亮常亮弱光；探针 classicShopBuy marksText「已购 · 老街糖水铺」、wallet 45、status 76、purchased 1。review C-13/C-13b 通过。残留：已购标记为世界坐标投影（y=2.3），远距离对位留 PS-R3-02 观察。"
+    },
+    {
+      "id": "P&S-11",
+      "status": "已修复（保留 P2 观察）",
+      "evidence": "sections.js:595-646 墙面贴图沿巷向平铺 repeat.set(6,1) 修长条白带；管线嵌入墙面；空调改贴墙薄机+深灰降反光+托架/格栅；巷尾暗墙加宽加高封缝；衣物为贴杆布纹薄片。最新 A11-S5 截图复核：窗格尺寸正常、无长条亮白带、空调不悬浮、巷尾未见黑幕穿帮。残留：左侧人行道一个偏亮白色小方块与墙身小矩形块，留 P2 观察。"
+    },
+    {
+      "id": "P&S-13",
+      "status": "已修复（保留 P2 观察）",
+      "evidence": "城市鸣笛（F/触屏喇叭）、视角循环（追尾/第一人称/远景）、拍照模式、店铺对话分支、随机路遇二选一均补齐，与经典交互对齐；两档（自由兜风/路线挑战）共用。备注：城市事件池 4 条 vs 经典 58 条，规模与上下文关联仍有差距，随 P&S-03 进 M1。"
+    },
+    {
+      "id": "PS-R2-02",
+      "status": "随 P&S-06 闭环（保留 P2 观察）",
+      "evidence": "门头高亮脉动、已购常亮、气泡锚门头均落地；离开店铺后面板关闭正常。世界坐标投影对位随 P&S-06 / PS-R3-02 观察收口。"
+    },
+    {
+      "id": "D-20",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "探针 cityDialogueOpen：cp1 店名/台词到位；chooseDialogue('ask') 后 asked=true、店主回复「出门靠右走非机动车道，跟着琥珀色虚线，别钻主路。」且面板不关闭；chooseDialogue('supply') 后 stops=[cp1] 1/3、面板关闭、提示隐藏。review D-20 通过。"
+    },
+    {
+      "id": "D-22",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "探针 cityHorn 计数 0→1；playHorn 合成方波 392/494Hz、惰性 AudioContext、0.16s 节流；触屏喇叭按钮存在。review D-22 复核计数 +1、不抛错。"
+    },
+    {
+      "id": "D-23",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "VIEWS=['chase','first','far']；探针连按三次 seq=first→far→chase；切第一人称 renderFrame 后 heroVisible=false；按钮文字同步。review D-23：first 时 heroVisible=false、label「视角：第一人称」。"
+    },
+    {
+      "id": "D-24",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "探针：photoOn=true 时 HUD 隐藏/拍照栏出现；photoOrbit 环绕 az 0.55→2.261、el 0.3→0.284；photoZoom 距离 8.2→7.2；photoCapture 计数 1、PNG dataURL 2,093,522 字节；退出后 photoOn=false、HUD 恢复 visibility=visible。review D-24 bytes≈2,160,650、退出 HUD 恢复。"
+    },
+    {
+      "id": "D-25",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "探针 triggerEncounter('repair') 弹出标题与两选项，300ms 内 elapsed 0.6→0.6 冻结；选择后记录 {id:'repair', choice:'上点油'}、回复 toast、encounterNext=50.2（首 26s，之后 32+rand*20s）。review D-25 复核用时 [7.25,7.25] 冻结、选择后重排 40.7s。"
+    },
+    {
+      "id": "D-27",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "城市触屏喇叭/视角/拍照三键可见且 ≥44px；操作带不与方向键/踏板/顶部操作/小地图/路线牌重叠、不出屏。review D-27 overlaps=[]。"
+    },
+    {
+      "id": "D-28",
+      "status": "已修复（review 检查项通过）",
+      "evidence": "触屏点喇叭计数 +1、点视角切第一人称、点拍照进入并可由「退出」返回。review D-28 通过。"
+    }
+  ],
+  "open": [
+    {
+      "id": "P&S-03",
+      "status": "部分修复（P1，M1）",
+      "evidence": "路遇 4 条 + 店铺对话补齐 M0 互动层；但事件池规模、动态分支、天气/时段/位置上下文关联弱于经典 58 条事件。建议 M1：扩充事件池并按场景加权。"
+    },
+    {
+      "id": "P&S-04",
+      "status": "部分修复（P1，M1）",
+      "evidence": "渐进骑回保留；弯道虚线跳过切角 104 处（dashes 3352、subdiv 6）。缺口仍是路口导线/提前变道提示，留 M1 路线导航升级。"
+    },
+    {
+      "id": "PS-R3-02",
+      "status": "观察项（P2）",
+      "evidence": "已购标记 left:792/top:300 系世界坐标随视角投影；近距离对准门头檐口，远距离对位待真机复核。"
+    },
+    {
+      "id": "PS-R3-04",
+      "status": "部分修复（P2，M1）",
+      "evidence": "路遇已有二选一，但补给仍一键歇脚；7+3 点位沿路线固定，二周目复玩价值低。建议 M1：补给给 2 选项（补水/歇脚闲聊），后续开放支路打卡点。"
+    },
+    {
+      "id": "PS-R2-05",
+      "status": "观察项（P3）",
+      "evidence": "容器级重叠口径；专家叶节点探针 0 个 <44 控件可交叉印证，未见叶控件互遮。度量脚本待按叶节点/嵌套排除，暂不定性为产品遮挡缺陷。"
+    },
+    {
+      "id": "PS-R3-05",
+      "status": "观察项（P3）",
+      "evidence": "同 PS-R2-05，度量容器重叠口径待核；观察项，不作为产品遮挡缺陷定性。"
+    }
+  ],
+  "actionable": [
+    {
+      "id": "N-01",
+      "level": "P2",
+      "title": "拍照单张 PNG 约 2.1MB，无相册/回看流程，依赖浏览器下载",
+      "evidence": "探针 photoCapture bytes=2,093,522；review D-24 bytes≈2,160,650；当前无滤镜/摆姿/系统相册保存，拍后不可回看。",
+      "suggestion": "M1：连拍上限、导出缩略图或接入系统相册；Web 下载失败时给本地提示。"
+    },
+    {
+      "id": "N-02",
+      "level": "P2",
+      "title": "路遇事件池仅 4 条循环，长程重复感强，上下文关联弱",
+      "evidence": "源码 ENCOUNTERS 4 条；首触发 26s、之后 32–52s；7.8km 全程预计 4–8 次，二周目易重复；rain 等事件与天气/时段关联弱。",
+      "suggestion": "M1：扩到 12–20 条，按时段/天气/位置加权，避免同局重复。"
+    },
+    {
+      "id": "N-03",
+      "level": "P3",
+      "title": "问路后面板无显式「继续逛逛」出口，需再选补给/离开",
+      "evidence": "探针 cityDialogueAsk 问路后 dialogue 仍打开；新手可能困惑下一步。",
+      "suggestion": "M1：问路回复下加「继续骑」快捷关闭按钮，与「先走了」等价。"
+    },
+    {
+      "id": "N-04",
+      "level": "P3",
+      "title": "鸣笛为合成方波，无触屏振动与引擎音",
+      "evidence": "已知边界（真机自测-迭代4.md 第四节）：城市模式目前只有合成鸣笛音，无引擎侧音频、无振动反馈；音频听感真机未验。",
+      "suggestion": "留 M1 评估引擎音与触觉反馈。"
+    }
+  ],
+  "observations": [
+    "音频听感：无头环境只确认解码/总线/计数；合成鸣笛音、引擎音、振动反馈在手机外放与触觉上均未实测。",
+    "真机与低端 GPU：探针 lite=1 软件渲染；low-gpu 为 SwiftShader + 4×CPU 节流近似 4.8fps，不等同真实低端手机帧率/发热/显存；真机触摸、多指（转向+油门+喇叭同时）、握持热区、安全区/刘海遮挡未验。桌面电影画质 61.4fps 仅作桌面参考。",
+    "真实 7.8km 节奏与评级阈值：S≤16:00 / A≤20:00 / B≤26:00 仅定时快照校验，未实测长程体感；1km 用时与全程评级的吻合度待真机抽样。",
+    "事件库抽样不足：经典 58 条事件与城市 4 条路遇仅抽样链路实测，其余分支、反馈文案、气候上下文匹配未逐一验证。",
+    "拍照多指触摸：单指环绕/双指捏合在桌面用指针探针模拟，真机多指触控与手势冲突未验。",
+    "探针时序：经典结算遮罩 420ms 后弹出，150ms 快照读到的旧预警条/店铺文本不代表结算画面残留；探针首帧读第一人称 heroVisible 为未渲染快照，已在 renderFrame 后复核为 false，非缺陷。",
+    "已知限制沿用：行人仅 walk 步态、建筑贴路折返、车流剪影、门架牌偏大，沿用既有验收报告，未重复列为新发现。"
+  ],
+  "metricsAfter": {
+    "reviewChecks": { "total": 57, "passed": 57, "failed": 0, "consoleErrors": 0 },
+    "smoke": { "playGpu": "69/69", "playLite": "69/69", "cityGpu": "55/55", "cityLite": "52/52" },
+    "capture": "33 张 0 错误",
+    "lowGpuProbe": { "desktopGpuMovieFps": 61.4, "softwareLowEndFps": 4.8, "note": "SwiftShader + 4x CPU 节流近似，非真实低端手机帧率" },
+    "cityLane": { "dashes": 3352, "turnDashesSkipped": 104, "subdiv": 6, "markers": 25, "shelters": 9, "rhythmProps": 34 },
+    "probe": {
+      "hornCount": 1,
+      "viewSeq": ["first", "far", "chase"],
+      "firstPersonHeroVisibleAfterRender": false,
+      "photo": { "on": true, "orbitAz": [0.55, 2.261], "orbitEl": [0.3, 0.284], "zoomDist": [8.2, 7.2], "captureCount": 1, "captureBytes": 2093522, "offHudVisible": "visible" },
+      "dialogue": { "stop": "cp1", "asked": true, "reply": "出门靠右走非机动车道，跟着琥珀色虚线，别钻主路。", "stops": ["cp1"], "stopTotal": 3 },
+      "encounter": { "id": "repair", "elapsedFrozen": [0.6, 0.6], "choice": "上点油", "encounterNext": 50.2, "recorded": [{ "id": "repair", "choice": "上点油" }] },
+      "resultExtra": "沿途打卡 0 / 7 · 路边补给 1 / 3 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家",
+      "classicShop": { "spot": "sugar", "goodsTiers": ["小吃 · 芝麻糊", "饮料 · 杨枝甘露"], "anchorX": 795.71, "anchorY": 170.58, "marksText": "已购 · 老街糖水铺", "wallet": 45, "status": 76, "purchased": 1 },
+      "probeErrors": 0
+    }
+  },
+  "unverified": [
+    "音频听感：无头环境只确认解码/总线/权重；城市模式合成鸣笛音、引擎音、振动反馈在手机外放与触觉上均未实测。",
+    "真机与低端 GPU：探针 lite=1 软件渲染；low-gpu 为 SwiftShader + 4×CPU 节流近似 4.8fps，不等同真实低端手机帧率/发热/显存；真机触摸、多指、握持热区未验。",
+    "真实 7.8km 骑行节奏与评级阈值（S≤16:00 / A≤20:00 / B≤26:00）仅定时快照校验，未实测长程体感。",
+    "事件库抽样不足：仅 T03 与店铺/路遇链路实测，其余事件分支、反馈文案、气候上下文匹配未逐一验证。",
+    "探针时序：经典结算遮罩 420ms 后弹出，150ms 快照读到的旧预警条/店铺文本不代表结算画面残留。",
+    "已知限制（行人仅 walk 步态、建筑贴路折返、车流剪影、门架牌偏大）沿用既有验收报告，未重复列为新发现。"
+  ]
+}

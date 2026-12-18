@@ -1,0 +1,382 @@
+{
+  "classicShopOpen": {
+    "r": {
+      "id": "sugar",
+      "ok": true,
+      "ask": true,
+      "shop": {
+        "id": "sugar",
+        "name": "老街糖水铺",
+        "item": "芝麻糊",
+        "z": -22,
+        "cost": 5,
+        "status": 6,
+        "clock": 4,
+        "side": "L",
+        "goods": [
+          {
+            "tier": "小吃",
+            "item": "芝麻糊",
+            "cost": 5,
+            "status": 6,
+            "clock": 4
+          },
+          {
+            "tier": "饮料",
+            "item": "杨枝甘露",
+            "cost": 8,
+            "status": 8,
+            "clock": 5
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "buy",
+          "tier": "小吃",
+          "item": "芝麻糊",
+          "label": "小吃 · 芝麻糊",
+          "desc": "心态 +6 · 花 ¥5 · 耽误 4 分钟",
+          "cost": 5,
+          "status": 6,
+          "clock": 4
+        },
+        {
+          "id": "buy",
+          "tier": "饮料",
+          "item": "杨枝甘露",
+          "label": "饮料 · 杨枝甘露",
+          "desc": "心态 +8 · 花 ¥8 · 耽误 5 分钟",
+          "cost": 8,
+          "status": 8,
+          "clock": 5
+        },
+        {
+          "id": "leave",
+          "label": "只是看看",
+          "desc": "不花钱，也不耽误时间",
+          "cost": 0
+        }
+      ]
+    },
+    "anchor": {
+      "anchor": {
+        "x": 795.7112217367985,
+        "y": 170.57705902142948,
+        "rawX": 796,
+        "rawY": 171,
+        "clamped": false,
+        "spot": "sugar"
+      },
+      "dataset": {
+        "rawX": "796",
+        "rawY": "171",
+        "clamped": "false"
+      },
+      "rect": {
+        "left": 631.71875,
+        "right": 959.6875,
+        "top": 121.5625,
+        "bottom": 158.5625,
+        "cx": 795.703125
+      }
+    }
+  },
+  "classicShopBuy": {
+    "buyRes": {
+      "id": "sugar",
+      "ok": true,
+      "bought": true,
+      "item": "芝麻糊",
+      "cost": 5,
+      "status": 6,
+      "clock": 4,
+      "text": "在「老街糖水铺」买了一份芝麻糊（¥5）。心态 +6，耽误 4 分钟。"
+    },
+    "state": {
+      "phase": "riding",
+      "weather": "climate",
+      "section": "S1",
+      "pushing": false,
+      "r04Shown": false,
+      "visitedSections": [
+        "S1"
+      ],
+      "x": -7,
+      "z": -22,
+      "heading": 0,
+      "speed": 0,
+      "lean": 0,
+      "wheelAngle": 0,
+      "distance": 64,
+      "battery": 40,
+      "status": 76,
+      "wallet": 45,
+      "clockSec": 55855,
+      "rideSec": 0.850000000000001,
+      "fines": 0,
+      "crashes": 0,
+      "stun": 0,
+      "invuln": 0.6333333333333325,
+      "offLaneTime": 0,
+      "wrongWayTime": 0,
+      "violationCooldown": 0,
+      "eventsResolved": 0,
+      "chronicle": [],
+      "lastEventId": null,
+      "eventsSeen": [],
+      "eventTotal": 58,
+      "eco": false,
+      "finishedAt": null,
+      "shopsVisited": [
+        "sugar"
+      ],
+      "shopPrompt": null,
+      "purchased": 1
+    },
+    "marksText": "已购 · 老街糖水铺",
+    "marksHtml": "<div class=\"shop-mark\" style=\"left:792px;top:300px\">已购 · 老街糖水铺</div>"
+  },
+  "cityHorn": {
+    "count": 1
+  },
+  "cityViewCycle": {
+    "seq": [
+      "first",
+      "far",
+      "chase"
+    ],
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 0,
+      "photo": {
+        "az": 0.55,
+        "el": 0.3,
+        "dist": 8.2
+      },
+      "dialogue": null,
+      "encounter": null,
+      "encounters": [],
+      "encounterNext": 26,
+      "heroVisible": true
+    }
+  },
+  "cityFirstPerson": {
+    "view": "first",
+    "heroVisible": true
+  },
+  "cityPhotoOn": true,
+  "cityPhotoOrbitZoom": {
+    "orbit": {
+      "az": 2.261,
+      "el": 0.284,
+      "dist": 8.2
+    },
+    "zoom": 7.2
+  },
+  "cityPhotoShot": {
+    "count": 1,
+    "bytes": 2093522
+  },
+  "cityPhotoOff": {
+    "photoOn": false,
+    "photoCount": 1,
+    "hudVisible": "visible"
+  },
+  "cityDialogueOpen": {
+    "acted": true,
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 1,
+      "photo": {
+        "az": 2.261,
+        "el": 0.284,
+        "dist": 7.2
+      },
+      "dialogue": {
+        "stop": "cp1",
+        "asked": false,
+        "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+        "reply": "出门靠右走非机动车道，跟着琥珀色虚线，别钻主路。"
+      },
+      "encounter": null,
+      "encounters": [],
+      "encounterNext": 26,
+      "heroVisible": true
+    },
+    "promptVis": false
+  },
+  "cityDialogueAsk": {
+    "res": {
+      "asked": true,
+      "reply": "出门靠右走非机动车道，跟着琥珀色虚线，别钻主路。"
+    },
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 1,
+      "photo": {
+        "az": 2.261,
+        "el": 0.284,
+        "dist": 7.2
+      },
+      "dialogue": {
+        "stop": "cp1",
+        "asked": true,
+        "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+        "reply": "出门靠右走非机动车道，跟着琥珀色虚线，别钻主路。"
+      },
+      "encounter": null,
+      "encounters": [],
+      "encounterNext": 26,
+      "heroVisible": true
+    }
+  },
+  "cityDialogueSupply": {
+    "res": true,
+    "collect": {
+      "stamps": [],
+      "stops": [
+        "cp1"
+      ],
+      "stampTotal": 7,
+      "stopTotal": 3,
+      "prompt": "cp1",
+      "returning": false
+    },
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 1,
+      "photo": {
+        "az": 2.261,
+        "el": 0.284,
+        "dist": 7.2
+      },
+      "dialogue": null,
+      "encounter": null,
+      "encounters": [],
+      "encounterNext": 26,
+      "heroVisible": true
+    }
+  },
+  "cityEncounterStart": {
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 1,
+      "photo": {
+        "az": 2.261,
+        "el": 0.284,
+        "dist": 7.2
+      },
+      "dialogue": null,
+      "encounter": {
+        "id": "repair",
+        "title": "路边修车阿伯",
+        "choices": [
+          "上点油",
+          "摆摆手赶路"
+        ]
+      },
+      "encounters": [],
+      "encounterNext": 26,
+      "heroVisible": true
+    },
+    "elapsed": 0.6
+  },
+  "cityEncounterFrozen": {
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 1,
+      "photo": {
+        "az": 2.261,
+        "el": 0.284,
+        "dist": 7.2
+      },
+      "dialogue": null,
+      "encounter": {
+        "id": "repair",
+        "title": "路边修车阿伯",
+        "choices": [
+          "上点油",
+          "摆摆手赶路"
+        ]
+      },
+      "encounters": [],
+      "encounterNext": 26,
+      "heroVisible": true
+    },
+    "elapsed": 0.6
+  },
+  "cityEncounterDone": {
+    "res": {
+      "id": "repair",
+      "choice": "上点油",
+      "reply": "阿伯两下搞定：“再骑两公里，链条还是顺的。”",
+      "count": 1
+    },
+    "inter": {
+      "view": "chase",
+      "hornCount": 1,
+      "photoOn": false,
+      "photoCount": 1,
+      "photo": {
+        "az": 2.261,
+        "el": 0.284,
+        "dist": 7.2
+      },
+      "dialogue": null,
+      "encounter": null,
+      "encounters": [
+        {
+          "id": "repair",
+          "choice": "上点油"
+        }
+      ],
+      "encounterNext": 50.2,
+      "heroVisible": true
+    }
+  },
+  "cityResult": {
+    "result": {
+      "mode": "free",
+      "km": 7.7737,
+      "elapsed": 0.63,
+      "avg": null,
+      "rating": "—",
+      "timed": false,
+      "best": {
+        "freeRuns": 0,
+        "challengeRuns": 0,
+        "bestSec": null,
+        "bestRating": null
+      },
+      "stamps": [],
+      "stops": [
+        "cp1"
+      ],
+      "encounters": [
+        {
+          "id": "repair",
+          "choice": "上点油"
+        }
+      ],
+      "hornCount": 1,
+      "photoCount": 1,
+      "view": "chase"
+    },
+    "extra": "沿途打卡 0 / 7 · 路边补给 1 / 3 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家",
+    "visible": true
+  },
+  "errors": []
+}

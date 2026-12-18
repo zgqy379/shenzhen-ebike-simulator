@@ -1,0 +1,149 @@
+{
+  "role": "专家5 · 技术 QA / 边界状态猎手",
+  "round": 4,
+  "reviewedAt": "2026-12-18T22:11:17+08:00",
+  "verdict": "pass-with-observations",
+  "verdictText": "迭代3 遗留 QA-R2-02（经典 toast 嵌套 #hud）已修复并复核通过；迭代4 城市交互（F 鸣笛 / V 三视角 / T 拍照冻结+orbit+zoom+capture / E 店对话三选项 / 路遇冻结二选一）、统计保留、车道虚线细分、里程牌与候车亭、经典门头高亮锚点、S5 贴图与杂物修补、D-24 等待时长、precache 重建均与证据一致。静态核对未发现阻断缺陷；真机帧率/发热/触控手感与读屏仍未验证。",
+  "score": 92,
+  "p0Remaining": 0,
+  "p1Remaining": 0,
+  "p2Remaining": 0,
+  "p3Remaining": 0,
+  "resolved": [
+    {
+      "id": "QA-R2-02",
+      "level": "P3",
+      "title": "经典 toast 结构仍嵌套在 #hud 内（城市已移出）",
+      "status": "已修复",
+      "evidence": "index.html:428 #hud 开、:471 #hud 闭；#toast 在 :482，已位于 #hud 之外；CSS :214 `position:fixed; z-index:26`，与城市对齐。div 开闭平衡校验：hud→toast 段 opens 27 / closes 28（多一个闭合，证明 #hud 先于 toast 结束）。经典无隐藏界面手势的可见性风险随之解除。校验脚本 qa-check-div.cjs。"
+    },
+    {
+      "id": "COV-city-interactions",
+      "level": "覆盖项",
+      "title": "城市交互：F 鸣笛 / V 三视角 / T 拍照冻结+环绕+缩放+拍摄 / E 店对话三选项 / 路遇冻结二选一",
+      "status": "已验证",
+      "evidence": "F：playHorn() 计数器 +1，AudioContext 惰性初始化包裹 try/catch，0.16s 节流，触屏喇叭按钮存在（city_main.js:380-403、1211-1212；city.html:283）。V：VIEWS=['chase','first','far'] 追尾→第一人称→远景循环，按钮文字同步（:76-77、404-411）。T：setPhotoMode 进入即 resetInputs 并由 worldFrozen 纳入冻结（:414-424、775）；photoOrbit 环绕/photoZoom 3.2–16 缩放/photoCapture 出 PNG dataURL 并计数（:426-448）。E：interactStop 开店对话，选项为 补给·item / 问路 / 先走（Digit3/Escape 关闭）；问路保持面板并出店主回复（:304-350）。路遇：triggerEncounter 弹出 2 选项，期间物理与用时冻结；chooseEncounter 记录入 state.encounters、关闭并重排 encounterNext（:352-378、376）。自检 D-22/D-23/D-24/D-20/D-25 全绿（review-latest.json）。"
+    },
+    {
+      "id": "COV-stats-preserve",
+      "level": "覆盖项",
+      "title": "closeModalStates 不清统计、finishRide 保留统计、setElapsed 推后 encounterNext",
+      "status": "已验证",
+      "evidence": "closeModalStates 仅关闭 dialogue/encounter/photoOn，不触碰 state.encounters（city_main.js:450-454）；finishRide 调 closeModalStates 后把 state.encounters 快照进 result.encounters（:514-519、556）；仅 resetInteraction（新开局/回开始）清空 encounters（:455-458、486、504）。setElapsed 将 encounterNext 推到 elapsed+30 之后，避免读表后立刻刷事件（:1144）。"
+    },
+    {
+      "id": "COV-lane-dashes",
+      "level": "覆盖项",
+      "title": "city_map 车道虚线 buildDashes 细分 6 段 + skipCorners 跳过转角",
+      "status": "已验证",
+      "evidence": "buildDashes：SUB=6 细分，skipCorners 时按 7m 前后航向差 >0.34 rad 跳过转角（city_map.js:200-210）。指标复核：lane.dashes=3352、turnDashesSkipped=104、subdiv=6（result.json city.metrics.lane）。"
+    },
+    {
+      "id": "COV-rhythm-props",
+      "level": "覆盖项",
+      "title": "长直路 25 个里程牌 + 9 个候车亭",
+      "status": "已验证",
+      "evidence": "rhythm.markers=25、shelters=9、rhythmProps=34（result.json city.metrics.rhythm）；源码 city_map.js:600-640（里程牌杆体与候车亭屋顶/立柱）。"
+    },
+    {
+      "id": "COV-shop-highlights",
+      "level": "覆盖项",
+      "title": "经典 shopHighlights 7 组 + 锚点 y=3.05/clamp + __play.shopHighlightInfo/shopAnchorInfo",
+      "status": "已验证",
+      "evidence": "7 组高亮对应 SHOP_SPOTS 7 家（sim.js:32-39）；锚点投影 y=3.05，rawX/rawY 按 [160, 视口-160] 与 [76, 视口-150] clamp，并回写 dataset.clamped（main.js:991-994、hud.js:136-141）；API shopHighlightInfo（visible/target/visited/opacity/count）、shopAnchorInfo（anchor/dataset/rect）已挂出（main.js:1228-1229）。自检 C-13/C-13b 复核门头锚定与已购高亮常亮。"
+    },
+    {
+      "id": "COV-s5-repair",
+      "level": "覆盖项",
+      "title": "S5 贴图 repeat(6,1) 修白带 / AC 薄贴墙 / 塑料筐压暗 / 巷尾暗墙封缝",
+      "status": "已验证",
+      "evidence": "立面贴图 repeat.set(6,1) RepeatWrapping（sections.js:598）；空调外机 0.14 薄体贴墙、深灰 0x757872 + 托架/格栅（:611-622）；塑料筐 0x8c8f8b 压暗（:686-688）；巷尾暗墙 7.4×12.6×0.6 封尽头与墙角缝隙（:645-646）。采集截图 classic/A11-S5城中村深巷.png 复核：衣物为贴杆布片，巷尾无黑幕穿帮。"
+    },
+    {
+      "id": "COV-d24-wait",
+      "level": "覆盖项",
+      "title": "D-24 退出 HUD 等待 250ms→700ms；city-smoke 拍照退出等待 700/350 并校验 hud visibility+opacity",
+      "status": "已验证",
+      "evidence": "iteration-review.cjs:239/276 拍照进出均 sleep(700)；退出后复核 hudVis!=='hidden' 且 hudOp>0.5（:277-278）。city-smoke.cjs:386 读 hud opacity/visibility，拍照退出等待 LITE 400 / 700、触屏 350（:96、173、193、270-345）。"
+    },
+    {
+      "id": "COV-precache",
+      "level": "覆盖项",
+      "title": "precache 重建：core 75 项 6.08MB + assets 79 项 32.18MB；?nosw=1 隔离缓存",
+      "status": "已验证",
+      "evidence": "precache-manifest.json 75 项、precache-manifest-assets.json 79 项；实测体积 6.08MB / 32.18MB（qa-check 脚本统计）。sw.js 安装预缓存核心壳、激活后后台分批预热大素材（sw.js:6-29、41-62、77-84）。SW 注册受 nosw 参数门控：`!params.has('nosw')`（main.js:1097-1099、city_main.js:1211-1212），自动化与局域网 HTTP 测试不注册 SW，避免旧缓存干扰。"
+    },
+    {
+      "id": "COV-regression-isolation",
+      "level": "覆盖项",
+      "title": "回归隔离：触屏/键盘不冲突、叠加态互斥、编码 LF 无 BOM、无临时残留探针",
+      "status": "已验证",
+      "evidence": "键盘分流按 dialogue→encounter→photo→confirm→ride 优先级 early-return，移动键不穿透模态（city_main.js:836-853）；各开门互斥（interactStop/triggerEncounter/setPhotoMode/playHorn/togglePause 均校验其余模态态）。编码核对：web/play 源码 0 个 BOM、0 个 CRLF（qa-check-encoding.cjs）。QA 目录临时校验脚本为本轮自有产物，未改仓库代码与既有 checks。"
+    }
+  ],
+  "actionable": [
+    {
+      "id": "DOC-precache-readme",
+      "level": "P3",
+      "title": "README 的 PWA/precache 口径滞后于实现（v8 / 154 项全量 → 实际 v9 核心 75 + 后台预热 79）",
+      "evidence": "web/play/README.md:49 仍写「precache-manifest.json 154 项全量预缓存…缓存名 szdq-web-play-v8」；实现已拆核心壳 + 后台素材预热，缓存名 v9（sw.js:5、6-29）。建议下次收口同步：核心壳清单、后台预热清单、缓存版本号。不影响运行，文档债。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-real-device",
+      "level": "未验证",
+      "title": "真机帧率 / 发热 / 触控手感 / 读屏未在仓库内验证",
+      "evidence": "真机自测-迭代4.md 明确：仓库内无任何真机帧率、发热、触控手感或读屏实测数据；low-gpu-probe.json 为 SwiftShader + 4×CPU 节流近似（独显 46.4fps / 软件近似 4.8fps），不可外推低端真机。"
+    },
+    {
+      "id": "OBS-mileage",
+      "level": "已知边界",
+      "title": "城市里程口径仍为路线全长 7.8km，未按实际行驶里程统计"
+    },
+    {
+      "id": "OBS-coverage",
+      "level": "未验证",
+      "title": "全结局（7 种）、四季×五时段×七天气组合、46 事件逐条数值链、S5 视觉细节未人工逐条走查"
+    },
+    {
+      "id": "OBS-edge-cases",
+      "level": "未验证",
+      "title": "长时挂机、横竖屏动态切换、浏览器后退、localStorage 写坏/跨版本存档码对抗测试未覆盖；触屏振动/音效未测"
+    },
+    {
+      "id": "OBS-capture-label",
+      "level": "素材备注",
+      "title": "采集截图 C08 文件名/标签沿用旧「隐藏界面 H」键名文案，产品内按钮已是「隐藏界面 / 显示界面」，仅素材命名遗留"
+    }
+  ],
+  "metricsBefore": { "P0": 0, "P1": 0, "P2": 0, "P3": 1, "note": "迭代3 收尾：QA-R2-02 经典 toast 嵌套 #hud 开放；其余 P0/P1/P2/P3 阻断全清" },
+  "metricsAfter": { "P0": 0, "P1": 0, "P2": 0, "P3": 0, "openObservations": 0, "actionableDocs": 1, "newFindings": 0 },
+  "p0Cleared": true,
+  "regressionChecks": {
+    "consoleErrors": 0,
+    "reviewSelfCheck": "review-latest.json 57/57 通过，0 控制台/页面/网络错误",
+    "smoke": "play-smoke 69/69 GPU+lite；city-smoke GPU 55/55、lite 52/52；iteration-review GPU/lite 57/57；expert-playtest-capture classic 20/20、city 13/13，errors=0（用户提供，本轮未在本机重跑，GPU 并行负载敏感）",
+    "lowGpuProbe": "low-gpu-probe.json：独显 desktop 46.4fps（p95 25.2ms）；SwiftShader 软件渲染 + 4x CPU 节流近似 4.8fps（p95 216.7ms）；真实低端真机帧率未验证"
+  },
+  "unverified": [
+    "真机低端帧率、发热、多指触控手感、振动/音效反馈、读屏（旁白/TalkBack）未在仓库内实测；不做 FPS 结论。",
+    "城市里程仍按路线全长 7.8km 展示，未按实际行驶里程统计。",
+    "全结局、四季×五时段×七天气组合、46 事件逐条数值链未人工走查。",
+    "长时挂机、横竖屏动态切换、浏览器后退、localStorage 写坏/跨版本存档码对抗测试未覆盖。",
+    "本轮以静态核对 + 既有自检/采集证据为主，未重跑重型 smoke（本机 GPU 对并行负载敏感）。"
+  ],
+  "evidenceFiles": [
+    "qa-check-div.cjs",
+    "qa-check-encoding.cjs",
+    "复测报告-迭代4.md"
+  ],
+  "crossReference": [
+    "验收/M0/迭代闭环/review-latest.json（57/57，0 错误）及 review-*.json 历史快照",
+    "验收/M0/Web成品线-五段章节-20261217/result.json（69/69）",
+    "验收/M0/Web真实地图-角色GI-20261218/result.json（55/55）与 result-lite.json（52/52）",
+    "验收/M0/真机自测-迭代4.md（真机人工验证清单，无真机实测数据）",
+    "web/play/{index,city}.html 与 src/{main,hud,input,sim,events46,city_main,city_map,characters,traffic,pedestrians,climate,climate_fx,audio,config}.js；web/showcase/src/sections.js、world.js"
+  ],
+  "probeErrors": []
+}

@@ -89,6 +89,10 @@ async function classicDesktop(browser, base) {
   // 迭代 2：店铺选择层（E 打开 → 只看不买 / 来一份）
   await page.evaluate(() => { window.__play.teleport(-22, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); window.__play.setInvuln(8); }); await sleep(450);
   const w0 = await page.evaluate(() => window.__play.getState().wallet);
+  const shopAnchor = await page.evaluate(() => ({ info: window.__play.shopAnchorInfo(), hl: window.__play.shopHighlightInfo(), promptVis: !document.getElementById('shop-prompt').classList.contains('hidden'), promptText: document.getElementById('shop-prompt').textContent }));
+  metrics.classicShopAnchor = shopAnchor;
+  check('C-13 经典店铺气泡锚定门头：投影点取门头上沿（非路中央/车尾），气泡位于锚点上方 12px 且箭指锚点；当前目标店铺门头出现高亮（7 家描边就位）',
+    shopAnchor.promptVis && shopAnchor.info.anchor && shopAnchor.info.anchor.spot === 'sugar' && shopAnchor.info.dataset && shopAnchor.info.dataset.clamped === 'false' && Math.abs(shopAnchor.info.anchor.rawY - shopAnchor.info.anchor.y) <= 1 && Math.abs(shopAnchor.info.rect.cx - shopAnchor.info.anchor.x) <= 2 && Math.abs((shopAnchor.info.anchor.y - 12) - shopAnchor.info.rect.bottom) <= 2 && shopAnchor.info.anchor.y < 480 && shopAnchor.hl.count === 7 && shopAnchor.hl.target === 'sugar' && shopAnchor.hl.visible.includes('sugar') && shopAnchor.hl.visibleMat === true, { anchor: shopAnchor.info.anchor, rect: shopAnchor.info.rect, dataset: shopAnchor.info.dataset, hl: shopAnchor.hl });
   await page.keyboard.press('e'); await sleep(350);
   const shop1 = await page.evaluate(() => ({ vis: !document.getElementById('shop-screen').classList.contains('hidden'), name: document.getElementById('shop-name').textContent, btns: [...document.querySelectorAll('#shop-choices .shop-choice')].map(b => b.textContent.trim()), desc: (document.getElementById('shop-desc') || {}).textContent || '', wallet: window.__play.getState().wallet, cancel: !!document.getElementById('btn-shop-cancel') }));
   check('C-08 店铺选择层：按 E 弹出面板（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口，无冗余取消钮），确认前钱包不变', shop1.vis && shop1.name.includes('糖水') && shop1.btns.length === 3 && shop1.btns[0].includes('小吃') && shop1.btns[0].includes('芝麻糊') && shop1.btns[1].includes('饮料') && shop1.btns[1].includes('杨枝甘露') && shop1.btns[2].includes('看看') && shop1.wallet === w0 && shop1.cancel === false && /2 种可选/.test(shop1.desc), shop1);
@@ -102,6 +106,8 @@ async function classicDesktop(browser, base) {
   check('C-10 选「小吃·芝麻糊」：扣 ¥5、心态 +6、记为已访并关闭面板', shopBuy.vis === false && shopBuy.st.wallet === w0 - 5 && shopBuy.st.shopsVisited.includes('sugar') && shopBuy.st.purchased === 1 && shopBuy.st.status === Math.min(100, statusBeforeBuy + 6), { wallet: [w0, shopBuy.st.wallet], status: [statusBeforeBuy, shopBuy.st.status], purchased: shopBuy.st.purchased });
   const mark = await page.evaluate(() => ({ n: document.querySelectorAll('#shop-marks .shop-mark').length, txt: [...document.querySelectorAll('#shop-marks .shop-mark')].map(e => e.textContent.trim()) }));
   check('C-10b 已购店铺在门头位置显示「已购」标记（#shop-marks 层）', mark.n >= 1 && mark.txt.some(s => s.includes('已购')), mark);
+  const hlBuy = await page.evaluate(() => window.__play.shopHighlightInfo());
+  check('C-13b 已购店铺门头高亮保持常亮（visited 含 sugar 且高亮可见），不随进店气泡关闭而消失', hlBuy.visited.includes('sugar') && hlBuy.visible.includes('sugar') && hlBuy.visibleMat === true, hlBuy);
   // 暂停面板行程数据
   await page.keyboard.press('Escape'); await sleep(350);
   const pauseStats = await page.evaluate(() => ({ paused: window.__play.getHud().pauseVisible, text: (document.getElementById('pause-stats') || {}).textContent || '', shopHidden: document.getElementById('shop-screen').classList.contains('hidden') }));
@@ -244,9 +250,39 @@ async function cityDesktop(browser, base) {
   await page.evaluate(() => window.__city.teleport(1450, 6.9)); await sleep(450);
   const stop1 = await page.evaluate(() => ({ col: window.__city.collectibles(), vis: !document.getElementById('city-prompt').classList.contains('hidden'), text: document.getElementById('city-prompt').textContent }));
   await page.keyboard.press('e'); await sleep(300);
-  const stop2 = await page.evaluate(() => ({ col: window.__city.collectibles(), toast: document.getElementById('toast').textContent, promptVis: !document.getElementById('city-prompt').classList.contains('hidden') }));
-  metrics.cityCollect = { stop1, stop2 };
-  check('D-20 城市路边补给站：靠近显示「按 E 歇脚」提示，按 E 记录补给 1/3 并隐藏提示，不可重复', stop1.vis && /按 E 歇脚/.test(stop1.text) && stop1.col.prompt === 'cp1' && stop2.col.stops.includes('cp1') && stop2.col.stops.length === 1 && /歇了口气/.test(stop2.toast) && stop2.promptVis === false && stop2.col.prompt === null, { stop1, stop2 });
+  const stopDlg = await page.evaluate(() => ({ vis: !document.getElementById('city-dialogue').classList.contains('hidden'), title: document.getElementById('dlg-name').textContent, line: document.getElementById('dlg-line').textContent, inter: window.__city.getInteractions(), inert: document.getElementById('city-dialogue').inert }));
+  await page.keyboard.press('2'); await sleep(220);
+  const stopAsk = await page.evaluate(() => ({ reply: document.getElementById('dlg-reply').textContent, replyVis: !document.getElementById('dlg-reply').classList.contains('hidden'), inter: window.__city.getInteractions() }));
+  await page.keyboard.press('1'); await sleep(320);
+  const stop2 = await page.evaluate(() => ({ col: window.__city.collectibles(), toast: document.getElementById('toast').textContent, promptVis: !document.getElementById('city-prompt').classList.contains('hidden'), dlgVis: !document.getElementById('city-dialogue').classList.contains('hidden'), inter: window.__city.getInteractions() }));
+  metrics.cityCollect = { stop1, stopDlg, stopAsk, stop2 };
+  check('D-20 城市路边店对话分支：靠近显示「按 E 进店」；按 E 打开对话（店名/台词），2 问路给出店主回复且保持打开，1 补给记录 1/3 并关闭，提示隐藏', stop1.vis && /按 E 进店/.test(stop1.text) && stop1.col.prompt === 'cp1' && stopDlg.vis && stopDlg.title.includes('便利店') && stopDlg.line.length > 6 && stopDlg.inter.dialogue && stopDlg.inter.dialogue.stop === 'cp1' && stopDlg.inert === false && stopAsk.replyVis && /店主：“.+”/.test(stopAsk.reply) && stopAsk.inter.dialogue && stopAsk.inter.dialogue.asked === true && stop2.col.stops.includes('cp1') && stop2.col.stops.length === 1 && /歇了口气/.test(stop2.toast) && stop2.promptVis === false && stop2.dlgVis === false && stop2.col.prompt === null, { stop1, stopDlg, stopAsk, stop2 });
+  // 迭代 4：城市基础交互（鸣笛 / 视角 / 拍照 / 路遇）
+  const hornA = await page.evaluate(() => window.__city.getInteractions().hornCount);
+  await page.keyboard.press('f'); await sleep(160);
+  const hornB = await page.evaluate(() => ({ n: window.__city.getInteractions().hornCount, btn: !!document.getElementById('btn-horn'), audio: window.__city.getState().audioOn }));
+  check('D-22 城市鸣笛：F 键触发（计数器 +1，合成音惰性初始化不抛错），触屏「喇叭」按钮存在', hornB.n === hornA + 1 && hornB.btn === true, { before: hornA, after: hornB.n, btn: hornB.btn });
+  await page.keyboard.press('v'); await sleep(220);
+  const view1 = await page.evaluate(() => ({ v: window.__city.getView(), inter: window.__city.getInteractions(), label: document.getElementById('btn-view').textContent }));
+  await page.keyboard.press('v'); await sleep(220);
+  const view2 = await page.evaluate(() => ({ v: window.__city.getView(), inter: window.__city.getInteractions() }));
+  await page.keyboard.press('v'); await sleep(180);
+  const view3 = await page.evaluate(() => window.__city.getView());
+  check('D-23 城市视角循环：V 键 追尾 → 第一人称（隐藏车身）→ 远景 → 追尾，按钮文字同步', view1.v === 'first' && view1.inter.heroVisible === false && /第一人称/.test(view1.label) && view2.v === 'far' && view2.inter.heroVisible === true && view3 === 'chase', { view1: { v: view1.v, heroVisible: view1.inter.heroVisible, label: view1.label }, view2: view2.v, view3 });
+  await page.keyboard.press('t'); await sleep(350);
+  const photoOn = await page.evaluate(() => ({ inter: window.__city.getInteractions(), ui: !document.getElementById('photo-ui').classList.contains('hidden'), body: document.body.classList.contains('photo-mode'), hudOp: getComputedStyle(document.getElementById('hud')).opacity, shotBtn: document.getElementById('btn-photo-shot'), active: document.activeElement && document.activeElement.id }));
+  const photoAct = await page.evaluate(() => { const o = window.__city.photoOrbit(50, 10); const z = window.__city.photoZoom(-1); const c = window.__city.photoCapture(); return { o, z, c, inter: window.__city.getInteractions() }; });
+  await shot(page, 'city-photo-mode-1440x810.png');
+  await page.keyboard.press('t'); await sleep(700);
+  const photoOff = await page.evaluate(() => ({ inter: window.__city.getInteractions(), ui: !document.getElementById('photo-ui').classList.contains('hidden'), body: document.body.classList.contains('photo-mode'), hudOp: getComputedStyle(document.getElementById('hud')).opacity, hudVis: getComputedStyle(document.getElementById('hud')).visibility }));
+  check('D-24 城市拍照模式：T 进入（隐藏 HUD/显示拍照栏），拖拽函数环绕 + 缩放 + 拍一张计数 1（输出 PNG dataURL），T 退出恢复 HUD', photoOn.inter.photoOn === true && photoOn.ui && photoOn.body && photoOn.hudOp === '0' && photoOn.shotBtn && photoOn.active === 'btn-photo-shot' && photoAct.o.az !== photoOn.inter.photo.az && photoAct.o.el !== photoOn.inter.photo.el && photoAct.z < 8 && photoAct.c.count === 1 && photoAct.c.bytes > 10000 && photoOff.inter.photoOn === false && photoOff.ui === false && photoOff.body === false && photoOff.hudVis !== 'hidden' && parseFloat(photoOff.hudOp) > 0.5, { photoOn, photoAct, photoOff });
+  const encTrig = await page.evaluate(() => { const ok = window.__city.triggerEncounter('repair'); return { ok, inter: window.__city.getInteractions(), vis: !document.getElementById('city-event').classList.contains('hidden'), title: document.getElementById('ev-title').textContent, opts: [document.getElementById('btn-ev-0').textContent, document.getElementById('btn-ev-1').textContent] }; });
+  const encElapsedA = await page.evaluate(() => window.__city.getState().elapsed);
+  await sleep(600);
+  const encElapsedB = await page.evaluate(() => window.__city.getState().elapsed);
+  await page.click('#btn-ev-0'); await sleep(260);
+  const encDone = await page.evaluate(() => ({ inter: window.__city.getInteractions(), hidden: document.getElementById('city-event').classList.contains('hidden'), toast: document.getElementById('toast').textContent }));
+  check('D-25 城市路遇事件：随机事件弹窗（2 个选项）弹出期间用时/物理冻结，选择后记录、关闭并重排下次触发', encTrig.ok && encTrig.vis && encTrig.title.includes('修车') && encTrig.opts.length === 2 && Math.abs(encElapsedB - encElapsedA) < 0.12 && encDone.hidden && encDone.inter.encounter === null && encDone.inter.encounters.length === 1 && encDone.inter.encounters[0].id === 'repair' && encDone.inter.encounterNext > encElapsedB, { title: encTrig.title, elapsed: [encElapsedA, encElapsedB], encDone });
   const ariaCity = await page.evaluate(() => ({ chips: [...document.querySelectorAll('#cli-mode .chip, #cli-time .chip')].map(c => c.getAttribute('aria-pressed')), startInert: document.getElementById('start-screen').inert, pauseInert: document.getElementById('pause-screen').inert }));
   check('D-16 城市无障碍语义：模式/时段 chips 有 aria-pressed，隐藏的暂停层 inert', ariaCity.chips.every(v => v === 'true' || v === 'false') && ariaCity.chips.includes('true') && ariaCity.startInert === true && ariaCity.pauseInert === true, ariaCity);
   await page.click('#cli-mode .chip[data-mode="challenge"]').catch(async () => { await page.evaluate(() => window.__city.backToStart()); await page.click('#cli-mode .chip[data-mode="challenge"]'); });
@@ -259,7 +295,7 @@ async function cityDesktop(browser, base) {
   const res = await page.evaluate((rectSrc) => { const R = eval(rectSrc); return { avg: document.getElementById('r-avg').textContent, time: document.getElementById('r-time').textContent, rating: document.getElementById('r-rating').textContent, best: document.getElementById('result-best').textContent, panel: R('#result-screen .panel'), btnAgain: R('#btn-again'), emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u.test(document.body.innerText) }; }, RECT_JS);
   metrics.cityResult = res;
   const extraRes = await page.evaluate(() => ({ extra: (document.getElementById('result-extra') || {}).textContent || '', result: window.__city.getResult && window.__city.getResult(), panelX: Math.round(document.getElementById('result-screen').querySelector('.panel').getBoundingClientRect().left), panelW: Math.round(document.getElementById('result-screen').querySelector('.panel').getBoundingClientRect().width), vw: innerWidth }));
-  check('D-05 城市结算均速口径：18:20 → 25.4 km/h、评级 A、有本地最佳；结果页无 emoji；额外行展示沿途打卡/补给', res.time === '18:20' && res.avg === '25.4' && res.rating === 'A' && res.best.includes('18:20') && res.emoji === false && /沿途打卡/.test(extraRes.extra) && /路边补给/.test(extraRes.extra), { time: res.time, avg: res.avg, rating: res.rating, best: res.best, extra: extraRes.extra });
+  check('D-05 城市结算均速口径：18:20 → 25.4 km/h、评级 A、有本地最佳；结果页无 emoji；额外行展示沿途打卡/补给/路遇', res.time === '18:20' && res.avg === '25.4' && res.rating === 'A' && res.best.includes('18:20') && res.emoji === false && /沿途打卡/.test(extraRes.extra) && /路边补给/.test(extraRes.extra) && /路遇 \d+ 次/.test(extraRes.extra), { time: res.time, avg: res.avg, rating: res.rating, best: res.best, extra: extraRes.extra });
   check('D-21 两模式结算版式统一：城市结算改为左对齐收据式面板（左缘与经典同为 clamp(20px,6vw,96px) 侧留白，面板 ≤600 宽）', extraRes.panelX <= Math.max(100, extraRes.vw * 0.08) + 2 && extraRes.panelW <= 600 && extraRes.panelX < extraRes.vw / 3, extraRes);
   await shot(page, 'city-result-1440x810.png');
   const contrastInfo = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, sub: getComputedStyle(document.querySelector('#result-screen .rsub')).color, faint: getComputedStyle(document.querySelector('#result-screen #result-grid span')).color }));
@@ -290,6 +326,33 @@ async function cityTouch(browser, base) {
   check('D-08 城市触屏热区：顶部操作 4 键 ≥ 44（且暂停入口可点），方向/踏板 ≥ 56', ride['#btn-pause'] && ride['#btn-pause'].vis && btns.every(b => b.vis && b.h >= 44 && b.w >= 44) && padSizes.length === 4 && padSizes.every(p => p.h >= 56 && p.w >= 56), { btns, pads: padSizes });
   const t2 = await page.evaluate((rectSrc) => { const R = eval(rectSrc); return { routeBtn: R('#btn-route'), routeText: document.getElementById('btn-route').textContent, mini: R('#mini-card'), startFoot: R('#start-screen .start-foot a'), toastParent: document.getElementById('toast').parentElement.id || document.getElementById('toast').parentElement.tagName }; }, RECT_JS);
   check('D-17 城市触屏「回路线」按钮可见且 ≥44 热区，小地图卡片收敛到 ≤150 宽，返回锚点 ≥44 高', t2.routeBtn && t2.routeBtn.vis && t2.routeBtn.h >= 44 && t2.routeBtn.w >= 44 && t2.routeText.includes('回路线') && t2.mini.w <= 150 && (!t2.startFoot || !t2.startFoot.vis || t2.startFoot.h >= 44) && t2.toastParent !== 'hud', t2);
+  // 迭代 4：触屏快捷操作（喇叭 / 视角 / 拍照）热区与避让 + 实际点击
+  const tr4 = await page.evaluate((rectSrc) => { const R = eval(rectSrc); const ids = ['#touch-actions', '#btn-horn', '#btn-view', '#btn-photo', '#top-actions', '#pad-left', '#pad-right', '#mini-card', '#route-card']; const rects = Object.fromEntries(ids.map(k => [k, R(k)])); return { rects, disp: getComputedStyle(document.getElementById('touch-actions')).display, vw: innerWidth, vh: innerHeight }; }, RECT_JS);
+  const tr4R = tr4.rects;
+  const ov4 = [['#touch-actions', '#pad-left'], ['#touch-actions', '#pad-right'], ['#touch-actions', '#top-actions'], ['#touch-actions', '#mini-card'], ['#touch-actions', '#route-card'], ['#touch-actions', '#speed-cluster']].map(([a, b]) => ({ a, b, area: overlap(tr4R[a], tr4R[b]) })).filter(o => o.area > 0);
+  const tr4Btns = ['#btn-horn', '#btn-view', '#btn-photo'].map(k => tr4R[k]);
+  metrics.cityTouchActions = { disp: tr4.disp, rects: tr4R, overlaps: ov4 };
+  check('D-27 城市触屏快捷操作：喇叭 / 视角 / 拍照 三键可见且 ≥44，整条操作带不与方向键/踏板/顶部操作/小地图/路线牌重叠、不出屏',
+    tr4.disp === 'flex' && tr4Btns.every(b => b && b.vis && b.h >= 44 && b.w >= 44 && b.x >= 0 && b.right <= tr4.vw + 1 && b.bottom <= tr4.vh + 1) && ov4.length === 0, { disp: tr4.disp, btns: tr4Btns.map(b => b && { w: Math.round(b.w), h: Math.round(b.h), y: Math.round(b.y), bottom: Math.round(b.bottom) }), overlaps: ov4 });
+  // 迭代 4 / 专家 2 ACT-01：歇脚钮纳入触屏热区枚举（近点可见且 ≥44，逃离后隐藏）
+  const intNear = await page.evaluate((rectSrc) => { const R = eval(rectSrc); window.__city.teleport(1450, 6.9); return { promptVis: !document.getElementById('city-prompt').classList.contains('hidden') }; }, RECT_JS);
+  await sleep(450);
+  const intStop = await page.evaluate((rectSrc) => { const R = eval(rectSrc); const b = R('#btn-interact'); return { b, promptVis: !document.getElementById('city-prompt').classList.contains('hidden'), disp: getComputedStyle(document.getElementById('btn-interact')).display }; }, RECT_JS);
+  await page.evaluate(() => window.__city.teleport(618, 6.9)); await sleep(350);
+  const intAway = await page.evaluate(() => ({ disp: getComputedStyle(document.getElementById('btn-interact')).display }));
+  metrics.cityTouchInteract = { near: intNear, stop: intStop, away: intAway };
+  check('D-27b 城市触屏「歇脚/进店」钮：近店可见且 ≥44 热区，离开店位后隐藏', intNear.promptVis && intStop.b && intStop.b.vis && intStop.b.h >= 44 && intStop.b.w >= 44 && intStop.promptVis && intAway.disp === 'none', { near: intNear, b: intStop.b && { w: Math.round(intStop.b.w), h: Math.round(intStop.b.h), vis: intStop.b.vis }, away: intAway.disp });
+  const h0t = await page.evaluate(() => window.__city.getInteractions().hornCount);
+  await page.tap('#btn-horn'); await sleep(180);
+  const h1t = await page.evaluate(() => window.__city.getInteractions().hornCount);
+  await page.tap('#btn-view'); await sleep(220);
+  const v1t = await page.evaluate(() => ({ v: window.__city.getView(), inter: window.__city.getInteractions() }));
+  await page.tap('#btn-view'); await sleep(180); await page.tap('#btn-view'); await sleep(180);
+  await page.tap('#btn-photo'); await sleep(350);
+  const pt1 = await page.evaluate(() => ({ inter: window.__city.getInteractions(), ui: !document.getElementById('photo-ui').classList.contains('hidden'), exitVis: getComputedStyle(document.getElementById('btn-photo-exit')).display !== 'none' }));
+  await page.tap('#btn-photo-exit'); await sleep(300);
+  const pt2 = await page.evaluate(() => ({ inter: window.__city.getInteractions(), ui: !document.getElementById('photo-ui').classList.contains('hidden'), active: document.activeElement && document.activeElement.id }));
+  check('D-28 城市触屏快捷操作可点：点喇叭计数 +1、点视角切第一人称、点拍照进入并可由「退出」返回（焦点回拍照键）', h1t === h0t + 1 && v1t.v === 'first' && v1t.inter.heroVisible === false && pt1.inter.photoOn === true && pt1.ui && pt1.exitVis && pt2.inter.photoOn === false && pt2.ui === false && pt2.active === 'btn-photo', { horn: [h0t, h1t], view: v1t.v, heroVisible: v1t.inter.heroVisible, pt1, pt2 });
   await shot(page, 'city-touch-ride-844x390.png');
   // 触屏暂停入口 + 面板
   await page.tap('#btn-pause'); await sleep(450);

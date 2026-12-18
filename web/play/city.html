@@ -14,7 +14,7 @@
   :root { --bg:#0c0b0a; --paper:#f2ece0; --dim:#b9b2a5; --faint:#a39c8e; --amber:#f6b51d; --amber-hi:#ffc94a; --line:rgba(242,236,224,.16); --line-2:rgba(242,236,224,.3); --bad:#e2533c; --good:#52c98a; --display:'SZDQ Display','Microsoft YaHei',sans-serif; --digit:'SZDQ Digit','Barlow SemiBold',ui-monospace,monospace; --text:'Noto Sans SC','Microsoft YaHei',system-ui,sans-serif; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px); --tap:44px; --tap-key:56px; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html,body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--paper); font-family:var(--text); }
-  #scene { position:fixed; inset:0; width:100%; height:100%; display:block; outline:none; }
+  #scene { position:fixed; inset:0; width:100%; height:100%; display:block; outline:none; touch-action:none; }
   button { font-family:inherit; color:inherit; }
   :focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
   body.hide-hud #hud { opacity:0 !important; pointer-events:none !important; visibility:hidden; }
@@ -214,6 +214,34 @@
   #result-screen h2 { font-size: clamp(34px, 4.6vw, 48px); line-height: 1.08; }
   #result-grid { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 18px; }
   #result-grid div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+/* 迭代 4：城市基础交互（触屏快捷键 / 拍照模式 / 店铺对话 / 路遇事件） */
+#touch-actions { display: none; }
+body.touch #touch-actions { display: flex; position: absolute; left: 50%; bottom: calc(98px + var(--safe-b)); transform: translateX(-50%); gap: 8px; z-index: 16; pointer-events: auto; }
+body.touch #touch-actions .mini-btn { min-height: 44px; min-width: 56px; padding: 0 12px; background: rgba(12,11,10,.82); }
+#btn-horn.hit { background: var(--amber); color: #16120a; border-color: var(--amber); }
+body.photo-mode #hud { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+body.photo-mode #touch-actions { display: none; }
+#photo-ui { position: fixed; inset: 0; z-index: 27; pointer-events: none; }
+#photo-ui.hidden { display: none; }
+#photo-bar { position: absolute; left: 50%; bottom: calc(20px + var(--safe-b)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #12100d; border: 1px solid var(--line-2); color: var(--paper); font-family: var(--digit); font-size: 12px; letter-spacing: .04em; pointer-events: auto; white-space: nowrap; }
+#photo-bar button { min-height: 44px; padding: 0 14px; }
+#photo-count { position: absolute; left: calc(20px + var(--safe-l)); top: calc(18px + var(--safe-t)); padding: 6px 10px; background: rgba(12,11,10,.82); border: 1px solid var(--line-2); color: var(--amber); font-family: var(--digit); font-size: 11px; letter-spacing: .06em; }
+.city-modal { position: fixed; inset: 0; z-index: 28; display: flex; align-items: center; justify-content: center; background: rgba(7,7,6,.78); }
+.city-modal.hidden { display: none; }
+.city-modal .panel { width: min(520px, 90vw); max-height: calc(100vh - 24px); overflow: auto; padding: 22px 24px; background: #12100d; border: 1px solid var(--line-2); color: var(--paper); }
+.city-modal h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); margin: 6px 0 8px; line-height: 1.1; }
+.city-modal p { margin: 0 0 10px; color: var(--dim); font-size: 13.5px; line-height: 1.7; }
+.city-modal #dlg-reply { color: var(--amber); border-left: 2px solid var(--amber); padding-left: 10px; }
+.city-modal #dlg-reply.hidden { display: none; }
+.city-modal .result-actions { margin-top: 14px; flex-direction: column; }
+.city-modal .result-actions .btn-primary, .city-modal .result-actions .btn-ghost { width: 100%; min-height: 46px; text-align: left; justify-content: flex-start; }
+@media (max-height: 520px) {
+  .city-modal .panel { padding: 14px 18px; }
+  .city-modal h2 { font-size: 24px; margin: 2px 0 4px; }
+  .city-modal p { font-size: 12.5px; margin-bottom: 6px; }
+  .city-modal .result-actions { margin-top: 8px; }
+  .city-modal .result-actions .btn-primary, .city-modal .result-actions .btn-ghost { min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -240,7 +268,7 @@
     <div id="ride-meta"><b id="ride-mode">白天 · 晴</b> · <span id="ride-time">15:30</span> · <span id="ride-quality">电影画质</span></div>
     <div id="ride-extra"><span id="ride-timer">用时 00:00</span><span id="ride-goal">自由兜风</span></div>
   </div>
-  <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>R</b> 回到路线 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
+  <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>E</b> 进店 · <b>F</b> 鸣笛 · <b>V</b> 视角 · <b>T</b> 拍照 · <b>R</b> 回路线 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
   <div id="top-actions">
     <button class="mini-btn touch-only" id="btn-route" aria-label="回到最近路线">回路线</button>
     <button class="mini-btn touch-only" id="btn-interact" aria-label="路边歇脚补给" style="min-width:44px;min-height:44px;display:none">歇脚</button>
@@ -251,11 +279,51 @@
   </div>
   <div class="touch-pad" id="pad-left"><button data-k="left" aria-label="左转">◀</button><button data-k="right" aria-label="右转">▶</button></div>
   <div class="touch-pad" id="pad-right"><button data-k="brake" aria-label="刹车">刹</button><button data-k="throttle" aria-label="油门">油</button></div>
+<div id="touch-actions" class="touch-only" aria-label="触屏快捷操作">
+<button class="mini-btn" id="btn-horn" aria-label="鸣笛">喇叭</button>
+<button class="mini-btn" id="btn-view" aria-label="切换视角">视角：追尾</button>
+<button class="mini-btn" id="btn-photo" aria-label="进入拍照模式" aria-pressed="false">拍照</button>
+</div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="city-prompt" class="hidden" role="status">按 E 歇脚</div>
 <div id="rotate-hint">提示：横屏视野更宽、触控更顺手</div>
 <button id="btn-restore-hud" class="mini-btn" aria-label="显示界面">显示界面</button>
+
+<div id="photo-ui" class="hidden" aria-hidden="true" role="region" aria-label="拍照模式控制">
+<div id="photo-count">已拍 0 张</div>
+<div id="photo-bar">
+<span>拍照模式 · 拖动旋转 · 滚轮缩放</span>
+<button class="mini-btn" id="btn-photo-shot" aria-label="拍一张">拍一张</button>
+<button class="mini-btn" id="btn-photo-exit" aria-label="退出拍照模式">退出</button>
+</div>
+</div>
+
+<div id="city-dialogue" class="city-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dlg-name" aria-hidden="true">
+<div class="panel">
+<div class="kicker">路边小店 · 轻量互动</div>
+<h2 id="dlg-name">车公庙 24H 便利店</h2>
+<p id="dlg-line"></p>
+<p id="dlg-reply" class="hidden" role="status"></p>
+<div class="result-actions">
+<button class="btn-primary" id="dlg-supply">补给</button>
+<button class="btn-ghost" id="dlg-ask">问路</button>
+<button class="btn-ghost" id="dlg-leave">先走了</button>
+</div>
+</div>
+</div>
+
+<div id="city-event" class="city-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ev-title" aria-hidden="true">
+<div class="panel">
+<div class="kicker">路遇 · 轻量事件</div>
+<h2 id="ev-title"></h2>
+<p id="ev-text"></p>
+<div class="result-actions">
+<button class="btn-primary" id="btn-ev-0">1</button>
+<button class="btn-ghost" id="btn-ev-1">2</button>
+</div>
+</div>
+</div>
 
 <div id="start-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">
   <div class="panel">
@@ -289,11 +357,13 @@
     <div class="keys">
       <div><b>W / ↑</b> 油门（33 km/h 解限）</div><div><b>S / ↓ / 空格</b> 刹车</div>
       <div><b>A D / ← →</b> 转向（可离路线自由探索）</div><div><b>R</b> 回到最近路线</div>
-      <div><b>Esc / P</b> 暂停</div><div><b>H</b> 隐藏 / 显示界面</div>
+      <div><b>E</b> 进店聊聊 / 补给 · <b>F</b> 鸣笛</div><div><b>T</b> 拍照模式</div>
+      <div><b>V</b> 切视角：追尾 / 第一人称 / 远景</div><div><b>Esc / P</b> 暂停</div>
+      <div><b>H</b> 隐藏 / 显示界面</div>
     </div>
     <button class="btn-primary" id="btn-start">开始兜风 · 7.8 km</button>
     <div class="start-foot">
-      <span>真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 本模式暂为静音原型（音频见五段章节）</span>
+      <span>真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 城市模式含合成鸣笛音，其余音频见五段章节</span>
       <a href="./index.html">← 返回五段章节</a>
     </div>
   </div>

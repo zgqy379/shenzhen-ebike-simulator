@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-18T10:29:40.931Z",
-  "url": "http://127.0.0.1:54753/web/play/index.html",
-  "lite": true,
+  "ranAt": "2026-12-18T14:22:16.975Z",
+  "url": "http://127.0.0.1:61810/web/play/index.html",
+  "lite": false,
   "checks": [
     {
       "name": "load: 场景与配置加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 12959
+        "loadMs": 14360
       }
     },
     {
@@ -62,16 +62,16 @@
       "name": "ride: 按住 W 前进且 HUD 速度一致",
       "ok": true,
       "detail": {
-        "speedKmh": 7,
+        "speedKmh": 6.6,
         "hud": "7",
-        "z": 40.4
+        "z": 40.6
       }
     },
     {
       "name": "ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）",
       "ok": true,
       "detail": {
-        "speedKmh": 7
+        "speedKmh": 6.6
       }
     },
     {
@@ -94,7 +94,7 @@
       "name": "ride: 刹车减速（雨夜 ×1.4 制动距离）",
       "ok": true,
       "detail": {
-        "speedKmh": 6.4
+        "speedKmh": 5.95
       }
     },
     {
@@ -102,15 +102,15 @@
       "ok": true,
       "detail": {
         "dx": -0.44,
-        "headingDeg": 31.7,
-        "leanDeg": 6.9
+        "headingDeg": 32.2,
+        "leanDeg": 6.5
       }
     },
     {
       "name": "ride: 倾角 ≤ 18°",
       "ok": true,
       "detail": {
-        "leanDeg": 6.9
+        "leanDeg": 6.5
       }
     },
     {
@@ -121,9 +121,9 @@
         "cam2": "far",
         "cam3": "chase",
         "firstPos": [
-          -6.98,
+          -7,
           1.34,
-          -43.86
+          -44.17
         ]
       }
     },
@@ -143,7 +143,7 @@
           "S2": 101,
           "S3": 127,
           "S4": 54,
-          "S5": 144
+          "S5": 180
         },
         "visible": {
           "S1": true,
@@ -159,7 +159,7 @@
       "ok": true,
       "detail": {
         "section": "S4",
-        "z": -520.2,
+        "z": -520.3,
         "event": "R04"
       }
     },
@@ -180,8 +180,8 @@
       "ok": true,
       "detail": {
         "speedKmh": 6,
-        "batteryBefore": 39.49322695044577,
-        "batteryAfter": 39.49322695044577
+        "batteryBefore": 39.45273724990195,
+        "batteryAfter": 39.45273724990195
       }
     },
     {
@@ -190,7 +190,7 @@
       "detail": {
         "section": "S5",
         "x": -5.65,
-        "speedKmh": 10,
+        "speedKmh": 9.96,
         "routeHint": "深巷 · 家就在前面"
       }
     },
@@ -201,8 +201,8 @@
         "ready": true,
         "context": "running",
         "musicOn": true,
-        "musicStep0": 70,
-        "musicStep1": 72,
+        "musicStep0": 83,
+        "musicStep1": 84,
         "buffers": 48,
         "fallbackMusic": false,
         "assets": {
@@ -214,8 +214,8 @@
           "layerSources": [
             "musicRhythm",
             "musicRelease",
-            "musicMain",
-            "musicTension"
+            "musicTension",
+            "musicMain"
           ],
           "fallbackMusic": false
         },
@@ -310,12 +310,12 @@
             "mode": "idle"
           },
           "m1": {
-            "hz": 48.919,
-            "whineHz": 293.52,
-            "f_e": 48.919,
-            "gain": 0.1664,
-            "sampleGain": 0.1747,
-            "tireGain": 0.0304,
+            "hz": 49.102,
+            "whineHz": 294.61,
+            "f_e": 49.102,
+            "gain": 0.1666,
+            "sampleGain": 0.1748,
+            "tireGain": 0.0306,
             "windGain": 0.0067,
             "chainGain": 0.0108,
             "load": 0.35,
@@ -323,19 +323,19 @@
             "mode": "synth+sample"
           },
           "m2": {
-            "hz": 99.944,
-            "whineHz": 599.66,
-            "f_e": 99.944,
-            "gain": 0.208,
-            "sampleGain": 0.2183,
-            "tireGain": 0.077,
-            "windGain": 0.0278,
-            "chainGain": 0.022,
+            "hz": 99.578,
+            "whineHz": 597.47,
+            "f_e": 99.578,
+            "gain": 0.2077,
+            "sampleGain": 0.218,
+            "tireGain": 0.0766,
+            "windGain": 0.0276,
+            "chainGain": 0.0219,
             "load": 0.35,
             "active": true,
             "mode": "synth+sample"
           },
-          "hzRatio": 2.043
+          "hzRatio": 2.028
         }
       }
     },
@@ -351,8 +351,8 @@
         "layerSources": [
           "musicRhythm",
           "musicRelease",
-          "musicMain",
-          "musicTension"
+          "musicTension",
+          "musicMain"
         ],
         "fallbackMusic": false
       }
@@ -450,12 +450,12 @@
           "mode": "idle"
         },
         "m1": {
-          "hz": 48.919,
-          "whineHz": 293.52,
-          "f_e": 48.919,
-          "gain": 0.1664,
-          "sampleGain": 0.1747,
-          "tireGain": 0.0304,
+          "hz": 49.102,
+          "whineHz": 294.61,
+          "f_e": 49.102,
+          "gain": 0.1666,
+          "sampleGain": 0.1748,
+          "tireGain": 0.0306,
           "windGain": 0.0067,
           "chainGain": 0.0108,
           "load": 0.35,
@@ -463,19 +463,19 @@
           "mode": "synth+sample"
         },
         "m2": {
-          "hz": 99.944,
-          "whineHz": 599.66,
-          "f_e": 99.944,
-          "gain": 0.208,
-          "sampleGain": 0.2183,
-          "tireGain": 0.077,
-          "windGain": 0.0278,
-          "chainGain": 0.022,
+          "hz": 99.578,
+          "whineHz": 597.47,
+          "f_e": 99.578,
+          "gain": 0.2077,
+          "sampleGain": 0.218,
+          "tireGain": 0.0766,
+          "windGain": 0.0276,
+          "chainGain": 0.0219,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
-        "hzRatio": 2.043
+        "hzRatio": 2.028
       }
     },
     {
@@ -632,16 +632,16 @@
       "name": "pause: 暂停时事件倒计时冻结",
       "ok": true,
       "detail": {
-        "beforePause": 5.7,
-        "pausedA": 5.7,
-        "pausedB": 5.7
+        "beforePause": 5.67,
+        "pausedA": 5.63,
+        "pausedB": 5.63
       }
     },
     {
       "name": "pause: 继续后事件倒计时恢复且面板关闭",
       "ok": true,
       "detail": {
-        "resumedTimer": 5.25
+        "resumedTimer": 5.12
       }
     },
     {
@@ -658,11 +658,11 @@
       "ok": true,
       "detail": {
         "side": "cine-side",
-        "sideTimer": 2.39,
+        "sideTimer": 2.32,
         "fellBack": true,
         "after": "chase",
         "front": "cine-front",
-        "frontTimer": 2.45
+        "frontTimer": 2.43
       }
     },
     {
@@ -684,7 +684,7 @@
         },
         "capture": {
           "count": 1,
-          "length": 45355,
+          "length": 269451,
           "prefix": "data:image/jpeg;base64,"
         }
       }
@@ -700,12 +700,11 @@
       "name": "perf: 桌面运行态帧率",
       "ok": true,
       "detail": {
-        "fps": 119.8,
-        "calls": 381,
-        "tris": 556068,
+        "fps": 27,
+        "calls": 1254,
+        "tris": 1107613,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "lite": true,
-        "note": "lite 模式跳过逐帧 GL 绘制，仅验证主循环与统计可读，不代表真实渲染帧率"
+        "lite": false
       }
     },
     {
@@ -714,7 +713,7 @@
       "detail": {
         "ending": "推车回家",
         "state": {
-          "clock": "19:19",
+          "clock": "19:20",
           "wallet": -5,
           "status": 64,
           "distance": 800,
@@ -760,7 +759,7 @@
       "ok": true,
       "detail": {
         "crashes": 1,
-        "stun": 0.73,
+        "stun": 0.7,
         "status": 55
       }
     },
@@ -789,20 +788,19 @@
       "name": "mobile: 按住油门踏板电鸡加速",
       "ok": true,
       "detail": {
-        "speedKmh": 10,
-        "fps": 119.8,
-        "calls": 392,
-        "tris": 524252
+        "speedKmh": 9.93,
+        "fps": 64.3,
+        "calls": 1731,
+        "tris": 1741571
       }
     },
     {
       "name": "mobile: 模拟移动视口帧率可测",
       "ok": true,
       "detail": {
-        "fps": 119.8,
-        "calls": 392,
-        "lite": true,
-        "note": "lite 模式帧率仅代表主循环，不代表真实渲染帧率"
+        "fps": 64.3,
+        "calls": 1731,
+        "lite": false
       }
     },
     {
@@ -812,7 +810,7 @@
         "sw": {
           "manifest": true,
           "supported": true,
-          "scope": "http://127.0.0.1:54753/web/play/",
+          "scope": "http://127.0.0.1:61810/web/play/",
           "controller": true
         },
         "cache": {
@@ -877,7 +875,7 @@
         ],
         "status": 74,
         "fines": 0,
-        "clockSec": 66068.80000000005,
+        "clockSec": 66064.30000000006,
         "ending": "夜宵局"
       }
     },
@@ -936,7 +934,7 @@
       "name": "climate: 骑行 HUD 时钟/天气与 combo 状态一致（15:3x · 夏 · 白天 · 晴）",
       "ok": true,
       "detail": {
-        "clock": "15:33",
+        "clock": "15:32",
         "weatherHud": "夏 · 白天 · 晴",
         "stWeather": "climate",
         "statsWeather": "climate",
@@ -1325,7 +1323,7 @@
           "condition": "clear",
           "trans": true,
           "rainbowVisible": true,
-          "rainbowSec": 19.19
+          "rainbowSec": 19.18
         },
         "done": {
           "trans": false,
@@ -1513,7 +1511,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 12959,
+    "loadMs": 14360,
     "config": {
       "sources": 18,
       "errors": [],
@@ -1538,20 +1536,20 @@
       "shops": 7
     },
     "after1600ms": {
-      "speedKmh": 7.04,
-      "z": 40.44,
+      "speedKmh": 6.59,
+      "z": 40.63,
       "hudSpeed": "7"
     },
     "s1LimitKmh": 10,
     "topSpeedKmh": 25,
     "afterBrake": {
-      "speedKmh": 6.4,
-      "dz": -6.5
+      "speedKmh": 5.95,
+      "dz": -6.92
     },
     "turn": {
       "dx": -0.44,
-      "headingDeg": 31.7,
-      "leanDeg": 6.9
+      "headingDeg": 32.2,
+      "leanDeg": 6.5
     },
     "sections": {
       "models": {
@@ -1566,7 +1564,7 @@
         "S2": 101,
         "S3": 127,
         "S4": 54,
-        "S5": 144
+        "S5": 180
       },
       "visible": {
         "S1": true,
@@ -1581,8 +1579,8 @@
       "ready": true,
       "context": "running",
       "musicOn": true,
-      "musicStep0": 70,
-      "musicStep1": 72,
+      "musicStep0": 83,
+      "musicStep1": 84,
       "buffers": 48,
       "fallbackMusic": false,
       "assets": {
@@ -1594,8 +1592,8 @@
         "layerSources": [
           "musicRhythm",
           "musicRelease",
-          "musicMain",
-          "musicTension"
+          "musicTension",
+          "musicMain"
         ],
         "fallbackMusic": false
       },
@@ -1690,12 +1688,12 @@
           "mode": "idle"
         },
         "m1": {
-          "hz": 48.919,
-          "whineHz": 293.52,
-          "f_e": 48.919,
-          "gain": 0.1664,
-          "sampleGain": 0.1747,
-          "tireGain": 0.0304,
+          "hz": 49.102,
+          "whineHz": 294.61,
+          "f_e": 49.102,
+          "gain": 0.1666,
+          "sampleGain": 0.1748,
+          "tireGain": 0.0306,
           "windGain": 0.0067,
           "chainGain": 0.0108,
           "load": 0.35,
@@ -1703,39 +1701,39 @@
           "mode": "synth+sample"
         },
         "m2": {
-          "hz": 99.944,
-          "whineHz": 599.66,
-          "f_e": 99.944,
-          "gain": 0.208,
-          "sampleGain": 0.2183,
-          "tireGain": 0.077,
-          "windGain": 0.0278,
-          "chainGain": 0.022,
+          "hz": 99.578,
+          "whineHz": 597.47,
+          "f_e": 99.578,
+          "gain": 0.2077,
+          "sampleGain": 0.218,
+          "tireGain": 0.0766,
+          "windGain": 0.0276,
+          "chainGain": 0.0219,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
-        "hzRatio": 2.043
+        "hzRatio": 2.028
       }
     },
     "runStats": {
-      "fps": 119.84972470193291,
-      "calls": 381,
-      "tris": 556068,
-      "worldTime": 54.97870000000862,
+      "fps": 26.954103434620485,
+      "calls": 1254,
+      "tris": 1107613,
+      "worldTime": 63.92469999999996,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "night-rain",
       "climate": "雨夜霓虹",
       "camera": "chase",
       "phase": "playing",
-      "ao": false,
+      "ao": true,
       "photo": false,
-      "lite": true
+      "lite": false
     },
     "result": {
       "ending": "推车回家",
       "state": {
-        "clock": "19:19",
+        "clock": "19:20",
         "wallet": -5,
         "status": 64,
         "distance": 800,
@@ -1746,24 +1744,24 @@
       "saveCodePrefix": "SZDQ1-eyJ2Ij"
     },
     "live": {
-      "fps": 119.82120897219451,
-      "calls": 467,
-      "tris": 550430,
-      "worldTime": 63.03010000000977,
+      "fps": 50.555783886609,
+      "calls": 1232,
+      "tris": 1579911,
+      "worldTime": 73.72510000000041,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "dusk-wet",
       "climate": "黄昏雨后",
       "camera": "chase",
       "phase": "playing",
-      "ao": false,
+      "ao": true,
       "photo": false,
-      "lite": true
+      "lite": false
     },
     "mobile": {
-      "speedKmh": 10,
-      "fps": 119.8,
-      "calls": 392,
-      "tris": 524252
+      "speedKmh": 9.93,
+      "fps": 64.3,
+      "calls": 1731,
+      "tris": 1741571
     },
     "eventLibrary": {
       "total": 58,

@@ -196,18 +196,32 @@ function buildRibbon(city, offA, offB, y, opts = {}) {
   return g;
 }
 
-function buildDashes(city, offset, y, colorHex) {
+// 迭代 4：车道虚线细分（每段 6 段小弦，沿曲线采样局部切线），并在转弯口自动让出、避免直虚线切角生硬
+function buildDashes(city, offset, y, colorHex, opts = {}) {
   const pos = [], idx = [];
-  for (let s = 2; s < city.total - 2; s += 9) {
-    const a = sampleRoute(city, s), b = sampleRoute(city, Math.min(city.total, s + 3.2));
-    const o = offset, w = 0.075;
-    const ax = a.x + a.rx * o, az = a.z + a.rz * o, bx = b.x + b.rx * o, bz = b.z + b.rz * o;
-    // 用每一段自身的 right 做垂直偏移，短距离近似够用
-    const p0 = [ax + a.rx * -w, y, az + a.rz * -w], p1 = [ax + a.rx * w, y, az + a.rz * w];
-    const p2 = [bx + b.rx * -w, y, bz + b.rz * -w], p3 = [bx + b.rx * w, y, bz + b.rz * w];
-    const base = pos.length / 3;
-    pos.push(...p0, ...p1, ...p2, ...p3);
-    idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+  const SUB = 6, DASH = 3.2, STEP = 9, w = 0.075;
+  const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+  const stats = opts.stats || null;
+  for (let s = 2; s < city.total - 2; s += STEP) {
+    const mid = s + DASH * 0.5;
+    if (opts.skipCorners) {
+      const pa = sampleRoute(city, Math.max(0, mid - 7)), pb = sampleRoute(city, Math.min(city.total, mid + 7));
+      if (Math.abs(wrap(pb.heading - pa.heading)) > 0.34) { if (stats) stats.turnDashesSkipped = (stats.turnDashesSkipped || 0) + 1; continue; }
+    }
+    let prevBase = -1;
+    for (let k = 0; k <= SUB; k++) {
+      const ss = Math.min(city.total - 0.01, s + DASH * k / SUB);
+      const q = sampleRoute(city, ss);
+      const q0 = sampleRoute(city, Math.max(0, ss - 0.55)), q1 = sampleRoute(city, Math.min(city.total, ss + 0.55));
+      let tx = q1.x - q0.x, tz = q1.z - q0.z; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+      const rx = -tz, rz = tx;
+      const cx = q.x + rx * offset, cz = q.z + rz * offset;
+      const base = pos.length / 3;
+      pos.push(cx - rx * w, y, cz - rz * w, cx + rx * w, y, cz + rz * w);
+      if (k > 0) idx.push(prevBase, prevBase + 1, base, prevBase + 1, base + 1, base);
+      prevBase = base;
+    }
+    if (stats) stats.dashes = (stats.dashes || 0) + 1;
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -439,9 +453,10 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
   const yellowMat = new THREE.MeshStandardMaterial({ color: 0xc7a33a, roughness: 0.7, emissive: 0x2a2005, emissiveIntensity: 0.25 });
   const whiteMat = new THREE.MeshStandardMaterial({ color: 0xd9dde0, roughness: 0.7, emissive: 0x141618, emissiveIntensity: 0.2 });
   root.add(buildRibbonMesh(city, -0.34, -0.22, 0.096, yellowMat, 4), buildRibbonMesh(city, 0.22, 0.34, 0.096, yellowMat, 4));
-  for (const off of [-5.75, -2.95, 2.95, 5.75]) root.add(buildDashes(city, off, 0.098, off < 0 ? 0xd9dde0 : 0xd9dde0));
+  const laneStats = { dashes: 0, turnDashesSkipped: 0 };
+  for (const off of [-5.75, -2.95, 2.95, 5.75]) root.add(buildDashes(city, off, 0.098, 0xd9dde0, { skipCorners: true, stats: laneStats }));
   root.add(buildRibbonMesh(city, -8.25, -8.12, 0.097, whiteMat, 4), buildRibbonMesh(city, 8.12, 8.25, 0.097, whiteMat, 4));
-  // 骑行路线引导带（右侧非机动车道上的琥珀色虚线）
+  // 骑行路线引导带（右侧非机动车道上的琥珀色虚线；转弯处不跳过，连续引导）
   const hintMat = new THREE.MeshBasicMaterial({ color: 0xf6b51d, transparent: true, opacity: 0.62, depthWrite: false });
   const hint = buildDashes(city, 6.9, 0.102, 0xf6b51d); hint.material = hintMat; root.add(hint);
 
@@ -522,9 +537,9 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     ['石磨肠粉', '早餐·宵夜', '#161a1e', '#fff2cc', '#f6b51d'], ['手打柠檬茶', '少冰少糖', '#1b2613', '#ecffd8', '#8fd14f'],
     ['巷口云吞面', '竹升面', '#23170f', '#ffe7c2', '#e8a53c'], ['烧烤大排档', '生蚝·烤串', '#1f1212', '#ffd6c2', '#e2543a'],
     ['鲜果捞', '当季水果', '#12221a', '#e2ffee', '#42c68a'], ['手机维修', '贴膜·换屏', '#121a2b', '#dbe9ff', '#528fe0'],
-    ['剪艺理发', '洗剪吹', '#26121f', '#ffe0f1', '#d95fa8'], ['海王药房', '医保定点', '#132019', '#d9ffe8', '#3bc47a'],
-    ['嘉旺早餐', '豆浆·油条·包子', '#231c10', '#fff0c8', '#f0a62c'], ['阿嬷奶茶', '手作·现煮', '#21160f', '#ffe8cf', '#df8d4a'],
-    ['中国移动', '5G 营业厅', '#0e1c2b', '#d8eeff', '#3d98e0'], ['电动车行', '以旧换新', '#1c1c1e', '#f5f5f5', '#f6b51d']
+    ['剪艺理发', '洗剪吹', '#26121f', '#ffe0f1', '#d95fa8'], ['街坊药房', '医保定点', '#132019', '#d9ffe8', '#3bc47a'],
+    ['巷口早餐', '豆浆·油条·包子', '#231c10', '#fff0c8', '#f0a62c'], ['阿嬷奶茶', '手作·现煮', '#21160f', '#ffe8cf', '#df8d4a'],
+    ['鹏城通讯', '5G 营业厅', '#0e1c2b', '#d8eeff', '#3d98e0'], ['电动车行', '以旧换新', '#1c1c1e', '#f5f5f5', '#f6b51d']
   ];
   const signs = [];
   for (let i = 0; i < signWords.length; i++) {
@@ -582,6 +597,49 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 3.9, 6), new THREE.MeshStandardMaterial({ color: 0x5b6168, metalness: 0.6, roughness: 0.5 }));
     pole.position.set(p.x + p.rx * lat, 1.95, p.z + p.rz * lat); root.add(pole);
   }
+  // 迭代 4：长直路段的空间节奏（沿途小里程牌 + 公交候车亭，稀疏布置、不堆砌）
+  const rhythm = { markers: 0, shelters: 0 };
+  const rhythmMat = new THREE.MeshStandardMaterial({ color: 0x3a4048, roughness: 0.55, metalness: 0.45 });
+  const shelterRoofMat = new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.66, metalness: 0.12 });
+  const benchMat = new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.75 });
+  for (let s = 180, i = 0; s < city.total - 180; s += 270, i++) {
+    const p = sampleRoute(city, s);
+    const side = i % 2 ? 1 : -1;
+    const lat = side * 10.9;
+    const x = p.x + p.rx * lat, z = p.z + p.rz * lat;
+    if (collidesWith(colliders, x, z)) continue;
+    const nm = roadNameAt(city, s);
+    const tex = makeSignTex(nm, `距起点 ${(s / 1000).toFixed(1)} km`, '#0b2a58', '#f4f7fb', '#f6b51d');
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.92), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    board.position.set(x, 2.72, z); board.rotation.y = Math.atan2(-side * p.rx, -side * p.rz);
+    root.add(board);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 2.75, 6), rhythmMat);
+    pole.position.set(x, 1.38, z); root.add(pole);
+    rhythm.markers++;
+  }
+  for (let s = 560, i = 0; s < city.total - 220; s += 760, i++) {
+    const p = sampleRoute(city, s);
+    const side = i % 2 ? 1 : -1;
+    const lat = side * 12.35;
+    const x = p.x + p.rx * lat, z = p.z + p.rz * lat;
+    if (collidesWith(colliders, x, z) || collidesWith(colliders, x - side * p.rx * 0.7, z - side * p.rz * 0.7)) continue;
+    const grp = new THREE.Group(); grp.name = 'bus-shelter'; root.add(grp);
+    for (const dz of [-1.55, 1.55]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.55, 0.1), rhythmMat);
+      post.position.set(x - side * p.rx * 0.55 + p.tx * dz, 1.28, z - side * p.rz * 0.55 + p.tz * dz); grp.add(post);
+    }
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.1, 3.7), shelterRoofMat);
+    roof.position.set(x - side * p.rx * 0.35, 2.58, z - side * p.rz * 0.35);
+    roof.rotation.y = Math.atan2(-p.tx, -p.tz); roof.castShadow = true; grp.add(roof);
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.1), new THREE.MeshStandardMaterial({ color: 0x6f7f8f, roughness: 0.3, metalness: 0.08, transparent: true, opacity: 0.24, side: THREE.DoubleSide }));
+    board.position.set(x - side * p.rx * 0.58, 1.35, z - side * p.rz * 0.58);
+    board.rotation.y = Math.atan2(-p.rx * side, -p.rz * side); grp.add(board);
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 2.5), benchMat);
+    bench.position.set(x - side * p.rx * 0.42, 0.52, z - side * p.rz * 0.42);
+    bench.rotation.y = Math.atan2(-p.tx, -p.tz); grp.add(bench);
+    rhythm.shelters++;
+  }
+
   // 起终点地面光圈（不占额外 draw call 太多）
   for (const [s, col] of [[32, 0xf6b51d], [city.total - 40, 0x3ecf7e]]) {
     const p = sampleRoute(city, s);
@@ -670,6 +728,8 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
         routeM: +city.total.toFixed(1), buildings: raw.buildings.length, roads: raw.roads.length,
         greens: (raw.greens || []).length, waters: (raw.waters || []).length,
         trees: leaves.length, lamps: poles.length, signs: signs.length,
+        lane: { ...laneStats, subdiv: 6 }, rhythm: { ...rhythm },
+        rhythmProps: rhythm.markers + rhythm.shelters,
         buildingMeshes: B.meshes.length, drawRootChildren: root.children.length,
         bounds: { minx: +minx.toFixed(0), maxx: +maxx.toFixed(0), minz: +minz.toFixed(0), maxz: +maxz.toFixed(0) }
       };

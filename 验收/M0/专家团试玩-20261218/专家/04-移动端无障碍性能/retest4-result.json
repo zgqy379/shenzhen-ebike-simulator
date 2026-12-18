@@ -1,0 +1,485 @@
+{
+ "viewports": {
+  "landscape-844x390": {
+   "ride": {
+    "vw": 844,
+    "vh": 390,
+    "body": "touch mode-free",
+    "rects": {
+     "#touch-actions": {
+      "x": 315,
+      "y": 248,
+      "w": 214,
+      "h": 44,
+      "bottom": 292
+     },
+     "#btn-horn": {
+      "x": 315,
+      "y": 248,
+      "w": 56,
+      "h": 44,
+      "bottom": 292
+     },
+     "#btn-view": {
+      "x": 379,
+      "y": 248,
+      "w": 86,
+      "h": 44,
+      "bottom": 292
+     },
+     "#btn-photo": {
+      "x": 473,
+      "y": 248,
+      "w": 56,
+      "h": 44,
+      "bottom": 292
+     },
+     "#top-actions": {
+      "x": 244,
+      "y": 326,
+      "w": 355,
+      "h": 44,
+      "bottom": 370
+     },
+     "#pad-left": {
+      "x": 18,
+      "y": 308,
+      "w": 138,
+      "h": 64,
+      "bottom": 372
+     },
+     "#pad-right": {
+      "x": 688,
+      "y": 308,
+      "w": 138,
+      "h": 64,
+      "bottom": 372
+     },
+     "#mini-card": {
+      "x": 674,
+      "y": 18,
+      "w": 148,
+      "h": 171,
+      "bottom": 189
+     },
+     "#route-card": {
+      "x": 22,
+      "y": 18,
+      "w": 254,
+      "h": 135,
+      "bottom": 153
+     },
+     "#speed-cluster": {
+      "x": 14,
+      "y": 158,
+      "w": 147,
+      "h": 72,
+      "bottom": 230
+     },
+     "#city-prompt": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bottom": 0
+     },
+     "#photo-ui": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bottom": 0
+     },
+     "#photo-bar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bottom": 0
+     }
+    },
+    "btns": [
+     {
+      "id": "#btn-horn",
+      "label": "喇叭",
+      "rect": {
+       "x": 315,
+       "y": 248,
+       "w": 56,
+       "h": 44,
+       "bottom": 292
+      },
+      "w": 56,
+      "h": 44,
+      "cr": 16.72,
+      "ariaPressed": null,
+      "tabIndex": 0
+     },
+     {
+      "id": "#btn-view",
+      "label": "视角：追尾",
+      "rect": {
+       "x": 379,
+       "y": 248,
+       "w": 86,
+       "h": 44,
+       "bottom": 292
+      },
+      "w": 86,
+      "h": 44,
+      "cr": 16.72,
+      "ariaPressed": null,
+      "tabIndex": 0
+     },
+     {
+      "id": "#btn-photo",
+      "label": "拍照",
+      "rect": {
+       "x": 473,
+       "y": 248,
+       "w": 56,
+       "h": 44,
+       "bottom": 292
+      },
+      "w": 56,
+      "h": 44,
+      "cr": 16.72,
+      "ariaPressed": "false",
+      "tabIndex": 0
+     }
+    ],
+    "overlaps": [
+     {
+      "other": "#pad-left",
+      "area": 0
+     },
+     {
+      "other": "#pad-right",
+      "area": 0
+     },
+     {
+      "other": "#top-actions",
+      "area": 0
+     },
+     {
+      "other": "#mini-card",
+      "area": 0
+     },
+     {
+      "other": "#route-card",
+      "area": 0
+     },
+     {
+      "other": "#speed-cluster",
+      "area": 0
+     }
+    ],
+    "overlays": [
+     {
+      "id": "city-dialogue",
+      "hidden": true,
+      "inert": false,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "city-event",
+      "hidden": true,
+      "inert": false,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "start-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "pause-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "confirm-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "result-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     }
+    ],
+    "doc": {
+     "sw": 844,
+     "cw": 844
+    }
+   },
+   "photo": {
+    "hudHidden": true,
+    "hudPointer": "none",
+    "photoUiHidden": false,
+    "photoUiAriaHidden": "false",
+    "active": null,
+    "photoBarVisible": true,
+    "touchActionsHidden": true
+   },
+   "modal": {
+    "hidden": false,
+    "inert": false,
+    "ariaHidden": "false",
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "ev-title",
+    "active": {
+     "id": "btn-ev-0",
+     "label": "1 · 上点油"
+    }
+   },
+   "errs": []
+  },
+  "portrait-390x844": {
+   "ride": {
+    "vw": 390,
+    "vh": 844,
+    "body": "touch mode-free",
+    "rects": {
+     "#touch-actions": {
+      "x": 98,
+      "y": 702,
+      "w": 195,
+      "h": 44,
+      "bottom": 746
+     },
+     "#btn-horn": {
+      "x": 98,
+      "y": 702,
+      "w": 56,
+      "h": 44,
+      "bottom": 746
+     },
+     "#btn-view": {
+      "x": 162,
+      "y": 702,
+      "w": 67,
+      "h": 44,
+      "bottom": 746
+     },
+     "#btn-photo": {
+      "x": 237,
+      "y": 702,
+      "w": 56,
+      "h": 44,
+      "bottom": 746
+     },
+     "#top-actions": {
+      "x": 294,
+      "y": 200,
+      "w": 86,
+      "h": 494,
+      "bottom": 694
+     },
+     "#pad-left": {
+      "x": 18,
+      "y": 762,
+      "w": 138,
+      "h": 64,
+      "bottom": 826
+     },
+     "#pad-right": {
+      "x": 234,
+      "y": 762,
+      "w": 138,
+      "h": 64,
+      "bottom": 826
+     },
+     "#mini-card": {
+      "x": 220,
+      "y": 18,
+      "w": 148,
+      "h": 167,
+      "bottom": 185
+     },
+     "#route-card": {
+      "x": 10,
+      "y": 18,
+      "w": 218,
+      "h": 187,
+      "bottom": 205
+     },
+     "#speed-cluster": {
+      "x": 14,
+      "y": 178,
+      "w": 139,
+      "h": 69,
+      "bottom": 247
+     },
+     "#city-prompt": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bottom": 0
+     },
+     "#photo-ui": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bottom": 0
+     },
+     "#photo-bar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bottom": 0
+     }
+    },
+    "btns": [
+     {
+      "id": "#btn-horn",
+      "label": "喇叭",
+      "rect": {
+       "x": 98,
+       "y": 702,
+       "w": 56,
+       "h": 44,
+       "bottom": 746
+      },
+      "w": 56,
+      "h": 44,
+      "cr": 16.72,
+      "ariaPressed": null,
+      "tabIndex": 0
+     },
+     {
+      "id": "#btn-view",
+      "label": "视角：追尾",
+      "rect": {
+       "x": 162,
+       "y": 702,
+       "w": 67,
+       "h": 44,
+       "bottom": 746
+      },
+      "w": 67,
+      "h": 44,
+      "cr": 16.72,
+      "ariaPressed": null,
+      "tabIndex": 0
+     },
+     {
+      "id": "#btn-photo",
+      "label": "拍照",
+      "rect": {
+       "x": 237,
+       "y": 702,
+       "w": 56,
+       "h": 44,
+       "bottom": 746
+      },
+      "w": 56,
+      "h": 44,
+      "cr": 16.72,
+      "ariaPressed": "false",
+      "tabIndex": 0
+     }
+    ],
+    "overlaps": [
+     {
+      "other": "#pad-left",
+      "area": 0
+     },
+     {
+      "other": "#pad-right",
+      "area": 0
+     },
+     {
+      "other": "#top-actions",
+      "area": 0
+     },
+     {
+      "other": "#mini-card",
+      "area": 0
+     },
+     {
+      "other": "#route-card",
+      "area": 0
+     },
+     {
+      "other": "#speed-cluster",
+      "area": 0
+     }
+    ],
+    "overlays": [
+     {
+      "id": "city-dialogue",
+      "hidden": true,
+      "inert": false,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "city-event",
+      "hidden": true,
+      "inert": false,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "start-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "pause-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "confirm-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     },
+     {
+      "id": "result-screen",
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+     }
+    ],
+    "doc": {
+     "sw": 390,
+     "cw": 390
+    }
+   },
+   "photo": {
+    "hudHidden": true,
+    "hudPointer": "none",
+    "photoUiHidden": false,
+    "photoUiAriaHidden": "false",
+    "active": null,
+    "photoBarVisible": true,
+    "touchActionsHidden": true
+   },
+   "modal": {
+    "hidden": false,
+    "inert": false,
+    "ariaHidden": "false",
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "ev-title",
+    "active": {
+     "id": "btn-ev-0",
+     "label": "1 · 上点油"
+    }
+   },
+   "errs": []
+  }
+ },
+ "flows": {}
+}

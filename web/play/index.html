@@ -222,7 +222,9 @@
     background: rgba(12, 11, 10, .93); border: 1px solid var(--line-2); color: var(--paper); font-size: 12.5px; letter-spacing: .02em; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
   .shop-prompt kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; margin-right: 8px; background: var(--amber); color: #16120a; border-radius: 2px; font-family: var(--digit); font-size: 12px; }
   .shop-prompt.hidden { display: none; }
-  .shop-prompt.hidden::before { content: ""; }
+  /* 迭代 4：门头锚定箭头（指向投影的店铺门头上沿） */
+  .shop-prompt::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: rgba(12, 11, 10, .93); border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); transform: translateX(-50%) rotate(45deg); }
+  .shop-prompt { overflow: visible; }
 
   /* 拍照模式 */
   #photo-ui { position: fixed; inset: 0; z-index: 30; pointer-events: none; }

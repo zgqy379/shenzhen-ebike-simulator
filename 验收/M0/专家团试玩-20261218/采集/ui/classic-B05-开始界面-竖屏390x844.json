@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:06:35.742Z",
+ "at": "2026-12-18T14:31:28.766Z",
  "viewport": {
   "w": 390,
   "h": 844,
@@ -36,7 +36,7 @@
     "w": 390,
     "h": 844
    },
-   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n深圳电鸡模拟器\nSHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。\n不赶时间，就慢慢骑。\nS1\n写字楼园区出口\nS2\n商务区辅道\nS3\n主干道三分离\nS4\n步行街 · 推车\nS5\n城中村深巷\n800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n季节\n春\n夏\n秋\n冬\n时段\n白天\n黄昏\n蓝调\n入夜\n深夜\n天气\n晴\n阴\n小雨\n暴雨\n雷暴\n台风前\n回南天\n经典\n雨夜霓虹\n黄昏雨后\n晴日街景\n黄昏 → 入夜\n开始骑行\n真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n深圳电鸡模拟器\nSHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。\n不赶时间，就慢慢骑。\nS1\n写字楼园区出口\nS2\n商务区辅道\nS3\n主干道三分离\nS4\n电子市场步行街\nS5\n城中村深巷\n800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n季节\n春\n夏\n秋\n冬\n时段\n白天\n黄昏\n蓝调\n入夜\n深夜\n天气\n晴\n阴\n小雨\n暴雨\n雷暴\n台风前\n回南天\n经典\n雨夜霓虹\n黄昏雨后\n晴日街景\n黄昏 → 入夜\n开始骑行\n真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
   },
   "pause-screen": {
    "shown": false,
@@ -70,9 +70,9 @@
    "opacity": "0",
    "pointerEvents": "none",
    "rect": {
-    "x": 96,
-    "y": 781,
-    "w": 199,
+    "x": 12,
+    "y": 120,
+    "w": 366,
     "h": 55
    }
   },
@@ -89,7 +89,7 @@
    }
   },
   "touch-ui": {
-   "shown": false,
+   "shown": true,
    "display": "block",
    "opacity": "1",
    "pointerEvents": "none",
@@ -116,7 +116,7 @@
    "shown": false,
    "display": "none",
    "opacity": "1",
-   "pointerEvents": "none",
+   "pointerEvents": "auto",
    "rect": {
     "x": 0,
     "y": 0,
@@ -128,7 +128,7 @@
    "shown": false,
    "display": "block",
    "opacity": "0",
-   "pointerEvents": "none",
+   "pointerEvents": "auto",
    "rect": {
     "x": 179,
     "y": 70,
@@ -137,10 +137,67 @@
    }
   }
  },
- "overlapPairs": [],
+ "overlapPairs": [
+  {
+   "a": "start-screen",
+   "b": "touch-ui",
+   "area": 329160
+  }
+ ],
  "subOverlaps": [],
- "textCount": 43,
+ "textCount": 46,
  "textEls": [
+  {
+   "sel": "button#btn-throttle.pedal",
+   "text": "油门",
+   "rect": {
+    "x": 276,
+    "y": 680,
+    "w": 94,
+    "h": 94
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 11.22,
+   "letterSpacing": "0.78px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-brake.pedal",
+   "text": "刹车",
+   "rect": {
+    "x": 190,
+    "y": 738,
+    "w": 80,
+    "h": 80
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 13.96,
+   "letterSpacing": "0.78px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-horn.pedal",
+   "text": "鸣笛",
+   "rect": {
+    "x": 312,
+    "y": 610,
+    "w": 56,
+    "h": 56
+   },
+   "fs": 11,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.85,
+   "letterSpacing": "0.66px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
   {
    "sel": "div#rotate-hint",
    "text": "提示：横屏视野更宽、触控更顺手",
@@ -266,7 +323,7 @@
    "rect": {
     "x": 101,
     "y": 207,
-    "w": 63,
+    "w": 58,
     "h": 41
    },
    "fs": 10,
@@ -283,7 +340,7 @@
    "rect": {
     "x": 101,
     "y": 222,
-    "w": 55,
+    "w": 50,
     "h": 12
    },
    "fs": 10,
@@ -298,7 +355,7 @@
    "sel": "div.stop",
    "text": "主干道三分离",
    "rect": {
-    "x": 165,
+    "x": 159,
     "y": 207,
     "w": 68,
     "h": 41
@@ -315,7 +372,7 @@
    "sel": "b",
    "text": "S3",
    "rect": {
-    "x": 165,
+    "x": 159,
     "y": 222,
     "w": 60,
     "h": 12
@@ -330,11 +387,11 @@
   },
   {
    "sel": "div.stop",
-   "text": "步行街 · 推车",
+   "text": "电子市场步行街",
    "rect": {
-    "x": 233,
+    "x": 227,
     "y": 207,
-    "w": 66,
+    "w": 78,
     "h": 41
    },
    "fs": 10,
@@ -349,9 +406,9 @@
    "sel": "b",
    "text": "S4",
    "rect": {
-    "x": 233,
+    "x": 227,
     "y": 222,
-    "w": 58,
+    "w": 70,
     "h": 12
    },
    "fs": 10,
@@ -366,9 +423,9 @@
    "sel": "div.stop",
    "text": "城中村深巷",
    "rect": {
-    "x": 299,
+    "x": 305,
     "y": 207,
-    "w": 63,
+    "w": 58,
     "h": 41
    },
    "fs": 10,
@@ -383,9 +440,9 @@
    "sel": "b",
    "text": "S5",
    "rect": {
-    "x": 299,
+    "x": 305,
     "y": 222,
-    "w": 55,
+    "w": 50,
     "h": 12
    },
    "fs": 10,
@@ -885,6 +942,45 @@
    },
    "fs": 16,
    "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-throttle.pedal",
+   "text": "油门",
+   "rect": {
+    "x": 276,
+    "y": 680,
+    "w": 94,
+    "h": 94
+   },
+   "fs": 13,
+   "contrast": 11.22,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-brake.pedal",
+   "text": "刹车",
+   "rect": {
+    "x": 190,
+    "y": 738,
+    "w": 80,
+    "h": 80
+   },
+   "fs": 13,
+   "contrast": 13.96,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-horn.pedal",
+   "text": "鸣笛",
+   "rect": {
+    "x": 312,
+    "y": 610,
+    "w": 56,
+    "h": 56
+   },
+   "fs": 11,
+   "contrast": 16.85,
    "disabled": false
   },
   {
