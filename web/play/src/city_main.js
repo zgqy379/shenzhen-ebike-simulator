@@ -19,27 +19,26 @@ const UI = {};
 const LOOKS = {
   // 视觉迭代 R2（光影）：黄昏金橙低阳 + 蓝紫环境；入夜/雨夜抬暗部 + 饱和霓虹发光面 + 湿反射 + 双色主角色补光
   day: {
-    label: '白天 15:30', time: '15:30', skyTop: 0x1f5fc4, skyHor: 0xd8e8f5, fog: 0xcbd9e6, fogDensity: 0.0006,
-    sun: 0xfff1d6, sunI: 4.3, sunPos: [70, 46, -45], hemiSky: 0xa8ccff, hemiGround: 0x9c7e60, hemiI: 0.95,
-    exposure: 1.04, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0,
-    bounceWarm: [0xffe0b8, 3.0], bounceCool: [0xa8ccff, 2.4], ssrOpacity: 0.3, cloud: 0.42, bloom: 0.25, brief: '白天 · 晴'
+    label: '白天 15:30', time: '15:30', skyTop: 0x1a55bd, skyHor: 0xb6d5ee, fog: 0xd2d0c8, fogDensity: 0.00078,
+    sun: 0xffe9c4, sunI: 4.6, sunPos: [64, 38, -42], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.84,
+    exposure: 1.04, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0, bounceWarm: [0xffdfb4, 3.2], bounceCool: [0xa8ccff, 2.4], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
   },
   dusk: {
     label: '黄昏 17:40', time: '17:40', skyTop: 0x1f2a63, skyHor: 0xff9a58, fog: 0xd98a5e, fogDensity: 0.0013,
     sun: 0xff8f48, sunI: 3.2, sunPos: [92, 11, -8], hemiSky: 0x6f76c8, hemiGround: 0xb4673d, hemiI: 1.25,
-    exposure: 1.08, emissive: 0.5, glow: 0.55, lamp: 1.9, head: 30, wet: 0.18, rain: 0, sign: 1.25, win: 0.9, reflect: 0.14, roadBright: 0.86, roadGlow: 0.1,
+    exposure: 1.08, emissive: 0.5, glow: 0.55, lamp: 1.9, head: 30, wet: 0.18, rain: 0, sign: 1.25, win: 0.9, reflect: 0.07, roadBright: 0.86, roadGlow: 0.1,
     bounceWarm: [0xff9050, 5.5], bounceCool: [0x7f86ff, 4.0], ssrOpacity: 0.52, cloud: 0.5, bloom: 0.62, brief: '黄昏'
   },
   night: {
     label: '入夜 20:00', time: '20:00', skyTop: 0x060a1e, skyHor: 0x2b1c4a, fog: 0x17132e, fogDensity: 0.00125,
     sun: 0x8fb2ff, sunI: 0.55, sunPos: [-30, 60, 25], hemiSky: 0x4c5f9e, hemiGround: 0x4a3345, hemiI: 1.55,
-    exposure: 1.2, emissive: 1.5, glow: 0.95, lamp: 3.0, head: 55, wet: 0.24, rain: 0, sign: 1.75, win: 1.1, reflect: 0.42, roadBright: 1.22, roadGlow: 0.26,
+    exposure: 1.2, emissive: 1.5, glow: 0.95, lamp: 3.0, head: 55, wet: 0.24, rain: 0, sign: 1.75, win: 1.1, reflect: 0.26, roadBright: 1.22, roadGlow: 0.26,
     bounceWarm: [0xff4f9e, 6.4], bounceCool: [0x45c6ff, 7.2], ssrOpacity: 0.72, cloud: 0.28, bloom: 0.8, brief: '入夜'
   },
   rain: {
     label: '雨夜 21:10', time: '21:10', skyTop: 0x04071a, skyHor: 0x281d47, fog: 0x14122b, fogDensity: 0.0024,
     sun: 0x86a8f0, sunI: 0.45, sunPos: [-25, 55, 25], hemiSky: 0x435292, hemiGround: 0x40304a, hemiI: 1.42,
-    exposure: 1.18, emissive: 1.65, glow: 1.05, lamp: 3.2, head: 60, wet: 0.95, rain: 0.52, sign: 1.85, win: 1.2, reflect: 0.85, roadBright: 1.5, roadGlow: 0.4,
+    exposure: 1.18, emissive: 1.65, glow: 1.05, lamp: 3.2, head: 60, wet: 0.95, rain: 0.52, sign: 1.85, win: 1.2, reflect: 0.54, roadBright: 1.5, roadGlow: 0.4,
     bounceWarm: [0xff568f, 7.0], bounceCool: [0x3fd0ff, 8.2], ssrOpacity: 0.92, cloud: 0.18, bloom: 0.88, brief: '雨夜'
   }
 };
@@ -182,7 +181,7 @@ function makeSky() {
           vec2 uv = d.xz / (d.y + 0.22) * 1.15;
           float n = fbm(uv * 1.3 + vec2(0.3, 0.7));
           float n2 = fbm(uv * 2.8 + vec2(5.1, 2.3));
-          float c = smoothstep(0.46, 0.82, n + n2 * 0.16) * cloud * smoothstep(0.01, 0.2, d.y);
+          float c = smoothstep(0.43, 0.8, n + n2 * 0.16) * cloud * smoothstep(0.004, 0.11, d.y);
           vec3 lit = mix(hor * 1.15, vec3(1.0), 0.3) + sunCol * pow(sd, 5.0) * 0.4;
           vec3 shade = mix(top * 0.6, hor * 0.5, 0.35);
           vec3 cc = mix(shade, lit, smoothstep(0.25, 0.85, n2 + (1.0 - d.y) * 0.25));
@@ -198,11 +197,12 @@ function makeSky() {
 
 function buildScooter() {
   const root = new THREE.Group(); root.name = 'scooter'; root.rotation.order = 'YXZ';
-  const paint = new THREE.MeshStandardMaterial({ color: 0xd9d4c6, roughness: 0.32, metalness: 0.35 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: 0.6, metalness: 0.3 });
-  const rubber = new THREE.MeshStandardMaterial({ color: 0x0a0b0c, roughness: 0.95 });
-  const metal = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, roughness: 0.25, metalness: 0.85 });
-  const seatMat = new THREE.MeshStandardMaterial({ color: 0x1a1816, roughness: 0.82 });
+  // R3 材质：车壳/内饰/轮胎整体去死黑，让夜里的轮廓光有受光面
+  const paint = new THREE.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.34, metalness: 0.3 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x343a42, roughness: 0.58, metalness: 0.28 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x1a1c1f, roughness: 0.94 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xa6adb4, roughness: 0.28, metalness: 0.82 });
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x2b2724, roughness: 0.8 });
   const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = true; root.add(m); return m; };
   // 车轮
   const wheels = [];
@@ -226,8 +226,8 @@ function buildScooter() {
   add(new THREE.BoxGeometry(0.4, 0.13, 0.28), seatMat, 0, 0.9, 0.58);
   // 后货架 + 尾箱
   add(new THREE.BoxGeometry(0.42, 0.04, 0.36), dark, 0, 0.93, 0.9);
-  add(new THREE.BoxGeometry(0.46, 0.42, 0.4), new THREE.MeshStandardMaterial({ color: 0x2b3036, roughness: 0.55, metalness: 0.15 }), 0, 1.15, 0.94);
-  add(new THREE.BoxGeometry(0.47, 0.05, 0.41), new THREE.MeshStandardMaterial({ color: 0xf6b51d, roughness: 0.5 }), 0, 1.24, 0.94);
+  add(new THREE.BoxGeometry(0.46, 0.42, 0.4), new THREE.MeshStandardMaterial({ color: 0x3d444c, roughness: 0.52, metalness: 0.16 }), 0, 1.15, 0.94);
+  add(new THREE.BoxGeometry(0.47, 0.05, 0.41), new THREE.MeshStandardMaterial({ color: 0xffc23a, roughness: 0.46 }), 0, 1.24, 0.94);
   // 车把 / 立管 / 后视镜
   add(new THREE.CylinderGeometry(0.035, 0.045, 0.5, 8), dark, 0, 0.93, -0.44, 0.22, 0, 0);
   add(new THREE.CylinderGeometry(0.024, 0.024, 0.66, 8), metal, 0, 1.06, -0.39, 0, 0, Math.PI / 2);
@@ -246,7 +246,7 @@ function buildScooter() {
   add(new THREE.BoxGeometry(0.2, 0.1, 0.05), lampMat, 0, 0.87, -0.55);
   add(new THREE.BoxGeometry(0.3, 0.05, 0.04), new THREE.MeshStandardMaterial({ color: 0xff3a26, emissive: 0xff2a18, emissiveIntensity: 2.4 }), 0, 0.62, 0.85);
   // 车牌
-  add(new THREE.BoxGeometry(0.26, 0.14, 0.02), new THREE.MeshStandardMaterial({ color: 0xe8e4d8, roughness: 0.6 }), 0, 0.49, 0.87);
+  add(new THREE.BoxGeometry(0.26, 0.14, 0.02), new THREE.MeshStandardMaterial({ color: 0xeeeae0, roughness: 0.58 }), 0, 0.49, 0.87);
   // 前照灯（真实 SpotLight）
   headlight = new THREE.SpotLight(0xffeccb, 16, 48, 0.52, 0.55, 1.4);
   headlight.position.set(0, 0.92, -0.52);
@@ -1035,8 +1035,8 @@ async function main() {
   sun.shadow.camera.left = -48; sun.shadow.camera.right = 48; sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05;
   scene.add(sun, sun.target);
-  bounceWarm = new THREE.PointLight(0xffe0b6, 2.6, 26, 2); scene.add(bounceWarm);
-  bounceCool = new THREE.PointLight(0x9dc4ff, 1.8, 26, 2); scene.add(bounceCool);
+  bounceWarm = new THREE.PointLight(0xffe0b6, 2.6, 13, 2); scene.add(bounceWarm);
+  bounceCool = new THREE.PointLight(0x9dc4ff, 1.8, 15, 2); scene.add(bounceCool);
 
   setLoader('按 OSM 轮廓搭建 368 栋建筑与 547 条道路…', 0.3);
   map = buildCityMap(scene, city, { aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
@@ -1049,6 +1049,15 @@ async function main() {
   riderFallback.position.set(0, 1.05, 0.2); heroRoot.add(riderFallback); riderFallback.visible = false;
   try {
     rider = await loadRider();
+    // R3 材质：深色衣物略提亮，避免逆光下只剩纯黑剪影（保留原有贴图与肤色）
+    try {
+      const lift = new THREE.Color(0x8b93a2);
+      rider.holder.traverse(o => {
+        if (!o.isMesh || !o.material) return;
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of ms) { if (m && m.color) { m.color.lerp(lift, 0.14); m.needsUpdate = true; } }
+      });
+    } catch (e) { /* 材质提亮失败不影响主流程 */ }
     heroRoot.add(rider.holder);
     rider.holder.position.set(rider.holderOffset.x, rider.holderOffset.y, rider.holderOffset.z);
     rider.holder.rotation.y = Math.PI; // 模型面向 +Z，电鸡车头朝 -Z
