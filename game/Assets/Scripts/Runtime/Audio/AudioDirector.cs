@@ -143,6 +143,7 @@ public sealed class AudioDirector : MonoBehaviour
     private float _prevSteer;
     private float _thunderCooldown = ThunderInitialCooldown;
     private int _lastFlashes = -1;
+    private float _nextBridgeLookupAt;
     private float[] _musicSmoothed = new float[4];
     private float[] _ambSmoothed = new float[11];
     private float _chainSmoothed;
@@ -261,7 +262,7 @@ public sealed class AudioDirector : MonoBehaviour
     }
 
     /// <summary>顺序：main / tension / rhythm / release。</summary>
-    public static float[] MusicWeights(string phase, string section, bool paused, bool photo, string activeEventId, float tension)
+    public static float[] MusicWeights(string phase, string section, bool paused, bool photo, string activeEventId, float tension, float[] buffer = null)
     {
         float duck = paused ? 0.28f : (photo ? 0.5f : 1f);
         float main = 0.68f, tensionW = 0.05f, rhythm = 0.16f, release = 0.04f;
@@ -302,16 +303,22 @@ public sealed class AudioDirector : MonoBehaviour
         {
             main = 0.22f; rhythm = 0f; tensionW = 0f; release = 0.85f;
         }
-        return new[]
-        {
-            R3(main * duck, 1.2f), R3(tensionW * duck, 1.2f), R3(rhythm * duck, 1.2f), R3(release * duck, 1.2f)
-        };
+        float[] w = buffer ?? new float[4];
+        w[0] = R3(main * duck, 1.2f);
+        w[1] = R3(tensionW * duck, 1.2f);
+        w[2] = R3(rhythm * duck, 1.2f);
+        w[3] = R3(release * duck, 1.2f);
+        return w;
     }
 
     /// <summary>顺序同 AmbKeys：bedCity, bedTraffic, bedAc, ambMainRoad, ambNightStreet, ambHeavyRain, ambBridge, ambConstruction, ambOffice, ambMarket, ambVillage。</summary>
-    public static float[] AmbienceWeights(string phase, string section, bool paused, bool photo, float rainAmount)
+    public static float[] AmbienceWeights(string phase, string section, bool paused, bool photo, float rainAmount, float[] buffer = null)
     {
-        float[] w = new float[11];
+        float[] w = buffer ?? new float[11];
+        if (buffer != null)
+        {
+            for (int i = 0; i < w.Length; i++) w[i] = 0f; // 复用缓冲：先清零，避免残留上一帧权重
+        }
         float rain = Mathf.Clamp(rainAmount, 0f, 1f);
         if (phase == "menu" || phase == "result")
         {
@@ -649,8 +656,9 @@ public sealed class AudioDirector : MonoBehaviour
 
     private void RecomputeTargets()
     {
-        TargetMusicWeights = MusicWeights(_phase, _section, _paused, _photo, _activeEventId, _tension);
-        TargetAmbienceWeights = AmbienceWeights(_phase, _section, _paused, _photo, _rainAmount);
+        // 复用目标数组：原来每帧 new float[4]/new float[11] 两次小分配
+        MusicWeights(_phase, _section, _paused, _photo, _activeEventId, _tension, TargetMusicWeights);
+        AmbienceWeights(_phase, _section, _paused, _photo, _rainAmount, TargetAmbienceWeights);
     }
 
     // ---------------- 混音目标：外部场景同步 ----------------
@@ -665,7 +673,11 @@ public sealed class AudioDirector : MonoBehaviour
             SetSection(sd.CurrentId);
         }
 
-        if (_bridge == null) _bridge = FindObjectOfType<M0EventRideBridge>();
+        if (_bridge == null && now >= _nextBridgeLookupAt)
+        {
+            _bridge = FindObjectOfType<M0EventRideBridge>();
+            _nextBridgeLookupAt = now + 1f; // 无 bridge 的场景不再每帧全场景查找
+        }
         if (_bridge != null)
         {
             string want = (_bridge.RunFinished || _bridge.SummaryVisible) ? "result" : "playing";

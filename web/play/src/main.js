@@ -135,13 +135,19 @@ function exportSaveCode() {
 function importSaveCode(code) {
   try {
     const raw = String(code || '').trim();
+    if (raw.length > 4096) return { ok: false, error: '存档码过长（上限 4096 字符）' };
     const m = /^SZDQ1-([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(raw);
     if (!m) return { ok: false, error: '存档码格式不正确（应以 SZDQ1- 开头）' };
     if (checksum(m[1]) !== m[2]) return { ok: false, error: '存档码校验失败（可能复制不完整）' };
     const p = JSON.parse(b64decode(m[1]));
     if (!p || p.v !== 1 || !Array.isArray(p.c)) return { ok: false, error: '存档码版本不支持' };
     const b = loadBest();
-    for (const c of p.c) if (typeof c === 'string' && c && !b.chronicle.includes(c)) b.chronicle.push(c);
+    // 存档码是外部输入：限制条数与单条长度，避免超长码把 localStorage 灌满
+    for (const c of p.c.slice(0, 200)) {
+      if (typeof c !== 'string') continue;
+      const item = c.slice(0, 60);
+      if (item && !b.chronicle.includes(item)) b.chronicle.push(item);
+    }
     b.runs = Math.max(b.runs || 0, Number(p.r) || 0);
     if (p.e && (!b.bestEnding || p.e === '体面的一天')) b.bestEnding = String(p.e).slice(0, 40);
     if (typeof p.ts === 'number' && p.ts > 0 && (!b.bestTimeSec || p.ts < b.bestTimeSec)) { b.bestTimeSec = p.ts; b.bestTime = String(p.t || formatClock(p.ts)).slice(0, 8); }
