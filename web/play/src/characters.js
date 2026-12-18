@@ -279,29 +279,41 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   };
 }
 
-/** 轻量 AI 车流：InstancedMesh 5 个 draw call，沿路线双向循环 */
+/** 轻量 AI 车流（R4 细节）：8 个 InstancedMesh 组成可辨认的电鸡 + 骑手（前后双轮、前挡板、座垫、尾箱、头灯、尾灯、彩色衣帽），沿路线双向循环 */
 export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
   const rnd0 = seed >>> 0;
   let s0 = rnd0;
   const rnd = () => { s0 = (s0 * 1664525 + 1013904223) >>> 0; return s0 / 4294967296; };
   const N = count;
-  const mk = (geo, mat) => { const m = new THREE.InstancedMesh(geo, mat, N); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
-  const body = mk(new THREE.BoxGeometry(0.62, 0.42, 1.55), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.35 }));
-  const deck = mk(new THREE.BoxGeometry(0.55, 0.12, 0.9), new THREE.MeshStandardMaterial({ color: 0x1c1f23, roughness: 0.8 }));
-  const wheel = mk(new THREE.CylinderGeometry(0.26, 0.26, 0.11, 10), new THREE.MeshStandardMaterial({ color: 0x0e0f11, roughness: 0.92 }));
-  wheel.geometry.rotateZ(Math.PI / 2);
-  const torso = mk(new THREE.CapsuleGeometry(0.2, 0.5, 3, 8), new THREE.MeshStandardMaterial({ color: 0x2c3238, roughness: 0.86 }));
-  const head = mk(new THREE.SphereGeometry(0.18, 10, 8), new THREE.MeshStandardMaterial({ color: 0x2a3036, roughness: 0.6 }));
-  const tail = mk(new THREE.BoxGeometry(0.3, 0.08, 0.05), new THREE.MeshBasicMaterial({ color: 0xff3a2a, toneMapped: false }));
+  const mk = (geo, mat, n = N) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
+  const paintMat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.32 });
+  const body = mk(new THREE.BoxGeometry(0.44, 0.30, 1.24), paintMat());          // 车架主体
+  const shield = mk(new THREE.BoxGeometry(0.44, 0.64, 0.10), paintMat());        // 前挡板 / 腿盾
+  const cargo = mk(new THREE.BoxGeometry(0.46, 0.40, 0.42), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, metalness: 0.06 })); // 尾箱
+  const seat = mk(new THREE.BoxGeometry(0.40, 0.12, 0.60), new THREE.MeshStandardMaterial({ color: 0x24211e, roughness: 0.88 }));
+  const wheelGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.09, 12); wheelGeo.rotateZ(Math.PI / 2);
+  const wheel = mk(wheelGeo, new THREE.MeshStandardMaterial({ color: 0x101113, roughness: 0.94 }), N * 2);
+  const torso = mk(new THREE.CapsuleGeometry(0.19, 0.44, 3, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86 })); // 骑手躯干
+  const head = mk(new THREE.SphereGeometry(0.17, 12, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62 }));        // 头盔 / 头
+  const tail = mk(new THREE.BoxGeometry(0.28, 0.07, 0.045), new THREE.MeshBasicMaterial({ color: 0xff3a2a, toneMapped: false }));         // 尾灯
+  const light = mk(new THREE.BoxGeometry(0.17, 0.10, 0.045), new THREE.MeshBasicMaterial({ color: 0xfff0c4, toneMapped: false }));        // 头灯
   const col = new THREE.Color();
-  const palette = [0xe8e6e0, 0x30363c, 0xb8352a, 0x2c5d8a, 0xd6b04a, 0x42a08a, 0x7a7f86, 0xe5e2da];
+  // 车漆 / 尾箱 / 衣服 / 头盔-肤色：均提高明度与区分度，不再是一团黑疙瘩
+  const palette = [0xe8e6e0, 0x6d7680, 0xb8352a, 0x3c6f9e, 0xd6b04a, 0x45a291, 0x8d949c, 0xe5e2da];
+  const cargoPal = [0xd6b04a, 0x343a42, 0xe2ded4, 0x3c6f9e, 0x8d949c, 0xb8352a, 0xd6b04a, 0x4b535c];
+  const clothPal = [0xe8e3d8, 0x8ea2b8, 0xd0a24a, 0xb44a40, 0x6f8a72, 0xd6d2c8, 0x4a6fa0, 0xc9c3b6];
+  const headPal = [0xd9a77f, 0xe8e4dc, 0xc23c32, 0x356aa0, 0xd6b04a, 0x2e3238, 0xd9a77f, 0xe8e4dc];
   const items = [];
   for (let i = 0; i < N; i++) {
     const dir = i % 2 ? 1 : -1;
     items.push({ s: (i + 0.5) * (city.total / N), dir, lane: dir > 0 ? 4.6 : -4.6, speed: (dir > 0 ? 1 : -1) * (4.2 + rnd() * 2.8), phase: 0.08 + rnd() * 0.12 });
-    body.setColorAt(i, col.setHex(palette[Math.floor(rnd() * palette.length)]));
+    const pc = palette[Math.floor(rnd() * palette.length)];
+    body.setColorAt(i, col.setHex(pc)); shield.setColorAt(i, col);
+    cargo.setColorAt(i, col.setHex(cargoPal[Math.floor(rnd() * cargoPal.length)]));
+    torso.setColorAt(i, col.setHex(clothPal[Math.floor(rnd() * clothPal.length)]));
+    head.setColorAt(i, col.setHex(headPal[Math.floor(rnd() * headPal.length)]));
   }
-  if (body.instanceColor) body.instanceColor.needsUpdate = true;
+  for (const m of [body, shield, cargo, torso, head]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), E = new THREE.Euler();
   function update(dt, heroS) {
     for (let i = 0; i < N; i++) {
@@ -311,20 +323,25 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
       if (it.s < heroS - 150) it.s += 300;
       it.s = Math.max(1, Math.min(city.total - 1, it.s));
       const p = sampleRoute(city, it.s);
-      const yaw = Math.atan2(it.dir * p.tx, it.dir * p.tz);
+      const fx = it.dir * p.tx, fz = it.dir * p.tz;
+      const yaw = Math.atan2(fx, fz);
       const x = p.x + p.rx * it.lane, z = p.z + p.rz * it.lane;
       Q.setFromEuler(E.set(0, yaw, 0));
-      P.set(x, 0.52, z); M.compose(P, Q, S); body.setMatrixAt(i, M);
-      P.set(x, 0.78, z); M.compose(P, Q, S); deck.setMatrixAt(i, M);
-      P.set(x, 0.26, z); M.compose(P, Q, S); wheel.setMatrixAt(i, M);
-      P.set(x, 1.12, z); M.compose(P, Q, S); torso.setMatrixAt(i, M);
-      P.set(x, 1.62, z); M.compose(P, Q, S); head.setMatrixAt(i, M);
-      // 尾灯在朝向后方 0.75m
-      const bx = x - it.dir * p.tx * 0.76, bz = z - it.dir * p.tz * 0.76;
-      P.set(bx, 0.62, bz); M.compose(P, Q, S); tail.setMatrixAt(i, M);
+      const put = (mesh, idx, d, y) => { P.set(x + fx * d, y, z + fz * d); M.compose(P, Q, S); mesh.setMatrixAt(idx, M); };
+      put(body, i, 0, 0.56);
+      put(shield, i, 0.52, 0.86);
+      put(cargo, i, -0.60, 1.03);
+      put(seat, i, -0.16, 0.83);
+      put(wheel, i * 2, 0.58, 0.28);
+      put(wheel, i * 2 + 1, -0.58, 0.28);
+      put(torso, i, -0.15, 1.16);
+      put(head, i, -0.10, 1.66);
+      put(tail, i, -0.845, 0.62);
+      put(light, i, 0.635, 0.80);
     }
-    body.instanceMatrix.needsUpdate = true; deck.instanceMatrix.needsUpdate = true; wheel.instanceMatrix.needsUpdate = true;
-    torso.instanceMatrix.needsUpdate = true; head.instanceMatrix.needsUpdate = true; tail.instanceMatrix.needsUpdate = true;
+    body.instanceMatrix.needsUpdate = true; shield.instanceMatrix.needsUpdate = true; cargo.instanceMatrix.needsUpdate = true;
+    seat.instanceMatrix.needsUpdate = true; wheel.instanceMatrix.needsUpdate = true;
+    torso.instanceMatrix.needsUpdate = true; head.instanceMatrix.needsUpdate = true; tail.instanceMatrix.needsUpdate = true; light.instanceMatrix.needsUpdate = true;
   }
   return { items, update };
 }
