@@ -47,7 +47,8 @@ ORIGINS = {'requirement_anchor', 'measured', 'measured_unity', 'manifest_measure
            'suggested', 'pending_engine_calibration'}
 
 SKIP_DIRS = {'.git', 'Library', 'Temp', 'Obj', 'Logs', 'Build', 'Builds', 'UserSettings',
-             'MemoryCaptures', 'obj', 'node_modules', '.worktrees', '__pycache__', '.box-agent'}
+             'MemoryCaptures', 'obj', 'node_modules', '.worktrees', '__pycache__', '.box-agent',
+             '.box-agent-scratch', '.temp', '.autoclaw-scratch', '.arts', '.screenshots'}
 
 failures = []
 notes = []
@@ -364,7 +365,11 @@ def main():
     guid_re = re.compile(r'^guid:\s*([0-9a-fA-F]{32}|[A-Za-z0-9+/]{55}=)\s*$', re.M)
     all_guids = {}
     scanned = 0
-    for dirpath, dirnames, filenames in os.walk(ROOT):
+    # 只扫 game/Assets：仓库根下的 .box-agent-scratch / .worktrees / .temp 等
+    # 工作区副本里有整套 Assets 拷贝，按全仓扫会把副本与正本判成「重复 guid」。
+    assets_root = os.path.join(ROOT, 'game', 'Assets')
+    scan_root = assets_root if os.path.isdir(assets_root) else ROOT
+    for dirpath, dirnames, filenames in os.walk(scan_root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for fn in filenames:
             if not fn.endswith('.meta'):

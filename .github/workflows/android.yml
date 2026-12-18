@@ -23,6 +23,9 @@ on:
       - '.github/workflows/android.yml'
   # 说明：团结云开发只保证支持上面两种触发方式，暂不挂 pull_request（未经核实，保守不加）。
 
+permissions:
+  contents: read
+
 jobs:
   build-android:
     name: Build Android (Tuanjie)
