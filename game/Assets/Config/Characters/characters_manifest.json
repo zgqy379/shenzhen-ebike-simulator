@@ -1,0 +1,827 @@
+{
+  "schema": "szdq.characters.v1",
+  "date": "2026-12-18",
+  "source_of_truth": "web/play/assets/CREDITS.md + web/play/assets/people + antony-lod-man-character-5d85c1.glb",
+  "license_status": "PASS",
+  "budget": {
+    "rider_max_tris": 30000,
+    "rider_tris": 29722,
+    "rider_within_budget": true
+  },
+  "counts": {
+    "total": 10,
+    "pedestrians": 9,
+    "riders": 1,
+    "pedestrian_joints": 13,
+    "rider_joints": 68
+  },
+  "attribution": [
+    "\"Antony - LOD Man character\" by Egunoff (https://sketchfab.com/3d-models/5d85c11507974daea2b9410c58ee23aa), licensed under CC BY 4.0; optimized for the web by paprika3D (https://github.com/pmndrs/market-assets); Windows 版：meshopt 解压 + weld/simplify 0.80（35,114→29,722 tris）+ WebP 贴图转 PNG"
+  ],
+  "characters": [
+    {
+      "name": "OfficeLady",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/OfficeLady.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 444100,
+      "joints": 13,
+      "tris": 2372,
+      "verts": 5421,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.833,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.633,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.1504,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "ItEngineer",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/ItEngineer.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 702068,
+      "joints": 13,
+      "tris": 2858,
+      "verts": 6062,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.833,
+          "channels": 42
+        },
+        {
+          "name": "Bow",
+          "duration_s": 1.1,
+          "channels": 42
+        },
+        {
+          "name": "Cheer",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Listen",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Nod",
+          "duration_s": 1.1,
+          "channels": 42
+        },
+        {
+          "name": "Point",
+          "duration_s": 1.3,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Scratch",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Shake",
+          "duration_s": 1.167,
+          "channels": 42
+        },
+        {
+          "name": "Shrug",
+          "duration_s": 1.1,
+          "channels": 42
+        },
+        {
+          "name": "Sit",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "SitType",
+          "duration_s": 1.633,
+          "channels": 42
+        },
+        {
+          "name": "Speech",
+          "duration_s": 4.033,
+          "channels": 42
+        },
+        {
+          "name": "Talk",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "TalkAngry",
+          "duration_s": 1.633,
+          "channels": 42
+        },
+        {
+          "name": "TalkAsk",
+          "duration_s": 1.167,
+          "channels": 42
+        },
+        {
+          "name": "TalkExcited",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "TalkSit",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "TalkWhisper",
+          "duration_s": 1.7,
+          "channels": 42
+        },
+        {
+          "name": "Think",
+          "duration_s": 1.7,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "WalkTalk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Wave",
+          "duration_s": 1.633,
+          "channels": 42
+        },
+        {
+          "name": "Type",
+          "duration_s": 1.633,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.167,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "SecurityGuard",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/SecurityGuard.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 709032,
+      "joints": 13,
+      "tris": 2820,
+      "verts": 5809,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.9,
+          "channels": 42
+        },
+        {
+          "name": "Bow",
+          "duration_s": 1.1,
+          "channels": 42
+        },
+        {
+          "name": "Cheer",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Listen",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Nod",
+          "duration_s": 1.1,
+          "channels": 42
+        },
+        {
+          "name": "Patrol",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Point",
+          "duration_s": 1.3,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Salute",
+          "duration_s": 1.233,
+          "channels": 42
+        },
+        {
+          "name": "Shake",
+          "duration_s": 1.167,
+          "channels": 42
+        },
+        {
+          "name": "Shrug",
+          "duration_s": 1.1,
+          "channels": 42
+        },
+        {
+          "name": "Sit",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "SitRadio",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Speech",
+          "duration_s": 4.033,
+          "channels": 42
+        },
+        {
+          "name": "Talk",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "TalkAngry",
+          "duration_s": 1.633,
+          "channels": 42
+        },
+        {
+          "name": "TalkAsk",
+          "duration_s": 1.167,
+          "channels": 42
+        },
+        {
+          "name": "TalkExcited",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "TalkSit",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "TalkWhisper",
+          "duration_s": 1.7,
+          "channels": 42
+        },
+        {
+          "name": "Think",
+          "duration_s": 1.7,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "WalkTalk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Wave",
+          "duration_s": 1.633,
+          "channels": 42
+        },
+        {
+          "name": "Radio",
+          "duration_s": 2.033,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.1446,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "DeliveryRider",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/DeliveryRider.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 508164,
+      "joints": 13,
+      "tris": 2918,
+      "verts": 6275,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.733,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.233,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.1507,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "OfficeWorker",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/OfficeWorker.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 410388,
+      "joints": 13,
+      "tris": 2176,
+      "verts": 4623,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.833,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.633,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.133,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "Student",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/Student.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 424752,
+      "joints": 13,
+      "tris": 2116,
+      "verts": 4855,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.833,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.233,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.133,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "GrandmaShopper",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/GrandmaShopper.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 533092,
+      "joints": 13,
+      "tris": 2984,
+      "verts": 6954,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.833,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.1503,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "FoodCourier",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/FoodCourier.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 510424,
+      "joints": 13,
+      "tris": 2886,
+      "verts": 6519,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.833,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.233,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.1504,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "AirTraveller",
+      "role": "pedestrian",
+      "file": "Assets/Models/Characters/People/AirTraveller.glb",
+      "preprocess": "copy from web/play/assets/people (unmodified)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source": "Gobkit Free Character Pack",
+      "source_url": "https://gobkit.com/api/free",
+      "notes": "CC0 无署名义务；项目自愿在 CREDITS.md 注明来源 https://gobkit.com/about",
+      "bytes": 802208,
+      "joints": 13,
+      "tris": 4752,
+      "verts": 11498,
+      "meshes": 1,
+      "materials": 1,
+      "skin_count": 1,
+      "animations": [
+        {
+          "name": "Attack",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Death",
+          "duration_s": 1.367,
+          "channels": 42
+        },
+        {
+          "name": "Hit",
+          "duration_s": 0.533,
+          "channels": 42
+        },
+        {
+          "name": "Idle",
+          "duration_s": 2.033,
+          "channels": 42
+        },
+        {
+          "name": "Run",
+          "duration_s": 0.633,
+          "channels": 42
+        },
+        {
+          "name": "Walk",
+          "duration_s": 1.033,
+          "channels": 42
+        },
+        {
+          "name": "Special",
+          "duration_s": 1.633,
+          "channels": 42
+        }
+      ],
+      "walk_duration_s": 1.033,
+      "height_m": 0.134,
+      "extensions_used": [],
+      "has_mixamo_nodes": false,
+      "bone_names_sample": []
+    },
+    {
+      "name": "Antony",
+      "role": "rider",
+      "file": "Assets/Models/Characters/Antony/Antony.glb",
+      "preprocess": "gltf-transform copy (meshopt decode) → weld → simplify ratio 0.80 error 0.001 → WebP→PNG",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_required": true,
+      "attribution": "\"Antony - LOD Man character\" by Egunoff (https://sketchfab.com/3d-models/5d85c11507974daea2b9410c58ee23aa), licensed under CC BY 4.0; optimized for the web by paprika3D (https://github.com/pmndrs/market-assets); Windows 版：meshopt 解压 + weld/simplify 0.80（35,114→29,722 tris）+ WebP 贴图转 PNG",
+      "source": "Sketchfab / pmndrs market-assets (GLB from web/play/assets)",
+      "source_url": "https://sketchfab.com/3d-models/5d85c11507974daea2b9410c58ee23aa",
+      "notes": "CC BY 4.0：全球发行须保留署名与许可链接；项目游戏内制作名单/仓库 CREDITS.md 双重署名",
+      "bytes": 2228200,
+      "joints": 68,
+      "tris": 29722,
+      "verts": 18618,
+      "meshes": 7,
+      "materials": 5,
+      "skin_count": 7,
+      "animations": [],
+      "walk_duration_s": null,
+      "height_m": 65534,
+      "extensions_used": [
+        "KHR_materials_ior",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization"
+      ],
+      "has_mixamo_nodes": true,
+      "bone_names_sample": [
+        "mixamorig_Hips_03",
+        "mixamorig_Spine_04",
+        "mixamorig_Spine1_01",
+        "mixamorig_Spine2_02",
+        "mixamorig_Neck_05",
+        "mixamorig_Head_06",
+        "mixamorig_HeadTop_End_07",
+        "mixamorig_RightEye_08"
+      ],
+      "source_bytes": 600704
+    }
+  ]
+}

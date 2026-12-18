@@ -1,20 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using SZDQ.Characters;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// P4 · 人行道行人（Windows 同步 Web `web/play/src/pedestrians.js`）：
+/// P6 · 人行道骨骼动画行人（Windows 同步 Web `web/play/src/characters.js` 的 loadPeople / createCityPedestrians）：
 ///   - 14 个行人（7 左 / 7 右，人行道 x 分别在 [-7.4,-6.0] 与 [6.0,7.5]，与 M0Demo 人行道 x∈[5.3,8.3] 对齐），
-///     每个行人 4 个渲染器：躯干胶囊 + 头球 + 下摆腿块 + 雨伞（8 边锥形伞面与伞杆合为一个网格）；
-///     按 Web 步态参数（stride=sin(t*speed*4.2+phase)、bob=|cos|*0.03、sway）摆动；
+///     造型来自 9 个 Gobkit CC0 骨骼角色 GLB（13 关节，各带 Walk 1.033 s / Idle 2.033 s Legacy 动画），按 i%9 轮换；
+///     运行时按目标身高 1.68 m × 身高系数（0.92–1.08）归一化（原始 glTF 单位约 0.15 m 高）；
+///   - 每个角色 1 个 SkinnedMeshRenderer（Walk 循环由 prefab 自带 Legacy Animation 播放，speed 随步速）+ 1 个雨伞网格；
+///     身体投影打开（P4 遗留 W-ART-07：占位胶囊 → 真实骨骼角色 + 投影），雨伞仍不投影控 ShadowCaster 绘制；
 ///   - 雨天撑伞：`ClimateDirector` 当前天气的 WeatherRain > 0.3 才显示雨伞（暴雨 0.88 / 雷暴 0.82 / 台风前 0.38 显示；
-///     小雨 0.28 / 回南天 0.03 / 晴 / 阴 不显示 —— 与 Web 同阈值）；其中 i%7==1 的 2 人没带伞；
+///     小雨 0.28 / 回南天 0.03 / 晴 / 阴 不显示 —— 与 Web 同阈值）；其中 i%7==0 的 2 人没带伞（12 人带伞）；
 ///   - 只做氛围，不参与碰撞；循环在玩家前后 ±90 m 内（Web 同逻辑）。
-/// 资源：引擎内置 primitive 网格 + 一个程序化雨伞网格；同色同网格共用 17 个材质（URP/Lit，enableInstancing）。
-/// 控预算：行人全部不投影（阴影投射在场景多盏灯下会倍增 ShadowCaster 绘制）；躯干/头/腿/伞共 4 个渲染器/人
-/// （P4 首版 6 个渲染器/人且躯干+头投影时实测增量 88–105 dc，压到 4 个后见 P4 报告）。
 /// 确定性：mulberry32(7788)，与 Web 同种子同取数顺序。可用 -pedestrians-off 关闭。
 /// </summary>
 [DefaultExecutionOrder(160)]
@@ -29,6 +29,8 @@ public sealed class M0Pedestrians : MonoBehaviour
     public int UmbrellaCarriers { get; private set; }
     public int BodyParts { get; private set; }
     public int SharedMaterials { get; private set; }
+    public int SkeletalCount { get; private set; }
+    public int WalkAnimCount { get; private set; }
     public float RainValue { get; private set; }
     public string LastStatus { get; private set; } = "not-ready";
 
@@ -36,7 +38,10 @@ public sealed class M0Pedestrians : MonoBehaviour
     {
         public float x, z, dir, speed, phase, height, sway;
         public bool umbrella;
-        public Transform torso, head, legs, umb;
+        public Transform holder, model, umb;
+        public Animation anim;
+        public Transform sampleBone;
+        public string modelName;
     }
 
     private readonly List<Ped> _peds = new List<Ped>();
@@ -44,12 +49,12 @@ public sealed class M0Pedestrians : MonoBehaviour
     private float _t;
     private RiderController _rider;
     private bool _umbrellaOverride = true;
-    private int _partMask = 15; // 位掩码：1 躯干 / 2 头 / 4 腿块 / 8 雨伞（探针按部位量 draw call 用，默认全开）
+    private int _partMask = 15; // 位掩码：1/2/4 身体（骨骼网格一体）/ 8 雨伞；15 全开
     private static uint _rngState = 7788u;
     private const float YBase = 0.105f; // M0Demo 人行道顶面 y = -0.045 + 0.30/2
 
-    private static readonly string[] TorsoHex = { "#2b3a4e", "#522b33", "#2c4a44", "#6c5a3a", "#3d3459", "#8b8f96", "#1e242c", "#7a3d2a" };
     private static readonly string[] UmbrellaHex = { "#1c2f45", "#202226", "#d6a41e", "#7f93a4", "#7a2f2b", "#2c4d46", "#4d3a68" };
+    private static bool _lookLogged;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -94,26 +99,39 @@ public sealed class M0Pedestrians : MonoBehaviour
         if (_peds.Count > 0) return;
         _rngState = 7788u;
 
+        CharactersLibrary lib = Resources.Load<CharactersLibrary>("Characters/CharactersLibrary");
+        if (lib == null || lib.PedestrianCount == 0)
+        {
+            LastStatus = "no-characters-library";
+            Debug.LogWarning("[Pedestrians] " + LastStatus);
+            return;
+        }
+
         Shader lit = null;
         Shader[] candidates = { Shader.Find("Universal Render Pipeline/Lit"), Shader.Find("Standard"), Shader.Find("Sprites/Default") };
         for (int i = 0; i < candidates.Length && lit == null; i++) lit = candidates[i];
         if (lit == null) { LastStatus = "no-shader"; return; }
 
-        Material[] torsoMats = new Material[TorsoHex.Length];
-        for (int i = 0; i < torsoMats.Length; i++) torsoMats[i] = MakeMat(lit, "M0_Ped_Torso_" + i, Hex(TorsoHex[i]) * 0.8f);
-        Material headMat = MakeMat(lit, "M0_Ped_Head", Hex("#d8b498"));
-        Material legMat = MakeMat(lit, "M0_Ped_Leg", Hex("#1a1e26"));
         Material[] umbMats = new Material[UmbrellaHex.Length];
-        for (int i = 0; i < umbMats.Length; i++) umbMats[i] = MakeMat(lit, "M0_Ped_Umb_" + i, Hex(UmbrellaHex[i]));
-        SharedMaterials = torsoMats.Length + 2 + umbMats.Length; // 8 + 1 + 1 + 7 = 17
+        for (int i = 0; i < umbMats.Length; i++)
+        {
+            umbMats[i] = MakeMat(lit, "M0_Ped_Umb_" + i, Hex(UmbrellaHex[i]));
+            // 雨伞走普通不透明队列（2000）：MakeMat 默认压到 2990 是给骨骼/角色玻璃类材质避 SSAO 预通道的，
+            // 雨伞放 2990 会被 URP 透明队列流程吞掉（isVisible=False，撑伞镜头看不到伞面）
+            umbMats[i].renderQueue = 2000;
+            umbMats[i].SetFloat("_Cull", 0f);
+        }
 
         Mesh umbMesh = BuildUmbrellaMesh();
+        HashSet<Material> sharedSet = new HashSet<Material>();
+        for (int i = 0; i < umbMats.Length; i++) sharedSet.Add(umbMats[i]);
 
         GameObject rootGo = new GameObject("M0_Pedestrians_Root");
         _root = rootGo.transform;
         _root.SetParent(transform, false);
 
         int parts = 0;
+        int skeletal = 0, walkAnims = 0;
         for (int i = 0; i < Count; i++)
         {
             Ped p = new Ped();
@@ -130,38 +148,89 @@ public sealed class M0Pedestrians : MonoBehaviour
             p.umbrella = i % 7 != 0;
             if (p.umbrella) UmbrellaCarriers++;
 
+            int mi = i % lib.PedestrianCount;
+            GameObject prefab = lib.pedestrianPrefabs[mi];
+            if (prefab == null)
+            {
+                LastStatus = "missing-prefab-" + mi;
+                return;
+            }
+            p.modelName = lib.pedestrianNames[mi];
+
             GameObject go = new GameObject("Ped_" + i.ToString("00", CultureInfo.InvariantCulture));
             go.transform.SetParent(_root, false);
+            p.holder = go.transform;
 
-            p.torso = MakePart(go.transform, PrimitiveType.Capsule, "Torso", torsoMats[i % torsoMats.Length], ref parts);
-            p.head = MakePart(go.transform, PrimitiveType.Sphere, "Head", headMat, ref parts);
-            p.legs = MakePart(go.transform, PrimitiveType.Cube, "Legs", legMat, ref parts);
-            p.umb = MakeMeshPart(go.transform, "Umbrella", umbMesh, umbMats[i % umbMats.Length], ref parts);
+            GameObject inst = Instantiate(prefab, go.transform, false);
+            inst.name = "Model_" + p.modelName;
+            p.model = inst.transform;
+            float rawH = lib.pedestrianHeight[mi];
+            float scale = (CharactersLibrary.PedestrianTargetHeight * p.height) / Mathf.Max(0.05f, rawH);
+            inst.transform.localScale = Vector3.one * scale;
+            Vector3 c = lib.pedestrianCenter[mi];
+            inst.transform.localPosition = new Vector3(-c.x * scale, -lib.pedestrianMinY[mi] * scale, -c.z * scale);
+            inst.transform.localRotation = Quaternion.identity;
+
+            List<Material> mats = CharacterLook.Apply(inst, true);
+            for (int k = 0; k < mats.Count; k++) sharedSet.Add(mats[k]);
+            if (!_lookLogged && mats.Count > 0)
+            {
+                _lookLogged = true;
+                Debug.Log("[Pedestrians] 角色材质已转 URP/Lit：" + p.modelName + " mats=" + mats.Count + " shader=" + mats[0].shader.name
+                          + " tex=" + (mats[0].mainTexture != null ? mats[0].mainTexture.name + " " + mats[0].mainTexture.width + "x" + mats[0].mainTexture.height : "null"));
+            }
+            SkinnedMeshRenderer[] smrs = inst.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (smrs.Length > 0) skeletal++;
+            parts += inst.GetComponentsInChildren<Renderer>(true).Length;
+
+            Animation anim = inst.GetComponent<Animation>();
+            if (anim == null) anim = inst.GetComponentInChildren<Animation>(true);
+            if (anim != null && anim["Walk"] != null)
+            {
+                anim.playAutomatically = false;
+                AnimationState st = anim["Walk"];
+                st.wrapMode = WrapMode.Loop;
+                st.speed = Mathf.Clamp(p.speed / 1.15f, 0.72f, 1.45f);
+                st.time = Mathf.Repeat(p.phase / MathHelperTwoPi, 1f) * st.length;
+                st.enabled = true;
+                st.weight = 1f;
+                anim.Play("Walk");
+                walkAnims++;
+            }
+            p.anim = anim;
+            p.sampleBone = FindLowestBone(inst.transform);
+            p.umb = MakeMeshPart(_root, "Umbrella", umbMesh, umbMats[i % umbMats.Length], ref parts); // 挂根节点：身体掩码关闭时不连带隐藏伞
+            p.umb.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
             _peds.Add(p);
             UpdatePed(p, 0f, false, 40f);
         }
         BodyParts = parts;
+        SkeletalCount = skeletal;
+        WalkAnimCount = walkAnims;
+        SharedMaterials = sharedSet.Count;
         Visible = true;
         LastStatus = string.Format(CultureInfo.InvariantCulture,
-            "peds(count={0}, umbrellaCarriers={1}, parts={2}, sharedMaterials={3}, shader={4}, sidewalkX=[-7.4,-6.0]&[6.0,7.5])",
-            _peds.Count, UmbrellaCarriers, BodyParts, SharedMaterials, lit.name);
+            "peds(count={0}, umbrellaCarriers={1}, parts={2}, sharedMaterials={3}, skeletal={4}, walkAnims={5}, shader={6}, sidewalkX=[-7.4,-6.0]&[6.0,7.5])",
+            _peds.Count, UmbrellaCarriers, BodyParts, SharedMaterials, SkeletalCount, WalkAnimCount, lit.name);
         Debug.Log("[Pedestrians] " + LastStatus);
     }
 
-    private static Transform MakePart(Transform parent, PrimitiveType type, string name, Material mat, ref int parts)
+    private static Transform FindLowestBone(Transform root)
     {
-        GameObject go = GameObject.CreatePrimitive(type);
-        go.name = name;
-        Collider col = go.GetComponent<Collider>();
-        if (col != null) Destroy(col);
-        Transform t = go.transform;
-        t.SetParent(parent, false);
-        MeshRenderer mr = go.GetComponent<MeshRenderer>();
-        mr.sharedMaterial = mat;
-        mr.shadowCastingMode = ShadowCastingMode.Off; // 远距离小体量：不投影（控 ShadowCaster 绘制）
-        mr.receiveShadows = true;
-        parts++;
-        return t;
+        Transform best = null;
+        float bestY = float.MaxValue;
+        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+        {
+            if (t == root) continue;
+            if (!t.name.Equals("root", StringComparison.OrdinalIgnoreCase) && t.childCount > 2) continue;
+            float y = t.position.y;
+            if (y < bestY && t != root)
+            {
+                bestY = y;
+                best = t;
+            }
+        }
+        return best != null ? best : root;
     }
 
     private static Transform MakeMeshPart(Transform parent, string name, Mesh mesh, Material mat, ref int parts)
@@ -185,9 +254,6 @@ public sealed class M0Pedestrians : MonoBehaviour
         m.color = color;
         if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", color);
         m.enableInstancing = true;
-        // 2990（透明区间 2501–5000 的靠前位置）：URP_Cinema 开了 WinSSAO，SSAO 的 DepthNormals 预通道只收不透明队列，
-        // 每个不透明渲染器会被画两遍（DepthNormals + ForwardLit，实测 2 dc/渲染器）；放到透明区间后只走 ForwardLit 一遍，
-        // 且仍保持 ZWrite On / 不透明混合，雨幕（Sprites/Default q3000）在它之后绘制、前后遮挡由深度测试保证。
         m.renderQueue = 2990;
         return m;
     }
@@ -204,8 +270,7 @@ public sealed class M0Pedestrians : MonoBehaviour
         const float shaftR = 0.024f, shaftTop = 0.15f, shaftBottom = -0.81f;
         List<Vector3> verts = new List<Vector3>();
         List<int> tris = new List<int>();
-        // 伞面
-        verts.Add(new Vector3(0f, h, 0f)); // 0
+        verts.Add(new Vector3(0f, h, 0f));
         for (int s = 0; s < seg; s++)
         {
             float a = s / (float)seg * Mathf.PI * 2f;
@@ -215,9 +280,10 @@ public sealed class M0Pedestrians : MonoBehaviour
         {
             int cur = 1 + s;
             int next = 1 + (s + 1) % seg;
-            tris.Add(0); tris.Add(next); tris.Add(cur); // 朝外
+            tris.Add(0); tris.Add(next); tris.Add(cur);
+            // 伞面双面可见：从下方（相机在伞沿以下）也能看到伞底，否则暴雨撑伞镜头只剩伞柄
+            tris.Add(0); tris.Add(cur); tris.Add(next);
         }
-        // 伞杆
         int baseIdx = verts.Count;
         for (int s = 0; s < shaftSides; s++)
         {
@@ -234,7 +300,7 @@ public sealed class M0Pedestrians : MonoBehaviour
             int b1 = b0 + 1;
             tris.Add(a0); tris.Add(b0); tris.Add(a1);
             tris.Add(a1); tris.Add(b0); tris.Add(b1);
-            tris.Add(a0); tris.Add(a1); tris.Add(b0); // 背面兜底（伞杆很细，避免绕序误差）
+            tris.Add(a0); tris.Add(a1); tris.Add(b0);
         }
         Mesh m = new Mesh();
         m.name = "M0_Ped_Umbrella";
@@ -288,7 +354,6 @@ public sealed class M0Pedestrians : MonoBehaviour
         if (dt > 0f)
         {
             p.z += p.dir * p.speed * dt;
-            // 循环：保持在玩家前后 ±90 m 内（Web 同逻辑）
             bool behind = p.dir > 0f ? p.z > playerZ + 55f : p.z < playerZ - 62f;
             if (behind || Mathf.Abs(p.z - playerZ) > 96f)
             {
@@ -298,38 +363,25 @@ public sealed class M0Pedestrians : MonoBehaviour
         }
 
         float stride = Mathf.Sin(_t * p.speed * 4.2f + p.phase);
-        float bob = Mathf.Abs(Mathf.Cos(_t * p.speed * 4.2f + p.phase)) * 0.03f;
+        float bob = Mathf.Abs(Mathf.Cos(_t * p.speed * 4.2f + p.phase)) * 0.012f;
         float ry = p.dir > 0f ? 0f : 180f;
 
-        // 部位显隐：随整组可见性与部位掩码（默认全开，探针逐部位测量时临时关）
-        SetGoActive(p.torso.gameObject, Visible && (_partMask & 1) != 0);
-        SetGoActive(p.head.gameObject, Visible && (_partMask & 2) != 0);
-        SetGoActive(p.legs.gameObject, Visible && (_partMask & 4) != 0);
+        bool bodyOn = Visible && (_partMask & 7) != 0;
+        SetGoActive(p.holder.gameObject, bodyOn);
         bool umbOn = showUmb && p.umbrella && Visible && (_partMask & 8) != 0;
         SetGoActive(p.umb.gameObject, umbOn);
 
-        // 躯干（Unity Capsule 高 2、半径 0.5 → 半径 0.155、全长 0.73）
-        p.torso.position = new Vector3(p.x, YBase + 0.86f + bob, p.z);
-        p.torso.rotation = Quaternion.Euler(3.44f, ry, p.sway * 0.06f * Mathf.Sin(_t * 1.1f + p.phase) * Mathf.Rad2Deg);
-        p.torso.localScale = new Vector3(0.31f, p.height * 0.365f, 0.31f);
-
-        // 头
-        p.head.position = new Vector3(p.x, YBase + 1.36f * p.height + bob, p.z);
-        p.head.rotation = Quaternion.Euler(0f, ry, 0f);
-        p.head.localScale = new Vector3(0.23f, 0.23f, 0.23f);
-
-        // 腿块（Web 双腿摆动 sw=stride*0.42、前后错开 ±sin(sw)*0.13；合并为一个下摆块，按半步幅摆动）
-        float sw = stride * 0.42f;
-        p.legs.position = new Vector3(p.x, YBase + 0.36f + bob * 0.4f, p.z);
-        p.legs.rotation = Quaternion.Euler(sw * 0.5f * Mathf.Rad2Deg, ry, 0f);
-        p.legs.localScale = new Vector3(0.23f, 0.48f, 0.14f);
-
-        // 雨伞：随步态轻晃；没带伞 / 没下雨则隐藏
+        if (bodyOn)
+        {
+            float swayDeg = p.sway * 2.2f * Mathf.Sin(_t * 1.1f + p.phase);
+            p.holder.position = new Vector3(p.x, YBase + bob, p.z);
+            p.holder.rotation = Quaternion.Euler(0f, ry, swayDeg);
+        }
         if (umbOn)
         {
             float tiltX = 0.07f * Mathf.Sin(_t * 2.2f + p.phase) + p.dir * 0.04f;
             float tiltZ = p.sway * 0.08f * Mathf.Sin(_t * 1.4f + p.phase);
-            p.umb.position = new Vector3(p.x + 0.1f, YBase + 1.7f * p.height + bob - 0.12f, p.z + 0.06f * p.dir);
+            p.umb.position = new Vector3(p.x + 0.1f, YBase + 1.78f * p.height + bob - 0.10f, p.z + 0.06f * p.dir);
             p.umb.rotation = Quaternion.Euler(tiltX * Mathf.Rad2Deg, ry, tiltZ * Mathf.Rad2Deg);
         }
     }
@@ -352,7 +404,7 @@ public sealed class M0Pedestrians : MonoBehaviour
         _umbrellaOverride = allow;
     }
 
-    /// <summary>消融/排查用：按部位开关（位掩码 1 躯干 / 2 头 / 4 腿块 / 8 雨伞；15 全开）。</summary>
+    /// <summary>消融/排查用：按部位开关（位掩码 1/2/4 身体骨骼网格 / 8 雨伞；15 全开）。</summary>
     public void ApplyPartMask(int mask)
     {
         _partMask = mask;
@@ -371,6 +423,37 @@ public sealed class M0Pedestrians : MonoBehaviour
     {
         if (index < 0 || index >= _peds.Count) return false;
         return _peds[index].umbrella;
+    }
+
+    /// <summary>P6 探针：第 index 个行人的角色名（9 角色轮换）。</summary>
+    public string ModelNameAt(int index)
+    {
+        if (index < 0 || index >= _peds.Count) return "";
+        return _peds[index].modelName ?? "";
+    }
+
+    /// <summary>P6 探针：第 index 个行人的 Walk 动画当前时间（秒）；无动画返回 -1。</summary>
+    public float WalkTimeAt(int index)
+    {
+        if (index < 0 || index >= _peds.Count) return -1f;
+        Animation a = _peds[index].anim;
+        if (a == null || a["Walk"] == null) return -1f;
+        return a["Walk"].time;
+    }
+
+    /// <summary>P6 探针：第 index 个行人脚部骨骼世界坐标（Walk 播放时随步态变化）。</summary>
+    public Vector3 SampleBonePositionAt(int index)
+    {
+        if (index < 0 || index >= _peds.Count) return Vector3.zero;
+        Transform t = _peds[index].sampleBone;
+        return t != null ? t.position : Vector3.zero;
+    }
+
+    /// <summary>P6 探针：第 index 个行人模型实例（含 SkinnedMeshRenderer / Animation）。</summary>
+    public Transform ModelAt(int index)
+    {
+        if (index < 0 || index >= _peds.Count) return null;
+        return _peds[index].model;
     }
 
     private static bool HasFlag(string flag)

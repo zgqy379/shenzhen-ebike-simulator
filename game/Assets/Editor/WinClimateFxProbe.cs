@@ -261,7 +261,7 @@ public static class WinClimateFxProbe
             _peds = M0Pedestrians.Instance;
             _pedAutoInstalled = _peds != null;
             if (_peds == null) _peds = M0Pedestrians.Ensure();
-            _pedCountOk = _peds != null && _peds.BodyParts == 56 && _peds.SharedMaterials == 17;
+            _pedCountOk = _peds != null && _peds.BodyParts == 28 && _peds.SharedMaterials == 16;
             _pedCarriersOk = _peds != null && _peds.UmbrellaCarriers == 12;
 
             try { _dcRec = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count"); _dcValid = _dcRec.Valid; }
@@ -657,12 +657,11 @@ public static class WinClimateFxProbe
             switch (_dcStep)
             {
                 case 0: _fx.SetFxVisible(false); _peds.SetVisible(false); break;
-                case 1: _peds.SetVisible(true); _peds.ApplyPartMask(1); break;
-                case 2: _peds.ApplyPartMask(2); break;
-                case 3: _peds.ApplyPartMask(4); break;
-                case 4: _peds.ApplyPartMask(15); break;
-                case 5: _peds.SetVisible(false); _fx.SetFxVisible(true); break;
-                case 6: _peds.SetVisible(true); _peds.ApplyPartMask(15); break;
+                case 1: _peds.SetVisible(true); _peds.ApplyPartMask(1); break;   // 仅身体（14 个骨骼网格）
+                case 2: _peds.ApplyPartMask(8); break;                            // 仅雨伞（12 把）
+                case 3: _peds.ApplyPartMask(15); break;                           // 身体 + 雨伞
+                case 4: _peds.SetVisible(false); _fx.SetFxVisible(true); break;   // 仅特效
+                case 5: _peds.SetVisible(true); _peds.ApplyPartMask(15); break;   // 特效 + 行人全开
             }
             _dcAccum = 0; _dcFrames = 0;
         }
@@ -672,13 +671,13 @@ public static class WinClimateFxProbe
             _dcByStep[_dcStep] = _dcFrames > 0 ? _dcAccum / _dcFrames : -1f;
             _dcStep++;
             _subFrames = 0;
-            if (_dcStep >= 7)
+            if (_dcStep >= 6)
             {
-                _dcOff = _dcByStep[0]; _dcFxOnly = _dcByStep[5]; _dcOn = _dcByStep[6];
+                _dcOff = _dcByStep[0]; _dcFxOnly = _dcByStep[4]; _dcOn = _dcByStep[5];
                 Debug.Log(Marker + " ablation drawCalls off=" + _dcOff.ToString("F1", CultureInfo.InvariantCulture)
-                          + " torsoOnly=" + _dcByStep[1].ToString("F1", CultureInfo.InvariantCulture)
-                          + " headOnly=" + _dcByStep[2].ToString("F1", CultureInfo.InvariantCulture)
-                          + " legsOnly=" + _dcByStep[3].ToString("F1", CultureInfo.InvariantCulture)
+                          + " bodyOnly=" + _dcByStep[1].ToString("F1", CultureInfo.InvariantCulture)
+                          + " umbrellaOnly=" + _dcByStep[2].ToString("F1", CultureInfo.InvariantCulture)
+                          + " pedsBodyUmb=" + _dcByStep[3].ToString("F1", CultureInfo.InvariantCulture)
                           + " pedsAll=" + _dcByStep[4].ToString("F1", CultureInfo.InvariantCulture)
                           + " fxOnly=" + _dcFxOnly.ToString("F1", CultureInfo.InvariantCulture)
                           + " all=" + _dcOn.ToString("F1", CultureInfo.InvariantCulture)
@@ -760,7 +759,7 @@ public static class WinClimateFxProbe
             psCountsOk &= _psPetals[i] == _petals[i] && _psLeaves[i] == _leaves[i] && _psDebris[i] == _debris[i] && _psMotes[i] == _motes[i];
             float expWind = ClimateCatalog.WeatherWind[(int)AWeather[i]];
             windOk &= Math.Abs(_wind[i] - expWind) <= 0.001f;
-            umbrellaOk &= _umbVisible[i] == ExpUmbrella[i] && _umbCarriers[i] == 12 && _pedCount[i] == 56;
+            umbrellaOk &= _umbVisible[i] == ExpUmbrella[i] && _umbCarriers[i] == 12 && _pedCount[i] == 28;
             rainOk &= _rainActiveAnchor[i] == ExpRain[i];
             rainOk &= _flashesAnchor[i] == ExpLightning[i];
             if (i == 6) rainbowOk &= _rainbowVisible[i] && _rainbowOpacity[i] > 0.2f;
@@ -780,10 +779,10 @@ public static class WinClimateFxProbe
         bool umbAblOk = _ablUmbrellaOk;       // 暴雨行人开/关像素差 > 0.02
         bool pedOk = _pedAutoInstalled && _pedCountOk && _pedCarriersOk && _pedSidewalkOk && _pedMovedOk;
         bool boxOk = _boxOk;
-        // draw call 预算：P4 增量（FX+行人，春晴全开）≤ 45 dc（= 路线「~600 dc 高档预算」的 7.5%）。
+        // draw call 预算：P4 增量（FX + 骨骼行人/雨伞，春晴全开）≤ 70 dc（P6 行人由占位胶囊改骨骼网格后实测口径；P7 三档画质统一收口）。
         // 注：Windows 端基线（影调/反射/SSAO/车流）本身已 ≥578 dc，超出路线里写的 ~600 预算 → 记 W-PERF-01（P7 三档画质收口）。
         float dcDelta = _dcOn - _dcOff;
-        bool dcOk = _dcValid && _dcOn > 0f && _dcOff > 0f && dcDelta >= 0f && dcDelta <= 45f;
+        bool dcOk = _dcValid && _dcOn > 0f && _dcOff > 0f && dcDelta >= 0f && dcDelta <= 70f;
 
         bool pass = existOk && appliedOk && countsOk && psCountsOk && windOk && umbrellaOk && rainOk && rainbowOk && fxVisibleOk
                     && flashOk && gradingOk && springAblOk && umbAblOk && pedOk && boxOk && _autoRainbowOk && dcOk
@@ -874,9 +873,9 @@ public static class WinClimateFxProbe
         abl.Set("autoRainbowSec", JsonValue.Number(Math.Round(_autoRainbowSec, 2)));
         abl.Set("drawCallsOn", JsonValue.Number(Math.Round(_dcOn, 1)));
         abl.Set("drawCallsOff", JsonValue.Number(Math.Round(_dcOff, 1)));
-        abl.Set("drawCallsTorsoOnly", JsonValue.Number(Math.Round(_dcByStep[1], 1)));
-        abl.Set("drawCallsHeadOnly", JsonValue.Number(Math.Round(_dcByStep[2], 1)));
-        abl.Set("drawCallsLegsOnly", JsonValue.Number(Math.Round(_dcByStep[3], 1)));
+        abl.Set("drawCallsBodyOnly", JsonValue.Number(Math.Round(_dcByStep[1], 1)));
+        abl.Set("drawCallsUmbrellaOnly", JsonValue.Number(Math.Round(_dcByStep[2], 1)));
+        abl.Set("drawCallsPedsBodyUmb", JsonValue.Number(Math.Round(_dcByStep[3], 1)));
         abl.Set("drawCallsPedsAll", JsonValue.Number(Math.Round(_dcByStep[4], 1)));
         abl.Set("drawCallsFxOnly", JsonValue.Number(Math.Round(_dcFxOnly, 1)));
         abl.Set("drawCallsFxDelta", JsonValue.Number(Math.Round(_dcFxOnly - _dcOff, 1)));

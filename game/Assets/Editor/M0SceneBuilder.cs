@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using SZDQ.Characters;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -127,6 +128,7 @@ public static class M0SceneBuilder
         System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
         StringBuilder log = new StringBuilder();
         System.Random rng = new System.Random(Seed);
+        CharacterPipeline.BuildInternal(false);
 
         // ---- 0. 渲染管线确认：走 URP 就用 URP/Lit，没启用 URP 就退回 Standard，别生成粉色材质 ----
         bool srpActive = GraphicsSettings.currentRenderPipeline != null;
@@ -700,10 +702,61 @@ public static class M0SceneBuilder
         }
         Transform box = M0ScooterAnimator.FindDeep(go.transform, "Delivery_Box");
         if (box != null) box.gameObject.SetActive(delivery);
+        if (isPlayer) AttachRiderRig(go);
         Debug.Log("[M0Art] 电鸡实例 " + name + "：变体=" + (isPlayer ? "主角" : (delivery ? "外卖骑手#" + variant : "通勤#" + variant))
                   + "，车漆=" + paint.name + "，上衣=" + shirt.name + "，头盔=" + helmet.name
                   + "，材质替换=" + overridden + "，渲染器=" + rends.Length);
         return go.transform;
+    }
+
+    /// <summary>
+    /// P6：主角换装高模骑手 Antony（CC BY 4.0，68 关节 Mixamo 骨架，29,722 tris）。
+    ///   - 旧程序化骑手 5 个网格（Rider_Shirt/Pants/Dark_Merged/Skin/Helmet）保留在 prefab 里但 SetActive(false)（控 draw call、不破坏既有 prefab 校验）；
+    ///   - 新骑手挂在 Bone_Rider 下的 RiderAntony/RiderRig：三姿态（Ride 骑行 / Push 推行 / Walk 步行）由 RiderRig 解析 IK 驱动；
+    ///   - 材质转换（glTFast → URP/Lit 共享材质）在运行时 RiderRig.Bind 里做，避免把非资产 Material 写进场景。
+    /// </summary>
+    private static void AttachRiderRig(GameObject scooter)
+    {
+        const string libPath = "Assets/Resources/Characters/CharactersLibrary.asset";
+        CharactersLibrary lib = AssetDatabase.LoadAssetAtPath<CharactersLibrary>(libPath);
+        if (lib == null || lib.riderPrefab == null)
+        {
+            throw new InvalidOperationException("缺少 P6 角色资产库：" + libPath + "（先运行 CharacterPipeline.Build）");
+        }
+        string[] oldParts = { "Rider_Shirt", "Rider_Pants", "Rider_Dark_Merged", "Rider_Skin", "Rider_Helmet" };
+        int hidden = 0;
+        for (int i = 0; i < oldParts.Length; i++)
+        {
+            Transform old = M0ScooterAnimator.FindDeep(scooter.transform, oldParts[i]);
+            if (old != null && old.gameObject.activeSelf) { old.gameObject.SetActive(false); hidden++; }
+        }
+        Transform riderBone = M0ScooterAnimator.FindDeep(scooter.transform, "Bone_Rider");
+        Transform bodyBone = M0ScooterAnimator.FindDeep(scooter.transform, "Bone_Body");
+        if (riderBone == null || bodyBone == null) throw new InvalidOperationException("电鸡 prefab 缺少 Bone_Rider / Bone_Body");
+
+        GameObject holderGo = new GameObject("RiderAntony");
+        holderGo.transform.SetParent(riderBone, false);
+        GameObject inst = PrefabUtility.InstantiatePrefab(lib.riderPrefab) as GameObject;
+        if (inst == null) throw new InvalidOperationException("实例化骑手 prefab 失败：" + lib.riderPrefab.name);
+        inst.name = "Antony";
+        inst.transform.SetParent(holderGo.transform, false);
+        float s = CharactersLibrary.RiderTargetHeight / Mathf.Max(0.5f, lib.riderHeight);
+        inst.transform.localScale = Vector3.one * s;
+        inst.transform.localPosition = new Vector3(-lib.riderCenter.x * s, -lib.riderMinY * s, -lib.riderCenter.z * s);
+        inst.transform.localRotation = Quaternion.identity;
+
+        RiderRig rig = holderGo.AddComponent<RiderRig>();
+        rig.model = inst.transform;
+        rig.riderBone = riderBone;
+        rig.bodyBone = bodyBone;
+        Vector3 rb = riderBone.localPosition; // (0, 0.94, -0.15)
+        rig.rideHolderLocalPos = new Vector3(0f, 0.03f - rb.y, -0.17f - rb.z);
+        rig.pushHolderLocalPos = new Vector3(-0.24f, 0f - rb.y, 0.23f - rb.z);
+        rig.walkHolderLocalPos = new Vector3(-0.62f, 0f - rb.y, 0.03f - rb.z);
+        holderGo.transform.localPosition = rig.rideHolderLocalPos;
+
+        Debug.Log("[M0Art] P6 骑手挂载：" + scooter.name + " → RiderAntony（Antony " + lib.riderTris + " tris / " + lib.riderJoints
+                  + " joints，scale=" + s.ToString("0.0000", CultureInfo.InvariantCulture) + "，旧程序化骑手网格隐藏 " + hidden + " 个，holder=" + holderGo.transform.localPosition.ToString("F3") + "）");
     }
 
     private static Transform CreateScooterVisual(Transform parent, string name, Material body, Material dark, Material riderMat,

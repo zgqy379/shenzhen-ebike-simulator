@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb24ee648a6d64419df8229332a0ab2, type: 3}
+  m_Name: CharactersLibrary
+  m_EditorClassIdentifier: 
+  riderPrefab: {fileID: -7695466054181495715, guid: e17aa12a5afff4845a24c5b929a99b2e, type: 3}
+  riderHeight: 183.45497
+  riderCenter: {x: 0.12644958, y: 93.64031, z: 3.7855082}
+  riderMinY: 1.9128265
+  riderTris: 29722
+  riderJoints: 68
+  pedestrianNames:
+  - OfficeLady
+  - ItEngineer
+  - SecurityGuard
+  - DeliveryRider
+  - OfficeWorker
+  - Student
+  - GrandmaShopper
+  - FoodCourier
+  - AirTraveller
+  pedestrianPrefabs:
+  - {fileID: 4208281411509584604, guid: 9e4d14f0f3901764ab232d6e4ac40dea, type: 3}
+  - {fileID: -1984609609041667468, guid: c648fa59590868149ae1d176947ca8fb, type: 3}
+  - {fileID: 1844778764872571999, guid: bf7fc8fb3094d774a8d8747cb6019932, type: 3}
+  - {fileID: 284733531242942468, guid: d1758747564b8594c91aab107d7a5599, type: 3}
+  - {fileID: -2183384787875279895, guid: c458f1efc8f65974784820b9ce2b2ff2, type: 3}
+  - {fileID: -5170440304939002155, guid: af452831ec38c8647b0f7ccce8cf87e8, type: 3}
+  - {fileID: -6606539729649867217, guid: ccad13104d3169341835d2c1b561294c, type: 3}
+  - {fileID: -1818801828435040095, guid: 89c78acb341d3884293a26c0f9f2cc81, type: 3}
+  - {fileID: -9044648717495179746, guid: 53a7c00edce6e0449b496178c703a82a, type: 3}
+  pedestrianHeight:
+  - 0.15037914
+  - 0.16697586
+  - 0.14461344
+  - 0.15068357
+  - 0.13296095
+  - 0.13303602
+  - 0.15027905
+  - 0.15036355
+  - 0.13400146
+  pedestrianCenter:
+  - {x: 0.0013092756, y: 0.07442622, z: -0.017443025}
+  - {x: -0.028495034, y: 0.052745193, z: -0.015383367}
+  - {x: 0.003853197, y: 0.07156839, z: -0.0007820083}
+  - {x: -0.0020992325, y: 0.07447834, z: -0.017173015}
+  - {x: -0.007871883, y: 0.065792195, z: -0.004246612}
+  - {x: 0, y: 0.06575466, z: -0.012288496}
+  - {x: -0.018222751, y: 0.074476264, z: -0.016880892}
+  - {x: -0.0076488205, y: 0.074318334, z: -0.0048120124}
+  - {x: -0.008542299, y: 0.06623738, z: -0.0057290085}
+  pedestrianMinY:
+  - -0.00076334924
+  - -0.030742735
+  - -0.0007383302
+  - -0.00086344033
+  - -0.0006882772
+  - -0.00076334924
+  - -0.00066325814
+  - -0.00086344033
+  - -0.00076334924
+  pedestrianTris: 440900002a0b0000040b0000660b00008008000044080000a80b0000460b000090120000
+  licenseStatus: PASS
