@@ -1,0 +1,168 @@
+{
+  "verdict": "迭代2 复测通过：经典侧店铺选择层、事件/结局进度、第一人称构件显隐、场景化新手提示补齐；城市侧兜风/挑战计时、路名兜底、转向提示、触屏回路线落地。剩余欠账集中在城市内容深度、店铺锚定与购买反馈、段间穿帮色块、两模式 parity 及边角叠压/度量误报。",
+  "p0Remaining": 0,
+  "p1Remaining": ["P&S-03", "P&S-04", "P&S-05"],
+  "resolved": [
+    {
+      "id": "P&S-01",
+      "status": "已修复",
+      "evidence": "A01 规则摘要；main.js:846-868 onboard v2 场景触发、打断保留、showHints() 可重看（main.js:1111）；probe classicAfterStart.onboard 四 flags 初始 false。残留：触屏仍无常驻键位图例，情境提示已覆盖核心操作。"
+    },
+    {
+      "id": "P&S-02",
+      "status": "已修复",
+      "evidence": "main.js:839-843 三档阈值（超速>限速+1.2 / 逆行>0.45s / 机动车道>0.5s）；probe classicOfflaneWarn：offLaneTime 0.72s 出「驶入机动车道 · 靠右回到非机动车道」。"
+    },
+    {
+      "id": "P&S-08",
+      "status": "已修复",
+      "evidence": "sim.js:201 间隔收紧（S1 10-15s、S2 8-12s、S3 6-9s、S4 8-12s、S5 8-12s）；C-16 结算「事件进度 1 / 58」；probe classicShopBuy.state.eventTotal=58。"
+    },
+    {
+      "id": "P&S-09",
+      "status": "已修复",
+      "evidence": "C-16/A14：「结局解锁 1 / 7（本局新解锁：平凡的一天）」；main.js:101-103 best.endings 去重写入。"
+    },
+    {
+      "id": "P&S-10",
+      "status": "已修复",
+      "evidence": "C-12：first 下 mirrors/dash/screen/shield 全 false，chase 全恢复；probe firstPerson/chaseCamera 一致。"
+    },
+    {
+      "id": "P&S-12",
+      "status": "已修复",
+      "evidence": "T-01/T-06 横屏 844×390 一屏内；T-07 竖屏横屏提示、无横向溢出、重玩按钮可及；D-18 城市竖屏无溢出、结算按钮可及。"
+    },
+    {
+      "id": "P&S-14",
+      "status": "已修复",
+      "evidence": "均速=里程÷有效骑行时长，上限 33.1；<30s 显示「—」；挑战 18:20→25.4·A 并写本地最佳（D-05；probe cityChallengeResult）。"
+    },
+    {
+      "id": "PS-R-01",
+      "status": "已修复",
+      "evidence": "hud.js:86 showResult 调 hideShop/hideEvent/setShopPrompt(null)/setRuleWarn('')；C-16 结算行干净。探针 150ms 快照早于 420ms 结算遮罩（main.js:668-672），读到旧条属探针时序。"
+    },
+    {
+      "id": "PS-R-02",
+      "status": "已修复",
+      "evidence": "city.html:189 body.mode-free #ride-timer{display:none}；probe cityFreeReady.timerDisplay=none，cityChallengeReady.timerDisplay=block。"
+    },
+    {
+      "id": "PS-R-03",
+      "status": "已修复",
+      "evidence": "city.html:231 #btn-route；D-17 热区 62×44、文案「回路线」；probe cityFreeReady.routeBtn=true；点击走 resetToRoute()（city_main.js:596）。"
+    },
+    {
+      "id": "PS-R-04",
+      "status": "已修复",
+      "evidence": "main.js:856-868：事件/横幅/店铺面板期间不弹，flags 保留待结束补弹；showHints() 清标记重排。"
+    },
+    {
+      "id": "PS-R-05",
+      "status": "已修复",
+      "evidence": "D-07/D-17：速度簇不压 ◀▶，顶部操作条不压方向/踏板/小地图，小地图 148 宽；剩余 hud 容器对子控件条目为嵌套包装/暗角叠层，非叶控件互遮（见 PS-R2-05）。"
+    }
+  ],
+  "open": [
+    {
+      "id": "P&S-03",
+      "status": "部分修复",
+      "evidence": "双档定位、暂停面板、评级与最佳已补（C01/C07/C09）；城市仍无事件、无店铺、无选择层，自由兜风没有收集点/支线目标，7.8km 长路段节奏偏平。"
+    },
+    {
+      "id": "P&S-04",
+      "status": "部分修复",
+      "evidence": "路名兜底已修（D-13 无「无名支路」；probe cityFreeReady.road=泰然三路 → 泰然五路 支路口）；转向箭头+直行/距终点文案（D-12）；回路线已补。残留：无车道线投影/路口预判；偏航回正是瞬移回正，无引导骑回过程。"
+    },
+    {
+      "id": "P&S-05",
+      "status": "部分修复",
+      "evidence": "T-05 四键（油门/刹车/鸣笛/摇杆）矩形零叠压；B03 卡片右缘≈762 与油门踏板左上 730-762 仍有轻微角区叠压，T-05 未覆盖油门角区。"
+    },
+    {
+      "id": "P&S-06",
+      "status": "部分修复",
+      "evidence": "面板店名与数据匹配（probe classicShopOpen：老街糖水铺·芝麻糊 ¥5 心态+6）；提示气泡仍浮车道/车尾上方，未锚定左侧门头，目标店面无高亮；购买后店面无已购标记（A05/A11/A06b）。"
+    },
+    {
+      "id": "P&S-07",
+      "status": "部分修复",
+      "evidence": "已有「来一份/只是看看」两选项与不买出口（C-08/09/10）；每家店仍单一商品，无主食/小吃/饮料分层与不同权衡，店内画面与摊位动作反馈仍缺。"
+    },
+    {
+      "id": "P&S-11",
+      "status": "部分修复",
+      "evidence": "main.js:184 全局地坪兜底 ground-slab；A11 深巷漂浮未贴纹理色块仍在，A03/A04 段间黑色星幕缝隙仍可见。"
+    },
+    {
+      "id": "P&S-13",
+      "status": "部分修复",
+      "evidence": "城市暂停/退出/HUD/回路线按钮补齐；仍缺鸣笛、店铺互动、拍照、视角切换；城市触屏无鸣笛键，两模式按键集与暂停形态未完全对齐。"
+    }
+  ],
+  "newFindings": [
+    {
+      "id": "PS-R2-01",
+      "level": "P2",
+      "title": "经典暂停面板「用时」格式溢出，探针时钟下出现 940:21",
+      "evidence": "A07 pauseStats「用时 940:21」；hud.js:81 计时格式。建议：用时按 mm:ss 或 h:mm:ss 规范显示，跨小时补零并校验上限。"
+    },
+    {
+      "id": "PS-R2-02",
+      "level": "P2",
+      "title": "店铺提示气泡与选择层不同步，门头未高亮、已购无标记",
+      "evidence": "A05、A11；probe classicShopLeave.state.shopPrompt 仍在。建议：气泡贴侧人行道/门头，进店高亮目标店面；购买后门头出已购标记或摊位动作。"
+    },
+    {
+      "id": "PS-R2-03",
+      "level": "P2",
+      "title": "事件卡与油门踏板右上角轻微矩形叠压，校验未覆盖油门角区",
+      "evidence": "B03 截图；metrics classic-B03 event-banner/touch-ui 121690。建议：事件面板右缘内收，或事件期间油门踏板下移/半透明；校验集合补上油门角区。"
+    },
+    {
+      "id": "PS-R2-04",
+      "level": "P2",
+      "title": "城市自由兜风仍无互动点/收集目标，长路段节奏单调",
+      "evidence": "C02-C06；probe 城市流程无事件/店铺字段。建议：加路边打卡点、便利店停靠或风景收集目标；自由模式记录里程/路段数。"
+    },
+    {
+      "id": "PS-R2-05",
+      "level": "P2",
+      "title": "度量仍报 hud 容器与子控件整组重叠，需确认嵌套误报还是层级遮挡",
+      "evidence": "metrics city-D02/city-C02 overlapPairs；subOverlaps 含 vignette 对子控件。建议：度量按叶节点比对并排除容器嵌套与暗角叠层；若确为层级遮挡，分开容器背景与子元素层级。"
+    }
+  ],
+  "metricsBefore": {
+    "reviewChecks": { "total": 25, "passed": 25, "failed": 0, "consoleErrors": 0 },
+    "classicShopFlow": "一次 E 直接消费，无选择层；看不买不扣费分支未验",
+    "classicEventsResolved": 1,
+    "classicResultProgress": "仅本地最佳一行 + 见闻录条数，无事件进度/结局解锁",
+    "firstPerson": "后视镜大黑盘，车把仪表与 HUD 重复",
+    "cityResultAvgKmh": 25.4,
+    "cityFreeTimer": "常显走表，与挑战模式区分弱",
+    "cityRoadName": "兜底「无名支路」，无转向箭头",
+    "cityTouchEntries": "无暂停、无回路线按钮"
+  },
+  "metricsAfter": {
+    "reviewChecks": { "total": 43, "passed": 43, "failed": 0, "consoleErrors": 0 },
+    "smoke": { "playGpu": "68/68", "playLite": "68/68", "cityGpu": "45/45", "cityLite": "42/42" },
+    "classicShopFlow": { "walletOpen": 50, "walletLeave": 50, "purchasedLeave": 0, "walletBuy": 45, "statusBuy": 76, "purchasedBuy": 1, "options": ["来一份芝麻糊", "只是看看"] },
+    "classicResultProgress": { "eventProgress": "1 / 58", "endingUnlock": "1 / 7", "newEnding": "平凡的一天" },
+    "firstPerson": { "mirrorsVisible": false, "dashVisible": false, "screenVisible": false, "shieldVisible": false, "chaseRestored": true },
+    "cityFreeTimerDisplay": "none",
+    "cityChallengeTimerDisplay": "block",
+    "cityChallengeResult": { "elapsedSec": 1100, "avgKmh": 25.4, "rating": "A", "bestSaved": true },
+    "cityRoadNameSample": "泰然三路 → 泰然五路 支路口",
+    "cityTouchRouteButton": true,
+    "probeErrors": 0
+  },
+  "unverified": [
+    "音频听感未验：无头环境只确认解码/总线/权重；城市模式当前为静音原型，手机外放未测。",
+    "真机与低端 GPU 未测：探针 lite=1 软件渲染，帧率/发热/显存不结论；真机触摸、多指、握持热区未验。",
+    "真实 7.8km 骑行节奏与评级阈值未验：S≤16:00 / A≤20:00 / B≤26:00 仅用定时快照校验。",
+    "事件库抽样不足：仅 T03 与店铺链路实测，其余事件分支、反馈文案、气候上下文匹配未逐一验证。",
+    "探针时序：经典结算遮罩 420ms 后弹出，150ms 快照读到的旧预警条/店铺文本不代表结算画面残留。",
+    "已知限制（行人仅 walk 步态、建筑贴路折返、车流剪影、门架牌偏大）沿用既有验收报告，未重复列为新发现。"
+  ]
+}

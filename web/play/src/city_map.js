@@ -16,11 +16,20 @@ export async function loadCityData(url = CITY_DEFAULT_URL) {
   let acc = 0;
   const segBounds = [];
   const sum = segs.reduce((a, b) => a + (b.dist || 0), 0) || 1;
-  for (const sg of segs) {
+  const rawNames = segs.map(sg => ((sg.name || '').trim().match(/无名|未命名/) ? '' : (sg.name || '').trim()));
+  for (let i = 0; i < segs.length; i++) {
+    const sg = segs[i];
     const s0 = acc / sum * total;
     acc += sg.dist || 0;
     const s1 = acc / sum * total;
-    segBounds.push({ s0, s1, name: sg.name || '无名支路' });
+    let name = rawNames[i];
+    if (!name) {
+      // 无名支路兜底（迭代 2 / CUL-10）：取前后最近的有名路段，至少保留可读路名，不出现「无名支路」
+      let before = ''; for (let j = i - 1; j >= 0; j--) { if (rawNames[j]) { before = rawNames[j]; break; } }
+      let after = ''; for (let j = i + 1; j < rawNames.length; j++) { if (rawNames[j]) { after = rawNames[j]; break; } }
+      name = before && after && before !== after ? `${before} → ${after} 支路口` : (before || after ? `${before || after}辅路支路口` : '深南大道辅路');
+    }
+    segBounds.push({ s0, s1, name });
   }
   return { raw: data, pts, total, segBounds };
 }

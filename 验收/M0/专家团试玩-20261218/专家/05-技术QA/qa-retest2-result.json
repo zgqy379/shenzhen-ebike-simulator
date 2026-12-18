@@ -1,0 +1,410 @@
+{
+  "ranAt": "2026-12-18T06:27:30.576Z",
+  "city": {
+    "labels": {
+      "btn-hud": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "flex",
+        "inert": false,
+        "ariaPressed": null,
+        "rect": {
+          "w": 70.2,
+          "h": 36
+        },
+        "text": "隐藏界面"
+      },
+      "btn-restore-hud": {
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "none",
+        "inert": false,
+        "ariaPressed": null,
+        "rect": {
+          "w": 0,
+          "h": 0
+        },
+        "text": "显示界面"
+      },
+      "btn-route": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "none",
+        "inert": false,
+        "ariaPressed": null,
+        "rect": {
+          "w": 0,
+          "h": 0
+        },
+        "text": "回路线"
+      }
+    },
+    "toastParentRest": {
+      "parent": "BODY",
+      "visibility": "visible",
+      "opacity": "0",
+      "show": false,
+      "text": "",
+      "position": "fixed",
+      "zIndex": "26"
+    },
+    "pauseFreeze": {
+      "before": {
+        "trafficS": [
+          87.143,
+          2.699,
+          141.775
+        ],
+        "rain": [
+          4.174,
+          6.416,
+          5.252
+        ],
+        "pedsX": [
+          3090.217,
+          3070.248
+        ],
+        "elapsed": 0.32
+      },
+      "after": {
+        "trafficS": [
+          87.143,
+          2.699,
+          141.775
+        ],
+        "rain": [
+          4.174,
+          6.416,
+          5.252
+        ],
+        "pedsX": [
+          3090.217,
+          3070.248
+        ],
+        "elapsed": 0.32
+      },
+      "traffic": 0,
+      "peds": 0,
+      "rain": 0,
+      "elapsed": {
+        "before": 0.32,
+        "after": 0.32
+      },
+      "paused": true
+    },
+    "freeRuns": {
+      "tenSec": {
+        "timed": false,
+        "freeRuns": 0
+      },
+      "sixtySec": {
+        "timed": true,
+        "freeRuns": 1
+      }
+    },
+    "toastWhileHidden": {
+      "parent": "BODY",
+      "visibility": "visible",
+      "opacity": "0.960436",
+      "show": true,
+      "text": "已回到最近路线 · 泰然三路 → 泰然五路 支路口",
+      "position": "fixed",
+      "zIndex": "26"
+    },
+    "hudAfterHide": {
+      "visibility": "hidden",
+      "opacity": "0",
+      "restore": "flex"
+    },
+    "offRoute": {
+      "offRoute": true,
+      "turn": {
+        "arrow": "↺",
+        "text": "已偏航 · 按 R 回路线"
+      },
+      "lateral": 40,
+      "road": "香蜜湖路辅路"
+    },
+    "returnRoute": {
+      "offRoute": false,
+      "turn": {
+        "arrow": "↺",
+        "text": "已偏航 · 按 R 回路线"
+      },
+      "lateral": 7.4,
+      "road": "深南大道辅路"
+    },
+    "a11y": {
+      "chips": [
+        {
+          "t": "自由兜风",
+          "pressed": "true"
+        },
+        {
+          "t": "路线挑战 · 计时",
+          "pressed": "false"
+        },
+        {
+          "t": "白天 15:30",
+          "pressed": "true"
+        },
+        {
+          "t": "黄昏 17:40",
+          "pressed": "false"
+        },
+        {
+          "t": "入夜 20:00",
+          "pressed": "false"
+        },
+        {
+          "t": "雨夜 21:10",
+          "pressed": "false"
+        }
+      ],
+      "overlays": [
+        {
+          "id": "start-screen",
+          "inert": true,
+          "hidden": true
+        },
+        {
+          "id": "pause-screen",
+          "inert": true,
+          "hidden": true
+        },
+        {
+          "id": "confirm-screen",
+          "inert": true,
+          "hidden": true
+        },
+        {
+          "id": "result-screen",
+          "inert": true,
+          "hidden": true
+        }
+      ]
+    }
+  },
+  "cityTouch": {
+    "topActions": [
+      {
+        "id": "btn-route",
+        "text": "回路线",
+        "w": 58.7,
+        "h": 36,
+        "vis": "hidden"
+      },
+      {
+        "id": "btn-quality",
+        "text": "画质：流畅",
+        "w": 81.8,
+        "h": 36,
+        "vis": "hidden"
+      },
+      {
+        "id": "btn-pause",
+        "text": "暂停",
+        "w": 47.1,
+        "h": 36,
+        "vis": "hidden"
+      },
+      {
+        "id": "btn-hud",
+        "text": "隐藏界面",
+        "w": 70.2,
+        "h": 36,
+        "vis": "hidden"
+      },
+      {
+        "id": "btn-exit",
+        "text": "退出",
+        "w": 47.1,
+        "h": 36,
+        "vis": "hidden"
+      }
+    ],
+    "routeBtn": {
+      "text": "回路线",
+      "w": 58.7,
+      "h": 36,
+      "vis": "visible",
+      "display": "flex"
+    },
+    "hideHud": {
+      "restore": "flex"
+    },
+    "restoreHud": {
+      "visibility": "visible",
+      "hudHidden": false
+    },
+    "portrait": {
+      "overflowX": 0,
+      "docScroll": 390,
+      "docClient": 390,
+      "hintDisp": null,
+      "again": {
+        "w": 161.7,
+        "h": 46,
+        "bottom": 590.8,
+        "vis": "visible"
+      }
+    }
+  },
+  "classic": {
+    "shopOpen": {
+      "visible": true,
+      "display": "flex",
+      "name": "老街糖水铺",
+      "btns": [
+        {
+          "text": "来一份芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
+          "h": 52
+        },
+        {
+          "text": "只是看看不花钱，也不耽误时间不买",
+          "h": 52
+        }
+      ],
+      "cancel": true
+    },
+    "shopWalletBefore": {
+      "phase": "riding",
+      "weather": "climate",
+      "section": "S1",
+      "pushing": false,
+      "r04Shown": false,
+      "visitedSections": [
+        "S1"
+      ],
+      "x": -7.15,
+      "z": -22,
+      "heading": 0,
+      "speed": 0,
+      "lean": 0,
+      "wheelAngle": 0,
+      "distance": 64,
+      "battery": 40,
+      "status": 70,
+      "wallet": 50,
+      "clockSec": 55827,
+      "rideSec": 0.44999999999999996,
+      "fines": 0,
+      "crashes": 0,
+      "stun": 0,
+      "invuln": 0.666666666666666,
+      "offLaneTime": 0,
+      "wrongWayTime": 0,
+      "violationCooldown": 0,
+      "eventsResolved": 0,
+      "chronicle": [],
+      "lastEventId": null,
+      "eventsSeen": [],
+      "eventTotal": 58,
+      "eco": false,
+      "finishedAt": null,
+      "shopsVisited": [],
+      "shopPrompt": {
+        "id": "sugar",
+        "name": "老街糖水铺",
+        "item": "芝麻糊",
+        "z": -22,
+        "cost": 5,
+        "status": 6,
+        "clock": 4,
+        "side": "L"
+      },
+      "purchased": 0
+    },
+    "shopLeave": {
+      "visible": false,
+      "wallet": 50,
+      "purchased": 0,
+      "shopChoice": null
+    },
+    "shopBuy": {
+      "bought": true,
+      "wallet": [
+        50,
+        45
+      ],
+      "status": [
+        70,
+        76
+      ],
+      "purchased": 1,
+      "shopChoice": null,
+      "panelHidden": true
+    },
+    "shopEsc": {
+      "shopChoice": null,
+      "panelHidden": true
+    },
+    "shopPause": {
+      "paused": true,
+      "phase": "riding",
+      "shopChoice": null,
+      "panelHidden": true,
+      "pauseVisible": true
+    },
+    "firstPerson": {
+      "cameraMode": "first",
+      "mirrorsVisible": false,
+      "dashVisible": false,
+      "screenVisible": false,
+      "shieldVisible": false
+    },
+    "chasePerson": {
+      "cameraMode": "chase",
+      "mirrorsVisible": true,
+      "dashVisible": true,
+      "screenVisible": true,
+      "shieldVisible": true
+    },
+    "errorRetry": {
+      "display": "flex",
+      "h": 44,
+      "w": 94,
+      "text": "重新加载",
+      "err": true
+    },
+    "eventConfig": {
+      "eventCount": 58,
+      "eventTotal": 58
+    },
+    "result": {
+      "ending": "平凡的一天",
+      "chronicle": "事件进度 1 / 58 · 结局解锁 1 / 7（本局新解锁：平凡的一天）　|　本地最佳：平凡的一天 · 最快到家 15:30 · 共 1 局",
+      "chronicleAll": "见闻录（跨局保存 0 条）：尚未解锁",
+      "eventVisible": false,
+      "hudHidden": true,
+      "eventsResolved": 1,
+      "stateChronicle": [],
+      "resultVisible": true
+    },
+    "toastParent": {
+      "parent": "hud",
+      "visibility": "hidden",
+      "opacity": "1",
+      "show": true,
+      "text": "靠边停车接受检查。无人机嗡地一声停在头顶，罚了 50 元。",
+      "position": "absolute",
+      "zIndex": "auto"
+    }
+  },
+  "classicPortrait": {
+    "overflow": {
+      "overflowX": 0,
+      "docScroll": 390,
+      "docClient": 390,
+      "hintDisp": "block",
+      "hintText": "提示：横屏视野更宽、触控更顺手",
+      "again": {
+        "w": 239.2,
+        "h": 48,
+        "bottom": 664.6,
+        "vis": "visible"
+      }
+    }
+  },
+  "errors": []
+}

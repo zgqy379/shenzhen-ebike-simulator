@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-18T04:38:02.684Z",
-  "url": "http://127.0.0.1:57132/web/play/city.html?nosw=1",
+  "ranAt": "2026-12-18T06:34:06.873Z",
+  "url": "http://127.0.0.1:55639/web/play/city.html?nosw=1",
   "lite": false,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 3357,
+        "loadMs": 5987,
         "version": "0.2.0"
       }
     },
@@ -96,7 +96,7 @@
       "ok": true,
       "detail": {
         "speed": "0",
-        "road": "无名支路",
+        "road": "泰然三路 → 泰然五路 支路口",
         "left": "7.7 km",
         "progress": "1%",
         "pct": "1%",
@@ -192,7 +192,7 @@
       "ok": true,
       "detail": {
         "speed": "0",
-        "road": "无名支路",
+        "road": "泰然三路 → 泰然五路 支路口",
         "left": "7.7 km",
         "progress": "1%",
         "pct": "1%",
@@ -222,19 +222,19 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3868,
-        "routeColored": 719
+        "lit": 3858,
+        "routeColored": 720
       }
     },
     {
       "name": "ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）",
       "ok": true,
       "detail": {
-        "speedKmh": 32.3,
-        "s": 54.0363879213774,
-        "ds": 14,
+        "speedKmh": 32.4,
+        "s": 54.19284331079609,
+        "ds": 14.2,
         "lateral": 6.9,
-        "road": "无名支路"
+        "road": "泰然三路 → 泰然五路 支路口"
       }
     },
     {
@@ -242,8 +242,8 @@
       "ok": true,
       "detail": {
         "headingBefore": 1.777,
-        "headingAfter": 1.917,
-        "delta": 0.14
+        "headingAfter": 1.905,
+        "delta": 0.128
       }
     },
     {
@@ -318,7 +318,7 @@
       "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
       "ok": true,
       "detail": {
-        "fps": 62.6,
+        "fps": 55.3,
         "calls": 535,
         "tris": 973598,
         "quality": "movie",
@@ -355,41 +355,41 @@
       "detail": {
         "traffic": [
           [
-            308.19,
-            412.787,
-            357.273
+            307.254,
+            414.038,
+            356.27
           ],
           [
-            308.19,
-            412.787,
-            357.273
+            307.254,
+            414.038,
+            356.27
           ]
         ],
         "rain": [
           [
-            3018.358,
-            11.559,
-            295.978
+            2895.577,
+            11.063,
+            234.575
           ],
           [
-            3018.358,
-            11.559,
-            295.978
+            2895.577,
+            11.063,
+            234.575
           ]
         ],
         "peds": [
           [
-            2868.783,
-            2888.638
+            2868.719,
+            2888.573
           ],
           [
-            2868.783,
-            2888.638
+            2868.719,
+            2888.573
           ]
         ],
         "elapsed": [
-          16.53,
-          16.53
+          16.73,
+          16.73
         ]
       }
     },
@@ -432,11 +432,11 @@
       "ok": true,
       "detail": {
         "dist": "7.8 km",
-        "time": "0:00",
+        "time": "0:01",
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 0.97,
+        "elapsedBefore": 0.99,
         "mode": "free"
       }
     },
@@ -448,7 +448,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 0.97,
+          "elapsed": 1.02,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -467,7 +467,7 @@
       "detail": {
         "phase": "playing",
         "s": 40.00000000000016,
-        "elapsed": 0.71
+        "elapsed": 0.74
       }
     },
     {
@@ -600,7 +600,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 3357,
+    "loadMs": 5987,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -723,16 +723,16 @@
       "emoji": false
     },
     "drive": {
-      "speedKmh": 32.3,
-      "s": 54.0363879213774,
-      "ds": 14,
+      "speedKmh": 32.4,
+      "s": 54.19284331079609,
+      "ds": 14.2,
       "lateral": 6.9,
-      "road": "无名支路"
+      "road": "泰然三路 → 泰然五路 支路口"
     },
     "turn": {
       "headingBefore": 1.777,
-      "headingAfter": 1.917,
-      "delta": 0.14
+      "headingAfter": 1.905,
+      "delta": 0.128
     },
     "resetRoute": {
       "offLateral": 40,
@@ -773,7 +773,7 @@
       "lights": 4
     },
     "perf": {
-      "fps": 62.6,
+      "fps": 55.3,
       "calls": 535,
       "tris": 973598,
       "quality": "movie",
@@ -782,48 +782,48 @@
     "pause": {
       "pa": {
         "trafficS": [
-          308.19,
-          412.787,
-          357.273
+          307.254,
+          414.038,
+          356.27
         ],
         "rain": [
-          3018.358,
-          11.559,
-          295.978
+          2895.577,
+          11.063,
+          234.575
         ],
         "pedsX": [
-          2868.783,
-          2888.638
+          2868.719,
+          2888.573
         ],
-        "elapsed": 16.53
+        "elapsed": 16.73
       },
       "pb": {
         "trafficS": [
-          308.19,
-          412.787,
-          357.273
+          307.254,
+          414.038,
+          356.27
         ],
         "rain": [
-          3018.358,
-          11.559,
-          295.978
+          2895.577,
+          11.063,
+          234.575
         ],
         "pedsX": [
-          2868.783,
-          2888.638
+          2868.719,
+          2888.573
         ],
-        "elapsed": 16.53
+        "elapsed": 16.73
       },
-      "elapsedA": 16.53,
-      "elapsedB": 16.53
+      "elapsedA": 16.73,
+      "elapsedB": 16.73
     },
     "result": {
       "dist": "7.8 km",
-      "time": "0:00",
+      "time": "0:01",
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 0.97,
+      "elapsedBefore": 0.99,
       "mode": "free"
     },
     "challenge": {

@@ -86,12 +86,46 @@ async function classicDesktop(browser, base) {
   metrics.classicPhoto = { ph1, ph2 };
   check('C-05 骑行中 Tab 仍可进入 / 退出拍照模式（焦点不抢按钮）', ph1 === true && ph2 === false, { ph1, ph2 });
   check('C-06 规则预警条已就位（#rule-warn），HUD 可见', ride.ruleWarnEl === true && ride.st.section, { section: ride.st.section });
+  // 迭代 2：店铺选择层（E 打开 → 只看不买 / 来一份）
+  await page.evaluate(() => { window.__play.teleport(-22, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); window.__play.setInvuln(8); }); await sleep(450);
+  const w0 = await page.evaluate(() => window.__play.getState().wallet);
+  await page.keyboard.press('e'); await sleep(350);
+  const shop1 = await page.evaluate(() => ({ vis: !document.getElementById('shop-screen').classList.contains('hidden'), name: document.getElementById('shop-name').textContent, btns: [...document.querySelectorAll('#shop-choices .shop-choice')].map(b => b.textContent.trim()), wallet: window.__play.getState().wallet, cancel: !!document.getElementById('btn-shop-cancel') }));
+  check('C-08 店铺选择层：按 E 弹出面板（店名 + 2 个选项 + 不买出口），确认前钱包不变', shop1.vis && shop1.name.includes('糖水') && shop1.btns.length === 2 && shop1.btns[0].includes('芝麻糊') && shop1.btns[1].includes('看看') && shop1.wallet === w0 && shop1.cancel, shop1);
+  await page.click('#shop-choices .shop-choice[data-shop-choice="1"]'); await sleep(300);
+  const shopLeave = await page.evaluate(() => ({ vis: !document.getElementById('shop-screen').classList.contains('hidden'), st: window.__play.getState() }));
+  check('C-09 选「只是看看」：关闭面板、不扣钱、不计已访、不耗时', shopLeave.vis === false && shopLeave.st.wallet === w0 && shopLeave.st.purchased === 0 && !shopLeave.st.shopsVisited.includes('sugar'), { vis: shopLeave.vis, wallet: shopLeave.st.wallet, purchased: shopLeave.st.purchased });
+  await page.keyboard.press('e'); await sleep(300);
+  await page.click('#shop-choices .shop-choice[data-shop-choice="0"]'); await sleep(300);
+  const shopBuy = await page.evaluate(() => ({ st: window.__play.getState(), vis: !document.getElementById('shop-screen').classList.contains('hidden') }));
+  const statusBeforeBuy = shopLeave.st.status;
+  check('C-10 选「来一份」：扣 ¥5、心态 +6、记为已访并关闭面板', shopBuy.vis === false && shopBuy.st.wallet === w0 - 5 && shopBuy.st.shopsVisited.includes('sugar') && shopBuy.st.purchased === 1 && shopBuy.st.status === Math.min(100, statusBeforeBuy + 6), { wallet: [w0, shopBuy.st.wallet], status: [statusBeforeBuy, shopBuy.st.status], purchased: shopBuy.st.purchased });
+  // 暂停面板行程数据
+  await page.keyboard.press('Escape'); await sleep(350);
+  const pauseStats = await page.evaluate(() => ({ paused: window.__play.getHud().pauseVisible, text: (document.getElementById('pause-stats') || {}).textContent || '', shopHidden: document.getElementById('shop-screen').classList.contains('hidden') }));
+  check('C-11 暂停面板展示本局行程数据（进度 / 电量 / 心态 / 用时 / 化解事件）', pauseStats.paused === true && /进度 \d+ \/ 800 m/.test(pauseStats.text) && pauseStats.text.includes('电量') && pauseStats.text.includes('心态') && pauseStats.text.includes('用时') && pauseStats.text.includes('已化解'), pauseStats);
+  await page.click('#btn-resume'); await sleep(300);
+  // 第一人称：隐藏后视镜黑盘与重复仪表
+  await page.evaluate(() => { window.__play.setCamera('first'); window.__play.renderNow(); }); await sleep(200);
+  const fp1 = await page.evaluate(() => window.__play.getFirstPerson());
+  await page.evaluate(() => { window.__play.setCamera('chase'); window.__play.renderNow(); }); await sleep(200);
+  const fp0 = await page.evaluate(() => window.__play.getFirstPerson());
+  check('C-12 第一人称隐藏后视镜 / 风挡 / 车把仪表（不再大黑盘与仪表重复），追尾视角恢复', fp1.cameraMode === 'first' && fp1.mirrorsVisible === false && fp1.dashVisible === false && fp1.screenVisible === false && fp1.shieldVisible === false && fp0.cameraMode === 'chase' && fp0.mirrorsVisible === true && fp0.dashVisible === true, { first: fp1, chase: fp0 });
+  // 事件编号不外露 + 天气标签去重
+  await page.evaluate(() => { window.__play.setAutoEvents(false); window.__play.triggerEvent('P01'); }); await sleep(450);
+  const evHead = await page.evaluate(() => { const en = document.getElementById('event-name'); const wc = document.getElementById('weather-chip'); return { evName: en ? en.textContent : 'none', evDisp: en ? getComputedStyle(en).display : '', weatherDisp: wc ? getComputedStyle(wc).display : '', clock: (document.getElementById('clock-day') || {}).textContent || '' }; });
+  check('C-13 事件头不再外露编号（T03/P01），顶部天气标签不与时钟卡重复', evHead.evDisp === 'none' && evHead.weatherDisp === 'none' && evHead.clock.trim().length > 0, evHead);
+  await page.evaluate(() => window.__play.choose(0)); await sleep(300);
+  // 错误态重试按钮
+  const retry = await page.evaluate(() => { const l = document.getElementById('loader'); l.style.display = 'flex'; const disp = window.__play.testFail('模拟：WebGL 初始化失败'); const b = document.getElementById('loader-retry'); const r = b.getBoundingClientRect(); const out = { disp, err: l.classList.contains('error'), h: Math.round(r.height), w: Math.round(r.width), text: b.textContent.trim() }; l.style.display = 'none'; l.classList.remove('error'); return out; });
+  check('C-14 加载/WebGL 失败态出现可点的「重新加载」重试按钮（≥44 高）', retry.err === true && retry.disp !== 'none' && retry.h >= 44 && retry.text.includes('重新加载'), retry);
+  check('C-15 无障碍语义：chips 带 aria-pressed，画布可聚焦且有标签', await page.evaluate(() => { const chips = [...document.querySelectorAll('#start-screen .chip, #pause-screen .chip')]; const cv = document.getElementById('scene'); return chips.length >= 15 && chips.every(c => c.hasAttribute('aria-pressed')) && chips.some(c => c.getAttribute('aria-pressed') === 'true') && cv.getAttribute('tabindex') === '0' && (cv.getAttribute('aria-label') || '').includes('骑行场景'); }), {});
   // 4) 844×390 结算界面不溢出
   await page.setViewportSize({ width: 844, height: 390 });
   await page.evaluate(() => { window.__play.setPhoto(false); });
   await page.evaluate(() => window.__play.finish());
-  await page.waitForFunction(() => !document.getElementById('result-screen').classList.contains('hidden'), null, { timeout: 10000 });
-  await sleep(500);
+  await sleep(900);
+  for (let i = 0; i < 60; i++) { if (await page.evaluate(() => !document.getElementById('result-screen').classList.contains('hidden'))) break; await sleep(100); }
   const res = await page.evaluate((rectSrc) => {
     const R = eval(rectSrc);
     const panel = document.querySelector('#result-screen .panel');
@@ -99,9 +133,10 @@ async function classicDesktop(browser, base) {
     const rects = Object.fromEntries(ids.map(id => [id, R('#' + id)]));
     const fit = ids.every(id => { const r = rects[id]; return r && r.vis && r.bottom <= innerHeight + 0.5 && r.y >= -0.5; });
     return { vh: innerHeight, panelScroll: panel.scrollHeight, panelClient: panel.clientHeight, fit, rects, ch: document.getElementById('save-code').textContent.length };
-  }, RECT_JS);
-  metrics.classicResult844 = { vh: res.vh, panelScroll: res.panelScroll, panelClient: res.panelClient, fit: res.fit, btnAgainBottom: res.rects['btn-again'] && res.rects['btn-again'].bottom, endingBottom: res.rects['result-ending'] && res.rects['result-ending'].bottom };
+  }, RECT_JS);  metrics.classicResult844 = { vh: res.vh, panelScroll: res.panelScroll, panelClient: res.panelClient, fit: res.fit, btnAgainBottom: res.rects['btn-again'] && res.rects['btn-again'].bottom, endingBottom: res.rects['result-ending'] && res.rects['result-ending'].bottom };
   check('C-07 经典 844×390 结算：标题/数据/存档码/两按钮全部在一屏内，无需内部滚动（修复前按钮被挤出）', res.fit === true && res.panelScroll <= res.panelClient + 2, metrics.classicResult844);
+  const resProg = await page.evaluate(() => document.getElementById('result-chronicle').textContent);
+  check('C-16 经典结算展示事件进度 X/58 与结局解锁 X/7', /事件进度 \d+ \/ 58/.test(resProg) && /结局解锁 \d+ \/ 7/.test(resProg), { text: resProg.slice(0, 120) });
   await shot(page, 'classic-result-844x390.png');
   const contrastInfo = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, faint: (() => { const el = document.querySelector('.result-stat .k'); return el ? getComputedStyle(el).color : ''; })(), sub: (() => { const el = document.getElementById('result-sub'); return getComputedStyle(el).color; })() }));
   await page.close();
@@ -125,6 +160,8 @@ async function classicTouch(browser, base) {
   metrics.classicTouchStartTargets = startTargets;
   const smallStart = [...startTargets['#start-screen .chip'], ...startTargets['#btn-start'], ...startTargets['#btn-city']].filter(t => t.h < 44 || t.w < 44);
   check('T-02 经典触屏开始界面热区 ≥ 44×44（气候 chips / 开始 / 城市入口）', smallStart.length === 0 && startTargets['#start-screen .chip'].length >= 15, { count: startTargets['#start-screen .chip'].length, small: smallStart.slice(0, 8) });
+  const metaRule = await page.evaluate(() => document.querySelector('.start-meta').textContent);
+  check('T-02b 触屏开始页规则摘要虽隐藏，但入口元信息一行保留「靠右行 · 不逆行 · 步行街推车」', metaRule.includes('靠右行') && metaRule.includes('不逆行') && metaRule.includes('步行街推车'), { meta: metaRule });
   await shot(page, 'classic-touch-start-844x390.png');
   await page.tap('#btn-start'); await sleep(1000);
   const ride = await page.evaluate((rectSrc) => { const R = eval(rectSrc); return { st: window.__play.getState(), throttle: R('#btn-throttle'), brake: R('#btn-brake'), horn: R('#btn-horn'), hud: window.__play.getHud() }; }, RECT_JS);
@@ -141,16 +178,22 @@ async function classicTouch(browser, base) {
   await shot(page, 'classic-touch-event-844x390.png');
   await page.evaluate(() => window.__play.choose(0)); await sleep(400);
   await page.evaluate(() => window.__play.finish());
-  await page.waitForFunction(() => !document.getElementById('result-screen').classList.contains('hidden'), null, { timeout: 10000 });
-  await sleep(500);
+  await sleep(900);
+  for (let i = 0; i < 60; i++) { if (await page.evaluate(() => !document.getElementById('result-screen').classList.contains('hidden'))) break; await sleep(100); }
   const tRes = await page.evaluate((rectSrc) => {
-    const R = eval(rectSrc); const panel = document.querySelector('#result-screen .panel');
-    const again = R('#btn-again'); const menu = R('#btn-result-menu');
-    return { vh: innerHeight, again, menu, panelScroll: panel.scrollHeight, panelClient: panel.clientHeight, fit: !!again && !!menu && again.vis && menu.vis && again.bottom <= innerHeight + 0.5 && menu.bottom <= innerHeight + 0.5 && panel.scrollHeight <= panel.clientHeight + 2 };
-  }, RECT_JS);
-  metrics.classicTouchResult = tRes;
+    const R = eval(rectSrc);
+    const panel = document.querySelector('#result-screen .panel');
+    const ids = ['result-ending', 'result-sub', 'result-stats', 'result-chronicle', 'save-code', 'btn-again', 'btn-result-menu'];
+    const rects = Object.fromEntries(ids.map(id => [id, R('#' + id)]));
+    const fit = ids.every(id => { const r = rects[id]; return r && r.vis && r.bottom <= innerHeight + 0.5 && r.y >= -0.5; });
+    return { fit, panelScroll: panel.scrollHeight, panelClient: panel.clientHeight, again: rects['btn-again'], menu: rects['btn-result-menu'] };
+  }, RECT_JS);  metrics.classicTouchResult = tRes;
   check('T-06 经典触屏 844×390 结算：主/次按钮均在屏内且在折叠线以上，热区 ≥ 44', tRes.fit && tRes.again.h >= 44 && tRes.menu.h >= 44, { fit: tRes.fit, panelScroll: tRes.panelScroll, panelClient: tRes.panelClient, again: tRes.again && { bottom: tRes.again.bottom, h: tRes.again.h }, menu: tRes.menu && { bottom: tRes.menu.bottom, h: tRes.menu.h } });
   await shot(page, 'classic-touch-result-844x390.png');
+  // 竖屏：出现横屏提示，结算按钮可及且无横向溢出
+  await page.setViewportSize({ width: 390, height: 844 }); await sleep(400);
+  const portraitClassic = await page.evaluate((rectSrc) => { const R = eval(rectSrc); const rh = document.getElementById('rotate-hint'); return { hintDisp: rh ? getComputedStyle(rh).display : 'none', hintText: rh ? rh.textContent : '', overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, again: R('#btn-again') }; }, RECT_JS);
+  check('T-07 经典触屏竖屏：显示横屏提示、无横向溢出、结算重玩按钮可及', portraitClassic.hintDisp !== 'none' && portraitClassic.hintText.includes('横屏') && portraitClassic.overflowX <= 1 && portraitClassic.again && portraitClassic.again.vis && portraitClassic.again.w >= 44, portraitClassic);
   await page.close();
 }
 
@@ -170,6 +213,15 @@ async function cityDesktop(browser, base) {
   check('D-03 城市 Esc 弹出暂停面板（继续 / 重新开始 / 结束并退出），HUD 同时隐藏', pause.paused === true && pause.vis !== 'hidden' && +pause.op > 0.9 && pause.buttons.every(Boolean) && pause.hudVis === 'hidden', pause);
   await shot(page, 'city-pause-1440x810.png');
   await page.click('#btn-resume'); await sleep(350);
+  // 迭代 2：兜风 HUD 不显示走表 / 无名支路已消除 / 转向提示 / 偏航提示与回路线
+  const freeExtra = await page.evaluate(() => { const roads = window.__city.roadNames(); const t = document.getElementById('ride-timer'); const th = document.getElementById('turn-hint'); return { timerDisp: getComputedStyle(t).display, roads, badRoad: roads.filter(r => /无名/.test(r)), turnText: document.getElementById('turn-text').textContent, turnArrow: document.getElementById('turn-arrow').textContent, turnVis: th ? getComputedStyle(th).display !== 'none' : false, toastParent: document.getElementById('toast').parentElement.id || document.getElementById('toast').parentElement.tagName }; });
+  check('D-12 城市兜风 HUD 不显示计时（与路线挑战区分），路线提示含转向', freeExtra.timerDisp === 'none' && freeExtra.turnVis === true && /左转|右转|直行/.test(freeExtra.turnText), freeExtra);
+  check('D-13 城市路名兜底不再出现「无名支路」（改前后有名路段/辅路支路口）', freeExtra.roads.length > 3 && freeExtra.badRoad.length === 0 && freeExtra.roads.every(r => r && r.length >= 2), { count: freeExtra.roads.length, sample: freeExtra.roads.slice(0, 6), bad: freeExtra.badRoad });
+  check('D-14 提示 toast 已移出 #hud 容器（隐藏 HUD 时仍可见）', freeExtra.toastParent !== 'hud', { parent: freeExtra.toastParent });
+  const offNav = await page.evaluate((rectSrc) => { const R = eval(rectSrc); const s = window.__city.offRouteForTest(800, 40); const a = { st: s, text: document.getElementById('turn-text').textContent }; window.__city.resetToRoute(); const b = { st: window.__city.getState(), text: document.getElementById('turn-text').textContent }; return { a, b }; }, RECT_JS);
+  check('D-15 偏航提示「回路线」+ resetToRoute 回正到路线（触屏有回路线按钮）', offNav.a && offNav.a.st.offRoute === true && /偏航/.test(offNav.a.text) && offNav.b.st.offRoute === false, offNav);
+  const ariaCity = await page.evaluate(() => ({ chips: [...document.querySelectorAll('#cli-mode .chip, #cli-time .chip')].map(c => c.getAttribute('aria-pressed')), startInert: document.getElementById('start-screen').inert, pauseInert: document.getElementById('pause-screen').inert }));
+  check('D-16 城市无障碍语义：模式/时段 chips 有 aria-pressed，隐藏的暂停层 inert', ariaCity.chips.every(v => v === 'true' || v === 'false') && ariaCity.chips.includes('true') && ariaCity.startInert === true && ariaCity.pauseInert === true, ariaCity);
   await page.click('#cli-mode .chip[data-mode="challenge"]').catch(async () => { await page.evaluate(() => window.__city.backToStart()); await page.click('#cli-mode .chip[data-mode="challenge"]'); });
   await sleep(250);
   await page.click('#btn-start'); await sleep(1000);
@@ -207,6 +259,8 @@ async function cityTouch(browser, base) {
   const padSizes = Object.values(pads)[0] || [];
   metrics.cityTouchTargets = { btns, pads: padSizes };
   check('D-08 城市触屏热区：顶部操作 4 键 ≥ 44（且暂停入口可点），方向/踏板 ≥ 56', ride['#btn-pause'] && ride['#btn-pause'].vis && btns.every(b => b.vis && b.h >= 44 && b.w >= 44) && padSizes.length === 4 && padSizes.every(p => p.h >= 56 && p.w >= 56), { btns, pads: padSizes });
+  const t2 = await page.evaluate((rectSrc) => { const R = eval(rectSrc); return { routeBtn: R('#btn-route'), routeText: document.getElementById('btn-route').textContent, mini: R('#mini-card'), startFoot: R('#start-screen .start-foot a'), toastParent: document.getElementById('toast').parentElement.id || document.getElementById('toast').parentElement.tagName }; }, RECT_JS);
+  check('D-17 城市触屏「回路线」按钮可见且 ≥44 热区，小地图卡片收敛到 ≤150 宽，返回锚点 ≥44 高', t2.routeBtn && t2.routeBtn.vis && t2.routeBtn.h >= 44 && t2.routeBtn.w >= 44 && t2.routeText.includes('回路线') && t2.mini.w <= 150 && (!t2.startFoot || !t2.startFoot.vis || t2.startFoot.h >= 44) && t2.toastParent !== 'hud', t2);
   await shot(page, 'city-touch-ride-844x390.png');
   // 触屏暂停入口 + 面板
   await page.tap('#btn-pause'); await sleep(450);
@@ -221,13 +275,17 @@ async function cityTouch(browser, base) {
   await page.tap('#btn-restore-hud'); await sleep(350);
   const restored = await page.evaluate(() => ({ hudVis: getComputedStyle(document.getElementById('hud')).visibility, hudHidden: document.body.classList.contains('hide-hud'), restoreDisplay: getComputedStyle(document.getElementById('btn-restore-hud')).display }));
   metrics.cityTouchHide = { hid, restored };
-  check('D-10 城市触屏隐藏界面后出现「显示界面 H」浮钮（≥44），一点即恢复（修复前隐藏后全黑软锁）', hid.hudVis === 'hidden' && hid.restore.display !== 'none' && hid.restore.h >= 44 && restored.hudVis !== 'hidden' && restored.hudHidden === false && restored.restoreDisplay === 'none', { hid, restored });
+  check('D-10 城市触屏隐藏界面后出现「显示界面」浮钮（≥44），一点即恢复（修复前隐藏后全黑软锁）', hid.hudVis === 'hidden' && hid.restore.display !== 'none' && hid.restore.h >= 44 && restored.hudVis !== 'hidden' && restored.hudHidden === false && restored.restoreDisplay === 'none', { hid, restored });
   // 结算不溢出（844×390 触屏）
   await page.evaluate(() => { window.__city.setElapsed(900); window.__city.finish(); }); await sleep(600);
   const tr = await page.evaluate((rectSrc) => { const R = eval(rectSrc); const panel = document.querySelector('#result-screen .panel'); const ids = ['result-kicker', 'result-title', 'result-sub', 'result-grid', 'result-best', 'btn-again', 'btn-back-start']; const rects = Object.fromEntries(ids.map(id => [id, R('#' + id)])); const again = R('#btn-again'); return { vh: innerHeight, panelScroll: panel.scrollHeight, panelClient: panel.clientHeight, fit: ids.every(id => rects[id] && rects[id].vis && (rects[id].bottom <= innerHeight + 1 || id === 'result-sub')) && again && again.bottom <= innerHeight + 1, again, rects }; }, RECT_JS);
   metrics.cityTouchResult = tr;
   check('D-11 城市触屏 844×390 结算：核心数据与重玩按钮在屏内（无折叠线以下的操作）', tr.fit && tr.again.h >= 44, { fit: tr.fit, scroll: [tr.panelScroll, tr.panelClient], again: tr.again && { bottom: tr.again.bottom, h: tr.again.h } });
   await shot(page, 'city-touch-result-844x390.png');
+  // 竖屏提示：触屏竖屏时显示横屏提示且页面不横向溢出
+  await page.setViewportSize({ width: 390, height: 844 }); await sleep(400);
+  const portraitCity = await page.evaluate((rectSrc) => { const R = eval(rectSrc); const rh = document.getElementById('rotate-hint'); return { hintDisp: rh ? getComputedStyle(rh).display : 'none', hintText: rh ? rh.textContent : '', overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, resultBtn: R('#btn-again') }; }, RECT_JS);
+  check('D-18 城市触屏竖屏：不横向溢出且结算主按钮可及', portraitCity.overflowX <= 1 && portraitCity.resultBtn && portraitCity.resultBtn.vis && portraitCity.resultBtn.w >= 44, portraitCity);
   await page.close();
 }
 

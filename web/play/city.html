@@ -59,6 +59,7 @@
   /* 底中：提示 */
   #hint-bar { position:absolute; left:50%; bottom:calc(22px + var(--safe-b)); transform:translateX(-50%); font-size:11.5px; color:var(--dim); background:rgba(9,8,7,.6); border:1px solid var(--line); border-radius:2px; padding:6px 12px; white-space:nowrap; transition:opacity .25s; }
   #hint-bar b { color:var(--paper); font-family:var(--digit); font-weight:400; }
+  body.keys-faded #hint-bar { opacity:0; }
   #top-actions { position:absolute; right:calc(22px + var(--safe-r)); bottom:calc(22px + var(--safe-b)); display:flex; gap:6px; pointer-events:auto; }
   .mini-btn { font-family:var(--digit); font-size:11px; letter-spacing:.05em; color:var(--paper); background:rgba(12,11,10,.74); border:1px solid var(--line-2); border-radius:2px; padding:8px 11px; min-height:36px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
   .mini-btn:hover { border-color:var(--amber); color:var(--amber); }
@@ -139,7 +140,7 @@
     .btn-primary { min-height:var(--tap-key); }
     .start-foot a { padding:10px 4px; }
   }
-  body.touch #speed-cluster { bottom:auto; top:calc(126px + var(--safe-t)); left:calc(14px + var(--safe-l)); transform:scale(.78); transform-origin:top left; }
+  body.touch #speed-cluster { bottom:auto; top:calc(158px + var(--safe-t)); left:calc(14px + var(--safe-l)); transform:scale(.78); transform-origin:top left; }
   body.touch #top-actions { left:50%; right:auto; bottom:calc(20px + var(--safe-b)); transform:translateX(-50%); gap:8px; }
   @media (max-width: 720px) {
     #start-screen { background:rgba(7,7,6,.86); }
@@ -149,7 +150,7 @@
     #route-card { max-width:56vw; left:10px; }
     #hint-bar { display:none; }
     body.touch #top-actions { left:auto; right:10px; top:calc(200px + var(--safe-t)); bottom:auto; transform:none; flex-direction:column; align-items:stretch; gap:6px; }
-    body.touch #speed-cluster { top:calc(150px + var(--safe-t)); transform:scale(.74); }
+    body.touch #speed-cluster { top:calc(178px + var(--safe-t)); transform:scale(.74); }
     #result-grid { grid-template-columns:repeat(2,1fr); }
     #result-grid div:nth-child(3) { padding-left:0; }
   }
@@ -182,8 +183,23 @@
     *, *::before, *::after { transition:none !important; animation:none !important; }
   }
   /* 竖屏提示（EXP-16）：仅开始界面给一行建议，不拦截、不弹窗 */
+  /* ---- 迭代 2：城市导航 / 模式区分 / 触屏布局 ---- */
+  #toast { position: fixed; z-index: 26; pointer-events: none; }
+  #turn-hint { display: flex; align-items: center; gap: 6px; margin: 5px 0 6px; font-family: var(--digit); font-size: 12px; letter-spacing: .04em; color: var(--amber); }
+  #turn-arrow { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1px solid rgba(246, 181, 29, .55); border-radius: 2px; font-size: 14px; line-height: 1; }
+  body.mode-free #ride-timer { display: none; } /* 兜风不显示走表，和计时挑战区分（PS-R-02） */
+  body.mode-challenge #ride-timer { color: var(--amber); }
+  body.mode-challenge #turn-hint { color: #ffd98a; }
+  .touch-only { display: none; }
+  body.touch .touch-only { display: inline-flex; align-items: center; justify-content: center; }
+  body.touch #mini-card { width: 148px; } body.touch #minimap { width: 132px; height: 132px; }
+  body.touch #pause-time .chip { min-height: 44px; }
+  @media (pointer: coarse) { .start-foot a { display: inline-flex; align-items: center; min-height: 44px; } }
+  @media (max-width: 640px) and (pointer: coarse) {
+    body.touch #top-actions { left: auto; right: calc(10px + var(--safe-r)); bottom: calc(150px + var(--safe-b)); transform: none; flex-direction: column; max-width: none; gap: 6px; }
+  }
   @media (orientation: portrait) and (pointer: coarse) {
-    body.touch #start-screen .panel::after { content: "提示：横屏游玩视野更宽、触控更顺手"; display: block; margin-top: 8px; font-size: 12px; color: var(--amber); text-align: center; }
+    body.touch #start-screen .panel::after { content: "横屏游玩，视野更宽、触控更顺手"; display: block; margin-top: 8px; font-size: 12px; color: var(--amber); text-align: center; }
   }
 </style>
 </head>
@@ -196,6 +212,7 @@
     <div id="route-kicker">自由兜风 · 车公庙 → 白石洲</div>
     <div id="route-road">车公庙地铁站 B口</div>
     <div id="route-sub"><span>下一段 <b id="route-next">深南大道</b></span><span>剩余 <b id="route-left">7.8 km</b></span><span>目标 <b id="route-goal">回白石洲</b></span></div>
+    <div id="turn-hint"><span id="turn-arrow" aria-hidden="true">↑</span><span id="turn-text">直行</span></div>
     <div class="bar"><i id="route-progress"></i></div>
     <div id="prog-meta"><span id="prog-km">0.0 / 7.8 km</span><span id="prog-pct">0%</span></div>
   </div>
@@ -212,6 +229,7 @@
   </div>
   <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>R</b> 回到路线 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
   <div id="top-actions">
+    <button class="mini-btn touch-only" id="btn-route" aria-label="回到最近路线">回路线</button>
     <button class="mini-btn" id="btn-quality" aria-label="切换画质">画质：电影</button>
     <button class="mini-btn" id="btn-pause" aria-label="暂停骑行">暂停</button>
     <button class="mini-btn" id="btn-hud" aria-label="隐藏界面">隐藏界面</button>
@@ -219,8 +237,8 @@
   </div>
   <div class="touch-pad" id="pad-left"><button data-k="left" aria-label="左转">◀</button><button data-k="right" aria-label="右转">▶</button></div>
   <div class="touch-pad" id="pad-right"><button data-k="brake" aria-label="刹车">刹</button><button data-k="throttle" aria-label="油门">油</button></div>
-  <div id="toast" role="status" aria-live="polite"></div>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 <button id="btn-restore-hud" class="mini-btn" aria-label="显示界面">显示界面</button>
 
 <div id="start-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">

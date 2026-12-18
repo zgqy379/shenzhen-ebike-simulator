@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:42:07.930Z",
+ "at": "2026-12-18T06:08:07.474Z",
  "viewport": {
   "w": 390,
   "h": 844,
@@ -49,7 +49,7 @@
     "w": 0,
     "h": 0
    },
-   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
+   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
   },
   "result-screen": {
    "shown": false,
@@ -139,8 +139,25 @@
  },
  "overlapPairs": [],
  "subOverlaps": [],
- "textCount": 42,
+ "textCount": 43,
  "textEls": [
+  {
+   "sel": "div#rotate-hint",
+   "text": "提示：横屏视野更宽、触控更顺手",
+   "rect": {
+    "x": 96,
+    "y": 810,
+    "w": 198,
+    "h": 26
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.44px",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
   {
    "sel": "div#start-kicker.kicker",
    "text": "深圳 · 夏 · 白天 · 晴 · 下班路",
@@ -857,6 +874,19 @@
   }
  ],
  "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器骑行场景（方向键/WASD 操控，Tab 在控件间移动）",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844
+   },
+   "fs": 16,
+   "contrast": 17.03,
+   "disabled": false
+  },
   {
    "sel": "button.chip",
    "text": "春",

@@ -1,0 +1,101 @@
+{
+  "verdict": "通过（带低优先级残留）：迭代1 唯一 P1（经典暂停短横屏溢出）已收口；返回锚点热区、chips 选中语义、画布可聚焦、城市遮罩 inert、JS 动效减弱、经典重试按钮、小地图收敛均已落地。无 P0、无 P1 阻断项；残留为摇杆 slider 语义、城市竖屏提示、经典遮罩对称 inert。离线清单复核 75 + 79 项全部落盘、0 缺失。",
+  "p0Remaining": [],
+  "p1Remaining": [],
+  "resolved": [
+    {
+      "id": "M-R-01",
+      "status": "resolved",
+      "evidence": "retest-classic-panels.json 844x390.pause：panel y21 h352 scrollHeight 352 ≤ 视口 390，无需内部滚动；继续骑行 534×44 y325 底369、重新开始 94×44 y315 底359，按钮高度统一 44。对照 iter1 基线 retest-classic-panels-iter1.json：sh430>390，按钮底430、高48/58 错位。代码 index.html L367-376（max-height:560 隐藏导语/键位，按钮 44 高）、L337。旁证 T-06/C-07。"
+    },
+    {
+      "id": "M-R-02",
+      "status": "resolved",
+      "evidence": "retest2-result.json city.start.footInfo：横屏 80×44 y328、竖屏 87×44 y806；城市开始 8 控件 0 个 <44。代码 city.html .start-foot a min-height:44px；闭环 D-17。"
+    },
+    {
+      "id": "M-R-04",
+      "status": "resolved",
+      "evidence": "经典 main.js L65 reducedMotion 由 matchMedia 初始化；L604-612 闪白/粒子 burst 门控、L614 闪电、L651 震屏+crash 闪白、L949-950 闪电强度置 0；L1114 getReducedMotion() 暴露。城市 city_main.js L59 初始化、L352 rainLines.visible = L.rain>0 && !reducedMotion、L830 getState 暴露 reducedMotion。边界：无头上下文未开 reduce 偏好，未逐帧确认粒子/雨线消失。"
+    },
+    {
+      "id": "M-R-05",
+      "status": "resolved",
+      "evidence": "探针 retryInfo：#loader-retry 存在，min-height 44px；错误态 #loader.error 下 display:inline-flex（index.html L383-384）。闭环 C-14：disp flex h44 w94 文案「重新加载」；main.js L1115 testFail 回读。"
+    },
+    {
+      "id": "M-R-07",
+      "status": "resolved",
+      "evidence": "city.html L194 body.touch #mini-card 148px、#minimap 132px；探针 miniInfo 横屏 148×171、竖屏 148×167；闭环 D-17 mini 148×171。对照 iter1 卡片 188×209。"
+    }
+  ],
+  "open": [
+    {
+      "id": "M-R-03",
+      "status": "partial",
+      "note": "已补：chips aria-pressed 与 active 同步（经典 45/45、城市 10/10）、两页 canvas tabindex=0+aria-label、城市暂停/确认/结算遮罩 inert+aria-hidden。残留：(a) 摇杆 joy-zone 裸 div，无 role=slider/aria-label/aria-valuenow，键盘不可控、读屏无表述（P2，迭代1 已标注未做，本轮维持）；(b) 经典隐藏 overlay 未对称补 inert/aria-hidden，靠 .overlay.hidden{display:none} 兜底，实际影响低（见 M-R2-03）。"
+    },
+    {
+      "id": "M-R-06",
+      "status": "partial",
+      "note": "经典 #rotate-hint 竖屏 coarse 显示（探针 block，T-07）；城市无竖屏提示元素（hintInfo null，D-18 hintDisp none），竖屏无横向溢出、结算按钮可达。城市是否补同款横屏提示属产品决策，记残留 P2。竖屏骑行态布局仍未实测。"
+    }
+  ],
+  "newFindings": [
+    {
+      "id": "M-R2-02",
+      "level": "P3",
+      "title": "经典竖屏暂停面板动作按钮高度未对齐（继续骑行 h48 / 重新开始 h58）",
+      "evidence": "retest-classic-panels.json 390x844.pause.btns：继续骑行 239×48 y470；重新开始 90×58 y460。panel h508 ≤ 844，空间充足、可达性不受影响，建议统一高度。"
+    },
+    {
+      "id": "M-R2-03",
+      "level": "P2",
+      "title": "经典隐藏 overlay 未对称补 inert/aria-hidden（城市已补），靠 display:none 兜底",
+      "evidence": "探针经典 overlays：shop/pause/result inert=false、ariaHidden=null；index.html L64 .overlay.hidden{display:none}。内部元素不进 Tab 序与无障碍树，实际影响低；建议与 city_main.js L263/L792 实现对齐，避免后续改展示方式时焦点漏入。"
+    }
+  ],
+  "metricsBefore": {
+    "classicStartUnder44": "0/22",
+    "cityStartUnder44": "1/8（仅剩返回锚点 80×36 / 87×37）",
+    "ariaNodes": "classic 11 / city 19",
+    "chipsAriaPressed": "无",
+    "canvasFocusableLabel": "经典有 label 无 tabindex；城市无",
+    "cityOverlayInert": "无",
+    "classicPause844Panel": "scrollHeight 430 > 视口 390；按钮底 430，高 48/58 错位",
+    "classicLoaderRetry": "错误态纯文本、无按钮",
+    "reducedMotionJS": "仅 CSS 媒体查询；JS 闪白/震屏/粒子/雨线未挂偏好",
+    "portraitRotateHint": "无",
+    "cityTouchMinimap": "卡片 188×209，844 宽占比偏大",
+    "viewportZoom": "已移除 user-scalable=no / maximum-scale",
+    "contrast": "legacy 6.74；经典 faint 6.72 / sub 9.16；城市 sub 9.34 / faint 7.21",
+    "offlineCache": "核心壳 75 项 6.01MB + 资源 79 项 32.18MB，合计 38.19MB",
+    "consoleErrors": "0（play 67/67、city 45/45）"
+  },
+  "metricsAfter": {
+    "classicStartUnder44": "0/22（保持）",
+    "cityStartUnder44": "0/8（返回锚点 80×44 / 87×44）",
+    "ariaNodes": "classic 57 / city 31",
+    "chipsAriaPressed": "经典 45/45、城市 10/10，与 active 同步",
+    "canvasFocusableLabel": "两页均 tabindex=0 + aria-label",
+    "cityOverlayInert": "暂停/确认/结算三层 inert=true + aria-hidden=true",
+    "classicPause844Panel": "panel 352 ≤ 390；按钮底 ≤369，高统一 44",
+    "classicLoaderRetry": "#loader-retry min-height 44px，错误态 flex 显示",
+    "reducedMotionJS": "经典门控闪白/震屏/闪电/粒子；城市门控雨线；getReducedMotion/getState 暴露",
+    "portraitRotateHint": "经典竖屏 coarse 显示；城市无（残留）",
+    "cityTouchMinimap": "卡片 148px、画布 132px（探针 148×171 / 148×167）",
+    "viewportZoom": "保持：width=device-width, initial-scale=1, viewport-fit=cover",
+    "contrast": "保持达标（探针 chips 6.74–9.33、active 17.03；闭环 X-01 经典 faint 6.72 / 城市 faint 7.21）",
+    "offlineCache": "复核核心 75 项 6.03MB / 资源 79 项 32.18MB，0 缺失，合计 38.21MB",
+    "consoleErrors": "探针两视口两页 errs=[]；闭环回归 play 68/68、city 45/45、自检 43/43、采集 33 张 0 错"
+  },
+  "unverified": [
+    "真机触屏（iOS Safari / Android Chrome）触摸延迟、手势冲突、字体回退、安全区表现未测；探针为无头 Chromium + 模拟触控。",
+    "读屏端到端未验（无 NVDA/VoiceOver 环境），aria 结论基于 DOM 静态检查与焦点轨迹。",
+    "低端真机帧率/发热未复测；low-gpu-probe.json 未生成，SwiftShader 软件光栅探测结论缺；?lite=1 非玩家路径。",
+    "竖屏骑行态 HUD/踏板/事件卡布局未实测，结论为推断。",
+    "reduced-motion 真实表现未在系统「减弱动态效果」开启下逐帧确认粒子/雨线/震屏消失，仅核对源码门控与状态暴露。",
+    "SW 断网二次命中、分批预热实际命中时序未在断网环境验证；加载时间受并发专家/核显/无头环境影响，不做排名。",
+    "经典结算横屏探针偶发读成 0×0 为状态机时序差，相关结论以闭环截图 classic-touch-result-844x390.png、T-06、C-07 为准。"
+  ]
+}

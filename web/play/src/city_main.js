@@ -56,6 +56,7 @@ const CHALLENGE_TIERS = [{ id: 'S', sec: 16 * 60 }, { id: 'A', sec: 20 * 60 }, {
 const BEST_KEY = 'szdq_city_best_v1';
 
 const state = {
+  reducedMotion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
   ready: false, phase: 'ready', time: 'day', quality: 'movie', lite: params.get('lite') === '1',
   paused: false, collisions: params.get('collisions') !== '0', hideHud: false,
   elapsed: 0, audioOn: false,
@@ -236,6 +237,9 @@ function resetToRoute() {
   const q = routeQuery(city, hero.x, hero.z);
   const lat = Math.max(-7.4, Math.min(7.4, q.lateral));
   placeHeroAt(q.s, lat);
+  state.turn = { arrow: '↑', text: '已回到路线 · ' + roadNameAt(city, q.s) };
+  if (UI['turn-arrow']) UI['turn-arrow'].textContent = state.turn.arrow;
+  if (UI['turn-text']) UI['turn-text'].textContent = state.turn.text;
   toast('已回到最近路线 · ' + roadNameAt(city, q.s), 1800);
 }
 
@@ -243,7 +247,9 @@ let onboardShown = false;
 function setMode(mode) {
   if (!MODE_INFO[mode]) return state.mode;
   state.mode = mode;
-  document.querySelectorAll('#cli-mode .chip').forEach(c => c.classList.toggle('active', c.dataset.mode === mode));
+  document.querySelectorAll('#cli-mode .chip').forEach(c => { const on = c.dataset.mode === mode; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+  document.body.classList.toggle('mode-free', mode === 'free');
+  document.body.classList.toggle('mode-challenge', mode === 'challenge');
   const info = MODE_INFO[mode];
   if (UI['btn-start']) UI['btn-start'].textContent = info.btn;
   if (UI['mode-desc']) UI['mode-desc'].textContent = info.desc;
@@ -257,8 +263,10 @@ function syncModeLabels() {
   if (UI['ride-goal']) UI['ride-goal'].textContent = info.rideGoal;
 }
 function resetInputs() { pressed.clear(); virtual.throttle = virtual.brake = virtual.left = virtual.right = false; input.throttle = input.brake = input.steer = 0; }
-function showOverlay(id, on) { const el = $(id); if (el) el.classList.toggle('hidden', !on); }
+function showOverlay(id, on) { const el = $(id); if (el) { el.classList.toggle('hidden', !on); el.inert = !on; el.setAttribute('aria-hidden', String(!on)); if (on) { const f = el.querySelector('button,[href],input'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } } } }
 
+let keysTimer = 0;
+function armKeysFade() { clearTimeout(keysTimer); document.body.classList.remove('keys-faded'); keysTimer = setTimeout(() => { if (state.phase === 'playing' && !state.paused) document.body.classList.add('keys-faded'); }, 12000); }
 function startRide() {
   if (state.phase === 'finished') state.phase = 'ready';
   state.elapsed = 0; state.paused = false; state.confirmOpen = false; hero.finished = false; hero.speed = 0; hero.lean = 0;
@@ -267,6 +275,7 @@ function startRide() {
   placeHeroAt(START_S, 6.9);
   snapCamera();
   state.phase = 'playing';
+  armKeysFade();
   showOverlay('start-screen', false); showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
   if (state.hideHud) toggleHud(); else $('hud').classList.remove('hidden');
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -275,6 +284,7 @@ function startRide() {
   if (!onboardShown) { onboardShown = true; setTimeout(() => { if (state.phase === 'playing' && !state.paused) toast('规则：靠右走非机动车道 · 支路可自由探索 · 按 R 回到最近路线', 3600); }, 900); }
 }
 function backToStart() {
+  clearTimeout(keysTimer); document.body.classList.remove('keys-faded');
   state.phase = 'ready'; state.paused = false; state.confirmOpen = false; state.elapsed = 0; hero.speed = 0; hero.finished = false;
   resetInputs();
   showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
@@ -303,8 +313,8 @@ function finishRide() {
   $('r-rating-label').textContent = isChallenge ? '挑战评级' : '评级（仅挑战）';
   $('result-title').textContent = isChallenge ? '路线挑战完成' : '兜风到家';
   $('result-sub').textContent = isChallenge
-    ? `7.8 km 车公庙 → 白石洲，有效用时 ${fmtSec(t)}${rating !== '—' ? ' · 评级 ' + rating : ''}。${timed ? '沿路线一路向前，没有白拧的每一把电门。' : '骑行时间过短，本局不计入评级。'}`
-    : `不赶时间，7.8 km 的回家路兜完了，路上看了 ${Math.max(1, Math.round(t / 60))} 分钟的风景。${timed ? '' : '骑行时间过短，暂不计算均速。'}`;
+    ? `车公庙 → 白石洲，按自己的节奏骑完了全程。${timed ? '沿路线一路向前，没有白拧的每一把电门。' : '骑行时间过短，本局不计入评级。'}`
+    : `不赶时间，沿路慢慢兜回白石洲。${timed ? '晚风刚刚好。' : '骑行时间不足 30 秒，本次不计入记录。'}`;
   // 本地最佳：挑战记最快用时与评级，兜风记完成次数
   const best = loadBest();
   let bestLine = '';
@@ -346,10 +356,10 @@ function applyLook(key) {
     skyMat.uniforms.cloud.value = L.cloud; skyMat.uniforms.night.value = key === 'night' || key === 'rain' ? 1 : 0;
   }
   map.applyLook({ emissive: L.emissive, glow: L.glow, lamp: L.lamp, wet: L.wet, hint: state.phase === 'ready' ? 0.4 : 0.62 });
-  if (rainLines) { rainLines.visible = L.rain > 0; rainLines.material.opacity = L.rain; }
+  if (rainLines) { rainLines.visible = L.rain > 0 && !state.reducedMotion; rainLines.material.opacity = L.rain; }
   if (ssrPass) ssrPass.opacity = L.ssrOpacity;
   if (bloomPass) bloomPass.strength = L.bloom;
-  document.querySelectorAll('#cli-time .chip, #pause-time .chip').forEach(c => c.classList.toggle('active', c.dataset.time === state.time));
+  document.querySelectorAll('#cli-time .chip, #pause-time .chip').forEach(c => { const on = c.dataset.time === state.time; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
   if (UI['ride-time']) UI['ride-time'].textContent = L.time;
   if (UI['ride-mode']) UI['ride-mode'].textContent = L.brief;
 }
@@ -486,6 +496,25 @@ function updateHud(force = false) {
   UI['ride-mode'].textContent = hero.offRoute ? `${brief} · 自由探索` : brief;
   UI['mini-km'].textContent = ((city.total - hero.s) / 1000).toFixed(1) + ' km';
   if (UI['ride-timer']) UI['ride-timer'].textContent = `用时 ${fmtSec(state.elapsed)}`;
+  // 转向提示（迭代 2 / P&S-04）：沿路线前瞻 140 m 内第一个 >24° 的转折，给出左/右转与距离；偏航时提示按 R / 点「回路线」
+  {
+    let arrow = '↑', text = '直行';
+    if (hero.offRoute) { arrow = '↺'; text = window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || params.get('touch') === '1') ? '已偏航 · 点「回路线」' : '已偏航 · 按 R 回路线'; }
+    else {
+      const wrap = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+      let turn = null;
+      for (let d = 12; d <= 140; d += 8) {
+        const p2 = sampleRoute(city, Math.min(city.total - 1, hero.s + d));
+        const a = wrap(p2.heading - hero.heading);
+        if (Math.abs(a) > 0.42) { turn = { dir: a > 0 ? 1 : -1, d }; break; }
+      }
+      if (turn) { arrow = turn.dir > 0 ? '↰' : '↱'; text = `${turn.dir > 0 ? '左转' : '右转'} ${turn.d} m`; }
+      else { const nx = city.pts[city.pts.length - 1]; text = `直行 · 距终点 ${((city.total - hero.s) / 1000).toFixed(1)} km`; }
+    }
+    if (UI['turn-arrow']) UI['turn-arrow'].textContent = arrow;
+    if (UI['turn-text']) UI['turn-text'].textContent = text;
+    state.turn = { arrow, text };
+  }
   if (UI['route-kicker']) UI['route-kicker'].textContent = state.phase === 'finished' ? `${MODE_INFO[state.mode].name} · 已完成` : (state.mode === 'challenge' && state.paused ? '路线挑战 · 已暂停' : MODE_INFO[state.mode].kicker);
   drawMiniMap(force);
 }
@@ -571,6 +600,7 @@ function bindInput() {
   $('btn-restore-hud').addEventListener('click', toggleHud);
   $('btn-pause').addEventListener('click', () => togglePause());
   $('btn-exit').addEventListener('click', askExit);
+  const routeBtn = $('btn-route'); if (routeBtn) routeBtn.addEventListener('click', () => { if (state.phase === 'playing' && !state.paused && !state.confirmOpen) resetToRoute(); });
   $('btn-resume').addEventListener('click', () => togglePause(false));
   $('btn-restart-city').addEventListener('click', () => { showOverlay('pause-screen', false); startRide(); });
   $('btn-quit-city').addEventListener('click', askExit);
@@ -634,7 +664,7 @@ async function main() {
     'route-road': $('route-road'), 'route-next': $('route-next'), 'prog-km': $('prog-km'), 'prog-pct': $('prog-pct'), 'mini-km': $('mini-km'),
     'btn-hud': $('btn-hud'), 'toast': $('toast'),
     'route-kicker': $('route-kicker'), 'route-goal': $('route-goal'), 'ride-timer': $('ride-timer'), 'ride-goal': $('ride-goal'),
-    'btn-start': $('btn-start'), 'mode-desc': $('mode-desc')
+    'btn-start': $('btn-start'), 'mode-desc': $('mode-desc'), 'turn-arrow': $('turn-arrow'), 'turn-text': $('turn-text')
   });
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: true });
@@ -766,10 +796,14 @@ async function main() {
   updateFx(0, 0); updateCamera(0.016); updateHud(true); snapCamera(); updateCamera(0.016);
   if (!state.lite) { try { renderFrame(0.016, true); } catch (e) { console.warn('[city] first render failed', e); } }
 
+  document.querySelectorAll('.overlay').forEach(el => { const hid = el.classList.contains('hidden'); el.inert = hid; el.setAttribute('aria-hidden', String(hid)); });
+  document.querySelectorAll('#cli-mode .chip, #cli-time .chip, #pause-time .chip').forEach(c => c.setAttribute('aria-pressed', String(c.classList.contains('active'))));
+  document.body.classList.toggle('mode-free', state.mode === 'free');
+  document.body.classList.toggle('mode-challenge', state.mode === 'challenge');
   setLoader('就绪', 1);
   await new Promise(r => setTimeout(r, 80));
   $('loader').classList.add('hidden');
-  $('start-screen').classList.remove('hidden');
+  showOverlay('start-screen', true);
   state.ready = true;
   window.__city = {
     ready: true, version: '0.2.0',
@@ -789,6 +823,9 @@ async function main() {
     togglePause() { togglePause(); return state.paused; },
     askExit() { askExit(); return state.confirmOpen; },
     closeConfirm() { closeConfirm(); return state.confirmOpen; },
+    resetToRoute() { if (state.phase === 'playing') resetToRoute(); return this.getState(); },
+    roadNames() { const s = new Set(); for (const b of city.segBounds) s.add(b.name); return [...s]; },
+    offRouteForTest(s = 800, lat = 40) { const p = sampleRoute(city, s); hero.x = p.x + p.rx * lat; hero.z = p.z + p.rz * lat; hero.s = s; hero.lat = lat; hero.offRoute = Math.abs(lat) > 17; if (heroRoot) heroRoot.position.set(hero.x, 0, hero.z); updateHud(true); return this.getState(); },
     setElapsed(sec) { state.elapsed = Math.max(0, Number(sec) || 0); updateHud(true); return state.elapsed; },
     getResult() { return state.result ? JSON.parse(JSON.stringify(state.result)) : null; },
     getBest() { return loadBest(); },
@@ -797,7 +834,7 @@ async function main() {
     renderNow() { renderFrame(0.016, true); return true; },
     renderFrame: (dt = 0.016) => renderFrame(dt, true),
     stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused, mode: state.mode }; },
-    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168 }; },
+    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, reducedMotion: state.reducedMotion, turn: state.turn || null, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168 }; },
     cityInfo() { return { ...map.info(), ssrSelects: map.ssrSelects.map(o => o.name), ssrEnabled: !!(ssrPass && ssrPass.enabled), gtaoEnabled: !!(gtaoPass && gtaoPass.enabled), ssrOpacity: ssrPass ? ssrPass.opacity : 0 }; },
     peopleInfo() { return peds.info(); },
     trafficInfo() { return { count: traffic.items.length }; },

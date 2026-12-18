@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T04:42:33.496Z",
+ "at": "2026-12-18T06:08:33.635Z",
  "viewport": {
   "w": 844,
   "h": 390,
   "dpr": 2
  },
- "bodyClasses": "touch",
+ "bodyClasses": "touch mode-free",
  "doc": {
   "sw": 844,
   "cw": 844,
@@ -79,7 +79,7 @@
   "toast": {
    "shown": true,
    "display": "block",
-   "opacity": "0.973743",
+   "opacity": "0.984299",
    "pointerEvents": "none",
    "rect": {
     "x": 232,
@@ -94,9 +94,9 @@
    "opacity": "1",
    "pointerEvents": "auto",
    "rect": {
-    "x": 280,
+    "x": 244,
     "y": 326,
-    "w": 285,
+    "w": 355,
     "h": 44
    }
   },
@@ -109,7 +109,7 @@
     "x": 22,
     "y": 18,
     "w": 254,
-    "h": 108
+    "h": 135
    }
   },
   "mini-card": {
@@ -118,10 +118,10 @@
    "opacity": "1",
    "pointerEvents": "none",
    "rect": {
-    "x": 634,
+    "x": 674,
     "y": 18,
-    "w": 188,
-    "h": 209
+    "w": 148,
+    "h": 171
    }
   },
   "speed-cluster": {
@@ -131,7 +131,7 @@
    "pointerEvents": "none",
    "rect": {
     "x": 14,
-    "y": 126,
+    "y": 158,
     "w": 147,
     "h": 72
    }
@@ -153,17 +153,17 @@
   {
    "a": "hud",
    "b": "top-actions",
-   "area": 12540
+   "area": 15620
   },
   {
    "a": "hud",
    "b": "route-card",
-   "area": 27432
+   "area": 34290
   },
   {
    "a": "hud",
    "b": "mini-card",
-   "area": 39292
+   "area": 25308
   },
   {
    "a": "hud",
@@ -175,12 +175,12 @@
   {
    "a": "div.vignette:",
    "b": "div#route-card:",
-   "area": 27432
+   "area": 34290
   },
   {
    "a": "div.vignette:",
    "b": "div#mini-card:",
-   "area": 39292
+   "area": 25308
   },
   {
    "a": "div.vignette:",
@@ -190,7 +190,12 @@
   {
    "a": "div.vignette:",
    "b": "div#top-actions:",
-   "area": 12540
+   "area": 15620
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-route.mini-btn.touch-only:回路线",
+   "area": 2728
   },
   {
    "a": "div.vignette:",
@@ -244,8 +249,8 @@
   },
   {
    "a": "div.vignette:",
-   "b": "div#toast.show:规则：靠右走非机动车道 · 支路",
-   "area": 12540
+   "b": "button#btn-route.mini-btn.touch-only:回路线",
+   "area": 2728
   },
   {
    "a": "div.vignette:",
@@ -266,14 +271,9 @@
    "a": "div.vignette:",
    "b": "button#btn-exit.mini-btn:退出",
    "area": 2200
-  },
-  {
-   "a": "div#route-card:",
-   "b": "div#toast.show:规则：靠右走非机动车道 · 支路",
-   "area": 1452
   }
  ],
- "textCount": 33,
+ "textCount": 35,
  "textEls": [
   {
    "sel": "div#route-kicker",
@@ -294,7 +294,7 @@
   },
   {
    "sel": "div#route-road",
-   "text": "无名支路",
+   "text": "泰然三路 → 泰然五路 支路口",
    "rect": {
     "x": 40,
     "y": 44,
@@ -412,11 +412,45 @@
    "whiteSpace": "normal"
   },
   {
+   "sel": "span#turn-arrow",
+   "text": "↑",
+   "rect": {
+    "x": 40,
+    "y": 93,
+    "w": 22,
+    "h": 22
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#turn-text",
+   "text": "直行 · 距终点 7.7 km",
+   "rect": {
+    "x": 68,
+    "y": 96,
+    "w": 110,
+    "h": 15
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
    "sel": "span#prog-km",
    "text": "0.0 / 7.8 km",
    "rect": {
     "x": 40,
-    "y": 104,
+    "y": 131,
     "w": 57,
     "h": 12
    },
@@ -433,7 +467,7 @@
    "text": "1%",
    "rect": {
     "x": 263,
-    "y": 104,
+    "y": 131,
     "w": 13,
     "h": 12
    },
@@ -466,8 +500,8 @@
    "sel": "span",
    "text": "OSM 实景走廊",
    "rect": {
-    "x": 643,
-    "y": 203,
+    "x": 683,
+    "y": 165,
     "w": 64,
     "h": 15
    },
@@ -484,7 +518,7 @@
    "text": "7.7 km",
    "rect": {
     "x": 786,
-    "y": 205,
+    "y": 167,
     "w": 27,
     "h": 12
    },
@@ -501,7 +535,7 @@
    "text": "0",
    "rect": {
     "x": 28,
-    "y": 126,
+    "y": 158,
     "w": 22,
     "h": 37
    },
@@ -518,7 +552,7 @@
    "text": "km/h",
    "rect": {
     "x": 57,
-    "y": 151,
+    "y": 183,
     "w": 26,
     "h": 11
    },
@@ -535,7 +569,7 @@
    "text": "· ·",
    "rect": {
     "x": 28,
-    "y": 174,
+    "y": 206,
     "w": 133,
     "h": 10
    },
@@ -552,7 +586,7 @@
    "text": "白天 · 晴",
    "rect": {
     "x": 28,
-    "y": 174,
+    "y": 206,
     "w": 34,
     "h": 10
    },
@@ -569,7 +603,7 @@
    "text": "15:30",
    "rect": {
     "x": 69,
-    "y": 174,
+    "y": 206,
     "w": 22,
     "h": 10
    },
@@ -586,7 +620,7 @@
    "text": "电影画质",
    "rect": {
     "x": 98,
-    "y": 174,
+    "y": 206,
     "w": 35,
     "h": 10
    },
@@ -599,28 +633,11 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "span#ride-timer",
-   "text": "用时 00:01",
-   "rect": {
-    "x": 28,
-    "y": 187,
-    "w": 45,
-    "h": 11
-   },
-   "fs": 11,
-   "fw": "400",
-   "color": "rgb(242, 236, 224)",
-   "contrast": 16.72,
-   "letterSpacing": "0.66px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
    "sel": "span#ride-goal",
    "text": "自由兜风 · 不限时",
    "rect": {
-    "x": 82,
-    "y": 187,
+    "x": 28,
+    "y": 219,
     "w": 71,
     "h": 11
    },
@@ -633,10 +650,27 @@
    "whiteSpace": "normal"
   },
   {
+   "sel": "button#btn-route.mini-btn.touch-only",
+   "text": "回路线",
+   "rect": {
+    "x": 244,
+    "y": 326,
+    "w": 62,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
    "sel": "button#btn-quality.mini-btn",
    "text": "画质：电影",
    "rect": {
-    "x": 280,
+    "x": 315,
     "y": 326,
     "w": 86,
     "h": 44
@@ -653,7 +687,7 @@
    "sel": "button#btn-pause.mini-btn",
    "text": "暂停",
    "rect": {
-    "x": 374,
+    "x": 409,
     "y": 326,
     "w": 50,
     "h": 44
@@ -670,7 +704,7 @@
    "sel": "button#btn-hud.mini-btn",
    "text": "隐藏界面",
    "rect": {
-    "x": 432,
+    "x": 467,
     "y": 326,
     "w": 74,
     "h": 44
@@ -687,7 +721,7 @@
    "sel": "button#btn-exit.mini-btn",
    "text": "退出",
    "rect": {
-    "x": 514,
+    "x": 549,
     "y": 326,
     "w": 50,
     "h": 44
@@ -852,10 +886,23 @@
    "disabled": false
   },
   {
+   "sel": "button#btn-route.mini-btn.touch-only",
+   "text": "回路线",
+   "rect": {
+    "x": 244,
+    "y": 326,
+    "w": 62,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
    "sel": "button#btn-quality.mini-btn",
    "text": "画质：电影",
    "rect": {
-    "x": 280,
+    "x": 315,
     "y": 326,
     "w": 86,
     "h": 44
@@ -868,7 +915,7 @@
    "sel": "button#btn-pause.mini-btn",
    "text": "暂停",
    "rect": {
-    "x": 374,
+    "x": 409,
     "y": 326,
     "w": 50,
     "h": 44
@@ -881,7 +928,7 @@
    "sel": "button#btn-hud.mini-btn",
    "text": "隐藏界面",
    "rect": {
-    "x": 432,
+    "x": 467,
     "y": 326,
     "w": 74,
     "h": 44
@@ -894,7 +941,7 @@
    "sel": "button#btn-exit.mini-btn",
    "text": "退出",
    "rect": {
-    "x": 514,
+    "x": 549,
     "y": 326,
     "w": 50,
     "h": 44

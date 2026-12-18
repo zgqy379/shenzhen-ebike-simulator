@@ -249,3 +249,13 @@
 - **坑：base64 guid 在 Tuanjie 2022.3 的 YAML 引用里解析不了**——只靠 `Shader.Find` 引用的 shader 必须列进 `GraphicsSettings.asset` 的 `m_AlwaysIncludedShaders`（`{fileID: 4800000, guid: <hex32>, type: 3}`，`m_LengthOfAlwaysIncludedShadersInInspector` 同步计数），且 `.meta` guid 必须是 32 位 hex（工程仍有 90 个 56 位 base64 `.meta`：Editor/EbikeDetail/Audio/Fonts 等，待审计 W-QA-03）；包内验法是日志 `pools=18`（`pools=0` 即没进包）+ `[WetRoad] overlay ready`
 - 同步路线 `规划/Windows端同步Web端-对齐清单与路线-20261218.md`（P1–P10）；Windows W0–W3 入库 `84d2b25`
 - 包内实跑取证：必须可见窗口（`Start-Process -WindowStyle Hidden` 会 `drawCalls=0`、fps 1000+ 无渲染）；`-m0-event-autoquit` 120 s 内不一定退出，跑够 `[M1-PERF]` 样本后手动 `Stop-Process`
+
+## 2026-12-18 Web 迭代 2 收口（稳定事实）
+
+- Web 迭代闭环自检 `web/checks/iteration-review.cjs` 43 项，必须保持全绿；`play-smoke` 68 项、`city-smoke` GPU 45/45 & lite 42/42。Playwright 用 `channel:'msedge'` headless。
+- 经典结算结果由 `finish` 事件同步 `show()` 一次 + 420ms/1600ms 重复；不要只依赖 setTimeout，窄视口/后台页面下定时器首帧可能不触发。`iteration-review` 的结算等待用 100ms 轮询而非 rAF `waitForFunction`。
+- 店铺选择层打开时应暂停事件计时（`tickEvent` 遇 `shopChoice` 直接 return），关闭后给 `eventTimer`/`activeEvent.timer` 2.5s/3s 宽限，避免对话中被事件扣心态；测试里用 `__play.setInvuln(8)` 隔离车流碰撞。
+- 预缓存清单拆分后 `build-precache.cjs` 只做拆分不再发现新文件；已加缺失项自动裁剪。改名音频时记得同步 `audio/manifest.json`、`audio.js`、`precache-manifest*.json`（本轮改 `evR02Stop` / `ev_r02_stop.ogg`）。
+- 暂停面板行程统一用 `st.rideSec`（不是 `clockSec`，后者会到 940:21 量级）；城市回路线后要即时刷新 turn 提示。
+- 低端探测口径：本机无真机 GPU，SwiftShader/CPU 4x 节流在无头下均会挂起，未产出 `low-gpu-probe.json`，不要伪造低端帧率结论。
+- 评审报告迭代 2：`验收/M0/迭代闭环/评审报告-迭代2.md`；专家复测目录 `验收/M0/专家团试玩-20261218/专家/*/复测报告-迭代2.md` 与 `复测结论-迭代2.json`。

@@ -168,7 +168,7 @@ export const EXTRA_OUTCOMES = {
     { status: -15, wallet: 0, time: 12, text: '你加速冲过去，对方突然横移，两车撞在一起。', kind: 'bad', visual: 'crash' }
   ],
   R03: [
-    { status: -5, wallet: -200, time: 6, text: '“您已闯红灯，罚款 200 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' }
+    { status: -5, wallet: -50, time: 6, text: '“您已闯红灯，罚款 50 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' }
   ],
   R04: [
     { status: -2, wallet: 0, time: 20, text: '你掉头绕行侧巷，多绕了一段路才回到正轨。', kind: 'warn' },
@@ -266,7 +266,7 @@ export const EXTRA_OUTCOMES = {
 
 // 无选择事件：自动生效的结果
 export const EXTRA_AUTO = {
-  R03: { status: -5, wallet: -200, time: 6, text: '“您已闯红灯，罚款 200 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' },
+  R03: { status: -5, wallet: -50, time: 6, text: '“您已闯红灯，罚款 50 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' },
   R07: { status: -2, wallet: 0, time: 6, text: '“头盔戴好，反光镜也调一调。” 检查通过，口头提醒。', kind: 'warn' },
   W03: { status: -3, wallet: 0, time: 6, text: '一阵横风扫过来，你压低身体把稳车把。', kind: 'warn', climate: { condition: 'typhoon' } },
   W04: { status: -2, wallet: 0, time: 4, text: '镜面起了雾，墙面和地面都湿漉漉的。', kind: 'warn', climate: { condition: 'humid' } },

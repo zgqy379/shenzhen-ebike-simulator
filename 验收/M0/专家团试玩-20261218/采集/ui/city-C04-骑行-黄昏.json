@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T04:42:21.831Z",
+ "at": "2026-12-18T06:08:21.890Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "",
+ "bodyClasses": "mode-free",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -108,8 +108,8 @@
    "rect": {
     "x": 22,
     "y": 18,
-    "w": 256,
-    "h": 119
+    "w": 313,
+    "h": 146
    }
   },
   "mini-card": {
@@ -158,7 +158,7 @@
   {
    "a": "hud",
    "b": "route-card",
-   "area": 30464
+   "area": 45698
   },
   {
    "a": "hud",
@@ -180,7 +180,7 @@
   {
    "a": "div.vignette:",
    "b": "div#route-card:",
-   "area": 30464
+   "area": 45698
   },
   {
    "a": "div.vignette:",
@@ -243,7 +243,7 @@
    "area": 1692
   }
  ],
- "textCount": 34,
+ "textCount": 35,
  "textEls": [
   {
    "sel": "div#route-kicker",
@@ -251,7 +251,7 @@
    "rect": {
     "x": 40,
     "y": 28,
-    "w": 238,
+    "w": 295,
     "h": 13
    },
    "fs": 10.5,
@@ -268,7 +268,7 @@
    "rect": {
     "x": 40,
     "y": 44,
-    "w": 238,
+    "w": 295,
     "h": 35
    },
    "fs": 32,
@@ -285,7 +285,7 @@
    "rect": {
     "x": 40,
     "y": 83,
-    "w": 83,
+    "w": 141,
     "h": 16
    },
    "fs": 11.5,
@@ -298,11 +298,11 @@
   },
   {
    "sel": "b#route-next",
-   "text": "无名支路",
+   "text": "深南大道辅路支路口",
    "rect": {
     "x": 77,
     "y": 84,
-    "w": 46,
+    "w": 104,
     "h": 14
    },
    "fs": 11.5,
@@ -317,7 +317,7 @@
    "sel": "span",
    "text": "剩余",
    "rect": {
-    "x": 135,
+    "x": 193,
     "y": 83,
     "w": 59,
     "h": 16
@@ -334,7 +334,7 @@
    "sel": "b#route-left",
    "text": "6.0 km",
    "rect": {
-    "x": 161,
+    "x": 218,
     "y": 84,
     "w": 33,
     "h": 14
@@ -351,7 +351,7 @@
    "sel": "span",
    "text": "目标",
    "rect": {
-    "x": 206,
+    "x": 263,
     "y": 83,
     "w": 72,
     "h": 16
@@ -368,7 +368,7 @@
    "sel": "b#route-goal",
    "text": "回白石洲",
    "rect": {
-    "x": 232,
+    "x": 289,
     "y": 84,
     "w": 46,
     "h": 14
@@ -382,11 +382,45 @@
    "whiteSpace": "normal"
   },
   {
+   "sel": "span#turn-arrow",
+   "text": "↑",
+   "rect": {
+    "x": 40,
+    "y": 104,
+    "w": 22,
+    "h": 22
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#turn-text",
+   "text": "直行 · 距终点 6.0 km",
+   "rect": {
+    "x": 68,
+    "y": 107,
+    "w": 112,
+    "h": 15
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
    "sel": "span#prog-km",
    "text": "1.8 / 7.8 km",
    "rect": {
     "x": 40,
-    "y": 115,
+    "y": 142,
     "w": 55,
     "h": 12
    },
@@ -402,8 +436,8 @@
    "sel": "span#prog-pct",
    "text": "23%",
    "rect": {
-    "x": 257,
-    "y": 115,
+    "x": 314,
+    "y": 142,
     "w": 21,
     "h": 12
    },
@@ -569,27 +603,10 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "span#ride-timer",
-   "text": "用时 00:08",
-   "rect": {
-    "x": 42,
-    "y": 776,
-    "w": 57,
-    "h": 14
-   },
-   "fs": 11,
-   "fw": "400",
-   "color": "rgb(242, 236, 224)",
-   "contrast": 16.72,
-   "letterSpacing": "0.66px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
    "sel": "span#ride-goal",
    "text": "自由兜风 · 不限时",
    "rect": {
-    "x": 111,
+    "x": 42,
     "y": 776,
     "w": 91,
     "h": 14

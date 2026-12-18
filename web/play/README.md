@@ -113,3 +113,10 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - **经典无障碍与触控**：Tab 在菜单走原生焦点（`hud.showStart()` 聚焦 `#btn-start`，按钮上 Space/Enter 原生激活），游玩中 Tab 仍进拍照；coarse 热区：主控 ≥56 px（摇杆/踏板/鸣笛）、行内文字 chips 与菜单按钮 ≥44×44（`.chip` min-width/min-height 44 + inline-flex 居中，`.btn-primary` ≥48）；`:focus-visible`、`prefers-reduced-motion`、aria/role/aria-live、允许缩放；`--faint` 提到 .62（对比度 6.72）；844×390 经典结算压缩到一屏；触屏事件卡居中不再压摇杆/踏板（`left:50%; width:min(432px,51vw)`）。
 - **规则预警与新手引导**：`#rule-warn` 实时提示「超速 · Sx 限速 N（当前 M）/ 逆行 · 请立即掉头 / 驶入机动车道 · 靠右回到非机动车道」（toast 同 key 5s 冷却）；首次游玩 3 条轻量提示；开始界面 `.rules-tip` 规则摘要。
 - **自检 / 复玩入口**：`node web/checks/iteration-review.cjs`（25 项，写 `验收/M0/迭代闭环/review-latest.json` + `iterations.jsonl` + `shots/`）；`node web/checks/expert-playtest-capture.cjs` 重采 32 张；`node web/checks/build-precache.cjs` 重分割预缓存；回归 `play-smoke.cjs`（GPU/lite 各 67）、`city-smoke.cjs`（GPU 45 / lite 42）。
+
+## 迭代 2（2026-12-18）
+
+- 经典：店铺选择层（E → 来一份/只是看看，确认后扣款）、事件分段密度与结算「事件进度 X/58 · 结局解锁 Y/7」、第一人称隐藏后视镜/风挡/仪表、暂停行程 rideSec、错误重试按钮 44px、竖屏提示、chips aria-pressed、canvas tabindex、reduced-motion JS 门控、键位条 12s 淡出。
+- 城市：无名支路前后路名兜底、转向提示、触屏「回路线」、遮罩 inert/aria-hidden、toast 移出 HUD、自由兜风隐藏走表、结算副文去数字重复。
+- 音频/PWA：evR02Stop（ev_r02_stop.ogg）、build-precache 自动裁剪缺失项、manifest 名「深圳电鸡模拟器 · 下班回家」。
+- 回归：play-smoke GPU 68/68、lite 68/68；city-smoke GPU 45/45、lite 42/42；iteration-review 43/43；综合报告 `验收/M0/迭代闭环/评审报告-迭代2.md`。
