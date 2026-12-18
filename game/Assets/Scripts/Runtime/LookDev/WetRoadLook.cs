@@ -20,6 +20,15 @@ public sealed class WetRoadLook : MonoBehaviour
     private Material _mat;
     private float _wetness = 0.62f;
 
+    /// <summary>运行期调湿度（0–1，气候驱动器按天气传入）。</summary>
+    public float Wetness { get { return _wetness; } }
+
+    public void SetWetness(float wetness)
+    {
+        _wetness = Mathf.Clamp01(wetness);
+        if (_mat != null) _mat.SetFloat("_Wetness", _wetness);
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {

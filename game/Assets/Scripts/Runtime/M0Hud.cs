@@ -84,12 +84,20 @@ public class M0Hud : MonoBehaviour
         float x = 18f * s;
         float y = 16f * s;
         float w = 250f * s;
-        float h = 170f * s;
+        ClimateDirector climate = ClimateDirector.Instance;
+        bool climateOn = climate != null && climate.Applied;
+        float h = (climateOn ? 196f : 170f) * s;
 
         GUI.DrawTexture(new Rect(x - 8f * s, y - 8f * s, w, h), _panel);
 
         GUI.Label(new Rect(x, y, w, 22f * s), "深圳电鸡模拟器 · M0 技术 Demo", _title);
         y += 26f * s;
+
+        if (climateOn)
+        {
+            GUI.Label(new Rect(x, y, w, 20f * s), "气候  " + climate.Label, _line);
+            y += 20f * s;
+        }
 
         float speed = rider.SpeedKmh;
         GUI.Label(new Rect(x, y, w, 20f * s), string.Format("速度  {0,5:F1} / {1:F0} km/h", speed, rider.maxSpeedKmh), _line);
