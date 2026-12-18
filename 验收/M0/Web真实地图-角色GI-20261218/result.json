@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-18T06:34:06.873Z",
-  "url": "http://127.0.0.1:55639/web/play/city.html?nosw=1",
+  "ranAt": "2026-12-18T10:32:43.995Z",
+  "url": "http://127.0.0.1:64143/web/play/city.html?nosw=1",
   "lite": false,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 5987,
+        "loadMs": 5246,
         "version": "0.2.0"
       }
     },
@@ -222,17 +222,17 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3858,
-        "routeColored": 720
+        "lit": 3853,
+        "routeColored": 717
       }
     },
     {
       "name": "ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）",
       "ok": true,
       "detail": {
-        "speedKmh": 32.4,
-        "s": 54.19284331079609,
-        "ds": 14.2,
+        "speedKmh": 32.5,
+        "s": 54.26673211551529,
+        "ds": 14.3,
         "lateral": 6.9,
         "road": "泰然三路 → 泰然五路 支路口"
       }
@@ -242,17 +242,19 @@
       "ok": true,
       "detail": {
         "headingBefore": 1.777,
-        "headingAfter": 1.905,
-        "delta": 0.128
+        "headingAfter": 1.917,
+        "delta": 0.14
       }
     },
     {
-      "name": "ride: 偏离路线（lat 40m）按 R 拉回 → 回到路线内（|lat| ≤ 7.4、offRoute=false）",
+      "name": "ride: 偏离路线（lat 40m）按 R 进入骑回过程（非瞬移），约 2.6s 骑回路线（|lat| ≤ 7.4、offRoute=false）",
       "ok": true,
       "detail": {
         "offLateral": 40,
         "offFlag": true,
-        "backLateral": 7.4,
+        "midReturning": true,
+        "midLateral": 37.27,
+        "backLateral": 6.9,
         "backOff": false
       }
     },
@@ -318,7 +320,7 @@
       "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
       "ok": true,
       "detail": {
-        "fps": 55.3,
+        "fps": 57.7,
         "calls": 535,
         "tris": 973598,
         "quality": "movie",
@@ -355,41 +357,41 @@
       "detail": {
         "traffic": [
           [
-            307.254,
-            414.038,
-            356.27
+            299.212,
+            432.863,
+            341.879
           ],
           [
-            307.254,
-            414.038,
-            356.27
+            299.212,
+            432.863,
+            341.879
           ]
         ],
         "rain": [
           [
-            2895.577,
-            11.063,
-            234.575
+            3015.423,
+            5.084,
+            300.729
           ],
           [
-            2895.577,
-            11.063,
-            234.575
+            3015.423,
+            5.084,
+            300.729
           ]
         ],
         "peds": [
           [
-            2868.719,
-            2888.573
+            2868.682,
+            2888.537
           ],
           [
-            2868.719,
-            2888.573
+            2868.682,
+            2888.537
           ]
         ],
         "elapsed": [
-          16.73,
-          16.73
+          19.49,
+          19.49
         ]
       }
     },
@@ -436,7 +438,7 @@
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 0.99,
+        "elapsedBefore": 0.98,
         "mode": "free"
       }
     },
@@ -448,7 +450,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 1.02,
+          "elapsed": 1,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -457,7 +459,9 @@
             "challengeRuns": 0,
             "bestSec": null,
             "bestRating": null
-          }
+          },
+          "stamps": [],
+          "stops": []
         }
       }
     },
@@ -467,7 +471,7 @@
       "detail": {
         "phase": "playing",
         "s": 40.00000000000016,
-        "elapsed": 0.74
+        "elapsed": 0.75
       }
     },
     {
@@ -541,12 +545,12 @@
       }
     },
     {
-      "name": "mode: 自由兜风 HUD 显示「自由兜风」定位与不限时目标",
+      "name": "mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）",
       "ok": true,
       "detail": {
         "mode": "free",
         "kicker": "自由兜风 · 车公庙 → 白石洲",
-        "goal": "自由兜风 · 不限时"
+        "goal": "打卡 0/7"
       }
     },
     {
@@ -600,7 +604,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 5987,
+    "loadMs": 5246,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -723,21 +727,23 @@
       "emoji": false
     },
     "drive": {
-      "speedKmh": 32.4,
-      "s": 54.19284331079609,
-      "ds": 14.2,
+      "speedKmh": 32.5,
+      "s": 54.26673211551529,
+      "ds": 14.3,
       "lateral": 6.9,
       "road": "泰然三路 → 泰然五路 支路口"
     },
     "turn": {
       "headingBefore": 1.777,
-      "headingAfter": 1.905,
-      "delta": 0.128
+      "headingAfter": 1.917,
+      "delta": 0.14
     },
     "resetRoute": {
       "offLateral": 40,
       "offFlag": true,
-      "backLateral": 7.4,
+      "midReturning": true,
+      "midLateral": 37.27,
+      "backLateral": 6.9,
       "backOff": false
     },
     "look_day": {
@@ -773,7 +779,7 @@
       "lights": 4
     },
     "perf": {
-      "fps": 55.3,
+      "fps": 57.7,
       "calls": 535,
       "tris": 973598,
       "quality": "movie",
@@ -782,40 +788,40 @@
     "pause": {
       "pa": {
         "trafficS": [
-          307.254,
-          414.038,
-          356.27
+          299.212,
+          432.863,
+          341.879
         ],
         "rain": [
-          2895.577,
-          11.063,
-          234.575
+          3015.423,
+          5.084,
+          300.729
         ],
         "pedsX": [
-          2868.719,
-          2888.573
+          2868.682,
+          2888.537
         ],
-        "elapsed": 16.73
+        "elapsed": 19.49
       },
       "pb": {
         "trafficS": [
-          307.254,
-          414.038,
-          356.27
+          299.212,
+          432.863,
+          341.879
         ],
         "rain": [
-          2895.577,
-          11.063,
-          234.575
+          3015.423,
+          5.084,
+          300.729
         ],
         "pedsX": [
-          2868.719,
-          2888.573
+          2868.682,
+          2888.537
         ],
-        "elapsed": 16.73
+        "elapsed": 19.49
       },
-      "elapsedA": 16.73,
-      "elapsedB": 16.73
+      "elapsedA": 19.49,
+      "elapsedB": 19.49
     },
     "result": {
       "dist": "7.8 km",
@@ -823,7 +829,7 @@
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 0.99,
+      "elapsedBefore": 0.98,
       "mode": "free"
     },
     "challenge": {

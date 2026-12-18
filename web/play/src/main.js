@@ -78,6 +78,13 @@ function fail(msg) {
   window.__play = { ready: false, error: String(msg) };
 }
 
+  // 迭代 3（M-R2-03）：经典遮罩与城市对称，隐藏时 inert + aria-hidden，显示时恢复
+  try {
+    const __ovs = ['start-screen', 'pause-screen', 'result-screen', 'shop-screen'].map(id => document.getElementById(id)).filter(Boolean);
+    const syncOverlays = () => { for (const el of __ovs) { const hidden = el.classList.contains('hidden'); el.inert = hidden; el.setAttribute('aria-hidden', hidden ? 'true' : 'false'); if (el.id === 'start-screen' && !hidden && document.activeElement === document.body) setTimeout(() => { try { const b = document.getElementById('btn-start'); if (b && document.activeElement === document.body) b.focus({ preventScroll: true }); } catch (e) {} }, 0); } };
+    const mo = new MutationObserver(syncOverlays); __ovs.forEach(el => mo.observe(el, { attributes: true, attributeFilter: ['class'] })); syncOverlays();
+  } catch (e) {}
+
 // ---------- 本地存档：最佳记录 + 跨局见闻录 + 存档码 ----------
 function defaultBest() { return { runs: 0, chronicle: [], bestEnding: null, bestTime: null, bestTimeSec: null, endings: [] }; }
 function loadBest() {
@@ -963,6 +970,15 @@ async function main() {
       let shopPos = null;
       if (st.shopPrompt) { try { const sx = st.shopPrompt.side === 'L' ? -6.2 : 6.2; _v.set(sx, 1.7, st.shopPrompt.z).project(camera); if (_v.z < 1 && isFinite(_v.x) && isFinite(_v.y)) shopPos = { x: Math.max(90, Math.min(window.innerWidth - 90, (_v.x * 0.5 + 0.5) * window.innerWidth)), y: Math.max(80, Math.min(window.innerHeight - 90, (-_v.y * 0.5 + 0.5) * window.innerHeight)) }; } catch (e) {} }
       hud.setShopPrompt(state.phase === 'playing' && !state.photoMode && !sim.shopChoice ? st.shopPrompt : null, shopPos);
+      try {
+        const marks = [];
+        for (const id of (st.shopsVisited || [])) {
+          const sp = SHOP_SPOTS.find(s => s.id === id); if (!sp) continue;
+          _v.set(sp.side === 'L' ? -6.2 : 6.2, 2.3, sp.z).project(camera);
+          if (_v.z < 1 && Math.abs(_v.x) < 1.15 && Math.abs(_v.y) < 1.15) marks.push({ id, name: sp.name, x: Math.round((_v.x * 0.5 + 0.5) * window.innerWidth), y: Math.round((-_v.y * 0.5 + 0.5) * window.innerHeight) });
+        }
+        hud.setShopMarks(marks);
+      } catch (e) {}
       if (sim.activeEvent) hud.renderActiveEvent(sim.activeEvent);
       else if (sim.banner) hud.renderBannerEvent(sim.banner);
       else hud.hideEvent();

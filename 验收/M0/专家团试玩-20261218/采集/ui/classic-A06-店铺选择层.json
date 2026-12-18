@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T06:07:10.002Z",
+ "at": "2026-12-18T10:04:52.291Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "",
+ "bodyClasses": "keys-faded",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -36,7 +36,7 @@
     "w": 0,
     "h": 0
    },
-   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n    下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。不赶时间，就慢慢骑。\n    \n      S1园区出口\n      S2商务辅道\n      S3三分离\n      S4步行街 · 推车\n      S5白石洲深巷\n    \n    800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n    规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      W / ↑ 油门S / ↓ / 空格 刹车\n      A D / ← → 转向F 鸣笛\n      Q 回头看V 切换视角\n      C 电影镜头E 店铺互动\n      Tab 拍照模式（游玩中）1 2 3 事件选择\n      Esc 暂停M 静音\n    \n    \n      触屏 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛\n      手柄 左摇杆转向 · RT 油门 · LT 刹车\n    \n    \n      \n      导入\n    \n    开始骑行\n    真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M\n    下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。不赶时间，就慢慢骑。\n    \n      S1写字楼园区出口\n      S2商务区辅道\n      S3主干道三分离\n      S4步行街 · 推车\n      S5城中村深巷\n    \n    800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n    规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      W / ↑ 油门S / ↓ / 空格 刹车\n      A D / ← → 转向F 鸣笛\n      Q 回头看V 切换视角\n      C 电影镜头E 店铺互动\n      Tab 拍照模式（游玩中）1 2 3 事件选择\n      Esc 暂停M 静音\n    \n    \n      触屏 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛\n      手柄 左摇杆转向 · RT 油门 · LT 刹车\n    \n    \n      \n      导入\n    \n    开始骑行\n    真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
   },
   "pause-screen": {
    "shown": false,
@@ -127,11 +127,11 @@
   "toast": {
    "shown": true,
    "display": "block",
-   "opacity": "1",
+   "opacity": "0.158493",
    "pointerEvents": "none",
    "rect": {
     "x": 511,
-    "y": 76,
+    "y": 71,
     "w": 418,
     "h": 31
    }
@@ -141,11 +141,11 @@
  "subOverlaps": [
   {
    "a": "div.hud-top:",
-   "b": "div#toast.show.info:路边店铺：减速到 8 km/h ",
-   "area": 11704
+   "b": "div#toast:路边店铺：减速到 8 km/h ",
+   "area": 12958
   }
  ],
- "textCount": 35,
+ "textCount": 36,
  "textEls": [
   {
    "sel": "div.chapter",
@@ -251,7 +251,7 @@
   },
   {
    "sel": "div#clock.time",
-   "text": "15:38",
+   "text": "15:36",
    "rect": {
     "x": 1172,
     "y": 15,
@@ -336,7 +336,7 @@
   },
   {
    "sel": "span#speed",
-   "text": "5",
+   "text": "6",
    "rect": {
     "x": 29,
     "y": 638,
@@ -489,7 +489,7 @@
   },
   {
    "sel": "span#event-timer.timer",
-   "text": "4.8s",
+   "text": "5.1s",
    "rect": {
     "x": 981,
     "y": 617,
@@ -539,11 +539,11 @@
    "whiteSpace": "normal"
   },
   {
-   "sel": "div#toast.show.info",
+   "sel": "div#toast",
    "text": "路边店铺：减速到 8 km/h 以下，按 E 打开菜单，可以买也可以只看不买",
    "rect": {
     "x": 511,
-    "y": 76,
+    "y": 71,
     "w": 418,
     "h": 31
    },
@@ -556,28 +556,11 @@
    "whiteSpace": "nowrap"
   },
   {
-   "sel": "div.hint-bar",
-   "text": "W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · Tab 拍照 · M 静音 · Esc 暂停",
-   "rect": {
-    "x": 886,
-    "y": 775,
-    "w": 536,
-    "h": 19
-   },
-   "fs": 10.5,
-   "fw": "400",
-   "color": "rgba(242, 236, 224, 0.72)",
-   "contrast": 8.87,
-   "letterSpacing": "0.21px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
    "sel": "div.kicker",
    "text": "路边店铺",
    "rect": {
     "x": 109,
-    "y": 285,
+    "y": 270,
     "w": 414,
     "h": 13
    },
@@ -594,7 +577,7 @@
    "text": "老街糖水铺",
    "rect": {
     "x": 109,
-    "y": 302,
+    "y": 287,
     "w": 414,
     "h": 32
    },
@@ -608,12 +591,12 @@
   },
   {
    "sel": "div#shop-desc.sub",
-   "text": "芝麻糊 · ¥5 · 心态 +6 · 耽误 4 分钟。停好车，再决定要不要来一份。",
+   "text": "2 种可选 · 主食 / 小吃 / 饮料各有不同价格、心态与耗时。停好车，再决定要不要来一份。",
    "rect": {
     "x": 109,
-    "y": 335,
+    "y": 320,
     "w": 414,
-    "h": 20
+    "h": 40
    },
    "fs": 12.5,
    "fw": "400",
@@ -625,10 +608,10 @@
   },
   {
    "sel": "strong",
-   "text": "来一份芝麻糊",
+   "text": "小吃 · 芝麻糊",
    "rect": {
     "x": 122,
-    "y": 375,
+    "y": 380,
     "w": 78,
     "h": 16
    },
@@ -645,7 +628,7 @@
    "text": "心态 +6 · 花 ¥5 · 耽误 4 分钟",
    "rect": {
     "x": 122,
-    "y": 393,
+    "y": 398,
     "w": 142,
     "h": 14
    },
@@ -662,7 +645,58 @@
    "text": "¥5",
    "rect": {
     "x": 495,
-    "y": 383,
+    "y": 388,
+    "w": 16,
+    "h": 16
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 9.66,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "strong",
+   "text": "饮料 · 杨枝甘露",
+   "rect": {
+    "x": 122,
+    "y": 440,
+    "w": 91,
+    "h": 16
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 14.94,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "small",
+   "text": "心态 +8 · 花 ¥8 · 耽误 5 分钟",
+   "rect": {
+    "x": 122,
+    "y": 458,
+    "w": 142,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 8.18,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "¥8",
+   "rect": {
+    "x": 495,
+    "y": 448,
     "w": 16,
     "h": 16
    },
@@ -679,7 +713,7 @@
    "text": "只是看看",
    "rect": {
     "x": 122,
-    "y": 435,
+    "y": 500,
     "w": 52,
     "h": 16
    },
@@ -696,7 +730,7 @@
    "text": "不花钱，也不耽误时间",
    "rect": {
     "x": 122,
-    "y": 453,
+    "y": 518,
     "w": 110,
     "h": 14
    },
@@ -713,7 +747,7 @@
    "text": "不买",
    "rect": {
     "x": 482,
-    "y": 443,
+    "y": 508,
     "w": 28,
     "h": 16
    },
@@ -724,23 +758,6 @@
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "nowrap"
-  },
-  {
-   "sel": "button#btn-shop-cancel.btn-ghost",
-   "text": "只是看看，不买",
-   "rect": {
-    "x": 109,
-    "y": 487,
-    "w": 129,
-    "h": 40
-   },
-   "fs": 13,
-   "fw": "400",
-   "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
-   "letterSpacing": "normal",
-   "overflowX": false,
-   "whiteSpace": "normal"
   }
  ],
  "interactive": [
@@ -801,10 +818,23 @@
   },
   {
    "sel": "button.shop-choice",
-   "text": "来一份芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
+   "text": "小吃 · 芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
    "rect": {
     "x": 109,
-    "y": 365,
+    "y": 370,
+    "w": 414,
+    "h": 52
+   },
+   "fs": 13,
+   "contrast": 14.94,
+   "disabled": false
+  },
+  {
+   "sel": "button.shop-choice",
+   "text": "饮料 · 杨枝甘露心态 +8 · 花 ¥8 · 耽误 5 分钟¥8",
+   "rect": {
+    "x": 109,
+    "y": 430,
     "w": 414,
     "h": 52
    },
@@ -817,25 +847,12 @@
    "text": "只是看看不花钱，也不耽误时间不买",
    "rect": {
     "x": 109,
-    "y": 425,
+    "y": 490,
     "w": 414,
     "h": 52
    },
    "fs": 13,
    "contrast": 14.94,
-   "disabled": false
-  },
-  {
-   "sel": "button#btn-shop-cancel.btn-ghost",
-   "text": "只是看看，不买",
-   "rect": {
-    "x": 109,
-    "y": 487,
-    "w": 129,
-    "h": 40
-   },
-   "fs": 13,
-   "contrast": 16.14,
    "disabled": false
   }
  ],

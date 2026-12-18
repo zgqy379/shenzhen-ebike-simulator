@@ -1,0 +1,150 @@
+{
+  "verdict": "pass-with-observations",
+  "verdictText": "迭代2 遗留 2 条回填：QA-R2-01（骑回后主路文案刷新）已修复；QA-R2-02（经典 toast 仍嵌套 #hud）维持 P3 开放观察。迭代3 新增面（7 打卡点/3 补给站、1.4–2.6s 渐进骑回、经典分层商品与已购标记、事件卡避让、第一人称隐藏件、城市结算收据面板、城市竖屏提示、经典四遮罩 inert/MutationObserver、摇杆 slider 语义与键盘 ←/→、错误重试、竖屏不溢出、暂停冻结回归）探针实测无阻断问题。",
+  "p0Remaining": 0,
+  "p1Remaining": 0,
+  "p2Remaining": 0,
+  "p3Remaining": 1,
+  "resolved": [
+    {
+      "id": "QA-R2-01",
+      "level": "P3",
+      "title": "城市回路线后偏航提示文案/箭头未刷新",
+      "status": "已修复",
+      "evidence": "offRouteForTest(800,40) 后偏航提示 ↺「已偏航 · 按 R 骑回主路」；resetToRoute() 后 0–0.8s returning=true、箭头 ↩「正在骑回主路 · 约 1 秒」；1.6s 起 returning=false、箭头 ↑「直行 · 距终点 6.7 km」，文案随骑回完成刷新，不再残留偏航文案。qa-retest3-result.json → city.returning.samples；源码 city_main.js:259-266（returning 构造）、433-440（缓动与回正后重算 state.turn）。"
+    },
+    {
+      "id": "COV-stamps-stops",
+      "level": "覆盖项",
+      "title": "城市 7 个打卡点自动盖章 + 3 个路边补给站（按 E 歇脚）",
+      "status": "已验证",
+      "evidence": "teleport 至 st1(s=620)：col.stamps=[st1]，兜风目标「打卡 1/7」；cp1(s=1450) 先出提示「按 E 歇脚 · 车公庙 24H 便利店（矿泉水）」且可见；interactStop() 后 col.stops=[cp1]、提示隐藏。结算 result-extra「沿途打卡 1 / 7 · 路边补给 1 / 3 · 兜风闭环：打卡 + 歇脚 + 到家」，result.stamps/stops 一致。qa-retest3-result.json → city.stamp1 / stopPrompt / stopUsed / result；源码 city_main.js:58-68（CITY_STAMPS 7 / CITY_STOPS 3）、271-292（盖章/歇脚/提示）、385-386（result-extra）。"
+    },
+    {
+      "id": "COV-returning-ease",
+      "level": "覆盖项",
+      "title": "偏航后 1.4–2.6s 渐进骑回（状态 returning、引导箭头、不再瞬移）",
+      "status": "已验证",
+      "evidence": "骑回时长 _sec=clamp(_dist/10,1.4,2.6)；返回途中 returning=true、横向 8.23→7.36→6.9，箭头 ↩「正在骑回主路 · 约 1 秒」；到达后主路直行，无瞬移。qa-retest3-result.json → city.returning.samples；源码 city_main.js:260-262、433-438（ease k²(3-2k) 渐进插值）。"
+    },
+    {
+      "id": "COV-shop-goods",
+      "level": "覆盖项",
+      "title": "经典店铺分层商品（小吃/饮料/主食）+ 看看，购买后门头已购标记",
+      "status": "已验证",
+      "evidence": "老街糖水铺 3 选项：「小吃 · 芝麻糊 心态+6 ¥5 4 分钟」「饮料 · 杨枝甘露 心态+8 ¥8 5 分钟」「只是看看」；买第一项后钱包 50→45、心态 70→76、purchased=1，#shop-marks 出现「已购 · 老街糖水铺」；底栏冗余取消钮已去掉。qa-retest3-result.json → classic.shopOpen / shopBuy；源码 sim.js:42-50（SHOP_GOODS 档位）、361-389（选项构造/购买）；hud.js:27,132-136（setShopMarks）；main.js:974-980（标记坐标投影）。"
+    },
+    {
+      "id": "COV-event-avoid",
+      "level": "覆盖项",
+      "title": "触屏事件卡避让油门/刹车踏板（油门右上角）",
+      "status": "已验证",
+      "evidence": "触屏 844×390 上下文触发事件 R01：事件卡右缘 637.2、刹车左缘 644、油门左缘 730，overlapThrottle=false、overlapBrake=false，无重叠。qa-retest3-result.json → classicTouch.eventLayout；截图 evidence/rt3-classic-touch-event.png；源码 index.html:261,257-258（事件卡/踏板定位）。"
+    },
+    {
+      "id": "COV-first-person",
+      "level": "覆盖项",
+      "title": "第一人称隐藏后视镜/仪表/屏幕/风挡，追尾恢复",
+      "status": "已验证",
+      "evidence": "setCamera('first') 等待帧同步后：mirrors/dash/screen/shield 全部 false；setCamera('chase') 后全部 true。qa-retest3-result.json → classic.firstPerson / chasePerson；源码 main.js:921-928（syncHero 按 firstPerson 切换可见性）。"
+    },
+    {
+      "id": "COV-city-result-panel",
+      "level": "覆盖项",
+      "title": "城市结算改为与经典一致的左对齐收据式面板 + result-extra",
+      "status": "已验证",
+      "evidence": "城市结算面板左对齐收据式，#result-extra「沿途打卡 0 / 7 · 路边补给 0 / 3 · 兜风闭环：打卡 + 歇脚 + 到家」；主按钮「再骑一次」「换个时段 / 玩法」「回五段章节」在屏。qa-retest3-result.json → city.result / cityTouch.portrait；截图 evidence/rt3-city-portrait.png；源码 city.html:351（#result-extra）、city_main.js:385-386。"
+    },
+    {
+      "id": "COV-city-portrait",
+      "level": "覆盖项",
+      "title": "城市竖屏 #rotate-hint 元素 + 深色背板/遮罩压暗，不横向溢出",
+      "status": "已验证",
+      "evidence": "390×844：overflowX=0，横屏提示 display=block，背板 rgb(18,16,13)，结算主按钮 177.3×46、bottom 583.2、可见。qa-retest3-result.json → cityTouch.portrait；源码 city.html:257（#rotate-hint）、CSS:201-207。"
+    },
+    {
+      "id": "COV-overlay-inert",
+      "level": "覆盖项",
+      "title": "经典四层遮罩同步 inert/aria-hidden（MutationObserver 观察 class）",
+      "status": "已验证",
+      "evidence": "开始/暂停/结算叠层隐藏时 inert=true、aria-hidden=true；shop-screen 纳入同步列表。经典无 confirm-screen（读为 null，非缺陷）。qa-retest3-result.json → classic.overlays / city.a11y.overlays；源码 main.js:81-86（syncOverlays + MutationObserver）。"
+    },
+    {
+      "id": "COV-joystick-a11y",
+      "level": "覆盖项",
+      "title": "摇杆 role=slider/tabindex/aria-valuemin/max/now/valuetext + 键盘 ←/→ 控制",
+      "status": "已验证",
+      "evidence": "触屏上下文：role=slider、tabindex=0、label=转向摇杆、min=-1、max=1、now=0、text=居中；保持 ArrowRight 时 now=-1 右转，ArrowLeft 时 now=1 左转，blur 后复位 0/居中。qa-retest3-result.json → classicTouch.joy / joyRight / joyLeft / joyBlur；源码 input.js:79-115（joyKey 键盘映射与 aria 更新）；index.html:474（摇杆语义属性）。"
+    },
+    {
+      "id": "COV-error-retry",
+      "level": "覆盖项",
+      "title": "加载/WebGL 失败态「重新加载」重试按钮",
+      "status": "已验证",
+      "evidence": "失败态按钮 display=flex、44×94、文案「重新加载」；点击触发 location.reload()。qa-retest3-result.json → classic.errorRetry；源码 hud.js:65,73、index.html:383-384,644。"
+    },
+    {
+      "id": "COV-portrait-no-overflow",
+      "level": "覆盖项",
+      "title": "经典/城市竖屏 390×844 不横向溢出、结算主按钮可及",
+      "status": "已验证",
+      "evidence": "经典：overflowX=0，提示 block，再骑一局 239.2×48、bottom 664.6、可见；城市：overflowX=0，提示 block，主按钮 177.3×46、bottom 583.2、可见。qa-retest3-result.json → classicPortrait.overflow / cityTouch.portrait；截图 evidence/rt3-classic-portrait.png、rt3-city-portrait.png。"
+    },
+    {
+      "id": "COV-freeze-regression",
+      "level": "覆盖项",
+      "title": "暂停冻结回归（事件密度/打卡补给不影响暂停世界）",
+      "status": "已验证",
+      "evidence": "城市暂停 1.2s 内车流/行人/雨线/elapsed 位移 maxDelta 全 0，elapsed 0.18→0.18。qa-retest3-result.json → city.freeze；源码 city_main.js:431（phase/paused 守卫）。"
+    },
+    {
+      "id": "COV-label-regression",
+      "level": "覆盖项",
+      "title": "城市按钮无「H」键名回归（隐藏界面 / 显示界面）",
+      "status": "已验证",
+      "evidence": "#btn-hud 文本「隐藏界面」、#btn-restore-hud 文本「显示界面」，无 H 键名。qa-retest3-result.json → city.labels；源码 city.html:234,241。"
+    }
+  ],
+  "open": [
+    {
+      "id": "QA-R2-02",
+      "level": "P3",
+      "title": "经典 toast 结构仍嵌套在 #hud 内（城市已移出）",
+      "evidence": "index.html:426 #hud 开、469 #toast、479 #hud 闭；经典 toast 非 fixed 定位。经典无隐藏界面手势，toast 仅在开始/暂停/结算/拍照屏随 HUD 隐藏，这些屏自带面板反馈，实际可见性风险低。",
+      "suggestion": "后续把经典 toast 一并移出 #hud、统一 fixed 定位，与城市对齐；记为结构债，不阻断本轮验收。"
+    }
+  ],
+  "newFindings": [],
+  "metricsBefore": { "P0": 0, "P1": 0, "P2": 0, "P3": 0, "observations": 2, "note": "迭代2 收尾：QA-R2-01、QA-R2-02 两条 P3 观察项开放" },
+  "metricsAfter": { "P0": 0, "P1": 0, "P2": 0, "P3": 1, "openObservations": 1, "resolvedObservations": 1, "newFindings": 0 },
+  "p0Cleared": true,
+  "regressionChecks": {
+    "consoleErrors": 0,
+    "reviewSelfCheck": "review-latest.json 49/49 通过，0 错误",
+    "smoke": "play-smoke 69/69 GPU+lite；city-smoke 45/45 GPU、42/42 lite；iteration-review 49/49；expert-playtest-capture 33 张 0 错（用户提供，未在本轮重跑）",
+    "lowGpuProbe": "low-gpu-probe.json：独显 desktop 46.4fps（p95 25.2ms）；SwiftShader 软件渲染 + 4x CPU 节流近似 4.8fps（p95 216.7ms）；真实低端真机帧率未验证"
+  },
+  "unverified": [
+    "帧率/低端 GPU 表现：low-gpu-probe 为 SwiftShader + 4x CPU 节流近似值，不等同真实低端手机；真机帧率仍属未验证项，不做 FPS 结论。",
+    "城市里程口径：结算仍显示路线全长 7.8 km，未按实际行驶里程统计。",
+    "事件库全结局（7 种）、四季×五时段×七天气组合、46 事件逐条数值链、S5 布纹薄片/巷尾封缝视觉未人工逐条走查。",
+    "长时挂机、横竖屏动态切换、浏览器后退、localStorage 写坏/跨版本存档码对抗测试未覆盖。",
+    "触屏振动/音效未测；城市挑战模式计时评级由自检 D-04/D-05 覆盖，本轮探针仅跑自由兜风。",
+    "QA-R2-02 为建议级结构债，未阻断本轮迭代闭环。"
+  ],
+  "evidenceFiles": [
+    "qa-retest3.cjs",
+    "qa-retest3-result.json",
+    "evidence/rt3-city-portrait.png",
+    "evidence/rt3-classic-result.png",
+    "evidence/rt3-classic-portrait.png",
+    "evidence/rt3-classic-touch-event.png"
+  ],
+  "crossReference": [
+    "验收/M0/迭代闭环/review-latest.json（49/49，0 错误）",
+    "验收/M0/迭代闭环/low-gpu-probe.json（SwiftShader+4x CPU 近似，真机未测）",
+    "验收/M0/专家团试玩-20261218/采集/ 33 张截图（classic 21 + city 13，含 ui 目录 json）",
+    "web/play/{index,city}.html 与 src/{main,hud,input,sim,events46,city_main,city_map}.js"
+  ],
+  "probeErrors": []
+}

@@ -1,0 +1,159 @@
+{
+  "verdict": "迭代3 复测通过：城市轻量内容层（7打卡+3补给）、渐进骑回、店铺分层商品、已购标记、结算版式统一、遮罩 inert 与摇杆 slider 语义补齐；PS-R3-01 骑回文案已修为 1 位小数。M0 玩法闭环成立。M1 项：城市动态事件/店铺分支、路口导线/提前变道、城市鸣笛/拍照/视角 parity；P2 观察：店铺锚定与已购标记对位、段间零星穿帮、收集层分支。",
+  "p0Remaining": 0,
+  "p1Remaining": ["P&S-03", "P&S-04"],
+  "p2Remaining": ["P&S-06", "P&S-11", "P&S-13", "PS-R2-02", "PS-R3-02", "PS-R3-04"],
+  "p3Remaining": ["PS-R2-05", "PS-R3-05"],
+  "resolved": [
+    {
+      "id": "P&S-05",
+      "status": "已修复",
+      "evidence": "review T-05：bannerRight 637 < throttleLeft 730，overlaps=[]；B03 截图事件卡右缘不越油门左缘，刹车/鸣笛无叠压；事件层 CSS width min(432px,51vw)。"
+    },
+    {
+      "id": "P&S-07",
+      "status": "已修复",
+      "evidence": "sim.js:42-50 七店各 2-3 档商品（小吃/饮料/主食，价格/心态/耗时不同）；探针 classicShopOpen.options = 小吃·芝麻糊 / 饮料·杨枝甘露 / 只是看看；面板 desc 说明分层权衡。"
+    },
+    {
+      "id": "PS-R2-01",
+      "status": "已修复",
+      "evidence": "A07 暂停条「用时 00:08」mm:ss 正常；hud.js:81 用 rideSec 补零格式化；探针未复现 940:21 类溢出。"
+    },
+    {
+      "id": "PS-R2-03",
+      "status": "已修复",
+      "evidence": "同 P&S-05，T-05 校验集合已覆盖油门角区，overlaps=[]。"
+    },
+    {
+      "id": "PS-R2-04",
+      "status": "已修复",
+      "evidence": "city_main.js:58-68 七打卡点+三补给站；探针 cityStamp1 盖章 st1、goal「打卡 1/7」；cityStopNear 提示按 E 歇脚，cityStop1 补给 1/3，重复调用 acted:false 不重复；结算 extra 含沿途打卡 1/7 · 路边补给 1/3。"
+    },
+    {
+      "id": "C-15b",
+      "status": "已修复",
+      "evidence": "main.js:81-85 MutationObserver 同步四层遮罩 inert/aria-hidden；探针 classicOverlayA11y 隐藏层 inert=true、aria-hidden=true；review C-15b start/pause/result/shop 四层一致。"
+    },
+    {
+      "id": "T-04b",
+      "status": "已修复",
+      "evidence": "index.html:470 摇杆 role=slider/tabindex/aria-*；input.js:82-91 键盘 ←/→ 驱动；探针 joystickA11y：attrs 齐全，ArrowLeft 后 aria-valuenow=1 / 左转。"
+    },
+    {
+      "id": "D-21",
+      "status": "已修复",
+      "evidence": "city.html:212-213 面板左对齐、padding-left clamp(20px,6vw,96px)、宽 ≤600；探针 panelRect x=86、w=600、text-align=left；C09 与经典同为收据式左栏。"
+    },
+    {
+      "id": "D-18",
+      "status": "已修复",
+      "evidence": "review D-18：hintDisp=block、深色背板 rgb(18,16,13)、遮罩 rgba(7,7,6,.96)、overflowX=0、结算主按钮 46px 高可及。"
+    },
+    {
+      "id": "D-05",
+      "status": "已修复",
+      "evidence": "探针 free/challenge 结算 extra 均含「沿途打卡 x / 7 · 路边补给 x / 3」；挑战结算评级 A、均速 25.4、本地最佳写入。"
+    },
+    {
+      "id": "PS-R3-01",
+      "status": "已修复",
+      "evidence": "city_main.js:263 文案改为 _sec.toFixed(1)；探针 A 快照「正在骑回主路 · 约 1.4 秒」，时长区间 1.4-2.6s，保留 1 位小数。"
+    },
+    {
+      "id": "PS-R3-03",
+      "status": "已按产品决定闭环",
+      "evidence": "自由兜风保留用时/均速展示是产品决定：不评级、不计最佳；两项保留展示，不作为缺陷。"
+    }
+  ],
+  "open": [
+    {
+      "id": "P&S-03",
+      "status": "部分修复（M1）",
+      "evidence": "打卡/补给补齐 M0 轻量目标；城市动态事件、店铺互动、选择分支留 M1 路线内容迭代。当前打卡自动盖章、点位固定，自由度与节奏层次有限。"
+    },
+    {
+      "id": "P&S-04",
+      "status": "部分修复（M1）",
+      "evidence": "渐进骑回已验证：探针 A returning=true、箭头 ↩、文案「正在骑回主路 · 约 1.4 秒」，mid lat 7.52（由 40 回骑），end lat 6.9、箭头 ↑；D-15 通过。车道线投影已核查：city_map.js buildDashes 每段按各样本 rx/rz 法向偏移建面，弯道随路线弯曲，lat 6.9 另有黄色引导虚线。缺口是路口导线/提前变道提示，留 M1 路线导航升级。"
+    },
+    {
+      "id": "P&S-06",
+      "status": "部分修复（P2 观察）",
+      "evidence": "气泡仍居中浮在车道/车尾上方（A11），未锚左侧门头；已购标记为世界坐标投影、门头位置随视角变化，DOM 已出（marksText「已购 · 老街糖水铺」），保留 P2 观察；目标店面无高亮一并观察。"
+    },
+    {
+      "id": "P&S-11",
+      "status": "部分修复",
+      "evidence": "sections.js:614-637 衣物改贴杆薄片+布纹、巷尾暗墙封缝；A11 未见厚立方块。残留：墙面零星白块与个别段间缝隙仍需复查。"
+    },
+    {
+      "id": "P&S-13",
+      "status": "部分修复（M1）",
+      "evidence": "城市结算已有「回五段章节」入口；城市鸣笛、拍照、视角切换 parity 留 M1；当前城市触屏无鸣笛键。"
+    },
+    {
+      "id": "PS-R2-02",
+      "status": "部分修复（P2 观察）",
+      "evidence": "已购标记落地（世界坐标投影，见 P&S-06），门头对位、高亮、气泡锚定未完成；离开店铺后面板关闭正常，随 P&S-06 观察收口。"
+    },
+    {
+      "id": "PS-R2-05",
+      "status": "观察项（P3）",
+      "evidence": "该条目为容器级重叠口径；专家叶节点探针 0 个 <44 控件可交叉印证，未见叶控件互遮。度量脚本待按叶节点/嵌套排除，暂不定性为产品遮挡缺陷。"
+    }
+  ],
+  "newFindings": [
+    {
+      "id": "PS-R3-02",
+      "level": "P2",
+      "title": "已购标记为世界坐标投影，门头对位保留观察",
+      "evidence": "标记位置 left:791/top:300 系世界坐标随视角投影，A06b 门头附近未见标签；保留 P2 观察，下一轮复核投影落点是否对准店面檐口。"
+    },
+    {
+      "id": "PS-R3-04",
+      "level": "P2",
+      "title": "城市收集层无分支选择、点位固定",
+      "evidence": "打卡自动盖章、补给一键歇脚，无选项权衡；7+3 点位沿路线固定，二周目复玩价值低。留 M1：补给站给 2 选项（补水/歇脚闲聊），后续开放支路打卡点。"
+    },
+    {
+      "id": "PS-R3-05",
+      "level": "P3",
+      "title": "度量容器重叠口径待核",
+      "evidence": "同 PS-R2-05，度量脚本尚未按叶节点/嵌套排除；专家叶节点探针 0 个 <44 控件交叉印证，观察项，不作为产品遮挡缺陷定性。"
+    }
+  ],
+  "metricsBefore": {
+    "reviewChecks": { "total": 43, "passed": 43, "failed": 0, "consoleErrors": 0 },
+    "smoke": { "playGpu": "68/68", "playLite": "68/68", "cityGpu": "45/45", "cityLite": "42/42" },
+    "classicShopFlow": "2 选项面板（买/看看），单一商品；无已购标记",
+    "cityCollectibles": "无打卡/补给/互动点；结算无统计行",
+    "cityReturn": "偏航回正为瞬移",
+    "cityResultPanel": "城市/经典版式不一致",
+    "a11y": "遮罩 inert 不对称；摇杆无 slider 语义"
+  },
+  "metricsAfter": {
+    "reviewChecks": { "total": 49, "passed": 49, "failed": 0, "consoleErrors": 0 },
+    "smoke": { "playGpu": "69/69", "playLite": "69/69", "cityGpu": "45/45", "cityLite": "42/42" },
+    "capture": "33 张 0 错误",
+    "lowGpuProbe": { "desktopGpuFps": 46.4, "softwareLowEndFps": 4.8, "note": "SwiftShader + 4x CPU 节流近似，非真实低端手机帧率" },
+    "classicShopFlow": {
+      "options": ["小吃 · 芝麻糊", "饮料 · 杨枝甘露", "只是看看"],
+      "walletOpen": 50, "walletLeave": 50, "walletBuy": 45, "statusBuy": 76, "purchased": 1,
+      "marksText": "已购 · 老街糖水铺"
+    },
+    "cityCollectibles": { "stampTotal": 7, "stopTotal": 3, "stamp1": "st1", "stop1": "cp1", "goalFree": "打卡 1/7", "extraFree": "沿途打卡 1 / 7 · 路边补给 1 / 3 · 兜风闭环：打卡 + 歇脚 + 到家" },
+    "cityReturn": { "triggerOffRoute": true, "returningStart": true, "arrowStart": "↩", "textStart": "正在骑回主路 · 约 1.4 秒", "lateralMid": 7.52, "lateralEnd": 6.9, "returningEnd": false },
+    "cityResultPanel": { "x": 86, "w": 600, "textAlign": "left", "extraChallenge": "沿途打卡 0 / 7 · 路边补给 0 / 3" },
+    "challengeResult": { "elapsedSec": 1100, "avgKmh": 25.4, "rating": "A", "bestSaved": true },
+    "probeErrors": 0
+  },
+  "unverified": [
+    "音频听感：无头环境只确认解码/总线/权重；城市模式为静音原型，手机外放未测。",
+    "真机与低端 GPU：探针 lite=1 软件渲染；low-gpu 为 SwiftShader+4x CPU 近似 4.8fps，不等同真实低端手机帧率/发热/显存；真机触摸、多指、握持热区未验。",
+    "真实 7.8km 骑行节奏与评级阈值（S≤16:00 / A≤20:00 / B≤26:00）仅定时快照校验，未实测长程体感。",
+    "事件库抽样不足：仅 T03 与店铺链路实测，其余事件分支、反馈文案、气候上下文匹配未逐一验证。",
+    "探针时序：经典结算遮罩 420ms 后弹出，150ms 快照读到的旧预警条/店铺文本不代表结算画面残留。",
+    "已知限制（行人仅 walk 步态、建筑贴路折返、车流剪影、门架牌偏大）沿用既有验收报告，未重复列为新发现。"
+  ]
+}

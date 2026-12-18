@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-18T06:06:48.018Z",
+ "ranAt": "2026-12-18T10:04:10.871Z",
  "steps": [],
  "shots": [
   {
@@ -199,7 +199,7 @@
    "subOverlaps": [
     {
      "a": "div.hud-top:",
-     "b": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
+     "b": "div#toast:靠右走非机动车道 · 别上机动车",
      "area": 7224
     }
    ],
@@ -218,7 +218,7 @@
   {
    "id": "classic-A03-事件卡-逆行电鸡",
    "label": "经典五段 · 事件卡（T03 逆行电动车）",
-   "textCount": 33,
+   "textCount": 32,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [
@@ -244,7 +244,7 @@
   {
    "id": "classic-A04-事件结果-选择后",
    "label": "经典五段 · 选择第 1 项后的反馈",
-   "textCount": 25,
+   "textCount": 24,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [],
@@ -270,7 +270,7 @@
   {
    "id": "classic-A05-店铺互动提示",
    "label": "经典五段 · 靠近糖水铺的 E 互动提示",
-   "textCount": 27,
+   "textCount": 26,
    "smallTargets": 1,
    "lowContrast": 0,
    "overlapPairs": [],
@@ -279,11 +279,6 @@
      "a": "div.hud-top:",
      "b": "div#toast.show.info:路边店铺：减速到 8 km/h ",
      "area": 11704
-    },
-    {
-     "a": "div#event-layer:",
-     "b": "button#shop-prompt.shop-prompt:",
-     "area": 5720
     }
    ],
    "doc": {
@@ -301,15 +296,15 @@
   {
    "id": "classic-A06-店铺选择层",
    "label": "经典五段 · 店铺选择层（来一份 / 只是看看）",
-   "textCount": 35,
+   "textCount": 36,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [],
    "subOverlaps": [
     {
      "a": "div.hud-top:",
-     "b": "div#toast.show.info:路边店铺：减速到 8 km/h ",
-     "area": 11704
+     "b": "div#toast:路边店铺：减速到 8 km/h ",
+     "area": 12958
     }
    ],
    "doc": {
@@ -327,7 +322,7 @@
   {
    "id": "classic-A06b-店铺购买后",
    "label": "经典五段 · 购买后 toast 与心态/钱包变化",
-   "textCount": 25,
+   "textCount": 24,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [],
@@ -443,13 +438,7 @@
    "smallTargets": 1,
    "lowContrast": 0,
    "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div#event-layer:",
-     "b": "button#shop-prompt.shop-prompt:",
-     "area": 5460
-    }
-   ],
+   "subOverlaps": [],
    "doc": {
     "sw": 1440,
     "cw": 1440,
@@ -587,7 +576,7 @@
   {
    "id": "classic-B03-事件卡-移动横屏",
    "label": "经典五段 · 触屏事件卡",
-   "textCount": 35,
+   "textCount": 36,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [
@@ -610,6 +599,11 @@
    "subOverlaps": [
     {
      "a": "div.hud-top:",
+     "b": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
+     "area": 6450
+    },
+    {
+     "a": "div.hud-top:",
      "b": "div#touch-ui:",
      "area": 57794
     },
@@ -622,6 +616,11 @@
      "a": "div#event-layer:",
      "b": "div#touch-ui:",
      "area": 121690
+    },
+    {
+     "a": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
+     "b": "div#touch-ui:",
+     "area": 7998
     }
    ],
    "doc": {
@@ -1147,7 +1146,7 @@
   {
    "id": "city-C06-骑行-雨夜",
    "label": "真实地图 · 雨夜 21:10",
-   "textCount": 35,
+   "textCount": 34,
    "smallTargets": 4,
    "lowContrast": 0,
    "overlapPairs": [
@@ -1170,11 +1169,6 @@
      "a": "hud",
      "b": "speed-cluster",
      "area": 21996
-    },
-    {
-     "a": "hud",
-     "b": "hint-bar",
-     "area": 10920
     }
    ],
    "subOverlaps": [
@@ -1192,11 +1186,6 @@
      "a": "div.vignette:",
      "b": "div#speed-cluster:",
      "area": 21996
-    },
-    {
-     "a": "div.vignette:",
-     "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-     "area": 10920
     },
     {
      "a": "div.vignette:",
@@ -1299,7 +1288,7 @@
   {
    "id": "city-C09-终点结算",
    "label": "真实地图 · 终点结算（自由兜风 · 有效用时 20:00 · 均速 23.3 km/h）",
-   "textCount": 18,
+   "textCount": 19,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [],
@@ -1339,14 +1328,14 @@
   {
    "id": "city-D02-骑行-移动横屏",
    "label": "真实地图 · 触屏骑行 HUD 与触控按钮",
-   "textCount": 35,
+   "textCount": 36,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [
     {
      "a": "hud",
      "b": "top-actions",
-     "area": 15620
+     "area": 18172
     },
     {
      "a": "hud",
@@ -1383,12 +1372,17 @@
     {
      "a": "div.vignette:",
      "b": "div#top-actions:",
-     "area": 15620
+     "area": 18172
     },
     {
      "a": "div.vignette:",
      "b": "button#btn-route.mini-btn.touch-only:回路线",
      "area": 2728
+    },
+    {
+     "a": "div.vignette:",
+     "b": "button#btn-interact.mini-btn.touch-only:歇脚",
+     "area": 2200
     },
     {
      "a": "div.vignette:",
@@ -1444,6 +1438,11 @@
      "a": "div.vignette:",
      "b": "button#btn-route.mini-btn.touch-only:回路线",
      "area": 2728
+    },
+    {
+     "a": "div.vignette:",
+     "b": "button#btn-interact.mini-btn.touch-only:歇脚",
+     "area": 2200
     },
     {
      "a": "div.vignette:",
@@ -1568,10 +1567,10 @@
     "bodyClass": ""
    },
    "stats": {
-    "fps": 66.06553366007881,
-    "calls": 1326,
-    "tris": 2069591,
-    "worldTime": 1.000700000000001,
+    "fps": 0,
+    "calls": 1254,
+    "tris": 1943207,
+    "worldTime": 0.24100000000000002,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "weather": "climate",
     "climate": "夏 · 白天 · 晴",
@@ -1599,13 +1598,13 @@
    "bodyClass": "",
    "state": {
     "phase": "riding",
-    "z": 34.824574074073944,
+    "z": 38.43568518518516,
     "x": -7.15,
     "speed": 2.762777777777778,
-    "battery": 39.92824574074071,
+    "battery": 39.964356851851846,
     "status": 70,
     "wallet": 50,
-    "clockSec": 56057,
+    "clockSec": 55950,
     "section": "S1",
     "pushing": false,
     "weather": "climate"
@@ -1615,9 +1614,9 @@
     "battery": "40%",
     "status": "70",
     "wallet": "¥ 50",
-    "clock": "15:34",
+    "clock": "15:32",
     "weather": "夏 · 白天 · 晴",
-    "routePos": "7 m",
+    "routePos": "4 m",
     "routeDest": "800 m",
     "routeZone": "S1 写字楼园区出口",
     "routeHint": "园区路 · 限速 10",
@@ -1641,10 +1640,10 @@
     "bodyClass": ""
    },
    "stats": {
-    "fps": 54.44919702675702,
-    "calls": 652,
-    "tris": 1029249,
-    "worldTime": 6.382799999999997,
+    "fps": 18.475557490574733,
+    "calls": 1263,
+    "tris": 1601523,
+    "worldTime": 3.7420999999999975,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "weather": "climate",
     "climate": "夏 · 白天 · 晴",
@@ -1675,16 +1674,16 @@
     "z": -758.05,
     "x": -7,
     "speed": 0,
-    "battery": 39.78060482962958,
+    "battery": 39.82165906481482,
     "status": 76,
     "wallet": 45,
-    "clockSec": 70237,
+    "clockSec": 70249,
     "section": "S3",
     "pushing": false,
     "weather": "climate"
    },
    "hud": {
-    "speed": "2",
+    "speed": "0",
     "battery": "40%",
     "status": "76",
     "wallet": "¥ 45",
@@ -1706,18 +1705,18 @@
     "startVisible": false,
     "photoVisible": false,
     "shopPromptVisible": false,
-    "shopPromptText": "E购买 不夜城烧烤 · 烤肠 ¥6（心态 +6）",
-    "saveCode": "SZDQ1-eyJ2IjoxLCJjIjpbXSwiZSI6IuW5s-WHoeeahOS4gOWkqSIsInQiOiIxOTozMCIsInRzIjo3MDIzNywiciI6MX0.1ir3rvo",
+    "shopPromptText": "E进店看看 不夜城烧烤 · 烤肠 ¥6 起（心态 +6）",
+    "saveCode": "SZDQ1-eyJ2IjoxLCJjIjpbXSwiZSI6IuW5s-WHoeeahOS4gOWkqSIsInQiOiIxOTozMCIsInRzIjo3MDI0OSwiciI6MX0.1pl8jh1",
     "chronicleAll": "见闻录（跨局保存 0 条）：尚未解锁",
     "ruleWarn": "",
     "hudHidden": true,
     "bodyClass": ""
    },
    "stats": {
-    "fps": 74.3064271225441,
-    "calls": 1144,
-    "tris": 1546563,
-    "worldTime": 23.316799999982027,
+    "fps": 41.57547989787485,
+    "calls": 524,
+    "tris": 995339,
+    "worldTime": 21.642199999988154,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "weather": "climate",
     "climate": "夏 · 入夜 · 暴雨",
@@ -1765,10 +1764,14 @@
     "x": 3062.2,
     "z": 276.1,
     "heading": 1.777,
-    "offRouteLimit": 168
+    "offRouteLimit": 168,
+    "stamps": [],
+    "stops": [],
+    "returning": false,
+    "prompt": null
    },
    "cityStats": {
-    "fps": 50.369785959396005,
+    "fps": 26.44505333647611,
     "calls": 531,
     "tris": 973590,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -1844,22 +1847,26 @@
     "reducedMotion": false,
     "turn": {
      "arrow": "↱",
-     "text": "右转 132 m"
+     "text": "右转 140 m"
     },
-    "elapsed": 5.53,
+    "elapsed": 5.2,
     "speedKmh": 33.1,
-    "s": 72.98974691020035,
+    "s": 71.48128145613367,
     "total": 7773.7,
     "lateral": 6.9,
     "offRoute": false,
     "road": "泰然三路 → 泰然五路 支路口",
-    "x": 3029.9,
-    "z": 282.9,
+    "x": 3031.4,
+    "z": 282.6,
     "heading": 1.777,
-    "offRouteLimit": 168
+    "offRouteLimit": 168,
+    "stamps": [],
+    "stops": [],
+    "returning": false,
+    "prompt": null
    },
    "cityStats": {
-    "fps": 53.03733089666162,
+    "fps": 21.162703357866608,
     "calls": 535,
     "tris": 973598,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -1924,7 +1931,7 @@
   },
   "city-result": {
    "title": "车公庙 → 白石洲 · 真实地图下班线 · 深圳电鸡模拟器",
-   "bodyClass": "mode-free",
+   "bodyClass": "mode-free keys-faded",
    "cityState": {
     "phase": "finished",
     "time": "rain",
@@ -1947,10 +1954,14 @@
     "x": -3104.8,
     "z": -181.1,
     "heading": 2.775,
-    "offRouteLimit": 168
+    "offRouteLimit": 168,
+    "stamps": [],
+    "stops": [],
+    "returning": false,
+    "prompt": null
    },
    "cityStats": {
-    "fps": 72.59195097828425,
+    "fps": 35.63602334369283,
     "calls": 498,
     "tris": 980044,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",

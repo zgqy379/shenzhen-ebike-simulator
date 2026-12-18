@@ -1,0 +1,60 @@
+{
+  "persona": "资深游戏 UI/UX 设计师（主机 / PC / 移动端），深圳电鸡模拟器专家试玩团 · UI/UX 视觉与信息架构专家",
+  "date": "2026-12-18",
+  "round": "迭代3 复测（收口复核）",
+  "verdict": "通过（遗留项清零）：迭代2 遗留 6 项中 5 已修复、1 部分修复；本轮新增的打卡/补给内容层、渐进骑回、店铺分层与已购标记、结算版式统一、竖屏背板、inert 对称、摇杆 slider 语义等改动均落地，无回退。收口复核：UI-09、UI-R-07、UI-R-08 三处小修均已解决，开放项清零；仅剩自检脚本未把「歇脚」钮纳入热区度量的测试覆盖缺口（列入未验证）。",
+  "resolved": [
+    {"id": "UI-11", "status": "已修复", "evidence": "city_main.js 316-317 armKeysFade 12000ms 到点 keys-faded，city.html 62 body.keys-faded #hint-bar opacity 0；335 暂停/重开清除定时器并移除类；C06 JSON hint-bar shown=false op=0（C02-C05 在 12s 内可见符合设计）"},
+    {"id": "UI-15", "status": "已修复", "evidence": "D-21 自检 panelX=86、panelW=600、左缘 clamp(20px,6vw,96px)；C09/city-result/city-touch-result 截图左对齐收据式，与经典 A14 同语言；#result-extra 额外行在网格下方"},
+    {"id": "UI-16", "status": "已修复", "evidence": "经典 B05 背板 rgba(7,7,6,.96) 压暗、提示仅底部一条；D-18 自检 hintDisp=block、hintBg=rgb(18,16,13)、overlayBg=rgba(7,7,6,.96)、overflowX=0、结算钮 177×46 可及；city.html 205/208 补 rotate-hint 与遮罩"},
+    {"id": "UI-R-05", "status": "已修复", "evidence": "C-08 自检 cancel=false，选项为小吃·芝麻糊/饮料·杨枝甘露/只是看看；A06 截图独立取消钮已去掉；index.html 483 #btn-shop-cancel 已移除"},
+    {"id": "UI-R-06", "status": "已修复", "evidence": "B05 面板内联 ::after 重复提示已去除，仅底部固定 #rotate-hint；竖屏背板压暗，按钮落深底；index.html 182-185 媒体查询仅保留遮罩与提示"},
+    {"id": "UI-09", "status": "已修复", "evidence": "收口复核：index.html 512 S4 已改为「电子市场步行街」，与 sim.js 12 HUD 站名一致；S1/S2/S3/S5 上轮已对齐，五段站名全部同步"},
+    {"id": "UI-R-07", "status": "已修复", "evidence": "city_main.js 283-284：#btn-interact 仅在近点且触屏时 display=inline-flex，其余 display=none；按钮默认 display:none（city.html 246 内联样式），远离补给点不再常驻"},
+    {"id": "UI-R-08", "status": "已修复", "evidence": "#btn-interact 内联 min-width:44px;min-height:44px（city.html 246）；其余动作钮沿用 .mini-btn 触屏 min-height:var(--tap)=44px（city.html 138），回路线钮 D-17 自检 62×44；残留：D-08 自检枚举未含该钮，属测试覆盖缺口"},
+    {"id": "I3-01", "status": "已落地", "evidence": "D-19 自检 stamps=[st1]、stampTotal=7、goal 打卡 1/7；C02/D02/touch-ride 速度簇下行显示打卡 0/7；结算额外行沿途打卡 0/7"},
+    {"id": "I3-02", "status": "已落地", "evidence": "D-20 自检近点 prompt「按 E 歇脚 · 车公庙 24H 便利店（矿泉水）」，按 E 后 stops=[cp1]、prompt 隐藏、toast 补给 1/3，不可重复；结算行路边补给 0/3"},
+    {"id": "I3-03", "status": "已落地", "evidence": "D-15 三段态：触发后 returning=true、箭头「↩ 正在骑回主路 · 约 1 秒」，2.18s 途中回骑，4.56s returning=false、箭头恢复 ↑ 直行；不再瞬移"},
+    {"id": "I3-04", "status": "已落地", "evidence": "D-12 兜风 timerDisp=none；D-04 挑战 kicker=路线挑战·计时中、timer 用时 00:01、goal 评级 S ≤16:00；D-05 挑战结算评级 A + 最佳行"},
+    {"id": "I3-05", "status": "已落地", "evidence": "C-08 自检分层商品小吃·芝麻糊 ¥5/饮料·杨枝甘露 ¥8/只是看看，desc 主食/小吃/饮料不同价格心态耗时；A06 两档商品分列"},
+    {"id": "I3-06", "status": "已落地", "evidence": "C-10b 自检 n=1、txt「已购 · 老街糖水铺」（#shop-marks 层）；classic-result-844 截图右下角琥珀已购标签"},
+    {"id": "I3-07", "status": "已落地", "evidence": "T-05 自检 bannerRight=637 < throttleLeft=730、overlaps=[]；classic-touch-event 事件卡右缘未压油门/刹车/鸣笛"},
+    {"id": "I3-08", "status": "已落地", "evidence": "A11 S5 截图晾晒物为贴杆布纹薄片，巷尾暗墙封缝，巷道无穿帮开口"},
+    {"id": "I3-09", "status": "已落地", "evidence": "C-15b 自检 start/pause/result/shop 四层 hidden/inert/aria 全 true；city_main.js 314 showOverlay 同步 inert 与 aria-hidden"},
+    {"id": "I3-10", "status": "已落地", "evidence": "T-04b 自检 role=slider、tabindex=0、aria-label=转向摇杆、min=-1/max=1/now=0/valuetext=居中；键盘 ← 驱动 now=1/左转，复位 now=0"}
+  ],
+  "open": [],
+  "newFindings": [],
+  "metricsBefore": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 3,
+    "P3": 2,
+    "resolved": 10,
+    "partial": 3,
+    "open": 1,
+    "newFindings": 2,
+    "scores": {"视觉层级": 8, "可读性": 8, "一致性": 8, "可发现性": 7, "移动端适配": 7, "细节": 8}
+  },
+  "metricsAfter": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "resolved": 8,
+    "partial": 0,
+    "open": 0,
+    "newFindings": 0,
+    "scores": {"视觉层级": 8, "可读性": 8, "一致性": 8, "可发现性": 8, "移动端适配": 7, "细节": 8}
+  },
+  "unverified": [
+    "自检覆盖缺口（测试侧，非产品缺陷）：D-08 枚举仍只含原 4 钮，#btn-interact 热区未纳入自动度量；产品侧内联 44px 已满足，建议后续补入用例",
+    "低帧率仅 SwiftShader + 4×CPU 节流近似 4.8fps，不等同真实低端手机；真机 GPU 帧率与发热未验证",
+    "已购标记世界空间锚定位置未直观复核（C-10b 仅确认标记存在与文案，A06b 门头标签未入镜）",
+    "A11 段名 toast 疑似残留串段（弱证据，textEls 未收录 toast 文案），建议真机走查段名提示时序",
+    "未跑独立 Playwright 探针；对比度/热区/遮挡取自重采 JSON 与截图互证；review-latest.json 49/49（本轮已重跑脚本复核）",
+    "触屏为无头 844×390 / 390×844 模拟，未真机点按；<800px 窄屏断点、安全区、触控反馈、手掌遮挡未验证",
+    "WebGL 失败、路线数据加载失败、存档码解析失败、网络异常等空态/错误态本轮未覆盖",
+    "已知限制（行人仅 walk、车流剪影、门架牌偏大、低端 GPU 未测、真实立面贴图未还原）不计入新发现"
+  ]
+}

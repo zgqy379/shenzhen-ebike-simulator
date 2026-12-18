@@ -38,6 +38,17 @@ export const SHOP_SPOTS = [
   { id: 'conv', name: '24H 便利店', item: '热豆浆', z: -596, cost: 4, status: 5, clock: 3, side: 'R' },
   { id: 'bbq', name: '不夜城烧烤', item: '烤肠', z: -704, cost: 6, status: 6, clock: 4, side: 'L' }
 ];
+// 迭代 3（P&S-07）：每家店提供 2–3 个商品档位（主食 / 小吃 / 饮料），不同价格、心态与耗时权衡
+const SHOP_GOODS = {
+  sugar: [{ tier: '小吃', item: '芝麻糊', cost: 5, status: 6, clock: 4 }, { tier: '饮料', item: '杨枝甘露', cost: 8, status: 8, clock: 5 }],
+  tea: [{ tier: '饮料', item: '手打柠檬茶', cost: 6, status: 6, clock: 4 }, { tier: '小吃', item: '鸡蛋仔', cost: 7, status: 7, clock: 5 }],
+  ball: [{ tier: '小吃', item: '牛肉丸汤', cost: 10, status: 8, clock: 6 }, { tier: '主食', item: '湿炒牛河', cost: 16, status: 12, clock: 10 }],
+  rice: [{ tier: '主食', item: '隆江猪脚饭', cost: 15, status: 12, clock: 10 }, { tier: '小吃', item: '卤蛋', cost: 3, status: 3, clock: 2 }],
+  noodle: [{ tier: '小吃', item: '鸡蛋肠粉', cost: 8, status: 7, clock: 5 }, { tier: '主食', item: '牛肉肠粉', cost: 12, status: 10, clock: 7 }, { tier: '饮料', item: '豆浆', cost: 3, status: 4, clock: 2 }],
+  conv: [{ tier: '饮料', item: '热豆浆', cost: 4, status: 5, clock: 3 }, { tier: '小吃', item: '茶叶蛋', cost: 3, status: 4, clock: 2 }],
+  bbq: [{ tier: '小吃', item: '烤肠', cost: 6, status: 6, clock: 4 }, { tier: '主食', item: '炒粉', cost: 12, status: 10, clock: 8 }, { tier: '饮料', item: '冰可乐', cost: 4, status: 4, clock: 2 }]
+};
+SHOP_SPOTS.forEach(s => { s.goods = SHOP_GOODS[s.id]; });
 
 // 需求 4.3 天气对手感的影响：晴 ×1.0，小雨 ×1.2，暴雨 ×1.4；路面湿滑同时影响视觉与刹车距离。
 // dusk-to-night 为 S3「黄昏→入夜」连续时段：刹车倍率由 1.2 随游戏时钟渐变到 1.4（见 currentWeatherRule）。
@@ -350,7 +361,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     shopChoice = {
       shop: s,
       options: [
-        { id: 'buy', label: `来一份${s.item}`, desc: `心态 +${s.status} · 花 ¥${s.cost} · 耽误 ${s.clock} 分钟`, cost: s.cost },
+        ...s.goods.map(g => ({ id: 'buy', tier: g.tier, item: g.item, label: `${g.tier} · ${g.item}`, desc: `心态 +${g.status} · 花 ¥${g.cost} · 耽误 ${g.clock} 分钟`, cost: g.cost, status: g.status, clock: g.clock })),
         { id: 'leave', label: '只是看看', desc: '不花钱，也不耽误时间', cost: 0 }
       ]
     };
@@ -369,19 +380,20 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       emit('toast', { text: `在「${s.name}」看了看，没买。`, kind: 'info' });
       return { id: s.id, ok: true, bought: false };
     }
-    if (st.wallet < s.cost) {
-      emit('toast', { text: `钱包只剩 ${st.wallet} 元，买不起${s.item}。`, kind: 'warn' });
+    const item = opt.item || s.item, cost = opt.cost ?? s.cost, addStatus = opt.status ?? s.status, addClock = opt.clock ?? s.clock;
+    if (st.wallet < cost) {
+      emit('toast', { text: `钱包只剩 ${st.wallet} 元，买不起${item}。`, kind: 'warn' });
       return { id: s.id, ok: false, reason: 'no-money' };
     }
-    st.wallet -= s.cost;
-    st.status = Math.min(100, st.status + s.status);
-    st.clockSec += s.clock;
+    st.wallet -= cost;
+    st.status = Math.min(100, st.status + addStatus);
+    st.clockSec += addClock;
     st.shopsVisited.push(s.id);
     st.purchased += 1;
     st.shopPrompt = null;
-    const text = `在「${s.name}」买了一份${s.item}（¥${s.cost}）。心态 +${s.status}，耽误 ${s.clock} 分钟。`;
-    emit('toast', { text, kind: 'good', main: `在「${s.name}」买了${s.item}`, sub: `¥${s.cost} · 心态 +${s.status} · ${s.clock} 分钟` });
-    return { id: s.id, ok: true, bought: true, item: s.item, cost: s.cost, status: s.status, clock: s.clock, text };
+    const text = `在「${s.name}」买了一份${item}（¥${cost}）。心态 +${addStatus}，耽误 ${addClock} 分钟。`;
+    emit('toast', { text, kind: 'good', main: `在「${s.name}」买了${item}`, sub: `¥${cost} · 心态 +${addStatus} · ${addClock} 分钟` });
+    return { id: s.id, ok: true, bought: true, item, cost, status: addStatus, clock: addClock, text };
   }
   function cancelShop() { if (!shopChoice) return { ok: true }; shopChoice = null; emit('shopClose'); if (activeEvent) activeEvent.timer = Math.max(activeEvent.timer, 3.0); eventTimer = Math.max(eventTimer, 2.5); return { ok: true, cancelled: true }; }
   function crash(reason = 'collision') {

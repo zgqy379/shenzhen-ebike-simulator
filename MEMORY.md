@@ -293,3 +293,15 @@
 - 包内实跑：`run-p4-storm.log`（`[ClimateFx] debris=18 wind=0.24 visible=True`、`[Pedestrians] 14/12/56/17`，结算 60.1 s/195 m/−50）、`run-p4-spring.log`（`petals=72 motes=20 wind=0.08`，结算 60.4 s/195 m/−50）；P1 回归 `WinClimateProbe` 11/11（9 图 + json 已重拍为含行人/季节粒子版）。截图 16–22 在 P4 目录。
 - 坑：新增 `.cs` 后首遍构建/探针可能瞬态 `error CS0246/CS0103` + Tundra「requires additional run」同进程自动恢复，重打第二遍即 0 行（留档 `build-attempt1-transient-cs0246.log`）；`Sprites/Default` 顶点色网格 `_Color/_RendererColor` 须 white 且顶点色每圈都要有 alpha；WinSSAO 开时透明队列 2990 可让行人只画一遍；探针状态机进度计数只能自增一处；dc 采样前 `Time.timeScale=0` 冻结 AI；闪电首帧峰值 = 1−dt/0.10（60–120 fps → 0.83–0.93），阈值设 0.75；新 P4 探针输出目录固定默认，`WinClimateProbe` 重跑会覆盖 P1 证据文件。
 - 遗留 open：W-ART-07 行人占位造型/无投影（P6）、W-ART-08 碎屑偏大（低）、W-ART-09 闪电帧亮度 +169% 待观感确认（建议加减弱闪光/关特效 UI 开关）、W-QA-10 探针自身坑（已修复）；W-PLAY-02/03/04/05、W-ART-06、W-QA-03/04/07/08、W-PERF-01 延续。
+
+## 2026-12-18 Web 迭代 3 收口（稳定事实）
+
+- 迭代 3 全量回归基线：`play-smoke` GPU 69/69、lite 69/69；`city-smoke` GPU 45/45、lite 42/42；`iteration-review` 49/49；`expert-playtest-capture` 33 张 0 错；预缓存核心 75 项 6.05 MB + 素材 79 项 32.18 MB。新增检查：C-08 分层/C-10b 已购/C-15b inert/T-04b 摇杆 slider/T-05 油门角区/D-15 骑回过程/D-19 打卡/D-20 补给/D-21 结算统一/D-18 竖屏提示。
+- 低端探测脚本 `web/checks/low-gpu-probe-iter3.cjs`（硬超时 55s）已产出 `验收/M0/迭代闭环/low-gpu-probe.json`：桌面 AMD Radeon D3D11 46.4fps/p95 25.2ms；SwiftShader+4×CPU 4.8fps/p95 216.7ms。仅作近似，真机低端帧率未验证。
+- 经典店铺：`SHOP_GOODS` 2–3 个分层商品（小吃/饮料/主食）+「看看」；无 `#btn-shop-cancel`；`#shop-marks` fixed z22 投影 `.shop-mark`「已购 · 店名」，sugar 选项索引 0 芝麻糊/1 杨枝甘露/2 看看。测试引用同步。
+- 城市内容层：`CITY_STAMPS` 7 个自动打卡（st6 已改「华侨城路口」）、`CITY_STOPS` 3 个补给（近点按 E/触屏 `#btn-interact`，仅近点且 touch 显示，内联 44px）；`__city.collectibles()` 可测；兜风目标显示「打卡 x/7」；结算 `#result-extra`。
+- 城市偏航：`resetToRoute` 置 `state.returning` 1.4–2.6s 缓动骑回，文案「↩ 正在骑回主路 · 约 N.N 秒」；时长按真实目标点距离 dist/10。`offRouteForTest(800,40)` 的投影距离与几何 40m 不同，测试注意。
+- 经典遮罩 inert：`main.js` `fail()` 之后的顶层 MutationObserver 同步四层 `inert/aria-hidden`；`syncOverlays` 在开始层显示且焦点落 body 时回焦 `#btn-start`。`#toast` 已移出 `#hud`（fixed z26），修复 QA-R2-02。
+- 竖屏触屏：经典 `#event-layer` 在 portrait media 内上移 top 112px 避让摇杆/踏板；城市新增 `#rotate-hint` 和 .96 遮罩；两模式结算均左对齐收据式（客户端 600px）。
+- 测试坑：重场景下 Playwright `waitForFunction` 会假超时（页面已满足条件），统一用 Node 侧 evaluate+sleep 轮询；capture 复核 33 张 0 错。draw 里非触屏不要直接 inline display 显示 `.touch-only` 按钮。
+- 专家迭代 3 结论：专家 2/3/4 通过（2、4 开放项 0，3 仅 1 P3 备查）；专家 5 pass-with-observations（QA-R2-02 已补修待复核）；专家 1 通过但 P1=2（城市动态事件/店铺分支、路口导线/提前变道）留 M1，P2/P3 为观察项。报告 `验收/M0/迭代闭环/评审报告-迭代3.md`。

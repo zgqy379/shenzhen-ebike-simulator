@@ -611,17 +611,30 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
       box(g, 0.28, 0.52, 0.78, mats.white, -10.0, 3.2 + (i % 3) * 1.6, -676 - i * 9.5);
       box(g, 0.28, 0.52, 0.78, mats.white, -3.82, 3.6 + ((i + 1) % 3) * 1.6, -680 - i * 9.2);
     }
-    // 晾衣杆（跨巷，竹竿 + 各色衣物）
-    const clothMats = [0xf0eee8, 0x9fb8d8, 0xe8a0a8, 0xf2d48a, 0x6c7f98, 0xcf6e5a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 }));
+    // 晾衣杆（跨巷，竹竿 + 带布纹的衣物；迭代 3 / P&S-11：衣物顶部紧贴竹竿并加布纹，去掉像悬浮色块的厚盒子）
+    const clothHex = ['#d9d4c8', '#8fa8c8', '#cf8f98', '#d9bd7a', '#66788e', '#b86450'];
+    const clothMats = clothHex.map((hex, i) => {
+      const tex = makeCanvasTex(64, 64, (c, w, h) => {
+        c.fillStyle = hex; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(20,18,16,.28)'; c.lineWidth = 3;
+        for (let y = 8; y < h; y += 16) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+        c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1; for (let x = 10; x < w; x += 18) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+      }, aniso);
+      return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.94, side: THREE.DoubleSide });
+    });
     for (let i = 0; i < 6; i++) {
-      const z = -678 - i * 13.5;
-      const rod = cyl(g, 0.035, 0.035, 6.5, mats.bamboo, -7.0, 4.1 + (i % 2) * 0.45, z, 6); rod.rotation.z = Math.PI / 2;
-      for (let k = 0; k < 4; k++) {
-        const cx = -9.4 + k * 1.45 + (i % 3) * 0.2;
-        const cl = box(g, 0.62, 0.7 + (k % 2) * 0.25, 0.05, clothMats[(i + k) % clothMats.length], cx, 3.55 - (k % 2) * 0.1, z + 0.05);
-        cl.castShadow = false;
+      const z = -678 - i * 13.5; const ry = 4.1 + (i % 2) * 0.45;
+      const rod = cyl(g, 0.035, 0.035, 6.5, mats.bamboo, -7.0, ry, z, 6); rod.rotation.z = Math.PI / 2;
+      for (let k = 0; k < 3; k++) {
+        const cx = -9.2 + k * 1.7 + (i % 3) * 0.15; const ch = 0.52 + (k % 2) * 0.16;
+        const cl = new THREE.Mesh(new THREE.PlaneGeometry(0.46, ch), clothMats[(i + k) % clothMats.length]);
+        cl.position.set(cx, ry - ch / 2 - 0.015, z + 0.035); cl.castShadow = false; cl.receiveShadow = true; g.add(cl);
+        const pin = box(g, 0.05, 0.06, 0.05, mats.bamboo, cx - 0.14, ry - 0.035, z + 0.035); pin.castShadow = false;
+        const pin2 = box(g, 0.05, 0.06, 0.05, mats.bamboo, cx + 0.14, ry - 0.035, z + 0.035); pin2.castShadow = false;
       }
     }
+    // 巷尾暗墙：封住 S5 尽头的天空/星幕缝隙
+    box(g, 5.4, 9.2, 0.5, mats.concreteDark, -7.0, 4.6, -759.0);
     // 巷内竖招牌（小）
     const hnsigns = [['旅馆', 0xffcf6a, -10.0, -690, 1], ['肠粉', 0xff8a7a, -10.0, -720, 1], ['士多', 0x8fe6ff, -3.95, -706, -1], ['理发', 0xff9ed8, -3.95, -736, -1]];
     for (const [text, color, x, z, side] of hnsigns) {

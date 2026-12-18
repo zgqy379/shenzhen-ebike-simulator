@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-18T06:34:51.176Z",
-  "url": "http://127.0.0.1:49935/web/play/city.html?nosw=1&lite=1&dpr=0.75",
+  "ranAt": "2026-12-18T10:33:38.910Z",
+  "url": "http://127.0.0.1:61054/web/play/city.html?nosw=1&lite=1&dpr=0.75",
   "lite": true,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 1741,
+        "loadMs": 2094,
         "version": "0.2.0"
       }
     },
@@ -200,8 +200,8 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3852,
-        "routeColored": 717
+        "lit": 3855,
+        "routeColored": 716
       }
     },
     {
@@ -209,7 +209,7 @@
       "ok": true,
       "detail": {
         "speedKmh": 32.4,
-        "s": 54.004192775836025,
+        "s": 54.00488462334076,
         "ds": 14,
         "lateral": 6.9,
         "road": "泰然三路 → 泰然五路 支路口"
@@ -225,12 +225,14 @@
       }
     },
     {
-      "name": "ride: 偏离路线（lat 40m）按 R 拉回 → 回到路线内（|lat| ≤ 7.4、offRoute=false）",
+      "name": "ride: 偏离路线（lat 40m）按 R 进入骑回过程（非瞬移），约 2.6s 骑回路线（|lat| ≤ 7.4、offRoute=false）",
       "ok": true,
       "detail": {
         "offLateral": 40,
         "offFlag": true,
-        "backLateral": 7.4,
+        "midReturning": true,
+        "midLateral": 37.72,
+        "backLateral": 6.9,
         "backOff": false
       }
     },
@@ -332,41 +334,41 @@
       "detail": {
         "traffic": [
           [
-            341.934,
-            365.745,
-            393.388
+            328.93,
+            383.838,
+            379.471
           ],
           [
-            341.934,
-            365.745,
-            393.388
+            328.93,
+            383.838,
+            379.471
           ]
         ],
         "rain": [
           [
-            3029.574,
-            11.158,
-            292.883
+            2890.161,
+            12.326,
+            243.527
           ],
           [
-            3029.574,
-            11.158,
-            292.883
+            2890.161,
+            12.326,
+            243.527
           ]
         ],
         "peds": [
           [
-            2868.683,
-            2888.535
+            2868.729,
+            2888.58
           ],
           [
-            2868.683,
-            2888.535
+            2868.729,
+            2888.58
           ]
         ],
         "elapsed": [
-          9.52,
-          9.52
+          12.19,
+          12.19
         ]
       }
     },
@@ -413,7 +415,7 @@
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 0.63,
+        "elapsedBefore": 0.62,
         "mode": "free"
       }
     },
@@ -434,7 +436,9 @@
             "challengeRuns": 0,
             "bestSec": null,
             "bestRating": null
-          }
+          },
+          "stamps": [],
+          "stops": []
         }
       }
     },
@@ -518,12 +522,12 @@
       }
     },
     {
-      "name": "mode: 自由兜风 HUD 显示「自由兜风」定位与不限时目标",
+      "name": "mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）",
       "ok": true,
       "detail": {
         "mode": "free",
         "kicker": "自由兜风 · 车公庙 → 白石洲",
-        "goal": "自由兜风 · 不限时"
+        "goal": "打卡 0/7"
       }
     },
     {
@@ -577,7 +581,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 1741,
+    "loadMs": 2094,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -701,7 +705,7 @@
     },
     "drive": {
       "speedKmh": 32.4,
-      "s": 54.004192775836025,
+      "s": 54.00488462334076,
       "ds": 14,
       "lateral": 6.9,
       "road": "泰然三路 → 泰然五路 支路口"
@@ -714,7 +718,9 @@
     "resetRoute": {
       "offLateral": 40,
       "offFlag": true,
-      "backLateral": 7.4,
+      "midReturning": true,
+      "midLateral": 37.72,
+      "backLateral": 6.9,
       "backOff": false
     },
     "look_day": {
@@ -758,40 +764,40 @@
     "pause": {
       "pa": {
         "trafficS": [
-          341.934,
-          365.745,
-          393.388
+          328.93,
+          383.838,
+          379.471
         ],
         "rain": [
-          3029.574,
-          11.158,
-          292.883
+          2890.161,
+          12.326,
+          243.527
         ],
         "pedsX": [
-          2868.683,
-          2888.535
+          2868.729,
+          2888.58
         ],
-        "elapsed": 9.52
+        "elapsed": 12.19
       },
       "pb": {
         "trafficS": [
-          341.934,
-          365.745,
-          393.388
+          328.93,
+          383.838,
+          379.471
         ],
         "rain": [
-          3029.574,
-          11.158,
-          292.883
+          2890.161,
+          12.326,
+          243.527
         ],
         "pedsX": [
-          2868.683,
-          2888.535
+          2868.729,
+          2888.58
         ],
-        "elapsed": 9.52
+        "elapsed": 12.19
       },
-      "elapsedA": 9.52,
-      "elapsedB": 9.52
+      "elapsedA": 12.19,
+      "elapsedB": 12.19
     },
     "result": {
       "dist": "7.8 km",
@@ -799,7 +805,7 @@
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 0.63,
+      "elapsedBefore": 0.62,
       "mode": "free"
     },
     "challenge": {
