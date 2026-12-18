@@ -19,9 +19,10 @@ const SHOTS = [
   { id: '01-chase-dusk-s93', time: 'dusk', s: 93, mode: 'chase', throttle: 1, wait: 1500, label: '黄昏主干道 · 追尾骑行中（车流/行人动画）' },
   { id: '02-street-dusk-s2600', time: 'dusk', s: 2600, cam: { ox: 3.8, oy: 1.55, oz: -1.2, lx: -1.8, ly: 2.6, lz: 26 }, wait: 900, label: '黄昏街景 · 路侧低机位看街道纵深' },
   { id: '03-chase-rain-s300', time: 'rain', s: 300, mode: 'chase', throttle: 1, wait: 1500, label: '雨夜 · 追尾骑行中（雨丝/湿路反射）' },
-  { id: '04-neon-night-s1450', time: 'night', s: 1450, cam: { ox: -3.6, oy: 1.5, oz: 2.0, lx: 1.6, ly: 2.5, lz: 16 }, wait: 900, label: '入夜沿街店铺 · 低机位霓虹' },
+  { id: '04-neon-night-s1450', time: 'night', s: 1432, cam: { ox: 2.9, oy: 1.65, oz: -3.5, lx: -1.6, ly: 2.2, lz: 18 }, wait: 900, label: '入夜沿街店铺 · 人行道侧低机位（主角 + 底商）' },
   { id: '05-photo-orbit-night-s3900', time: 'night', s: 3900, photoRotate: true, wait: 700, label: '入夜 · 拍照模式环绕旋转中（旋转中的帧）' },
-  { id: '06-far-day-s5050', time: 'day', s: 5050, mode: 'far', throttle: 1, wait: 1500, label: '白天 · 远景骑行中（建筑体量与街道尺度）' }
+  { id: '06-far-day-s5050', time: 'day', s: 5050, mode: 'far', throttle: 1, wait: 1500, label: '白天 · 远景骑行中（建筑体量与街道尺度）' },
+  { id: '07-neon-sign-night-s650', time: 'night', s: 648, cam: { ox: -4.3, oy: 1.75, oz: -8.2, lx: 4.6, ly: 2.9, lz: 12 }, wait: 900, label: '入夜 · 店招霓虹与湿路倒影（路心机位）' }
 ];
 
 async function main() {
@@ -77,7 +78,7 @@ async function main() {
       await sleep(sh.wait || 800);
       if (sh.photoRotate) {
         // 旋转中途：开始环绕拖拽，120ms 后抓帧（相机仍在插值转动中）
-        await page.evaluate(() => { window.__city.photoOrbit(220, 45); });
+        await page.evaluate(() => { window.__city.photoOrbit(-70, -20); });
         await sleep(110);
       }
       const st = await page.evaluate(() => {
