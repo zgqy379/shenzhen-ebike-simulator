@@ -8,7 +8,7 @@ using UnityEngine;
 /// M0 五分钟闭环切片的自动化跑测驱动（仅命令行显式传 -m0-event-autodrive 时启用）。
 /// 用途：不抢桌面焦点、不依赖键鼠注入，走 RiderController.SetAutoDrive 与 M0EventRideBridge 公共入口，
 /// 自动跑完「起步 → R01 呈现 → 自动选第一分支 → 结算 → 再来一次」，并用 ScreenCapture 落盘游戏内截图。
-/// 可选参数：-m0-event-autorestart（结算后自动点再来一次）、-m0-event-autoquit（跑完退出并写完成标记）。
+/// 可选参数：-m0-event-autorestart（结算后自动点再来一次）、-m0-event-autorestart-loop（每次结算后循环再来一次，供 10 min soak 持续负载）、-m0-event-autoquit（跑完退出并写完成标记）。
 /// P2 起：接管到 SectionDirector 的切段，每进一段补一张带 HUD 的截图 m0-auto-sec-&lt;段id&gt;.png（S4 推行等 1.9 s 待车速落到 6 km/h）。
 /// 默认不启用，对正常玩法与构建零影响。
 /// </summary>
@@ -16,6 +16,7 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
 {
     public const string DriveFlag = "-m0-event-autodrive";
     public const string RestartFlag = "-m0-event-autorestart";
+    public const string LoopRestartFlag = "-m0-event-autorestart-loop";
     public const string QuitFlag = "-m0-event-autoquit";
 
     private M0EventRideBridge _bridge;
@@ -26,6 +27,7 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     private bool _wasChoice;
     private bool _wasSummary;
     private bool _restarted;
+    private int _autoRestarts;
     private float _resolvedAt = -1f;
     private float _summaryAt = -1f;
     private float _lastDiagAt = -1f;
@@ -121,14 +123,17 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
         }
         _wasSummary = summary;
 
-        if (HasFlag(RestartFlag) && summary && !_restarted
+        bool loopRestart = HasFlag(LoopRestartFlag);
+        if ((loopRestart || HasFlag(RestartFlag)) && summary && (loopRestart || !_restarted)
             && _summaryAt > 0f && Time.unscaledTime - _summaryAt > 2.4f)
         {
-            _restarted = true;
+            if (!loopRestart) _restarted = true;
+            _autoRestarts++;
             _bridge.RestartRun();
             if (_rider != null) _rider.SetAutoDrive(true, 1f, 0f, 0f);
-            Debug.Log("[M0LoopAuto] 已自动触发再来一次，等待第 2 轮");
-            StartCoroutine(AfterRestart());
+            Debug.Log("[M0LoopAuto] 已自动触发再来一次，等待第 " + (_autoRestarts + 1) + " 轮"
+                + (loopRestart ? "（soak 循环）" : string.Empty));
+            if (!loopRestart) StartCoroutine(AfterRestart());
         }
     }
 

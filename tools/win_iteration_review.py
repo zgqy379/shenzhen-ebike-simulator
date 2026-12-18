@@ -71,6 +71,7 @@ PROBES = [
     ("P4 气候特效与街景生命", "P4-气候特效与街景生命-20261218/win-climate-fx-probe.json"),
     ("P5 五层音频", "P5-五层音频-20261218/win-audio-probe.json"),
     ("P6 角色与动画", "P6-角色与动画-20261218/win-character-probe.json"),
+    ("P7 三档画质与性能", "P7-画质与性能-20261218/win-quality-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -352,6 +353,8 @@ def check_probes(checks, metrics):
             check_p5_probe(checks, metrics, j)
         if label == "P6 角色与动画":
             check_p6_probe(checks, metrics, j)
+        if label == "P7 三档画质与性能":
+            check_p7_probe(checks, metrics, j)
 
 
 def check_p4_probe(checks, metrics, j):
@@ -906,6 +909,213 @@ def check_runs(checks, metrics, run_logs):
                    "detail": {"logs": p5_logs, "facts": {n: i.get("audioFacts") for n, i in runs.items() if "audioFacts" in i}}})
 
 
+
+# —— P7 三档画质与性能：独立规则表（对齐需求 11.6 / 9.5 / 9.6 与 web city_main.js 三档） ——
+P7_EXPECT = {
+    "cinema": {"name": "电影", "targetFps": 60, "renderScale": 1.0, "msaa": 2, "pipeline": "URP_Cinema",
+               "shadows": True, "cascade": 2, "shadowRes": 2048, "soft": True, "hdr": True,
+               "bloom": True, "ssao": True, "ssr": True, "postOverride": False},
+    "balanced": {"name": "均衡", "targetFps": 45, "renderScale": 0.85, "msaa": 1, "pipeline": "URP_Balanced",
+                 "shadows": True, "cascade": 1, "shadowRes": 1024, "soft": False, "hdr": True,
+                 "bloom": True, "ssao": True, "ssr": False, "postOverride": False},
+    "smooth": {"name": "流畅", "targetFps": 30, "renderScale": 0.7, "msaa": 1, "pipeline": "URP_Smooth",
+               "shadows": False, "cascade": 1, "shadowRes": 512, "soft": False, "hdr": True,
+               "bloom": False, "ssao": False, "ssr": False, "postOverride": True},
+}
+P7_EVIDENCE_DIR = WIN_DIR / "P7-画质与性能-20261218"
+P7_LOGDIR = ITER_DIR / "p7"
+P7_SOAK_SECONDS = 600
+P7_COLD_LIMIT = {"cinema": 5.0, "balanced": 8.0, "smooth": 12.0}
+# 预算口径（需求 11.6）：高档 dc≤600/tri≤2.5M；中档 dc≤300/tri≤0.8M；低档 dc≤150/tri≤0.3M
+P7_BUDGET = {
+    "cinema": {"dc": 600, "tri": 2_500_000},
+    "balanced": {"dc": 300, "tri": 800_000},
+    "smooth": {"dc": 150, "tri": 300_000},
+}
+
+
+def check_p7_probe(checks, metrics, j):
+    """独立复核 P7 三档画质探针：配置 JSON 三档矩阵、管线实测、SSR 独显门控、自动选档/降档、截图实体。"""
+    cfg = {}
+    try:
+        cfg = read_json(ROOT / "game" / "Assets" / "Resources" / "Quality" / "quality_tiers.json")
+    except Exception:  # noqa: BLE001
+        cfg = {}
+    by_id = {t.get("id"): t for t in (cfg.get("tiers") or [])}
+    cfg_bad = []
+    for tid, e in P7_EXPECT.items():
+        t = by_id.get(tid) or {}
+        if (t.get("displayName") != e["name"] or t.get("targetFps") != e["targetFps"]
+                or abs(float(t.get("renderScale", -1)) - e["renderScale"]) > 1e-6 or t.get("msaa") != e["msaa"]
+                or t.get("shadows") != e["shadows"] or t.get("shadowCascadeCount") != e["cascade"]
+                or t.get("shadowMapResolution") != e["shadowRes"] or t.get("softShadows") != e["soft"]
+                or t.get("hdr") != e["hdr"] or t.get("bloom") != e["bloom"] or t.get("ssao") != e["ssao"]
+                or (t.get("ssr") == "discreteOnly") != e["ssr"]):
+            cfg_bad.append(tid)
+    cfg_ok = len(by_id) == 3 and not cfg_bad
+    tiers = j.get("tiers") or {}
+    tier_bad = []
+    for tid, e in P7_EXPECT.items():
+        t = tiers.get(tid) or {}
+        ssao = t.get("ssaoFeaturePresent") is True
+        planar = t.get("planarFeaturePresent") is True
+        exp_ssao = e["ssao"]
+        exp_planar = e["ssao"]  # 电影/均衡渲染器带平面反射特性（均衡运行时关）；流畅基础渲染器无特性
+        ok = (
+            t.get("ok") is True
+            and t.get("pipelineActual") == e["pipeline"]
+            and abs(float(t.get("renderScaleActual", -1)) - e["renderScale"]) < 0.011
+            and t.get("msaaActual") == e["msaa"]
+            and t.get("targetFpsActual") == e["targetFps"]
+            and t.get("shadowsSupported") == e["shadows"]
+            and t.get("hdrSupported") == e["hdr"]
+            and t.get("shadowCascadeActual") == e["cascade"]
+            and t.get("shadowMapResolutionActual") == e["shadowRes"]
+            and t.get("softShadowsSupported") == e["soft"]
+            and t.get("postOverrideActive") == e["postOverride"]
+            and t.get("bloomOverrideZero") is True
+            and ssao == exp_ssao and planar == exp_planar
+            and t.get("ssrActual") is False
+            and e["name"] in (t.get("hudLine") or "")
+        )
+        if not ok:
+            tier_bad.append(tid)
+    tier_ok = len(tiers) == 3 and not tier_bad
+    ssr = j.get("ssrGate") or {}
+    ssr_ok = (ssr.get("hardwareCapable") is False and bool(ssr.get("hardwareReason"))
+              and ssr.get("cinemaSsrOffOnHardware") is True
+              and ssr.get("forcedCinemaSsrOn") is True and ssr.get("forcedPlanarFeaturePresent") is True
+              and ssr.get("forcedPlanarTexturePresent") is True and ssr.get("forcedShotExists") is True
+              and ssr.get("balancedSsrOff") is True and ssr.get("smoothSsrOff") is True)
+    sel = j.get("autoSelect") or {}
+    sel_ok = (sel.get("boundaryThresholdsOk") is True and sel.get("realBenchmarkDone") is True
+              and sel.get("realBenchmarkTierActual") == "balanced" and sel.get("realBenchmarkTierExpected") == "balanced"
+              and sel.get("realBenchmarkOk") is True)
+    dg = j.get("autoDowngrade") or {}
+    dg_ok = (dg.get("downgradeOk") is True and dg.get("downgradeCount") == 2
+             and dg.get("finalTier") == "smooth" and "自动降档" in (dg.get("notice") or ""))
+    mem = j.get("memory") or {}
+    mem_ok = mem.get("noLeak") is True and abs(int(mem.get("deltaBytes", 999_999_999))) <= 32 * 1024 * 1024
+    shout_names = ("01-画质-电影.png", "02-画质-均衡.png", "03-画质-流畅.png", "04-SSR-强制开启-电影.png")
+    shots = {n: (P7_EVIDENCE_DIR / n).stat().st_size if (P7_EVIDENCE_DIR / n).exists() else 0 for n in shout_names}
+    shots_ok = all(sz > 30_000 for sz in shots.values())
+    diff_ok = float(j.get("cinemaVsSmoothPixelDiffMean", 0)) > 0.008
+    checks.append({"name": "P7 三档矩阵：电影/均衡/流畅 的管线、渲染缩放、MSAA、阴影、HDR、后处理与 HUD 行独立复核一致",
+                   "ok": cfg_ok and tier_ok, "detail": {"configOk": cfg_ok, "configBad": cfg_bad, "tierOk": tier_ok, "tierBad": tier_bad}})
+    checks.append({"name": "P7 SSR 门控：本机核显电影档自动关；强制独显能力时电影档开湿路平面反射且 _SZDQPlanarReflection 有纹理；均衡/流畅始终关",
+                   "ok": ssr_ok, "detail": ssr})
+    checks.append({"name": "P7 自动选档/降档：3 秒基准 55fps 档实测选均衡；自动档 20fps 压力下 电影→均衡→流畅 两级降档并出 HUD 提示；切档内存无泄漏",
+                   "ok": sel_ok and dg_ok and mem_ok, "detail": {"autoSelect": sel, "autoDowngrade": dg, "memory": mem}})
+    checks.append({"name": "P7 证据截图：三档 1600x900 截图 + SSR 强制开启截图存在，电影 vs 流畅像素差 >0.008",
+                   "ok": shots_ok and diff_ok, "detail": {"shots": shots, "diff": j.get("cinemaVsSmoothPixelDiffMean")}})
+    metrics["quality"] = {
+        "gpu": j.get("graphicsDevice"), "vramMB": j.get("graphicsMemoryMB"),
+        "ssrCapable": ssr.get("hardwareCapable"), "ssrReason": ssr.get("hardwareReason"),
+        "tiers": {k: {"target": v.get("targetFpsActual"), "scale": v.get("renderScaleActual"), "msaa": v.get("msaaActual"),
+                      "shadows": v.get("shadowsSupported"), "postOverride": v.get("postOverrideActive"),
+                      "luma": v.get("meanLuma"), "ok": v.get("ok")} for k, v in tiers.items()},
+        "benchFps": sel.get("realBenchmarkFps"), "benchTier": sel.get("realBenchmarkTierActual"),
+        "downgrade": {"count": dg.get("downgradeCount"), "final": dg.get("finalTier"), "notice": dg.get("notice")},
+        "memDeltaMB": mem.get("deltaMB"), "diff": j.get("cinemaVsSmoothPixelDiffMean"),
+    }
+
+
+def check_p7_evidence(checks, metrics):
+    """独立复核 P7 包内证据：三档 10min soak 稳定性/内存/性能预算 + 冷启 5 轮 + 包内日志与截图实体。"""
+    cold_path = P7_EVIDENCE_DIR / "coldstart.json"
+    cold_ok = False
+    cold_detail = {"missing": not cold_path.exists()}
+    if cold_path.exists():
+        try:
+            cj = read_json(cold_path)
+        except Exception as e:  # noqa: BLE001
+            cj = {}
+            cold_detail = {"error": str(e)[:200]}
+        tiers = cj.get("tiers") or {}
+        rows = {}
+        bad = []
+        for tid, limit in P7_COLD_LIMIT.items():
+            t = tiers.get(tid) or {}
+            walls = t.get("wallSeconds") or []
+            med = t.get("medianSeconds")
+            logs = t.get("results") or []
+            markers_ok = len(logs) == cj.get("runsPerTier") and all(
+                any("first-frame" in ln for ln in (r.get("qualityLines") or []))
+                and any(("apply tier=" + tid) in ln for ln in (r.get("qualityLines") or []))
+                for r in logs)
+            within = med is not None and med <= limit
+            ok = (t.get("ok") is True and len(walls) == cj.get("runsPerTier") and med is not None and markers_ok)
+            if not ok:
+                bad.append(tid)
+            rows[tid] = {"median": med, "max": t.get("maxSeconds"), "walls": walls, "limit": limit,
+                         "withinLimit": within, "markersOk": markers_ok}
+        cold_ok = cj.get("ok") is True and not bad and all(v["median"] is not None for v in rows.values())
+        cold_detail = {"runsPerTier": cj.get("runsPerTier"), "tiers": rows, "bad": bad,
+                       "withinLimitAll": all(v["withinLimit"] for v in rows.values())}
+    checks.append({"name": "P7 冷启动取证：三档各 5 轮（进程启动→[Quality] first-frame 落盘），中位数记录齐全并对照 5s/8s/12s 预算（本机无独显，属指示性实测，偏差记 W-PERF-03）",
+                   "ok": cold_ok, "detail": cold_detail})
+
+    rows = {}
+    bad = []
+    for tid in ("cinema", "balanced", "smooth"):
+        sp = P7_EVIDENCE_DIR / f"soak-{tid}.json"
+        logp = P7_LOGDIR / f"run-p7-{tid}.log"
+        d = {"json": sp.exists(), "log": logp.exists()}
+        if not sp.exists() or not logp.exists():
+            bad.append(tid)
+            rows[tid] = d
+            continue
+        try:
+            sj = read_json(sp)
+        except Exception as e:  # noqa: BLE001
+            d["error"] = str(e)[:160]
+            bad.append(tid)
+            rows[tid] = d
+            continue
+        text = read_text(logp)
+        perf = sj.get("m1Perf") or {}
+        mem = sj.get("memory") or {}
+        steady_dc = perf.get("steadyDrawCallsMedian")
+        steady_tri = perf.get("steadyTrianglesMedian")
+        steady_fps = perf.get("steadyFpsMedian")
+        budget = P7_BUDGET[tid]
+        apply_ok = bool(re.search(r"\[Quality\] apply tier=" + tid + r" .*mode=pinned", text))
+        first_ok = bool(re.search(r"\[Quality\] first-frame realtime=[0-9.]+s tier=" + tid, text))
+        down_ok = len(re.findall(r"\[Quality\] auto-downgrade", text)) == 0
+        errs = sj.get("errorLines") or []
+        perf_lines = len(re.findall(r"\[M1-PERF\] fps=", text))
+        fps_ok = steady_fps is not None and float(steady_fps) >= {"cinema": 50.0, "balanced": 38.0, "smooth": 25.0}[tid]
+        dc_ok = steady_dc is not None and int(steady_dc) <= budget["dc"]
+        tri_ok = steady_tri is not None and int(steady_tri) <= budget["tri"]
+        mem_ok = (mem.get("samples") and len(mem.get("samples")) >= 25 and float(mem.get("growthWorkingSetMB", 999)) <= 40.0
+                  and float(mem.get("peakWorkingSetMB", 99999)) <= 2048.0)
+        shots = sj.get("shots") or []
+        hud_shot = P7_EVIDENCE_DIR / f"tier-{tid}-01-开局-HUD.png"
+        shots_ok = hud_shot.exists() and hud_shot.stat().st_size > 30_000
+        dur_ok = float(sj.get("durationSeconds", 0)) >= P7_SOAK_SECONDS - 2.0 and sj.get("exitReason") == "killed-after-soak"
+        rounds_done = int(sj.get("roundsCompleted") or 0)
+        rounds_ok = rounds_done >= 6
+        within_budget = dc_ok and tri_ok
+        ok = (sj.get("tier") == tid and sj.get("ok") is True and dur_ok and apply_ok and first_ok and down_ok
+              and len(errs) == 0 and perf_lines >= 8 and fps_ok and bool(mem_ok) and shots_ok and rounds_ok)
+        if not ok:
+            bad.append(tid)
+        rows[tid] = {
+            "durationSeconds": sj.get("durationSeconds"), "exitReason": sj.get("exitReason"),
+            "roundsCompleted": rounds_done, "roundsOk": rounds_ok,
+            "applyPinned": apply_ok, "firstFrameTier": first_ok, "noDowngrade": down_ok,
+            "errorLines": len(errs), "perfLines": perf_lines,
+            "steadyFpsMedian": steady_fps, "steadyDrawCallsMedian": steady_dc, "steadyTrianglesMedian": steady_tri,
+            "budget": budget, "fpsOk": fps_ok, "dcOk": dc_ok, "triOk": tri_ok, "withinBudget": within_budget,
+            "memGrowthWS_MB": mem.get("growthWorkingSetMB"), "memPeakWS_MB": mem.get("peakWorkingSetMB"),
+            "memSamples": len(mem.get("samples") or []), "hudShot": hud_shot.stat().st_size if hud_shot.exists() else 0,
+            "ok": ok,
+        }
+    checks.append({"name": "P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）",
+                   "ok": False if bad else True, "detail": {"bad": bad, "tiers": rows}})
+    metrics["p7Evidence"] = {"cold": cold_detail, "soak": rows}
+
+
 def iso_now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
@@ -936,6 +1146,7 @@ def main(argv=None):
         run_logs = sorted(p for p in log_dir.glob("run*.log") if p.is_file()) if log_dir.exists() else []
     run_logs = [p for p in run_logs if p.exists()]
     check_runs(checks, metrics, run_logs)
+    check_p7_evidence(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

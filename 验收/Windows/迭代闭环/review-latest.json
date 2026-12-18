@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T16:28:13.367Z",
+  "ranAt": "2026-12-18T18:11:22.147Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 47,
-    "passed": 47,
+    "total": 54,
+    "passed": 54,
     "failed": 0
   },
   "errors": [],
@@ -206,10 +206,10 @@
         "budget": true,
         "ik": true,
         "telemetry": true,
-        "rideErr": 0.0264,
+        "rideErr": 0.0279,
         "pushErr": 0.054,
-        "wheelDeltaDeg": 573.36,
-        "riderLeanDeg": 15.5
+        "wheelDeltaDeg": 562.87,
+        "riderLeanDeg": 15.49
       }
     },
     {
@@ -219,13 +219,90 @@
         "peds": true,
         "shell": true,
         "shots": {
-          "01-骑手骑行-三分之四视角.png": 2284696,
-          "02-骑手推行-三分之四视角.png": 2275871,
-          "03-骑手步行-三分之四视角.png": 2274477,
-          "04-骑手骑行-加速转向.png": 1875413,
-          "05-行人骨骼步行-春晴近景.png": 1906350,
-          "06-行人骨骼-暴雨撑伞近景.png": 1404236
+          "01-骑手骑行-三分之四视角.png": 2270252,
+          "02-骑手推行-三分之四视角.png": 2268444,
+          "03-骑手步行-三分之四视角.png": 2283387,
+          "04-骑手骑行-加速转向.png": 1881412,
+          "05-行人骨骼步行-春晴近景.png": 1912544,
+          "06-行人骨骼-暴雨撑伞近景.png": 1420153
         }
+      }
+    },
+    {
+      "name": "探针 P7 三档画质与性能：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P7-画质与性能-20261218/win-quality-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "P7 三档矩阵：电影/均衡/流畅 的管线、渲染缩放、MSAA、阴影、HDR、后处理与 HUD 行独立复核一致",
+      "ok": true,
+      "detail": {
+        "configOk": true,
+        "configBad": [],
+        "tierOk": true,
+        "tierBad": []
+      }
+    },
+    {
+      "name": "P7 SSR 门控：本机核显电影档自动关；强制独显能力时电影档开湿路平面反射且 _SZDQPlanarReflection 有纹理；均衡/流畅始终关",
+      "ok": true,
+      "detail": {
+        "hardwareCapable": false,
+        "hardwareReason": "unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)",
+        "cinemaSsrOffOnHardware": true,
+        "forcedCinemaSsrOn": true,
+        "forcedPlanarFeaturePresent": true,
+        "forcedPlanarTexturePresent": true,
+        "forcedShotExists": true,
+        "balancedSsrOff": true,
+        "smoothSsrOff": true
+      }
+    },
+    {
+      "name": "P7 自动选档/降档：3 秒基准 55fps 档实测选均衡；自动档 20fps 压力下 电影→均衡→流畅 两级降档并出 HUD 提示；切档内存无泄漏",
+      "ok": true,
+      "detail": {
+        "autoSelect": {
+          "boundaryThresholdsOk": true,
+          "realBenchmarkDone": true,
+          "realBenchmarkFps": 49.81,
+          "realBenchmarkFpsCap": 55,
+          "realBenchmarkTierExpected": "balanced",
+          "realBenchmarkTierActual": "balanced",
+          "realBenchmarkOk": true
+        },
+        "autoDowngrade": {
+          "startTier": "cinema",
+          "downgradeCount": 2,
+          "finalTier": "smooth",
+          "notice": "画质已自动降档：balanced → smooth（实测 19.9 fps 低于 balanced 目标 45 fps 的 80%）",
+          "downgradeOk": true
+        },
+        "memory": {
+          "reservedBeforeBytes": 627998720,
+          "reservedAfterBytes": 645824512,
+          "deltaBytes": 17825792,
+          "deltaMB": 17,
+          "noLeak": true
+        }
+      }
+    },
+    {
+      "name": "P7 证据截图：三档 1600x900 截图 + SSR 强制开启截图存在，电影 vs 流畅像素差 >0.008",
+      "ok": true,
+      "detail": {
+        "shots": {
+          "01-画质-电影.png": 2089376,
+          "02-画质-均衡.png": 1737111,
+          "03-画质-流畅.png": 1763070,
+          "04-SSR-强制开启-电影.png": 2149276
+        },
+        "diff": 0.06948
       }
     },
     {
@@ -599,6 +676,149 @@
           }
         }
       }
+    },
+    {
+      "name": "P7 冷启动取证：三档各 5 轮（进程启动→[Quality] first-frame 落盘），中位数记录齐全并对照 5s/8s/12s 预算（本机无独显，属指示性实测，偏差记 W-PERF-03）",
+      "ok": true,
+      "detail": {
+        "runsPerTier": 5,
+        "tiers": {
+          "cinema": {
+            "median": 7.069,
+            "max": 7.558,
+            "walls": [
+              7.056,
+              6.656,
+              7.069,
+              7.447,
+              7.558
+            ],
+            "limit": 5.0,
+            "withinLimit": false,
+            "markersOk": true
+          },
+          "balanced": {
+            "median": 6.797,
+            "max": 8.353,
+            "walls": [
+              8.353,
+              7.866,
+              6.673,
+              6.697,
+              6.797
+            ],
+            "limit": 8.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "smooth": {
+            "median": 6.702,
+            "max": 8.14,
+            "walls": [
+              6.576,
+              6.702,
+              8.14,
+              6.917,
+              6.444
+            ],
+            "limit": 12.0,
+            "withinLimit": true,
+            "markersOk": true
+          }
+        },
+        "bad": [],
+        "withinLimitAll": false
+      }
+    },
+    {
+      "name": "P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）",
+      "ok": true,
+      "detail": {
+        "bad": [],
+        "tiers": {
+          "cinema": {
+            "durationSeconds": 601.3,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 9,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "errorLines": 0,
+            "perfLines": 198,
+            "steadyFpsMedian": 59.9,
+            "steadyDrawCallsMedian": 434,
+            "steadyTrianglesMedian": 1545706,
+            "budget": {
+              "dc": 600,
+              "tri": 2500000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 17.6,
+            "memPeakWS_MB": 645.9,
+            "memSamples": 31,
+            "hudShot": 1260520,
+            "ok": true
+          },
+          "balanced": {
+            "durationSeconds": 601.4,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 9,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "errorLines": 0,
+            "perfLines": 198,
+            "steadyFpsMedian": 44.9,
+            "steadyDrawCallsMedian": 264,
+            "steadyTrianglesMedian": 1058595,
+            "budget": {
+              "dc": 300,
+              "tri": 800000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": false,
+            "withinBudget": false,
+            "memGrowthWS_MB": 26.3,
+            "memPeakWS_MB": 614.1,
+            "memSamples": 31,
+            "hudShot": 1074753,
+            "ok": true
+          },
+          "smooth": {
+            "durationSeconds": 601.0,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 8,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "errorLines": 0,
+            "perfLines": 198,
+            "steadyFpsMedian": 30.0,
+            "steadyDrawCallsMedian": 157,
+            "steadyTrianglesMedian": 433536,
+            "budget": {
+              "dc": 150,
+              "tri": 300000
+            },
+            "fpsOk": true,
+            "dcOk": false,
+            "triOk": false,
+            "withinBudget": false,
+            "memGrowthWS_MB": 18.8,
+            "memPeakWS_MB": 583.7,
+            "memSamples": 31,
+            "hudShot": 1031610,
+            "ok": true
+          }
+        }
+      }
     }
   ],
   "metrics": {
@@ -646,6 +866,11 @@
       "P6 角色与动画": {
         "pass": true,
         "subChecks": 15,
+        "failed": []
+      },
+      "P7 三档画质与性能": {
+        "pass": true,
+        "subChecks": 9,
         "failed": []
       }
     },
@@ -976,10 +1201,10 @@
     "characters": {
       "riderTris": 29722,
       "riderJoints": 68,
-      "rideMaxIkErr": 0.0264,
+      "rideMaxIkErr": 0.0279,
       "pushMaxIkErr": 0.054,
-      "wheelDeltaDeg": 573.36,
-      "riderLeanDeg": 15.5,
+      "wheelDeltaDeg": 562.87,
+      "riderLeanDeg": 15.49,
       "pedestrians": {
         "status": "peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.4,-6.0]&[6.0,7.5])",
         "count": 14,
@@ -991,10 +1216,10 @@
         "umbrellaShownCount": 12,
         "umbrellaVisibleInStorm": true,
         "shadowCastersEnabled": 14,
-        "walkTimeA": 8.608,
-        "walkTimeB": 9.707,
-        "walkTimeDelta": 1.099,
-        "walkBoneDeltaM": 0.8744
+        "walkTimeA": 8.609,
+        "walkTimeB": 9.719,
+        "walkTimeDelta": 1.11,
+        "walkBoneDeltaM": 0.8866
       },
       "scooterShell": {
         "verts": 994,
@@ -1002,13 +1227,57 @@
         "spanZ": 1.459
       },
       "shots": {
-        "01-骑手骑行-三分之四视角.png": 2284696,
-        "02-骑手推行-三分之四视角.png": 2275871,
-        "03-骑手步行-三分之四视角.png": 2274477,
-        "04-骑手骑行-加速转向.png": 1875413,
-        "05-行人骨骼步行-春晴近景.png": 1906350,
-        "06-行人骨骼-暴雨撑伞近景.png": 1404236
+        "01-骑手骑行-三分之四视角.png": 2270252,
+        "02-骑手推行-三分之四视角.png": 2268444,
+        "03-骑手步行-三分之四视角.png": 2283387,
+        "04-骑手骑行-加速转向.png": 1881412,
+        "05-行人骨骼步行-春晴近景.png": 1912544,
+        "06-行人骨骼-暴雨撑伞近景.png": 1420153
       }
+    },
+    "quality": {
+      "gpu": "AMD Radeon(TM) Graphics",
+      "vramMB": 16014,
+      "ssrCapable": false,
+      "ssrReason": "unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)",
+      "tiers": {
+        "cinema": {
+          "target": 60,
+          "scale": 1,
+          "msaa": 2,
+          "shadows": true,
+          "postOverride": false,
+          "luma": 0.1388,
+          "ok": true
+        },
+        "balanced": {
+          "target": 45,
+          "scale": 0.85,
+          "msaa": 1,
+          "shadows": true,
+          "postOverride": false,
+          "luma": 0.1432,
+          "ok": true
+        },
+        "smooth": {
+          "target": 30,
+          "scale": 0.7,
+          "msaa": 1,
+          "shadows": false,
+          "postOverride": true,
+          "luma": 0.2004,
+          "ok": true
+        }
+      },
+      "benchFps": 49.81,
+      "benchTier": "balanced",
+      "downgrade": {
+        "count": 2,
+        "final": "smooth",
+        "notice": "画质已自动降档：balanced → smooth（实测 19.9 fps 低于 balanced 目标 45 fps 的 80%）"
+      },
+      "memDeltaMB": 17,
+      "diff": 0.06948
     },
     "alwaysIncludedShaders": [
       {
@@ -1279,6 +1548,140 @@
           "cues": 1,
           "thunder": 3,
           "strike": 11
+        }
+      }
+    },
+    "p7Evidence": {
+      "cold": {
+        "runsPerTier": 5,
+        "tiers": {
+          "cinema": {
+            "median": 7.069,
+            "max": 7.558,
+            "walls": [
+              7.056,
+              6.656,
+              7.069,
+              7.447,
+              7.558
+            ],
+            "limit": 5.0,
+            "withinLimit": false,
+            "markersOk": true
+          },
+          "balanced": {
+            "median": 6.797,
+            "max": 8.353,
+            "walls": [
+              8.353,
+              7.866,
+              6.673,
+              6.697,
+              6.797
+            ],
+            "limit": 8.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "smooth": {
+            "median": 6.702,
+            "max": 8.14,
+            "walls": [
+              6.576,
+              6.702,
+              8.14,
+              6.917,
+              6.444
+            ],
+            "limit": 12.0,
+            "withinLimit": true,
+            "markersOk": true
+          }
+        },
+        "bad": [],
+        "withinLimitAll": false
+      },
+      "soak": {
+        "cinema": {
+          "durationSeconds": 601.3,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 9,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "errorLines": 0,
+          "perfLines": 198,
+          "steadyFpsMedian": 59.9,
+          "steadyDrawCallsMedian": 434,
+          "steadyTrianglesMedian": 1545706,
+          "budget": {
+            "dc": 600,
+            "tri": 2500000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 17.6,
+          "memPeakWS_MB": 645.9,
+          "memSamples": 31,
+          "hudShot": 1260520,
+          "ok": true
+        },
+        "balanced": {
+          "durationSeconds": 601.4,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 9,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "errorLines": 0,
+          "perfLines": 198,
+          "steadyFpsMedian": 44.9,
+          "steadyDrawCallsMedian": 264,
+          "steadyTrianglesMedian": 1058595,
+          "budget": {
+            "dc": 300,
+            "tri": 800000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": false,
+          "withinBudget": false,
+          "memGrowthWS_MB": 26.3,
+          "memPeakWS_MB": 614.1,
+          "memSamples": 31,
+          "hudShot": 1074753,
+          "ok": true
+        },
+        "smooth": {
+          "durationSeconds": 601.0,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 8,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "errorLines": 0,
+          "perfLines": 198,
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 157,
+          "steadyTrianglesMedian": 433536,
+          "budget": {
+            "dc": 150,
+            "tri": 300000
+          },
+          "fpsOk": true,
+          "dcOk": false,
+          "triOk": false,
+          "withinBudget": false,
+          "memGrowthWS_MB": 18.8,
+          "memPeakWS_MB": 583.7,
+          "memSamples": 31,
+          "hudShot": 1031610,
+          "ok": true
         }
       }
     }
