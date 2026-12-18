@@ -157,6 +157,20 @@ public static class M0Input
         }
     }
 
+    /// <summary>喇叭（H 键，P5 音频层用）：按下当帧为 true。</summary>
+    public static bool HornPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.hKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.H);
+#endif
+        }
+    }
+
     /// <summary>全局静音开关（M）：语音/事件音/电机声一起静音，需求 10.4 可关闭。</summary>
     public static bool MuteTogglePressed
     {
