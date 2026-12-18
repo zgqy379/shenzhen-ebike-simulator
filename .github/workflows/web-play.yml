@@ -19,6 +19,9 @@ on:
       - '音频/**'
       - '.github/workflows/web-play.yml'
 
+permissions:
+  contents: read
+
 jobs:
   smoke:
     name: Web play smoke (headless)
@@ -35,6 +38,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: web/checks/package-lock.json
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.49.1
 
       - name: Install Playwright (Chromium)
         shell: bash

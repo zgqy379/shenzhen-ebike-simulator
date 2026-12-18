@@ -15,13 +15,19 @@ on:
     paths:
       - '.github/workflows/**'
       - 'CI/**'
+      - 'tools/**'
       - 'game/Config/**'
-      - 'game/Assets/Editor/Segment/**'
+      - 'game/Assets/Config/**'
+      - 'game/Assets/Editor/**'
       - 'game/Assets/Scripts/**'
       - 'game/Assets/Tests/**'
+      - 'game/Assets/Resources/ConfigBundle.json'
       - 'game/Packages/manifest.json'
       - 'game/ProjectSettings/ProjectVersion.txt'
       - 'game/Assets/Editor/BuildScript.cs'
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -67,11 +73,26 @@ jobs:
 
       - name: Run static verification
         shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
         run: |
           set -euo pipefail
           mkdir -p .build-logs
           python3 CI/verify_project.py --root . | tee .build-logs/ci-verify.txt
           python3 tools/verify_m1_config.py --root . | tee .build-logs/verify_m1_config.txt
+          python3 tools/verify_meta_guids.py --root . | tee .build-logs/verify_meta_guids.txt
+          python3 tools/verify_asset_ledger.py | tee .build-logs/verify_asset_ledger.txt
+          python3 tools/verify_audio_routing.py | tee .build-logs/verify_audio_routing.txt
+          python3 tools/verify_m1_consistency.py | tee .build-logs/verify_m1_consistency.txt
+          python3 tools/verify_no_secrets.py --root . | tee .build-logs/verify_no_secrets.txt
+
+      - name: Run events / agents self-tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .build-logs
+          dotnet run --project game/Tools/events-selftest | tee .build-logs/events-selftest.txt
+          dotnet run --project game/Tools/agents-selftest | tee .build-logs/agents-selftest.txt
 
       - name: Upload verification log
         if: always()

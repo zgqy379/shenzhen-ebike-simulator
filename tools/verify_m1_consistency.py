@@ -19,6 +19,13 @@ import os
 import re
 import sys
 
+# Windows GBK 控制台打印 U+2212（−）等字符会 UnicodeEncodeError；统一强制 UTF-8 输出
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 CFG = os.path.join(ROOT, 'game', 'Assets', 'Config')
 REQ = os.path.join(ROOT, '深圳电鸡模拟器-需求文档.md')

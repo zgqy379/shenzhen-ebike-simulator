@@ -30,6 +30,9 @@ on:
       - 'game/**'
       - '.github/workflows/webgl.yml'
 
+permissions:
+  contents: read
+
 jobs:
   build-webgl:
     name: Build WebGL (Tuanjie)

@@ -45,6 +45,9 @@ on:
 #       - 'game/**'
 #       - '.github/workflows/ios.yml'
 
+permissions:
+  contents: read
+
 jobs:
   build-ios:
     name: Build unsigned iOS IPA (hosted macOS)
