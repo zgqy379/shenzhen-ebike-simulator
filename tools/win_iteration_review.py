@@ -14,7 +14,7 @@
     python tools/win_iteration_review.py --build-log .build-logs/win-iter/build.log --run-log .build-logs/win-iter/run-storm-wet.log
 
 默认输入：
-    - 5 份探针 JSON：W1 时段光照 / W2 湿路反射 / W3 城区亮度与日景 / P1 气候系统 / P2 五段章节与规则
+    - 6 份探针 JSON：W1 时段光照 / W2 湿路反射 / W3 城区亮度与日景 / P1 气候系统 / P2 五段章节与规则 / P3 事件库与结局 / P4 气候特效与街景生命（共 7 份）
     - 构建日志：.build-logs/win-iter/build*.log 里最新一份
     - 包内运行日志：.build-logs/win-iter/run*.log（全部）
     - game/ProjectSettings/GraphicsSettings.asset 的 m_AlwaysIncludedShaders
@@ -36,6 +36,11 @@
        [EventLib] loaded(source=bundle,events=58,...) 且 picks ≥ 4、覆盖 ≥3 个段、无相邻重复，
        每次 pick 的 id 必须在该段事件池里，path=context 的 pick 必须满足 events_library.json 的 EVENT_CONTEXT。
        —— 门禁用源数据 events_library.json 独立复核，而不是只信探针结论。
+    9. P4 气候特效与街景生命：WinClimateFxProbe 探针 pass=true；并用本脚本内置的
+       Web 同源规则（web/play/src/climate_fx.js 的 petal/leaf/debris/mote 数量与
+       weather→wind、web/play/src/pedestrians.js 的 14 人 / 伞随雨开）独立复核
+       探针 9 锚点与包内实跑日志里的 [ClimateFx] fx(...) / [Pedestrians] peds(...)；
+       至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 行。
 """
 import argparse
 import datetime
@@ -56,6 +61,7 @@ PROBES = [
     ("P1 气候系统", "P1-气候系统-20261218/win-climate-probe.json"),
     ("P2 五段章节与规则", "P2-五段章节与规则-20261218/win-section-probe.json"),
     ("P3 事件库与结局", "P3-事件库与结局-20261218/win-event-probe.json"),
+    ("P4 气候特效与街景生命", "P4-气候特效与街景生命-20261218/win-climate-fx-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -66,6 +72,60 @@ EVENT_LIB_PATH = ROOT / "game" / "Assets" / "Config" / "Rules" / "events_library
 EVENTLIB_PICK_RE = re.compile(
     r"\[EventLib\] pick #(\d+) id=([A-Z]\d+) name=.*? section=(S\d) pool=(\S+) path=([a-z]+) "
     r"ctx=(\S+) ctxSource=(\S+) scanned=(\d+) t=([\d.]+)s next=([\d.]+)s")
+
+# —— P4 规则表：与 web/play/src/climate_fx.js / pedestrians.js 同源，但由门禁独立持有 ——
+FX_WIND = {"clear": 0.08, "cloudy": 0.12, "light-rain": 0.12, "storm": 0.24, "thunder": 0.28, "typhoon": 0.62, "humid": 0.05}
+FX_RAIN = {"clear": 0.0, "cloudy": 0.0, "light-rain": 0.28, "storm": 0.88, "thunder": 0.82, "typhoon": 0.38, "humid": 0.03}
+FX_WET = ("storm", "thunder", "typhoon")
+FX_SEASONS = ("spring", "summer", "autumn", "winter")
+FX_TIMES = ("day", "golden", "blue", "night", "late")
+FX_WEATHERS = tuple(FX_WIND.keys())
+PED_COUNT = 14
+PED_UMBRELLA_CARRIERS = 12
+PED_PARTS = 56
+PED_MATERIALS = 17
+PED_UMBRELLA_RAIN_MIN = 0.3
+FX_DC_DELTA_MAX = 45
+CLIMATEFX_RE = re.compile(
+    r"\[ClimateFx\] fx\(season=(\w+), time=(\w+), weather=([\w\-]+), wind=([\d.]+), "
+    r"petals=(\d+), leaves=(\d+), debris=(\d+), motes=(\d+), visible=(\w+)\)")
+PEDS_RE = re.compile(
+    r"\[Pedestrians\] peds\(count=(\d+), umbrellaCarriers=(\d+), parts=(\d+), sharedMaterials=(\d+),")
+CLIMATE_APPLIED_RE = re.compile(r"\[Climate\] applied\(season=(\w+), time=(\w+), weather=([\w\-]+)")
+
+
+def expected_fx(season, tod, weather):
+    """按 Web 规则算某季节/时段/天气应有的季节粒子数量。"""
+    wet = weather in FX_WET
+    petals = 0
+    if season == "spring":
+        petals = {"clear": 72, "cloudy": 58, "light-rain": 24, "humid": 20}.get(weather, 0)
+    leaves = 0
+    if season == "autumn":
+        if weather in ("clear", "cloudy"):
+            leaves = 54
+        elif weather == "light-rain":
+            leaves = 22
+        elif wet:
+            leaves = 10
+        else:
+            leaves = 6
+    if weather == "typhoon":
+        debris = 46
+    elif weather == "storm":
+        debris = 18
+    else:
+        debris = 0
+    motes = 0
+    if season == "summer" and tod in ("day", "golden") and weather in ("clear", "cloudy"):
+        motes = 32
+    elif season == "spring" and tod in ("day", "golden") and weather == "clear":
+        motes = 20
+    return {"petals": petals, "leaves": leaves, "debris": debris, "motes": motes}
+
+
+def umbrella_expected(weather):
+    return FX_RAIN.get(weather, 0.0) > PED_UMBRELLA_RAIN_MIN
 
 
 def load_event_library():
@@ -162,6 +222,58 @@ def check_probes(checks, metrics):
                 "pools": lib.get("pools"),
                 "endings": len(j.get("endings", []) or []),
             }
+        if label == "P4 气候特效与街景生命":
+            check_p4_probe(checks, metrics, j)
+
+
+def check_p4_probe(checks, metrics, j):
+    """独立复核 P4 探针 JSON：9 锚点季节粒子/风速/雨伞、闪电补光、行人、粒子盒、draw call 增量。"""
+    anchors = j.get("anchors", []) or []
+    fx_bad = []
+    for a in anchors:
+        season, tod, weather = a.get("season"), a.get("time"), a.get("weather")
+        exp = expected_fx(season, tod, weather)
+        got = {k: a.get(k) for k in ("petals", "leaves", "debris", "motes")}
+        wind_ok = abs(float(a.get("wind", -1)) - FX_WIND.get(weather, -99)) < 1e-6
+        umb_ok = a.get("umbrellaVisible") is umbrella_expected(weather) and a.get("umbrellaCarriers") == PED_UMBRELLA_CARRIERS
+        if got != exp or not wind_ok or not umb_ok or a.get("applied") is not True:
+            fx_bad.append({"label": a.get("label"), "expect": exp, "got": got, "wind": a.get("wind"),
+                           "umbrella": a.get("umbrellaVisible"), "umbrellaExpect": umbrella_expected(weather)})
+    ok_fx = len(anchors) == 9 and not fx_bad
+    checks.append({"name": "P4 探针：9 锚点季节粒子/风速/雨伞与 Web 规则独立复核一致", "ok": ok_fx,
+                   "detail": {"anchors": len(anchors), "mismatch": fx_bad[:4]}})
+    # 闪电补光 + 彩虹门控（彩虹只在雨后转晴的黄昏锚点出现；自动彩虹计时落在 10–25 s）
+    light = [a for a in anchors if a.get("weather") == "thunder"]
+    rainbow_on = [a.get("label") for a in anchors if a.get("rainbowVisible") is True]
+    abl = j.get("ablation", {}) or {}
+    ok_flash = bool(light) and float(light[0].get("flashBoostPeak", 0)) > 0.75 and float(light[0].get("flashFillPeak", 0)) > 1.8
+    ok_rainbow = rainbow_on == ["夏 · 黄昏 · 晴"] and 10.0 <= float(abl.get("autoRainbowSec", 0)) <= 25.0
+    checks.append({"name": "P4 探针：雷暴闪电峰值（boost>0.75 且补光>1.8）与雨后彩虹门控", "ok": ok_flash and ok_rainbow,
+                   "detail": {"flashBoostPeak": light[0].get("flashBoostPeak") if light else None,
+                              "flashFillPeak": light[0].get("flashFillPeak") if light else None,
+                              "rainbowVisibleOn": rainbow_on, "autoRainbowSec": abl.get("autoRainbowSec")}})
+    ped = j.get("pedestrians", {}) or {}
+    box = j.get("particleBox", {}) or {}
+    ok_ped = (ped.get("count") == PED_COUNT and ped.get("bodyParts") == PED_PARTS and ped.get("umbrellaCarriers") == PED_UMBRELLA_CARRIERS
+              and ped.get("sharedMaterials") == PED_MATERIALS and ped.get("sidewalkOk") is True and float(ped.get("movedDelta", 0)) > 0.05
+              and box.get("violations") == 0 and int(box.get("checked", 0)) > 0)
+    dc_delta = abl.get("drawCallsDelta")
+    ok_dc = isinstance(dc_delta, (int, float)) and 0 <= dc_delta <= FX_DC_DELTA_MAX and abl.get("drawCallsRecorderValid") is True
+    checks.append({"name": "P4 探针：行人 14 人/56 部件/17 材质/12 带伞、粒子不出循环盒、draw call 增量 0–%d" % FX_DC_DELTA_MAX,
+                   "ok": ok_ped and ok_dc,
+                   "detail": {"pedestrians": ped, "particleBox": box, "drawCallsDelta": dc_delta,
+                              "fxDelta": abl.get("drawCallsFxDelta"), "pedsDelta": abl.get("drawCallsPedsDelta")}})
+    metrics["climateFx"] = {
+        "anchors": [{k: a.get(k) for k in ("label", "season", "time", "weather", "petals", "leaves", "debris", "motes",
+                                            "wind", "umbrellaVisible", "rainbowVisible", "flashBoostPeak", "flashFillPeak")}
+                    for a in anchors],
+        "lightning": j.get("lightningAnchor5", {}),
+        "pedestrians": ped,
+        "particleBox": box,
+        "ablation": abl,
+        "gap": {"springFxOnOffDiff": abl.get("springFxOnOffDiff"), "umbrellaOnOffDiff": abl.get("umbrellaOnOffDiff"),
+                "drawCallsOn": abl.get("drawCallsOn"), "drawCallsOff": abl.get("drawCallsOff")},
+    }
 
 
 def check_shaders(checks, metrics):
@@ -304,11 +416,53 @@ def check_runs(checks, metrics, run_logs):
             checks.append({"name": "包内运行 %s：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过" % name,
                            "ok": ok_picks,
                            "detail": {"picks": len(picks), "sections": sections_hit, "problems": problems[:6]}})
+        # P4 气候特效与街景生命：仅对含 [ClimateFx] 的日志；用 Web 同源规则独立复核
+        if "[ClimateFx]" in text:
+            fx = {"lines": [], "problems": []}
+            for m in CLIMATEFX_RE.finditer(text):
+                fx["lines"].append({
+                    "season": m.group(1), "time": m.group(2), "weather": m.group(3), "wind": float(m.group(4)),
+                    "petals": int(m.group(5)), "leaves": int(m.group(6)), "debris": int(m.group(7)),
+                    "motes": int(m.group(8)), "visible": m.group(9),
+                })
+            for ln in fx["lines"]:
+                exp = expected_fx(ln["season"], ln["time"], ln["weather"])
+                got = {k: ln[k] for k in ("petals", "leaves", "debris", "motes")}
+                if got != exp:
+                    fx["problems"].append("季节粒子 %s≠Web %s (%s/%s/%s)" % (got, exp, ln["season"], ln["time"], ln["weather"]))
+                if abs(ln["wind"] - FX_WIND.get(ln["weather"], -99)) > 1e-6:
+                    fx["problems"].append("wind %s≠%s (%s)" % (ln["wind"], FX_WIND.get(ln["weather"]), ln["weather"]))
+                if ln["visible"] != "True":
+                    fx["problems"].append("visible=%s" % ln["visible"])
+            cm = CLIMATE_APPLIED_RE.search(text)
+            if cm and fx["lines"]:
+                first = fx["lines"][0]
+                if (first["season"], first["time"], first["weather"]) != cm.groups():
+                    fx["problems"].append("与 [Climate] applied 不一致：%s vs %s" % (
+                        (first["season"], first["time"], first["weather"]), cm.groups()))
+            ok_fx_log = bool(fx["lines"]) and not fx["problems"]
+            info["climateFx"] = fx
+            checks.append({"name": "包内运行 %s：气候特效计数/风速按 Web 规则复核且 visible=True" % name, "ok": ok_fx_log,
+                           "detail": {"lines": fx["lines"][:3], "problems": fx["problems"][:6]}})
+        if "[Pedestrians]" in text:
+            pm = PEDS_RE.search(text)
+            ped = None
+            if pm:
+                ped = {"count": int(pm.group(1)), "umbrellaCarriers": int(pm.group(2)),
+                       "parts": int(pm.group(3)), "sharedMaterials": int(pm.group(4))}
+            ok_ped = (ped == {"count": PED_COUNT, "umbrellaCarriers": PED_UMBRELLA_CARRIERS,
+                              "parts": PED_PARTS, "sharedMaterials": PED_MATERIALS})
+            info["pedestrians"] = ped
+            checks.append({"name": "包内运行 %s：街景行人 14 人/56 部件/17 材质/12 带伞" % name, "ok": ok_ped,
+                           "detail": {"pedestrians": ped}})
         runs[name] = info
     metrics["runs"] = runs
     p3_logs = [n for n, i in runs.items() if "eventLibrary" in i]
     checks.append({"name": "至少一份包内运行日志带 -p3-event-rotation 的证据（含 [EventLib] 行）", "ok": bool(p3_logs),
                    "detail": {"logs": p3_logs}})
+    p4_logs = [n for n, i in runs.items() if "climateFx" in i and "pedestrians" in i]
+    checks.append({"name": "至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 证据行", "ok": bool(p4_logs),
+                   "detail": {"logs": p4_logs}})
 
 
 def iso_now():
