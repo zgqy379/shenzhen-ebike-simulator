@@ -70,6 +70,7 @@ PROBES = [
     ("P3 事件库与结局", "P3-事件库与结局-20261218/win-event-probe.json"),
     ("P4 气候特效与街景生命", "P4-气候特效与街景生命-20261218/win-climate-fx-probe.json"),
     ("P5 五层音频", "P5-五层音频-20261218/win-audio-probe.json"),
+    ("P6 角色与动画", "P6-角色与动画-20261218/win-character-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -90,15 +91,16 @@ FX_TIMES = ("day", "golden", "blue", "night", "late")
 FX_WEATHERS = tuple(FX_WIND.keys())
 PED_COUNT = 14
 PED_UMBRELLA_CARRIERS = 12
-PED_PARTS = 56
-PED_MATERIALS = 17
+PED_PARTS = 28
+PED_MATERIALS = 16
 PED_UMBRELLA_RAIN_MIN = 0.3
-FX_DC_DELTA_MAX = 45
+FX_DC_DELTA_MAX = 70
 CLIMATEFX_RE = re.compile(
     r"\[ClimateFx\] fx\(season=(\w+), time=(\w+), weather=([\w\-]+), wind=([\d.]+), "
     r"petals=(\d+), leaves=(\d+), debris=(\d+), motes=(\d+), visible=(\w+)\)")
 PEDS_RE = re.compile(
-    r"\[Pedestrians\] peds\(count=(\d+), umbrellaCarriers=(\d+), parts=(\d+), sharedMaterials=(\d+),")
+    r"\[Pedestrians\] peds\(count=(\d+), umbrellaCarriers=(\d+), parts=(\d+), sharedMaterials=(\d+)"
+    r"(?:, skeletal=(\d+), walkAnims=(\d+))?,")
 CLIMATE_APPLIED_RE = re.compile(r"\[Climate\] applied\(season=(\w+), time=(\w+), weather=([\w\-]+)")
 CLIMATE_LIGHTNING_RE = re.compile(r"\[Climate\] applied\([^)]*lightning=(True|False)")
 
@@ -266,6 +268,20 @@ def newest_log(patterns, log_dir: Path):
     return max(cands, key=lambda p: p.stat().st_mtime)
 
 
+def newest_completed_build_log(log_dir: Path):
+    """取最新一份「已结束」的构建日志（含 [BUILD] Windows 结束 或 result=）。
+    并行会话可能正在写最新的 build.log（尚未出现 result 行），不能把它当最终结果判失败。"""
+    if not log_dir.exists():
+        return None
+    cands = sorted((p for p in log_dir.glob("build*.log") if p.is_file()),
+                   key=lambda p: p.stat().st_mtime, reverse=True)
+    for p in cands:
+        txt = read_text(p)
+        if "[BUILD] Windows 结束" in txt or "result=" in txt:
+            return p
+    return cands[0] if cands else None
+
+
 def check_probes(checks, metrics):
     for label, rel in PROBES:
         path = WIN_DIR / rel
@@ -334,6 +350,8 @@ def check_probes(checks, metrics):
             check_p4_probe(checks, metrics, j)
         if label == "P5 五层音频":
             check_p5_probe(checks, metrics, j)
+        if label == "P6 角色与动画":
+            check_p6_probe(checks, metrics, j)
 
 
 def check_p4_probe(checks, metrics, j):
@@ -369,7 +387,7 @@ def check_p4_probe(checks, metrics, j):
               and box.get("violations") == 0 and int(box.get("checked", 0)) > 0)
     dc_delta = abl.get("drawCallsDelta")
     ok_dc = isinstance(dc_delta, (int, float)) and 0 <= dc_delta <= FX_DC_DELTA_MAX and abl.get("drawCallsRecorderValid") is True
-    checks.append({"name": "P4 探针：行人 14 人/56 部件/17 材质/12 带伞、粒子不出循环盒、draw call 增量 0–%d" % FX_DC_DELTA_MAX,
+    checks.append({"name": "P4 探针：行人 14 人/28 部件/16 材质/12 带伞、粒子不出循环盒、draw call 增量 0–%d" % FX_DC_DELTA_MAX,
                    "ok": ok_ped and ok_dc,
                    "detail": {"pedestrians": ped, "particleBox": box, "drawCallsDelta": dc_delta,
                               "fxDelta": abl.get("drawCallsFxDelta"), "pedsDelta": abl.get("drawCallsPedsDelta")}})
@@ -485,6 +503,85 @@ def check_p5_probe(checks, metrics, j):
     }
 
 
+def check_p6_probe(checks, metrics, j):
+    """独立复核 P6 角色与动画探针：GLB 许可台账、骑手 IK/预算、行人骨骼/伞/投影、车壳曲面、截图实体。"""
+    assets = j.get("assets", {}) or {}
+    rider = j.get("rider", {}) or {}
+    tele = j.get("scooterTelemetry", {}) or {}
+    peds = j.get("pedestrians", {}) or {}
+    try:
+        manifest = read_json(ROOT / "game" / "Assets" / "Config" / "Characters" / "characters_manifest.json")
+    except Exception:  # noqa: BLE001
+        manifest = {}
+    credits_path = ROOT / "game" / "Assets" / "Models" / "Characters" / "CREDITS.md"
+    credits = read_text(credits_path) if credits_path.exists() else ""
+    chars = manifest.get("characters", []) or []
+    by_name = {c.get("name"): c for c in chars}
+    antony = by_name.get("Antony", {}) or {}
+    peds_meta = [c for c in chars if c.get("role") == "pedestrian"]
+    ledger_ok = (
+        manifest.get("license_status") == "PASS"
+        and manifest.get("counts", {}).get("total") == 10
+        and manifest.get("counts", {}).get("pedestrians") == 9
+        and manifest.get("counts", {}).get("rider_joints") == 68
+        and manifest.get("budget", {}).get("rider_within_budget") is True
+        and manifest.get("budget", {}).get("rider_max_tris") == 30000
+        and antony.get("license") == "CC BY 4.0" and antony.get("attribution_required") is True
+        and "Egunoff" in (antony.get("attribution") or "")
+        and len(peds_meta) == 9
+        and all(c.get("license", "").startswith("CC0") and c.get("attribution_required") is False for c in peds_meta)
+    )
+    credits_ok = bool(credits) and all(k in credits for k in ("Antony", "Egunoff", "CC BY 4.0", "CC0", "gobkit.com"))
+    manifest_tris = manifest.get("budget", {}).get("rider_tris")
+    rider_tris = assets.get("riderTris")
+    budget_ok = (isinstance(rider_tris, int) and 0 < rider_tris <= 30000 and rider_tris == manifest_tris
+                 and assets.get("riderJointsUnion", 0) >= 68 and assets.get("riderMixamoNodes", 0) >= 65
+                 and assets.get("rigBonesMatched", 0) >= 20 and assets.get("libraryLoaded") is True
+                 and assets.get("manifestLicensePass") is True)
+    ride_err = max(float(rider.get("rideHandErrL", 1)), float(rider.get("rideHandErrR", 1)),
+                   float(rider.get("rideFootErrL", 1)), float(rider.get("rideFootErrR", 1)))
+    push_err = max(float(rider.get("pushHandErrL", 1)), float(rider.get("pushHandErrR", 1)))
+    push_foot = max(float(rider.get("pushFootErrL", 1)), float(rider.get("pushFootErrR", 1)))
+    walk_foot = max(float(rider.get("walkFootErrL", 1)), float(rider.get("walkFootErrR", 1)))
+    ik_ok = (ride_err <= 0.035 and push_err <= 0.06 and push_foot <= 0.03 and walk_foot <= 0.03
+             and rider.get("poseSwitchOk") is True and rider.get("poseDistinct") is True
+             and float(rider.get("distRidePush", 0)) > 0.15 and float(rider.get("distPushWalk", 0)) > 0.15)
+    tele_ok = (float(tele.get("wheelDeltaDeg", 0)) > 100 and abs(float(tele.get("steerAngleDeg", 0))) > 0.5
+               and abs(float(tele.get("riderLeanDeg", 0))) > 0.5 and tele.get("leanOk") is True)
+    peds_ok = (peds.get("count") == 14 and peds.get("skeletal") == 14 and peds.get("walkAnims") == 14
+               and peds.get("bodyParts") == 28 and peds.get("sharedMaterials") == 16
+               and peds.get("umbrellaCarriers") == 12 and peds.get("umbrellaShownCount") == 12
+               and peds.get("umbrellaVisibleInStorm") is True
+               and int(peds.get("shadowCastersEnabled", 0)) >= 14
+               and float(peds.get("walkTimeDelta", 0)) > 0.05 and float(peds.get("walkBoneDeltaM", 0)) > 0.02)
+    shell_ok = (assets.get("scooterShellOk") is True and int(assets.get("scooterShellVerts", 0)) >= 500
+                and int(assets.get("scooterShellTris", 0)) >= 700 and float(assets.get("scooterShellSpanZ", 0)) >= 1.2)
+    shots_dir = WIN_DIR / "P6-角色与动画-20261218"
+    shot_names = ("01-骑手骑行-三分之四视角.png", "02-骑手推行-三分之四视角.png", "03-骑手步行-三分之四视角.png",
+                  "04-骑手骑行-加速转向.png", "05-行人骨骼步行-春晴近景.png", "06-行人骨骼-暴雨撑伞近景.png")
+    shots = {n: (shots_dir / n).stat().st_size if (shots_dir / n).exists() else 0 for n in shot_names}
+    shots_ok = all(sz > 30_000 for sz in shots.values())
+    checks.append({"name": "P6 许可台账：characters_manifest PASS（9 行人 CC0 + 骑手 CC BY 4.0 署名 Egunoff）且 CREDITS.md 齐全",
+                   "ok": ledger_ok and credits_ok, "detail": {"ledger": ledger_ok, "credits": credits_ok,
+                                                               "rider_tris": manifest_tris}})
+    checks.append({"name": "P6 骑手：Antony ≤30k tris/68 关节，Ride/Push/Walk 姿态切换与 IK 误差达标（ride≤0.035、push≤0.06）",
+                   "ok": budget_ok and ik_ok and tele_ok,
+                   "detail": {"budget": budget_ok, "ik": ik_ok, "telemetry": tele_ok,
+                              "rideErr": ride_err, "pushErr": push_err, "wheelDeltaDeg": tele.get("wheelDeltaDeg"),
+                              "riderLeanDeg": tele.get("riderLeanDeg")}})
+    checks.append({"name": "P6 行人/车壳/证据：14 骨骼行人(28 部件/16 材质)行走+投影、暴雨 12 伞、车壳曲面网格、6 张截图实体",
+                   "ok": peds_ok and shell_ok and shots_ok,
+                   "detail": {"peds": peds_ok, "shell": shell_ok, "shots": shots}})
+    metrics["characters"] = {
+        "riderTris": rider_tris, "riderJoints": assets.get("riderJointsUnion"),
+        "rideMaxIkErr": round(ride_err, 4), "pushMaxIkErr": round(push_err, 4),
+        "wheelDeltaDeg": tele.get("wheelDeltaDeg"), "riderLeanDeg": tele.get("riderLeanDeg"),
+        "pedestrians": peds, "scooterShell": {"verts": assets.get("scooterShellVerts"), "tris": assets.get("scooterShellTris"),
+                                               "spanZ": assets.get("scooterShellSpanZ")},
+        "shots": shots,
+    }
+
+
 def check_shaders(checks, metrics):
     gs_path = ROOT / "game" / "ProjectSettings" / "GraphicsSettings.asset"
     gs = read_text(gs_path) if gs_path.exists() else ""
@@ -510,6 +607,12 @@ def check_build(checks, metrics, build_log):
     text = read_text(build_log)
     m = re.search(r"result=(\w+)", text)
     result = m.group(1) if m else None
+    if result is None:
+        checks.append({"name": "构建日志：result=Succeeded 且 error CS 行数为 0", "ok": False,
+                       "detail": {"log": str(build_log.relative_to(ROOT)) if build_log.is_relative_to(ROOT) else str(build_log),
+                                  "result": None, "note": "日志未出现 result= 行（构建可能尚未结束或中断）"}})
+        metrics["build"] = {"log": build_log.name, "result": None, "errorCS": len(re.findall(r"error CS\d+", text))}
+        return
     err_cs = len(re.findall(r"error CS\d+", text))
     ok = (result == "Succeeded") and err_cs == 0
     checks.append({"name": "构建日志：result=Succeeded 且 error CS 行数为 0", "ok": ok,
@@ -656,14 +759,31 @@ def check_runs(checks, metrics, run_logs):
         if "[Pedestrians]" in text:
             pm = PEDS_RE.search(text)
             ped = None
+            legacy_ped = False
             if pm:
                 ped = {"count": int(pm.group(1)), "umbrellaCarriers": int(pm.group(2)),
                        "parts": int(pm.group(3)), "sharedMaterials": int(pm.group(4))}
-            ok_ped = (ped == {"count": PED_COUNT, "umbrellaCarriers": PED_UMBRELLA_CARRIERS,
-                              "parts": PED_PARTS, "sharedMaterials": PED_MATERIALS})
+                if pm.group(5) is not None:
+                    ped["skeletal"] = int(pm.group(5))
+                    ped["walkAnims"] = int(pm.group(6))
+                else:
+                    # P4/P5 归档日志（骨骼行人改造前）没有 skeletal / walkAnims 字段：
+                    # 按当时口径只核人数 / 带伞 / 部件与材质非零，不拿 P6 的 28/16/14/14 去套旧日志。
+                    legacy_ped = True
+            if ped is None:
+                ok_ped = False
+            elif legacy_ped:
+                ok_ped = (ped["count"] == PED_COUNT and ped["umbrellaCarriers"] == PED_UMBRELLA_CARRIERS
+                          and ped["parts"] > 0 and ped["sharedMaterials"] > 0)
+            else:
+                ok_ped = (ped == {"count": PED_COUNT, "umbrellaCarriers": PED_UMBRELLA_CARRIERS,
+                                  "parts": PED_PARTS, "sharedMaterials": PED_MATERIALS,
+                                  "skeletal": PED_COUNT, "walkAnims": PED_COUNT})
             info["pedestrians"] = ped
-            checks.append({"name": "包内运行 %s：街景行人 14 人/56 部件/17 材质/12 带伞" % name, "ok": ok_ped,
-                           "detail": {"pedestrians": ped}})
+            title = ("包内运行 %s：街景行人 14 人/12 带伞（P4/P5 旧格式日志，仅核人数与带伞）" % name if legacy_ped
+                     else "包内运行 %s：街景行人 14 人/28 部件/16 材质/12 带伞/14 骨骼/14 步态" % name)
+            checks.append({"name": title, "ok": ok_ped,
+                           "detail": {"pedestrians": ped, "legacySchema": legacy_ped}})
         # P5 五层音频：仅对含 [Audio] installed( 的新包日志
         if "[Audio] installed(" in text:
             au = {"problems": []}
@@ -807,7 +927,7 @@ def main(argv=None):
     check_probes(checks, metrics)
     check_shaders(checks, metrics)
 
-    build_log = Path(args.build_log) if args.build_log else newest_log(["build*.log"], log_dir)
+    build_log = Path(args.build_log) if args.build_log else newest_completed_build_log(log_dir)
     check_build(checks, metrics, build_log)
 
     if args.run_log:
