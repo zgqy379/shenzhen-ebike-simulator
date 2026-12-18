@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
   "generatedBy": "P3 Windows 同步 Web 成品线 · 7 结局判定表（2026-12-18）",
+  "id": "endings",
+  "title": "7 结局判定表",
+  "description": "按 order 升序首条命中即结局；条件字段与文本占位符口径见 note。",
   "source": "web/play/src/sim.js computeEnding（需求 4.4 失败与结局优先级）",
+  "sources": [
+    "web/play/src/sim.js computeEnding（需求 4.4 失败与结局优先级）",
+    "深圳电鸡模拟器-需求文档.md 4.4 失败与结局"
+  ],
   "note": "按 order 升序首条命中即结局。条件字段：crashesMin=摔车次数≥；batteryMax=电量≤；walletBelow=钱包<；finesMin=罚款次数≥；finesEq=罚款次数=；statusBelow=心态<；statusMin=心态≥；clockMaxMinutes=到家时刻≤（19:30=1170 分）；chronicleIncludes=见闻录含；anyOf=任一子条件；default=true 兜底。文本占位符：{clock}=HH:MM、{fines}=罚款次数。",
   "endings": [
     {

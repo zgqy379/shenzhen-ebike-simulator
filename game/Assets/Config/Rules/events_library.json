@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
   "generatedBy": "tools/export_win_event_library.mjs（P3 Windows 同步 Web 成品线 · 事件库 58）",
+  "id": "events_library",
+  "title": "事件库 58（46 扩展 + 12 M1）",
+  "description": "Windows 侧 RideEventScheduler/EndingEvaluator 读取的事件库；46 条扩展事件 + 12 条 M1 事件 = 58。",
   "source": "web/play/src/events46.js（EXTRA_EVENTS / EXTRA_OUTCOMES / EXTRA_AUTO / EXTRA_DEFAULT_CHOICE / EVENT_CONTEXT / SECTION_EVENT_POOLS）+ web/play/src/sim.js（DEFAULT_CHOICE / EVENT_CYCLE / scheduleNext）",
+  "sources": [
+    "web/play/src/events46.js（EXTRA_EVENTS / EXTRA_OUTCOMES / EXTRA_AUTO / EXTRA_DEFAULT_CHOICE / EVENT_CONTEXT / SECTION_EVENT_POOLS）",
+    "web/play/src/sim.js（DEFAULT_CHOICE / EVENT_CYCLE / scheduleNext）",
+    "深圳电鸡模拟器-需求文档.md 7. 遭遇事件库"
+  ],
   "note": "46 条扩展事件（webExtended）+ 12 条 M1 事件（m1Events，定义见 Config/Events/*.json）= 58。键名与 Web 一致；Windows 侧 RideEventScheduler/EndingEvaluator 读本文件。",
   "m1Events": [
     "T01",
