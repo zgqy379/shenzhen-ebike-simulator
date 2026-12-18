@@ -121,7 +121,16 @@ public sealed class ClimateDirector : MonoBehaviour
     public bool RainActive { get { return _rain != null && _rain.isPlaying && RainRate > 0.001f; } }
     public bool WeatherVolumeActive { get { return _weatherVol != null && _colorAdj != null; } }
     public float EffectivePostExposure { get; private set; }
+    /// <summary>P4 闪电屏闪：当前帧补曝光强度 0..1（对应 0.10 s 衰减包络）。</summary>
+    public float FlashBoost { get; private set; }
+    /// <summary>P4 闪电补光：当前帧 M0_FlashFill 强度（2.4 × 包络）。</summary>
+    public float FlashFillIntensity { get; private set; }
+    /// <summary>自上次 Apply 以来观察到的最大补曝光包络（探针断言屏闪确实发生过）。</summary>
+    public float FlashBoostPeak { get; private set; }
+    /// <summary>自上次 Apply 以来观察到的最大补光强度。</summary>
+    public float FlashFillPeak { get; private set; }
 
+    private Light _flashFill;
     private TimeOfDayDriver _tod;
     private Light _sun;
     private Color _baseSunColor;
@@ -245,11 +254,14 @@ public sealed class ClimateDirector : MonoBehaviour
         // v1.1：天气调色 Volume（叠加在时段 ColorAdjustments 之上）与雨幕粒子
         EnsureWeatherVolume();
         EnsureRain();
+        EnsureFlashFill();
 
         _rng = new System.Random(20261218);
         _flashLeft = 0f;
         _flashCount = 0;
         _flashTimer = Lightning ? 0.12f : 0f;
+        FlashBoost = 0f; FlashFillIntensity = 0f; FlashBoostPeak = 0f; FlashFillPeak = 0f;
+        if (_flashFill != null) { _flashFill.enabled = false; _flashFill.intensity = 0f; }
 
         Applied = true;
         LastStatus = string.Format(
@@ -259,6 +271,10 @@ public sealed class ClimateDirector : MonoBehaviour
             _tod.Hour, Wetness, BrakeMul, Lightning, Label);
         Debug.Log("[Climate] " + LastStatus);
         ApplyWeather();
+
+        // P4 气候特效（季节粒子 + 彩虹）：随气候一起安装/切换；不带 -climate 时不会走到这里
+        ClimateFxDirector fx = ClimateFxDirector.Ensure();
+        if (fx != null) fx.Apply(season, time, weather);
     }
 
     private static Light FindSun()
@@ -372,6 +388,19 @@ public sealed class ClimateDirector : MonoBehaviour
         // 环境光压暗（时段驱动把 ambientIntensity 写在 RenderSettings 上，这里按天气乘倍数）
         RenderSettings.ambientIntensity = _baseAmbientIntensity * ClimateCatalog.WeatherAmbientMul[wi];
 
+        // 闪电屏闪包络（P4）：0.10 s 内由 1 衰减到 0；补曝光 + 补光都在包络内
+        float flashEnv = _flashLeft > 0f ? Mathf.Clamp01(_flashLeft / 0.10f) : 0f;
+        FlashBoost = flashEnv;
+        if (flashEnv > FlashBoostPeak) FlashBoostPeak = flashEnv;
+        if (_flashFill != null)
+        {
+            float fi = 2.4f * flashEnv;
+            FlashFillIntensity = fi;
+            if (fi > FlashFillPeak) FlashFillPeak = fi;
+            _flashFill.enabled = flashEnv > 0.001f;
+            _flashFill.intensity = fi;
+        }
+
         // 天气调色：叠加在当段 TimeOfDay Volume 的 ColorAdjustments 之上（晴的增量全 0，不改变原观感）
         if (_colorAdj != null)
         {
@@ -379,7 +408,7 @@ public sealed class ClimateDirector : MonoBehaviour
             Color baseFilter;
             ReadTodColorBase(out basePe, out baseCt, out baseSa, out baseFilter);
             float pe = basePe + ClimateCatalog.WeatherPostExposureDelta[wi];
-            _colorAdj.postExposure.value = pe;
+            _colorAdj.postExposure.value = pe + flashEnv * 1.3f; // 屏闪补曝光（EffectivePostExposure 只记气候基值，探针可比）
             _colorAdj.contrast.value = Mathf.Clamp(baseCt + ClimateCatalog.WeatherContrastDelta[wi], -100f, 100f);
             _colorAdj.saturation.value = Mathf.Clamp(baseSa + ClimateCatalog.WeatherSaturationDelta[wi], -100f, 100f);
             Color f = baseFilter * ClimateCatalog.Hex(ClimateCatalog.WeatherFilterHex[wi]);
@@ -492,5 +521,20 @@ public sealed class ClimateDirector : MonoBehaviour
         _rainRenderer.receiveShadows = false;
         _rain.Stop();
         Debug.Log("[Climate] rain system ready; shader=" + (sh != null ? sh.name : "null"));
+    }
+
+    /// <summary>P4 闪电补光：一盏无阴影的方向光，只在闪电气（0.10 s 包络）内启用，强度 2.4×包络。</summary>
+    private void EnsureFlashFill()
+    {
+        if (_flashFill != null) return;
+        GameObject go = new GameObject("M0_FlashFill");
+        go.transform.SetParent(transform, false);
+        go.transform.rotation = Quaternion.Euler(52f, -28f, 0f);
+        _flashFill = go.AddComponent<Light>();
+        _flashFill.type = LightType.Directional;
+        _flashFill.color = new Color(0.84f, 0.90f, 1.0f);
+        _flashFill.intensity = 0f;
+        _flashFill.shadows = LightShadows.None;
+        _flashFill.enabled = false;
     }
 }
