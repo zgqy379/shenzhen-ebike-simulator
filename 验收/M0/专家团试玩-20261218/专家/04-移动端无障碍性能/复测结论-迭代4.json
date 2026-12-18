@@ -1,0 +1,98 @@
+{
+  "role": "移动端/无障碍/性能体验专家（专家 04）",
+  "round": 4,
+  "reviewedAt": "2026-12-18",
+  "verdict": "通过（无阻断项）：城市触屏三键横/竖屏均 ≥44 热区、对比度 16.72、与踏板/顶部/小地图/路线/速度簇零重叠；对话/路遇弹窗 role=dialog/aria-modal/aria-labelledby，打开聚焦首选项、关闭 inert 并移出焦点；拍照模式正确隐藏 HUD 与三键。两处低影响待办：拍照模式缺显式焦点落点、城市弹窗初始 inert 未同步（display:none 兜底）。真机自测文档入口与参数可照做，10 分钟清单覆盖五类验收且可记录。无 P0、无 P1、无 P2 阻断；待办均 P3。",
+  "score": {
+    "touch": 8,
+    "layout": 8,
+    "a11y": 7,
+    "loadingOffline": 7,
+    "perf": 6
+  },
+  "resolved": [
+    {
+      "id": "R4-01",
+      "status": "resolved",
+      "evidence": "retest4-result.json：844×390 三键 56/86/56×44（y248 底292，带 214×44）；390×844 三键 56/67/56×44（y702 底746，带 195×44）；三键 CR 16.72；与 pad-left/pad-right/top-actions/mini-card/route-card/speed-cluster 六项重叠横竖屏全 0；doc.scrollWidth=clientWidth 无横向滚动。源码 city.html L218-220/L282-285；旁证闭环 D-27/D-28。"
+    },
+    {
+      "id": "R4-02",
+      "status": "resolved",
+      "evidence": "探针路遇弹窗 city-event：role=dialog、aria-modal=true、aria-labelledby=ev-title；打开 inert=false/aria-hidden=false，焦点 btn-ev-0；关闭 inert=true/aria-hidden=true 并 blur。源码 city_main.js L357-363 打开聚焦首选项、L372-374 关闭惰性化；店铺对话同模式 L309-317/L327-329。弹窗打开期间 worldFrozen() 冻结用时与物理（L775），与 D-25 一致。"
+    },
+    {
+      "id": "R4-03",
+      "status": "resolved",
+      "evidence": "探针两视口一致：HUD visibility:hidden + pointer-events:none；#touch-actions 隐藏；#photo-bar 可见、#photo-ui aria-hidden=false；拍照计数显示。源码 city.html L222-223、city_main.js L417-420。拍照模式焦点落点见 A4-01。"
+    },
+    {
+      "id": "R4-04",
+      "status": "resolved",
+      "evidence": "真机自测-迭代4.md 三种入口（局域网/adb reverse/HTTPS）步骤闭环；URL 参数源码逐项解析：nosw=1 跳 SW（main.js L1098、city_main.js L1211）、quality（L1096）、time=day/dusk/night/rain（L1102 LOOKS 四键）、mode=challenge（L84）、touch=1（L930）；文档明确真机视觉测试不加 lite=1。可补项见 A4-03。"
+    },
+    {
+      "id": "R4-05",
+      "status": "resolved",
+      "evidence": "10 分钟清单与记录表一一对应，五类验收均可记 通过/不通过/备注：多指操作、安全区/刘海/竖屏提示、低端帧率与发热、读屏、7.8km 节奏；清单要求记录机型/系统/浏览器/画质档/URL 参数/截图录屏，并注明帧率需开发者工具或录屏帧数、不得把桌面/SwiftShader 数值当真机结论。路遇间隔源码 26s 起、32-52s 一次（city_main.js L89/L376/L602），与清单口径吻合。"
+    }
+  ],
+  "actionable": [
+    {
+      "id": "A4-01",
+      "level": "P3",
+      "title": "进入拍照模式未显式聚焦拍照栏按钮；退出后焦点未回拍照键",
+      "evidence": "探针 photo.active=null（焦点留 body），原 #btn-photo 已隐藏；键盘/Tab 虽可走到拍照栏按钮，但进入瞬间无焦点落点，退出后未回焦。建议 setPhotoMode(true) 后聚焦「退出/拍一张」，setPhotoMode(false) 后回焦 #btn-photo，对齐对话/路遇弹窗焦点闭环。"
+    },
+    {
+      "id": "A4-02",
+      "level": "P3",
+      "title": "city-dialogue/city-event 初始 inert 未随隐藏态同步（display:none 兜底，低影响）",
+      "evidence": "探针隐藏态 inert=false、aria-hidden=true；靠 .city-modal.hidden{display:none} 兜底，内部元素不进 Tab 序与无障碍树。建议加载/关闭时统一 inert=true + aria-hidden=true，与 overlay 层一致。"
+    },
+    {
+      "id": "A4-03",
+      "level": "P3",
+      "title": "真机自测文档可补：VPN/代理提示、Android adb 与 USB 调试前置、端口占用说明",
+      "evidence": "方式 A 未提示关闭 VPN/代理或确保同网段；方式 B 未给 Android 开发者选项/USB 调试/adb 安装前置（iOS 已注明不可用）；8765 为自选端口，被占用时需换端口并同步手机 URL。文档小修订，不影响功能。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O4-01",
+      "title": "新增几何（虚线 6 段+转弯跳过、34 件节奏道具）对移动端帧率/发热的影响未测",
+      "evidence": "桌面 GPU 69/69、核显 46.4fps、SwiftShader+4×CPU 4.8fps 均不代表低端手机；draw call/三角面/填充增量需真机或近真机环境复核。"
+    },
+    {
+      "id": "O4-02",
+      "title": "真机触屏多指竞争、握持遮挡、安全区/刘海未验",
+      "evidence": "探针为无头 Chromium + 模拟触控；竖屏三键与踏板间隙仅 16px，拇指遮挡、边到边布局余量、Home 指示条与字体回退需真机确认。"
+    },
+    {
+      "id": "O4-03",
+      "title": "读屏端到端未验",
+      "evidence": "无 NVDA/VoiceOver 环境；dialog/region/label 结论基于 DOM 静态检查与焦点轨迹，未做读屏走查。"
+    },
+    {
+      "id": "O4-04",
+      "title": "拍照双指捏合/单指环绕跟手程度真机未验",
+      "evidence": "探针仅完成拍照模式进入/退出；多指手势优先级、拖拽跟手度需真机复核。"
+    }
+  ],
+  "metricsAfter": {
+    "cityTouchButtons": "横屏 56/86/56×44；竖屏 56/67/56×44；CR 16.72；六项重叠全 0",
+    "dialogA11y": "路遇/店铺弹窗 role=dialog、aria-modal、aria-labelledby；打开聚焦首选项，关闭 inert+blur",
+    "photoModeHud": "HUD visibility:hidden+pointer-events:none；三键隐藏；拍照栏可见",
+    "selfTestDoc": "三入口可照做；nosw/quality/time/mode/touch 参数均解析；五类验收可记录",
+    "regression": "play-smoke 69/69 GPU+lite；city-smoke 55/55 GPU + 52/52 lite；iteration-review 57/57 GPU+lite；控制台 0 错",
+    "offlineCache": "沿用迭代3 复核：核心 75 项 6.05MB + 资源 79 项 32.18MB，0 缺失"
+  },
+  "unverified": [
+    "真机触屏（iOS Safari/Android Chrome）多指竞争、握持遮挡、安全区/刘海/Home 指示条、字体回退未测。",
+    "读屏端到端未验（无 NVDA/VoiceOver），aria/slider/region 结论基于 DOM 静态检查与焦点轨迹。",
+    "低端真机帧率/发热未测；low-gpu-probe 为 SwiftShader 软件光栅 + 4×CPU 节流近似，不等同真实低端手机；?lite=1 非玩家路径。",
+    "拍照双指捏合/单指环绕跟手程度与多指优先级真机未验。",
+    "新增几何（虚线分段/节奏道具）对 draw call/三角面/填充的影响需真机复核。",
+    "SW 断网二次命中、分批预热时序未在断网环境验证；加载时间不做排名。"
+  ]
+}

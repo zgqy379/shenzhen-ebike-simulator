@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:06:20.745Z",
+ "at": "2026-12-18T14:31:16.071Z",
  "viewport": {
   "w": 844,
   "h": 390,
@@ -89,7 +89,7 @@
    }
   },
   "touch-ui": {
-   "shown": false,
+   "shown": true,
    "display": "block",
    "opacity": "1",
    "pointerEvents": "none",
@@ -116,7 +116,7 @@
    "shown": false,
    "display": "none",
    "opacity": "1",
-   "pointerEvents": "none",
+   "pointerEvents": "auto",
    "rect": {
     "x": 0,
     "y": 0,
@@ -128,7 +128,7 @@
    "shown": false,
    "display": "block",
    "opacity": "0",
-   "pointerEvents": "none",
+   "pointerEvents": "auto",
    "rect": {
     "x": 372,
     "y": 54,
@@ -137,10 +137,67 @@
    }
   }
  },
- "overlapPairs": [],
+ "overlapPairs": [
+  {
+   "a": "start-screen",
+   "b": "touch-ui",
+   "area": 329160
+  }
+ ],
  "subOverlaps": [],
- "textCount": 29,
+ "textCount": 32,
  "textEls": [
+  {
+   "sel": "button#btn-throttle.pedal",
+   "text": "油门",
+   "rect": {
+    "x": 730,
+    "y": 226,
+    "w": 94,
+    "h": 94
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 11.22,
+   "letterSpacing": "0.78px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-brake.pedal",
+   "text": "刹车",
+   "rect": {
+    "x": 644,
+    "y": 284,
+    "w": 80,
+    "h": 80
+   },
+   "fs": 13,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 13.96,
+   "letterSpacing": "0.78px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-horn.pedal",
+   "text": "鸣笛",
+   "rect": {
+    "x": 766,
+    "y": 156,
+    "w": 56,
+    "h": 56
+   },
+   "fs": 11,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.85,
+   "letterSpacing": "0.66px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
   {
    "sel": "div#start-kicker.kicker",
    "text": "深圳 · 夏 · 白天 · 晴 · 下班路",
@@ -647,6 +704,45 @@
    },
    "fs": 16,
    "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-throttle.pedal",
+   "text": "油门",
+   "rect": {
+    "x": 730,
+    "y": 226,
+    "w": 94,
+    "h": 94
+   },
+   "fs": 13,
+   "contrast": 11.22,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-brake.pedal",
+   "text": "刹车",
+   "rect": {
+    "x": 644,
+    "y": 284,
+    "w": 80,
+    "h": 80
+   },
+   "fs": 13,
+   "contrast": 13.96,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-horn.pedal",
+   "text": "鸣笛",
+   "rect": {
+    "x": 766,
+    "y": 156,
+    "w": 56,
+    "h": 56
+   },
+   "fs": 11,
+   "contrast": 16.85,
    "disabled": false
   },
   {

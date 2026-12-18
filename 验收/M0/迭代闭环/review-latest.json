@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-18T10:35:55.876Z",
+  "ranAt": "2026-12-18T14:37:33.413Z",
   "lite": false,
   "summary": {
-    "total": 49,
-    "passed": 49,
+    "total": 58,
+    "passed": 58,
     "failed": 0,
     "consoleErrors": 0
   },
@@ -87,6 +87,42 @@
       }
     },
     {
+      "name": "C-13 经典店铺气泡锚定门头：投影点取门头上沿（非路中央/车尾），气泡位于锚点上方 12px 且箭指锚点；当前目标店铺门头出现高亮（7 家描边就位）",
+      "ok": true,
+      "detail": {
+        "anchor": {
+          "x": 791.8929292562657,
+          "y": 170.6496031776238,
+          "rawX": 792,
+          "rawY": 171,
+          "clamped": false,
+          "spot": "sugar"
+        },
+        "rect": {
+          "left": 627.90625,
+          "right": 955.875,
+          "top": 121.640625,
+          "bottom": 158.640625,
+          "cx": 791.890625
+        },
+        "dataset": {
+          "rawX": "792",
+          "rawY": "171",
+          "clamped": "false"
+        },
+        "hl": {
+          "visible": [
+            "sugar"
+          ],
+          "target": "sugar",
+          "visited": [],
+          "opacity": 0.88,
+          "visibleMat": true,
+          "count": 7
+        }
+      }
+    },
+    {
       "name": "C-08 店铺选择层：按 E 弹出面板（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口，无冗余取消钮），确认前钱包不变",
       "ok": true,
       "detail": {
@@ -134,6 +170,22 @@
         "txt": [
           "已购 · 老街糖水铺"
         ]
+      }
+    },
+    {
+      "name": "C-13b 已购店铺门头高亮保持常亮（visited 含 sugar 且高亮可见），不随进店气泡关闭而消失",
+      "ok": true,
+      "detail": {
+        "visible": [
+          "sugar"
+        ],
+        "target": null,
+        "visited": [
+          "sugar"
+        ],
+        "opacity": 0.37,
+        "visibleMat": true,
+        "count": 7
       }
     },
     {
@@ -449,7 +501,7 @@
               "arrow": "↩",
               "text": "正在骑回主路 · 约 1.4 秒"
             },
-            "elapsed": 1.59,
+            "elapsed": 1.52,
             "speedKmh": 0,
             "s": 800,
             "total": 7773.7,
@@ -463,7 +515,14 @@
             "stamps": [],
             "stops": [],
             "returning": true,
-            "prompt": null
+            "prompt": null,
+            "view": "chase",
+            "photoOn": false,
+            "photoCount": 0,
+            "hornCount": 0,
+            "dialogue": null,
+            "encounter": null,
+            "encounterCount": 0
           },
           "text": "正在骑回主路 · 约 1.4 秒"
         },
@@ -479,11 +538,11 @@
             "arrow": "↩",
             "text": "正在骑回主路 · 约 1.4 秒"
           },
-          "elapsed": 2.32,
+          "elapsed": 2.24,
           "speedKmh": 12.2,
           "s": 1043.537848082984,
           "total": 7773.7,
-          "lateral": 7.53,
+          "lateral": 7.54,
           "offRoute": false,
           "road": "深南大道辅路",
           "x": 2730.2,
@@ -493,7 +552,14 @@
           "stamps": [],
           "stops": [],
           "returning": true,
-          "prompt": null
+          "prompt": null,
+          "view": "chase",
+          "photoOn": false,
+          "photoCount": 0,
+          "hornCount": 0,
+          "dialogue": null,
+          "encounter": null,
+          "encounterCount": 0
         },
         "end": {
           "phase": "playing",
@@ -507,7 +573,7 @@
             "arrow": "↑",
             "text": "直行 · 距终点 6.7 km"
           },
-          "elapsed": 4.64,
+          "elapsed": 4.56,
           "speedKmh": 0,
           "s": 1043.537848082984,
           "total": 7773.7,
@@ -521,7 +587,14 @@
           "stamps": [],
           "stops": [],
           "returning": false,
-          "prompt": null
+          "prompt": null,
+          "view": "chase",
+          "photoOn": false,
+          "photoCount": 0,
+          "hornCount": 0,
+          "dialogue": null,
+          "encounter": null,
+          "encounterCount": 0
         }
       }
     },
@@ -544,7 +617,7 @@
       }
     },
     {
-      "name": "D-20 城市路边补给站：靠近显示「按 E 歇脚」提示，按 E 记录补给 1/3 并隐藏提示，不可重复",
+      "name": "D-20 城市路边店对话分支：靠近显示「按 E 进店」；按 E 打开对话（店名/台词），2 问路给出店主回复且保持打开，1 补给记录 1/3 并关闭，提示隐藏",
       "ok": true,
       "detail": {
         "stop1": {
@@ -559,7 +632,59 @@
             "returning": false
           },
           "vis": true,
-          "text": "按 E 歇脚 · 车公庙 24H 便利店（矿泉水）"
+          "text": "按 E 进店 · 车公庙 24H 便利店（矿泉水）"
+        },
+        "stopDlg": {
+          "vis": true,
+          "title": "车公庙 24H 便利店",
+          "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+          "inter": {
+            "view": "chase",
+            "hornCount": 0,
+            "photoOn": false,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.55,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": {
+              "stop": "cp1",
+              "asked": false,
+              "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+              "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+            },
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "inert": false
+        },
+        "stopAsk": {
+          "reply": "店主：“出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。”",
+          "replyVis": true,
+          "inter": {
+            "view": "chase",
+            "hornCount": 0,
+            "photoOn": false,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.55,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": {
+              "stop": "cp1",
+              "asked": true,
+              "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+              "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+            },
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          }
         },
         "stop2": {
           "col": {
@@ -575,7 +700,161 @@
             "returning": false
           },
           "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3",
-          "promptVis": false
+          "promptVis": false,
+          "dlgVis": false,
+          "inter": {
+            "view": "chase",
+            "hornCount": 0,
+            "photoOn": false,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.55,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          }
+        }
+      }
+    },
+    {
+      "name": "D-22 城市鸣笛：F 键触发（计数器 +1，合成音惰性初始化不抛错），触屏「喇叭」按钮存在",
+      "ok": true,
+      "detail": {
+        "before": 0,
+        "after": 1,
+        "btn": true
+      }
+    },
+    {
+      "name": "D-23 城市视角循环：V 键 追尾 → 第一人称（隐藏车身）→ 远景 → 追尾，按钮文字同步",
+      "ok": true,
+      "detail": {
+        "view1": {
+          "v": "first",
+          "heroVisible": false,
+          "label": "视角：第一人称"
+        },
+        "view2": "far",
+        "view3": "chase"
+      }
+    },
+    {
+      "name": "D-24 城市拍照模式：T 进入（隐藏 HUD/显示拍照栏），拖拽函数环绕 + 缩放 + 拍一张计数 1（输出 PNG dataURL），T 退出恢复 HUD",
+      "ok": true,
+      "detail": {
+        "photoOn": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 0,
+            "photo": {
+              "az": 2.299,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "ui": true,
+          "body": true,
+          "hudOp": "0",
+          "shotBtn": "ref: <Node>",
+          "active": "btn-photo-shot"
+        },
+        "photoAct": {
+          "o": {
+            "az": 2.024,
+            "el": 0.34,
+            "dist": 8.2
+          },
+          "z": 7.2,
+          "c": {
+            "count": 1,
+            "bytes": 2160698
+          },
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 1,
+            "photo": {
+              "az": 2.024,
+              "el": 0.34,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          }
+        },
+        "photoOff": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 1,
+            "photo": {
+              "az": 2.024,
+              "el": 0.34,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "ui": false,
+          "body": false,
+          "hudOp": "1",
+          "hudVis": "visible"
+        }
+      }
+    },
+    {
+      "name": "D-25 城市路遇事件：随机事件弹窗（2 个选项）弹出期间用时/物理冻结，选择后记录、关闭并重排下次触发",
+      "ok": true,
+      "detail": {
+        "title": "路边修车阿伯",
+        "elapsed": [
+          7.58,
+          7.58
+        ],
+        "encDone": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 1,
+            "photo": {
+              "az": 2.024,
+              "el": 0.34,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [
+              {
+                "id": "repair",
+                "choice": "上点油"
+              }
+            ],
+            "encounterNext": 40.4,
+            "heroVisible": true
+          },
+          "hidden": true,
+          "toast": "阿伯两下搞定：“再骑两公里，链条还是顺的。”"
         }
       }
     },
@@ -606,21 +885,21 @@
       }
     },
     {
-      "name": "D-05 城市结算均速口径：18:20 → 25.4 km/h、评级 A、有本地最佳；结果页无 emoji；额外行展示沿途打卡/补给",
+      "name": "D-05 城市结算均速口径：18:20 → 25.4 km/h、评级 A、有本地最佳；结果页无 emoji；额外行展示沿途打卡/补给/路遇",
       "ok": true,
       "detail": {
         "time": "18:20",
         "avg": "25.4",
         "rating": "A",
         "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳",
-        "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3"
+        "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3 · 路遇 0 次"
       }
     },
     {
       "name": "D-21 两模式结算版式统一：城市结算改为左对齐收据式面板（左缘与经典同为 clamp(20px,6vw,96px) 侧留白，面板 ≤600 宽）",
       "ok": true,
       "detail": {
-        "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3",
+        "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3 · 路遇 0 次",
         "result": {
           "mode": "challenge",
           "km": 7.7737,
@@ -635,7 +914,11 @@
             "bestRating": "A"
           },
           "stamps": [],
-          "stops": []
+          "stops": [],
+          "encounters": [],
+          "hornCount": 0,
+          "photoCount": 0,
+          "view": "chase"
         },
         "panelX": 86,
         "panelW": 600,
@@ -747,6 +1030,101 @@
           "vis": false
         },
         "toastParent": "BODY"
+      }
+    },
+    {
+      "name": "D-27 城市触屏快捷操作：喇叭 / 视角 / 拍照 三键可见且 ≥44，整条操作带不与方向键/踏板/顶部操作/小地图/路线牌重叠、不出屏",
+      "ok": true,
+      "detail": {
+        "disp": "flex",
+        "btns": [
+          {
+            "w": 56,
+            "h": 44,
+            "y": 248,
+            "bottom": 292
+          },
+          {
+            "w": 86,
+            "h": 44,
+            "y": 248,
+            "bottom": 292
+          },
+          {
+            "w": 56,
+            "h": 44,
+            "y": 248,
+            "bottom": 292
+          }
+        ],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "D-27b 城市触屏「歇脚/进店」钮：近店可见且 ≥44 热区，离开店位后隐藏",
+      "ok": true,
+      "detail": {
+        "near": {
+          "promptVis": true
+        },
+        "b": {
+          "w": 50,
+          "h": 44,
+          "vis": true
+        },
+        "away": "none"
+      }
+    },
+    {
+      "name": "D-28 城市触屏快捷操作可点：点喇叭计数 +1、点视角切第一人称、点拍照进入并可由「退出」返回（焦点回拍照键）",
+      "ok": true,
+      "detail": {
+        "horn": [
+          0,
+          1
+        ],
+        "view": "first",
+        "heroVisible": false,
+        "pt1": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.81,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "ui": true,
+          "exitVis": true
+        },
+        "pt2": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.81,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "ui": false,
+          "active": "btn-photo"
+        }
       }
     },
     {
@@ -908,6 +1286,42 @@
     "classicPhoto": {
       "ph1": true,
       "ph2": false
+    },
+    "classicShopAnchor": {
+      "info": {
+        "anchor": {
+          "x": 791.8929292562657,
+          "y": 170.6496031776238,
+          "rawX": 792,
+          "rawY": 171,
+          "clamped": false,
+          "spot": "sugar"
+        },
+        "dataset": {
+          "rawX": "792",
+          "rawY": "171",
+          "clamped": "false"
+        },
+        "rect": {
+          "left": 627.90625,
+          "right": 955.875,
+          "top": 121.640625,
+          "bottom": 158.640625,
+          "cx": 791.890625
+        }
+      },
+      "hl": {
+        "visible": [
+          "sugar"
+        ],
+        "target": "sugar",
+        "visited": [],
+        "opacity": 0.88,
+        "visibleMat": true,
+        "count": 7
+      },
+      "promptVis": true,
+      "promptText": "E进店看看 老街糖水铺 · 芝麻糊 ¥5 起（心态 +6）"
     },
     "classicResult844": {
       "vh": 390,
@@ -1163,7 +1577,7 @@
           "arrow": "↺",
           "text": "已偏航 · 按 R 骑回主路"
         },
-        "elapsed": 1.59,
+        "elapsed": 1.52,
         "speedKmh": 0,
         "s": 800,
         "total": 7773.7,
@@ -1177,7 +1591,14 @@
         "stamps": [],
         "stops": [],
         "returning": false,
-        "prompt": null
+        "prompt": null,
+        "view": "chase",
+        "photoOn": false,
+        "photoCount": 0,
+        "hornCount": 0,
+        "dialogue": null,
+        "encounter": null,
+        "encounterCount": 0
       },
       "mid": {
         "phase": "playing",
@@ -1191,11 +1612,11 @@
           "arrow": "↩",
           "text": "正在骑回主路 · 约 1.4 秒"
         },
-        "elapsed": 2.32,
+        "elapsed": 2.24,
         "speedKmh": 12.2,
         "s": 1043.537848082984,
         "total": 7773.7,
-        "lateral": 7.53,
+        "lateral": 7.54,
         "offRoute": false,
         "road": "深南大道辅路",
         "x": 2730.2,
@@ -1205,7 +1626,14 @@
         "stamps": [],
         "stops": [],
         "returning": true,
-        "prompt": null
+        "prompt": null,
+        "view": "chase",
+        "photoOn": false,
+        "photoCount": 0,
+        "hornCount": 0,
+        "dialogue": null,
+        "encounter": null,
+        "encounterCount": 0
       },
       "end": {
         "phase": "playing",
@@ -1219,7 +1647,7 @@
           "arrow": "↑",
           "text": "直行 · 距终点 6.7 km"
         },
-        "elapsed": 4.64,
+        "elapsed": 4.56,
         "speedKmh": 0,
         "s": 1043.537848082984,
         "total": 7773.7,
@@ -1233,7 +1661,14 @@
         "stamps": [],
         "stops": [],
         "returning": false,
-        "prompt": null
+        "prompt": null,
+        "view": "chase",
+        "photoOn": false,
+        "photoCount": 0,
+        "hornCount": 0,
+        "dialogue": null,
+        "encounter": null,
+        "encounterCount": 0
       },
       "midText": "正在骑回主路 · 约 1.4 秒",
       "endText": "直行 · 距终点 6.7 km"
@@ -1251,7 +1686,59 @@
           "returning": false
         },
         "vis": true,
-        "text": "按 E 歇脚 · 车公庙 24H 便利店（矿泉水）"
+        "text": "按 E 进店 · 车公庙 24H 便利店（矿泉水）"
+      },
+      "stopDlg": {
+        "vis": true,
+        "title": "车公庙 24H 便利店",
+        "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+        "inter": {
+          "view": "chase",
+          "hornCount": 0,
+          "photoOn": false,
+          "photoCount": 0,
+          "photo": {
+            "az": 0.55,
+            "el": 0.3,
+            "dist": 8.2
+          },
+          "dialogue": {
+            "stop": "cp1",
+            "asked": false,
+            "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+            "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+          },
+          "encounter": null,
+          "encounters": [],
+          "encounterNext": 26,
+          "heroVisible": true
+        },
+        "inert": false
+      },
+      "stopAsk": {
+        "reply": "店主：“出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。”",
+        "replyVis": true,
+        "inter": {
+          "view": "chase",
+          "hornCount": 0,
+          "photoOn": false,
+          "photoCount": 0,
+          "photo": {
+            "az": 0.55,
+            "el": 0.3,
+            "dist": 8.2
+          },
+          "dialogue": {
+            "stop": "cp1",
+            "asked": true,
+            "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+            "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+          },
+          "encounter": null,
+          "encounters": [],
+          "encounterNext": 26,
+          "heroVisible": true
+        }
       },
       "stop2": {
         "col": {
@@ -1267,7 +1754,24 @@
           "returning": false
         },
         "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3",
-        "promptVis": false
+        "promptVis": false,
+        "dlgVis": false,
+        "inter": {
+          "view": "chase",
+          "hornCount": 0,
+          "photoOn": false,
+          "photoCount": 0,
+          "photo": {
+            "az": 0.55,
+            "el": 0.3,
+            "dist": 8.2
+          },
+          "dialogue": null,
+          "encounter": null,
+          "encounters": [],
+          "encounterNext": 26,
+          "heroVisible": true
+        }
       }
     },
     "cityChallengeHud": {
@@ -1518,6 +2022,114 @@
         }
       ]
     },
+    "cityTouchActions": {
+      "disp": "flex",
+      "rects": {
+        "#touch-actions": {
+          "x": 314.8125,
+          "y": 248,
+          "w": 214.375,
+          "h": 44,
+          "right": 529.1875,
+          "bottom": 292,
+          "vis": true
+        },
+        "#btn-horn": {
+          "x": 314.8125,
+          "y": 248,
+          "w": 56,
+          "h": 44,
+          "right": 370.8125,
+          "bottom": 292,
+          "vis": true
+        },
+        "#btn-view": {
+          "x": 378.8125,
+          "y": 248,
+          "w": 86.375,
+          "h": 44,
+          "right": 465.1875,
+          "bottom": 292,
+          "vis": true
+        },
+        "#btn-photo": {
+          "x": 473.1875,
+          "y": 248,
+          "w": 56,
+          "h": 44,
+          "right": 529.1875,
+          "bottom": 292,
+          "vis": true
+        },
+        "#top-actions": {
+          "x": 244.3828125,
+          "y": 326,
+          "w": 355.234375,
+          "h": 44,
+          "right": 599.6171875,
+          "bottom": 370,
+          "vis": true
+        },
+        "#pad-left": {
+          "x": 18,
+          "y": 308,
+          "w": 138,
+          "h": 64,
+          "right": 156,
+          "bottom": 372,
+          "vis": true
+        },
+        "#pad-right": {
+          "x": 688,
+          "y": 308,
+          "w": 138,
+          "h": 64,
+          "right": 826,
+          "bottom": 372,
+          "vis": true
+        },
+        "#mini-card": {
+          "x": 674,
+          "y": 18,
+          "w": 148,
+          "h": 171,
+          "right": 822,
+          "bottom": 189,
+          "vis": true
+        },
+        "#route-card": {
+          "x": 22,
+          "y": 18,
+          "w": 253.78125,
+          "h": 134.75,
+          "right": 275.78125,
+          "bottom": 152.75,
+          "vis": true
+        }
+      },
+      "overlaps": []
+    },
+    "cityTouchInteract": {
+      "near": {
+        "promptVis": true
+      },
+      "stop": {
+        "b": {
+          "x": 285.5390625,
+          "y": 326,
+          "w": 50.15625,
+          "h": 44,
+          "right": 335.6953125,
+          "bottom": 370,
+          "vis": true
+        },
+        "promptVis": true,
+        "disp": "flex"
+      },
+      "away": {
+        "disp": "none"
+      }
+    },
     "cityTouchPause": {
       "paused": true,
       "vis": "visible",
@@ -1668,6 +2280,7 @@
     "classic-touch-event-844x390.png",
     "classic-touch-result-844x390.png",
     "city-pause-1440x810.png",
+    "city-photo-mode-1440x810.png",
     "city-result-1440x810.png",
     "city-touch-start-844x390.png",
     "city-touch-ride-844x390.png",

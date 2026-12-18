@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T10:06:57.861Z",
+ "at": "2026-12-18T14:32:00.248Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "mode-free keys-faded",
+ "bodyClasses": "mode-free",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -63,6 +63,18 @@
     "h": 810
    },
    "text": ""
+  },
+  "photo-ui": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
   },
   "loader": {
    "shown": false,
@@ -139,12 +151,12 @@
   "hint-bar": {
    "shown": false,
    "display": "block",
-   "opacity": "0",
+   "opacity": "1",
    "pointerEvents": "none",
    "rect": {
-    "x": 538,
+    "x": 446,
     "y": 758,
-    "w": 364,
+    "w": 548,
     "h": 30
    }
   }

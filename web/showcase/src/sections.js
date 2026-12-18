@@ -592,24 +592,33 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     const villTex2 = textTex(768, 96, '#1a1512', [{ text: 'BAISHIZHOU VILLAGE', color: '#c9b28a', size: 42, y: 0.54, weight: 600 }], aniso);
     signPlane(g, 4.4, 0.42, villTex2, -7.1, 4.1, -662.6);
     // 握手楼夹墙（左墙内侧 x=-10.15，右墙内侧 x=-3.75，z -668..-758）
-    const facL = new THREE.MeshStandardMaterial({ map: makeFacadeTex(6, 9, 0.42, aniso, 11), roughness: 0.88, color: 0xd8d0c4, emissive: 0x2a2219, emissiveIntensity: 0.9 });
-    const facR = new THREE.MeshStandardMaterial({ map: makeFacadeTex(6, 9, 0.36, aniso, 29), roughness: 0.88, color: 0xd0d6de, emissive: 0x1c222a, emissiveIntensity: 0.85 });
-    const wallL = new THREE.Mesh(new THREE.BoxGeometry(6, 11, 92), facL);
+    const facL = new THREE.MeshStandardMaterial({ map: makeFacadeTex(6, 9, 0.42, aniso, 11), roughness: 0.9, color: 0xc4bdb2, emissive: 0x1c1711, emissiveIntensity: 0.55 });
+    const facR = new THREE.MeshStandardMaterial({ map: makeFacadeTex(6, 9, 0.36, aniso, 29), roughness: 0.9, color: 0xb9bfc6, emissive: 0x12161c, emissiveIntensity: 0.5 });
+    // 迭代 4 / P&S-11：Box 默认整面拉伸一张贴图，92m 长墙会把窗格拉成长条亮白带；沿巷向平铺 6 次恢复成正常窗格尺寸
+    for (const m of [facL, facR]) { m.map.wrapS = THREE.RepeatWrapping; m.map.wrapT = THREE.RepeatWrapping; m.map.repeat.set(6, 1); m.map.needsUpdate = true; }
+    const wallL = new THREE.Mesh(new THREE.BoxGeometry(6, 11.4, 92), facL);
     wallL.position.set(-13.15, 5.5, -713); wallL.castShadow = true; wallL.receiveShadow = true; g.add(wallL);
-    const wallR = new THREE.Mesh(new THREE.BoxGeometry(6, 12, 92), facR);
+    const wallR = new THREE.Mesh(new THREE.BoxGeometry(6, 12.4, 92), facR);
     wallR.position.set(-0.75, 6.0, -713); wallR.castShadow = true; wallR.receiveShadow = true; g.add(wallR);
     // 屋顶/檐口
     box(g, 6.4, 0.25, 93, mats.concreteDark, -13.15, 11.05, -713);
     box(g, 6.4, 0.25, 93, mats.concreteDark, -0.75, 12.05, -713);
-    // 墙面竖向水渍/管线
+    // 墙面竖向水渍/管线（迭代 4：嵌入墙面，避免留缝看起来漂浮）
     for (let i = 0; i < 8; i++) {
-      cyl(g, 0.045, 0.045, 10.5, mats.steelDark, -10.08, 5.25, -672 - i * 11.5, 6);
-      cyl(g, 0.035, 0.035, 11.5, mats.steelDark, -3.68, 5.75, -676 - i * 11.5, 6);
+      cyl(g, 0.045, 0.045, 10.5, mats.steelDark, -10.12, 5.25, -672 - i * 11.5, 6);
+      cyl(g, 0.035, 0.035, 11.5, mats.steelDark, -3.72, 5.75, -676 - i * 11.5, 6);
     }
-    // 空调外机
+    // 空调外机（迭代 4 / P&S-11：贴墙薄机 + 深灰降反光 + 托架/格栅，消除夜间/白天墙面零星亮白块）
+    const acMat = new THREE.MeshStandardMaterial({ color: 0x757872, roughness: 0.94, metalness: 0.02 });
+    const acGrilleMat = new THREE.MeshStandardMaterial({ color: 0x393c3f, roughness: 0.78, metalness: 0.15 });
     for (let i = 0; i < 9; i++) {
-      box(g, 0.28, 0.52, 0.78, mats.white, -10.0, 3.2 + (i % 3) * 1.6, -676 - i * 9.5);
-      box(g, 0.28, 0.52, 0.78, mats.white, -3.82, 3.6 + ((i + 1) % 3) * 1.6, -680 - i * 9.2);
+      const acl = [-10.10, 3.2 + (i % 3) * 1.6, -676 - i * 9.5];
+      const acr = [-3.82, 3.6 + ((i + 1) % 3) * 1.6, -680 - i * 9.2];
+      for (const [ax, ay, az, dir] of [[acl[0], acl[1], acl[2], 1], [acr[0], acr[1], acr[2], -1]]) {
+        box(g, 0.14, 0.5, 0.72, acMat, ax, ay, az);
+        box(g, 0.06, 0.04, 0.76, mats.steelDark, ax + dir * 0.02, ay - 0.285, az);
+        box(g, 0.015, 0.28, 0.4, acGrilleMat, ax + dir * 0.077, ay, az);
+      }
     }
     // 晾衣杆（跨巷，竹竿 + 带布纹的衣物；迭代 3 / P&S-11：衣物顶部紧贴竹竿并加布纹，去掉像悬浮色块的厚盒子）
     const clothHex = ['#d9d4c8', '#8fa8c8', '#cf8f98', '#d9bd7a', '#66788e', '#b86450'];
@@ -633,8 +642,8 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
         const pin2 = box(g, 0.05, 0.06, 0.05, mats.bamboo, cx + 0.14, ry - 0.035, z + 0.035); pin2.castShadow = false;
       }
     }
-    // 巷尾暗墙：封住 S5 尽头的天空/星幕缝隙
-    box(g, 5.4, 9.2, 0.5, mats.concreteDark, -7.0, 4.6, -759.0);
+    // 巷尾暗墙：封住 S5 尽头及左右墙角的天空/星幕缝隙（迭代 4：加宽加高并压入墙体）
+    box(g, 7.4, 12.6, 0.6, mats.concreteDark, -6.95, 6.0, -759.3);
     // 巷内竖招牌（小）
     const hnsigns = [['旅馆', 0xffcf6a, -10.0, -690, 1], ['肠粉', 0xff8a7a, -10.0, -720, 1], ['士多', 0x8fe6ff, -3.95, -706, -1], ['理发', 0xff9ed8, -3.95, -736, -1]];
     for (const [text, color, x, z, side] of hnsigns) {
@@ -674,8 +683,9 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
       cyl(g, 0.18, 0.18, 0.04, new THREE.MeshStandardMaterial({ color: 0xc93a3a, roughness: 0.7 }), -9.1, 0.42, z, 10);
       for (let k = 0; k < 3; k++) cyl(g, 0.02, 0.02, 0.42, mats.steelDark, -9.1 + Math.cos(k * 2.09) * 0.13, 0.21, z + Math.sin(k * 2.09) * 0.13, 5);
     }
-    // 墙根杂物（纸箱/塑料筐）
-    for (let i = 0; i < 5; i++) box(g, 0.55, 0.45 + (i % 2) * 0.2, 0.65, i % 2 ? mats.wood : mats.white, -9.75, 0.28, -686 - i * 11.8);
+    // 墙根杂物（纸箱/塑料筐；迭代 4：压暗塑料筐，避免在墙根像发光白块）
+    const crateMat = new THREE.MeshStandardMaterial({ color: 0x4f524f, roughness: 0.94 });
+    for (let i = 0; i < 5; i++) box(g, 0.55, 0.45 + (i % 2) * 0.2, 0.65, i % 2 ? mats.wood : crateMat, -9.75, 0.28, -686 - i * 11.8);
     // 积水洼（3 处，低粗糙度反光）
     for (const [px, pz, r] of [[-7.2, -700, 1.4], [-6.6, -730, 1.7], [-7.4, -748, 1.1]]) {
       const pd = new THREE.Mesh(new THREE.CircleGeometry(r, 20), mats.wet);

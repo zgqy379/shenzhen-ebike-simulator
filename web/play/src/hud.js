@@ -127,7 +127,15 @@ export function createHud(cfg) {
         el.shopPrompt.dataset.spot = spot.id;
         el.shopPrompt.innerHTML = `<kbd>E</kbd><span>进店看看 ${spot.name} · ${spot.item} ¥${spot.cost} 起（心态 +${spot.status}）</span>`;
       }
-      if (pos) { el.shopPrompt.style.left = pos.x + 'px'; el.shopPrompt.style.top = pos.y + 'px'; el.shopPrompt.style.bottom = 'auto'; el.shopPrompt.style.transform = 'translate(-50%, -120%)'; }
+      if (pos) {
+        // 迭代 4：气泡锚定门头（bottom 由箭头指向投影点，不再贴在路中央/车尾）
+        el.shopPrompt.style.left = pos.x + 'px'; el.shopPrompt.style.top = pos.y + 'px'; el.shopPrompt.style.bottom = 'auto';
+        el.shopPrompt.style.transform = 'translate(-50%, calc(-100% - 12px))';
+        el.shopPrompt.dataset.rawX = String(pos.rawX ?? Math.round(pos.x));
+        el.shopPrompt.dataset.rawY = String(pos.rawY ?? Math.round(pos.y));
+        el.shopPrompt.dataset.clamped = String(!!pos.clamped);
+        el.shopPrompt.dataset.spot = el.shopPrompt.dataset.spot || '';
+      }
     },
     setShopMarks(list) {
       const box = el.shopMarks; if (!box) return;

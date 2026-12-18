@@ -1,107 +1,7 @@
 {
- "ranAt": "2026-12-18T10:04:10.871Z",
+ "ranAt": "2026-12-18T14:31:37.993Z",
  "steps": [],
  "shots": [
-  {
-   "group": "classic",
-   "file": "A01-开始界面-桌面.png",
-   "label": "经典五段 · 开始界面（夏·白天·晴，1440×810）"
-  },
-  {
-   "group": "classic",
-   "file": "A02-骑行-加速中-夏白天晴.png",
-   "label": "经典五段 · 起步骑行中（按住 W 约 1.6 s）"
-  },
-  {
-   "group": "classic",
-   "file": "A03-事件卡-逆行电鸡.png",
-   "label": "经典五段 · 事件卡（T03 逆行电动车）"
-  },
-  {
-   "group": "classic",
-   "file": "A04-事件结果-选择后.png",
-   "label": "经典五段 · 选择第 1 项后的反馈"
-  },
-  {
-   "group": "classic",
-   "file": "A05-店铺互动提示.png",
-   "label": "经典五段 · 靠近糖水铺的 E 互动提示"
-  },
-  {
-   "group": "classic",
-   "file": "A06-店铺选择层.png",
-   "label": "经典五段 · 店铺选择层（来一份 / 只是看看）"
-  },
-  {
-   "group": "classic",
-   "file": "A06b-店铺购买后.png",
-   "label": "经典五段 · 购买后 toast 与心态/钱包变化"
-  },
-  {
-   "group": "classic",
-   "file": "A07-暂停面板.png",
-   "label": "经典五段 · 暂停面板"
-  },
-  {
-   "group": "classic",
-   "file": "A08-第一人称视角.png",
-   "label": "经典五段 · V 切换第一人称 + 3D 仪表"
-  },
-  {
-   "group": "classic",
-   "file": "A09-拍照模式.png",
-   "label": "经典五段 · Tab 拍照模式"
-  },
-  {
-   "group": "classic",
-   "file": "A10-S4步行街-推车.png",
-   "label": "经典五段 · S4 电子市场步行街（推车模式）"
-  },
-  {
-   "group": "classic",
-   "file": "A11-S5城中村深巷.png",
-   "label": "经典五段 · S5 城中村深巷"
-  },
-  {
-   "group": "classic",
-   "file": "A12-黄昏-S2商务区辅道.png",
-   "label": "经典五段 · 黄昏（17:20）· S2 商务区辅道（已修正：传送回 S2，不再沿用 S5 位置）"
-  },
-  {
-   "group": "classic",
-   "file": "A13-入夜-暴雨.png",
-   "label": "经典五段 · 入夜 + 暴雨"
-  },
-  {
-   "group": "classic",
-   "file": "A14-结算界面.png",
-   "label": "经典五段 · 结算界面"
-  },
-  {
-   "group": "classic",
-   "file": "B01-开始界面-移动横屏844x390.png",
-   "label": "经典五段 · 触屏开始界面 844×390"
-  },
-  {
-   "group": "classic",
-   "file": "B02-骑行-移动横屏.png",
-   "label": "经典五段 · 触屏骑行 HUD 与虚拟摇杆/踏板"
-  },
-  {
-   "group": "classic",
-   "file": "B03-事件卡-移动横屏.png",
-   "label": "经典五段 · 触屏事件卡"
-  },
-  {
-   "group": "classic",
-   "file": "B04-暂停-移动横屏.png",
-   "label": "经典五段 · 触屏暂停面板"
-  },
-  {
-   "group": "classic",
-   "file": "B05-开始界面-竖屏390x844.png",
-   "label": "经典五段 · 竖屏 390×844 开始界面（横屏为主，仅供检查）"
-  },
   {
    "group": "city",
    "file": "C01-开始界面-桌面.png",
@@ -170,515 +70,9 @@
  ],
  "ui": [
   {
-   "id": "classic-A01-开始界面-桌面",
-   "label": "经典五段 · 开始界面（夏·白天·晴，1440×810）",
-   "textCount": 71,
-   "smallTargets": 23,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A02-骑行-加速中-夏白天晴",
-   "label": "经典五段 · 起步骑行中（按住 W 约 1.6 s）",
-   "textCount": 22,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast:靠右走非机动车道 · 别上机动车",
-     "area": 7224
-    }
-   ],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A03-事件卡-逆行电鸡",
-   "label": "经典五段 · 事件卡（T03 逆行电动车）",
-   "textCount": 32,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [
-    {
-     "a": "hud",
-     "b": "event-banner",
-     "area": 169800
-    }
-   ],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A04-事件结果-选择后",
-   "label": "经典五段 · 选择第 1 项后的反馈",
-   "textCount": 24,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast.show.good:往右让了一把，对方贴着护栏过去了",
-     "area": 6608
-    }
-   ],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A05-店铺互动提示",
-   "label": "经典五段 · 靠近糖水铺的 E 互动提示",
-   "textCount": 26,
-   "smallTargets": 1,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast.show.info:路边店铺：减速到 8 km/h ",
-     "area": 11704
-    }
-   ],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A06-店铺选择层",
-   "label": "经典五段 · 店铺选择层（来一份 / 只是看看）",
-   "textCount": 36,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast:路边店铺：减速到 8 km/h ",
-     "area": 12958
-    }
-   ],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A06b-店铺购买后",
-   "label": "经典五段 · 购买后 toast 与心态/钱包变化",
-   "textCount": 24,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast.show.good:在「老街糖水铺」买了一份芝麻糊（",
-     "area": 10976
-    }
-   ],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A07-暂停面板",
-   "label": "经典五段 · 暂停面板",
-   "textCount": 45,
-   "smallTargets": 23,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A08-第一人称视角",
-   "label": "经典五段 · V 切换第一人称 + 3D 仪表",
-   "textCount": 24,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A09-拍照模式",
-   "label": "经典五段 · Tab 拍照模式",
-   "textCount": 2,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A10-S4步行街-推车",
-   "label": "经典五段 · S4 电子市场步行街（推车模式）",
-   "textCount": 26,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast.show.info:进入 S2 商务区辅道：限速 2",
-     "area": 9579
-    }
-   ],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A11-S5城中村深巷",
-   "label": "经典五段 · S5 城中村深巷",
-   "textCount": 25,
-   "smallTargets": 1,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A12-黄昏-S2商务区辅道",
-   "label": "经典五段 · 黄昏（17:20）· S2 商务区辅道（已修正：传送回 S2，不再沿用 S5 位置）",
-   "textCount": 23,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A13-入夜-暴雨",
-   "label": "经典五段 · 入夜 + 暴雨",
-   "textCount": 23,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-A14-结算界面",
-   "label": "经典五段 · 结算界面",
-   "textCount": 25,
-   "smallTargets": 1,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 1440,
-    "cw": 1440,
-    "sh": 810,
-    "ch": 810
-   },
-   "viewport": {
-    "w": 1440,
-    "h": 810,
-    "dpr": 1
-   }
-  },
-  {
-   "id": "classic-B01-开始界面-移动横屏844x390",
-   "label": "经典五段 · 触屏开始界面 844×390",
-   "textCount": 29,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 844,
-    "cw": 844,
-    "sh": 390,
-    "ch": 390
-   },
-   "viewport": {
-    "w": 844,
-    "h": 390,
-    "dpr": 2
-   }
-  },
-  {
-   "id": "classic-B02-骑行-移动横屏",
-   "label": "经典五段 · 触屏骑行 HUD 与虚拟摇杆/踏板",
-   "textCount": 23,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [
-    {
-     "a": "hud",
-     "b": "touch-ui",
-     "area": 329160
-    }
-   ],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#touch-ui:",
-     "area": 57794
-    },
-    {
-     "a": "div.telemetry:",
-     "b": "div#touch-ui:",
-     "area": 18080
-    },
-    {
-     "a": "div#event-layer:",
-     "b": "div#touch-ui:",
-     "area": 23650
-    }
-   ],
-   "doc": {
-    "sw": 844,
-    "cw": 844,
-    "sh": 390,
-    "ch": 390
-   },
-   "viewport": {
-    "w": 844,
-    "h": 390,
-    "dpr": 2
-   }
-  },
-  {
-   "id": "classic-B03-事件卡-移动横屏",
-   "label": "经典五段 · 触屏事件卡",
-   "textCount": 36,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [
-    {
-     "a": "hud",
-     "b": "event-banner",
-     "area": 121690
-    },
-    {
-     "a": "hud",
-     "b": "touch-ui",
-     "area": 329160
-    },
-    {
-     "a": "event-banner",
-     "b": "touch-ui",
-     "area": 121690
-    }
-   ],
-   "subOverlaps": [
-    {
-     "a": "div.hud-top:",
-     "b": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
-     "area": 6450
-    },
-    {
-     "a": "div.hud-top:",
-     "b": "div#touch-ui:",
-     "area": 57794
-    },
-    {
-     "a": "div.telemetry:",
-     "b": "div#touch-ui:",
-     "area": 18080
-    },
-    {
-     "a": "div#event-layer:",
-     "b": "div#touch-ui:",
-     "area": 121690
-    },
-    {
-     "a": "div#toast.show.info:靠右走非机动车道 · 别上机动车",
-     "b": "div#touch-ui:",
-     "area": 7998
-    }
-   ],
-   "doc": {
-    "sw": 844,
-    "cw": 844,
-    "sh": 390,
-    "ch": 390
-   },
-   "viewport": {
-    "w": 844,
-    "h": 390,
-    "dpr": 2
-   }
-  },
-  {
-   "id": "classic-B04-暂停-移动横屏",
-   "label": "经典五段 · 触屏暂停面板",
-   "textCount": 31,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 844,
-    "cw": 844,
-    "sh": 390,
-    "ch": 390
-   },
-   "viewport": {
-    "w": 844,
-    "h": 390,
-    "dpr": 2
-   }
-  },
-  {
-   "id": "classic-B05-开始界面-竖屏390x844",
-   "label": "经典五段 · 竖屏 390×844 开始界面（横屏为主，仅供检查）",
-   "textCount": 43,
-   "smallTargets": 0,
-   "lowContrast": 0,
-   "overlapPairs": [],
-   "subOverlaps": [],
-   "doc": {
-    "sw": 390,
-    "cw": 390,
-    "sh": 844,
-    "ch": 844
-   },
-   "viewport": {
-    "w": 390,
-    "h": 844,
-    "dpr": 2
-   }
-  },
-  {
    "id": "city-C01-开始界面-桌面",
    "label": "真实地图 · 开始界面（桌面 1440×810）",
-   "textCount": 45,
+   "textCount": 52,
    "smallTargets": 7,
    "lowContrast": 0,
    "overlapPairs": [],
@@ -698,7 +92,7 @@
   {
    "id": "city-C02-骑行-白天",
    "label": "真实地图 · 白天 15:30 骑行中",
-   "textCount": 36,
+   "textCount": 40,
    "smallTargets": 4,
    "lowContrast": 0,
    "overlapPairs": [
@@ -725,7 +119,7 @@
     {
      "a": "hud",
      "b": "hint-bar",
-     "area": 10920
+     "area": 16440
     }
    ],
    "subOverlaps": [
@@ -746,8 +140,8 @@
     },
     {
      "a": "div.vignette:",
-     "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-     "area": 10920
+     "b": "div#hint-bar:油门刹车 · 转向 · 进店 ·",
+     "area": 16440
     },
     {
      "a": "div.vignette:",
@@ -810,7 +204,7 @@
   {
    "id": "city-C03-骑行-中段1800m",
    "label": "真实地图 · 路线中段（s=1800 m）路名与街景",
-   "textCount": 35,
+   "textCount": 39,
    "smallTargets": 4,
    "lowContrast": 0,
    "overlapPairs": [
@@ -837,7 +231,7 @@
     {
      "a": "hud",
      "b": "hint-bar",
-     "area": 10920
+     "area": 16440
     }
    ],
    "subOverlaps": [
@@ -858,8 +252,8 @@
     },
     {
      "a": "div.vignette:",
-     "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-     "area": 10920
+     "b": "div#hint-bar:油门刹车 · 转向 · 进店 ·",
+     "area": 16440
     },
     {
      "a": "div.vignette:",
@@ -922,7 +316,7 @@
   {
    "id": "city-C04-骑行-黄昏",
    "label": "真实地图 · 黄昏 17:40",
-   "textCount": 35,
+   "textCount": 39,
    "smallTargets": 4,
    "lowContrast": 0,
    "overlapPairs": [
@@ -949,7 +343,7 @@
     {
      "a": "hud",
      "b": "hint-bar",
-     "area": 10920
+     "area": 16440
     }
    ],
    "subOverlaps": [
@@ -970,8 +364,8 @@
     },
     {
      "a": "div.vignette:",
-     "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-     "area": 10920
+     "b": "div#hint-bar:油门刹车 · 转向 · 进店 ·",
+     "area": 16440
     },
     {
      "a": "div.vignette:",
@@ -1034,7 +428,7 @@
   {
    "id": "city-C05-骑行-入夜",
    "label": "真实地图 · 入夜 20:00",
-   "textCount": 35,
+   "textCount": 39,
    "smallTargets": 4,
    "lowContrast": 0,
    "overlapPairs": [
@@ -1061,7 +455,7 @@
     {
      "a": "hud",
      "b": "hint-bar",
-     "area": 10920
+     "area": 16440
     }
    ],
    "subOverlaps": [
@@ -1082,8 +476,8 @@
     },
     {
      "a": "div.vignette:",
-     "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-     "area": 10920
+     "b": "div#hint-bar:油门刹车 · 转向 · 进店 ·",
+     "area": 16440
     },
     {
      "a": "div.vignette:",
@@ -1146,7 +540,7 @@
   {
    "id": "city-C06-骑行-雨夜",
    "label": "真实地图 · 雨夜 21:10",
-   "textCount": 34,
+   "textCount": 39,
    "smallTargets": 4,
    "lowContrast": 0,
    "overlapPairs": [
@@ -1169,6 +563,11 @@
      "a": "hud",
      "b": "speed-cluster",
      "area": 21996
+    },
+    {
+     "a": "hud",
+     "b": "hint-bar",
+     "area": 16440
     }
    ],
    "subOverlaps": [
@@ -1186,6 +585,11 @@
      "a": "div.vignette:",
      "b": "div#speed-cluster:",
      "area": 21996
+    },
+    {
+     "a": "div.vignette:",
+     "b": "div#hint-bar:油门刹车 · 转向 · 进店 ·",
+     "area": 16440
     },
     {
      "a": "div.vignette:",
@@ -1328,14 +732,14 @@
   {
    "id": "city-D02-骑行-移动横屏",
    "label": "真实地图 · 触屏骑行 HUD 与触控按钮",
-   "textCount": 36,
+   "textCount": 38,
    "smallTargets": 0,
    "lowContrast": 0,
    "overlapPairs": [
     {
      "a": "hud",
      "b": "top-actions",
-     "area": 18172
+     "area": 15620
     },
     {
      "a": "hud",
@@ -1372,17 +776,12 @@
     {
      "a": "div.vignette:",
      "b": "div#top-actions:",
-     "area": 18172
+     "area": 15620
     },
     {
      "a": "div.vignette:",
      "b": "button#btn-route.mini-btn.touch-only:回路线",
      "area": 2728
-    },
-    {
-     "a": "div.vignette:",
-     "b": "button#btn-interact.mini-btn.touch-only:歇脚",
-     "area": 2200
     },
     {
      "a": "div.vignette:",
@@ -1436,13 +835,28 @@
     },
     {
      "a": "div.vignette:",
-     "b": "button#btn-route.mini-btn.touch-only:回路线",
-     "area": 2728
+     "b": "div#touch-actions.touch-only:",
+     "area": 9416
     },
     {
      "a": "div.vignette:",
-     "b": "button#btn-interact.mini-btn.touch-only:歇脚",
-     "area": 2200
+     "b": "button#btn-horn.mini-btn:喇叭",
+     "area": 2464
+    },
+    {
+     "a": "div.vignette:",
+     "b": "button#btn-view.mini-btn:视角：追尾",
+     "area": 3784
+    },
+    {
+     "a": "div.vignette:",
+     "b": "button#btn-photo.mini-btn:拍照",
+     "area": 2464
+    },
+    {
+     "a": "div.vignette:",
+     "b": "button#btn-route.mini-btn.touch-only:回路线",
+     "area": 2728
     },
     {
      "a": "div.vignette:",
@@ -1520,225 +934,6 @@
  ],
  "errors": [],
  "metrics": {
-  "classic-desktop-ready": {
-   "title": "深圳电鸡模拟器 · 下班回家 800 m",
-   "bodyClass": "",
-   "state": {
-    "phase": "ready",
-    "z": 42,
-    "x": -7.15,
-    "speed": 0,
-    "battery": 40,
-    "status": 70,
-    "wallet": 50,
-    "clockSec": 55800,
-    "section": "S1",
-    "pushing": false,
-    "weather": "climate"
-   },
-   "hud": {
-    "speed": "0",
-    "battery": "40%",
-    "status": "70",
-    "wallet": "¥ 50",
-    "clock": "18:00",
-    "weather": "夏 · 白天 · 晴",
-    "routePos": "0 m",
-    "routeDest": "800 m",
-    "routeZone": "S1 写字楼园区出口",
-    "routeHint": "园区路 · 限速 10",
-    "pushOn": false,
-    "section": "S1",
-    "pushing": false,
-    "eventVisible": false,
-    "eventTitle": "",
-    "eventDesc": "",
-    "resultVisible": false,
-    "resultEnding": "平凡的一天",
-    "pauseVisible": false,
-    "startVisible": true,
-    "photoVisible": false,
-    "shopPromptVisible": false,
-    "shopPromptText": "",
-    "saveCode": "—",
-    "chronicleAll": "",
-    "ruleWarn": "",
-    "hudHidden": true,
-    "bodyClass": ""
-   },
-   "stats": {
-    "fps": 0,
-    "calls": 1254,
-    "tris": 1943207,
-    "worldTime": 0.24100000000000002,
-    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "weather": "climate",
-    "climate": "夏 · 白天 · 晴",
-    "camera": "chase",
-    "phase": "menu",
-    "ao": true,
-    "photo": false,
-    "lite": false
-   },
-   "config": {
-    "values": {
-     "maxSpeedKmh": 25,
-     "accelTime0to20s": 4.5,
-     "brakeDistance20DryM": 3.2,
-     "minTurnRadiusM": 1.8,
-     "maxLeanDeg": 18,
-     "batteryStartPercent": 40,
-     "clockStart": "18:00"
-    },
-    "errors": []
-   }
-  },
-  "classic-riding": {
-   "title": "深圳电鸡模拟器 · 下班回家 800 m",
-   "bodyClass": "",
-   "state": {
-    "phase": "riding",
-    "z": 38.43568518518516,
-    "x": -7.15,
-    "speed": 2.762777777777778,
-    "battery": 39.964356851851846,
-    "status": 70,
-    "wallet": 50,
-    "clockSec": 55950,
-    "section": "S1",
-    "pushing": false,
-    "weather": "climate"
-   },
-   "hud": {
-    "speed": "10",
-    "battery": "40%",
-    "status": "70",
-    "wallet": "¥ 50",
-    "clock": "15:32",
-    "weather": "夏 · 白天 · 晴",
-    "routePos": "4 m",
-    "routeDest": "800 m",
-    "routeZone": "S1 写字楼园区出口",
-    "routeHint": "园区路 · 限速 10",
-    "pushOn": false,
-    "section": "S1",
-    "pushing": false,
-    "eventVisible": false,
-    "eventTitle": "",
-    "eventDesc": "",
-    "resultVisible": false,
-    "resultEnding": "平凡的一天",
-    "pauseVisible": false,
-    "startVisible": false,
-    "photoVisible": false,
-    "shopPromptVisible": false,
-    "shopPromptText": "",
-    "saveCode": "—",
-    "chronicleAll": "",
-    "ruleWarn": "",
-    "hudHidden": false,
-    "bodyClass": ""
-   },
-   "stats": {
-    "fps": 18.475557490574733,
-    "calls": 1263,
-    "tris": 1601523,
-    "worldTime": 3.7420999999999975,
-    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "weather": "climate",
-    "climate": "夏 · 白天 · 晴",
-    "camera": "chase",
-    "phase": "playing",
-    "ao": true,
-    "photo": false,
-    "lite": false
-   },
-   "config": {
-    "values": {
-     "maxSpeedKmh": 25,
-     "accelTime0to20s": 4.5,
-     "brakeDistance20DryM": 3.2,
-     "minTurnRadiusM": 1.8,
-     "maxLeanDeg": 18,
-     "batteryStartPercent": 40,
-     "clockStart": "18:00"
-    },
-    "errors": []
-   }
-  },
-  "classic-result": {
-   "title": "深圳电鸡模拟器 · 下班回家 800 m",
-   "bodyClass": "",
-   "state": {
-    "phase": "finished",
-    "z": -758.05,
-    "x": -7,
-    "speed": 0,
-    "battery": 39.82165906481482,
-    "status": 76,
-    "wallet": 45,
-    "clockSec": 70249,
-    "section": "S3",
-    "pushing": false,
-    "weather": "climate"
-   },
-   "hud": {
-    "speed": "0",
-    "battery": "40%",
-    "status": "76",
-    "wallet": "¥ 45",
-    "clock": "19:30",
-    "weather": "夏 · 入夜 · 暴雨",
-    "routePos": "303 m",
-    "routeDest": "800 m",
-    "routeZone": "S3 主干道三分离",
-    "routeHint": "三分离 · 天桥与无人机",
-    "pushOn": false,
-    "section": "S3",
-    "pushing": false,
-    "eventVisible": false,
-    "eventTitle": "逆行电动车迎面而来",
-    "eventDesc": "有车逆着开过来了。",
-    "resultVisible": true,
-    "resultEnding": "平凡的一天",
-    "pauseVisible": false,
-    "startVisible": false,
-    "photoVisible": false,
-    "shopPromptVisible": false,
-    "shopPromptText": "E进店看看 不夜城烧烤 · 烤肠 ¥6 起（心态 +6）",
-    "saveCode": "SZDQ1-eyJ2IjoxLCJjIjpbXSwiZSI6IuW5s-WHoeeahOS4gOWkqSIsInQiOiIxOTozMCIsInRzIjo3MDI0OSwiciI6MX0.1pl8jh1",
-    "chronicleAll": "见闻录（跨局保存 0 条）：尚未解锁",
-    "ruleWarn": "",
-    "hudHidden": true,
-    "bodyClass": ""
-   },
-   "stats": {
-    "fps": 41.57547989787485,
-    "calls": 524,
-    "tris": 995339,
-    "worldTime": 21.642199999988154,
-    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "weather": "climate",
-    "climate": "夏 · 入夜 · 暴雨",
-    "camera": "chase",
-    "phase": "result",
-    "ao": true,
-    "photo": false,
-    "lite": false
-   },
-   "config": {
-    "values": {
-     "maxSpeedKmh": 25,
-     "accelTime0to20s": 4.5,
-     "brakeDistance20DryM": 3.2,
-     "minTurnRadiusM": 1.8,
-     "maxLeanDeg": 18,
-     "batteryStartPercent": 40,
-     "clockStart": "18:00"
-    },
-    "errors": []
-   }
-  },
   "city-desktop-ready": {
    "title": "车公庙 → 白石洲 · 真实地图下班线 · 深圳电鸡模拟器",
    "bodyClass": "mode-free",
@@ -1768,12 +963,19 @@
     "stamps": [],
     "stops": [],
     "returning": false,
-    "prompt": null
+    "prompt": null,
+    "view": "chase",
+    "photoOn": false,
+    "photoCount": 0,
+    "hornCount": 0,
+    "dialogue": null,
+    "encounter": null,
+    "encounterCount": 0
    },
    "cityStats": {
-    "fps": 26.44505333647611,
-    "calls": 531,
-    "tris": 973590,
+    "fps": 40.51626159443395,
+    "calls": 592,
+    "tris": 1133480,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "software": false,
     "lite": false,
@@ -1817,8 +1019,18 @@
     "trees": 544,
     "lamps": 259,
     "signs": 17,
+    "lane": {
+     "dashes": 3352,
+     "turnDashesSkipped": 104,
+     "subdiv": 6
+    },
+    "rhythm": {
+     "markers": 25,
+     "shelters": 9
+    },
+    "rhythmProps": 34,
     "buildingMeshes": 3,
-    "drawRootChildren": 96,
+    "drawRootChildren": 155,
     "bounds": {
      "minx": -3380,
      "maxx": 3084,
@@ -1847,28 +1059,35 @@
     "reducedMotion": false,
     "turn": {
      "arrow": "↱",
-     "text": "右转 140 m"
+     "text": "右转 132 m"
     },
-    "elapsed": 5.2,
-    "speedKmh": 33.1,
-    "s": 71.48128145613367,
+    "elapsed": 5.22,
+    "speedKmh": 33,
+    "s": 72.14124204028225,
     "total": 7773.7,
     "lateral": 6.9,
     "offRoute": false,
     "road": "泰然三路 → 泰然五路 支路口",
-    "x": 3031.4,
-    "z": 282.6,
+    "x": 3030.7,
+    "z": 282.7,
     "heading": 1.777,
     "offRouteLimit": 168,
     "stamps": [],
     "stops": [],
     "returning": false,
-    "prompt": null
+    "prompt": null,
+    "view": "chase",
+    "photoOn": false,
+    "photoCount": 0,
+    "hornCount": 0,
+    "dialogue": null,
+    "encounter": null,
+    "encounterCount": 0
    },
    "cityStats": {
-    "fps": 21.162703357866608,
-    "calls": 535,
-    "tris": 973598,
+    "fps": 50.841239120764136,
+    "calls": 604,
+    "tris": 1133592,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "software": false,
     "lite": false,
@@ -1912,8 +1131,18 @@
     "trees": 544,
     "lamps": 259,
     "signs": 17,
+    "lane": {
+     "dashes": 3352,
+     "turnDashesSkipped": 104,
+     "subdiv": 6
+    },
+    "rhythm": {
+     "markers": 25,
+     "shelters": 9
+    },
+    "rhythmProps": 34,
     "buildingMeshes": 3,
-    "drawRootChildren": 96,
+    "drawRootChildren": 155,
     "bounds": {
      "minx": -3380,
      "maxx": 3084,
@@ -1931,7 +1160,7 @@
   },
   "city-result": {
    "title": "车公庙 → 白石洲 · 真实地图下班线 · 深圳电鸡模拟器",
-   "bodyClass": "mode-free keys-faded",
+   "bodyClass": "mode-free",
    "cityState": {
     "phase": "finished",
     "time": "rain",
@@ -1958,12 +1187,19 @@
     "stamps": [],
     "stops": [],
     "returning": false,
-    "prompt": null
+    "prompt": null,
+    "view": "chase",
+    "photoOn": false,
+    "photoCount": 0,
+    "hornCount": 0,
+    "dialogue": null,
+    "encounter": null,
+    "encounterCount": 0
    },
    "cityStats": {
-    "fps": 35.63602334369283,
+    "fps": 63.90485684311593,
     "calls": 498,
-    "tris": 980044,
+    "tris": 1139212,
     "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "software": false,
     "lite": false,
@@ -2007,8 +1243,18 @@
     "trees": 544,
     "lamps": 259,
     "signs": 17,
+    "lane": {
+     "dashes": 3352,
+     "turnDashesSkipped": 104,
+     "subdiv": 6
+    },
+    "rhythm": {
+     "markers": 25,
+     "shelters": 9
+    },
+    "rhythmProps": 34,
     "buildingMeshes": 3,
-    "drawRootChildren": 96,
+    "drawRootChildren": 155,
     "bounds": {
      "minx": -3380,
      "maxx": 3084,

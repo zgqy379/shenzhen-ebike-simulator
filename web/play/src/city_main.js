@@ -62,10 +62,19 @@ const CITY_STAMPS = [
   { id: 'st7', s: 7250, name: '白石洲村口牌坊' }
 ];
 const CITY_STOPS = [
-  { id: 'cp1', s: 1450, name: '车公庙 24H 便利店', item: '矿泉水' },
-  { id: 'cp2', s: 3400, name: '华强北凉茶铺', item: '凉茶' },
-  { id: 'cp3', s: 5850, name: '白石洲糖水铺', item: '绿豆沙' }
+  { id: 'cp1', s: 1450, name: '车公庙 24H 便利店', item: '矿泉水', line: '刚下班？进来拿瓶水，坐门口吹会儿空调再走。', ask: '去白石洲怎么走？', reply: '出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。' },
+  { id: 'cp2', s: 3400, name: '华强北凉茶铺', item: '凉茶', line: '凉茶刚煲好，苦是苦点，回甘。', ask: '前面路口怎么拐？', reply: '过了华强北天桥靠右，进燕南路，骑楼底下好走。' },
+  { id: 'cp3', s: 5850, name: '白石洲糖水铺', item: '绿豆沙', line: '绿豆沙还温着，今晚最后一锅。', ask: '村口还有多远？', reply: '前面华侨城路口再一直走，看到牌坊就到家了，村口慢点。' }
 ];
+// 迭代 4（P&S-03）：轻量路遇事件——纯 Web 随机触发，不依赖引擎；自由兜风与路线挑战共用
+const ENCOUNTERS = [
+  { id: 'repair', title: '路边修车阿伯', text: '阿伯敲了敲你的车架：“链条有点响，要不要上点油？不要钱。”', choices: [{ label: '上点油', reply: '阿伯两下搞定：“再骑两公里，链条还是顺的。”' }, { label: '摆摆手赶路', reply: '“赶着回家啊，慢点骑。”' }] },
+  { id: 'courier', title: '并排的外卖小哥', text: '等红灯时，一个外卖小哥凑过来：“同路啊？去白石洲？”', choices: [{ label: '按两下喇叭', reply: '嘀嘀两声，他笑着比了个大拇指，先溜进前面车缝。' }, { label: '点点头', reply: '“走咯，前面路口见。”' }] },
+  { id: 'rain', title: '天色压下来了', text: '远处压过来一片乌云，风里带着潮气，路灯提前亮了几盏。', choices: [{ label: '靠路边慢点骑', reply: '你收了收电门，轮胎压过井盖的声音都清楚了。' }, { label: '趁没下雨赶紧走', reply: '风从耳边过去，前面高楼的玻璃暗了一截。' }] },
+  { id: 'tea', title: '巷口凉茶摊', text: '路边一张折叠桌，阿姨摇着蒲扇：“三块一碗，下火。”', choices: [{ label: '来一碗', reply: '苦味过去之后，喉咙回了一点甘。' }, { label: '下次再喝', reply: '“后生仔，少熬夜。”' }] }
+];
+const VIEWS = ['chase', 'first', 'far'];
+const VIEW_LABELS = { chase: '追尾', first: '第一人称', far: '远景' };
 
 const state = {
   reducedMotion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
@@ -74,8 +83,13 @@ const state = {
   elapsed: 0, audioOn: false,
   mode: params.get('mode') === 'challenge' ? 'challenge' : 'free',
   confirmOpen: false, result: null,
-  stamps: [], stops: [], prompt: null, returning: null
+  stamps: [], stops: [], prompt: null, returning: null,
+  // 迭代 4：城市基础交互（鸣笛 / 拍照 / 视角 / 店铺对话 / 路遇）
+  view: 'chase', hornCount: 0, _hornAt: -9,
+  photoOn: false, photoAz: 0.55, photoEl: 0.3, photoDist: 8.2, photoCount: 0, photoDrag: null,
+  dialogue: null, encounter: null, encounterNext: 26, encounterCounter: 0, encounters: []
 };
+let audioCtx = null;
 const hero = { x: 0, z: 0, heading: 0, speed: 0, lean: 0, wheelAngle: 0, s: 0, lat: 6.9, offRoute: false, crashT: 0, finished: false };
 const input = { throttle: 0, brake: 0, steer: 0 };
 const pressed = new Set();
@@ -278,19 +292,169 @@ function checkExplore() {
   let near = null;
   if (!hero.offRoute && !state.returning) for (const st of CITY_STOPS) if (!state.stops.includes(st.id) && Math.abs(hero.s - st.s) < 48) { near = st; break; }
   state.prompt = near;
+  const modalOpen = !!(state.dialogue || state.encounter || state.photoOn);
+  const showPrompt = !!(near && !modalOpen);
   const cp = UI['city-prompt'];
-  if (cp) { if (near) { cp.textContent = `按 E 歇脚 · ${near.name}（${near.item}）`; cp.classList.remove('hidden'); } else cp.classList.add('hidden'); }
+  if (cp) { if (showPrompt) { cp.textContent = `按 E 进店 · ${near.name}（${near.item}）`; cp.classList.remove('hidden'); } else cp.classList.add('hidden'); }
   const ib = $('btn-interact');
-  if (ib) ib.style.display = (near && document.body.classList.contains('touch')) ? 'inline-flex' : 'none';
+  if (ib) ib.style.display = (showPrompt && document.body.classList.contains('touch')) ? 'inline-flex' : 'none';
   if (UI['ride-goal'] && state.mode === 'free') UI['ride-goal'].textContent = `打卡 ${state.stamps.length}/${CITY_STAMPS.length}`;
 }
+// 迭代 4：进店先开轻量对话分支（1 补给 / 2 问路 / 3 先走）；补给后记录并关闭
 function interactStop() {
-  if (state.phase !== 'playing' || state.paused || state.returning) return false;
+  if (state.phase !== 'playing' || state.paused || state.returning || state.photoOn || state.dialogue || state.encounter) return false;
   const st = state.prompt; if (!st || state.stops.includes(st.id)) return false;
-  state.stops.push(st.id); state.prompt = null;
+  state.dialogue = { stop: st, asked: false };
+  resetInputs();
+  const el = $('city-dialogue');
+  if (el) {
+    $('dlg-name').textContent = st.name;
+    $('dlg-line').textContent = st.line;
+    const rep = $('dlg-reply'); rep.textContent = ''; rep.classList.add('hidden');
+    const sb = $('dlg-supply'); if (sb) sb.textContent = `补给 · ${st.item}（记录歇脚）`;
+    const ab = $('dlg-ask'); if (ab) ab.textContent = st.ask;
+    el.classList.remove('hidden'); el.inert = false; el.setAttribute('aria-hidden', 'false');
+    const f = $('dlg-supply'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }
   if (UI['city-prompt']) UI['city-prompt'].classList.add('hidden');
-  toast(`在「${st.name}」歇了口气 · 补给 ${state.stops.length}/${CITY_STOPS.length}`, 2200);
+  const ib = $('btn-interact'); if (ib) ib.style.display = 'none';
+  document.body.classList.add('dialogue-open');
   return true;
+}
+function closeDialogue() {
+  if (!state.dialogue) return false;
+  state.dialogue = null;
+  const el = $('city-dialogue'); if (el) { el.classList.add('hidden'); el.inert = true; el.setAttribute('aria-hidden', 'true'); }
+  document.body.classList.remove('dialogue-open');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  return true;
+}
+function chooseDialogue(choice) {
+  const d = state.dialogue; if (!d) return false;
+  const c = typeof choice === 'string' ? choice : (choice === 1 || choice === '1' ? 'supply' : (choice === 2 || choice === '2' ? 'ask' : 'leave'));
+  if (c === 'supply') {
+    const st = d.stop;
+    if (!state.stops.includes(st.id)) state.stops.push(st.id);
+    toast(`在「${st.name}」歇了口气 · 补给 ${state.stops.length}/${CITY_STOPS.length}`, 2200);
+    closeDialogue();
+    return true;
+  }
+  if (c === 'ask') {
+    const rep = $('dlg-reply');
+    if (rep) { rep.textContent = `店主：“${d.stop.reply}”`; rep.classList.remove('hidden'); }
+    d.asked = true;
+    return { asked: true, reply: d.stop.reply };
+  }
+  closeDialogue();
+  return false;
+}
+// 路遇事件：行进中每约 32–52 秒触发一次；弹出时冻结物理与用时，1/2 选择后继续
+function triggerEncounter(id) {
+  if (state.phase !== 'playing' || state.paused || state.photoOn || state.dialogue || state.encounter) return false;
+  const e = (id && ENCOUNTERS.find(x => x.id === id)) || ENCOUNTERS[(state.encounterCounter || 0) % ENCOUNTERS.length];
+  state.encounter = { id: e.id, title: e.title, text: e.text, choices: e.choices.map(c => c.label), _def: e };
+  resetInputs();
+  const el = $('city-event');
+  if (el) {
+    $('ev-title').textContent = e.title; $('ev-text').textContent = e.text;
+    e.choices.forEach((c, i) => { const b = $('btn-ev-' + i); if (b) b.textContent = `${i + 1} · ${c.label}`; });
+    el.classList.remove('hidden'); el.inert = false; el.setAttribute('aria-hidden', 'false');
+    const f = $('btn-ev-0'); if (f) { try { f.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  document.body.classList.add('event-open');
+  return true;
+}
+function chooseEncounter(i) {
+  const e = state.encounter; if (!e) return false;
+  const def = e._def; const idx = Math.max(0, Math.min(def.choices.length - 1, Number(i) || 0)); const c = def.choices[idx];
+  state.encounters.push({ id: def.id, choice: c.label });
+  state.encounterCounter = (state.encounterCounter || 0) + 1;
+  state.encounter = null;
+  const el = $('city-event'); if (el) { el.classList.add('hidden'); el.inert = true; el.setAttribute('aria-hidden', 'true'); }
+  document.body.classList.remove('event-open');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  state.encounterNext = state.elapsed + 32 + Math.random() * 20;
+  toast(c.reply, 2600);
+  return { id: def.id, choice: c.label, reply: c.reply, count: state.encounters.length };
+}
+function playHorn() {
+  if (state.phase !== 'playing' || state.paused || state.photoOn || state.dialogue || state.encounter || state.confirmOpen) return false;
+  const now = performance.now() / 1000;
+  if (now - state._hornAt < 0.16) return false;
+  state._hornAt = now; state.hornCount = (state.hornCount || 0) + 1;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const t0 = audioCtx.currentTime;
+      for (const f of [392, 494]) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.05, t0 + 0.012);
+        g.gain.setValueAtTime(0.05, t0 + 0.17); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+        o.connect(g).connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.26);
+      }
+    }
+  } catch (e) { /* 无音频设备时静默 */ }
+  state.audioOn = true;
+  const hb = $('btn-horn'); if (hb) { hb.classList.add('hit'); setTimeout(() => hb.classList.remove('hit'), 180); }
+  return { count: state.hornCount };
+}
+function setView(v) {
+  if (!VIEW_LABELS[v]) return state.view;
+  state.view = v;
+  document.body.dataset.view = v;
+  const b = $('btn-view'); if (b) b.textContent = '视角：' + VIEW_LABELS[v];
+  if (state.phase === 'playing') toast('视角 · ' + VIEW_LABELS[v], 1100);
+  camSnap = true;
+  return state.view;
+}
+function cycleView() { return setView(VIEWS[(VIEWS.indexOf(state.view) + 1) % VIEWS.length]); }
+function setPhotoMode(on) {
+  const want = !!on;
+  if (want && (state.phase !== 'playing' || state.paused || state.confirmOpen || state.dialogue || state.encounter)) return false;
+  state.photoOn = want;
+  document.body.classList.toggle('photo-mode', state.photoOn);
+  const ui = $('photo-ui'); if (ui) { ui.classList.toggle('hidden', !state.photoOn); ui.inert = !state.photoOn; ui.setAttribute('aria-hidden', String(!state.photoOn)); }
+  const pb = $('btn-photo'); if (pb) pb.setAttribute('aria-pressed', String(state.photoOn));
+  if (state.photoOn) { state.photoAz = hero.heading + 0.55; state.photoEl = 0.3; state.photoDist = 8.2; resetInputs(); camSnap = true; const sb = $('btn-photo-shot'); if (sb) { try { sb.focus({ preventScroll: true }); } catch (e) {} } }
+  else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); const pbtn = $('btn-photo'); if (pbtn) { try { pbtn.focus({ preventScroll: true }); } catch (e) {} } }
+  return state.photoOn;
+}
+function togglePhoto() { return setPhotoMode(!state.photoOn); }
+function photoOrbit(dx, dy) {
+  if (!state.photoOn) return false;
+  state.photoAz -= dx * 0.0055;
+  state.photoEl = Math.max(0.06, Math.min(1.15, state.photoEl + dy * 0.004));
+  return { az: +state.photoAz.toFixed(3), el: +state.photoEl.toFixed(3), dist: +state.photoDist.toFixed(2) };
+}
+function photoZoom(delta) {
+  if (!state.photoOn) return false;
+  state.photoDist = Math.max(3.2, Math.min(16, state.photoDist + delta));
+  return +state.photoDist.toFixed(2);
+}
+function photoCapture() {
+  if (!state.photoOn) return null;
+  renderFrame(0.016, true);
+  let dataUrl = '';
+  try { dataUrl = renderer.domElement.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
+  state.photoCount = (state.photoCount || 0) + 1;
+  const pc = $('photo-count'); if (pc) pc.textContent = `已拍 ${state.photoCount} 张`;
+  if (dataUrl) {
+    try { const a = document.createElement('a'); a.href = dataUrl; a.download = `szdq-city-${Date.now()}.png`; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  }
+  toast(`已拍照 · 第 ${state.photoCount} 张`, 1400);
+  return { count: state.photoCount, bytes: dataUrl ? dataUrl.length : 0 };
+}
+function closeModalStates() {
+  closeDialogue();
+  if (state.encounter) { state.encounter = null; const el = $('city-event'); if (el) { el.classList.add('hidden'); el.inert = true; el.setAttribute('aria-hidden', 'true'); } document.body.classList.remove('event-open'); }
+  if (state.photoOn) setPhotoMode(false);
+}
+function resetInteraction() {
+  closeModalStates();
+  state.encounters = []; state.encounterCounter = 0; state.encounterNext = 26;
 }
 
 let onboardShown = false;
@@ -319,8 +483,10 @@ let keysTimer = 0;
 function armKeysFade() { clearTimeout(keysTimer); document.body.classList.remove('keys-faded'); keysTimer = setTimeout(() => { if (state.phase === 'playing' && !state.paused) document.body.classList.add('keys-faded'); }, 12000); }
 function startRide() {
   if (state.phase === 'finished') state.phase = 'ready';
+  resetInteraction();
   state.elapsed = 0; state.paused = false; state.confirmOpen = false; hero.finished = false; hero.speed = 0; hero.lean = 0;
   state.result = null; state.stamps = []; state.stops = []; state.prompt = null; state.returning = null;
+  state.hornCount = 0; state.photoCount = 0; state.encounterNext = 26;
   resetInputs();
   placeHeroAt(START_S, 6.9);
   snapCamera();
@@ -335,6 +501,7 @@ function startRide() {
 }
 function backToStart() {
   clearTimeout(keysTimer); document.body.classList.remove('keys-faded');
+  resetInteraction();
   state.phase = 'ready'; state.paused = false; state.confirmOpen = false; state.elapsed = 0; hero.speed = 0; hero.finished = false; state.returning = null; state.prompt = null;
   resetInputs();
   showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
@@ -346,6 +513,7 @@ function backToStart() {
 }
 function finishRide() {
   if (state.phase !== 'playing') return;
+  closeModalStates();
   state.phase = 'finished'; state.paused = false; state.confirmOpen = false; hero.speed = 0; hero.finished = true;
   resetInputs();
   showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
@@ -384,8 +552,8 @@ function finishRide() {
     bestLine = timed ? `自由兜风完成 ${best.freeRuns} 次${tail}` : `自由兜风：骑行不足 30 秒，本次不计入记录${tail}`;
   }
   $('result-best').textContent = bestLine;
-  const extra = $('result-extra'); if (extra) extra.textContent = `沿途打卡 ${state.stamps.length} / ${CITY_STAMPS.length} · 路边补给 ${state.stops.length} / ${CITY_STOPS.length}${state.mode === 'free' ? ' · 兜风闭环：打卡 + 歇脚 + 到家' : ''}`;
-  state.result = { mode: state.mode, km, elapsed: +t.toFixed(2), avg: avg == null ? null : +avg.toFixed(1), rating, timed, best, stamps: [...state.stamps], stops: [...state.stops] };
+  const extra = $('result-extra'); if (extra) extra.textContent = `沿途打卡 ${state.stamps.length} / ${CITY_STAMPS.length} · 路边补给 ${state.stops.length} / ${CITY_STOPS.length} · 路遇 ${state.encounters.length} 次${state.mode === 'free' ? ' · 兜风闭环：打卡 + 歇脚 + 到家' : ''}`;
+  state.result = { mode: state.mode, km, elapsed: +t.toFixed(2), avg: avg == null ? null : +avg.toFixed(1), rating, timed, best, stamps: [...state.stamps], stops: [...state.stops], encounters: state.encounters.map(e => ({ ...e })), hornCount: state.hornCount || 0, photoCount: state.photoCount || 0, view: state.view };
   syncModeLabels();
   showOverlay('result-screen', true);
 }
@@ -428,8 +596,10 @@ function applyQuality(q) {
 }
 
 function updatePhysics(dt) {
-  if (state.phase !== 'playing' || state.paused) return;
+  if (state.phase !== 'playing' || state.paused || state.photoOn || state.dialogue || state.encounter) return;
   state.elapsed += dt;
+  // 迭代 4：偶发路遇（自由兜风与路线挑战共用）；触发时冻结本帧物理与用时；骑回主路途中不打断
+  if (!state.returning && state.elapsed >= state.encounterNext) { state.encounterNext = state.elapsed + 9999; if (triggerEncounter()) return; }
   if (state.returning) {
     const r = state.returning; r.t += dt; const k = Math.min(1, r.t / r.dur); const ease = k * k * (3 - 2 * k);
     const p = sampleRoute(city, r.toS); const tx = p.x + p.rx * r.toLat, tz = p.z + p.rz * r.toLat;
@@ -488,12 +658,32 @@ function updateCamera(dt) {
   const fx = -Math.sin(hero.heading), fz = -Math.cos(hero.heading);
   const rx = Math.cos(hero.heading), rz = -Math.sin(hero.heading);
   const sn = Math.min(1, hero.speed / 9.2);
-  if (state.phase === 'ready') {
+  if (state.photoOn) {
+    // 迭代 4：拍照模式——绕车自由环绕（拖拽旋转 / 滚轮缩放），物理与用时冻结
+    const el = Math.max(0.06, Math.min(1.15, state.photoEl)), dist = state.photoDist;
+    const horiz = Math.cos(el) * dist;
+    _v.set(hero.x + Math.sin(state.photoAz) * horiz, Math.max(0.38, 1.15 + Math.sin(el) * dist), hero.z + Math.cos(state.photoAz) * horiz);
+    _look.set(hero.x, 1.12, hero.z);
+    cam.pos.lerp(_v, 1 - Math.exp(-dt * 9)); cam.look.lerp(_look, 1 - Math.exp(-dt * 9));
+  } else if (state.phase === 'ready') {
     const t = performance.now() / 1000;
     const drift = Math.sin(t * 0.18) * 0.5;
     _v.set(hero.x - fx * 5.8 + rx * (0.9 + drift), 2.25, hero.z - fz * 5.8 + rz * (0.9 + drift));
     _look.set(hero.x + fx * 26, 3.4, hero.z + fz * 26);
     cam.pos.lerp(_v, 1 - Math.exp(-dt * 2.4)); cam.look.lerp(_look, 1 - Math.exp(-dt * 2.4));
+  } else if (state.view === 'first') {
+    // 第一人称：车头上方略前，隐藏车身；前进视野更近
+    _v.set(hero.x + fx * 0.72, 1.44 + sn * 0.03, hero.z + fz * 0.72);
+    cam.pos.lerp(_v, 1 - Math.exp(-dt * (camSnap ? 40 : 18)));
+    _look.set(hero.x + fx * 14, 1.28 + sn * 0.02, hero.z + fz * 14);
+    cam.look.lerp(_look, 1 - Math.exp(-dt * 18));
+  } else if (state.view === 'far') {
+    // 远景：拉高拉远，能看清车道、街景层次与前方路线走向
+    const chaseDist = 10.6 + sn * 1.4, chaseH = 4.7 + sn * 0.35;
+    _v.set(hero.x - fx * chaseDist + rx * 0.35, chaseH, hero.z - fz * chaseDist + rz * 0.35);
+    cam.pos.lerp(_v, 1 - Math.exp(-dt * (camSnap ? 30 : 4.2)));
+    _look.set(hero.x + fx * 12, 0.9, hero.z + fz * 12);
+    cam.look.lerp(_look, 1 - Math.exp(-dt * 6));
   } else {
     const chaseDist = 5.2 + sn * 0.6, chaseH = 2.18 + sn * 0.12;
     _v.set(hero.x - fx * chaseDist + rx * 0.5, chaseH, hero.z - fz * chaseDist + rz * 0.5);
@@ -510,8 +700,8 @@ function updateCamera(dt) {
     cam.pos.copy(_v); cam.look.copy(_look);
   }
   camera.position.copy(cam.pos); camera.lookAt(cam.look);
-  const baseFov = state.phase === 'ready' ? 50 : 58;
-  cam.fov = THREE.MathUtils.damp(cam.fov, baseFov + sn * 7, 4, dt);
+  const baseFov = state.photoOn ? 48 : (state.phase === 'ready' ? 50 : (state.view === 'first' ? 62 : (state.view === 'far' ? 55 : 58)));
+  cam.fov = THREE.MathUtils.damp(cam.fov, baseFov + (state.photoOn ? 0 : sn * 7), 4, dt);
   camera.fov = cam.fov; camera.updateProjectionMatrix();
 }
 
@@ -582,7 +772,7 @@ function updateHud(force = false) {
   drawMiniMap(force);
 }
 
-function worldFrozen() { return state.paused || state.confirmOpen || state.phase !== 'playing'; }
+function worldFrozen() { return state.paused || state.confirmOpen || state.phase !== 'playing' || state.photoOn || !!state.dialogue || !!state.encounter; }
 
 function updateFx(dt, t) {
   const L = LOOKS[state.time];
@@ -592,9 +782,10 @@ function updateFx(dt, t) {
   bounceWarm.position.set(hero.x + 2.6, 1.6, hero.z + 1.2);
   bounceCool.position.set(hero.x - 2.8, 2.4, hero.z + 2.0);
   if (sky) { sky.position.set(camera.position.x, 0, camera.position.z); }
-  // 主角
+  // 主角（第一人称隐藏车身；拍照模式恢复可见）
   heroRoot.position.set(hero.x, 0, hero.z);
   heroRoot.rotation.set(0, hero.heading, hero.lean);
+  heroRoot.visible = !(state.view === 'first' && !state.photoOn && state.phase !== 'ready');
   if (scooter) { scooter.wheels[0].rotation.x = hero.wheelAngle; scooter.wheels[1].rotation.x = hero.wheelAngle; }
   if (rider) {
     rider.pose(t, Math.min(1, hero.speed / 9.2), hero.lean, input.steer || ((pressed.has('KeyA') || pressed.has('ArrowLeft') || virtual.left ? 1 : 0) - (pressed.has('KeyD') || pressed.has('ArrowRight') || virtual.right ? 1 : 0)));
@@ -642,15 +833,64 @@ function bindInput() {
       if (!(tag === 'BUTTON' && e.code === 'Space')) e.preventDefault();
     }
     if (e.repeat) return;
+    // 迭代 4：对话 / 路遇 / 拍照模式的键盘分流（阻止移动键穿透）
+    if (state.dialogue) {
+      if (e.code === 'Digit1' || e.code === 'Numpad1' || e.code === 'KeyE') chooseDialogue('supply');
+      else if (e.code === 'Digit2' || e.code === 'Numpad2') chooseDialogue('ask');
+      else if (e.code === 'Escape' || e.code === 'Digit3' || e.code === 'Numpad3') closeDialogue();
+      return;
+    }
+    if (state.encounter) {
+      if (e.code === 'Digit1' || e.code === 'Numpad1') chooseEncounter(0);
+      else if (e.code === 'Digit2' || e.code === 'Numpad2') chooseEncounter(1);
+      return;
+    }
+    if (state.photoOn) {
+      if (e.code === 'KeyT' || e.code === 'Escape') setPhotoMode(false);
+      else if (e.code === 'Enter' || e.code === 'KeyF') photoCapture();
+      return;
+    }
     if (state.confirmOpen) { if (e.code === 'Escape' || e.code === 'KeyP') closeConfirm(); return; }
     pressed.add(e.code);
     if (e.code === 'KeyR') { if (state.phase === 'playing' && !state.paused) { resetToRoute(); } }
     if (e.code === 'KeyE') { if (state.phase === 'playing' && !state.paused) interactStop(); }
+    if (e.code === 'KeyF') playHorn();
+    if (e.code === 'KeyV') cycleView();
+    if (e.code === 'KeyT') togglePhoto();
     if (e.code === 'KeyH') toggleHud();
     if (e.code === 'Escape' || e.code === 'KeyP') togglePause();
   });
   window.addEventListener('keyup', (e) => pressed.delete(e.code));
   window.addEventListener('blur', () => { pressed.clear(); virtual.throttle = virtual.brake = virtual.left = virtual.right = false; });
+  // 拍照模式：单指拖拽环绕、双指捏合缩放、滚轮缩放（触屏与桌面共用）
+  const photoPtrs = new Map(); let pinchDist = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!state.photoOn) return;
+    photoPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (photoPtrs.size === 1) state.photoDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    else if (photoPtrs.size === 2) { const a = [...photoPtrs.values()]; pinchDist = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); state.photoDrag = null; }
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!state.photoOn || !photoPtrs.has(e.pointerId)) return;
+    photoPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (photoPtrs.size >= 2) {
+      const a = [...photoPtrs.values()]; const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (pinchDist > 0 && d > 0) photoZoom((pinchDist - d) * 0.02);
+      pinchDist = d; return;
+    }
+    if (!state.photoDrag || state.photoDrag.id !== e.pointerId) return;
+    const dx = e.clientX - state.photoDrag.x, dy = e.clientY - state.photoDrag.y;
+    state.photoDrag.x = e.clientX; state.photoDrag.y = e.clientY;
+    photoOrbit(dx, dy);
+  });
+  const endPhotoDrag = (e) => {
+    photoPtrs.delete(e.pointerId);
+    if (photoPtrs.size === 1) { const [id, p] = [...photoPtrs.entries()][0]; state.photoDrag = { id, x: p.x, y: p.y }; pinchDist = 0; }
+    else if (photoPtrs.size === 0) { state.photoDrag = null; pinchDist = 0; }
+  };
+  canvas.addEventListener('pointerup', endPhotoDrag); canvas.addEventListener('pointercancel', endPhotoDrag);
+  canvas.addEventListener('wheel', (e) => { if (!state.photoOn) return; e.preventDefault(); photoZoom(Math.sign(e.deltaY) * 0.8); }, { passive: false });
   document.querySelectorAll('#cli-time .chip, #pause-time .chip').forEach(c => c.addEventListener('click', () => applyLook(c.dataset.time)));
   document.querySelectorAll('#cli-mode .chip').forEach(c => c.addEventListener('click', () => setMode(c.dataset.mode)));
   $('btn-start').addEventListener('click', startRide);
@@ -666,6 +906,16 @@ function bindInput() {
   $('btn-exit').addEventListener('click', askExit);
   const routeBtn = $('btn-route'); if (routeBtn) routeBtn.addEventListener('click', () => { if (state.phase === 'playing' && !state.paused && !state.confirmOpen) resetToRoute(); });
   const intBtn = $('btn-interact'); if (intBtn) intBtn.addEventListener('click', () => interactStop());
+  const hornBtn = $('btn-horn'); if (hornBtn) hornBtn.addEventListener('click', () => playHorn());
+  const viewBtn = $('btn-view'); if (viewBtn) viewBtn.addEventListener('click', () => cycleView());
+  const photoBtn = $('btn-photo'); if (photoBtn) photoBtn.addEventListener('click', () => togglePhoto());
+  const photoShot = $('btn-photo-shot'); if (photoShot) photoShot.addEventListener('click', () => photoCapture());
+  const photoExit = $('btn-photo-exit'); if (photoExit) photoExit.addEventListener('click', () => setPhotoMode(false));
+  const dlgSupply = $('dlg-supply'); if (dlgSupply) dlgSupply.addEventListener('click', () => chooseDialogue('supply'));
+  const dlgAsk = $('dlg-ask'); if (dlgAsk) dlgAsk.addEventListener('click', () => chooseDialogue('ask'));
+  const dlgLeave = $('dlg-leave'); if (dlgLeave) dlgLeave.addEventListener('click', () => closeDialogue());
+  const ev0 = $('btn-ev-0'); if (ev0) ev0.addEventListener('click', () => chooseEncounter(0));
+  const ev1 = $('btn-ev-1'); if (ev1) ev1.addEventListener('click', () => chooseEncounter(1));
   $('btn-resume').addEventListener('click', () => togglePause(false));
   $('btn-restart-city').addEventListener('click', () => { showOverlay('pause-screen', false); startRide(); });
   $('btn-quit-city').addEventListener('click', askExit);
@@ -687,7 +937,7 @@ function toggleHud() {
 }
 // 真正的暂停：冻结物理、车流、行人与雨线，并弹出暂停面板（触屏与键盘都可到达）
 function togglePause(force) {
-  if (state.confirmOpen) return;
+  if (state.confirmOpen || state.photoOn || state.dialogue || state.encounter) return;
   if (state.phase !== 'playing' && state.phase !== 'paused') return;
   const wantPause = force === undefined ? !state.paused : !!force;
   if (wantPause === state.paused) { showOverlay('pause-screen', state.paused); return; }
@@ -862,6 +1112,7 @@ async function main() {
   if (!state.lite) { try { renderFrame(0.016, true); } catch (e) { console.warn('[city] first render failed', e); } }
 
   document.querySelectorAll('.overlay').forEach(el => { const hid = el.classList.contains('hidden'); el.inert = hid; el.setAttribute('aria-hidden', String(hid)); });
+  for (const id of ['city-dialogue', 'city-event', 'photo-ui']) { const el = $(id); if (el && el.classList.contains('hidden')) { el.inert = true; el.setAttribute('aria-hidden', 'true'); } }
   document.querySelectorAll('#cli-mode .chip, #cli-time .chip, #pause-time .chip').forEach(c => c.setAttribute('aria-pressed', String(c.classList.contains('active'))));
   document.body.classList.toggle('mode-free', state.mode === 'free');
   document.body.classList.toggle('mode-challenge', state.mode === 'challenge');
@@ -871,7 +1122,7 @@ async function main() {
   showOverlay('start-screen', true);
   state.ready = true;
   window.__city = {
-    ready: true, version: '0.2.0',
+    ready: true, version: '0.3.0',
     start: () => startRide(), restart: () => { startRide(); }, backToStart,
     setMode(m) { return setMode(m === 'challenge' ? 'challenge' : 'free'); },
     getMode: () => state.mode,
@@ -891,8 +1142,22 @@ async function main() {
     resetToRoute() { if (state.phase === 'playing') resetToRoute(); return this.getState(); },
     roadNames() { const s = new Set(); for (const b of city.segBounds) s.add(b.name); return [...s]; },
     offRouteForTest(s = 800, lat = 40) { const p = sampleRoute(city, s); hero.x = p.x + p.rx * lat; hero.z = p.z + p.rz * lat; hero.s = s; hero.lat = lat; hero.offRoute = Math.abs(lat) > 17; if (heroRoot) heroRoot.position.set(hero.x, 0, hero.z); updateHud(true); return this.getState(); },
-    setElapsed(sec) { state.elapsed = Math.max(0, Number(sec) || 0); updateHud(true); return state.elapsed; },
+    setElapsed(sec) { state.elapsed = Math.max(0, Number(sec) || 0); state.encounterNext = Math.max(state.encounterNext || 0, state.elapsed + 30); updateHud(true); return state.elapsed; },
     interactStop: () => interactStop(),
+    chooseDialogue: (c) => chooseDialogue(c === undefined ? 1 : c),
+    closeDialogue: () => closeDialogue(),
+    horn: () => playHorn(),
+    cycleView: () => cycleView(),
+    setView: (v) => setView(v),
+    getView: () => state.view,
+    togglePhoto: () => togglePhoto(),
+    setPhoto: (on) => setPhotoMode(on),
+    photoOrbit: (dx, dy) => photoOrbit(dx, dy),
+    photoZoom: (d) => photoZoom(d),
+    photoCapture: () => photoCapture(),
+    triggerEncounter: (id) => triggerEncounter(id),
+    chooseEncounter: (i) => chooseEncounter(i === undefined ? 0 : i),
+    getInteractions: () => ({ view: state.view, hornCount: state.hornCount || 0, photoOn: state.photoOn, photoCount: state.photoCount || 0, photo: { az: +state.photoAz.toFixed(3), el: +state.photoEl.toFixed(3), dist: +state.photoDist.toFixed(2) }, dialogue: state.dialogue ? { stop: state.dialogue.stop.id, asked: !!state.dialogue.asked, line: state.dialogue.stop.line, reply: state.dialogue.stop.reply } : null, encounter: state.encounter ? { id: state.encounter.id, title: state.encounter.title, choices: [...state.encounter.choices] } : null, encounters: state.encounters.map(e => ({ ...e })), encounterNext: +state.encounterNext.toFixed(1), heroVisible: heroRoot ? heroRoot.visible : null }),
     collectibles: () => ({ stamps: [...state.stamps], stops: [...state.stops], stampTotal: CITY_STAMPS.length, stopTotal: CITY_STOPS.length, prompt: state.prompt ? state.prompt.id : null, returning: !!state.returning }),
     getResult() { return state.result ? JSON.parse(JSON.stringify(state.result)) : null; },
     getBest() { return loadBest(); },
@@ -901,7 +1166,7 @@ async function main() {
     renderNow() { renderFrame(0.016, true); return true; },
     renderFrame: (dt = 0.016) => renderFrame(dt, true),
     stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused, mode: state.mode }; },
-    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, reducedMotion: state.reducedMotion, turn: state.turn || null, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168, stamps: [...state.stamps], stops: [...state.stops], returning: !!state.returning, prompt: state.prompt ? state.prompt.id : null }; },
+    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, reducedMotion: state.reducedMotion, turn: state.turn || null, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168, stamps: [...state.stamps], stops: [...state.stops], returning: !!state.returning, prompt: state.prompt ? state.prompt.id : null, view: state.view, photoOn: state.photoOn, photoCount: state.photoCount || 0, hornCount: state.hornCount || 0, dialogue: state.dialogue ? state.dialogue.stop.id : null, encounter: state.encounter ? state.encounter.id : null, encounterCount: state.encounters.length }; },
     cityInfo() { return { ...map.info(), ssrSelects: map.ssrSelects.map(o => o.name), ssrEnabled: !!(ssrPass && ssrPass.enabled), gtaoEnabled: !!(gtaoPass && gtaoPass.enabled), ssrOpacity: ssrPass ? ssrPass.opacity : 0 }; },
     peopleInfo() { return peds.info(); },
     trafficInfo() { return { count: traffic.items.length }; },

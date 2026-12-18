@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T10:07:08.676Z",
+ "at": "2026-12-18T14:32:09.448Z",
  "viewport": {
   "w": 844,
   "h": 390,
@@ -64,6 +64,18 @@
    },
    "text": ""
   },
+  "photo-ui": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
   "loader": {
    "shown": false,
    "display": "flex",
@@ -94,9 +106,9 @@
    "opacity": "1",
    "pointerEvents": "auto",
    "rect": {
-    "x": 215,
+    "x": 244,
     "y": 326,
-    "w": 413,
+    "w": 355,
     "h": 44
    }
   },
@@ -153,7 +165,7 @@
   {
    "a": "hud",
    "b": "top-actions",
-   "area": 18172
+   "area": 15620
   },
   {
    "a": "hud",
@@ -190,17 +202,12 @@
   {
    "a": "div.vignette:",
    "b": "div#top-actions:",
-   "area": 18172
+   "area": 15620
   },
   {
    "a": "div.vignette:",
    "b": "button#btn-route.mini-btn.touch-only:回路线",
    "area": 2728
-  },
-  {
-   "a": "div.vignette:",
-   "b": "button#btn-interact.mini-btn.touch-only:歇脚",
-   "area": 2200
   },
   {
    "a": "div.vignette:",
@@ -254,13 +261,28 @@
   },
   {
    "a": "div.vignette:",
-   "b": "button#btn-route.mini-btn.touch-only:回路线",
-   "area": 2728
+   "b": "div#touch-actions.touch-only:",
+   "area": 9416
   },
   {
    "a": "div.vignette:",
-   "b": "button#btn-interact.mini-btn.touch-only:歇脚",
-   "area": 2200
+   "b": "button#btn-horn.mini-btn:喇叭",
+   "area": 2464
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-view.mini-btn:视角：追尾",
+   "area": 3784
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-photo.mini-btn:拍照",
+   "area": 2464
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-route.mini-btn.touch-only:回路线",
+   "area": 2728
   },
   {
    "a": "div.vignette:",
@@ -283,7 +305,7 @@
    "area": 2200
   }
  ],
- "textCount": 36,
+ "textCount": 38,
  "textEls": [
   {
    "sel": "div#route-kicker",
@@ -663,26 +685,9 @@
    "sel": "button#btn-route.mini-btn.touch-only",
    "text": "回路线",
    "rect": {
-    "x": 215,
+    "x": 244,
     "y": 326,
     "w": 62,
-    "h": 44
-   },
-   "fs": 11.5,
-   "fw": "400",
-   "color": "rgb(242, 236, 224)",
-   "contrast": 16.72,
-   "letterSpacing": "0.575px",
-   "overflowX": false,
-   "whiteSpace": "normal"
-  },
-  {
-   "sel": "button#btn-interact.mini-btn.touch-only",
-   "text": "歇脚",
-   "rect": {
-    "x": 286,
-    "y": 326,
-    "w": 50,
     "h": 44
    },
    "fs": 11.5,
@@ -697,7 +702,7 @@
    "sel": "button#btn-quality.mini-btn",
    "text": "画质：电影",
    "rect": {
-    "x": 344,
+    "x": 315,
     "y": 326,
     "w": 86,
     "h": 44
@@ -714,7 +719,7 @@
    "sel": "button#btn-pause.mini-btn",
    "text": "暂停",
    "rect": {
-    "x": 438,
+    "x": 409,
     "y": 326,
     "w": 50,
     "h": 44
@@ -731,7 +736,7 @@
    "sel": "button#btn-hud.mini-btn",
    "text": "隐藏界面",
    "rect": {
-    "x": 496,
+    "x": 467,
     "y": 326,
     "w": 74,
     "h": 44
@@ -748,7 +753,7 @@
    "sel": "button#btn-exit.mini-btn",
    "text": "退出",
    "rect": {
-    "x": 579,
+    "x": 549,
     "y": 326,
     "w": 50,
     "h": 44
@@ -826,6 +831,57 @@
    "color": "rgb(242, 236, 224)",
    "contrast": 16.72,
    "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-horn.mini-btn",
+   "text": "喇叭",
+   "rect": {
+    "x": 315,
+    "y": 248,
+    "w": 56,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-view.mini-btn",
+   "text": "视角：追尾",
+   "rect": {
+    "x": 379,
+    "y": 248,
+    "w": 86,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-photo.mini-btn",
+   "text": "拍照",
+   "rect": {
+    "x": 473,
+    "y": 248,
+    "w": 56,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
    "overflowX": false,
    "whiteSpace": "normal"
   },
@@ -916,22 +972,9 @@
    "sel": "button#btn-route.mini-btn.touch-only",
    "text": "回路线",
    "rect": {
-    "x": 215,
+    "x": 244,
     "y": 326,
     "w": 62,
-    "h": 44
-   },
-   "fs": 11.5,
-   "contrast": 16.72,
-   "disabled": false
-  },
-  {
-   "sel": "button#btn-interact.mini-btn.touch-only",
-   "text": "歇脚",
-   "rect": {
-    "x": 286,
-    "y": 326,
-    "w": 50,
     "h": 44
    },
    "fs": 11.5,
@@ -942,7 +985,7 @@
    "sel": "button#btn-quality.mini-btn",
    "text": "画质：电影",
    "rect": {
-    "x": 344,
+    "x": 315,
     "y": 326,
     "w": 86,
     "h": 44
@@ -955,7 +998,7 @@
    "sel": "button#btn-pause.mini-btn",
    "text": "暂停",
    "rect": {
-    "x": 438,
+    "x": 409,
     "y": 326,
     "w": 50,
     "h": 44
@@ -968,7 +1011,7 @@
    "sel": "button#btn-hud.mini-btn",
    "text": "隐藏界面",
    "rect": {
-    "x": 496,
+    "x": 467,
     "y": 326,
     "w": 74,
     "h": 44
@@ -981,7 +1024,7 @@
    "sel": "button#btn-exit.mini-btn",
    "text": "退出",
    "rect": {
-    "x": 579,
+    "x": 549,
     "y": 326,
     "w": 50,
     "h": 44
@@ -1039,6 +1082,45 @@
     "h": 64
    },
    "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-horn.mini-btn",
+   "text": "喇叭",
+   "rect": {
+    "x": 315,
+    "y": 248,
+    "w": 56,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-view.mini-btn",
+   "text": "视角：追尾",
+   "rect": {
+    "x": 379,
+    "y": 248,
+    "w": 86,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-photo.mini-btn",
+   "text": "拍照",
+   "rect": {
+    "x": 473,
+    "y": 248,
+    "w": 56,
+    "h": 44
+   },
+   "fs": 11.5,
    "contrast": 16.72,
    "disabled": false
   }

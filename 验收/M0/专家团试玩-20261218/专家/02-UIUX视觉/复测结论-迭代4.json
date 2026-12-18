@@ -1,0 +1,121 @@
+{
+  "role": "资深游戏 UI/UX 设计师（主机 / PC / 移动端），深圳电鸡模拟器专家试玩团 · UI/UX 视觉与信息架构专家",
+  "round": 4,
+  "reviewedAt": "2026-12-18",
+  "verdict": "通过（带 4 项 actionable）：迭代 4 新增触屏三键、拍照模式、路边店对话、路遇事件、门头高亮与气泡锚定收口、S5 深巷几何修复，UI/UX 视角基本落地且无回退；弹窗语义与焦点、拍照栏层级、热区避让、提示抑制均通过自检与截图复核。57/57 自检通过，控制台/网络错误 0。遗留：1 项自检枚举覆盖残留（歇脚钮）、1 项经典第一人称车架围框待确认、2 项世界几何疑似穿帮转场景侧复核。",
+  "score": {
+    "视觉层级": 8,
+    "可读性": 8,
+    "一致性": 8,
+    "可发现性": 8,
+    "移动端适配": 7,
+    "细节": 8
+  },
+  "resolved": [
+    {
+      "id": "P&S-06",
+      "status": "已修复/通过",
+      "evidence": "C-13 自检 hl.visible=[sugar]、target=sugar、count=7、opacity=.72；C-13b visited=[sugar]、opacity=.76、visibleMat=true；main.js 1001 目标脉动 0.58±sin(now/210)·0.3，visited 常亮不随气泡关闭消失"
+    },
+    {
+      "id": "PS-R2-02",
+      "status": "已修复/通过",
+      "evidence": "C-13 锚点 x=792/y=171，气泡 rect top=121.64/cx=791.98；main.js 991 投影点 y=3.05，994 clamp x∈[160,W-160]、y∈[76,H-150]；hud.js 132-136 气泡锚点上方 12px，index.html 226 ::after 下箭头；气泡不顶栏、边距受控"
+    },
+    {
+      "id": "PS-R3-02",
+      "status": "已修复/通过",
+      "evidence": "C-10b n=1、文案「已购 · 老街糖水铺」（#shop-marks 层）；C-13b 已购高亮常亮；A06b toast「在老街糖水铺买了一份芝麻糊（¥5），心态 +6」"
+    },
+    {
+      "id": "I4-01",
+      "status": "已落地/通过",
+      "evidence": "D-27 三键 56×44/86×44/56×44、y=248、overlaps=[]、不出屏；D-28 点喇叭计数 0→1、点视角切第一人称、点拍照进入并可由退出返回"
+    },
+    {
+      "id": "I4-02",
+      "status": "已落地/通过",
+      "evidence": "D-24 进入 photoOn=true、hudOp=0、photo-ui 可见；拍一张计数 1、输出 PNG dataURL 2.17MB；退出 hudOp=1 恢复；12 拍照模式 / city-photo-mode 截图：左上已拍计数、顶部已拍照第 N 张、底部拍一张/退出栏"
+    },
+    {
+      "id": "I4-03",
+      "status": "已落地/通过",
+      "evidence": "city.html 302 role=dialog aria-modal=true aria-labelledby=dlg-name；city_main.js 316 打开 inert=false/aria-hidden=false 并焦点主钮，327 关闭 inert=true/aria-hidden=true；D-20 补给记 1/3 关闭、问路出店主回复保持打开、离开关闭；09 截图面板台词+回复行+三按钮"
+    },
+    {
+      "id": "I4-04",
+      "status": "已落地/通过",
+      "evidence": "D-25 弹出期间 elapsed=[7.72,7.72] 冻结；选择后 encounters=[{id:repair,choice:上点油}]、弹窗隐藏、toast 反馈、encounterNext=41 重排；city.html 316 事件弹窗同 dialogue 语义结构"
+    },
+    {
+      "id": "I4-05",
+      "status": "已落地/通过",
+      "evidence": "city_main.js 295 modalOpen=dialogue||encounter||photoOn，297 起 #city-prompt 隐藏；交互守卫 305/353/381 排除模态与拍照态；worldFrozen 775 覆盖三态"
+    },
+    {
+      "id": "I4-06",
+      "status": "已落地/通过",
+      "evidence": "D-23 first/heroVisible=false/label=视角：第一人称 → far → chase；10 第一人称车身仪表不可见、11 远景骑手可见；顶部视角标签同步"
+    },
+    {
+      "id": "I4-07",
+      "status": "已落地/通过",
+      "evidence": "city.html 229 .city-modal 背板 rgba(7,7,6,.78)、面板 min(520px,90vw)、按钮列 min-height:46px（触屏 44px）；与暂停/结算同一暖黑 #12100d + 发丝线 + 琥珀顶条语言"
+    },
+    {
+      "id": "I4-08",
+      "status": "通过（维持迭代3）",
+      "evidence": "C-08 分层小吃·芝麻糊 ¥5/饮料·杨枝甘露 ¥8/只是看看，cancel=false；A06 截图无底部独立取消钮"
+    },
+    {
+      "id": "I4-09",
+      "status": "已落地/通过",
+      "evidence": "A11 截图：两侧窗户沿巷平铺无连续亮白窗带，外机与墙根筐体贴墙压暗，巷尾暗墙封缝无穿帮开口"
+    },
+    {
+      "id": "I4-10",
+      "status": "回归无回退",
+      "evidence": "57/57 通过；X-01 对比度经典 6.72/城市 7.21；D-21 结算左对齐收据式；D-18 竖屏遮罩；D-15 渐进骑回；C-13 事件编号/天气去重"
+    }
+  ],
+  "actionable": [
+    {
+      "id": "ACT-01",
+      "level": "P3",
+      "title": "自检枚举覆盖残留：#btn-interact（歇脚）未纳入任何触屏热区用例",
+      "evidence": "D-08 仅画质/暂停/隐藏/退出 4 钮，D-17 仅回路线，D-27 仅喇叭/视角/拍照；歇脚钮缺测。产品侧内联 min-width/min-height 44px 已满足（city.html 246），近点显隐逻辑在 city_main.js 283-284",
+      "suggestion": "把 #btn-interact 补入 D-08 或 D-17 枚举，验证近点可见时 ≥44 热区、远离时隐藏"
+    },
+    {
+      "id": "ACT-02",
+      "level": "P2",
+      "title": "经典第一人称仍可见车架/车把黑色围框，需确认是有意保留还是残留",
+      "evidence": "A08-第一人称视角截图保留上下横杆与两侧斜撑；C-12 自检 mirrors/dash/screen/shield 均 false，但未覆盖该围框",
+      "suggestion": "确认围框是有意的车把框架还是残留风挡/车架；若为残留，第一人称应一并隐藏"
+    },
+    {
+      "id": "ACT-03",
+      "level": "P2",
+      "title": "城市道路右侧人行道疑似白色竖板 + 青色悬挑板悬空，转 3D/场景侧复核",
+      "evidence": "10-视角-第一人称、11-视角-远景、12-拍照模式、city-photo-mode 截图右侧中段，构件脱离立面、疑似浮空",
+      "suggestion": "转 3D/场景侧核对构件网格吸附与标高；UI 侧不介入"
+    },
+    {
+      "id": "ACT-04",
+      "level": "P3",
+      "title": "经典路段 toast 疑似跨段残留（A11 显示 S2 提示，当前为 S5）",
+      "evidence": "A11 顶部 toast「进入 S2 商务区辅道」与章节 S5 城中村深巷不符；textEls 未收录 toast 文案，弱证据，延续迭代 3 观察项",
+      "suggestion": "真机走查段名 toast 时序与显隐时机，排除跨段残留"
+    }
+  ],
+  "observations": [
+    "已购标记/门头高亮在采集截图中偏暗、辨识度有限；自检 JSON 确认存在，脉动节奏（210ms 相位）与描边对比度建议真机观感复核",
+    "10 第一人称截图远处路面中央有两个小黑点，疑似远端立杆/交通构件，未遮挡路面，列入观察",
+    "经典拍照模式 A09 底部仍保留键位提示条，与城市拍照底部栏文案层级可再统一；经典拍照计数在画面顶部偏暗",
+    "低多边形车流/行人、门架牌、立面贴图为已知限制；本轮未见新的 UI 层穿帮",
+    "低帧率仅 SwiftShader + 4×CPU 节流近似 4.8fps，不等同真实低端手机；真机 GPU 帧率/发热未验证",
+    "触屏为无头 844×390 / 390×844 模拟，未真机点按；<800px 窄屏断点、安全区、触控反馈与手掌遮挡未覆盖",
+    "WebGL 失败、路线数据失败、存档码解析失败、网络异常等空态/错误态本轮截图未覆盖",
+    "采集勘误沿用：A12 文件名标 S2 实为 S5 黄昏；A10 为第一人称，按实际画面评审"
+  ]
+}

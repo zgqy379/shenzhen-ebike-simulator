@@ -74,6 +74,9 @@ async function main() {
       city.buildings === 368 && city.roads === 547 && city.greens === 76 && city.waters === 17 && city.trees >= 500 && city.lamps >= 250 && city.signs >= 17, city);
     check('map: 建筑按材质合并网格（≤ 6 个 draw mesh）+ SSR 反射体为路面与侧路',
       city.buildingMeshes >= 1 && city.buildingMeshes <= 6 && city.ssrSelects.includes('road-surface') && city.ssrSelects.includes('side-roads'), { buildingMeshes: city.buildingMeshes, ssrSelects: city.ssrSelects });
+    check('map(迭代4): 车道虚线细分并在转弯口让出（不切角）+ 长直路节奏道具（里程牌 ≥ 20 / 候车亭 ≥ 6）',
+      city.lane && city.lane.subdiv === 6 && city.lane.dashes > 2000 && city.lane.turnDashesSkipped > 20 && city.rhythm && city.rhythm.markers >= 20 && city.rhythm.shelters >= 6,
+      { lane: city.lane, rhythm: city.rhythm });
 
     // ---------- 3. 角色资产 ----------
     const rider = await page.evaluate(() => window.__city.riderInfo());
@@ -127,8 +130,10 @@ async function main() {
     check('mode: 开始界面提供「自由兜风 / 路线挑战 · 计时」两档玩法（默认自由兜风）',
       startUi.modes.length === 2 && startUi.modes[0].k === 'free' && startUi.modes[0].active === true && startUi.modes[1].k === 'challenge' && startUi.modes[0].t.includes('兜风') && startUi.modes[1].t.includes('挑战'),
       startUi.modes);
-    check('copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），并注明「静音原型」与数据署名',
-      startUi.emoji === false && !/OSM 2026|WEB 成品线/.test(startUi.text) && startUi.foot.includes('OpenStreetMap') && startUi.foot.includes('静音'), { emoji: startUi.emoji, kicker: startUi.kicker });
+    check('copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），注明合成鸣笛音与数据署名',
+      startUi.emoji === false && !/OSM 2026|WEB 成品线/.test(startUi.text) && startUi.foot.includes('OpenStreetMap') && /鸣笛|音频/.test(startUi.foot), { emoji: startUi.emoji, kicker: startUi.kicker, foot: startUi.foot });
+    const keyHelp = await page.evaluate(() => document.querySelector('#start-screen .keys').innerText);
+    check('copy(迭代4): 开始界面键位说明含 E 进店 / F 鸣笛 / V 视角 / T 拍照', /E/.test(keyHelp) && /F/.test(keyHelp) && /V/.test(keyHelp) && /T/.test(keyHelp) && /进店|补给/.test(keyHelp) && /鸣笛/.test(keyHelp) && /视角/.test(keyHelp) && /拍照/.test(keyHelp), { keyHelp });
 
     // ---------- 6. 开始骑行 + HUD + 小地图 ----------
     await page.click('#btn-start', { timeout: SLOW_TIMEOUT });
@@ -334,6 +339,79 @@ async function main() {
     await sleep(LITE ? 400 : 700);
     const freeRun = await page.evaluate(() => ({ mode: window.__city.getState().mode, kicker: document.getElementById('route-kicker').textContent, goal: document.getElementById('ride-goal').textContent }));
     check('mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）', freeRun.mode === 'free' && freeRun.kicker.includes('自由兜风') && /打卡 \d+\/7/.test(freeRun.goal), freeRun);
+
+    // ---------- 11b. 迭代 4：城市基础交互（店铺对话分支 / 鸣笛 / 视角 / 拍照 / 路遇） ----------
+    await page.evaluate(() => window.__city.teleport(1450, 6.9));
+    await sleep(LITE ? 350 : 450);
+    const promptI4 = await page.evaluate(() => ({ text: document.getElementById('city-prompt').textContent, vis: !document.getElementById('city-prompt').classList.contains('hidden'), col: window.__city.collectibles() }));
+    await page.keyboard.press('KeyE');
+    await sleep(220);
+    const dlgOpen = await page.evaluate(() => ({ vis: !document.getElementById('city-dialogue').classList.contains('hidden'), title: document.getElementById('dlg-name').textContent, line: document.getElementById('dlg-line').textContent, inter: window.__city.getInteractions(), inert: document.getElementById('city-dialogue').inert }));
+    check('iter4: 靠近路边店显示「按 E 进店」；按 E 打开对话分支（店名/店主台词，未直接记补给）',
+      promptI4.vis && /按 E 进店/.test(promptI4.text) && dlgOpen.vis && dlgOpen.title.includes('便利店') && dlgOpen.line.length > 6 && dlgOpen.inter.dialogue && dlgOpen.inter.dialogue.stop === 'cp1' && dlgOpen.inter.encounter === null && !dlgOpen.inert, { prompt: promptI4.text, dlg: dlgOpen });
+    await page.keyboard.press('Digit2');
+    await sleep(180);
+    const dlgAsk = await page.evaluate(() => ({ reply: document.getElementById('dlg-reply').textContent, vis: !document.getElementById('dlg-reply').classList.contains('hidden'), inter: window.__city.getInteractions() }));
+    check('iter4: 对话分支「问路」给出下一段指引，面板保持打开且不消耗补给',
+      /店主：“.+”.*琥珀色|非机动车道/.test(dlgAsk.reply) && dlgAsk.vis && dlgAsk.inter.dialogue && dlgAsk.inter.dialogue.asked === true, { reply: dlgAsk.reply, dialogue: dlgAsk.inter.dialogue });
+    await shot('09-路边店对话.png', '迭代 4：城市路边店轻量对话分支（问路回复 + 补给/先走）');
+    await page.keyboard.press('Digit1');
+    await sleep(260);
+    const dlgDone = await page.evaluate(() => ({ col: window.__city.collectibles(), hidden: document.getElementById('city-dialogue').classList.contains('hidden'), toast: document.getElementById('toast').textContent, inter: window.__city.getInteractions() }));
+    check('iter4: 对话选择「补给」→ 记录歇脚 1/3、关闭对话、提示含店名',
+      dlgDone.hidden && dlgDone.col.stops.includes('cp1') && dlgDone.col.stops.length === 1 && /歇了口气/.test(dlgDone.toast) && dlgDone.inter.dialogue === null, { col: dlgDone.col, toast: dlgDone.toast });
+
+    const horn1 = await page.evaluate(() => ({ before: window.__city.getInteractions().hornCount }));
+    await page.keyboard.press('KeyF');
+    await sleep(120);
+    const horn2 = await page.evaluate(() => ({ inter: window.__city.getInteractions(), btn: !!document.getElementById('btn-horn') }));
+    check('iter4: F 键鸣笛 → 计数器 +1，触屏「喇叭」按钮在 DOM 中可用', horn2.inter.hornCount === horn1.before + 1 && horn2.btn === true, { before: horn1.before, after: horn2.inter.hornCount, btn: horn2.btn });
+
+    await page.keyboard.press('KeyV');
+    await sleep(180);
+    const v1 = await page.evaluate(() => ({ view: window.__city.getView(), inter: window.__city.getInteractions(), label: document.getElementById('btn-view').textContent }));
+    await shot('10-视角-第一人称.png', '迭代 4：城市第一人称视角（隐藏车身，仪表/街道前方视野）');
+    await page.keyboard.press('KeyV');
+    await sleep(180);
+    const v2 = await page.evaluate(() => ({ view: window.__city.getView(), inter: window.__city.getInteractions() }));
+    await shot('11-视角-远景.png', '迭代 4：城市远景视角（更高更远，看清车道与街景层次）');
+    await page.keyboard.press('KeyV');
+    await sleep(150);
+    const v3 = await page.evaluate(() => window.__city.getView());
+    check('iter4: V 键循环三种视角（追尾 → 第一人称隐藏车身 → 远景 → 追尾），按钮文字同步',
+      v1.view === 'first' && v1.inter.heroVisible === false && /第一人称/.test(v1.label) && v2.view === 'far' && v2.inter.heroVisible === true && v3 === 'chase', { v1: { view: v1.view, heroVisible: v1.inter.heroVisible, label: v1.label }, v2: v2.view, v3 });
+
+    await page.keyboard.press('KeyT');
+    await sleep(320);
+    const ph = await page.evaluate(() => ({ inter: window.__city.getInteractions(), photoUi: !document.getElementById('photo-ui').classList.contains('hidden'), body: document.body.classList.contains('photo-mode'), hudOp: getComputedStyle(document.getElementById('hud')).opacity, hudVis: getComputedStyle(document.getElementById('hud')).visibility }));
+    await shot('12-拍照模式.png', '迭代 4：城市拍照模式（隐藏 HUD、可拖拽环绕/缩放/拍一张）');
+    const ph2 = await page.evaluate(() => { const o = window.__city.photoOrbit(60, 12); const z = window.__city.photoZoom(-1); const c = window.__city.photoCapture(); return { o, z, c, inter: window.__city.getInteractions() }; });
+    await page.keyboard.press('KeyT');
+    await sleep(LITE ? 700 : 350);
+    const ph3 = await page.evaluate(() => ({ inter: window.__city.getInteractions(), photoUi: !document.getElementById('photo-ui').classList.contains('hidden'), body: document.body.classList.contains('photo-mode'), hudOp: getComputedStyle(document.getElementById('hud')).opacity, hudVis: getComputedStyle(document.getElementById('hud')).visibility }));
+    check('iter4: T 键进入拍照模式（隐藏 HUD、显示拍照栏）；可环绕/缩放/拍一张（计数+1）；T 退出恢复 HUD',
+      ph.inter.photoOn === true && ph.photoUi && ph.body && ph.hudOp === '0' && ph.hudVis === 'hidden' && ph2.o.az !== ph.inter.photo.az && ph2.o.el !== ph.inter.photo.el && ph2.z < 8 && ph2.c.count === 1 && ph2.c.bytes > 10000 && ph3.inter.photoOn === false && ph3.photoUi === false && ph3.body === false && ph3.hudVis !== 'hidden' && parseFloat(ph3.hudOp) > 0.5, { ph, ph2, ph3 });
+
+    const encTrig = await page.evaluate(() => { const ok = window.__city.triggerEncounter('courier'); return { ok, inter: window.__city.getInteractions(), vis: !document.getElementById('city-event').classList.contains('hidden'), title: document.getElementById('ev-title').textContent }; });
+    const elEncA = await page.evaluate(() => window.__city.getState().elapsed);
+    await sleep(LITE ? 500 : 650);
+    const elEncB = await page.evaluate(() => window.__city.getState().elapsed);
+    await page.click('#btn-ev-1');
+    await sleep(220);
+    const encDone = await page.evaluate(() => ({ inter: window.__city.getInteractions(), hidden: document.getElementById('city-event').classList.contains('hidden'), toast: document.getElementById('toast').textContent }));
+    check('iter4: 路遇事件弹出（暂停用时，1.2 选项按钮可点）→ 选择后记录、关闭并重排下次触发',
+      encTrig.ok && encTrig.vis && encTrig.title.includes('外卖小哥') && Math.abs(elEncB - elEncA) < 0.12 && encDone.hidden && encDone.inter.encounter === null && encDone.inter.encounters.length === 1 && encDone.inter.encounters[0].id === 'courier' && encDone.inter.encounterNext > 30, { title: encTrig.title, el: [elEncA, elEncB], encDone });
+
+    // 结算补充：路遇次数 / 拍照 / 鸣笛 / 视角写入 result
+    await page.evaluate(() => window.__city.finish());
+    await sleep(300);
+    const resI4 = await page.evaluate(() => ({ extra: document.getElementById('result-extra').textContent, result: window.__city.getResult() }));
+    check('iter4: 结算补充「路遇 1 次」与 interactions 字段（hornCount/photoCount/encounters/view）',
+      /路遇 1 次/.test(resI4.extra) && resI4.result && resI4.result.encounters.length === 1 && resI4.result.hornCount === horn2.inter.hornCount && resI4.result.photoCount === 1 && resI4.result.view === 'chase', { extra: resI4.extra, result: resI4.result });
+    await page.click('#btn-back-start');
+    await sleep(350);
+    await page.click('#btn-start');
+    await sleep(LITE ? 350 : 500);
 
     // ---------- 12. 控制台与网络 ----------
     check('net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求',

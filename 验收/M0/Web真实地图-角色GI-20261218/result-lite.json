@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-18T10:33:38.910Z",
-  "url": "http://127.0.0.1:61054/web/play/city.html?nosw=1&lite=1&dpr=0.75",
+  "ranAt": "2026-12-18T14:19:20.469Z",
+  "url": "http://127.0.0.1:54436/web/play/city.html?nosw=1&lite=1&dpr=0.75",
   "lite": true,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 2094,
-        "version": "0.2.0"
+        "loadMs": 2103,
+        "version": "0.3.0"
       }
     },
     {
@@ -30,8 +30,18 @@
         "trees": 544,
         "lamps": 259,
         "signs": 17,
+        "lane": {
+          "dashes": 3352,
+          "turnDashesSkipped": 104,
+          "subdiv": 6
+        },
+        "rhythm": {
+          "markers": 25,
+          "shelters": 9
+        },
+        "rhythmProps": 34,
         "buildingMeshes": 3,
-        "drawRootChildren": 96,
+        "drawRootChildren": 155,
         "bounds": {
           "minx": -3380,
           "maxx": 3084,
@@ -56,6 +66,21 @@
           "road-surface",
           "side-roads"
         ]
+      }
+    },
+    {
+      "name": "map(迭代4): 车道虚线细分并在转弯口让出（不切角）+ 长直路节奏道具（里程牌 ≥ 20 / 候车亭 ≥ 6）",
+      "ok": true,
+      "detail": {
+        "lane": {
+          "dashes": 3352,
+          "turnDashesSkipped": 104,
+          "subdiv": 6
+        },
+        "rhythm": {
+          "markers": 25,
+          "shelters": 9
+        }
       }
     },
     {
@@ -150,11 +175,19 @@
       ]
     },
     {
-      "name": "copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），并注明「静音原型」与数据署名",
+      "name": "copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），注明合成鸣笛音与数据署名",
       "ok": true,
       "detail": {
         "emoji": false,
-        "kicker": "真实地图模式 · 自由兜风 / 路线挑战"
+        "kicker": "真实地图模式 · 自由兜风 / 路线挑战",
+        "foot": "真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 城市模式含合成鸣笛音，其余音频见五段章节\n← 返回五段章节"
+      }
+    },
+    {
+      "name": "copy(迭代4): 开始界面键位说明含 E 进店 / F 鸣笛 / V 视角 / T 拍照",
+      "ok": true,
+      "detail": {
+        "keyHelp": "\n      W / ↑ 油门（33 km/h 解限）S / ↓ / 空格 刹车\n      A D / ← → 转向（可离路线自由探索）R 回到最近路线\n      E 进店聊聊 / 补给 · F 鸣笛T 拍照模式\n      V 切视角：追尾 / 第一人称 / 远景Esc / P 暂停\n      H 隐藏 / 显示界面\n    "
       }
     },
     {
@@ -200,8 +233,8 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3855,
-        "routeColored": 716
+        "lit": 3869,
+        "routeColored": 718
       }
     },
     {
@@ -209,7 +242,7 @@
       "ok": true,
       "detail": {
         "speedKmh": 32.4,
-        "s": 54.00488462334076,
+        "s": 54.03023282301176,
         "ds": 14,
         "lateral": 6.9,
         "road": "泰然三路 → 泰然五路 支路口"
@@ -220,8 +253,8 @@
       "ok": true,
       "detail": {
         "headingBefore": 1.777,
-        "headingAfter": 1.9,
-        "delta": 0.123
+        "headingAfter": 1.897,
+        "delta": 0.12
       }
     },
     {
@@ -231,7 +264,7 @@
         "offLateral": 40,
         "offFlag": true,
         "midReturning": true,
-        "midLateral": 37.72,
+        "midLateral": 37.62,
         "backLateral": 6.9,
         "backOff": false
       }
@@ -298,8 +331,8 @@
       "name": "perf: lite 降级渲染可出帧（draw calls ≥ 50、三角面 ≥ 100k）",
       "ok": true,
       "detail": {
-        "calls": 97,
-        "tris": 169768,
+        "calls": 113,
+        "tris": 211902,
         "quality": "fast",
         "lite": true
       }
@@ -334,41 +367,41 @@
       "detail": {
         "traffic": [
           [
-            328.93,
-            383.838,
-            379.471
+            324.514,
+            390.244,
+            374.744
           ],
           [
-            328.93,
-            383.838,
-            379.471
+            324.514,
+            390.244,
+            374.744
           ]
         ],
         "rain": [
           [
-            2890.161,
-            12.326,
-            243.527
+            16.412,
+            1.765,
+            5.242
           ],
           [
-            2890.161,
-            12.326,
-            243.527
+            16.412,
+            1.765,
+            5.242
           ]
         ],
         "peds": [
           [
-            2868.729,
-            2888.58
+            2868.753,
+            2888.605
           ],
           [
-            2868.729,
-            2888.58
+            2868.753,
+            2888.605
           ]
         ],
         "elapsed": [
-          12.19,
-          12.19
+          13.1,
+          13.1
         ]
       }
     },
@@ -415,7 +448,7 @@
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 0.62,
+        "elapsedBefore": 0.65,
         "mode": "free"
       }
     },
@@ -427,7 +460,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 0.63,
+          "elapsed": 0.65,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -438,7 +471,11 @@
             "bestRating": null
           },
           "stamps": [],
-          "stops": []
+          "stops": [],
+          "encounters": [],
+          "hornCount": 0,
+          "photoCount": 0,
+          "view": "chase"
         }
       }
     },
@@ -448,7 +485,7 @@
       "detail": {
         "phase": "playing",
         "s": 40.00000000000016,
-        "elapsed": 0.42
+        "elapsed": 0.4
       }
     },
     {
@@ -531,6 +568,240 @@
       }
     },
     {
+      "name": "iter4: 靠近路边店显示「按 E 进店」；按 E 打开对话分支（店名/店主台词，未直接记补给）",
+      "ok": true,
+      "detail": {
+        "prompt": "按 E 进店 · 车公庙 24H 便利店（矿泉水）",
+        "dlg": {
+          "vis": true,
+          "title": "车公庙 24H 便利店",
+          "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+          "inter": {
+            "view": "chase",
+            "hornCount": 0,
+            "photoOn": false,
+            "photoCount": 0,
+            "photo": {
+              "az": 0.55,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": {
+              "stop": "cp1",
+              "asked": false,
+              "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+              "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+            },
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "inert": false
+        }
+      }
+    },
+    {
+      "name": "iter4: 对话分支「问路」给出下一段指引，面板保持打开且不消耗补给",
+      "ok": true,
+      "detail": {
+        "reply": "店主：“出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。”",
+        "dialogue": {
+          "stop": "cp1",
+          "asked": true,
+          "line": "刚下班？进来拿瓶水，坐门口吹会儿空调再走。",
+          "reply": "出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"
+        }
+      }
+    },
+    {
+      "name": "iter4: 对话选择「补给」→ 记录歇脚 1/3、关闭对话、提示含店名",
+      "ok": true,
+      "detail": {
+        "col": {
+          "stamps": [],
+          "stops": [
+            "cp1"
+          ],
+          "stampTotal": 7,
+          "stopTotal": 3,
+          "prompt": null,
+          "returning": false
+        },
+        "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3"
+      }
+    },
+    {
+      "name": "iter4: F 键鸣笛 → 计数器 +1，触屏「喇叭」按钮在 DOM 中可用",
+      "ok": true,
+      "detail": {
+        "before": 0,
+        "after": 1,
+        "btn": true
+      }
+    },
+    {
+      "name": "iter4: V 键循环三种视角（追尾 → 第一人称隐藏车身 → 远景 → 追尾），按钮文字同步",
+      "ok": true,
+      "detail": {
+        "v1": {
+          "view": "first",
+          "heroVisible": false,
+          "label": "视角：第一人称"
+        },
+        "v2": "far",
+        "v3": "chase"
+      }
+    },
+    {
+      "name": "iter4: T 键进入拍照模式（隐藏 HUD、显示拍照栏）；可环绕/缩放/拍一张（计数+1）；T 退出恢复 HUD",
+      "ok": true,
+      "detail": {
+        "ph": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 0,
+            "photo": {
+              "az": 2.299,
+              "el": 0.3,
+              "dist": 8.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "photoUi": true,
+          "body": true,
+          "hudOp": "0",
+          "hudVis": "hidden"
+        },
+        "ph2": {
+          "o": {
+            "az": 1.969,
+            "el": 0.348,
+            "dist": 8.2
+          },
+          "z": 7.2,
+          "c": {
+            "count": 1,
+            "bytes": 593206
+          },
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": true,
+            "photoCount": 1,
+            "photo": {
+              "az": 1.969,
+              "el": 0.348,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          }
+        },
+        "ph3": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 1,
+            "photo": {
+              "az": 1.969,
+              "el": 0.348,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [],
+            "encounterNext": 26,
+            "heroVisible": true
+          },
+          "photoUi": false,
+          "body": false,
+          "hudOp": "1",
+          "hudVis": "visible"
+        }
+      }
+    },
+    {
+      "name": "iter4: 路遇事件弹出（暂停用时，1.2 选项按钮可点）→ 选择后记录、关闭并重排下次触发",
+      "ok": true,
+      "detail": {
+        "title": "并排的外卖小哥",
+        "el": [
+          3.02,
+          3.02
+        ],
+        "encDone": {
+          "inter": {
+            "view": "chase",
+            "hornCount": 1,
+            "photoOn": false,
+            "photoCount": 1,
+            "photo": {
+              "az": 1.969,
+              "el": 0.348,
+              "dist": 7.2
+            },
+            "dialogue": null,
+            "encounter": null,
+            "encounters": [
+              {
+                "id": "courier",
+                "choice": "点点头"
+              }
+            ],
+            "encounterNext": 38.2,
+            "heroVisible": true
+          },
+          "hidden": true,
+          "toast": "“走咯，前面路口见。”"
+        }
+      }
+    },
+    {
+      "name": "iter4: 结算补充「路遇 1 次」与 interactions 字段（hornCount/photoCount/encounters/view）",
+      "ok": true,
+      "detail": {
+        "extra": "沿途打卡 0 / 7 · 路边补给 1 / 3 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家",
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 3.27,
+          "avg": null,
+          "rating": "—",
+          "timed": false,
+          "best": {
+            "freeRuns": 2,
+            "challengeRuns": 2,
+            "bestSec": 900,
+            "bestRating": "S"
+          },
+          "stamps": [],
+          "stops": [
+            "cp1"
+          ],
+          "encounters": [
+            {
+              "id": "courier",
+              "choice": "点点头"
+            }
+          ],
+          "hornCount": 1,
+          "photoCount": 1,
+          "view": "chase"
+        }
+      }
+    },
+    {
       "name": "net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求",
       "ok": true,
       "detail": {
@@ -578,10 +849,26 @@
     {
       "file": "08-挑战结算-lite.png",
       "label": "路线挑战结算：有效用时、均速、评级与本地最佳"
+    },
+    {
+      "file": "09-路边店对话-lite.png",
+      "label": "迭代 4：城市路边店轻量对话分支（问路回复 + 补给/先走）"
+    },
+    {
+      "file": "10-视角-第一人称-lite.png",
+      "label": "迭代 4：城市第一人称视角（隐藏车身，仪表/街道前方视野）"
+    },
+    {
+      "file": "11-视角-远景-lite.png",
+      "label": "迭代 4：城市远景视角（更高更远，看清车道与街景层次）"
+    },
+    {
+      "file": "12-拍照模式-lite.png",
+      "label": "迭代 4：城市拍照模式（隐藏 HUD、可拖拽环绕/缩放/拍一张）"
     }
   ],
   "metrics": {
-    "loadMs": 2094,
+    "loadMs": 2103,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -591,8 +878,18 @@
       "trees": 544,
       "lamps": 259,
       "signs": 17,
+      "lane": {
+        "dashes": 3352,
+        "turnDashesSkipped": 104,
+        "subdiv": 6
+      },
+      "rhythm": {
+        "markers": 25,
+        "shelters": 9
+      },
+      "rhythmProps": 34,
       "buildingMeshes": 3,
-      "drawRootChildren": 96,
+      "drawRootChildren": 155,
       "bounds": {
         "minx": -3380,
         "maxx": 3084,
@@ -705,21 +1002,21 @@
     },
     "drive": {
       "speedKmh": 32.4,
-      "s": 54.00488462334076,
+      "s": 54.03023282301176,
       "ds": 14,
       "lateral": 6.9,
       "road": "泰然三路 → 泰然五路 支路口"
     },
     "turn": {
       "headingBefore": 1.777,
-      "headingAfter": 1.9,
-      "delta": 0.123
+      "headingAfter": 1.897,
+      "delta": 0.12
     },
     "resetRoute": {
       "offLateral": 40,
       "offFlag": true,
       "midReturning": true,
-      "midLateral": 37.72,
+      "midLateral": 37.62,
       "backLateral": 6.9,
       "backOff": false
     },
@@ -756,48 +1053,48 @@
       "lights": 4
     },
     "perf": {
-      "calls": 97,
-      "tris": 169768,
+      "calls": 113,
+      "tris": 211902,
       "quality": "fast",
       "lite": true
     },
     "pause": {
       "pa": {
         "trafficS": [
-          328.93,
-          383.838,
-          379.471
+          324.514,
+          390.244,
+          374.744
         ],
         "rain": [
-          2890.161,
-          12.326,
-          243.527
+          16.412,
+          1.765,
+          5.242
         ],
         "pedsX": [
-          2868.729,
-          2888.58
+          2868.753,
+          2888.605
         ],
-        "elapsed": 12.19
+        "elapsed": 13.1
       },
       "pb": {
         "trafficS": [
-          328.93,
-          383.838,
-          379.471
+          324.514,
+          390.244,
+          374.744
         ],
         "rain": [
-          2890.161,
-          12.326,
-          243.527
+          16.412,
+          1.765,
+          5.242
         ],
         "pedsX": [
-          2868.729,
-          2888.58
+          2868.753,
+          2888.605
         ],
-        "elapsed": 12.19
+        "elapsed": 13.1
       },
-      "elapsedA": 12.19,
-      "elapsedB": 12.19
+      "elapsedA": 13.1,
+      "elapsedB": 13.1
     },
     "result": {
       "dist": "7.8 km",
@@ -805,7 +1102,7 @@
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 0.62,
+      "elapsedBefore": 0.65,
       "mode": "free"
     },
     "challenge": {
@@ -839,8 +1136,8 @@
   },
   "fatal": null,
   "summary": {
-    "total": 42,
-    "passed": 42,
+    "total": 52,
+    "passed": 52,
     "failed": 0,
     "consoleErrors": 0,
     "pageErrors": 0,
