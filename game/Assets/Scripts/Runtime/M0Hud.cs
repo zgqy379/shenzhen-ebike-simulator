@@ -89,7 +89,10 @@ public class M0Hud : MonoBehaviour
         bool climateOn = climate != null && climate.Applied;
         SectionDirector sections = SectionDirector.Instance;
         bool sectionOn = sections != null && sections.Active && sections.Current != null;
-        float h = ((climateOn ? 196f : 170f) + (sectionOn ? 20f : 0f)) * s;
+        GraphicsQualityDirector quality = GraphicsQualityDirector.Instance;
+        bool qualityOn = quality != null && quality.Applied;
+        bool noticeOn = qualityOn && quality.NoticeActive;
+        float h = ((climateOn ? 196f : 170f) + (sectionOn ? 20f : 0f) + (qualityOn ? 20f : 0f) + (noticeOn ? 20f : 0f)) * s;
 
         GUI.DrawTexture(new Rect(x - 8f * s, y - 8f * s, w, h), _panel);
 
@@ -99,6 +102,12 @@ public class M0Hud : MonoBehaviour
         if (climateOn)
         {
             GUI.Label(new Rect(x, y, w, 20f * s), "气候  " + climate.Label, _line);
+            y += 20f * s;
+        }
+
+        if (qualityOn)
+        {
+            GUI.Label(new Rect(x, y, w, 20f * s), quality.HudLine(), _line);
             y += 20f * s;
         }
 
@@ -129,6 +138,12 @@ public class M0Hud : MonoBehaviour
         y += 20f * s;
 
         GUI.Label(new Rect(x, y, w, 20f * s), string.Format("帧率  {0,5:F1} FPS", _fps), _line);
+        y += 20f * s;
+
+        if (noticeOn)
+        {
+            GUI.Label(new Rect(x, y, w + 180f * s, 20f * s), quality.LastNotice, _line);
+        }
 
         // 触屏控件出现后（真机）不再绘制键盘提示，避免与左半屏转向热区重叠。
         if (!M0TouchState.ControlsVisible)

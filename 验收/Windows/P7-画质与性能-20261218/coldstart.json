@@ -1,0 +1,266 @@
+{
+  "generatedBy": "tools/win_p7_evidence.py",
+  "runsPerTier": 5,
+  "tiers": {
+    "cinema": {
+      "tier": "cinema",
+      "runs": 5,
+      "limitSeconds": 5.0,
+      "wallSeconds": [
+        7.056,
+        6.656,
+        7.069,
+        7.447,
+        7.558
+      ],
+      "medianSeconds": 7.069,
+      "maxSeconds": 7.558,
+      "engineRealtimeSeconds": [
+        5.31,
+        5.12,
+        5.42,
+        5.67,
+        5.84
+      ],
+      "withinLimit": false,
+      "results": [
+        {
+          "run": 1,
+          "wallSeconds": 7.056,
+          "engineRealtimeSeconds": 5.31,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=cinema display=电影 mode=pinned target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema",
+            "[Quality] first-frame realtime=5.31s tier=cinema mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-cinema-1.log"
+        },
+        {
+          "run": 2,
+          "wallSeconds": 6.656,
+          "engineRealtimeSeconds": 5.12,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=cinema display=电影 mode=pinned target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema",
+            "[Quality] first-frame realtime=5.12s tier=cinema mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-cinema-2.log"
+        },
+        {
+          "run": 3,
+          "wallSeconds": 7.069,
+          "engineRealtimeSeconds": 5.42,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=cinema display=电影 mode=pinned target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema",
+            "[Quality] first-frame realtime=5.42s tier=cinema mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-cinema-3.log"
+        },
+        {
+          "run": 4,
+          "wallSeconds": 7.447,
+          "engineRealtimeSeconds": 5.67,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=cinema display=电影 mode=pinned target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema",
+            "[Quality] first-frame realtime=5.67s tier=cinema mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-cinema-4.log"
+        },
+        {
+          "run": 5,
+          "wallSeconds": 7.558,
+          "engineRealtimeSeconds": 5.84,
+          "processAliveAtMarker": true,
+          "ok": false,
+          "qualityLines": [
+            "[Quality] apply tier=cinema display=电影 mode=pinned target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema",
+            "[Quality] first-frame realtime=5.84s tier=cinema mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-cinema-5.log"
+        }
+      ],
+      "ok": true,
+      "generatedAt": "2026-12-19T01:37:25+08:00"
+    },
+    "balanced": {
+      "tier": "balanced",
+      "runs": 5,
+      "limitSeconds": 8.0,
+      "wallSeconds": [
+        8.353,
+        7.866,
+        6.673,
+        6.697,
+        6.797
+      ],
+      "medianSeconds": 6.797,
+      "maxSeconds": 8.353,
+      "engineRealtimeSeconds": [
+        6.24,
+        5.92,
+        5.11,
+        5.16,
+        5.24
+      ],
+      "withinLimit": true,
+      "results": [
+        {
+          "run": 1,
+          "wallSeconds": 8.353,
+          "engineRealtimeSeconds": 6.24,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=balanced display=均衡 mode=pinned target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced",
+            "[Quality] first-frame realtime=6.24s tier=balanced mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-balanced-1.log"
+        },
+        {
+          "run": 2,
+          "wallSeconds": 7.866,
+          "engineRealtimeSeconds": 5.92,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=balanced display=均衡 mode=pinned target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced",
+            "[Quality] first-frame realtime=5.92s tier=balanced mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-balanced-2.log"
+        },
+        {
+          "run": 3,
+          "wallSeconds": 6.673,
+          "engineRealtimeSeconds": 5.11,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=balanced display=均衡 mode=pinned target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced",
+            "[Quality] first-frame realtime=5.11s tier=balanced mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-balanced-3.log"
+        },
+        {
+          "run": 4,
+          "wallSeconds": 6.697,
+          "engineRealtimeSeconds": 5.16,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=balanced display=均衡 mode=pinned target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced",
+            "[Quality] first-frame realtime=5.16s tier=balanced mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-balanced-4.log"
+        },
+        {
+          "run": 5,
+          "wallSeconds": 6.797,
+          "engineRealtimeSeconds": 5.24,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=balanced display=均衡 mode=pinned target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced",
+            "[Quality] first-frame realtime=5.24s tier=balanced mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-balanced-5.log"
+        }
+      ],
+      "ok": true,
+      "generatedAt": "2026-12-19T01:38:04+08:00"
+    },
+    "smooth": {
+      "tier": "smooth",
+      "runs": 5,
+      "limitSeconds": 12.0,
+      "wallSeconds": [
+        6.576,
+        6.702,
+        8.14,
+        6.917,
+        6.444
+      ],
+      "medianSeconds": 6.702,
+      "maxSeconds": 8.14,
+      "engineRealtimeSeconds": [
+        4.91,
+        5.13,
+        6.47,
+        5.03,
+        4.93
+      ],
+      "withinLimit": true,
+      "results": [
+        {
+          "run": 1,
+          "wallSeconds": 6.576,
+          "engineRealtimeSeconds": 4.91,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth",
+            "[Quality] first-frame realtime=4.91s tier=smooth mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-smooth-1.log"
+        },
+        {
+          "run": 2,
+          "wallSeconds": 6.702,
+          "engineRealtimeSeconds": 5.13,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth",
+            "[Quality] first-frame realtime=5.13s tier=smooth mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-smooth-2.log"
+        },
+        {
+          "run": 3,
+          "wallSeconds": 8.14,
+          "engineRealtimeSeconds": 6.47,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth",
+            "[Quality] first-frame realtime=6.47s tier=smooth mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-smooth-3.log"
+        },
+        {
+          "run": 4,
+          "wallSeconds": 6.917,
+          "engineRealtimeSeconds": 5.03,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth",
+            "[Quality] first-frame realtime=5.03s tier=smooth mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-smooth-4.log"
+        },
+        {
+          "run": 5,
+          "wallSeconds": 6.444,
+          "engineRealtimeSeconds": 4.93,
+          "processAliveAtMarker": true,
+          "ok": true,
+          "qualityLines": [
+            "[Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth",
+            "[Quality] first-frame realtime=4.93s tier=smooth mode=pinned"
+          ],
+          "logPath": ".build-logs\\win-iter\\p7\\cold-smooth-5.log"
+        }
+      ],
+      "ok": true,
+      "generatedAt": "2026-12-19T01:38:42+08:00"
+    }
+  },
+  "generatedAt": "2026-12-19T01:36:46+08:00",
+  "ok": true
+}
