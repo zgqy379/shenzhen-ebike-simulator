@@ -46,7 +46,7 @@ node web/checks/static-server.cjs
 | 店铺互动 | 7 家沿街店铺（糖水铺/柠檬茶/牛肉丸/猪脚饭/肠粉/便利店/烧烤）：减速 ≤8.5 km/h 靠近提示，按 E 消费加心态/耗时，每店一次 |
 | 拍照模式 | `Tab` 暂停 + 隐藏 HUD + 取景框；拖动旋转、滚轮缩放、`Enter` 导出 JPEG 下载 |
 | 存档 | 跨局 localStorage 见闻录 + 最佳记录；`SZDQ1-…` 校验存档码导出/导入（开始界面可粘贴恢复） |
-| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（缓存名 `szdq-web-play-v9`；两层预缓存：安装时缓存 `precache-manifest.json` 核心壳 **75 项 6.08 MB**，激活接管后并发 6 后台预热 `precache-manifest-assets.json` 素材 **79 项 32.18 MB**，含 Draco 解码器、压缩 GLB、两枚 UI 字体、48 项音频资产/`audio/manifest.json`、`climate.js`/`climate_fx.js` 与真实地图模式 `city.html`/`city_main.js`/`city_map.js`/`characters.js`/`city-route.json`/主角与 9 个行人 GLB/4 个 vendor 模块）；当前离线刷新可完整加载 |
+| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（缓存名 `szdq-web-play-v9`；两层预缓存：安装时缓存 `precache-manifest.json` 核心壳 **76 项 6.11 MB**，激活接管后并发 6 后台预热 `precache-manifest-assets.json` 素材 **79 项 32.18 MB**，含 Draco 解码器、压缩 GLB、两枚 UI 字体、48 项音频资产/`audio/manifest.json`、`climate.js`/`climate_fx.js` 与真实地图模式 `city.html`/`city_main.js`/`city_map.js`/`characters.js`/`city-route.json`/主角与 9 个行人 GLB/4 个 vendor 模块）；当前离线刷新可完整加载 |
 | 图生3D | `scooter_sf3d_8k.glb` 已接入 S1/S2/S4 停放车（Draco 压缩 345 KB，`DRACOLoader` 本地解码）；`delivery_box_sf3d_8k.glb` Draco 226 KB；其余 4 件（骑手/摊车/行道树/三轮）受 SF3D 匿名 ZeroGPU 日配额限制，暂用程序化兜底并已在 `SF3D_AVAILABLE` 门控避免 404 |
 | 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setClimate/getWeather/getClimate/climateEventEligible/lightning/clearLightning/rainbow/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo/pedestriansInfo/renderNow` 等；`getWeather()/getClimate()` 返回 `{selection, meta, transition, current:{exposure,sun,hemi,rain,wind,wetness,reflect,env,condition,...}, fx:{petals,leaves,debris,motes,rainbowSec,rainbowVisible}, brakeMul, lightningPulse, foliage}` |
 
@@ -81,7 +81,7 @@ node play-smoke.cjs            # 本地 Edge（或 PW_CHANNEL=chromium 供 CI）
 $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enable-unsafe-swiftshader'; node play-smoke.cjs
 ```
 
-当前 **67/67 通过**（普通 GPU 完整管线 74.6 FPS / 1448 calls / 1.13M tris，移动 844×390 视口 94.7 FPS；lite 通道同样 67/67，SwiftShader 主循环 33.3 FPS），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮气候证据见 `验收/M0/Web气候季节-20261218/` 的 `result.json`、`result-lite.json`、33 张自动截图 + 1 张触屏默认开始界面探针图与 `验收报告.md`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道，已在 GitHub Actions 实跑通过（run `50109547322`，`979b5a0`，**67/67**，0 错误，job 4 分 02 秒含 Playwright 安装；上一轮 run `50095506670` 为 55/55，旧基线 run `50087258477` 为 48/48）；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
+当前 **69/69 通过**（GPU 与 lite 通道各 69 项；性能与场景数字见 `验收/M0/迭代闭环/评审报告-迭代4.md` 与 `result.json`），0 控制台错误 / 0 页面异常 / 0 失败请求 / 0 外部请求；截图 + `result.json` 输出到 `验收/M0/Web成品线-五段章节-20261217/`（可用 `SZDQ_SMOKE_OUT` 指定 `验收/M0/` 下子目录；本轮气候证据见 `验收/M0/Web气候季节-20261218/` 的 `result.json`、`result-lite.json`、33 张自动截图 + 1 张触屏默认开始界面探针图与 `验收报告.md`）。CI 工作流 `.github/workflows/web-play.yml` 设 `SZDQ_SMOKE_LITE: '1'` 走软件渲染通道，已在 GitHub Actions 实跑通过（run `50109547322`，`979b5a0`，**67/67**，0 错误，job 4 分 02 秒含 Playwright 安装；上一轮 run `50095506670` 为 55/55，旧基线 run `50087258477` 为 48/48）；`?lite=1` 仅限 CI/软件渲染，正常游玩不要带。
 
 ## 状态与边界
 
@@ -112,7 +112,7 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - **城市结算均速口径**：实际里程 ÷ 有效骑行时长（不含暂停），物理上限 33.1 km/h；有效时长 < 30 s 显示「—」且不计评级。例：20:00 → 23.3 km/h；18:20 挑战 → 25.4 km/h、评级 A。
 - **经典无障碍与触控**：Tab 在菜单走原生焦点（`hud.showStart()` 聚焦 `#btn-start`，按钮上 Space/Enter 原生激活），游玩中 Tab 仍进拍照；coarse 热区：主控 ≥56 px（摇杆/踏板/鸣笛）、行内文字 chips 与菜单按钮 ≥44×44（`.chip` min-width/min-height 44 + inline-flex 居中，`.btn-primary` ≥48）；`:focus-visible`、`prefers-reduced-motion`、aria/role/aria-live、允许缩放；`--faint` 提到 .62（对比度 6.72）；844×390 经典结算压缩到一屏；触屏事件卡居中不再压摇杆/踏板（`left:50%; width:min(432px,51vw)`）。
 - **规则预警与新手引导**：`#rule-warn` 实时提示「超速 · Sx 限速 N（当前 M）/ 逆行 · 请立即掉头 / 驶入机动车道 · 靠右回到非机动车道」（toast 同 key 5s 冷却）；首次游玩 3 条轻量提示；开始界面 `.rules-tip` 规则摘要。
-- **自检 / 复玩入口**：`node web/checks/iteration-review.cjs`（25 项，写 `验收/M0/迭代闭环/review-latest.json` + `iterations.jsonl` + `shots/`）；`node web/checks/expert-playtest-capture.cjs` 重采 32 张；`node web/checks/build-precache.cjs` 重分割预缓存；回归 `play-smoke.cjs`（GPU/lite 各 67）、`city-smoke.cjs`（GPU 45 / lite 42）。
+- **自检 / 复玩入口**：`node web/checks/iteration-review.cjs`（58 项，写 `验收/M0/迭代闭环/review-latest.json` + `iterations.jsonl` + `shots/`）；`node web/checks/expert-playtest-capture.cjs` 重采 32 张；`node web/checks/build-precache.cjs` 重分割预缓存；回归 `play-smoke.cjs`（GPU/lite 各 69）、`city-smoke.cjs`（GPU 55 / lite 52）。
 
 ## 迭代 2（2026-12-18）
 

@@ -1,64 +1,64 @@
-THIRD-PARTY NOTICES
+# Third-Party Notices
 
-Stability AI - Stable Fast 3D
-Powered by Stability AI
+本文件汇总「深圳电鸡模拟器」仓库与发行包中使用的全部第三方素材、字体、库与数据，以及各自许可与署名。
+除下表列出的第三方内容外，其余贴图、模型、音频、shader、代码与文案均为本项目自制（程序化生成或手写）。
+逐资产的来源 URL、作者与 SHA-256 见 `资产/资产清单.csv` / `资产/资产清单.json`、`game/Assets/Config/AssetLedger.json`、
+`web/play/assets/CREDITS.md`、`web/showcase/CREDITS.md`、`game/Assets/Models/Characters/CREDITS.md`。
 
-This Stability AI Model is licensed under the Stability AI Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.
+## 1. Stability AI — Stable Fast 3D
 
-Used for: Delivery_Box_SF3D.obj, DeliveryBox_BaseColor.png, DeliveryBox_Normal.png, EBDetail_DeliveryBox.mat
-Generated: 2026-12-17 via https://huggingface.co/spaces/stabilityai/stable-fast-3d
-Modifications: scaled to scooter rack coordinates, converted to OBJ, textures extracted to 1024x1024 PNG, wrapped as Unity URP/Lit material.
+**Powered by Stability AI**
 
-Full license text follows.
+This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved.
 
-STABILITY AI COMMUNITY LICENSE AGREEMENT
-Last Updated: July 5, 2024
+Used in this repository for the M0 delivery-rider insulated box (`Delivery_Box_SF3D.obj`, `DeliveryBox_BaseColor.png`, `DeliveryBox_Normal.png`, `EBDetail_DeliveryBox.mat`), generated on 2026-12-17 via the official `stabilityai/stable-fast-3d` Hugging Face Space from project-owned concept art (`资产/图生3D/input/delivery_box_raw.png`). The model was modified: mesh scaled to scooter rack coordinates, exported to OBJ, textures extracted as 1024×1024 PNG, and packaged as a Unity URP/Lit material.
 
+A copy of the Stability AI Community License is included at `资产/图生3D/LICENSE_stability_community.md` and distributed with the game build as `StreamingAssets/THIRD_PARTY_NOTICES.txt`. Contact/entity: individual project under US$1,000,000 annual revenue; if that threshold is exceeded, an enterprise license from Stability AI is required.
 
-I. INTRODUCTION
+Also used for the Web build: `web/showcase/assets/models/scooter_sf3d_8k.glb` (electric scooter prop, generated 2026-12-17 on the same Space from `资产/图生3D/input/scooter_1024.png`, Draco-compressed for Web). Both Web GLBs are decoded with Google Draco (`web/showcase/vendor/jsm/libs/draco/`, Apache License 2.0) via three.js `DRACOLoader` (MIT).
 
-This Agreement applies to any individual person or entity ("You", "Your" or "Licensee") that uses or distributes any portion or element of the Stability AI Materials  or Derivative Works thereof for any Research & Non-Commercial or Commercial purpose. Capitalized terms not otherwise defined herein are defined in Section V below.
+## 2. 角色模型
 
+### 2.1 Antony - LOD Man character（CC BY 4.0，需署名）
 
-This Agreement is intended to allow research, non-commercial, and limited commercial uses of the Models free of charge. In order to ensure that certain limited commercial uses of the Models continue to be allowed, this Agreement  preserves free access to the Models for people or organizations  generating annual revenue of less than US $1,000,000 (or local currency equivalent).
+- 作者：Egunoff（https://sketchfab.com/3d-models/5d85c11507974daea2b9410c58ee23aa）
+- 许可：Creative Commons Attribution 4.0 International（CC BY 4.0）https://creativecommons.org/licenses/by/4.0/
+- 修改：Web 端经 paprika3D 优化并以 meshopt 压缩（`web/play/assets/antony-lod-man-character-5d85c1.glb`）；Windows 端由 `tools/export_win_characters.py` 转为 Unity 用 FBX/prefab（`game/Assets/Models/Characters/`），并接入 `RiderRig` 解析式 IK 骑行/推行/步行姿态。
+- 署名文本：**"Antony - LOD Man character" by Egunoff, licensed under CC BY 4.0. Optimized for the web by paprika3D.**
 
+### 2.2 Gobkit Free Character Pack（CC0 1.0）
 
-By clicking "I Accept"  or by using or distributing or using any portion or element of the Stability Materials or Derivative Works, You agree that You have read, understood and are bound by the terms of this Agreement. If You are acting on behalf of a company, organization or other entity, then "You" includes you and that entity, and You agree that You: (i) are an authorized representative of such entity with the authority to bind such entity to this Agreement, and (ii) You agree to the terms of this Agreement on that entity's behalf.
+- 来源：https://gobkit.com/api/free （说明 https://gobkit.com/about ）
+- 许可：CC0 1.0 Universal（公共领域贡献，无署名义务，此处自愿注明）
+- 内容：9 个现代职业角色（OfficeLady / ItEngineer / SecurityGuard / DeliveryRider / OfficeWorker / Student / GrandmaShopper / FoodCourier / AirTraveller），用于 Web 端行人（`web/play/assets/people/*.glb`）与 Windows 端街景行人（`game/Assets/Models/Characters/`）。
 
-II. RESEARCH & NON-COMMERCIAL USE LICENSE
+## 3. 字体
 
-Subject to the terms of this Agreement, Stability AI grants You a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable and royalty-free limited license under Stability AI's intellectual property or other rights owned by Stability AI embodied in the Stability AI Materials to use, reproduce, distribute, and create Derivative Works of, and make modifications to, the Stability AI Materials for any Research or Non-Commercial Purpose. "Research Purpose" means academic or scientific advancement, and in each case, is not primarily intended for commercial advantage or monetary compensation to You or others. "Non-Commercial Purpose" means any purpose other than a Research Purpose that is not primarily intended for commercial advantage or monetary compensation to You or others, such as personal use (i.e., hobbyist) or evaluation and testing.
+| 字体 | 许可 | 用途与位置 |
+| --- | --- | --- |
+| Noto Sans SC（Regular 子集） | SIL Open Font License 1.1 | 引擎内 UI 随包字体 `game/Assets/Resources/Fonts/NotoSansSC-Regular.otf`（许可文本 `NotoSansSC-LICENSE.txt`） |
+| 思源黑体 Source Han Sans TW Heavy | SIL Open Font License 1.1 | `UI设计/字体/SourceHanSansTW-Heavy.otf`（`SourceHanSans-OFL.txt`） |
+| 得意黑 SmileySans Oblique | SIL Open Font License 1.1 | Web 标题字体 `UI设计/字体/SmileySans-Oblique.ttf`（`SZDQ-Display-OFL.txt`） |
+| Barlow SemiBold | SIL Open Font License 1.1 | Web 数字/英文标签字体 `UI设计/字体/Barlow-SemiBold.ttf`（`SZDQ-Digit-OFL.txt`） |
 
-III. COMMERCIAL USE LICENSE
+## 4. 代码库与工具
 
-Subject to the terms of this Agreement (including the remainder of this Section III), Stability AI grants You a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable and royalty-free limited license under Stability AI's intellectual property or other rights owned by Stability AI embodied in the Stability AI Materials to use, reproduce, distribute, and create Derivative Works of, and make modifications to, the Stability AI Materials for any Commercial Purpose. "Commercial Purpose" means any purpose other than a Research Purpose or Non-Commercial Purpose that is primarily intended for commercial advantage or monetary compensation to You or others, including but not limited to, (i) creating, modifying, or distributing Your product or service, including via a hosted service or application programming interface, and (ii) for Your business's or organization's internal operations.
-If You are using or distributing the Stability AI Materials for a Commercial Purpose, You must register with Stability AI at (https://stability.ai/community-license). If at any time You or Your Affiliate(s), either individually or in aggregate, generate more than USD $1,000,000 in annual revenue (or the equivalent thereof in Your local currency), regardless of whether that revenue is generated directly or indirectly from the Stability AI Materials or Derivative Works, any licenses granted to You under this Agreement shall terminate as of such date. You must request a license from Stability AI at (https://stability.ai/enterprise) , which Stability AI may grant to You in its sole discretion. If you receive Stability AI Materials, or any Derivative Works thereof, from a Licensee as part of an integrated end user product, then Section III of this Agreement will not apply to you.
+| 组件 | 许可 | 位置 |
+| --- | --- | --- |
+| three.js r160（含 GLTFLoader / BufferGeometryUtils / SkeletonUtils / GTAOPass / SSRPass 等 addon） | MIT License，Copyright © 2010-2023 three.js authors（https://github.com/mrdoob/three.js） | `web/vendor/three.module.js`、`web/showcase/vendor/jsm/`、`web/play/vendor/` |
+| Google Draco（网格压缩解码器） | Apache License 2.0（https://github.com/google/draco） | `web/showcase/vendor/jsm/libs/draco/`、`web/play/` 预缓存 |
+| Unity URP / TextMeshPro / Timeline / uGUI / glTFast / Meshopt 等包 | 各自 Unity Companion / 开源许可（见 `game/Packages/packages-lock.json`） | `game/Packages/` |
 
-IV. GENERAL TERMS
+## 5. 贴图与 HDRI（CC0 1.0）
 
-Your Research, Non-Commercial, and Commercial License(s) under this Agreement are subject to the following terms.
-a.  Distribution & Attribution. If You distribute or make available the Stability AI Materials or a Derivative Work to a third party, or a product or service that uses any portion of them, You shall: (i) provide a copy of this Agreement to that third party, (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "This Stability AI Model is licensed under the Stability AI Community License, Copyright ©  Stability AI Ltd. All Rights Reserved", and (iii) prominently display "Powered by Stability AI" on a related website, user interface, blogpost, about page, or product documentation.  If You create a Derivative Work, You may add your own attribution notice(s) to the "Notice" text file included with that Derivative Work, provided that You clearly indicate which attributions apply to the Stability AI Materials and state in the "Notice" text file that You changed the Stability AI Materials and how it was modified.
-b.  Use Restrictions. Your use of the Stability AI Materials and Derivative Works, including any output or results of the Stability AI Materials or Derivative Works, must comply with applicable laws and regulations (including Trade Control Laws and equivalent regulations) and adhere to the Documentation and Stability AI's AUP, which is hereby incorporated by reference. Furthermore, You will not use the Stability AI Materials or Derivative Works, or any output or results of the Stability AI Materials or Derivative Works, to create or improve any foundational generative AI model (excluding the Models or Derivative Works).
-c.  Intellectual Property.
-(i) Trademark License.  No trademark licenses are granted under this Agreement, and in connection with the Stability AI Materials or Derivative Works, You may not use any name or mark owned by or associated with Stability AI or any of its Affiliates, except as required under Section IV(a) herein.
-(ii)  Ownership of Derivative Works.  As between You and Stability AI, You are the owner of Derivative Works You create, subject to Stability AI's ownership of the Stability AI Materials and any Derivative Works made by or for Stability AI.
-(iii)  Ownership of Outputs. As between You and Stability AI, You own any outputs generated from the Models or Derivative Works to the extent permitted by applicable law.
-(iv)  Disputes.  If You or Your Affiliate(s) institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Stability AI Materials, Derivative Works or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to Your use or distribution of the Stability AI Materials or Derivative Works in violation of this Agreement.
-(v)  Feedback.  From time to time, You may provide Stability AI with verbal and/or written suggestions, comments or other feedback related to Stability AI's existing or prospective technology, products or services (collectively, "Feedback"). You are not obligated to provide Stability AI with Feedback, but to the extent that You do, You hereby grant Stability AI a perpetual, irrevocable, royalty-free, fully-paid, sub-licensable, transferable, non-exclusive, worldwide right and license to exploit the Feedback in any manner without restriction. Your Feedback is provided "AS IS" and You make no warranties whatsoever about any Feedback.
-d.  Disclaimer Of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE STABILITY AI MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OR LAWFULNESS OF USING OR REDISTRIBUTING THE STABILITY AI MATERIALS, DERIVATIVE WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE STABILITY AI MATERIALS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS.
-e.  Limitation Of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-f.  Term And Termination. The term of this Agreement will commence upon Your acceptance of this Agreement or access to the Stability AI Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if You are in breach of any term or condition of this Agreement. Upon termination of this Agreement, You shall delete and cease use of any Stability AI Materials or Derivative Works. Section IV(d), (e), and (g) shall survive the termination of this Agreement.
-g.  Governing Law.  This Agreement will be governed by and constructed in accordance with the laws of the United States and the State of California without regard to choice of law principles, and the UN Convention on Contracts for International Sale of Goods does not apply to this Agreement.
+- **Poly Haven**（https://polyhaven.com/ ）：HDRI（`sunset_jhbcentral_1k.hdr`、`kloofendal_48d_partly_cloudy_puresky_1k.hdr`、`modern_evening_street_1k.hdr` 等）、PBR 贴图（`asphalt_02`、`concrete_tiles_02`、`brushed_concrete`、`brick_wall_006`、`metal_plate` 等）。CC0 1.0，无需署名，来源与作者逐项登记在 `资产/资产清单.csv` 与 `资产/来源证据/`。
+- **ambientCG**（https://ambientcg.com/ ）：PBR 贴图（`concrete_pavement`、`painted_concrete` 等）。CC0 1.0，逐项登记同上。
 
-V. DEFINITIONS
+## 6. 地图与地理数据（Web 真实地图模式）
 
-"Affiliate(s)" means any entity that directly or indirectly controls, is controlled by, or is under common control with the subject entity; for purposes of this definition, "control" means direct or indirect ownership or control of more than 50% of the voting interests of the subject entity.
-"Agreement" means this Stability AI Community License Agreement.
-"AUP" means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may be updated from time to time.
-"Derivative Work(s)" means (a) any derivative work of the Stability AI Materials as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model's output, including"fine tune" and "low-rank adaptation" models derived from a Model or a Model's output, but do not include the output of any Model.
-"Documentation" means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software or Models.
-"Model(s)" means, collectively, Stability AI's proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing listed on Stability's Core Models Webpage available at, https://stability.ai/core-models, as may be updated from time to time.
-"Stability AI" or "we" means Stability AI Ltd. and its Affiliates.
-"Software" means Stability AI's proprietary software made available under this Agreement now or in the future.
-"Stability AI Materials" means, collectively, Stability's proprietary Models, Software and Documentation (and any portion or combination thereof) made available under this Agreement.
-"Trade Control Laws" means any applicable U.S. and non-U.S. export control and trade sanctions laws and regulations.
+- 地图数据：© OpenStreetMap contributors，Open Database License（ODbL）https://www.openstreetmap.org/copyright
+- 路线计算：OSRM 公共演示服务；建筑/道路/绿地/水系来自 Overpass API。抓取脚本 `web/tools/fetch-city-route.py`，产物 `web/play/data/city-route.json`。
+
+## 7. 音频
+
+- `音频/M1五层/`、`音频/电机声/`、`game/Assets/Resources/Audio/`、`web/play/audio/` 下的全部电机声、环境声、事件音、UI 音与配乐均为本项目程序化合成（`tools/audio/`），不含第三方采样。
