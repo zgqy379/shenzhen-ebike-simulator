@@ -1,0 +1,225 @@
+Mono path[0] = 'E:/深圳电鸡模拟器/game/Build/Windows/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'E:/深圳电鸡模拟器/game/Build/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path E:/深圳电鸡模拟器/game/Build/Windows/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.117 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.953400 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 36 / 条目 241 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 198 m
+[M0LoopAuto] 自动跑测就绪：1 秒后起步，日志目录 E:\深圳电鸡模拟器\game\Build\Windows\Logs
+[M0-FPS] 0.0 fps
+[M1-PERF] fps=0.9 frameMs=1158.09 drawCalls=8361 triangles=33369487 p99Ms=2965.18 low1Fps=0.3 maxMs=2965.2
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-01-idle.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.2 frameMs=8.46 drawCalls=738 triangles=1921193 p99Ms=8.35 low1Fps=53.2 maxMs=33.4
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=763 triangles=1951341 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=774 triangles=1974249 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
+[M0-FPS] 116.0 fps
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=339 triangles=1395813 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=744 triangles=1951925 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[Events] 呈现 R01 无人机空中喊话（音频 ev_r01_drone_megaphone_2p6s）
+[M0Loop] 事件呈现 R01 无人机空中喊话，阶段 AwaitingChoice，选择数 2
+[M0Loop] 选择按钮 R01-C1 屏幕中心 (640,359) 屏幕 1280x720
+[M0Loop] 选择按钮 R01-C2 屏幕中心 (640,295) 屏幕 1280x720
+[M0Loop] 事件界面已呈现 R01，选择按钮 2，微应对 0
+[M0Audio] 播放 R01 事件音 drone=True megaphone=True
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-02-event.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.2 frameMs=8.46 drawCalls=752 triangles=1953129 p99Ms=8.35 low1Fps=53.2 maxMs=41.7
+[Events] 结算 R01 分支 R01-C1，钱包 -50，状态 0
+[M0Loop] 事件结算 R01 分支 R01-C1（靠边接受检查），钱包 -50，状态 0，超时 False
+[M0Loop] 开发自动选择第一个分支（与界面按钮同一路径）
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-03-consequence.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=731 triangles=1932327 p99Ms=8.35 low1Fps=119.8 maxMs=8.4
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=674 triangles=1869039 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=674 triangles=1869039 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=638 triangles=1800259 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0Loop] 结算卡已显示
+[M0Loop] 本轮结算 轮=1 用时=32.4s 里程=198m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False
+[M0Loop] 闭环证据写入 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-loop-rounds.json（1 轮）
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-04-summary.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=654 triangles=1820925 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 36 / 条目 241 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 第 2 轮开始：骑手已复位（里程清零、电量回满），事件模块已重建
+[M0LoopAuto] 已自动触发再来一次，等待第 2 轮
+[Events] 证据写入 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m1-events.json
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-05-round2.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.8 frameMs=8.42 drawCalls=646 triangles=1796737 p99Ms=8.35 low1Fps=68.5 maxMs=33.4
+[M0LoopAuto] 自动跑测完成，runIndex=2
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=649 triangles=1797699 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=603 triangles=1740785 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=583 triangles=1718917 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=576 triangles=1718617 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[Events] 呈现 R01 无人机空中喊话（音频 ev_r01_drone_megaphone_2p6s）
+[M0Loop] 事件呈现 R01 无人机空中喊话，阶段 AwaitingChoice，选择数 2
+[M0Loop] 选择按钮 R01-C1 屏幕中心 (640,359) 屏幕 1280x720
+[M0Loop] 选择按钮 R01-C2 屏幕中心 (640,295) 屏幕 1280x720
+[M0Loop] 事件界面已呈现 R01，选择按钮 2，微应对 0
+[M0Audio] 播放 R01 事件音 drone=True megaphone=True
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=466 triangles=1560807 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-02-event.png
+[Events] 结算 R01 分支 R01-C1，钱包 -50，状态 0
+[M0Loop] 事件结算 R01 分支 R01-C1（靠边接受检查），钱包 -50，状态 0，超时 False
+[M0Loop] 开发自动选择第一个分支（与界面按钮同一路径）
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-03-consequence.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=415 triangles=1503603 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=342 triangles=1407041 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M1-PERF60] seconds=60.6 frames=6820 avgFps=112.6 p99Ms=8.35 low1Fps=16.4 maxMs=2965.2 minFpsFromMaxFrame=0.3 dcMax=8361 triMax=33369487
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=417 triangles=1475863 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=598 triangles=1723313 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0Loop] 结算卡已显示
+[M0Loop] 本轮结算 轮=2 用时=31.3s 里程=198m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False
+[M0Loop] 闭环证据写入 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-loop-rounds.json（2 轮）
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=250 triangles=1287917 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\game\Build\Windows\Logs\m0-auto-04-summary.png
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=416 triangles=1485537 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=695 triangles=1830283 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=266 triangles=1267899 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=520 triangles=1632921 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=609 triangles=1766835 p99Ms=8.35 low1Fps=119.8 maxMs=8.4
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.2 frameMs=8.39 drawCalls=304 triangles=1309355 p99Ms=8.35 low1Fps=79.9 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=458 triangles=1525227 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=349 triangles=1410483 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=619 triangles=1771665 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.8 frameMs=8.42 drawCalls=431 triangles=1522007 p99Ms=8.36 low1Fps=68.5 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.5 frameMs=8.44 drawCalls=237 triangles=1279177 p99Ms=8.35 low1Fps=59.9 maxMs=25.0
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=366 triangles=1119991 p99Ms=8.35 low1Fps=95.8 maxMs=16.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=404 triangles=1451039 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=411 triangles=1503545 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.8 frameMs=8.35 drawCalls=690 triangles=1870145 p99Ms=8.35 low1Fps=119.8 maxMs=8.3
+[M0-FPS] 116.0 fps
+[M1-PERF] fps=118.8 frameMs=8.42 drawCalls=453 triangles=1475765 p99Ms=8.37 low1Fps=68.3 maxMs=16.8
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=119.6 frameMs=8.36 drawCalls=490 triangles=1544557 p99Ms=8.37 low1Fps=95.6 maxMs=16.7
+[M1-PERF60] seconds=60.1 frames=7178 avgFps=119.5 p99Ms=8.37 low1Fps=91.6 maxMs=25.0 minFpsFromMaxFrame=39.9 dcMax=695 triMax=1870145
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=118.7 frameMs=8.42 drawCalls=286 triangles=981719 p99Ms=8.41 low1Fps=63.0 maxMs=21.7
+[M0-FPS] 119.8 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=709 triangles=1880543 p99Ms=8.49 low1Fps=93.9 maxMs=16.7
+[M0-FPS] 97.2 fps
+[M1-PERF] fps=112.5 frameMs=8.89 drawCalls=207 triangles=833315 p99Ms=25.04 low1Fps=34.2 maxMs=33.4
+[M0-FPS] 89.9 fps
+[M1-PERF] fps=115.8 frameMs=8.63 drawCalls=729 triangles=1901261 p99Ms=16.78 low1Fps=34.1 maxMs=58.4
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=57.1 frameMs=17.50 drawCalls=320 triangles=1333007 p99Ms=66.77 low1Fps=1.9 maxMs=1413.6
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=78.4 frameMs=12.75 drawCalls=318 triangles=1022551 p99Ms=219.16 low1Fps=3.0 maxMs=393.6
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=115.8 frameMs=8.63 drawCalls=189 triangles=1180243 p99Ms=17.34 low1Fps=28.9 maxMs=67.1
+[M0-FPS] 111.9 fps
+[M1-PERF] fps=114.8 frameMs=8.71 drawCalls=337 triangles=1043591 p99Ms=26.63 low1Fps=24.5 maxMs=51.1
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=100.4 frameMs=9.96 drawCalls=746 triangles=1949335 p99Ms=67.92 low1Fps=10.3 maxMs=159.5
+[M0-FPS] 119.9 fps
+[M1-PERF] fps=117.2 frameMs=8.53 drawCalls=407 triangles=1140441 p99Ms=9.47 low1Fps=38.1 maxMs=42.9
+[M0-FPS] 119.5 fps
+[M1-PERF] fps=99.8 frameMs=10.02 drawCalls=711 triangles=1880547 p99Ms=17.30 low1Fps=5.8 maxMs=427.2
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=119.5 frameMs=8.37 drawCalls=188 triangles=857407 p99Ms=9.64 low1Fps=85.2 maxMs=18.0
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=119.9 frameMs=8.34 drawCalls=361 triangles=1078613 p99Ms=9.64 low1Fps=103.6 maxMs=9.7
+[M0-FPS] 112.1 fps
+[M1-PERF] fps=119.1 frameMs=8.39 drawCalls=711 triangles=1879711 p99Ms=9.65 low1Fps=72.4 maxMs=26.3
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=116.1 frameMs=8.61 drawCalls=214 triangles=871203 p99Ms=17.99 low1Fps=31.0 maxMs=59.0
+[M0-FPS] 115.6 fps
+[M1-PERF] fps=110.9 frameMs=9.02 drawCalls=234 triangles=905921 p99Ms=17.50 low1Fps=15.3 maxMs=159.5
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=100.2 frameMs=9.98 drawCalls=252 triangles=926733 p99Ms=109.54 low1Fps=7.8 maxMs=184.5
+[M0-FPS] 108.7 fps
+[M1-PERF] fps=84.3 frameMs=11.86 drawCalls=159 triangles=808899 p99Ms=92.59 low1Fps=3.6 maxMs=460.5
+[M0-FPS] 69.1 fps
+[M1-PERF] fps=63.4 frameMs=15.78 drawCalls=180 triangles=829877 p99Ms=292.72 low1Fps=3.1 maxMs=334.4
+[M0-FPS] 60.9 fps
+[M1-PERF] fps=55.0 frameMs=18.18 drawCalls=163 triangles=809089 p99Ms=334.34 low1Fps=1.6 maxMs=911.5
+[M1-PERF60] seconds=61.6 frames=6218 avgFps=100.9 p99Ms=25.59 low1Fps=6.5 maxMs=1413.6 minFpsFromMaxFrame=0.7 dcMax=746 triMax=1949335
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=77.0 frameMs=12.98 drawCalls=229 triangles=1198811 p99Ms=226.08 low1Fps=4.3 maxMs=242.8
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=93.2 frameMs=10.73 drawCalls=426 triangles=1495705 p99Ms=151.21 low1Fps=5.9 maxMs=192.8
+[M0-FPS] 71.8 fps
+[M1-PERF] fps=98.5 frameMs=10.15 drawCalls=214 triangles=871201 p99Ms=126.21 low1Fps=6.9 maxMs=176.2
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=98.6 frameMs=10.15 drawCalls=288 triangles=987523 p99Ms=109.55 low1Fps=6.8 maxMs=177.5
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=78.0 frameMs=12.82 drawCalls=352 triangles=1417493 p99Ms=251.00 low1Fps=2.6 maxMs=618.7
+[M0-FPS] 120.1 fps
+[M1-PERF] fps=47.2 frameMs=21.17 drawCalls=296 triangles=1312899 p99Ms=552.12 low1Fps=1.3 maxMs=1028.0
+[M0-FPS] 63.0 fps
+[M1-PERF] fps=64.6 frameMs=15.47 drawCalls=153 triangles=808115 p99Ms=234.41 low1Fps=2.8 maxMs=560.3
+[M0-FPS] 56.2 fps
+[M1-PERF] fps=60.9 frameMs=16.43 drawCalls=677 triangles=1825459 p99Ms=309.39 low1Fps=2.5 maxMs=477.2
+[M0-FPS] 50.5 fps
+[M1-PERF] fps=81.6 frameMs=12.26 drawCalls=279 triangles=979779 p99Ms=192.73 low1Fps=3.7 maxMs=352.3
+[M0-FPS] 66.5 fps
+[M1-PERF] fps=58.2 frameMs=17.17 drawCalls=413 triangles=1481087 p99Ms=359.31 low1Fps=2.8 maxMs=367.7
+[M0-FPS] 52.1 fps
+[M1-PERF] fps=44.3 frameMs=22.58 drawCalls=711 triangles=1866867 p99Ms=552.10 low1Fps=1.5 maxMs=776.9

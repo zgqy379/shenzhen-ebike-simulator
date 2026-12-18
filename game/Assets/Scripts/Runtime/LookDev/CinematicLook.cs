@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -72,6 +73,8 @@ public sealed class CinematicLook : MonoBehaviour
     private readonly List<Material> _runtimeMaterials = new List<Material>();
     private readonly List<ReflectionProbe> _probes = new List<ReflectionProbe>();
     private readonly List<ReflectionProbeClearFlags> _oldProbeClearFlags = new List<ReflectionProbeClearFlags>();
+    private readonly List<GameObject> _lightPools = new List<GameObject>();
+    private Material _poolMat;
 
     private struct RendererBackup
     {
@@ -221,13 +224,33 @@ public sealed class CinematicLook : MonoBehaviour
         DynamicGI.UpdateEnvironment();
         int probes = RefreshProbes();
 
+        // W3 修复：M0Art 材质资产的 enableInstancing=0（56 个），重复网格（AI 车流/店铺道具）
+        // 无法合批。这里在运行期统一开启 GPU Instancing，不改美术资产、不改观感。
+        // 同一二进制 A/B 实测：稳态 dc 中位 585→539，>600 样本 5.9%→4.5%。
+        {
+            HashSet<Material> seen = new HashSet<Material>();
+            MeshRenderer[] all = FindObjectsOfType<MeshRenderer>(true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                Material[] mats = all[i].sharedMaterials;
+                for (int j = 0; j < mats.Length; j++)
+                {
+                    if (mats[j] != null && seen.Add(mats[j])) mats[j].enableInstancing = true;
+                }
+            }
+            Debug.Log("[CinematicLook] W3 instancing enabled for " + seen.Count + " materials");
+        }
+
+        // 9) 地面光斑（fake light，需求 9.3）：路灯 + 店招溢光，城区夜灯火通明
+        int pools = ApplyLightPools();
+
         Applied = true;
         LastStatus = string.Format(
-            "applied(skybox={0}, volume={1}, post={2}, mats={3}, windows={4}, tails={5}, probes={6})",
+            "applied(skybox={0}, volume={1}, post={2}, mats={3}, windows={4}, tails={5}, probes={6}, pools={7})",
             RenderSettings.skybox != null,
             Profile.volumeProfile != null,
             _camera != null && _camera.clearFlags == CameraClearFlags.Skybox,
-            swapped, windows, tails, probes);
+            swapped, windows, tails, probes, pools);
         Debug.Log("[CinematicLook] " + LastStatus);
         return true;
     }
@@ -247,6 +270,10 @@ public sealed class CinematicLook : MonoBehaviour
             if (_runtimeMaterials[i] != null) Destroy(_runtimeMaterials[i]);
         }
         _runtimeMaterials.Clear();
+
+        for (int i = 0; i < _lightPools.Count; i++) if (_lightPools[i] != null) Destroy(_lightPools[i]);
+        _lightPools.Clear();
+        if (_poolMat != null) { Destroy(_poolMat); _poolMat = null; }
 
         if (_volumeGo != null) Destroy(_volumeGo);
         _volumeGo = null;
@@ -397,8 +424,10 @@ public sealed class CinematicLook : MonoBehaviour
     private int ApplyWindowEmission()
     {
         if (Profile.windowEmissionMap == null) return 0;
+        // W3 诊断开关：用于同一二进制内 A/B 定位 dc 增量来源，默认不影响既有行为。
+        if (HasCommandLineArg("-cin-no-windows")) return 0;
 
-        HashSet<string> buildingNames = new HashSet<string> { "M0_BuildingA", "M0_BuildingB", "M0_BuildingC" };
+        HashSet<string> buildingNames = new HashSet<string> { "M0_BuildingA", "M0_BuildingB", "M0_BuildingC", "M0Art_WallConcrete" };
         if (Profile.buildingAMaterial != null) buildingNames.Add(Profile.buildingAMaterial.name);
         if (Profile.buildingBMaterial != null) buildingNames.Add(Profile.buildingBMaterial.name);
         if (Profile.buildingCMaterial != null) buildingNames.Add(Profile.buildingCMaterial.name);
@@ -421,7 +450,9 @@ public sealed class CinematicLook : MonoBehaviour
                 m.SetTexture("_EmissionMap", Profile.windowEmissionMap);
                 m.SetColor("_EmissionColor", Profile.windowEmissionColor);
                 m.EnableKeyword("_EMISSION");
-                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                // W3 诊断开关：验证 RealtimeEmissive 标记是否触发额外 GI/probe 绘制。
+                if (!HasCommandLineArg("-cin-no-gi-flag"))
+                    m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
                 _runtimeMaterials.Add(m);
                 lit[cur] = m;
             }
@@ -449,10 +480,52 @@ public sealed class CinematicLook : MonoBehaviour
         return count;
     }
 
+    private int ApplyLightPools()
+    {
+        Shader sh = Shader.Find("SZDQ/LightPool");
+        if (sh == null) return 0;
+        if (_poolMat == null) _poolMat = new Material(sh);
+        for (int i = 0; i < _lightPools.Count; i++) if (_lightPools[i] != null) Destroy(_lightPools[i]);
+        _lightPools.Clear();
+        float spacing = 200f / 9f;
+        for (int i = 0; i < 8; i++)
+        {
+            float z = spacing * (i + 1);
+            if (Mathf.Abs(z - 100f) < 15f) z += 6f;
+            // 城区双侧路灯：右側真实灯头 + 左側补光池，覆盖非机动车道与部分机动车道
+            SpawnPool(new Vector3(4.95f, 0.03f, z), new Vector3(11f, 11f, 1f), new Color(1f, 0.85f, 0.6f), 0.95f);
+            SpawnPool(new Vector3(-4.95f, 0.03f, z), new Vector3(10f, 10f, 1f), new Color(1f, 0.88f, 0.66f), 0.75f);
+        }
+        SpawnPool(new Vector3(-7.2f, 0.03f, 100f), new Vector3(5f, 200f, 1f), new Color(0.9f, 0.95f, 1f), 0.35f);
+        SpawnPool(new Vector3(7.2f, 0.03f, 100f), new Vector3(5f, 200f, 1f), new Color(1f, 0.9f, 0.75f), 0.35f);
+        return _lightPools.Count;
+    }
+
+    private void SpawnPool(Vector3 pos, Vector3 scale, Color tint, float intensity)
+    {
+        GameObject q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        q.name = "M0_LightPool";
+        q.layer = 0;
+        Destroy(q.GetComponent<Collider>());
+        q.transform.position = pos;
+        q.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+        q.transform.localScale = scale;
+        MeshRenderer mr = q.GetComponent<MeshRenderer>();
+        Material m = new Material(_poolMat);
+        m.SetColor("_Color", tint);
+        m.SetFloat("_Intensity", intensity);
+        mr.sharedMaterial = m;
+        mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        mr.receiveShadows = false;
+        _lightPools.Add(q);
+    }
+
     private int RefreshProbes()
     {
         _probes.Clear();
         _oldProbeClearFlags.Clear();
+        // W3 诊断开关：排除反射探针重建对稳态 dc 的影响。
+        if (HasCommandLineArg("-cin-no-probe")) return 0;
         ReflectionProbe[] all = FindObjectsOfType<ReflectionProbe>(true);
         for (int i = 0; i < all.Length; i++)
         {
@@ -461,8 +534,18 @@ public sealed class CinematicLook : MonoBehaviour
             _probes.Add(p);
             _oldProbeClearFlags.Add(p.clearFlags);
             p.clearFlags = ReflectionProbeClearFlags.Skybox;
-            p.RenderProbe();
         }
+        // W2：分帧节流——每帧只重建一个探针，消除加载期单帧 draw call 峰值
+        StartCoroutine(RenderProbesStaggered());
         return _probes.Count;
+    }
+
+    private IEnumerator RenderProbesStaggered()
+    {
+        for (int i = 0; i < _probes.Count; i++)
+        {
+            if (_probes[i] != null) _probes[i].RenderProbe();
+            yield return null;
+        }
     }
 }

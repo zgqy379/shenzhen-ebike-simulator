@@ -112,6 +112,15 @@ public static class BuildScript
     public static void BuildWindows()
         => Build("Windows", ResolveTarget("StandaloneWindows64", "StandaloneWindows"), Path.Combine(BuildRoot, "Windows", "ShenzhenEbikeSim.exe"));
 
+    // W3 自检改进专用：输出到独立目录，避免覆盖并行会话的既有 Windows 产物。
+    // 用法：-executeMethod BuildScript.BuildWindowsW3，环境变量 SZDQ_WIN_BUILD_DIR 指定输出目录。
+    public static void BuildWindowsW3()
+    {
+        var dir = Environment.GetEnvironmentVariable("SZDQ_WIN_BUILD_DIR");
+        if (string.IsNullOrEmpty(dir)) throw new Exception("BuildWindowsW3 需要环境变量 SZDQ_WIN_BUILD_DIR");
+        Build("Windows-W3", ResolveTarget("StandaloneWindows64", "StandaloneWindows"), Path.Combine(dir, "ShenzhenEbikeSim.exe"));
+    }
+
     // 编辑器 Android 模块自带的 SDK / NDK / JDK。路径从编辑器安装目录推导，不写死本机路径。
     [MenuItem("Build/配置 Android 工具链路径")]
     public static void ConfigureAndroidTools()

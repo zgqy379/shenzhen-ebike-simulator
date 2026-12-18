@@ -1,0 +1,306 @@
+{
+  "ranAt": "2026-12-17T20:31:05",
+  "scope": "Windows 端画质基线（离线只读审计，未启动引擎）",
+  "requirementRefs": [
+    "需求 9.3 光照与时段",
+    "需求 9.6 后期处理清单",
+    "需求 11.6 性能预算",
+    "需求 1.3 八维度"
+  ],
+  "findings": [
+    {
+      "item": "quality.standaloneDefaultTier",
+      "value": 5,
+      "expect": null,
+      "match": null,
+      "note": "Windows 运行时默认质量档"
+    },
+    {
+      "item": "windows.activeUrpAsset",
+      "value": "Assets/Settings/UniversalRP_Cinema.asset",
+      "expect": null,
+      "match": null,
+      "note": "Windows 生效档位的 URP 管线资产"
+    },
+    {
+      "item": "windows.activeRendererAsset",
+      "value": "Assets/Settings/UniversalRenderer_Cinema.asset",
+      "expect": null,
+      "match": null,
+      "note": "生效 renderer 资产"
+    },
+    {
+      "item": "urp.msaa",
+      "value": "2",
+      "expect": null,
+      "match": null,
+      "note": "1=关 2=2x 4=4x 8=8x；高档建议≥2x 或后处理 AA（Assets/Settings/UniversalRP_Cinema.asset）"
+    },
+    {
+      "item": "urp.renderScale",
+      "value": "1",
+      "expect": null,
+      "match": null,
+      "note": "渲染分辨率缩放（11.6 高档 1.0–1.5）"
+    },
+    {
+      "item": "urp.hdrColorBufferPrecision",
+      "value": "0",
+      "expect": null,
+      "match": null,
+      "note": "0=32bit 1=64bit"
+    },
+    {
+      "item": "urp.mainLightShadows",
+      "value": "1",
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "urp.mainLightShadowmapResolution",
+      "value": "2048",
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "urp.shadowCascadeCount",
+      "value": "2",
+      "expect": "2",
+      "match": true,
+      "note": "需求 9.3 主干道级联阴影（CSM 2–4 均可）；4 级+SSAO 法线预pass 时三角形超 11.6 高档 2.5M 预算，取 2 级"
+    },
+    {
+      "item": "urp.softShadows",
+      "value": "1",
+      "expect": "1",
+      "match": true,
+      "note": "软阴影（GTA6 对标：阴影柔和度）"
+    },
+    {
+      "item": "urp.shadowDistance",
+      "value": "50",
+      "expect": null,
+      "match": null,
+      "note": "米；800m 路段需配合 CSM 距离"
+    },
+    {
+      "item": "urp.colorGradingMode",
+      "value": "1",
+      "expect": "1",
+      "match": true,
+      "note": "0=LDR 1=HDR；电影级调色（9.1/9.6）应 HDR"
+    },
+    {
+      "item": "urp.colorGradingLutSize",
+      "value": "32",
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "urp.additionalLightShadows",
+      "value": "0",
+      "expect": null,
+      "match": null,
+      "note": "需求 11.6 实时点光=0（烘焙/fake），此项保持 0 符合纪律"
+    },
+    {
+      "item": "urp.DLSSPerfQualitySetting",
+      "value": "0",
+      "expect": null,
+      "match": null,
+      "note": "团结引擎超分/画质字段，可用性待引擎侧核实"
+    },
+    {
+      "item": "urp.ArmNSSQualityMode",
+      "value": "0",
+      "expect": null,
+      "match": null,
+      "note": "团结引擎超分/画质字段，可用性待引擎侧核实"
+    },
+    {
+      "item": "urp.tjsrQuality",
+      "value": "1",
+      "expect": null,
+      "match": null,
+      "note": "团结引擎超分/画质字段，可用性待引擎侧核实"
+    },
+    {
+      "item": "renderer.features.count",
+      "value": 2,
+      "expect": null,
+      "match": null,
+      "note": "0=未挂任何 RendererFeature（Assets/Settings/UniversalRenderer_Cinema.asset）"
+    },
+    {
+      "item": "renderer.renderingMode",
+      "value": "0",
+      "expect": null,
+      "match": null,
+      "note": "0=Forward 1=Deferred"
+    },
+    {
+      "item": "renderer.intermediateTextureMode",
+      "value": "1",
+      "expect": null,
+      "match": null,
+      "note": "1=Always；SSAO/后处理需要中间纹理"
+    },
+    {
+      "item": "renderer.ssaoInAsset",
+      "value": true,
+      "expect": true,
+      "match": true,
+      "note": "URP 内置 SSAO 挂到生效 renderer（9.6 高档需要；以 m_Settings.Downsample 设置块为证）"
+    },
+    {
+      "item": "renderer.glassBlurInAsset",
+      "value": false,
+      "expect": null,
+      "match": null,
+      "note": "GlassBlurFeature 代码存在；是否常驻由运行时针决定"
+    },
+    {
+      "item": "quality.tiers",
+      "value": [
+        "Very Low",
+        "Low",
+        "Medium",
+        "High",
+        "Very High",
+        "Ultra"
+      ],
+      "expect": null,
+      "match": null,
+      "note": "六档质量；Windows 三档映射见规划文档"
+    },
+    {
+      "item": "quality.antiAliasingPerTier",
+      "value": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "2",
+        "2"
+      ],
+      "expect": null,
+      "match": null,
+      "note": "0=关；Very High=2 其余 0，档位间 AA 不一致"
+    },
+    {
+      "item": "quality.pixelLightCountPerTier",
+      "value": [
+        "0",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "expect": null,
+      "match": null,
+      "note": "逐对象像素光上限；路灯店招走 fake light 不受此驱动"
+    },
+    {
+      "item": "quality.realtimeReflectionProbesPerTier",
+      "value": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      "expect": null,
+      "match": null,
+      "note": "反射探针每帧实时重渲开关"
+    },
+    {
+      "item": "quality.activeTierRealtimeReflectionProbes",
+      "value": "1",
+      "expect": null,
+      "match": null,
+      "note": "Windows 生效档反射探针实时重渲开关；实测关闭未降 dc（非主因），保持基线 1，dc 超标根因留 W3"
+    },
+    {
+      "item": "manifest.tuanjiegi",
+      "value": true,
+      "expect": null,
+      "match": null,
+      "note": "TuanjieGI 模块已声明；其 GI 能力与 100 条 HDRP include 噪声待专项调研"
+    },
+    {
+      "item": "graphics.enableTuanjieGI",
+      "value": "0",
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "manifest.urpVersion",
+      "value": "14.0.6",
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "lookdev.resourceFiles",
+      "value": [
+        "LookDevProfile.asset",
+        "LookDev_Skybox.mat",
+        "LookDev_TailLight.mat",
+        "LookDev_Volume.asset",
+        "WinSky_Blue.mat",
+        "WinSky_Day.mat",
+        "WinSky_Dusk.mat",
+        "WinSky_Night.mat",
+        "WinTimeOfDay.asset",
+        "WinVol_Blue.asset",
+        "WinVol_Day.asset",
+        "WinVol_Dusk.asset",
+        "WinVol_Night.asset"
+      ],
+      "expect": null,
+      "match": null,
+      "note": "CinematicLook 运行时 + LookDev 资产（ACES/Bloom/青橙/暗角/颗粒）"
+    },
+    {
+      "item": "lookdev.cinematicLookScript",
+      "value": true,
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "scenes",
+      "value": [
+        "AssetChainDemo.unity",
+        "M0Demo.unity",
+        "M1_Segment.unity",
+        "S3MainRoad.unity"
+      ],
+      "expect": null,
+      "match": null,
+      "note": ""
+    },
+    {
+      "item": "build.windows.exeMB",
+      "value": 0.44,
+      "expect": null,
+      "match": null,
+      "note": "mtime 2026-12-17 17:44"
+    }
+  ],
+  "gaps": [],
+  "gapCount": 0,
+  "notVerified": [
+    "TuanjieGI 实际 GI 能力（需引擎侧调研与实跑）",
+    "SSR/平面反射在 URP 14.2.0-t1 的可用实现路径（需探针）",
+    "超分字段（DLSS/ArmNSS/tjsr）在团结 1.11.3 的实际可用性",
+    "运行期 CinematicLook 实际挂载的 Volume 内容（需编辑器探针）",
+    "真机/独显表现（本机 AMD 核显，只作参考）"
+  ]
+}
