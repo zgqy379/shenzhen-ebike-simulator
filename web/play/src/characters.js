@@ -196,7 +196,7 @@ export async function loadPeople(urls = PEOPLE, { onProgress } = {}) {
   return out;
 }
 
-/** 沿路线两侧步行的骨骼动画行人（SkeletonUtils.clone + AnimationMixer） */
+/** 沿路线两侧步行的成人比例低多边形行人（R7：保留 9 个 CC0 GLB 的加载/统计接口，但视觉改为程序化成人头身比，避免 Q 版大头娃娃割裂街景） */
 export function createCityPedestrians(scene, city, models, { count = 10, seed = 1, collides = null } = {}) {
   const group = new THREE.Group(); group.name = 'city-people'; scene.add(group);
   const items = [];
@@ -221,43 +221,53 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   function place(it, heroS, first = false) {
     const dir = it.dir;
     const ahead = dir > 0 ? (8 + rnd() * 40) : -(8 + rnd() * 40);
-    it.s = Math.max(2, Math.min(city.total - 2, heroS + (first ? (rnd() * 2 - 1) * 46 : ahead)));
+    const firstOff = (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * 26);
+    it.s = Math.max(2, Math.min(city.total - 2, heroS + (first ? firstOff : ahead)));
     it.lane = 9.5 + rnd() * 1.1;
     it.speed = 1.05 + rnd() * 0.55;
     const sp = spotAt(it.s, it.side, it.lane);
     it.side = sp.side; it.lane = sp.lane;
   }
+  const CLOTHES = [0x35414d, 0x5a4c42, 0x485246, 0x6f4540, 0x7b7d82, 0x3d5560, 0x8c7c63, 0x2d3039];
+  const PANTS = [0x23262d, 0x2b2e36, 0x363840, 0x44403a];
+  const SKIN = [0xdba982, 0xc99672, 0xe2b892, 0xbd8b66];
+  const HAIR = [0x1b1816, 0x2a201a, 0x392b21, 0x141414, 0x4a3a2c];
   for (let i = 0; i < count; i++) {
     const m = models[i % models.length];
-    const obj = SkeletonUtils.clone(m.scene);
-    obj.scale.setScalar(m.scale);
     const holder = new THREE.Group();
-    obj.position.y = m.offsetY;
     group.add(holder);
-    const mixer = new THREE.AnimationMixer(obj);
-    const pick = (names) => { for (const n of names) if (m.clips[n]) return m.clips[n]; return null; };
-    const walkClip = pick(['walk', 'walking']) || m.clips.idle || Object.values(m.clips)[0];
-    const idleClip = pick(['idle']) || walkClip;
-    const walkAct = walkClip ? mixer.clipAction(walkClip) : null;
-    const idleAct = idleClip && idleClip !== walkClip ? mixer.clipAction(idleClip) : null;
-    if (walkAct) { walkAct.play(); walkAct.time = rnd() * Math.max(0.1, walkClip.duration); }
-    if (idleAct) { idleAct.play(); idleAct.setEffectiveWeight(0); }
-    // R6：骨骼动画的 scale 轨道会把模型实际高度缩到约 0.5m（旧实现看起来像雪糕筒）；按动画后的真实包围盒套一层等比缩放到 1.68m
-    mixer.update(0.0001);
-    const bb = new THREE.Box3().setFromObject(obj);
-    const hh = Math.max(0.05, bb.max.y - bb.min.y);
-    const wrap = new THREE.Group();
-    obj.position.y -= bb.min.y;
-    wrap.scale.setScalar(1.68 / hh);
-    wrap.add(obj); holder.add(wrap);
     const side = i % 2 ? 1 : -1;
-    const it = { holder, mixer, walkAct, idleAct, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, phase: rnd() * 6.28, wave: rnd() > 0.5 };
+    const it = { holder, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, phase: rnd() * 6.28,
+      cloth: CLOTHES[Math.floor(rnd() * CLOTHES.length)], pants: PANTS[Math.floor(rnd() * PANTS.length)], skin: SKIN[Math.floor(rnd() * SKIN.length)], hair: HAIR[Math.floor(rnd() * HAIR.length)], hs: 0.9 + rnd() * 0.14 };
     place(it, 0, true);
     items.push(it);
   }
+  // 6 个 InstancedMesh 画完所有行人：躯干 / 头 / 头发 / 双腿 / 双臂
+  const N = items.length;
+  const pv = (w, h, d, ty) => { const g = new THREE.BoxGeometry(w, h, d); if (ty) g.translate(0, ty, 0); return g; };
+  const mat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.84, metalness: 0.02 });
+  const torsoM = new THREE.InstancedMesh(pv(0.40, 0.56, 0.23), mat(), N);
+  const headM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.105, 10, 8), mat(), N);
+  const hairM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.109, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.58), mat(), N);
+  const legM = new THREE.InstancedMesh(pv(0.135, 0.82, 0.16, -0.41), mat(), N * 2);
+  const armM = new THREE.InstancedMesh(pv(0.10, 0.56, 0.12, -0.28), mat(), N * 2);
+  for (const m of [torsoM, headM, hairM, legM, armM]) { m.frustumCulled = false; group.add(m); }
+  torsoM.name = 'ped-torso'; headM.name = 'ped-head'; hairM.name = 'ped-hair'; legM.name = 'ped-legs'; armM.name = 'ped-arms';
+  const cTmp = new THREE.Color();
+  items.forEach((it, i) => {
+    torsoM.setColorAt(i, cTmp.setHex(it.cloth));
+    armM.setColorAt(i * 2, cTmp.setHex(it.cloth).multiplyScalar(0.92)); armM.setColorAt(i * 2 + 1, cTmp.setHex(it.cloth).multiplyScalar(0.92));
+    headM.setColorAt(i, cTmp.setHex(it.skin));
+    hairM.setColorAt(i, cTmp.setHex(it.hair));
+    legM.setColorAt(i * 2, cTmp.setHex(it.pants)); legM.setColorAt(i * 2 + 1, cTmp.setHex(it.pants).multiplyScalar(0.9));
+  });
+  for (const m of [torsoM, headM, hairM, legM, armM]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  const dummy = new THREE.Object3D(); dummy.rotation.order = 'YXZ';
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
   const Y = 0.16;
   function update(dt, heroS, time, paused = false) {
-    for (const it of items) {
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
       if (!paused) {
         const adv = it.dir * it.speed * dt;
         let ns = it.s + adv;
@@ -268,18 +278,44 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
           if (!sp || sp.ok) { it.s = ns; if (sp) { it.side = sp.side; it.lane = sp.lane; } }
           else { it.dir *= -1; }
         }
-        it.mixer.update(dt);
       }
       const p = sampleRoute(city, it.s);
       const lat = it.side * it.lane;
-      const wx = Math.sin(time * 0.35 + it.phase) * 0.06;
+      const wx = Math.sin(time * 0.35 + it.phase) * 0.05;
       const x = p.x + p.rx * lat - p.tz * wx, z = p.z + p.rz * lat + p.tx * wx;
       it.holder.position.set(x, Y, z);
       const fx = it.dir * p.tx, fz = it.dir * p.tz;
-      it.holder.rotation.y = Math.atan2(fx, fz);
-      it.holder.visible = Math.abs(it.s - heroS) < 105;
+      const yaw = Math.atan2(fx, fz);
+      it.holder.rotation.y = yaw;
+      const vis = Math.abs(it.s - heroS) < 105;
+      it.holder.visible = vis;
+      if (!vis) { torsoM.setMatrixAt(i, zero); headM.setMatrixAt(i, zero); hairM.setMatrixAt(i, zero); legM.setMatrixAt(i * 2, zero); legM.setMatrixAt(i * 2 + 1, zero); armM.setMatrixAt(i * 2, zero); armM.setMatrixAt(i * 2 + 1, zero); continue; }
+      const ph = time * 4.6 * it.speed + it.phase, sw = paused ? 0 : Math.sin(ph);
+      const bob = paused ? 0 : Math.abs(Math.cos(ph)) * 0.022;
+      const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      const s = it.hs;
+      // 躯干（略宽肩）
+      dummy.position.set(x, Y + bob + 1.06 * s, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
+      // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7）
+      dummy.position.set(x, Y + bob + 1.475 * s, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(0.92 * s, 1.14 * s, 0.96 * s); dummy.updateMatrix(); headM.setMatrixAt(i, dummy.matrix);
+      dummy.position.set(x - fx * 0.018, Y + bob + 1.50 * s, z - fz * 0.018); dummy.rotation.set(0, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); hairM.setMatrixAt(i, dummy.matrix);
+      // 双腿交替迈步
+      for (let k = 0; k < 2; k++) {
+        const sd = k ? 1 : -1, ang = sw * 0.42 * sd;
+        dummy.position.set(x + rx * sd * 0.105 * s, Y + 0.84 * s, z + rz * sd * 0.105 * s);
+        dummy.rotation.set(ang, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); legM.setMatrixAt(i * 2 + k, dummy.matrix);
+      }
+      // 双臂反相摆动，肘部略向外
+      for (let k = 0; k < 2; k++) {
+        const sd = k ? 1 : -1, ang = -sw * 0.34 * sd;
+        dummy.position.set(x + rx * sd * 0.255 * s, Y + bob + 1.30 * s, z + rz * sd * 0.255 * s);
+        dummy.rotation.set(ang, yaw, sd * 0.07); dummy.scale.set(s, s, s); dummy.updateMatrix(); armM.setMatrixAt(i * 2 + k, dummy.matrix);
+      }
     }
+    torsoM.instanceMatrix.needsUpdate = true; headM.instanceMatrix.needsUpdate = true; hairM.instanceMatrix.needsUpdate = true; legM.instanceMatrix.needsUpdate = true; armM.instanceMatrix.needsUpdate = true;
   }
+  // 初始摆位（避免首帧塌在原点）
+  update(0, 0, 0, true);
   return {
     group, items, update,
     info: () => ({ models: [...new Set(items.map(i => i.model))], active: items.filter(i => i.holder.visible).length, total: items.length, clips: items[0]?.model ? models[0].clipNames : [], tris: models.map(m => [m.name, m.tris, m.skinned]) })
