@@ -79,6 +79,16 @@ export function createInput({ onAnyGesture, canPhotoTab } = {}) {
   const joy = $('joy-zone'), knob = $('joy-knob');
   if (joy && knob) {
     let joyId = null, cx = 0, cy = 0;
+    joy.setAttribute('role', 'slider'); joy.setAttribute('tabindex', '0'); joy.setAttribute('aria-label', '转向摇杆'); joy.setAttribute('aria-valuemin', '-1'); joy.setAttribute('aria-valuemax', '1'); joy.setAttribute('aria-valuenow', '0'); joy.setAttribute('aria-valuetext', '居中');
+    const joyKey = (e) => {
+      const down = e.type === 'keydown';
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') { virtual.left = down; e.preventDefault(); }
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') { virtual.right = down; e.preventDefault(); }
+      const v = (virtual.left ? 1 : 0) - (virtual.right ? 1 : 0);
+      joy.setAttribute('aria-valuenow', String(v)); joy.setAttribute('aria-valuetext', v > 0 ? '左转' : v < 0 ? '右转' : '居中');
+      knob.style.transform = `translate(${v * 34}px, 0px)`;
+    };
+    joy.addEventListener('keydown', joyKey); joy.addEventListener('keyup', joyKey); joy.addEventListener('blur', () => { virtual.left = false; virtual.right = false; joy.setAttribute('aria-valuenow', '0'); knob.style.transform = 'translate(0,0)'; });
     const setJoy = (e) => {
       const dx = e.clientX - cx, dy = e.clientY - cy;
       const max = 46;
@@ -86,6 +96,7 @@ export function createInput({ onAnyGesture, canPhotoTab } = {}) {
       const ny = Math.max(-1, Math.min(1, dy / max));
       touch.steer = -nx; // 向左拖 → 左转（steer 正 = 左）
       knob.style.transform = `translate(${nx * 34}px, ${ny * 22}px)`;
+      joy.setAttribute('aria-valuenow', String(Number((-nx).toFixed(2)))); joy.setAttribute('aria-valuetext', -nx > 0.15 ? '左转' : -nx < -0.15 ? '右转' : '居中');
     };
     joy.addEventListener('pointerdown', (e) => {
       e.preventDefault(); gesture();
@@ -97,7 +108,7 @@ export function createInput({ onAnyGesture, canPhotoTab } = {}) {
     joy.addEventListener('pointermove', (e) => { if (e.pointerId === joyId && touch.joyActive) { e.preventDefault(); setJoy(e); } });
     const endJoy = (e) => {
       if (joyId !== null && e.pointerId !== joyId) return;
-      joyId = null; touch.joyActive = false; touch.steer = 0; knob.style.transform = 'translate(0,0)';
+      joyId = null; touch.joyActive = false; touch.steer = 0; knob.style.transform = 'translate(0,0)'; joy.setAttribute('aria-valuenow', '0'); joy.setAttribute('aria-valuetext', '居中');
     };
     joy.addEventListener('pointerup', endJoy);
     joy.addEventListener('pointercancel', endJoy);

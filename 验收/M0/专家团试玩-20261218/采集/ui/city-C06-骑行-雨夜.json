@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T06:08:24.963Z",
+ "at": "2026-12-18T10:06:56.881Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "mode-free",
+ "bodyClasses": "mode-free keys-faded",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -137,9 +137,9 @@
    }
   },
   "hint-bar": {
-   "shown": true,
+   "shown": false,
    "display": "block",
-   "opacity": "1",
+   "opacity": "0",
    "pointerEvents": "none",
    "rect": {
     "x": 538,
@@ -169,11 +169,6 @@
    "a": "hud",
    "b": "speed-cluster",
    "area": 21996
-  },
-  {
-   "a": "hud",
-   "b": "hint-bar",
-   "area": 10920
   }
  ],
  "subOverlaps": [
@@ -191,11 +186,6 @@
    "a": "div.vignette:",
    "b": "div#speed-cluster:",
    "area": 21996
-  },
-  {
-   "a": "div.vignette:",
-   "b": "div#hint-bar:油门刹车 · 转向 · 回到路线",
-   "area": 10920
   },
   {
    "a": "div.vignette:",
@@ -243,7 +233,7 @@
    "area": 1692
   }
  ],
- "textCount": 35,
+ "textCount": 34,
  "textEls": [
   {
    "sel": "div#route-kicker",
@@ -604,11 +594,11 @@
   },
   {
    "sel": "span#ride-goal",
-   "text": "自由兜风 · 不限时",
+   "text": "打卡 0/7",
    "rect": {
     "x": 42,
     "y": 776,
-    "w": 91,
+    "w": 45,
     "h": 14
    },
    "fs": 11,
@@ -618,23 +608,6 @@
    "letterSpacing": "0.66px",
    "overflowX": false,
    "whiteSpace": "normal"
-  },
-  {
-   "sel": "div#hint-bar",
-   "text": "油门刹车 · 转向 · 回到路线 · 暂停 · 隐藏界面",
-   "rect": {
-    "x": 538,
-    "y": 758,
-    "w": 364,
-    "h": 30
-   },
-   "fs": 11.5,
-   "fw": "400",
-   "color": "rgb(185, 178, 165)",
-   "contrast": 9.44,
-   "letterSpacing": "normal",
-   "overflowX": false,
-   "whiteSpace": "nowrap"
   },
   {
    "sel": "b",

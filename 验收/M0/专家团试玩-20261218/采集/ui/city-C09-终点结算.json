@@ -1,11 +1,11 @@
 {
- "at": "2026-12-18T06:08:28.824Z",
+ "at": "2026-12-18T10:07:01.301Z",
  "viewport": {
   "w": 1440,
   "h": 810,
   "dpr": 1
  },
- "bodyClasses": "mode-free",
+ "bodyClasses": "mode-free keys-faded",
  "doc": {
   "sw": 1440,
   "cw": 1440,
@@ -62,7 +62,7 @@
     "w": 1440,
     "h": 810
    },
-   "text": "到家 · 白石洲地铁站 B口\n兜风到家\n不赶时间，沿路慢慢兜回白石洲。晚风刚刚好。\n7.8 km\n实际骑行里程\n20:00\n有效骑行用时\n23.3\n平均速度 km/h\n—\n评级（仅挑战）\n自由兜风完成 1 次 · 试试「路线挑战」留下计时记录\n再骑一次\n换个时段 / 玩法\n回五段章节"
+   "text": "到家 · 白石洲地铁站 B口\n兜风到家\n不赶时间，沿路慢慢兜回白石洲。晚风刚刚好。\n7.8 km\n实际骑行里程\n20:00\n有效骑行用时\n23.3\n平均速度 km/h\n—\n评级（仅挑战）\n自由兜风完成 1 次 · 试试「路线挑战」留下计时记录\n沿途打卡 0 / 7 · 路边补给 0 / 3 · 兜风闭环：打卡 + 歇脚 + 到家\n再骑一次\n换个时段 / 玩法\n回五段章节"
   },
   "loader": {
    "shown": false,
@@ -139,7 +139,7 @@
   "hint-bar": {
    "shown": false,
    "display": "block",
-   "opacity": "1",
+   "opacity": "0",
    "pointerEvents": "none",
    "rect": {
     "x": 538,
@@ -151,21 +151,21 @@
  },
  "overlapPairs": [],
  "subOverlaps": [],
- "textCount": 18,
+ "textCount": 19,
  "textEls": [
   {
    "sel": "div#result-kicker.kicker",
    "text": "到家 · 白石洲地铁站 B口",
    "rect": {
-    "x": 469,
-    "y": 268,
-    "w": 502,
+    "x": 115,
+    "y": 252,
+    "w": 542,
     "h": 14
    },
    "fs": 11,
    "fw": "400",
    "color": "rgb(246, 181, 29)",
-   "contrast": 10.44,
+   "contrast": 10.48,
    "letterSpacing": "1.76px",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -174,15 +174,15 @@
    "sel": "h2#result-title",
    "text": "兜风到家",
    "rect": {
-    "x": 469,
-    "y": 288,
-    "w": 502,
-    "h": 48
+    "x": 115,
+    "y": 272,
+    "w": 542,
+    "h": 52
    },
-   "fs": 40,
+   "fs": 48,
    "fw": "400",
    "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
+   "contrast": 16.21,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -191,15 +191,15 @@
    "sel": "div#result-sub.rsub",
    "text": "不赶时间，沿路慢慢兜回白石洲。晚风刚刚好。",
    "rect": {
-    "x": 469,
-    "y": 340,
-    "w": 502,
+    "x": 115,
+    "y": 328,
+    "w": 542,
     "h": 21
    },
    "fs": 13,
    "fw": "400",
    "color": "rgb(185, 178, 165)",
-   "contrast": 9.02,
+   "contrast": 9.06,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -208,15 +208,15 @@
    "sel": "b#r-dist",
    "text": "7.8 km",
    "rect": {
-    "x": 469,
-    "y": 390,
-    "w": 118,
+    "x": 115,
+    "y": 379,
+    "w": 128,
     "h": 28
    },
    "fs": 23,
    "fw": "400",
    "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
+   "contrast": 16.21,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -225,15 +225,15 @@
    "sel": "span",
    "text": "实际骑行里程",
    "rect": {
-    "x": 469,
-    "y": 425,
+    "x": 115,
+    "y": 414,
     "w": 63,
     "h": 15
    },
    "fs": 10.5,
    "fw": "400",
    "color": "rgb(163, 156, 142)",
-   "contrast": 6.97,
+   "contrast": 6.99,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -242,15 +242,15 @@
    "sel": "b#r-time",
    "text": "20:00",
    "rect": {
-    "x": 595,
-    "y": 390,
-    "w": 118,
+    "x": 264,
+    "y": 379,
+    "w": 115,
     "h": 28
    },
    "fs": 23,
    "fw": "400",
    "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
+   "contrast": 16.21,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -259,15 +259,15 @@
    "sel": "span",
    "text": "有效骑行用时",
    "rect": {
-    "x": 595,
-    "y": 425,
+    "x": 264,
+    "y": 414,
     "w": 63,
     "h": 15
    },
    "fs": 10.5,
    "fw": "400",
    "color": "rgb(163, 156, 142)",
-   "contrast": 6.97,
+   "contrast": 6.99,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -276,15 +276,15 @@
    "sel": "b#r-avg",
    "text": "23.3",
    "rect": {
-    "x": 720,
-    "y": 390,
-    "w": 118,
+    "x": 399,
+    "y": 379,
+    "w": 115,
     "h": 28
    },
    "fs": 23,
    "fw": "400",
    "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
+   "contrast": 16.21,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -293,15 +293,15 @@
    "sel": "span",
    "text": "平均速度 km/h",
    "rect": {
-    "x": 720,
-    "y": 425,
+    "x": 399,
+    "y": 414,
     "w": 70,
     "h": 15
    },
    "fs": 10.5,
    "fw": "400",
    "color": "rgb(163, 156, 142)",
-   "contrast": 6.97,
+   "contrast": 6.99,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -310,15 +310,15 @@
    "sel": "b#r-rating",
    "text": "—",
    "rect": {
-    "x": 846,
-    "y": 390,
-    "w": 118,
+    "x": 535,
+    "y": 379,
+    "w": 115,
     "h": 28
    },
    "fs": 23,
    "fw": "400",
    "color": "rgb(246, 181, 29)",
-   "contrast": 10.44,
+   "contrast": 10.48,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -327,15 +327,15 @@
    "sel": "span#r-rating-label",
    "text": "评级（仅挑战）",
    "rect": {
-    "x": 846,
-    "y": 425,
+    "x": 535,
+    "y": 414,
     "w": 74,
     "h": 15
    },
    "fs": 10.5,
    "fw": "400",
    "color": "rgb(163, 156, 142)",
-   "contrast": 6.97,
+   "contrast": 6.99,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -344,16 +344,33 @@
    "sel": "div#result-best",
    "text": "自由兜风完成 1 次 · 试试「路线挑战」留下计时记录",
    "rect": {
-    "x": 469,
-    "y": 464,
-    "w": 502,
+    "x": 115,
+    "y": 453,
+    "w": 542,
     "h": 18
    },
    "fs": 11.5,
    "fw": "400",
    "color": "rgb(185, 178, 165)",
-   "contrast": 9.02,
+   "contrast": 9.06,
    "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#result-extra",
+   "text": "沿途打卡 0 / 7 · 路边补给 0 / 3 · 兜风闭环：打卡 + 歇脚 + 到家",
+   "rect": {
+    "x": 115,
+    "y": 481,
+    "w": 542,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.48,
+   "letterSpacing": "0.24px",
    "overflowX": false,
    "whiteSpace": "normal"
   },
@@ -361,9 +378,9 @@
    "sel": "button#btn-again.btn-primary",
    "text": "再骑一次",
    "rect": {
-    "x": 469,
-    "y": 498,
-    "w": 278,
+    "x": 115,
+    "y": 514,
+    "w": 318,
     "h": 46
    },
    "fs": 18,
@@ -378,15 +395,15 @@
    "sel": "button#btn-back-start.btn-ghost",
    "text": "换个时段 / 玩法",
    "rect": {
-    "x": 755,
-    "y": 498,
+    "x": 441,
+    "y": 514,
     "w": 116,
     "h": 46
    },
    "fs": 12.5,
    "fw": "400",
    "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
+   "contrast": 16.21,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -395,15 +412,15 @@
    "sel": "a.btn-ghost",
    "text": "回五段章节",
    "rect": {
-    "x": 879,
-    "y": 498,
+    "x": 565,
+    "y": 514,
     "w": 93,
     "h": 46
    },
    "fs": 12.5,
    "fw": "400",
    "color": "rgb(242, 236, 224)",
-   "contrast": 16.14,
+   "contrast": 16.21,
    "letterSpacing": "normal",
    "overflowX": false,
    "whiteSpace": "normal"
@@ -478,9 +495,9 @@
    "sel": "button#btn-again.btn-primary",
    "text": "再骑一次",
    "rect": {
-    "x": 469,
-    "y": 498,
-    "w": 278,
+    "x": 115,
+    "y": 514,
+    "w": 318,
     "h": 46
    },
    "fs": 18,
@@ -491,26 +508,26 @@
    "sel": "button#btn-back-start.btn-ghost",
    "text": "换个时段 / 玩法",
    "rect": {
-    "x": 755,
-    "y": 498,
+    "x": 441,
+    "y": 514,
     "w": 116,
     "h": 46
    },
    "fs": 12.5,
-   "contrast": 16.14,
+   "contrast": 16.21,
    "disabled": false
   },
   {
    "sel": "a.btn-ghost",
    "text": "回五段章节",
    "rect": {
-    "x": 879,
-    "y": 498,
+    "x": 565,
+    "y": 514,
     "w": 93,
     "h": 46
    },
    "fs": 12.5,
-   "contrast": 16.14,
+   "contrast": 16.21,
    "disabled": false,
    "href": "./index.html"
   }

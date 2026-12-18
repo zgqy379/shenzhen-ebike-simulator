@@ -1,0 +1,349 @@
+{
+  "ranAt": "2026-12-18T10:18:59.556Z",
+  "city": {
+    "labels": {
+      "hud": "隐藏界面",
+      "restore": "显示界面"
+    },
+    "stamp1": {
+      "col": {
+        "stamps": [
+          "st1"
+        ],
+        "stops": [],
+        "stampTotal": 7,
+        "stopTotal": 3,
+        "prompt": null,
+        "returning": false
+      },
+      "goal": "打卡 1/7"
+    },
+    "stopPrompt": {
+      "col": {
+        "stamps": [
+          "st1"
+        ],
+        "stops": [],
+        "stampTotal": 7,
+        "stopTotal": 3,
+        "prompt": "cp1",
+        "returning": false
+      },
+      "prompt": "按 E 歇脚 · 车公庙 24H 便利店（矿泉水）",
+      "promptVisible": true
+    },
+    "stopUsed": {
+      "col": {
+        "stamps": [
+          "st1"
+        ],
+        "stops": [
+          "cp1"
+        ],
+        "stampTotal": 7,
+        "stopTotal": 3,
+        "prompt": null,
+        "returning": false
+      },
+      "promptVisible": false
+    },
+    "returning": {
+      "offRouteBefore": {
+        "offRoute": false,
+        "turn": {
+          "arrow": "↺",
+          "text": "已偏航 · 按 R 骑回主路"
+        }
+      },
+      "samples": [
+        {
+          "t": 0,
+          "returning": false,
+          "offRoute": false,
+          "lateral": 7.4,
+          "turn": {
+            "arrow": "↑",
+            "text": "已回到路线 · 深南大道辅路"
+          }
+        },
+        {
+          "t": 0.8,
+          "returning": false,
+          "offRoute": false,
+          "lateral": 7.4,
+          "turn": {
+            "arrow": "↑",
+            "text": "直行 · 距终点 6.7 km"
+          }
+        },
+        {
+          "t": 1.6,
+          "returning": false,
+          "offRoute": false,
+          "lateral": 7.4,
+          "turn": {
+            "arrow": "↑",
+            "text": "直行 · 距终点 6.7 km"
+          }
+        },
+        {
+          "t": 2.4,
+          "returning": false,
+          "offRoute": false,
+          "lateral": 7.4,
+          "turn": {
+            "arrow": "↑",
+            "text": "直行 · 距终点 6.7 km"
+          }
+        },
+        {
+          "t": 3.2,
+          "returning": false,
+          "offRoute": false,
+          "lateral": 7.4,
+          "turn": {
+            "arrow": "↑",
+            "text": "直行 · 距终点 6.7 km"
+          }
+        }
+      ]
+    },
+    "result": {
+      "extra": "沿途打卡 1 / 7 · 路边补给 1 / 3 · 兜风闭环：打卡 + 歇脚 + 到家",
+      "result": {
+        "mode": "free",
+        "km": 7.7737,
+        "elapsed": 5.12,
+        "avg": null,
+        "rating": "—",
+        "timed": false,
+        "best": {
+          "freeRuns": 0,
+          "challengeRuns": 0,
+          "bestSec": null,
+          "bestRating": null
+        },
+        "stamps": [
+          "st1"
+        ],
+        "stops": [
+          "cp1"
+        ]
+      }
+    },
+    "freeze": {
+      "traffic": 0,
+      "peds": 0,
+      "rain": 0,
+      "elapsed": [
+        0.2,
+        0.2
+      ]
+    },
+    "a11y": {
+      "chips": [
+        {
+          "t": "自由兜风",
+          "pressed": "true"
+        },
+        {
+          "t": "路线挑战 · 计时",
+          "pressed": "false"
+        },
+        {
+          "t": "白天 15:30",
+          "pressed": "true"
+        },
+        {
+          "t": "黄昏 17:40",
+          "pressed": "false"
+        },
+        {
+          "t": "入夜 20:00",
+          "pressed": "false"
+        },
+        {
+          "t": "雨夜 21:10",
+          "pressed": "false"
+        }
+      ],
+      "overlays": {
+        "start-screen": {
+          "hidden": true,
+          "inert": true,
+          "aria": "true"
+        },
+        "pause-screen": {
+          "hidden": true,
+          "inert": true,
+          "aria": "true"
+        },
+        "confirm-screen": {
+          "hidden": true,
+          "inert": true,
+          "aria": "true"
+        },
+        "result-screen": {
+          "hidden": true,
+          "inert": true,
+          "aria": "true"
+        }
+      }
+    }
+  },
+  "cityTouch": {
+    "routeBtn": {
+      "text": "回路线",
+      "w": 62.2,
+      "h": 44,
+      "vis": "visible"
+    },
+    "portrait": {
+      "overflowX": 0,
+      "hintDisp": "block",
+      "hintBg": "rgb(18, 16, 13)",
+      "again": {
+        "w": 177.3,
+        "h": 46,
+        "bottom": 583.2,
+        "vis": "visible"
+      }
+    }
+  },
+  "classic": {
+    "shopOpen": {
+      "name": "老街糖水铺",
+      "desc": "2 种可选 · 主食 / 小吃 / 饮料各有不同价格、心态与耗时。停好车，再决定要不要来一份。",
+      "btns": [
+        {
+          "text": "小吃 · 芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5"
+        },
+        {
+          "text": "饮料 · 杨枝甘露心态 +8 · 花 ¥8 · 耽误 5 分钟¥8"
+        },
+        {
+          "text": "只是看看不花钱，也不耽误时间不买"
+        }
+      ]
+    },
+    "shopBuy": {
+      "wallet": 45,
+      "status": 76,
+      "purchased": 1,
+      "marks": [
+        "已购 · 老街糖水铺"
+      ]
+    },
+    "overlays": {
+      "start-screen": {
+        "hidden": true,
+        "inert": true,
+        "aria": "true"
+      },
+      "pause-screen": {
+        "hidden": true,
+        "inert": true,
+        "aria": "true"
+      },
+      "confirm-screen": null,
+      "result-screen": {
+        "hidden": true,
+        "inert": true,
+        "aria": "true"
+      }
+    },
+    "eventLayout": {
+      "banner": {
+        "left": 420,
+        "right": 1020,
+        "bottom": 706
+      },
+      "throttle": {
+        "left": 0,
+        "right": 0
+      },
+      "visible": true
+    },
+    "firstPerson": {
+      "cameraMode": "first",
+      "mirrorsVisible": false,
+      "dashVisible": false,
+      "screenVisible": false,
+      "shieldVisible": false
+    },
+    "chasePerson": {
+      "cameraMode": "chase",
+      "mirrorsVisible": true,
+      "dashVisible": true,
+      "screenVisible": true,
+      "shieldVisible": true
+    },
+    "errorRetry": {
+      "display": "flex",
+      "h": 44,
+      "w": 94,
+      "text": "重新加载"
+    },
+    "result": {
+      "ending": "平凡的一天",
+      "chronicle": "事件进度 1 / 58 · 结局解锁 1 / 7（本局新解锁：平凡的一天）　|　本地最佳：平凡的一天 · 最快到家 15:30 · 共 1 局",
+      "hudHidden": true,
+      "resultVisible": true,
+      "eventsResolved": 1
+    }
+  },
+  "classicTouch": {
+    "eventLayout": {
+      "visible": true,
+      "banner": {
+        "left": 206.8,
+        "right": 637.2,
+        "bottom": 374
+      },
+      "throttle": {
+        "left": 730,
+        "right": 824
+      },
+      "brake": {
+        "left": 644,
+        "right": 724
+      },
+      "overlapThrottle": false,
+      "overlapBrake": false
+    },
+    "joy": {
+      "role": "slider",
+      "tabindex": "0",
+      "label": "转向摇杆",
+      "min": "-1",
+      "max": "1",
+      "now": "0",
+      "text": "居中"
+    },
+    "joyRight": {
+      "now": "-1",
+      "text": "右转"
+    },
+    "joyLeft": {
+      "now": "1",
+      "text": "左转"
+    },
+    "joyBlur": {
+      "now": "0",
+      "text": "居中"
+    }
+  },
+  "classicPortrait": {
+    "overflow": {
+      "overflowX": 0,
+      "hintDisp": "block",
+      "again": {
+        "w": 239.2,
+        "h": 48,
+        "bottom": 664.6,
+        "vis": "visible"
+      }
+    }
+  },
+  "errors": []
+}

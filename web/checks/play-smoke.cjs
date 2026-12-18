@@ -301,19 +301,21 @@ async function main() {
     await page.evaluate(() => { window.__play.teleport(-22, -7.0); window.__play.setSpeed(0); window.__play.setHeading(0); });
     await sleep(550);
     const hudShop = await page.evaluate(() => window.__play.getHud());
-    await shot(page, '13-店铺互动.png', '路边店铺互动提示：老街糖水铺（芝麻糊 ¥5，心态 +6）');
+    await shot(page, '13-店铺互动.png', '路边店铺互动提示：老街糖水铺（芝麻糊 ¥5 起，心态 +6）');
     const stShop0 = await page.evaluate(() => window.__play.getState());
     await page.keyboard.press('e');
     await sleep(350);
     // 迭代 2：店铺选择层 —— 按 E 先打开面板（买 / 只看不买），确认前不扣钱
     const shopPanel = await page.evaluate(() => { const el = document.getElementById('shop-screen'); const cs = el ? getComputedStyle(el) : null; const btns = [...document.querySelectorAll('#shop-choices .shop-choice')].map(b => b.textContent.trim()); return { vis: el && !el.classList.contains('hidden') && cs.visibility !== 'hidden', name: (document.getElementById('shop-name') || {}).textContent, btns, wallet: window.__play.getState().wallet, choice: !!window.__play.shopChoice(), cancel: !!document.getElementById('btn-shop-cancel') }; });
-    check('shop: 按 E 先弹出店铺选择层（店名 + 2 个选项 + 不买出口），确认前不扣钱不耗时', shopPanel.vis === true && shopPanel.name.includes('糖水') && shopPanel.btns.length === 2 && shopPanel.btns[0].includes('芝麻糊') && shopPanel.btns[1].includes('看看') && shopPanel.cancel === true && shopPanel.wallet === stShop0.wallet, shopPanel);
+    check('shop: 按 E 弹出店铺选择层（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口；底栏冗余取消钮已移除），确认前不扣钱不耗时', shopPanel.vis === true && shopPanel.name.includes('糖水') && shopPanel.btns.length === 3 && shopPanel.btns[0].includes('小吃') && shopPanel.btns[0].includes('芝麻糊') && shopPanel.btns[1].includes('饮料') && shopPanel.btns[1].includes('杨枝甘露') && shopPanel.btns[2].includes('看看') && shopPanel.cancel === false && shopPanel.wallet === stShop0.wallet, shopPanel);
     await page.click('#shop-choices .shop-choice[data-shop-choice="0"]');
     await sleep(300);
     st = await page.evaluate(() => window.__play.getState());
     check('shop: 选「来一份」后消费 ¥5、心态 +6、记入已访店铺，面板关闭', st.wallet === stShop0.wallet - 5 && st.status === Math.min(100, stShop0.status + 6) && st.shopsVisited.includes('sugar') && st.purchased === 1 && !(await page.evaluate(() => !!window.__play.shopChoice() && !document.getElementById('shop-screen').classList.contains('hidden'))), { walletBefore: stShop0.wallet, walletAfter: st.wallet, statusBefore: stShop0.status, statusAfter: st.status, purchased: st.purchased });
     await sleep(350);
     check('shop: 同一家店不可重复购买', (await page.evaluate(() => window.__play.getState())).purchased === 1);
+    const shopMarks = await page.evaluate(() => ({ marks: [...document.querySelectorAll('#shop-marks .shop-mark')].map(e => e.textContent.trim()), layerZ: getComputedStyle(document.getElementById('shop-marks')).zIndex }));
+    check('shop: 购买后街边门头出现已购标记（#shop-marks 独立层，不遮挡交互）', shopMarks.marks.length >= 1 && shopMarks.marks.some(s => s.includes('已购')) && +shopMarks.layerZ >= 20, shopMarks);
     const sfxAfterShop = await page.evaluate(() => window.__play.audioState());
     check('audio: 店铺消费成功触发支付音效（evPayment）',
       (sfxAfterShop.recentSfx || []).some(x => x.name === 'evPayment'),

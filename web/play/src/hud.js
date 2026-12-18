@@ -24,7 +24,7 @@ export function createHud(cfg) {
     btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all'),
     clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead'),
     ruleWarn: $('rule-warn'), loaderRetry: $('loader-retry'), pauseStats: $('pause-stats'),
-    shopScreen: $('shop-screen'), shopName: $('shop-name'), shopDesc: $('shop-desc'), shopChoices: $('shop-choices'), btnShopCancel: $('btn-shop-cancel')
+    shopScreen: $('shop-screen'), shopName: $('shop-name'), shopDesc: $('shop-desc'), shopChoices: $('shop-choices'), btnShopCancel: $('btn-shop-cancel'), shopMarks: $('shop-marks')
   };
   let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
@@ -119,17 +119,26 @@ export function createHud(cfg) {
       el.ruleWarn.dataset.kind = kind;
       el.ruleWarn.classList.remove('hidden');
     },
-    setShopPrompt(spot) {
+    setShopPrompt(spot, pos) {
       if (!el.shopPrompt) return;
       if (!spot) { el.shopPrompt.classList.add('hidden'); return; }
       el.shopPrompt.classList.remove('hidden');
-      el.shopPrompt.innerHTML = `<kbd>E</kbd><span>购买 ${spot.name} · ${spot.item} ¥${spot.cost}（心态 +${spot.status}）</span>`;
+      if (el.shopPrompt.dataset.spot !== spot.id) {
+        el.shopPrompt.dataset.spot = spot.id;
+        el.shopPrompt.innerHTML = `<kbd>E</kbd><span>进店看看 ${spot.name} · ${spot.item} ¥${spot.cost} 起（心态 +${spot.status}）</span>`;
+      }
+      if (pos) { el.shopPrompt.style.left = pos.x + 'px'; el.shopPrompt.style.top = pos.y + 'px'; el.shopPrompt.style.bottom = 'auto'; el.shopPrompt.style.transform = 'translate(-50%, -120%)'; }
+    },
+    setShopMarks(list) {
+      const box = el.shopMarks; if (!box) return;
+      const html = (list || []).map(m => `<div class="shop-mark" style="left:${m.x}px;top:${m.y}px">已购 · ${m.name}</div>`).join('');
+      if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
     },
     showShop(choice) {
       if (!el.shopScreen || !choice || !choice.shop) return;
       const s = choice.shop;
       el.shopName.textContent = s.name;
-      el.shopDesc.textContent = `${s.item} · ¥${s.cost} · 心态 +${s.status} · 耽误 ${s.clock} 分钟。停好车，再决定要不要来一份。`;
+      el.shopDesc.textContent = `${choice.options.length - 1} 种可选 · 主食 / 小吃 / 饮料各有不同价格、心态与耗时。停好车，再决定要不要来一份。`;
       el.shopChoices.innerHTML = choice.options.map((o, i) => `<button class="shop-choice" data-shop-choice="${i}"><span><strong>${o.label}</strong><small>${o.desc}</small></span><b>${o.cost ? '¥' + o.cost : '不买'}</b></button>`).join('');
       el.shopChoices.querySelectorAll('[data-shop-choice]').forEach(b => b.addEventListener('click', () => fire('shopChoose', Number(b.dataset.shopChoice))));
       el.shopScreen.classList.remove('hidden');

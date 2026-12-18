@@ -168,11 +168,14 @@ async function main() {
     await sleep(LITE ? 350 : 500);
     const stOff = await page.evaluate(() => window.__city.getState());
     await page.keyboard.press('KeyR');
-    await sleep(LITE ? 350 : 500);
+    await sleep(400);
+    const stBackMid = await page.evaluate(() => window.__city.getState());
+    await sleep(2600);
     const stBack = await page.evaluate(() => window.__city.getState());
-    rec.metrics.resetRoute = { offLateral: stOff.lateral, offFlag: stOff.offRoute, backLateral: stBack.lateral, backOff: stBack.offRoute };
-    check('ride: 偏离路线（lat 40m）按 R 拉回 → 回到路线内（|lat| ≤ 7.4、offRoute=false）',
-      stOff.offRoute === true && Math.abs(stBack.lateral) <= 7.4 && stBack.offRoute === false, rec.metrics.resetRoute);
+    rec.metrics.resetRoute = { offLateral: stOff.lateral, offFlag: stOff.offRoute, midReturning: stBackMid.returning, midLateral: stBackMid.lateral, backLateral: stBack.lateral, backOff: stBack.offRoute };
+    check('ride: 偏离路线（lat 40m）按 R 进入骑回过程（非瞬移），约 2.6s 骑回路线（|lat| ≤ 7.4、offRoute=false）',
+      stOff.offRoute === true && stBackMid.returning === true && Math.abs(stBackMid.lateral) > 7.4
+      && Math.abs(stBack.lateral) <= 7.4 && stBack.offRoute === false && stBack.returning === false, rec.metrics.resetRoute);
     await sleep(1600); // 等提示消失再拍时段对比图
 
     // ---------- 8. 四时段光影 + 截图 ----------
@@ -330,7 +333,7 @@ async function main() {
     await page.click('#btn-start');
     await sleep(LITE ? 400 : 700);
     const freeRun = await page.evaluate(() => ({ mode: window.__city.getState().mode, kicker: document.getElementById('route-kicker').textContent, goal: document.getElementById('ride-goal').textContent }));
-    check('mode: 自由兜风 HUD 显示「自由兜风」定位与不限时目标', freeRun.mode === 'free' && freeRun.kicker.includes('自由兜风') && freeRun.goal.includes('不限时'), freeRun);
+    check('mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）', freeRun.mode === 'free' && freeRun.kicker.includes('自由兜风') && /打卡 \d+\/7/.test(freeRun.goal), freeRun);
 
     // ---------- 12. 控制台与网络 ----------
     check('net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求',

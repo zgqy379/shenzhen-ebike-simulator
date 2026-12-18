@@ -1,0 +1,604 @@
+{
+  "classicOverlayA11y": {
+    "start-screen": {
+      "hidden": false,
+      "inert": false,
+      "ariaHidden": "false"
+    },
+    "pause-screen": {
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+    },
+    "result-screen": {
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+    },
+    "shop-screen": {
+      "hidden": true,
+      "inert": true,
+      "ariaHidden": "true"
+    }
+  },
+  "classicShopOpen": {
+    "before": {
+      "wallet": 50
+    },
+    "r": {
+      "id": "sugar",
+      "ok": true,
+      "ask": true,
+      "shop": {
+        "id": "sugar",
+        "name": "老街糖水铺",
+        "item": "芝麻糊",
+        "z": -22,
+        "cost": 5,
+        "status": 6,
+        "clock": 4,
+        "side": "L",
+        "goods": [
+          {
+            "tier": "小吃",
+            "item": "芝麻糊",
+            "cost": 5,
+            "status": 6,
+            "clock": 4
+          },
+          {
+            "tier": "饮料",
+            "item": "杨枝甘露",
+            "cost": 8,
+            "status": 8,
+            "clock": 5
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "buy",
+          "tier": "小吃",
+          "item": "芝麻糊",
+          "label": "小吃 · 芝麻糊",
+          "desc": "心态 +6 · 花 ¥5 · 耽误 4 分钟",
+          "cost": 5,
+          "status": 6,
+          "clock": 4
+        },
+        {
+          "id": "buy",
+          "tier": "饮料",
+          "item": "杨枝甘露",
+          "label": "饮料 · 杨枝甘露",
+          "desc": "心态 +8 · 花 ¥8 · 耽误 5 分钟",
+          "cost": 8,
+          "status": 8,
+          "clock": 5
+        },
+        {
+          "id": "leave",
+          "label": "只是看看",
+          "desc": "不花钱，也不耽误时间",
+          "cost": 0
+        }
+      ]
+    },
+    "panelVisible": true,
+    "shopChoice": {
+      "shop": {
+        "id": "sugar",
+        "name": "老街糖水铺",
+        "item": "芝麻糊",
+        "z": -22,
+        "cost": 5,
+        "status": 6,
+        "clock": 4,
+        "side": "L",
+        "goods": [
+          {
+            "tier": "小吃",
+            "item": "芝麻糊",
+            "cost": 5,
+            "status": 6,
+            "clock": 4
+          },
+          {
+            "tier": "饮料",
+            "item": "杨枝甘露",
+            "cost": 8,
+            "status": 8,
+            "clock": 5
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "buy",
+          "tier": "小吃",
+          "item": "芝麻糊",
+          "label": "小吃 · 芝麻糊",
+          "desc": "心态 +6 · 花 ¥5 · 耽误 4 分钟",
+          "cost": 5,
+          "status": 6,
+          "clock": 4
+        },
+        {
+          "id": "buy",
+          "tier": "饮料",
+          "item": "杨枝甘露",
+          "label": "饮料 · 杨枝甘露",
+          "desc": "心态 +8 · 花 ¥8 · 耽误 5 分钟",
+          "cost": 8,
+          "status": 8,
+          "clock": 5
+        },
+        {
+          "id": "leave",
+          "label": "只是看看",
+          "desc": "不花钱，也不耽误时间",
+          "cost": 0
+        }
+      ]
+    }
+  },
+  "classicShopLeave": {
+    "leaveRes": {
+      "id": "sugar",
+      "ok": true,
+      "bought": false
+    },
+    "state": {
+      "phase": "riding",
+      "weather": "climate",
+      "section": "S1",
+      "pushing": false,
+      "r04Shown": false,
+      "visitedSections": [
+        "S1"
+      ],
+      "x": -7,
+      "z": -22,
+      "heading": 0,
+      "speed": 0,
+      "lean": 0,
+      "wheelAngle": 0,
+      "distance": 64,
+      "battery": 40,
+      "status": 70,
+      "wallet": 50,
+      "clockSec": 55848,
+      "rideSec": 0.8000000000000008,
+      "fines": 0,
+      "crashes": 0,
+      "stun": 0,
+      "invuln": 0.5499999999999989,
+      "offLaneTime": 0,
+      "wrongWayTime": 0,
+      "violationCooldown": 0,
+      "eventsResolved": 0,
+      "chronicle": [],
+      "lastEventId": null,
+      "eventsSeen": [],
+      "eventTotal": 58,
+      "eco": false,
+      "finishedAt": null,
+      "shopsVisited": [],
+      "shopPrompt": {
+        "id": "sugar",
+        "name": "老街糖水铺",
+        "item": "芝麻糊",
+        "z": -22,
+        "cost": 5,
+        "status": 6,
+        "clock": 4,
+        "side": "L",
+        "goods": [
+          {
+            "tier": "小吃",
+            "item": "芝麻糊",
+            "cost": 5,
+            "status": 6,
+            "clock": 4
+          },
+          {
+            "tier": "饮料",
+            "item": "杨枝甘露",
+            "cost": 8,
+            "status": 8,
+            "clock": 5
+          }
+        ]
+      },
+      "purchased": 0
+    },
+    "panelVisible": false
+  },
+  "classicShopBuy": {
+    "buyRes": {
+      "id": "sugar",
+      "ok": true,
+      "bought": true,
+      "item": "芝麻糊",
+      "cost": 5,
+      "status": 6,
+      "clock": 4,
+      "text": "在「老街糖水铺」买了一份芝麻糊（¥5）。心态 +6，耽误 4 分钟。"
+    },
+    "state": {
+      "phase": "riding",
+      "weather": "climate",
+      "section": "S1",
+      "pushing": false,
+      "r04Shown": false,
+      "visitedSections": [
+        "S1"
+      ],
+      "x": -7,
+      "z": -22,
+      "heading": 0,
+      "speed": 0,
+      "lean": 0,
+      "wheelAngle": 0,
+      "distance": 64,
+      "battery": 40,
+      "status": 76,
+      "wallet": 45,
+      "clockSec": 55879,
+      "rideSec": 1.2500000000000004,
+      "fines": 0,
+      "crashes": 0,
+      "stun": 0,
+      "invuln": 0.5999999999999991,
+      "offLaneTime": 0,
+      "wrongWayTime": 0,
+      "violationCooldown": 0,
+      "eventsResolved": 0,
+      "chronicle": [],
+      "lastEventId": null,
+      "eventsSeen": [],
+      "eventTotal": 58,
+      "eco": false,
+      "finishedAt": null,
+      "shopsVisited": [
+        "sugar"
+      ],
+      "shopPrompt": null,
+      "purchased": 1
+    },
+    "panelVisible": false,
+    "marksText": "已购 · 老街糖水铺",
+    "marksHtml": "<div class=\"shop-mark\" style=\"left:792px;top:300px\">已购 · 老街糖水铺</div>"
+  },
+  "joystickA11y": {
+    "attrs": {
+      "role": "slider",
+      "tabindex": "0",
+      "label": "转向摇杆",
+      "min": "-1",
+      "max": "1",
+      "now": "0",
+      "text": "居中"
+    },
+    "after": {
+      "now": "1",
+      "text": "左转"
+    }
+  },
+  "cityFreeReady": {
+    "state": {
+      "phase": "ready",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "reducedMotion": false,
+      "turn": {
+        "arrow": "↑",
+        "text": "直行 · 距终点 7.7 km"
+      },
+      "elapsed": 0,
+      "speedKmh": 0,
+      "s": 40.00000000000016,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "泰然三路 → 泰然五路 支路口",
+      "x": 3062.2,
+      "z": 276.1,
+      "heading": 1.777,
+      "offRouteLimit": 168,
+      "stamps": [],
+      "stops": [],
+      "returning": false,
+      "prompt": null
+    },
+    "goal": "自由兜风 · 不限时",
+    "promptEl": true,
+    "interactBtn": true,
+    "extra": ""
+  },
+  "cityStamp1": {
+    "state": {
+      "phase": "playing",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "reducedMotion": false,
+      "turn": {
+        "arrow": "↑",
+        "text": "直行 · 距终点 7.2 km"
+      },
+      "elapsed": 0.43,
+      "speedKmh": 0,
+      "s": 620.0000000000001,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "香蜜湖路辅路",
+      "x": 2750.3,
+      "z": 8.3,
+      "heading": 0.26,
+      "offRouteLimit": 168,
+      "stamps": [
+        "st1"
+      ],
+      "stops": [],
+      "returning": false,
+      "prompt": null
+    },
+    "collect": {
+      "stamps": [
+        "st1"
+      ],
+      "stops": [],
+      "stampTotal": 7,
+      "stopTotal": 3,
+      "prompt": null,
+      "returning": false
+    },
+    "goal": "打卡 1/7"
+  },
+  "cityStopNear": {
+    "state": {
+      "phase": "playing",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "reducedMotion": false,
+      "turn": {
+        "arrow": "↑",
+        "text": "直行 · 距终点 6.3 km"
+      },
+      "elapsed": 0.67,
+      "speedKmh": 0,
+      "s": 1449.9999999999995,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "深南大道辅路",
+      "x": 2330.4,
+      "z": -97.2,
+      "heading": 1.749,
+      "offRouteLimit": 168,
+      "stamps": [
+        "st1"
+      ],
+      "stops": [],
+      "returning": false,
+      "prompt": "cp1"
+    },
+    "collect": {
+      "stamps": [
+        "st1"
+      ],
+      "stops": [],
+      "stampTotal": 7,
+      "stopTotal": 3,
+      "prompt": "cp1",
+      "returning": false
+    },
+    "promptText": "按 E 歇脚 · 车公庙 24H 便利店（矿泉水）",
+    "promptVis": true
+  },
+  "cityStop1": {
+    "acted": true,
+    "collect": {
+      "stamps": [
+        "st1"
+      ],
+      "stops": [
+        "cp1"
+      ],
+      "stampTotal": 7,
+      "stopTotal": 3,
+      "prompt": null,
+      "returning": false
+    },
+    "promptVis": false
+  },
+  "cityStopDup": {
+    "acted": false,
+    "collect": {
+      "stamps": [
+        "st1"
+      ],
+      "stops": [
+        "cp1"
+      ],
+      "stampTotal": 7,
+      "stopTotal": 3,
+      "prompt": null,
+      "returning": false
+    }
+  },
+  "cityReturnA": {
+    "state": {
+      "phase": "playing",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "reducedMotion": false,
+      "turn": {
+        "arrow": "↩",
+        "text": "正在骑回主路 · 约 1.4 秒"
+      },
+      "elapsed": 0.75,
+      "speedKmh": 0,
+      "s": 800,
+      "total": 7773.7,
+      "lateral": 40,
+      "offRoute": true,
+      "road": "香蜜湖路辅路",
+      "x": 2730.1,
+      "z": -170.7,
+      "heading": 1.749,
+      "offRouteLimit": 168,
+      "stamps": [
+        "st1"
+      ],
+      "stops": [
+        "cp1"
+      ],
+      "returning": true,
+      "prompt": null
+    },
+    "arrow": "↩",
+    "text": "正在骑回主路 · 约 1.4 秒",
+    "offRouteAtTrigger": true
+  },
+  "cityReturnMid": {
+    "state": {
+      "phase": "playing",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "reducedMotion": false,
+      "turn": {
+        "arrow": "↩",
+        "text": "正在骑回主路 · 约 1.4 秒"
+      },
+      "elapsed": 1.48,
+      "speedKmh": 12.2,
+      "s": 1043.537848082984,
+      "total": 7773.7,
+      "lateral": 7.52,
+      "offRoute": false,
+      "road": "深南大道辅路",
+      "x": 2730.2,
+      "z": -170,
+      "heading": -2.963,
+      "offRouteLimit": 168,
+      "stamps": [
+        "st1"
+      ],
+      "stops": [
+        "cp1"
+      ],
+      "returning": true,
+      "prompt": null
+    },
+    "arrow": "↩",
+    "text": "正在骑回主路 · 约 1.4 秒"
+  },
+  "cityReturnEnd": {
+    "state": {
+      "phase": "playing",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "reducedMotion": false,
+      "turn": {
+        "arrow": "↑",
+        "text": "直行 · 距终点 6.7 km"
+      },
+      "elapsed": 3.82,
+      "speedKmh": 0,
+      "s": 1043.537848082984,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "深南大道辅路",
+      "x": 2730.3,
+      "z": -169.4,
+      "heading": 1.749,
+      "offRouteLimit": 168,
+      "stamps": [
+        "st1"
+      ],
+      "stops": [
+        "cp1"
+      ],
+      "returning": false,
+      "prompt": null
+    },
+    "arrow": "↑",
+    "text": "直行 · 距终点 6.7 km"
+  },
+  "cityFreeResult": {
+    "result": {
+      "mode": "free",
+      "km": 7.7737,
+      "elapsed": 3.82,
+      "avg": null,
+      "rating": "—",
+      "timed": false,
+      "best": {
+        "freeRuns": 0,
+        "challengeRuns": 0,
+        "bestSec": null,
+        "bestRating": null
+      },
+      "stamps": [
+        "st1"
+      ],
+      "stops": [
+        "cp1"
+      ]
+    },
+    "extra": "沿途打卡 1 / 7 · 路边补给 1 / 3 · 兜风闭环：打卡 + 歇脚 + 到家",
+    "resultVisible": true
+  },
+  "cityChallengeResult": {
+    "result": {
+      "mode": "challenge",
+      "km": 7.7737,
+      "elapsed": 1100,
+      "avg": 25.4,
+      "rating": "A",
+      "timed": true,
+      "best": {
+        "freeRuns": 0,
+        "challengeRuns": 1,
+        "bestSec": 1100,
+        "bestRating": "A"
+      },
+      "stamps": [],
+      "stops": []
+    },
+    "best": {
+      "freeRuns": 0,
+      "challengeRuns": 1,
+      "bestSec": 1100,
+      "bestRating": "A"
+    },
+    "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3",
+    "panelRect": {
+      "x": 86,
+      "w": 600,
+      "text": "left"
+    }
+  },
+  "errors": []
+}

@@ -285,7 +285,10 @@ async function classic(browser, port, capture, diag, pushErr) {
     await sleep(900);
     await capture(page, 'classic', 'A13-入夜-暴雨.png', '经典五段 · 入夜 + 暴雨');
     await page.evaluate(() => window.__play.finish()).catch(e => pushErr('classic finish', e));
-    await page.waitForFunction(() => !document.getElementById('result-screen').classList.contains('hidden'), null, { timeout: 10000 }).catch(e => pushErr('classic result wait', e));
+    await sleep(1200);
+    let resultShown = false;
+    for (let i = 0; i < 60; i++) { try { if (await page.evaluate(() => !document.getElementById('result-screen').classList.contains('hidden'))) { resultShown = true; break; } } catch (_) {} await sleep(100); }
+    if (!resultShown) pushErr('classic result wait', new Error('result-screen still hidden after 6s'));
     await sleep(500);
     await capture(page, 'classic', 'A14-结算界面.png', '经典五段 · 结算界面');
     await diag(page, 'classic-result');

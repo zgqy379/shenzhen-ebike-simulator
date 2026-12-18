@@ -198,9 +198,22 @@
   @media (max-width: 640px) and (pointer: coarse) {
     body.touch #top-actions { left: auto; right: calc(10px + var(--safe-r)); bottom: calc(150px + var(--safe-b)); transform: none; flex-direction: column; max-width: none; gap: 6px; }
   }
+  #city-prompt { position:fixed; left:50%; bottom:calc(78px + var(--safe-b)); transform:translateX(-50%); z-index:24; padding:7px 14px; background:#12100d; border:1px solid var(--amber); color:var(--paper); font-family:var(--digit); font-size:12px; letter-spacing:.04em; border-radius:2px; pointer-events:none; }
+  #city-prompt.hidden { display:none; }
+  #result-extra { margin-top:10px; font-size:12px; color:var(--amber); letter-spacing:.02em; }
+  body.touch #city-prompt { bottom:auto; top:calc(88px + var(--safe-t)); }
+  #rotate-hint { display:none; position:fixed; left:50%; bottom:calc(8px + var(--safe-b)); transform:translateX(-50%); z-index:45; padding:8px 14px; background:#12100d; border:1px solid var(--amber); color:var(--paper); font-size:12px; letter-spacing:.04em; white-space:nowrap; }
   @media (orientation: portrait) and (pointer: coarse) {
-    body.touch #start-screen .panel::after { content: "横屏游玩，视野更宽、触控更顺手"; display: block; margin-top: 8px; font-size: 12px; color: var(--amber); text-align: center; }
+    #rotate-hint { display:block; }
+    .overlay, #start-screen, #pause-screen, #result-screen, #confirm-screen { background: rgba(7,7,6,.96) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #start-screen .panel { background: rgba(18,16,13,.96); }
   }
+  /* 迭代 3（UI-15）：城市结算与经典对齐——左对齐收据式面板 + 同规格标题/网格/间距 */
+  #result-screen { justify-content: flex-start; padding-left: clamp(20px, 6vw, 96px); background: linear-gradient(90deg, rgba(7,7,6,.96) 0%, rgba(7,7,6,.88) 36%, rgba(7,7,6,.52) 64%, rgba(7,7,6,.16) 100%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #result-screen .panel { width: min(600px, 92vw); background: rgba(18,16,13,.9); text-align: left; }
+  #result-screen h2 { font-size: clamp(34px, 4.6vw, 48px); line-height: 1.08; }
+  #result-grid { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 18px; }
+  #result-grid div + div { padding-left: 12px; border-left: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -230,6 +243,7 @@
   <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>R</b> 回到路线 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
   <div id="top-actions">
     <button class="mini-btn touch-only" id="btn-route" aria-label="回到最近路线">回路线</button>
+    <button class="mini-btn touch-only" id="btn-interact" aria-label="路边歇脚补给" style="min-width:44px;min-height:44px;display:none">歇脚</button>
     <button class="mini-btn" id="btn-quality" aria-label="切换画质">画质：电影</button>
     <button class="mini-btn" id="btn-pause" aria-label="暂停骑行">暂停</button>
     <button class="mini-btn" id="btn-hud" aria-label="隐藏界面">隐藏界面</button>
@@ -239,6 +253,8 @@
   <div class="touch-pad" id="pad-right"><button data-k="brake" aria-label="刹车">刹</button><button data-k="throttle" aria-label="油门">油</button></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="city-prompt" class="hidden" role="status">按 E 歇脚</div>
+<div id="rotate-hint">提示：横屏视野更宽、触控更顺手</div>
 <button id="btn-restore-hud" class="mini-btn" aria-label="显示界面">显示界面</button>
 
 <div id="start-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">
@@ -332,6 +348,7 @@
       <div><b id="r-rating">—</b><span id="r-rating-label">挑战评级</span></div>
     </div>
     <div id="result-best"></div>
+    <div id="result-extra"></div>
     <div class="result-actions">
       <button class="btn-primary" id="btn-again">再骑一次</button>
       <button class="btn-ghost" id="btn-back-start">换个时段 / 玩法</button>

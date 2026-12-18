@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-18T06:53:30.188Z",
-  "url": "http://127.0.0.1:65144/web/play/index.html",
-  "lite": false,
+  "ranAt": "2026-12-18T10:29:40.931Z",
+  "url": "http://127.0.0.1:54753/web/play/index.html",
+  "lite": true,
   "checks": [
     {
       "name": "load: 场景与配置加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 13659
+        "loadMs": 12959
       }
     },
     {
@@ -62,16 +62,16 @@
       "name": "ride: 按住 W 前进且 HUD 速度一致",
       "ok": true,
       "detail": {
-        "speedKmh": 6.9,
+        "speedKmh": 7,
         "hud": "7",
-        "z": 40.5
+        "z": 40.4
       }
     },
     {
       "name": "ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）",
       "ok": true,
       "detail": {
-        "speedKmh": 6.9
+        "speedKmh": 7
       }
     },
     {
@@ -94,23 +94,23 @@
       "name": "ride: 刹车减速（雨夜 ×1.4 制动距离）",
       "ok": true,
       "detail": {
-        "speedKmh": 6.16
+        "speedKmh": 6.4
       }
     },
     {
       "name": "ride: A 左转改变航向/横移",
       "ok": true,
       "detail": {
-        "dx": -0.47,
-        "headingDeg": 33,
-        "leanDeg": 6.8
+        "dx": -0.44,
+        "headingDeg": 31.7,
+        "leanDeg": 6.9
       }
     },
     {
       "name": "ride: 倾角 ≤ 18°",
       "ok": true,
       "detail": {
-        "leanDeg": 6.8
+        "leanDeg": 6.9
       }
     },
     {
@@ -121,9 +121,9 @@
         "cam2": "far",
         "cam3": "chase",
         "firstPos": [
-          -7,
+          -6.98,
           1.34,
-          -44.25
+          -43.86
         ]
       }
     },
@@ -143,7 +143,7 @@
           "S2": 101,
           "S3": 127,
           "S4": 54,
-          "S5": 113
+          "S5": 144
         },
         "visible": {
           "S1": true,
@@ -159,7 +159,7 @@
       "ok": true,
       "detail": {
         "section": "S4",
-        "z": -520.4,
+        "z": -520.2,
         "event": "R04"
       }
     },
@@ -180,8 +180,8 @@
       "ok": true,
       "detail": {
         "speedKmh": 6,
-        "batteryBefore": 39.452874220678936,
-        "batteryAfter": 39.452874220678936
+        "batteryBefore": 39.49322695044577,
+        "batteryAfter": 39.49322695044577
       }
     },
     {
@@ -190,7 +190,7 @@
       "detail": {
         "section": "S5",
         "x": -5.65,
-        "speedKmh": 9.96,
+        "speedKmh": 10,
         "routeHint": "深巷 · 家就在前面"
       }
     },
@@ -201,8 +201,8 @@
         "ready": true,
         "context": "running",
         "musicOn": true,
-        "musicStep0": 79,
-        "musicStep1": 81,
+        "musicStep0": 70,
+        "musicStep1": 72,
         "buffers": 48,
         "fallbackMusic": false,
         "assets": {
@@ -323,19 +323,19 @@
             "mode": "synth+sample"
           },
           "m2": {
-            "hz": 99.852,
-            "whineHz": 599.11,
-            "f_e": 99.852,
-            "gain": 0.2079,
-            "sampleGain": 0.2182,
-            "tireGain": 0.0769,
+            "hz": 99.944,
+            "whineHz": 599.66,
+            "f_e": 99.944,
+            "gain": 0.208,
+            "sampleGain": 0.2183,
+            "tireGain": 0.077,
             "windGain": 0.0278,
             "chainGain": 0.022,
             "load": 0.35,
             "active": true,
             "mode": "synth+sample"
           },
-          "hzRatio": 2.041
+          "hzRatio": 2.043
         }
       }
     },
@@ -463,19 +463,19 @@
           "mode": "synth+sample"
         },
         "m2": {
-          "hz": 99.852,
-          "whineHz": 599.11,
-          "f_e": 99.852,
-          "gain": 0.2079,
-          "sampleGain": 0.2182,
-          "tireGain": 0.0769,
+          "hz": 99.944,
+          "whineHz": 599.66,
+          "f_e": 99.944,
+          "gain": 0.208,
+          "sampleGain": 0.2183,
+          "tireGain": 0.077,
           "windGain": 0.0278,
           "chainGain": 0.022,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
-        "hzRatio": 2.041
+        "hzRatio": 2.043
       }
     },
     {
@@ -496,18 +496,19 @@
       }
     },
     {
-      "name": "shop: 按 E 先弹出店铺选择层（店名 + 2 个选项 + 不买出口），确认前不扣钱不耗时",
+      "name": "shop: 按 E 弹出店铺选择层（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口；底栏冗余取消钮已移除），确认前不扣钱不耗时",
       "ok": true,
       "detail": {
         "vis": true,
         "name": "老街糖水铺",
         "btns": [
-          "来一份芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
+          "小吃 · 芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5",
+          "饮料 · 杨枝甘露心态 +8 · 花 ¥8 · 耽误 5 分钟¥8",
           "只是看看不花钱，也不耽误时间不买"
         ],
         "wallet": 50,
         "choice": true,
-        "cancel": true
+        "cancel": false
       }
     },
     {
@@ -525,6 +526,16 @@
       "name": "shop: 同一家店不可重复购买",
       "ok": true,
       "detail": null
+    },
+    {
+      "name": "shop: 购买后街边门头出现已购标记（#shop-marks 独立层，不遮挡交互）",
+      "ok": true,
+      "detail": {
+        "marks": [
+          "已购 · 老街糖水铺"
+        ],
+        "layerZ": "22"
+      }
     },
     {
       "name": "audio: 店铺消费成功触发支付音效（evPayment）",
@@ -621,16 +632,16 @@
       "name": "pause: 暂停时事件倒计时冻结",
       "ok": true,
       "detail": {
-        "beforePause": 5.68,
-        "pausedA": 5.65,
-        "pausedB": 5.65
+        "beforePause": 5.7,
+        "pausedA": 5.7,
+        "pausedB": 5.7
       }
     },
     {
       "name": "pause: 继续后事件倒计时恢复且面板关闭",
       "ok": true,
       "detail": {
-        "resumedTimer": 5.18
+        "resumedTimer": 5.25
       }
     },
     {
@@ -647,11 +658,11 @@
       "ok": true,
       "detail": {
         "side": "cine-side",
-        "sideTimer": 2.32,
+        "sideTimer": 2.39,
         "fellBack": true,
         "after": "chase",
         "front": "cine-front",
-        "frontTimer": 2.42
+        "frontTimer": 2.45
       }
     },
     {
@@ -673,7 +684,7 @@
         },
         "capture": {
           "count": 1,
-          "length": 267615,
+          "length": 45355,
           "prefix": "data:image/jpeg;base64,"
         }
       }
@@ -689,11 +700,12 @@
       "name": "perf: 桌面运行态帧率",
       "ok": true,
       "detail": {
-        "fps": 36.4,
-        "calls": 1789,
-        "tris": 1618005,
+        "fps": 119.8,
+        "calls": 381,
+        "tris": 556068,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "lite": false
+        "lite": true,
+        "note": "lite 模式跳过逐帧 GL 绘制，仅验证主循环与统计可读，不代表真实渲染帧率"
       }
     },
     {
@@ -702,7 +714,7 @@
       "detail": {
         "ending": "推车回家",
         "state": {
-          "clock": "19:20",
+          "clock": "19:19",
           "wallet": -5,
           "status": 64,
           "distance": 800,
@@ -717,7 +729,7 @@
       "name": "save: 结算展示校验存档码与跨局见闻录",
       "ok": true,
       "detail": {
-        "codeLen": 131,
+        "codeLen": 132,
         "chronicle": [
           "限行区",
           "大厦亮灯"
@@ -748,7 +760,7 @@
       "ok": true,
       "detail": {
         "crashes": 1,
-        "stun": 0.67,
+        "stun": 0.73,
         "status": 55
       }
     },
@@ -777,19 +789,20 @@
       "name": "mobile: 按住油门踏板电鸡加速",
       "ok": true,
       "detail": {
-        "speedKmh": 9.85,
-        "fps": 56.1,
-        "calls": 1226,
-        "tris": 1189419
+        "speedKmh": 10,
+        "fps": 119.8,
+        "calls": 392,
+        "tris": 524252
       }
     },
     {
       "name": "mobile: 模拟移动视口帧率可测",
       "ok": true,
       "detail": {
-        "fps": 56.1,
-        "calls": 1226,
-        "lite": false
+        "fps": 119.8,
+        "calls": 392,
+        "lite": true,
+        "note": "lite 模式帧率仅代表主循环，不代表真实渲染帧率"
       }
     },
     {
@@ -799,7 +812,7 @@
         "sw": {
           "manifest": true,
           "supported": true,
-          "scope": "http://127.0.0.1:65144/web/play/",
+          "scope": "http://127.0.0.1:54753/web/play/",
           "controller": true
         },
         "cache": {
@@ -864,7 +877,7 @@
         ],
         "status": 74,
         "fines": 0,
-        "clockSec": 66067.70000000006,
+        "clockSec": 66068.80000000005,
         "ending": "夜宵局"
       }
     },
@@ -923,7 +936,7 @@
       "name": "climate: 骑行 HUD 时钟/天气与 combo 状态一致（15:3x · 夏 · 白天 · 晴）",
       "ok": true,
       "detail": {
-        "clock": "15:32",
+        "clock": "15:33",
         "weatherHud": "夏 · 白天 · 晴",
         "stWeather": "climate",
         "statsWeather": "climate",
@@ -1312,7 +1325,7 @@
           "condition": "clear",
           "trans": true,
           "rainbowVisible": true,
-          "rainbowSec": 19.2
+          "rainbowSec": 19.19
         },
         "done": {
           "trans": false,
@@ -1332,7 +1345,7 @@
             "combo": true
           },
           "rainbowVisible": true,
-          "rainbowSec": 17.26,
+          "rainbowSec": 17.29,
           "env": "day-clear",
           "rain": 0,
           "hud": "夏 · 白天 · 晴",
@@ -1404,7 +1417,7 @@
     },
     {
       "file": "13-店铺互动.png",
-      "label": "路边店铺互动提示：老街糖水铺（芝麻糊 ¥5，心态 +6）"
+      "label": "路边店铺互动提示：老街糖水铺（芝麻糊 ¥5 起，心态 +6）"
     },
     {
       "file": "03-事件-逆行电鸡.png",
@@ -1500,7 +1513,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 13659,
+    "loadMs": 12959,
     "config": {
       "sources": 18,
       "errors": [],
@@ -1525,20 +1538,20 @@
       "shops": 7
     },
     "after1600ms": {
-      "speedKmh": 6.89,
-      "z": 40.5,
+      "speedKmh": 7.04,
+      "z": 40.44,
       "hudSpeed": "7"
     },
     "s1LimitKmh": 10,
     "topSpeedKmh": 25,
     "afterBrake": {
-      "speedKmh": 6.16,
-      "dz": -6.78
+      "speedKmh": 6.4,
+      "dz": -6.5
     },
     "turn": {
-      "dx": -0.47,
-      "headingDeg": 33,
-      "leanDeg": 6.8
+      "dx": -0.44,
+      "headingDeg": 31.7,
+      "leanDeg": 6.9
     },
     "sections": {
       "models": {
@@ -1553,7 +1566,7 @@
         "S2": 101,
         "S3": 127,
         "S4": 54,
-        "S5": 113
+        "S5": 144
       },
       "visible": {
         "S1": true,
@@ -1568,8 +1581,8 @@
       "ready": true,
       "context": "running",
       "musicOn": true,
-      "musicStep0": 79,
-      "musicStep1": 81,
+      "musicStep0": 70,
+      "musicStep1": 72,
       "buffers": 48,
       "fallbackMusic": false,
       "assets": {
@@ -1690,39 +1703,39 @@
           "mode": "synth+sample"
         },
         "m2": {
-          "hz": 99.852,
-          "whineHz": 599.11,
-          "f_e": 99.852,
-          "gain": 0.2079,
-          "sampleGain": 0.2182,
-          "tireGain": 0.0769,
+          "hz": 99.944,
+          "whineHz": 599.66,
+          "f_e": 99.944,
+          "gain": 0.208,
+          "sampleGain": 0.2183,
+          "tireGain": 0.077,
           "windGain": 0.0278,
           "chainGain": 0.022,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
-        "hzRatio": 2.041
+        "hzRatio": 2.043
       }
     },
     "runStats": {
-      "fps": 36.420800331486426,
-      "calls": 1789,
-      "tris": 1618005,
-      "worldTime": 63.959200000000195,
+      "fps": 119.84972470193291,
+      "calls": 381,
+      "tris": 556068,
+      "worldTime": 54.97870000000862,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "night-rain",
       "climate": "雨夜霓虹",
       "camera": "chase",
       "phase": "playing",
-      "ao": true,
+      "ao": false,
       "photo": false,
-      "lite": false
+      "lite": true
     },
     "result": {
       "ending": "推车回家",
       "state": {
-        "clock": "19:20",
+        "clock": "19:19",
         "wallet": -5,
         "status": 64,
         "distance": 800,
@@ -1733,24 +1746,24 @@
       "saveCodePrefix": "SZDQ1-eyJ2Ij"
     },
     "live": {
-      "fps": 48.520453841180604,
-      "calls": 675,
-      "tris": 1017885,
-      "worldTime": 73.87560000000087,
+      "fps": 119.82120897219451,
+      "calls": 467,
+      "tris": 550430,
+      "worldTime": 63.03010000000977,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "dusk-wet",
       "climate": "黄昏雨后",
       "camera": "chase",
       "phase": "playing",
-      "ao": true,
+      "ao": false,
       "photo": false,
-      "lite": false
+      "lite": true
     },
     "mobile": {
-      "speedKmh": 9.85,
-      "fps": 56.1,
-      "calls": 1226,
-      "tris": 1189419
+      "speedKmh": 10,
+      "fps": 119.8,
+      "calls": 392,
+      "tris": 524252
     },
     "eventLibrary": {
       "total": 58,
@@ -2104,8 +2117,8 @@
   },
   "fatal": null,
   "summary": {
-    "total": 68,
-    "passed": 68,
+    "total": 69,
+    "passed": 69,
     "failed": 0,
     "consoleErrors": 0,
     "pageErrors": 0,

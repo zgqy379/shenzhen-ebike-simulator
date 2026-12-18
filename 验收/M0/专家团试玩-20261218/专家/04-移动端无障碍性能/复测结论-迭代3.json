@@ -1,0 +1,113 @@
+{
+  "verdict": "通过（无阻断项）：迭代2 残留全部收口——经典四层遮罩补齐 inert/aria-hidden、摇杆具备 slider 语义并支持 ←/→ 键盘、城市竖屏补上横屏提示与深色背板、竖屏暂停按钮高度对齐、城市结算统一为左对齐收据式面板；竖屏骑行事件卡避让已复核清零。探针两页两视口 0 个 <44px 控件、0 控制台错误。无 P0、无 P1、无 P2、无 P3 阻断。",
+  "p0Remaining": [],
+  "p1Remaining": [],
+  "p2Remaining": [],
+  "p3Remaining": [],
+  "resolved": [
+    {
+      "id": "M-R-01",
+      "status": "resolved",
+      "evidence": "retest3-result.json classic-landscape-844x390.pause：panel y21 h352 scrollHeight 352 ≤ 视口 390；继续骑行 534×44 y325 底369、重新开始 94×44 y315 底359，高度统一 44。与迭代2 复测一致，未回退。"
+    },
+    {
+      "id": "M-R-02",
+      "status": "resolved",
+      "evidence": "探针城市开始 8 控件 0 个 <44：返回锚点横屏 80×44 y328、竖屏 87×44 y806（footInfo）。"
+    },
+    {
+      "id": "M-R-03",
+      "status": "resolved",
+      "evidence": "chips aria-pressed 经典 45/45、城市 10/10 与 active 同步；两页 canvas tabindex=0+aria-label；经典 shop/start/pause/result 四层隐藏态 inert=true+aria-hidden=true（main.js L81-85 MutationObserver，C-15b），城市暂停/确认/结算同（city_main.js L314/L862，D-16）；摇杆 #joy-zone role=slider、tabindex=0、aria-label/valuemin/max/now/valuetext 齐备，←/→ 键盘驱动并回写 valuetext（index.html L470，input.js L82-91，T-04b）。"
+    },
+    {
+      "id": "M-R-04",
+      "status": "resolved",
+      "evidence": "经典 main.js L65 reducedMotion 初始化；L604-612 闪白/粒子、L614 闪电、L651 震屏+闪白、L949-950 闪电强度门控，getReducedMotion() L1114 暴露；城市 city_main.js L59 初始化、L352 雨线门控、L902 getState 暴露。边界：未在真实 reduce 偏好下逐帧确认。"
+    },
+    {
+      "id": "M-R-05",
+      "status": "resolved",
+      "evidence": "探针 retryInfo：#loader-retry 存在 min-height 44px，错误态 inline-flex（index.html L383-384）；C-14 h44 w94 文案「重新加载」。"
+    },
+    {
+      "id": "M-R-06",
+      "status": "resolved",
+      "evidence": "经典 #rotate-hint 竖屏 coarse 显示（探针 block，横屏 none），截图 B05 底部可见；城市本轮补齐 #rotate-hint（city.html L205/L257），竖屏显示、背板 rgb(18,16,13)、遮罩压暗，D-18：hintDisp=block、hintBg=rgb(18,16,13)、overflowX=0、结算按钮 h46 可达。"
+    },
+    {
+      "id": "M-R-07",
+      "status": "resolved",
+      "evidence": "city.html L194 body.touch #mini-card 148px、#minimap 132px；探针卡片横屏 148×171、竖屏 148×167；D-17 mini 148×171。"
+    },
+    {
+      "id": "M-R2-02",
+      "status": "resolved",
+      "evidence": "探针 390×844 暂停面板：继续骑行 239×48、重新开始 90×48，两键高度均 48（迭代1 基线 48/58）；面板 h508 ≤ 844。"
+    },
+    {
+      "id": "M-R2-03",
+      "status": "resolved",
+      "evidence": "经典四层隐藏遮罩已由 MutationObserver 同步 inert+aria-hidden（main.js L81-85，C-15b），与城市实现对齐；不再依赖 display:none 兜底。"
+    },
+    {
+      "id": "M-R3-01",
+      "status": "resolved",
+      "evidence": "index.html L391-395 竖屏 coarse 下 #event-layer 上移 top:112px+safe-t、左右 12px、width:auto、取消平移。retest3-pad-overlap.json 390×844：banner x12 y112 w366 h283（底395），joy/brake/throttle/horn 四项重叠面积均 0；844×390 横屏保持 0。对照首测竖屏 joy 7392 / brake 6400 / throttle 1786 px²。"
+    }
+  ],
+  "open": [],
+  "newFindings": [],
+  "metricsBefore": {
+    "classicStartUnder44": "0/22",
+    "cityStartUnder44": "0/8",
+    "ariaNodes": "classic 57 / city 31",
+    "chipsAriaPressed": "经典 45/45、城市 10/10，与 active 同步",
+    "classicOverlayInert": "未对称补（display:none 兜底，影响低）",
+    "joySliderSemantics": "裸 div，无 role/label/键盘",
+    "cityPortraitHint": "无提示元素",
+    "classicPortraitPauseButtons": "继续 48 / 重新开始 58 未对齐",
+    "cityResultLayout": "与经典不一致",
+    "classicPause844Panel": "352 ≤ 390，按钮高 44 统一",
+    "classicLoaderRetry": "#loader-retry 44px 高",
+    "reducedMotionJS": "经典门控闪白/震屏/闪电/粒子；城市门控雨线",
+    "cityTouchMinimap": "卡片 148、画布 132",
+    "eventCardAvoidance": "横屏干净；竖屏骑行态未实测（首测 joy 7392 / brake 6400 / throttle 1786 px²）",
+    "viewportZoom": "已移除 user-scalable=no / maximum-scale",
+    "contrast": "经典 faint 6.72 / sub 9.16；城市 sub 9.34 / faint 7.21",
+    "offlineCache": "核心 75 项 6.03MB + 资源 79 项 32.18MB，0 缺失，合计 38.21MB",
+    "lowGpuProbe": "未生成（缺）",
+    "consoleErrors": "探针 errs=[]；回归 play 68/68、city 45/45、自检 43/43"
+  },
+  "metricsAfter": {
+    "classicStartUnder44": "0/22（保持）",
+    "cityStartUnder44": "0/8（保持）",
+    "ariaNodes": "classic 59 / city 33",
+    "chipsAriaPressed": "经典 45/45、城市 10/10，与 active 同步（保持）",
+    "classicOverlayInert": "开始/暂停/结算/店铺四层隐藏均 inert=true + aria-hidden=true",
+    "joySliderSemantics": "role=slider、tabindex=0、aria-label/valuemin/max/now/valuetext 齐备，←/→ 键盘驱动",
+    "cityPortraitHint": "竖屏 coarse 显示 #rotate-hint，背板 rgb(18,16,13)，遮罩压暗（D-18）",
+    "classicPortraitPauseButtons": "两键均 h48，已对齐",
+    "cityResultLayout": "左对齐收据式面板，#result-extra 显示打卡/补给进度（D-21）",
+    "classicPause844Panel": "352 ≤ 390，按钮高 44 统一（保持）",
+    "classicLoaderRetry": "#loader-retry 44px 高（保持）",
+    "reducedMotionJS": "经典门控闪白/震屏/闪电/粒子；城市门控雨线（保持）",
+    "cityTouchMinimap": "卡片 148、画布 132（保持）",
+    "eventCardAvoidance": "横屏 0 重叠；竖屏事件卡上移 top:112px+safe-t，joy/brake/throttle/horn 四项重叠面积均 0",
+    "viewportZoom": "保持：width=device-width, initial-scale=1, viewport-fit=cover",
+    "contrast": "保持 AA（探针 chips 6.74–9.33、active 17.03；闭环 X-01 经典 faint 6.72 / 城市 faint 7.21）",
+    "offlineCache": "复核核心 75 项 6.05MB / 资源 79 项 32.18MB，0 缺失，合计 38.23MB",
+    "lowGpuProbe": "SwiftShader + 4×CPU 节流近似 4.8fps（p95 216.7ms）；核显桌面 46.4fps（p95 25.2ms）；真机帧率未验",
+    "consoleErrors": "探针两视口两页 errs=[]；闭环回归 play 69/69、city 45/45 + lite 42/42、自检 49/49、采集 33 张 0 错"
+  },
+  "unverified": [
+    "真机触屏（iOS Safari / Android Chrome）触摸延迟、手势冲突、字体回退、安全区表现未测；探针为无头 Chromium + 模拟触控。",
+    "读屏端到端未验（无 NVDA/VoiceOver 环境），aria/slider 结论基于 DOM 静态检查、属性与焦点轨迹。",
+    "低端真机帧率/发热未测；low-gpu-probe.json 为 SwiftShader 软件光栅 + 4×CPU 节流近似值，不等同真实低端手机；?lite=1 非玩家路径。",
+    "竖屏骑行态 HUD/踏板/事件卡完整布局未真机实测；事件卡与踏板/摇杆重叠已在无头探针下清零（M-R3-01），实际触控遮挡、安全区以真机为准。",
+    "reduced-motion 真实表现未在系统「减弱动态效果」开启下逐帧确认粒子/雨线/震屏消失，仅核对源码门控与状态暴露。",
+    "骑回渐进过程探针未复现偏航条件，returning 缓动依据源码 city_main.js L262/L431-438 与闭环 D-15；途中手感与箭头时序未实测。",
+    "SW 断网二次命中、分批预热实际命中时序未在断网环境验证；加载时间受并发专家/核显/无头环境影响，不做排名。",
+    "经典结算横屏探针偶发 0×0 为状态机时序差；本轮横屏结算已正常读到面板 349、按钮在屏内，结论以闭环截图 classic-touch-result-844x390.png、T-06/C-07 为准。"
+  ]
+}
