@@ -41,9 +41,16 @@
        weather→wind、web/play/src/pedestrians.js 的 14 人 / 伞随雨开）独立复核
        探针 9 锚点与包内实跑日志里的 [ClimateFx] fx(...) / [Pedestrians] peds(...)；
        至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 行。
+   10. P5 五层音频：WinAudioProbe 探针 pass=true；并用本脚本内置的 Web 同源规则
+       （web/play/src/audio.js 的 musicWeights / ambienceWeights）独立复核探针 12 态权重矩阵
+       与实测音量；清单 play_audio_manifest.json 与 Web 原清单逐项一致、48 项 Ogg Vorbis 素材齐全；
+       包内日志含 [Audio] installed(clips=48 ... source=bundle)、五段 [Audio] section(...) 切段
+       且各段配乐权重按 Web 公式复核、[Audio] cue(...) 事件音、雷声/闪电 strike 随气候门控
+       （雨量 >0.55 才 thunder、lightning=True 才有 strike，晴天两者为 0）。
 """
 import argparse
 import datetime
+import decimal
 import json
 import re
 import sys
@@ -62,6 +69,7 @@ PROBES = [
     ("P2 五段章节与规则", "P2-五段章节与规则-20261218/win-section-probe.json"),
     ("P3 事件库与结局", "P3-事件库与结局-20261218/win-event-probe.json"),
     ("P4 气候特效与街景生命", "P4-气候特效与街景生命-20261218/win-climate-fx-probe.json"),
+    ("P5 五层音频", "P5-五层音频-20261218/win-audio-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -92,6 +100,106 @@ CLIMATEFX_RE = re.compile(
 PEDS_RE = re.compile(
     r"\[Pedestrians\] peds\(count=(\d+), umbrellaCarriers=(\d+), parts=(\d+), sharedMaterials=(\d+),")
 CLIMATE_APPLIED_RE = re.compile(r"\[Climate\] applied\(season=(\w+), time=(\w+), weather=([\w\-]+)")
+CLIMATE_LIGHTNING_RE = re.compile(r"\[Climate\] applied\([^)]*lightning=(True|False)")
+
+# —— P5 规则表：与 web/play/src/audio.js 同源，但由门禁独立持有 ——
+AUDIO_AMB_KEYS = ("bedCity", "bedTraffic", "bedAc", "ambMainRoad", "ambNightStreet", "ambHeavyRain",
+                  "ambBridge", "ambConstruction", "ambOffice", "ambMarket", "ambVillage")
+AUDIO_MASTER = 0.85
+AUDIO_MUSIC_BUS = 0.82
+AUDIO_AMB_BUS = 0.90
+AUDIO_LAYER_SCALE = 0.92
+AUDIO_LAYER_EXPECT = {"music": 4, "ambience": 11, "event": 23, "ui": 4, "vehicle": 6}
+AUDIO_MANIFEST_WEB = ROOT / "web" / "play" / "audio" / "manifest.json"
+AUDIO_MANIFEST_GAME = ROOT / "game" / "Assets" / "Config" / "Audio" / "play_audio_manifest.json"
+AUDIO_PLAY_DIR = ROOT / "game" / "Assets" / "Resources" / "Audio" / "Play"
+AUDIO_INSTALLED_RE = re.compile(
+    r"\[Audio\] installed\(clips=(\d+), missing=(\d+), music=(\d+), ambience=(\d+), event=(\d+), ui=(\d+), vehicle=(\d+), source=(\w+),")
+AUDIO_SECTION_RE = re.compile(
+    r"\[Audio\] section\(id=(S\d), phase=(\w+), event=([\w\-]+), tension=([\d.]+), "
+    r"music=\[main=([\d.]+),tension=([\d.]+),rhythm=([\d.]+),release=([\d.]+)\], ambSum=([\d.]+), duck=([\d.]+)\)")
+AUDIO_CUE_RE = re.compile(r"\[Audio\] cue\(id=([A-Z]\d+), items=(\d+), names=([^,]+), sfxCount=(\d+)\)")
+AUDIO_THUNDER_RE = re.compile(
+    r"\[Audio\] thunder\(name=(thunder[12]), pan=(-?[\d.]+), rain=([\d.]+), next=([\d.]+)s, count=(\d+)\)")
+AUDIO_STRIKE_RE = re.compile(r"\[Audio\] strike\(name=(thunder[12]), pan=(-?[\d.]+), strikeCount=(\d+)\)")
+
+
+def _r(v):
+    """按 Web toFixed(3) 口径保留 3 位（四舍五入）。"""
+    return float(decimal.Decimal(repr(v)).quantize(decimal.Decimal("0.001"), rounding=decimal.ROUND_HALF_UP))
+
+
+def audio_music_weights(section, phase, paused=False, photo=False, active_event=None, tension=0.0):
+    """web/play/src/audio.js musicWeights() 的独立 Python 复刻（返回值保留 3 位）。"""
+    duck = 0.28 if paused else (0.5 if photo else 1.0)
+    main, ten, rhythm, release = 0.68, 0.05, 0.16, 0.04
+    if phase == "menu":
+        main, ten, rhythm, release = 0.56, 0.0, 0.0, 0.12
+    elif phase == "result":
+        main, ten, rhythm, release = 0.22, 0.0, 0.0, 0.85
+    else:
+        table = {
+            "S1": (0.72, 0.03, 0.10, 0.04),
+            "S2": (0.72, 0.06, 0.22, 0.02),
+            "S3": (0.68, 0.10, 0.34, 0.02),
+            "S4": (0.58, 0.04, 0.55, 0.08),
+            "S5": (0.50, 0.03, 0.09, 0.58),
+        }
+        if section in table:
+            main, ten, rhythm, release = table[section]
+    boost = max(tension or 0.0, 0.58 if active_event else 0.0)
+    if boost > 0.06 and phase == "playing":
+        ten = max(ten, boost)
+        main *= 0.86
+        rhythm *= 0.85
+    if phase == "result":
+        rm = 1.0
+    elif phase == "menu":
+        rm = 0.0
+    elif section == "S5":
+        rm = 0.7
+    elif section == "S4":
+        rm = 0.15
+    else:
+        rm = 0.0
+    if rm > 0:
+        release = max(release, rm * 0.78)
+    if section == "S5" and phase == "playing":
+        main, rhythm, ten = 0.50, 0.09, 0.03
+        release = max(release, 0.60)
+    if phase == "result":
+        main, rhythm, ten, release = 0.22, 0.0, 0.0, 0.85
+    clamp = lambda x: max(0.0, min(1.2, x * duck))  # noqa: E731
+    return [_r(clamp(main)), _r(clamp(ten)), _r(clamp(rhythm)), _r(clamp(release))]
+
+
+def audio_ambience_weights(section, phase, paused=False, photo=False, rain=0.0):
+    """web/play/src/audio.js ambienceWeights() 的独立 Python 复刻（键序 AUDIO_AMB_KEYS）。"""
+    w = {k: 0.0 for k in AUDIO_AMB_KEYS}
+    rain = max(0.0, min(1.0, rain))
+    if phase in ("menu", "result"):
+        w.update(bedCity=0.48, bedTraffic=0.20, bedAc=0.10, ambNightStreet=0.55, ambMainRoad=0.25, ambOffice=0.10)
+    else:
+        table = {
+            "S1": dict(bedCity=0.46, bedTraffic=0.20, bedAc=0.42, ambOffice=0.72, ambNightStreet=0.22, ambMainRoad=0.16),
+            "S2": dict(bedCity=0.46, bedTraffic=0.34, bedAc=0.10, ambMainRoad=0.70, ambNightStreet=0.36, ambConstruction=0.20, ambOffice=0.12),
+            "S3": dict(bedCity=0.48, bedTraffic=0.36, bedAc=0.05, ambMainRoad=0.62, ambBridge=0.50, ambConstruction=0.32, ambNightStreet=0.34),
+            "S4": dict(bedCity=0.44, bedTraffic=0.18, bedAc=0.12, ambMarket=1.0, ambNightStreet=0.30, ambConstruction=0.10),
+            "S5": dict(bedCity=0.44, bedTraffic=0.16, bedAc=0.52, ambVillage=0.95, ambNightStreet=0.22, ambConstruction=0.08),
+        }
+        w.update(table.get(section, dict(bedCity=0.44, ambNightStreet=0.35)))
+    if rain > 0.02:
+        rain_w = 0.95 * (rain ** 1.1)
+        if section == "S4" and phase == "playing":
+            rain_w *= 0.62
+        if section == "S1" and phase == "playing":
+            rain_w *= 0.78
+        w["ambHeavyRain"] = rain_w
+        w["ambNightStreet"] = max(w["ambNightStreet"], 0.16 * rain)
+        w["bedTraffic"] *= (1 - 0.35 * rain)
+        w["ambMainRoad"] *= (1 - 0.22 * rain)
+    duck = 0.30 if paused else (0.55 if photo else 1.0)
+    return [_r(max(0.0, min(10.0, w[k] * duck))) for k in AUDIO_AMB_KEYS]
 
 
 def expected_fx(season, tod, weather):
@@ -224,6 +332,8 @@ def check_probes(checks, metrics):
             }
         if label == "P4 气候特效与街景生命":
             check_p4_probe(checks, metrics, j)
+        if label == "P5 五层音频":
+            check_p5_probe(checks, metrics, j)
 
 
 def check_p4_probe(checks, metrics, j):
@@ -273,6 +383,105 @@ def check_p4_probe(checks, metrics, j):
         "ablation": abl,
         "gap": {"springFxOnOffDiff": abl.get("springFxOnOffDiff"), "umbrellaOnOffDiff": abl.get("umbrellaOnOffDiff"),
                 "drawCallsOn": abl.get("drawCallsOn"), "drawCallsOff": abl.get("drawCallsOff")},
+    }
+
+
+def check_p5_probe(checks, metrics, j):
+    """独立复核 P5 探针 JSON：12 态权重矩阵（Web 同源规则）、48 项清单/素材结构、雷声/cue/去重子项。"""
+    manifest_ok = False
+    manifest_detail = {}
+    try:
+        web_m = read_json(AUDIO_MANIFEST_WEB)
+        game_m = read_json(AUDIO_MANIFEST_GAME)
+        files = game_m.get("files", {}) or {}
+        layers = {}
+        for meta in files.values():
+            layers[meta.get("layer")] = layers.get(meta.get("layer"), 0) + 1
+        missing = []
+        non_vorbis = []
+        for key, meta in files.items():
+            p = AUDIO_PLAY_DIR / meta.get("file", "")
+            if not p.exists():
+                missing.append(meta.get("file"))
+                continue
+            head = p.read_bytes()[:160]
+            if b"vorbis" not in head or b"OpusHead" in head:
+                non_vorbis.append(meta.get("file"))
+        manifest_ok = (web_m == game_m and len(files) == 48 and layers == AUDIO_LAYER_EXPECT
+                       and not missing and not non_vorbis)
+        manifest_detail = {"manifestEqual": web_m == game_m, "entries": len(files), "layers": layers,
+                           "missing": missing[:6], "nonVorbis": non_vorbis[:6]}
+    except Exception as e:  # noqa: BLE001
+        manifest_detail = {"error": str(e)[:200]}
+    summary = j.get("summary", {}) or {}
+    probes_ok = bool(summary.get("clips") == 48 and summary.get("missing") == 0
+                     and summary.get("manifestSource") == "bundle")
+    checks.append({"name": "P5 清单与素材：play_audio_manifest.json 与 Web 原清单一致，48 项分层 4/11/23/4/6 且均为 Ogg Vorbis 实体文件",
+                   "ok": manifest_ok and probes_ok,
+                   "detail": dict(manifest_detail, probeSummary={"clips": summary.get("clips"),
+                                                                "missing": summary.get("missing"),
+                                                                "manifestSource": summary.get("manifestSource")})})
+
+    cases = j.get("cases", []) or []
+    mismatches = []
+    for c in cases:
+        phase, section = c.get("phase"), c.get("section")
+        paused, photo = bool(c.get("paused")), bool(c.get("photo"))
+        ev = c.get("activeEvent")
+        rain = float(c.get("rain", 0.0))
+        tension = 0.55 if ev else 0.0
+        em = audio_music_weights(section, phase, paused, photo, ev, tension)
+        ea = audio_ambience_weights(section, phase, paused, photo, rain)
+        def near_list(a, b, tol):
+            return isinstance(a, list) and len(a) == len(b) and all(abs(float(x) - float(y)) <= tol for x, y in zip(a, b))
+        want_m_measured = [AUDIO_MASTER * AUDIO_MUSIC_BUS * x * AUDIO_LAYER_SCALE for x in em]
+        want_a_measured = [AUDIO_MASTER * AUDIO_AMB_BUS * x for x in ea]
+        if not near_list(c.get("expectedMusic"), em, 0.002):
+            mismatches.append("%s expectedMusic=%s web=%s" % (c.get("name"), c.get("expectedMusic"), em))
+        if not near_list(c.get("targetMusic"), em, 0.002):
+            mismatches.append("%s targetMusic=%s web=%s" % (c.get("name"), c.get("targetMusic"), em))
+        if not near_list(c.get("measuredMusic"), want_m_measured, 0.012):
+            mismatches.append("%s measuredMusic=%s want=%s" % (c.get("name"), c.get("measuredMusic"), [round(x, 3) for x in want_m_measured]))
+        if not near_list(c.get("expectedAmb"), ea, 0.002):
+            mismatches.append("%s expectedAmb=%s web=%s" % (c.get("name"), c.get("expectedAmb"), ea))
+        if not near_list(c.get("targetAmb"), ea, 0.002):
+            mismatches.append("%s targetAmb=%s web=%s" % (c.get("name"), c.get("targetAmb"), ea))
+        if not near_list(c.get("measuredAmb"), want_a_measured, 0.015):
+            mismatches.append("%s measuredAmb=%s want=%s" % (c.get("name"), c.get("measuredAmb"), [round(x, 3) for x in want_a_measured]))
+        if not (c.get("ok") is True and c.get("targetOk") is True and c.get("measuredOk") is True):
+            mismatches.append("%s ok flags false" % c.get("name"))
+    ok_cases = len(cases) == 12 and not mismatches
+    checks.append({"name": "P5 探针：12 态配乐/环境权重按 Web 公式独立复核（期望表/目标值/实测 AudioSource.volume 三层一致）",
+                   "ok": ok_cases,
+                   "detail": {"cases": len(cases), "mismatch": mismatches[:5]}})
+
+    sub = j.get("checks", {}) or {}
+    need = ("clips48", "layerCounts", "manifestSourceBundle", "clipDurationsMatch", "clipFormatMatch", "loopsPlaying",
+            "musicSync", "ambienceOffsetSpread", "duckLogs", "cueTable", "cueR01", "cueDedupe", "cueT05",
+            "cuePendingDrained", "uiVehicleApi", "outcomeRules", "thunderTick", "thunderStrike")
+    bad_sub = [k for k in need if sub.get(k) is not True]
+    notes = j.get("notes", {}) or {}
+    lt = notes.get("loopTimes", "")
+    mm = re.search(r"musicSpread=([\d.]+) ambSpread=([\d.]+)", lt)
+    spread_ok = bool(mm) and float(mm.group(1)) < 0.15 and float(mm.group(2)) >= 3.0
+    ok_misc = (not bad_sub and summary.get("cueTableSize") == 43 and summary.get("thunderCount") == 1
+               and summary.get("strikeCount") == 1 and summary.get("duckLogCount") == 4 and spread_ok
+               and len(j.get("duckLogs", []) or []) >= 2)
+    checks.append({"name": "P5 探针：4 轨配乐同步/11 路环境错峰、duck 日志 4 条、cue 表 43 条、雷声与 strike 各 1 次、R01/UI/载具/outcome 子项全过",
+                   "ok": ok_misc,
+                   "detail": {"badSub": bad_sub, "summary": {"cueTableSize": summary.get("cueTableSize"),
+                                                              "thunderCount": summary.get("thunderCount"),
+                                                              "strikeCount": summary.get("strikeCount"),
+                                                              "duckLogCount": summary.get("duckLogCount")},
+                              "loopTimes": lt}})
+    metrics["audio"] = {
+        "installed": summary.get("installed"),
+        "cases": len(cases),
+        "loopTimes": lt,
+        "cueTableSize": summary.get("cueTableSize"),
+        "thunder": notes.get("thunderTick"),
+        "strike": notes.get("thunderStrike"),
+        "apiTrace": notes.get("apiTrace"),
     }
 
 
@@ -455,6 +664,112 @@ def check_runs(checks, metrics, run_logs):
             info["pedestrians"] = ped
             checks.append({"name": "包内运行 %s：街景行人 14 人/56 部件/17 材质/12 带伞" % name, "ok": ok_ped,
                            "detail": {"pedestrians": ped}})
+        # P5 五层音频：仅对含 [Audio] installed( 的新包日志
+        if "[Audio] installed(" in text:
+            au = {"problems": []}
+            im = AUDIO_INSTALLED_RE.search(text)
+            inst = None
+            if im:
+                inst = {"clips": int(im.group(1)), "missing": int(im.group(2)), "music": int(im.group(3)),
+                        "ambience": int(im.group(4)), "event": int(im.group(5)), "ui": int(im.group(6)),
+                        "vehicle": int(im.group(7)), "source": im.group(8)}
+            wanted = {"clips": 48, "missing": 0, "music": 4, "ambience": 11, "event": 23, "ui": 4,
+                      "vehicle": 6, "source": "bundle"}
+            takeover = "[Audio] takeover ambient (" in text
+            ok_install = inst == wanted and takeover
+            au["installed"] = inst
+            au["takeover"] = takeover
+            checks.append({"name": "包内运行 %s：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声"
+                           % name, "ok": ok_install, "detail": {"installed": inst, "takeover": takeover}})
+
+            sec_lines = []
+            for m in AUDIO_SECTION_RE.finditer(text):
+                sec_lines.append({"id": m.group(1), "phase": m.group(2), "event": m.group(3),
+                                  "tension": float(m.group(4)),
+                                  "music": [float(m.group(5)), float(m.group(6)), float(m.group(7)), float(m.group(8))],
+                                  "ambSum": float(m.group(9)), "duck": float(m.group(10))})
+            sec_ids = sorted(set(l["id"] for l in sec_lines))
+            sec_problems = []
+            for l in sec_lines:
+                exp = audio_music_weights(l["id"], l["phase"], False, False,
+                                          None if l["event"] == "-" else l["event"], l["tension"])
+                if any(abs(a - b) > 0.002 for a, b in zip(l["music"], exp)):
+                    sec_problems.append("%s/%s event=%s tension=%s music=%s≠Web %s"
+                                        % (l["id"], l["phase"], l["event"], l["tension"], l["music"], exp))
+                if abs(l["duck"] - 1.0) > 0.001:
+                    sec_problems.append("%s/%s duck=%s（自动跑未暂停/拍照应为 1.00）" % (l["id"], l["phase"], l["duck"]))
+            missing_secs = [s for s in REQUIRED_SECTIONS if s not in sec_ids]
+            ok_sec_audio = bool(sec_lines) and not missing_secs and not sec_problems
+            au["sections"] = {"ids": sec_ids, "lines": len(sec_lines), "problems": sec_problems[:6]}
+            checks.append({"name": "包内运行 %s：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核" % name,
+                           "ok": ok_sec_audio,
+                           "detail": {"ids": sec_ids, "lines": len(sec_lines), "missing": missing_secs,
+                                      "problems": sec_problems[:6]}})
+
+            man_keys = set()
+            try:
+                man_keys = set((read_json(AUDIO_MANIFEST_GAME).get("files", {}) or {}).keys())
+            except Exception:  # noqa: BLE001
+                pass
+            cues = []
+            cue_problems = []
+            for m in AUDIO_CUE_RE.finditer(text):
+                names = [s for s in m.group(3).split("+") if s]
+                cues.append({"id": m.group(1), "items": int(m.group(2)), "names": names, "sfxCount": int(m.group(4))})
+                if len(names) != int(m.group(2)):
+                    cue_problems.append("cue %s items=%s names=%s" % (m.group(1), m.group(2), names))
+                for nm in names:
+                    if nm not in man_keys:
+                        cue_problems.append("cue %s 的 %s 不在 48 项清单" % (m.group(1), nm))
+            au["cues"] = {"count": len(cues), "ids": [c["id"] for c in cues], "problems": cue_problems[:6]}
+            ok_cue_log = bool(cues) and not cue_problems
+            checks.append({"name": "包内运行 %s：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内" % name,
+                           "ok": ok_cue_log,
+                           "detail": {"cues": len(cues), "ids": [c["id"] for c in cues][:8], "problems": cue_problems[:6]}})
+
+            cm = CLIMATE_APPLIED_RE.search(text)
+            lm = CLIMATE_LIGHTNING_RE.search(text)
+            weather = cm.group(3) if cm else None
+            lightning = (lm.group(1) == "True") if lm else None
+            exp_rain = FX_RAIN.get(weather, 0.0)
+            thunders = []
+            for m in AUDIO_THUNDER_RE.finditer(text):
+                thunders.append({"name": m.group(1), "pan": float(m.group(2)), "rain": float(m.group(3)),
+                                 "next": float(m.group(4)), "count": int(m.group(5))})
+            strikes = []
+            for m in AUDIO_STRIKE_RE.finditer(text):
+                strikes.append({"name": m.group(1), "pan": float(m.group(2)), "count": int(m.group(3))})
+            th_problems = []
+            for t in thunders:
+                if abs(t["rain"] - exp_rain) > 0.01:
+                    th_problems.append("thunder rain=%s≠气候雨量 %s" % (t["rain"], exp_rain))
+                if abs(t["pan"]) > 0.6 + 1e-6:
+                    th_problems.append("thunder pan=%s 超出 ±0.6" % t["pan"])
+            for s in strikes:
+                if abs(s["pan"]) > 0.55 + 1e-6:
+                    th_problems.append("strike pan=%s 超出 ±0.55" % s["pan"])
+            if weather is None:
+                th_problems.append("日志缺 [Climate] applied(...)，无法复核雷声门控")
+            elif exp_rain > 0.55:
+                if not thunders:
+                    th_problems.append("雨量 %.2f>0.55 但未出现 [Audio] thunder(...)" % exp_rain)
+                if lightning and not strikes:
+                    th_problems.append("lightning=True 但未出现 [Audio] strike(...)")
+                if lightning is False and strikes:
+                    th_problems.append("lightning=False 却出现 strike")
+            else:
+                if thunders:
+                    th_problems.append("雨量 %.2f≤0.55 却出现 thunder %d 条" % (exp_rain, len(thunders)))
+                if strikes and lightning is not True:
+                    th_problems.append("无闪电却出现 strike %d 条" % len(strikes))
+            ok_thunder_log = not th_problems
+            au["thunder"] = {"weather": weather, "expectedRain": exp_rain, "lightning": lightning,
+                             "thunderLines": len(thunders), "strikeLines": len(strikes), "problems": th_problems[:6]}
+            checks.append({"name": "包内运行 %s：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）" % name,
+                           "ok": ok_thunder_log,
+                           "detail": au["thunder"]})
+            info["audioFacts"] = {"installed": ok_install, "sections": ok_sec_audio, "cues": len(cues),
+                                  "thunder": len(thunders), "strike": len(strikes)}
         runs[name] = info
     metrics["runs"] = runs
     p3_logs = [n for n, i in runs.items() if "eventLibrary" in i]
@@ -463,6 +778,12 @@ def check_runs(checks, metrics, run_logs):
     p4_logs = [n for n, i in runs.items() if "climateFx" in i and "pedestrians" in i]
     checks.append({"name": "至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 证据行", "ok": bool(p4_logs),
                    "detail": {"logs": p4_logs}})
+    p5_logs = [n for n, i in runs.items()
+               if i.get("audioFacts", {}).get("installed") and i.get("audioFacts", {}).get("sections")
+               and i.get("audioFacts", {}).get("cues", 0) >= 1]
+    checks.append({"name": "至少一份包内运行日志带完整 P5 五层音频证据链（installed 48 项 + 五段 section + cue 事件音）",
+                   "ok": bool(p5_logs),
+                   "detail": {"logs": p5_logs, "facts": {n: i.get("audioFacts") for n, i in runs.items() if "audioFacts" in i}}})
 
 
 def iso_now():

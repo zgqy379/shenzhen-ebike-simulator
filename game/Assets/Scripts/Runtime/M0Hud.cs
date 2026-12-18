@@ -133,7 +133,7 @@ public class M0Hud : MonoBehaviour
         // 触屏控件出现后（真机）不再绘制键盘提示，避免与左半屏转向热区重叠。
         if (!M0TouchState.ControlsVisible)
         {
-            string hint = "W 加速   S / 空格 刹车   A D 转向   鼠标右键 环视   F1 隐藏   " + (M0Sfx.Muted ? "M 开声" : "M 静音");
+            string hint = "W 加速   S / 空格 刹车   A D 转向   H 喇叭   鼠标右键 环视   F1 隐藏   " + (M0Sfx.Muted ? "M 开声" : "M 静音");
             GUI.Label(new Rect(18f * s, Screen.height - 30f * s, Screen.width - 36f * s, 22f * s), hint, _line);
         }
     }

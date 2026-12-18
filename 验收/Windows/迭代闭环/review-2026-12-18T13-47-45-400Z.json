@@ -1,0 +1,2068 @@
+{
+  "ranAt": "2026-12-18T13:47:45.400Z",
+  "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
+  "summary": {
+    "total": 80,
+    "passed": 80,
+    "failed": 0
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "探针 W1 时段光照：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W1-时段光照-20261217/win-tod-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 W2 湿路反射：pass=true 且 4 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W2-湿路反射-20261217/win-wetroad-probe.json",
+        "pass": true,
+        "subChecks": 4,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 W3 城区亮度与日景：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W3-城区亮度与日景-20261217/win-tod-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P1 气候系统：pass=true 且 11 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P1-气候系统-20261218/win-climate-probe.json",
+        "pass": true,
+        "subChecks": 11,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P2 五段章节与规则：pass=true 且 32 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P2-五段章节与规则-20261218/win-section-probe.json",
+        "pass": true,
+        "subChecks": 32,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P3 事件库与结局：pass=true 且 25 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P3-事件库与结局-20261218/win-event-probe.json",
+        "pass": true,
+        "subChecks": 25,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P4 气候特效与街景生命：pass=true 且 18 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P4-气候特效与街景生命-20261218/win-climate-fx-probe.json",
+        "pass": true,
+        "subChecks": 18,
+        "failed": []
+      }
+    },
+    {
+      "name": "P4 探针：9 锚点季节粒子/风速/雨伞与 Web 规则独立复核一致",
+      "ok": true,
+      "detail": {
+        "anchors": 9,
+        "mismatch": []
+      }
+    },
+    {
+      "name": "P4 探针：雷暴闪电峰值（boost>0.75 且补光>1.8）与雨后彩虹门控",
+      "ok": true,
+      "detail": {
+        "flashBoostPeak": 0.926,
+        "flashFillPeak": 2.22,
+        "rainbowVisibleOn": [
+          "夏 · 黄昏 · 晴"
+        ],
+        "autoRainbowSec": 17.96
+      }
+    },
+    {
+      "name": "P4 探针：行人 14 人/56 部件/17 材质/12 带伞、粒子不出循环盒、draw call 增量 0–45",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "autoInstalled": true,
+          "count": 14,
+          "bodyParts": 56,
+          "sharedMaterials": 17,
+          "umbrellaCarriers": 12,
+          "sidewalkOk": true,
+          "movedDelta": 0.373
+        },
+        "particleBox": {
+          "checked": 92,
+          "violations": 0,
+          "xMin": -9.45,
+          "xMax": 18.14,
+          "yMin": 0.35,
+          "yMax": 8.74,
+          "zMin": -11.69,
+          "zMax": 13.5
+        },
+        "drawCallsDelta": 35,
+        "fxDelta": 2,
+        "pedsDelta": 33
+      }
+    },
+    {
+      "name": "探针 P5 五层音频：pass=true 且 21 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P5-五层音频-20261218/win-audio-probe.json",
+        "pass": true,
+        "subChecks": 21,
+        "failed": []
+      }
+    },
+    {
+      "name": "P5 清单与素材：play_audio_manifest.json 与 Web 原清单一致，48 项分层 4/11/23/4/6 且均为 Ogg Vorbis 实体文件",
+      "ok": true,
+      "detail": {
+        "manifestEqual": true,
+        "entries": 48,
+        "layers": {
+          "music": 4,
+          "ambience": 11,
+          "event": 23,
+          "ui": 4,
+          "vehicle": 6
+        },
+        "missing": [],
+        "nonVorbis": [],
+        "probeSummary": {
+          "clips": 48,
+          "missing": 0,
+          "manifestSource": "bundle"
+        }
+      }
+    },
+    {
+      "name": "P5 探针：12 态配乐/环境权重按 Web 公式独立复核（期望表/目标值/实测 AudioSource.volume 三层一致）",
+      "ok": true,
+      "detail": {
+        "cases": 12,
+        "mismatch": []
+      }
+    },
+    {
+      "name": "P5 探针：4 轨配乐同步/11 路环境错峰、duck 日志 4 条、cue 表 43 条、雷声与 strike 各 1 次、R01/UI/载具/outcome 子项全过",
+      "ok": true,
+      "detail": {
+        "badSub": [],
+        "summary": {
+          "cueTableSize": 43,
+          "thunderCount": 1,
+          "strikeCount": 1,
+          "duckLogCount": 4
+        },
+        "loopTimes": "musicSpread=0.000 ambSpread=29.202 musicPlaying=4 ambPlaying=11 pool=16"
+      }
+    },
+    {
+      "name": "shader LightPool 已列入 GraphicsSettings 的 Always Included Shaders",
+      "ok": true,
+      "detail": {
+        "guid": "9c1e5a7b3d2f4c6e8a0b1d3f5e7c9a2b"
+      }
+    },
+    {
+      "name": "shader WetRoadOverlay 已列入 GraphicsSettings 的 Always Included Shaders",
+      "ok": true,
+      "detail": {
+        "guid": "4f6d8b2a1c3e5f7091b2d4e6f8a0c2e4"
+      }
+    },
+    {
+      "name": "构建日志：result=Succeeded 且 error CS 行数为 0",
+      "ok": true,
+      "detail": {
+        "log": ".build-logs\\win-iter\\build.log",
+        "result": "Succeeded",
+        "errorCS": 0
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：湿路叠加层就绪（[WetRoad] overlay ready）",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴"
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-clear-wet.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p3-clear.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-p3-clear.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴"
+      }
+    },
+    {
+      "name": "包内运行 run-p3-clear.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-p3-clear.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p3-clear.log：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-p3-clear.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 7,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p3-storm.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-p3-storm.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    },
+    {
+      "name": "包内运行 run-p3-storm.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-p3-storm.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p3-storm.log：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-p3-storm.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 7,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 7,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：气候特效计数/风速按 Web 规则复核且 visible=True",
+      "ok": true,
+      "detail": {
+        "lines": [
+          {
+            "season": "spring",
+            "time": "day",
+            "weather": "clear",
+            "wind": 0.08,
+            "petals": 72,
+            "leaves": 0,
+            "debris": 0,
+            "motes": 20,
+            "visible": "True"
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-spring.log：街景行人 14 人/56 部件/17 材质/12 带伞",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        }
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 7,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：气候特效计数/风速按 Web 规则复核且 visible=True",
+      "ok": true,
+      "detail": {
+        "lines": [
+          {
+            "season": "summer",
+            "time": "day",
+            "weather": "storm",
+            "wind": 0.24,
+            "petals": 0,
+            "leaves": 0,
+            "debris": 18,
+            "motes": 0,
+            "visible": "True"
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p4-storm.log：街景行人 14 人/56 部件/17 材质/12 带伞",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        }
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 7,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：气候特效计数/风速按 Web 规则复核且 visible=True",
+      "ok": true,
+      "detail": {
+        "lines": [
+          {
+            "season": "spring",
+            "time": "day",
+            "weather": "clear",
+            "wind": 0.08,
+            "petals": 72,
+            "leaves": 0,
+            "debris": 0,
+            "motes": 20,
+            "visible": "True"
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：街景行人 14 人/56 部件/17 材质/12 带伞",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        }
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声",
+      "ok": true,
+      "detail": {
+        "installed": {
+          "clips": 48,
+          "missing": 0,
+          "music": 4,
+          "ambience": 11,
+          "event": 23,
+          "ui": 4,
+          "vehicle": 6,
+          "source": "bundle"
+        },
+        "takeover": true
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "lines": 5,
+        "missing": [],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内",
+      "ok": true,
+      "detail": {
+        "cues": 1,
+        "ids": [
+          "R01"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-spring.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）",
+      "ok": true,
+      "detail": {
+        "weather": "clear",
+        "expectedRain": 0.0,
+        "lightning": false,
+        "thunderLines": 0,
+        "strikeLines": 0,
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 7,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：气候特效计数/风速按 Web 规则复核且 visible=True",
+      "ok": true,
+      "detail": {
+        "lines": [
+          {
+            "season": "summer",
+            "time": "day",
+            "weather": "storm",
+            "wind": 0.24,
+            "petals": 0,
+            "leaves": 0,
+            "debris": 18,
+            "motes": 0,
+            "visible": "True"
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：街景行人 14 人/56 部件/17 材质/12 带伞",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        }
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声",
+      "ok": true,
+      "detail": {
+        "installed": {
+          "clips": 48,
+          "missing": 0,
+          "music": 4,
+          "ambience": 11,
+          "event": 23,
+          "ui": 4,
+          "vehicle": 6,
+          "source": "bundle"
+        },
+        "takeover": true
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "lines": 5,
+        "missing": [],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内",
+      "ok": true,
+      "detail": {
+        "cues": 1,
+        "ids": [
+          "R01"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-p5-storm.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）",
+      "ok": true,
+      "detail": {
+        "weather": "storm",
+        "expectedRain": 0.88,
+        "lightning": true,
+        "thunderLines": 3,
+        "strikeLines": 12,
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：湿路叠加层就绪（[WetRoad] overlay ready）",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-storm-wet.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "至少一份包内运行日志带 -p3-event-rotation 的证据（含 [EventLib] 行）",
+      "ok": true,
+      "detail": {
+        "logs": [
+          "run-p3-clear.log",
+          "run-p3-storm.log",
+          "run-p4-spring.log",
+          "run-p4-storm.log",
+          "run-p5-spring.log",
+          "run-p5-storm.log"
+        ]
+      }
+    },
+    {
+      "name": "至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 证据行",
+      "ok": true,
+      "detail": {
+        "logs": [
+          "run-p4-spring.log",
+          "run-p4-storm.log",
+          "run-p5-spring.log",
+          "run-p5-storm.log"
+        ]
+      }
+    },
+    {
+      "name": "至少一份包内运行日志带完整 P5 五层音频证据链（installed 48 项 + 五段 section + cue 事件音）",
+      "ok": true,
+      "detail": {
+        "logs": [
+          "run-p5-spring.log",
+          "run-p5-storm.log"
+        ],
+        "facts": {
+          "run-p5-spring.log": {
+            "installed": true,
+            "sections": true,
+            "cues": 1,
+            "thunder": 0,
+            "strike": 0
+          },
+          "run-p5-storm.log": {
+            "installed": true,
+            "sections": true,
+            "cues": 1,
+            "thunder": 3,
+            "strike": 12
+          }
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "probes": {
+      "W1 时段光照": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "W2 湿路反射": {
+        "pass": true,
+        "subChecks": 4,
+        "failed": []
+      },
+      "W3 城区亮度与日景": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "P1 气候系统": {
+        "pass": true,
+        "subChecks": 11,
+        "failed": []
+      },
+      "P2 五段章节与规则": {
+        "pass": true,
+        "subChecks": 32,
+        "failed": []
+      },
+      "P3 事件库与结局": {
+        "pass": true,
+        "subChecks": 25,
+        "failed": []
+      },
+      "P4 气候特效与街景生命": {
+        "pass": true,
+        "subChecks": 18,
+        "failed": []
+      },
+      "P5 五层音频": {
+        "pass": true,
+        "subChecks": 21,
+        "failed": []
+      }
+    },
+    "climate": {
+      "clear": {
+        "label": "夏 · 白天 · 晴",
+        "meanLum": 67.2,
+        "saturation": 0.3257,
+        "postExposure": 0.03,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.007
+      },
+      "cloudy": {
+        "label": "夏 · 白天 · 阴",
+        "meanLum": 51.09,
+        "saturation": 0.416,
+        "postExposure": -0.08,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.0112
+      },
+      "light-rain": {
+        "label": "夏 · 白天 · 小雨",
+        "meanLum": 46.35,
+        "saturation": 0.4357,
+        "postExposure": -0.12,
+        "rainParticles": 546,
+        "rainActive": true,
+        "fogDensity": 0.0154
+      },
+      "storm": {
+        "label": "夏 · 白天 · 暴雨",
+        "meanLum": 38.78,
+        "saturation": 0.46,
+        "postExposure": -0.29,
+        "rainParticles": 2022,
+        "rainActive": true,
+        "fogDensity": 0.021
+      },
+      "thunder": {
+        "label": "夏 · 白天 · 雷暴",
+        "meanLum": 38.55,
+        "saturation": 0.4664,
+        "postExposure": -0.31,
+        "rainParticles": 2408,
+        "rainActive": true,
+        "fogDensity": 0.0252
+      },
+      "typhoon": {
+        "label": "夏 · 白天 · 台风前",
+        "meanLum": 44.08,
+        "saturation": 0.4248,
+        "postExposure": -0.19,
+        "rainParticles": 1456,
+        "rainActive": true,
+        "fogDensity": 0.0154
+      },
+      "humid": {
+        "label": "夏 · 白天 · 回南天",
+        "meanLum": 54.22,
+        "saturation": 0.3366,
+        "postExposure": -0.19,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.021
+      }
+    },
+    "sections": {
+      "loadStatus": "loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0)",
+      "ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "limitsKmh": [
+        10,
+        25,
+        25,
+        6,
+        10
+      ],
+      "push": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "narrow": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "routeCompleted": true,
+      "routeSeconds": 56.100013732910156,
+      "maxSpeedKmhBySection": {
+        "S1": 10,
+        "S2": 25,
+        "S3": 25,
+        "S4": 25,
+        "S5": 10
+      },
+      "s4SettledSpeedKmh": 6,
+      "odometerM": 194.99710083007812,
+      "travelM": 195.026123046875,
+      "batteryS4Delta": 0
+    },
+    "events": {
+      "source": "bundle",
+      "total": 58,
+      "extension": 46,
+      "m1": 12,
+      "choiceEvents": 22,
+      "autoEvents": 24,
+      "outcomeRows": 72,
+      "contextRules": 27,
+      "pools": {
+        "S1": 7,
+        "S2": 17,
+        "S3": 33,
+        "S4": 16,
+        "S5": 26
+      },
+      "endings": 18
+    },
+    "climateFx": {
+      "anchors": [
+        {
+          "label": "春 · 白天 · 晴",
+          "season": "spring",
+          "time": "day",
+          "weather": "clear",
+          "petals": 72,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 20,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 晴",
+          "season": "summer",
+          "time": "day",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 32,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "秋 · 白天 · 晴",
+          "season": "autumn",
+          "time": "day",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 54,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 台风前",
+          "season": "summer",
+          "time": "day",
+          "weather": "typhoon",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 46,
+          "motes": 0,
+          "wind": 0.62,
+          "umbrellaVisible": true,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 暴雨",
+          "season": "summer",
+          "time": "day",
+          "weather": "storm",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 18,
+          "motes": 0,
+          "wind": 0.24,
+          "umbrellaVisible": true,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 雷暴",
+          "season": "summer",
+          "time": "day",
+          "weather": "thunder",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.28,
+          "umbrellaVisible": true,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0.926,
+          "flashFillPeak": 2.22
+        },
+        {
+          "label": "夏 · 黄昏 · 晴",
+          "season": "summer",
+          "time": "golden",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 32,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": true,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 小雨",
+          "season": "summer",
+          "time": "day",
+          "weather": "light-rain",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.12,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "冬 · 白天 · 晴",
+          "season": "winter",
+          "time": "day",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        }
+      ],
+      "lightning": {
+        "lumNormal": 38.54,
+        "lumFlash": 103.6,
+        "boostPeak": 0.926,
+        "fillPeak": 2.22
+      },
+      "pedestrians": {
+        "autoInstalled": true,
+        "count": 14,
+        "bodyParts": 56,
+        "sharedMaterials": 17,
+        "umbrellaCarriers": 12,
+        "sidewalkOk": true,
+        "movedDelta": 0.373
+      },
+      "particleBox": {
+        "checked": 92,
+        "violations": 0,
+        "xMin": -9.45,
+        "xMax": 18.14,
+        "yMin": 0.35,
+        "yMax": 8.74,
+        "zMin": -11.69,
+        "zMax": 13.5
+      },
+      "ablation": {
+        "springFxOnOffDiff": 0.451,
+        "springFxOnOffRatio": 0.0027,
+        "umbrellaOnOffDiff": 3.54,
+        "umbrellaOnOffRatio": 0.0515,
+        "autoRainbowSec": 17.96,
+        "drawCallsOn": 600,
+        "drawCallsOff": 565,
+        "drawCallsTorsoOnly": 576,
+        "drawCallsHeadOnly": 576,
+        "drawCallsLegsOnly": 576,
+        "drawCallsPedsAll": 598,
+        "drawCallsFxOnly": 567,
+        "drawCallsFxDelta": 2,
+        "drawCallsPedsDelta": 33,
+        "drawCallsDelta": 35,
+        "drawCallsRecorderValid": true
+      },
+      "gap": {
+        "springFxOnOffDiff": 0.451,
+        "umbrellaOnOffDiff": 3.54,
+        "drawCallsOn": 600,
+        "drawCallsOff": 565
+      }
+    },
+    "audio": {
+      "installed": "installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)",
+      "cases": 12,
+      "loopTimes": "musicSpread=0.000 ambSpread=29.202 musicPlaying=4 ambPlaying=11 pool=16",
+      "cueTableSize": 43,
+      "thunder": "count=1 name=thunder1/thunder1 pan=-0.567/-0.567",
+      "strike": "ok=True count=1 name=thunder1/thunder1 pan=-0.421/-0.421",
+      "apiTrace": "R01:True:2:1:evR01Drone+evMegaphone:pending=2 | outcome dup=cue-duplicate fresh=evW01RainSurge good=uiConfirm bad=uiBack info=uiClick"
+    },
+    "alwaysIncludedShaders": [
+      {
+        "shader": "LightPool",
+        "guid": "9c1e5a7b3d2f4c6e8a0b1d3f5e7c9a2b",
+        "alwaysIncluded": true
+      },
+      {
+        "shader": "WetRoadOverlay",
+        "guid": "4f6d8b2a1c3e5f7091b2d4e6f8a0c2e4",
+        "alwaysIncluded": true
+      }
+    ],
+    "build": {
+      "log": "build.log",
+      "result": "Succeeded",
+      "errorCS": 0
+    },
+    "runs": {
+      "run-clear-wet.log": {
+        "log": "run-clear-wet.log",
+        "pools": 18,
+        "wetRoadReady": true,
+        "climate": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      },
+      "run-p3-clear.log": {
+        "log": "run-p3-clear.log",
+        "pools": 18,
+        "climate": "season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=clear",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        }
+      },
+      "run-p3-storm.log": {
+        "log": "run-p3-storm.log",
+        "pools": 18,
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        }
+      },
+      "run-p4-spring.log": {
+        "log": "run-p4-spring.log",
+        "pools": 18,
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "climateFx": {
+          "lines": [
+            {
+              "season": "spring",
+              "time": "day",
+              "weather": "clear",
+              "wind": 0.08,
+              "petals": 72,
+              "leaves": 0,
+              "debris": 0,
+              "motes": 20,
+              "visible": "True"
+            }
+          ],
+          "problems": []
+        },
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        }
+      },
+      "run-p4-storm.log": {
+        "log": "run-p4-storm.log",
+        "pools": 18,
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "climateFx": {
+          "lines": [
+            {
+              "season": "summer",
+              "time": "day",
+              "weather": "storm",
+              "wind": 0.24,
+              "petals": 0,
+              "leaves": 0,
+              "debris": 18,
+              "motes": 0,
+              "visible": "True"
+            }
+          ],
+          "problems": []
+        },
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        }
+      },
+      "run-p5-spring.log": {
+        "log": "run-p5-spring.log",
+        "pools": 18,
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "climateFx": {
+          "lines": [
+            {
+              "season": "spring",
+              "time": "day",
+              "weather": "clear",
+              "wind": 0.08,
+              "petals": 72,
+              "leaves": 0,
+              "debris": 0,
+              "motes": 20,
+              "visible": "True"
+            }
+          ],
+          "problems": []
+        },
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        },
+        "audioFacts": {
+          "installed": true,
+          "sections": true,
+          "cues": 1,
+          "thunder": 0,
+          "strike": 0
+        }
+      },
+      "run-p5-storm.log": {
+        "log": "run-p5-storm.log",
+        "pools": 18,
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "climateFx": {
+          "lines": [
+            {
+              "season": "summer",
+              "time": "day",
+              "weather": "storm",
+              "wind": 0.24,
+              "petals": 0,
+              "leaves": 0,
+              "debris": 18,
+              "motes": 0,
+              "visible": "True"
+            }
+          ],
+          "problems": []
+        },
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 56,
+          "sharedMaterials": 17
+        },
+        "audioFacts": {
+          "installed": true,
+          "sections": true,
+          "cues": 1,
+          "thunder": 3,
+          "strike": 12
+        }
+      },
+      "run-storm-wet.log": {
+        "log": "run-storm-wet.log",
+        "pools": 18,
+        "wetRoadReady": true,
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    }
+  }
+}

@@ -24,10 +24,15 @@ public static class M0Sfx
         Debug.Log("[M0Audio] 静音=" + Muted);
     }
 
-    /// <summary>事件呈现时调用：按事件 id 播放对应的事件层音效。</summary>
+    /// <summary>事件呈现时调用：P5 起由 AudioDirector 查 EVENT_CUES 表（43 个 id）播放；未安装 AudioDirector 时回退旧的 R01 wav。</summary>
     public static void PlayEvent(string eventId)
     {
         if (Muted) return;
+        if (AudioDirector.Instance != null)
+        {
+            AudioDirector.Instance.PlayEventCue(eventId);
+            return;
+        }
         if (eventId != "R01") return;
         EnsureSources();
 

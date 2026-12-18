@@ -78,6 +78,10 @@ public sealed class AmbientSoundscape : MonoBehaviour
     {
         if (!Enabled || AutoInstallSuppressed) return;
         if (HasCommandLineArg(OffArg)) return;
+        // P5 起打包版由 AudioDirector 接管五层音频（含旧 bed/env/music 三层），这里不再先行起播；
+        // 带 -p5-audio-off 时 AudioDirector 不安装，旧环境声仍可独立工作。编辑器探针不装 AudioDirector，保持原行为。
+        if (!Application.isEditor && AudioDirector.Enabled && !AudioDirector.AutoInstallSuppressed
+            && !AudioDirector.HasCommandLineArg(AudioDirector.OptOutFlag)) return;
         EnsureInScene();
     }
 
