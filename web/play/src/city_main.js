@@ -418,7 +418,7 @@ function setPhotoMode(on) {
   document.body.classList.toggle('photo-mode', state.photoOn);
   const ui = $('photo-ui'); if (ui) { ui.classList.toggle('hidden', !state.photoOn); ui.inert = !state.photoOn; ui.setAttribute('aria-hidden', String(!state.photoOn)); }
   const pb = $('btn-photo'); if (pb) pb.setAttribute('aria-pressed', String(state.photoOn));
-  if (state.photoOn) { state.photoAz = hero.heading + 0.55; state.photoEl = 0.3; state.photoDist = 8.2; resetInputs(); camSnap = true; const sb = $('btn-photo-shot'); if (sb) { try { sb.focus({ preventScroll: true }); } catch (e) {} } }
+  if (state.photoOn) { state.photoAz = hero.heading - 0.55; state.photoEl = 0.3; state.photoDist = 8.2; resetInputs(); camSnap = true; const sb = $('btn-photo-shot'); if (sb) { try { sb.focus({ preventScroll: true }); } catch (e) {} } }
   else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); const pbtn = $('btn-photo'); if (pbtn) { try { pbtn.focus({ preventScroll: true }); } catch (e) {} } }
   return state.photoOn;
 }
