@@ -1,0 +1,931 @@
+{
+ "at": "2026-12-18T04:41:58.509Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n深圳电鸡模拟器\n800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车\n季节\n春\n夏\n秋\n冬\n时段\n白天\n黄昏\n蓝调\n入夜\n深夜\n天气\n晴\n阴\n小雨\n暴雨\n雷暴\n台风前\n回南天\n经典\n雨夜霓虹\n黄昏雨后\n晴日街景\n黄昏 → 入夜\n开始骑行\n真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "暂停\n    已暂停\n    下班路，不赶时间。可随时切换季节、时段与天气。\n    \n    季节\n      \n        春\n        夏\n        秋\n        冬\n      \n    \n    时段\n      \n        白天\n        黄昏\n        蓝调\n        入夜\n        深夜\n      \n    \n    天气\n      \n        晴\n        阴\n        小雨\n        暴雨\n        雷暴\n        台风前\n        回南天\n      \n    \n    经典\n      \n        雨夜霓虹\n        黄昏雨后\n        晴日街景\n        黄昏 → 入夜\n      \n    \n    \n      画质：高（GTAO 开）\n      声音：开\n      配乐：开\n    \n    \n      继续骑行\n      重新开始\n    \n    \n      W / ↑ 油门S / ↓ 刹车\n      A D 转向F 鸣笛\n      Q 回头看V 视角"
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "text": "到家了\n    平凡的一天\n    18:32 到家。把车停进楼下，充电器插上。\n    \n    \n    \n    —复制存档码\n    \n      再骑一局\n      回到开始"
+  },
+  "event-banner": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 207,
+    "y": 327,
+    "w": 430,
+    "h": 55
+   }
+  },
+  "photo-ui": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "touch-ui": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "loader": {
+   "shown": false,
+   "display": "none",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "shop-prompt": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 372,
+    "y": 54,
+    "w": 32,
+    "h": 16
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 29,
+ "textEls": [
+  {
+   "sel": "div#start-kicker.kicker",
+   "text": "深圳 · 夏 · 白天 · 晴 · 下班路",
+   "rect": {
+    "x": 51,
+    "y": 21,
+    "w": 636,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 11.02,
+   "letterSpacing": "1.32px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h1#start-title.brand",
+   "text": "深圳电鸡模拟器",
+   "rect": {
+    "x": 51,
+    "y": 38,
+    "w": 636,
+    "h": 27
+   },
+   "fs": 27,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "0.27px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.start-meta",
+   "text": "800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车",
+   "rect": {
+    "x": 51,
+    "y": 69,
+    "w": 636,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "季节",
+   "rect": {
+    "x": 51,
+    "y": 95,
+    "w": 30,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "春",
+   "rect": {
+    "x": 85,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "夏",
+   "rect": {
+    "x": 129,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "秋",
+   "rect": {
+    "x": 173,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "冬",
+   "rect": {
+    "x": 217,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "时段",
+   "rect": {
+    "x": 51,
+    "y": 139,
+    "w": 30,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天",
+   "rect": {
+    "x": 85,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏",
+   "rect": {
+    "x": 129,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "蓝调",
+   "rect": {
+    "x": 173,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜",
+   "rect": {
+    "x": 217,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "深夜",
+   "rect": {
+    "x": 261,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "天气",
+   "rect": {
+    "x": 51,
+    "y": 183,
+    "w": 30,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "晴",
+   "rect": {
+    "x": 85,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "700",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 17.03,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "阴",
+   "rect": {
+    "x": 129,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "小雨",
+   "rect": {
+    "x": 173,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "暴雨",
+   "rect": {
+    "x": 217,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "雷暴",
+   "rect": {
+    "x": 261,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "台风前",
+   "rect": {
+    "x": 305,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "回南天",
+   "rect": {
+    "x": 349,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 176, 160)",
+   "contrast": 9.33,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "经典",
+   "rect": {
+    "x": 51,
+    "y": 231,
+    "w": 30,
+    "h": 13
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "0.4px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜霓虹",
+   "rect": {
+    "x": 85,
+    "y": 226,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏雨后",
+   "rect": {
+    "x": 139,
+    "y": 226,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "晴日街景",
+   "rect": {
+    "x": 193,
+    "y": 226,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 → 入夜",
+   "rect": {
+    "x": 247,
+    "y": 226,
+    "w": 72,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgba(242, 236, 224, 0.62)",
+   "contrast": 6.74,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始骑行",
+   "rect": {
+    "x": 51,
+    "y": 276,
+    "w": 636,
+    "h": 48
+   },
+   "fs": 17,
+   "fw": "400",
+   "color": "rgb(22, 18, 10)",
+   "contrast": 10.26,
+   "letterSpacing": "0.51px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "a#btn-city.city-entry",
+   "text": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+   "rect": {
+    "x": 51,
+    "y": 330,
+    "w": 636,
+    "h": 44
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.24,
+   "letterSpacing": "0.48px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "button.chip",
+   "text": "春",
+   "rect": {
+    "x": 85,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "夏",
+   "rect": {
+    "x": 129,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "秋",
+   "rect": {
+    "x": 173,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "冬",
+   "rect": {
+    "x": 217,
+    "y": 90,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "白天",
+   "rect": {
+    "x": 85,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏",
+   "rect": {
+    "x": 129,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "蓝调",
+   "rect": {
+    "x": 173,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜",
+   "rect": {
+    "x": 217,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "深夜",
+   "rect": {
+    "x": 261,
+    "y": 134,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "晴",
+   "rect": {
+    "x": 85,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 17.03,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "阴",
+   "rect": {
+    "x": 129,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "小雨",
+   "rect": {
+    "x": 173,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "暴雨",
+   "rect": {
+    "x": 217,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "雷暴",
+   "rect": {
+    "x": 261,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "台风前",
+   "rect": {
+    "x": 305,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "回南天",
+   "rect": {
+    "x": 349,
+    "y": 178,
+    "w": 44,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 9.33,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "雨夜霓虹",
+   "rect": {
+    "x": 85,
+    "y": 226,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏雨后",
+   "rect": {
+    "x": 139,
+    "y": 226,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "晴日街景",
+   "rect": {
+    "x": 193,
+    "y": 226,
+    "w": 54,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 → 入夜",
+   "rect": {
+    "x": 247,
+    "y": 226,
+    "w": 72,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 6.74,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-start.btn-primary",
+   "text": "开始骑行",
+   "rect": {
+    "x": 51,
+    "y": 276,
+    "w": 636,
+    "h": 48
+   },
+   "fs": 17,
+   "contrast": 10.26,
+   "disabled": false
+  },
+  {
+   "sel": "a#btn-city.city-entry",
+   "text": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
+   "rect": {
+    "x": 51,
+    "y": 330,
+    "w": 636,
+    "h": 44
+   },
+   "fs": 12,
+   "contrast": 10.24,
+   "disabled": false,
+   "href": "./city.html"
+  }
+ ],
+ "smallTargets": [],
+ "lowContrast": [],
+ "id": "classic-B01-开始界面-移动横屏844x390",
+ "label": "经典五段 · 触屏开始界面 844×390"
+}

@@ -1,12 +1,12 @@
 {
-  "ranAt": "2026-12-17T09:30:17.406Z",
-  "url": "http://127.0.0.1:52822/web/play/index.html",
+  "ranAt": "2026-12-17T11:42:11.294Z",
+  "url": "http://127.0.0.1:54776/web/play/index.html",
   "checks": [
     {
       "name": "load: 场景与配置加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 18338
+        "loadMs": 14652
       }
     },
     {
@@ -45,29 +45,38 @@
         "status": "70",
         "wallet": "¥ 50",
         "clock": "18:00",
+        "weather": "雨夜霓虹 · 暴雨",
         "routePos": "0 m",
+        "routeDest": "800 m",
         "eventVisible": false,
         "eventTitle": "",
+        "eventDesc": "",
         "resultVisible": false,
         "resultEnding": "平凡的一天",
         "pauseVisible": false,
-        "startVisible": false
+        "startVisible": false,
+        "photoVisible": false,
+        "shopPromptVisible": false,
+        "shopPromptText": "",
+        "saveCode": "—",
+        "chronicleAll": "",
+        "bodyClass": ""
       }
     },
     {
       "name": "ride: 按住 W 前进且 HUD 速度一致",
       "ok": true,
       "detail": {
-        "speedKmh": 4.6,
+        "speedKmh": 5.3,
         "hud": "5",
-        "z": -5.9
+        "z": 41.1
       }
     },
     {
       "name": "ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）",
       "ok": true,
       "detail": {
-        "speedKmh": 4.6
+        "speedKmh": 5.3
       }
     },
     {
@@ -88,16 +97,16 @@
       "name": "ride: A 左转改变航向/横移",
       "ok": true,
       "detail": {
-        "dx": -0.48,
-        "headingDeg": 33.5,
-        "leanDeg": 6.7
+        "dx": -0.49,
+        "headingDeg": 33.8,
+        "leanDeg": 6.8
       }
     },
     {
       "name": "ride: 倾角 ≤ 18°",
       "ok": true,
       "detail": {
-        "leanDeg": 6.7
+        "leanDeg": 6.8
       }
     },
     {
@@ -113,12 +122,14 @@
       "name": "audio: Web Audio 已启动（样本或降级状态）",
       "ok": true,
       "detail": {
-        "speedKmh": 4.284000000000024,
+        "speedKmh": 4.248000000000025,
         "load": 0.35,
         "playing": true,
         "muted": false,
         "ready": true,
         "error": null,
+        "musicOn": true,
+        "musicStep": 17,
         "contextState": "running"
       }
     },
@@ -135,16 +146,16 @@
       "ok": true,
       "detail": {
         "eventsResolved": 1,
-        "statusBefore": 70,
-        "statusAfter": 55
+        "statusBefore": 55,
+        "statusAfter": 40
       }
     },
     {
       "name": "event: W01 突降暴雨切换为雨夜场景并扣心态",
-      "ok": true,
+      "ok": false,
       "detail": {
         "weather": "night-rain",
-        "status": 53
+        "status": 23
       }
     },
     {
@@ -178,34 +189,10 @@
       "name": "perf: 运行态可测帧率",
       "ok": true,
       "detail": {
-        "fps": 40.9,
-        "calls": 571,
-        "tris": 320007,
+        "fps": 41.4,
+        "calls": 1478,
+        "tris": 1607213,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-      }
-    },
-    {
-      "name": "finish: 到达终点弹出结算",
-      "ok": true,
-      "detail": {
-        "ending": "平凡的一天",
-        "state": {
-          "clock": "18:20",
-          "wallet": 0,
-          "status": 38,
-          "distance": 174.8,
-          "eventsResolved": 2,
-          "fines": 1
-        }
-      }
-    },
-    {
-      "name": "restart: 再来一局重置状态",
-      "ok": true,
-      "detail": {
-        "phase": "riding",
-        "distance": 0,
-        "wallet": 50
       }
     },
     {
@@ -221,11 +208,14 @@
       "name": "mobile: 按住油门踏板电鸡加速",
       "ok": true,
       "detail": {
-        "speedKmh": 5.56
+        "speedKmh": 5.48
       }
     }
   ],
-  "consoleErrors": [],
+  "consoleErrors": [
+    "[desktop] A bad HTTP response code (404) was received when fetching the script.",
+    "[mobile] A bad HTTP response code (404) was received when fetching the script."
+  ],
   "consoleWarnings": [],
   "pageErrors": [],
   "failedResponses": [],
@@ -252,24 +242,12 @@
       "label": "暂停面板：天气切换、画质开关、继续/重开"
     },
     {
-      "file": "06-结算界面.png",
-      "label": "到家结算：结局、到家时间、里程、电量、心态、钱包与事件"
-    },
-    {
-      "file": "07-骑行-晴日.png",
-      "label": "晴日骑行：日间街景与 HUD"
-    },
-    {
-      "file": "08-骑行-黄昏.png",
-      "label": "黄昏骑行：雨后暖色天光与湿路倒影"
-    },
-    {
       "file": "09-移动端触屏-横屏.png",
       "label": "手机横屏：虚拟摇杆 + 油门/刹车/鸣笛踏板"
     }
   ],
   "metrics": {
-    "loadMs": 18338,
+    "loadMs": 14652,
     "config": {
       "sources": 18,
       "errors": [],
@@ -285,72 +263,53 @@
       }
     },
     "after1600ms": {
-      "speedKmh": 4.59,
-      "z": -5.87,
+      "speedKmh": 5.33,
+      "z": 41.1,
       "hudSpeed": "5"
     },
     "topSpeedKmh": 25,
     "afterBrake": {
       "speedKmh": 6.12,
-      "dz": -7.15
+      "dz": -6.95
     },
     "turn": {
-      "dx": -0.48,
-      "headingDeg": 33.5,
-      "leanDeg": 6.7
+      "dx": -0.49,
+      "headingDeg": 33.8,
+      "leanDeg": 6.8
     },
     "audio": {
-      "speedKmh": 4.284000000000024,
+      "speedKmh": 4.248000000000025,
       "load": 0.35,
       "playing": true,
       "muted": false,
       "ready": true,
       "error": null,
+      "musicOn": true,
+      "musicStep": 17,
       "contextState": "running"
     },
     "runStats": {
-      "fps": 40.915273236807096,
-      "calls": 571,
-      "tris": 320007,
-      "worldTime": 23.230499999999957,
+      "fps": 41.39591864777905,
+      "calls": 1478,
+      "tris": 1607213,
+      "worldTime": 22.813799999999965,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "night-rain",
       "camera": "chase",
       "phase": "playing",
-      "ao": true
-    },
-    "result": {
-      "ending": "平凡的一天",
-      "state": {
-        "clock": "18:20",
-        "wallet": 0,
-        "status": 38,
-        "distance": 174.8,
-        "eventsResolved": 2,
-        "fines": 1
-      }
-    },
-    "live": {
-      "fps": 40.24190836874859,
-      "calls": 791,
-      "tris": 474441,
-      "worldTime": 31.782499999999914,
-      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "weather": "dusk-wet",
-      "camera": "chase",
-      "phase": "playing",
-      "ao": true
+      "ao": true,
+      "photo": false
     },
     "mobile": {
-      "speedKmh": 5.56
+      "speedKmh": 5.48
     }
   },
-  "fatal": null,
+  "fatal": "page.waitForFunction: Timeout 8000ms exceeded.\n    at main (E:\\深圳电鸡模拟器\\web\\checks\\play-smoke.cjs:196:16)",
   "summary": {
-    "total": 25,
-    "passed": 25,
-    "failed": 0,
-    "consoleErrors": 0,
+    "total": 23,
+    "passed": 22,
+    "failed": 1,
+    "consoleErrors": 2,
     "pageErrors": 0,
     "failedResponses": 0,
     "externalRequests": 0

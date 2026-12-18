@@ -104,3 +104,12 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - **回归**：`node web/checks/city-smoke.cjs`（GPU 默认 Edge；`SZDQ_SMOKE_LITE=1` + `SZDQ_BROWSER_ARGS=--use-angle=swiftshader,--enable-unsafe-swiftshader` 为 CI 软件渲染通道，输出 `result-lite.json` 与 `-lite` 截图）。GPU **30/30**：63.1 FPS（AMD 核显 1440×810，535 calls、973,598 tris，电影画质 SSR+GTAO+Bloom）；lite **27/27**（97 calls、169,768 tris）；0 控制台错误/0 失败请求。证据 `验收/M0/Web真实地图-角色GI-20261218/`（6 张 GPU 截图 + 6 张 lite 截图 + `result.json`/`result-lite.json`/`验收报告.md`）。CI 已加入 city 步骤并实跑通过：run `50121730176`（`4a546db`，job 4 分 13 秒，city 步骤 16 s success）。
 - **边界**：行人只用 walk 步态（Idle 权重混合未做），建筑贴路路段可能折返；车流骑手是实例化剪影；起终点门架公示牌偏大；未验证触屏实拍、低端真机帧率与长时间自动骑行。调研与选型依据见 `调研/Web开放世界-真实地图-角色与GI方案-20261218.md`。
 - 许可：Three.js r160（MIT）、Poly Haven 贴图（CC0）、SF3D 电鸡/外卖箱（Stability AI Community License，**Powered by Stability AI**）、Google Draco 解码器（Apache 2.0），见 `THIRD_PARTY_NOTICES.md` 与 `web/showcase/CREDITS.md`；配乐与音效为程序化/项目内样本。
+
+## 2026-12-18 专家团迭代 1：快修 A / 补齐 B / 打磨 C
+
+- **城市玩法定位**：开始界面「玩法」两档 `#cli-mode` —— 自由兜风（不限时、可离路线、到白石洲 B口完成）/ 路线挑战 · 计时（按有效用时评 S ≤16:00、A ≤20:00、B ≤26:00、C；localStorage `szdq_city_best_v1` 记最佳与完成次数，结算显示 PB）。HUD 路线牌 kicker / 「目标」、速度簇「用时 mm:ss + 目标」、结算第四格评级与最佳行都随玩法变化。
+- **城市暂停与退出**：`Esc / P / #btn-pause` → `#pause-screen`（暂停时切时段 / 继续骑行 / 重新开始 / 结束并退出），暂停期间物理、车流、行人、雨线、计时全部冻结（`worldFrozen()`）；`#btn-exit` 与「结束并退出」→ `#confirm-screen` 二次确认；隐藏界面后右上 `#btn-restore-hud`（H）可恢复；`backToStart` 重置 elapsed。
+- **城市结算均速口径**：实际里程 ÷ 有效骑行时长（不含暂停），物理上限 33.1 km/h；有效时长 < 30 s 显示「—」且不计评级。例：20:00 → 23.3 km/h；18:20 挑战 → 25.4 km/h、评级 A。
+- **经典无障碍与触控**：Tab 在菜单走原生焦点（`hud.showStart()` 聚焦 `#btn-start`，按钮上 Space/Enter 原生激活），游玩中 Tab 仍进拍照；coarse 热区：主控 ≥56 px（摇杆/踏板/鸣笛）、行内文字 chips 与菜单按钮 ≥44×44（`.chip` min-width/min-height 44 + inline-flex 居中，`.btn-primary` ≥48）；`:focus-visible`、`prefers-reduced-motion`、aria/role/aria-live、允许缩放；`--faint` 提到 .62（对比度 6.72）；844×390 经典结算压缩到一屏；触屏事件卡居中不再压摇杆/踏板（`left:50%; width:min(432px,51vw)`）。
+- **规则预警与新手引导**：`#rule-warn` 实时提示「超速 · Sx 限速 N（当前 M）/ 逆行 · 请立即掉头 / 驶入机动车道 · 靠右回到非机动车道」（toast 同 key 5s 冷却）；首次游玩 3 条轻量提示；开始界面 `.rules-tip` 规则摘要。
+- **自检 / 复玩入口**：`node web/checks/iteration-review.cjs`（25 项，写 `验收/M0/迭代闭环/review-latest.json` + `iterations.jsonl` + `shots/`）；`node web/checks/expert-playtest-capture.cjs` 重采 32 张；`node web/checks/build-precache.cjs` 重分割预缓存；回归 `play-smoke.cjs`（GPU/lite 各 67）、`city-smoke.cjs`（GPU 45 / lite 42）。

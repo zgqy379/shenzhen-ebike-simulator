@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0908">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>深圳电鸡模拟器 · Web 成品线</title>
+<title>深圳电鸡模拟器 · 下班回家 800 m</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
@@ -19,7 +19,7 @@
     --ink-2: #15130f;
     --paper: #f2ece0;
     --dim: #b9b0a0;
-    --faint: rgba(242, 236, 224, .45);
+    --faint: rgba(242, 236, 224, .62);
     --line: rgba(242, 236, 224, .16);
     --line-2: rgba(242, 236, 224, .32);
     --amber: #f6b51d;
@@ -39,6 +39,10 @@
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #080807; color: var(--paper);
     font-family: var(--body); user-select: none; }
   button { font-family: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  }
   #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
 
   /* ---------- loader ---------- */
@@ -128,7 +132,8 @@
   #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; transition: opacity .25s; }
   #hud::before { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(6, 6, 5, .42) 0%, rgba(6, 6, 5, 0) 19%, rgba(6, 6, 5, 0) 72%, rgba(6, 6, 5, .52) 100%); }
-  #hud.hidden { opacity: 0; }
+  #hud.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  #hud.hidden button { pointer-events: none; }
   #hud button { pointer-events: auto; }
   .hud-top { position: absolute; top: calc(14px + var(--safe-t)); left: calc(14px + var(--safe-l)); right: calc(16px + var(--safe-r)); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 
@@ -149,7 +154,7 @@
   .clock-card { padding: 0 10px 0 4px; text-align: right; text-shadow: 0 1px 10px rgba(0, 0, 0, .75); }
   .clock-card .time { font-family: var(--digit); font-size: 26px; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 1; color: var(--paper); }
   .clock-card .day { font-size: 11px; color: var(--dim); letter-spacing: .04em; margin-top: 3px; }
-  .icon-btn { min-width: 46px; height: 38px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--line); background: rgba(8, 8, 7, .58); color: var(--paper); font-size: 12px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+  .icon-btn { min-width: 46px; height: 44px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--line); background: rgba(8, 8, 7, .58); color: var(--paper); font-size: 12px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
   .icon-btn:hover { border-color: var(--paper); background: rgba(20, 19, 15, .8); }
 
   .telemetry { position: absolute; left: calc(14px + var(--safe-l)); bottom: calc(16px + var(--safe-b)); width: 236px; padding: 10px 22px 12px 15px;
@@ -169,6 +174,14 @@
   .stat-row .val { width: 42px; text-align: right; font-family: var(--digit); font-weight: 400; color: var(--paper); font-size: 12px; }
   .wallet-row { display: flex; align-items: center; justify-content: space-between; padding-top: 7px; border-top: 1px solid var(--line); font-size: 11px; color: var(--dim); }
   .wallet-row b { font-family: var(--digit); font-weight: 400; color: var(--amber); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .rule-warn { margin-top: 7px; padding: 3px 8px; border-radius: 2px; background: rgba(246, 181, 29, .16); border: 1px solid rgba(246, 181, 29, .55); color: var(--amber); font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1.4; max-width: 100%; }
+  .rule-warn[data-kind="bad"] { background: rgba(255, 90, 72, .2); border-color: rgba(255, 90, 72, .75); color: #ffd2c9; }
+  .rule-warn.hidden { display: none; }
+  .rules-tip { margin-top: 6px; font-size: 11.5px; color: var(--dim); letter-spacing: .02em; }
+  /* 竖屏提示（EXP-16）：仅开始界面给一行建议，不拦截、不弹窗 */
+  @media (orientation: portrait) and (pointer: coarse) {
+    body.touch #start-screen .panel::after { content: "提示：横屏游玩视野更宽、触控更顺手"; display: block; margin-top: 8px; font-size: 12px; color: var(--amber); text-align: center; }
+  }
 
   /* event banner */
   #event-layer { position: absolute; left: 50%; bottom: calc(104px + var(--safe-b)); transform: translateX(-50%); width: min(600px, calc(100vw - 32px)); pointer-events: none; }
@@ -233,7 +246,7 @@
   #touch-ui { position: absolute; inset: 0; pointer-events: none; display: none; }
   body.touch #touch-ui { display: block; }
   .joy-zone { position: absolute; left: calc(20px + var(--safe-l)); bottom: calc(24px + var(--safe-b)); width: 132px; height: 132px; border-radius: 50%; border: 1px solid rgba(242, 236, 224, .24); background: rgba(8, 8, 7, .32); pointer-events: auto; touch-action: none; }
-  .joy-zone::before { content: "转向"; position: absolute; inset: auto 0 9px; text-align: center; font-size: 10px; letter-spacing: .12em; color: rgba(242, 236, 224, .45); }
+  .joy-zone::before { content: "转向"; position: absolute; inset: auto 0 9px; text-align: center; font-size: 10px; letter-spacing: .12em; color: rgba(242, 236, 224, .72); }
   .joy-knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(242, 236, 224, .2); border: 1px solid rgba(242, 236, 224, .55); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); transition: transform .05s linear; }
   .pedal { position: absolute; width: 80px; height: 80px; border-radius: 50%; pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; border: 1px solid rgba(242, 236, 224, .34); background: rgba(12, 11, 10, .58); color: var(--paper); }
   .pedal:active, .pedal.down { background: rgba(242, 236, 224, .22); border-color: var(--paper); }
@@ -241,11 +254,11 @@
   #btn-brake { right: calc(120px + var(--safe-r)); bottom: calc(26px + var(--safe-b)); background: rgba(255, 90, 72, .18); border-color: rgba(255, 90, 72, .66); }
   #btn-horn { right: calc(22px + var(--safe-r)); bottom: calc(178px + var(--safe-b)); width: 56px; height: 56px; font-size: 11px; }
   body.touch .telemetry { top: calc(104px + var(--safe-t)); bottom: auto; left: calc(12px + var(--safe-l)); transform: scale(.74); transform-origin: top left; }
-  body.touch #event-layer { bottom: calc(24px + var(--safe-b)); width: min(520px, 62vw); left: 42%; }
-  body.touch .shop-prompt { bottom: calc(120px + var(--safe-b)); left: 38%; }
+  body.touch #event-layer { bottom: calc(16px + var(--safe-b)); width: min(432px, 51vw); left: 50%; }
+  body.touch .shop-prompt { bottom: calc(120px + var(--safe-b)); left: 50%; }
   body.touch .hint-bar { display: none; }
 
-  .hint-bar { position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(16px + var(--safe-b)); font-size: 10.5px; color: rgba(242, 236, 224, .55); letter-spacing: .02em; text-align: right; line-height: 1.8; text-shadow: 0 1px 6px rgba(0, 0, 0, .85); }
+  .hint-bar { position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(16px + var(--safe-b)); font-size: 10.5px; color: rgba(242, 236, 224, .72); letter-spacing: .02em; text-align: right; line-height: 1.8; text-shadow: 0 1px 6px rgba(0, 0, 0, .85); }
 
   /* result */
   .result-title { font-family: var(--display); font-size: clamp(42px, 5.4vw, 68px); font-weight: 400; line-height: 1.05; margin: 12px 0 8px; color: var(--paper); letter-spacing: .01em; }
@@ -259,7 +272,11 @@
   .result-actions .btn-ghost { flex: 0 0 auto; }
 
   body:has(#pause-screen:not(.hidden)) #hud,
-  body:has(#result-screen:not(.hidden)) #hud { opacity: 0; }
+  body:has(#result-screen:not(.hidden)) #hud,
+  body:has(#start-screen:not(.hidden)) #hud { opacity: 0; visibility: hidden; pointer-events: none; }
+  body:has(#pause-screen:not(.hidden)) #hud button,
+  body:has(#result-screen:not(.hidden)) #hud button,
+  body:has(#start-screen:not(.hidden)) #hud button { pointer-events: none; }
   body.touch .keys,
   body.touch .import-row { display: none; }
   body.touch .panel { max-height: calc(100vh - 40px); }
@@ -274,6 +291,21 @@
   body.touch .choice-row .chip { padding: 6px 22px 6px 0; }
   body.touch .btn-primary { margin-top: 10px; padding: 10px 16px; font-size: 19px; }
 
+  /* 触控热区（2026-12-18 决策）：主控 ≥56px（需求 56 dp），文字 chips / 菜单按钮 ≥44px（WCAG 2.5.5 / Apple HIG 44pt） */
+  @media (pointer: coarse) {
+    .chip, .choice-row .chip, .climate-row .choice-row .chip { min-height: 44px; min-width: 44px; justify-content: center; }
+    .icon-btn { min-width: 44px; height: 44px; }
+    .ev-choice { min-height: 44px; }
+    .btn-ghost, .shop-prompt, .import-row .chip, #start-screen .city-entry, .btn-primary { min-height: 48px; }
+    .pedal { min-width: 56px; min-height: 56px; }
+  }
+  body.touch .chip, body.touch .choice-row .chip, body.touch .climate-row .choice-row .chip { min-height: 44px; min-width: 44px; }
+  body.touch #start-screen .climate-row .choice-row .chip, body.touch #pause-screen .climate-row .choice-row .chip { text-align: center; padding-left: 4px; padding-right: 4px; }
+  body.touch .icon-btn { min-width: 44px; height: 44px; }
+  body.touch .ev-choice { min-height: 44px; }
+  body.touch .btn-ghost, body.touch .import-row .chip, body.touch #start-screen .city-entry { min-height: 44px; }
+  body.touch .btn-primary { min-height: 48px; }
+  .chip { display: inline-flex; align-items: center; }
   @media (max-width: 760px) {
     .overlay { align-items: flex-start; padding-top: calc(28px + var(--safe-t)); }
     .panel { max-height: calc(100vh - 56px); }
@@ -301,6 +333,24 @@
     body.touch .telemetry { top: calc(96px + var(--safe-t)); transform: scale(.68); }
     body.touch #toast { top: calc(60px + var(--safe-t)); left: 46%; }
     .hint-bar { display: none; }
+    /* 结算界面 844×390 等矮屏：压缩到一屏内可读可点，不把操作按钮挤到折叠线以下 */
+    #pause-screen .panel, #result-screen .panel { max-height: calc(100vh - 8px); padding-top: 6px; padding-bottom: 6px; }
+    .result-title { font-size: 30px; margin: 4px 0 2px; }
+    #result-kicker, .result-kicker { font-size: 10px; }
+    #result-screen .sub { font-size: 11.5px; line-height: 1.45; }
+    .result-grid { margin-top: 8px; }
+    .result-stat { padding: 6px 8px 7px 0; }
+    .result-stat .k { font-size: 9.5px; }
+    .result-stat .v { font-size: 16px; margin-top: 2px; }
+    .chronicle { margin-top: 6px; font-size: 11px; line-height: 1.5; }
+    .chronicle-all { margin-top: 4px; font-size: 10px; line-height: 1.45; }
+    .save-code-row { margin-top: 6px; padding: 5px 8px; }
+    .result-actions { margin-top: 8px; gap: 8px; }
+    .result-actions .btn-primary, .result-actions .btn-ghost { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+    .result-actions .btn-ghost { min-height: 44px; }
+    /* 触屏横屏：开始界面给 44px 热区腾出高度：隐藏路线预览与规则提示，四行气候 chips 仍与主按钮同屏 */
+    body.touch #start-screen .start-route, body.touch #start-screen .rules-tip { display: none; }
+    body.touch .climate-row .choice-row .chip { padding-top: 0; padding-bottom: 0; }
     /* 触屏横屏（如 844×390）：开始界面隐去导语与英文副标，四行气候 chips 压缩到一屏，主按钮不被挤出视口 */
     body.touch #start-screen .panel { max-height: calc(100vh - 16px); padding-top: 0; padding-bottom: 0; }
     body.touch #start-screen .lead, body.touch #start-screen .brand-en { display: none; }
@@ -313,11 +363,22 @@
     body.touch #start-screen .climate-row .choice-row .chip { padding: 4px 8px 4px 0; font-size: 11.5px; }
     body.touch #start-screen .climate-row.legacy { margin-top: 2px; padding-top: 1px; }
     body.touch #start-screen .btn-primary { margin-top: 6px; padding: 7px 12px; font-size: 17px; }
+    /* 暂停面板 844×390 矮屏：去掉导语/键位表，压缩间距，确保「继续骑行 / 重新开始」在首屏内且等高 */
+    #pause-screen .panel { padding-top: 4px; padding-bottom: 4px; }
+    #pause-screen .kicker, #pause-screen .sub, #pause-screen .keys { display: none; }
+    #pause-screen h2 { font-size: 22px; margin: 0 0 2px; line-height: 1.2; }
+    #pause-screen .divider { margin: 4px 0; }
+    #pause-screen .climate-row { margin-top: 0; }
+    #pause-screen .climate-row > .label { flex-basis: 32px; font-size: 10px; margin-top: 0; }
+    #pause-screen .choice-row { gap: 4px; }
+    #pause-screen .settings-row { margin-top: 5px; gap: 4px; }
+    #pause-screen .result-actions { margin-top: 6px; gap: 8px; }
+    #pause-screen .result-actions .btn-primary, #pause-screen .result-actions .btn-ghost { min-height: 44px; height: 44px; padding: 6px 14px; font-size: 16px; }
   }
 </style>
 </head>
 <body>
-<canvas id="scene"></canvas>
+<canvas id="scene" aria-label="深圳电鸡模拟器骑行场景"></canvas>
 
 <div id="hud" class="hidden">
   <div class="hud-top">
@@ -334,9 +395,9 @@
         <div class="time" id="clock">18:00</div>
         <div class="day" id="clock-day">夏 · 白天 · 下班</div>
       </div>
-      <button class="icon-btn" id="btn-cam" title="切换视角 (V)">视角</button>
-      <button class="icon-btn" id="btn-mute" title="静音 (M)">声音</button>
-      <button class="icon-btn" id="btn-pause" title="暂停 (Esc)">暂停</button>
+      <button class="icon-btn" id="btn-cam" title="切换视角 (V)" aria-label="切换视角 (V)">视角</button>
+      <button class="icon-btn" id="btn-mute" title="静音 (M)" aria-label="静音 (M)">声音</button>
+      <button class="icon-btn" id="btn-pause" title="暂停 (Esc)" aria-label="暂停 (Esc)">暂停</button>
     </div>
   </div>
 
@@ -350,6 +411,7 @@
       <div class="stat-row"><span class="name">心态</span><span class="track"><i id="status-bar" style="width:70%"></i></span><span class="val" id="status-val">70</span></div>
       <div class="wallet-row"><span>钱包</span><b id="wallet">¥ 50</b></div>
     </div>
+    <div id="rule-warn" class="rule-warn hidden" role="status" aria-live="polite"></div>
   </div>
 
   <div id="event-layer">
@@ -361,7 +423,7 @@
     </div>
   </div>
 
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
   <button id="shop-prompt" class="shop-prompt hidden"></button>
   <div class="hint-bar">W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · Tab 拍照 · M 静音 · Esc 暂停</div>
 
@@ -382,10 +444,10 @@
 </div>
 
 <!-- 开始界面 -->
-<div id="start-screen" class="overlay hidden">
+<div id="start-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">
   <div class="panel">
     <div class="kicker" id="start-kicker">深圳 · 夏 · 白天 · 下班路</div>
-    <h1 class="brand">深圳电鸡模拟器</h1>
+    <h1 class="brand" id="start-title">深圳电鸡模拟器</h1>
     <div class="brand-en">SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M</div>
     <p class="lead" id="start-lead">下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。<br>不赶时间，就慢慢骑。</p>
     <div class="start-route">
@@ -395,7 +457,8 @@
       <div class="stop"><b>S4</b>步行街 · 推车</div>
       <div class="stop"><b>S5</b>白石洲深巷</div>
     </div>
-    <div class="start-meta">800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气</div>
+    <div class="start-meta">800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车</div>
+    <div class="rules-tip">规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行</div>
     <div class="divider"></div>
     <div class="climate-row"><span class="label">季节</span>
       <div class="choice-row" id="season-choice">
@@ -438,7 +501,7 @@
       <div><b>A D / ← →</b> 转向</div><div><b>F</b> 鸣笛</div>
       <div><b>Q</b> 回头看</div><div><b>V</b> 切换视角</div>
       <div><b>C</b> 电影镜头</div><div><b>E</b> 店铺互动</div>
-      <div><b>Tab</b> 拍照模式</div><div><b>1 2 3</b> 事件选择</div>
+      <div><b>Tab</b> 拍照模式（游玩中）</div><div><b>1 2 3</b> 事件选择</div>
       <div><b>Esc</b> 暂停</div><div><b>M</b> 静音</div>
     </div>
     <div class="keys" style="margin-top:6px;grid-template-columns:1fr">
@@ -446,19 +509,19 @@
       <div><b>手柄</b> 左摇杆转向 · RT 油门 · LT 刹车</div>
     </div>
     <div class="import-row">
-      <input id="save-code-input" placeholder="粘贴存档码，恢复见闻录与最佳记录" autocomplete="off" spellcheck="false">
+      <input id="save-code-input" placeholder="粘贴存档码，恢复见闻录与最佳记录" autocomplete="off" spellcheck="false" aria-label="粘贴存档码">
       <button class="chip" id="btn-import-code">导入</button>
     </div>
     <button class="btn-primary" id="btn-start">开始骑行</button>
-    <a class="city-entry" id="btn-city" href="./city.html">真实地图模式 · 车公庙 → 白石洲 · 7.8 km →</a>
+    <a class="city-entry" id="btn-city" href="./city.html">真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →</a>
   </div>
 </div>
 
 <!-- 暂停界面 -->
-<div id="pause-screen" class="overlay hidden">
+<div id="pause-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
   <div class="panel">
     <div class="kicker">暂停</div>
-    <h2>已暂停</h2>
+    <h2 id="pause-title">已暂停</h2>
     <div class="sub">下班路，不赶时间。可随时切换季节、时段与天气。</div>
     <div class="divider"></div>
     <div class="climate-row"><span class="label">季节</span>
@@ -515,10 +578,10 @@
 </div>
 
 <!-- 结算界面 -->
-<div id="result-screen" class="overlay hidden">
+<div id="result-screen" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-ending">
   <div class="panel">
     <div class="kicker" id="result-kicker">到家了</div>
-    <div class="result-title" id="result-ending">平凡的一天</div>
+    <div class="result-title" id="result-ending" role="heading" aria-level="2">平凡的一天</div>
     <div class="sub" id="result-sub">18:32 到家。把车停进楼下，充电器插上。</div>
     <div class="result-grid" id="result-stats"></div>
     <div class="chronicle" id="result-chronicle"></div>

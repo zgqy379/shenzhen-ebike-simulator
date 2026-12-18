@@ -1,0 +1,762 @@
+{
+  "ranAt": "2026-12-18T04:27:22.882Z",
+  "city": {
+    "startHud": {
+      "hud": {
+        "opacity": "0",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 1440,
+          "h": 810
+        },
+        "text": "自由兜风 · 车公庙 → 白石洲\n    无名支路\n    下一段 泰然五路剩余 7.7 km目标 "
+      },
+      "route-card": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 253.8,
+          "h": 118.5
+        },
+        "text": "自由兜风 · 车公庙 → 白石洲\n    无名支路\n    下一段 泰然五路剩余 7.7 km目标 "
+      },
+      "mini-card": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 188,
+          "h": 209
+        },
+        "text": "N\n    OSM 实景走廊7.7 km"
+      },
+      "speed-cluster": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 188,
+          "h": 116.8
+        },
+        "text": "0km/h\n    \n    白天 · 晴 · 15:30 · 流畅画质\n    用时 00:00自"
+      },
+      "top-actions": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "flex",
+        "rect": {
+          "w": 274.5,
+          "h": 36
+        },
+        "text": "画质：流畅\n    暂停\n    隐藏界面 H\n    退出"
+      },
+      "hint-bar": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 363.8,
+          "h": 30
+        },
+        "text": "W/S 油门刹车 · A/D 转向 · R 回到路线 · Esc 暂停 · H 隐藏界面"
+      },
+      "start-screen": {
+        "opacity": "0.998301",
+        "visibility": "visible",
+        "display": "flex",
+        "rect": {
+          "w": 1440,
+          "h": 810
+        },
+        "text": "真实地图模式 · 自由兜风 / 路线挑战\n    车公庙→ 白石洲\n    下班不走五段样板街，走那"
+      }
+    },
+    "startHudApi": {
+      "speed": "0",
+      "road": "无名支路",
+      "left": "7.7 km",
+      "progress": "1%",
+      "pct": "1%",
+      "quality": "流畅画质",
+      "kicker": "自由兜风 · 车公庙 → 白石洲",
+      "timer": "用时 00:00",
+      "rating": "",
+      "avg": "",
+      "dist": "",
+      "rtime": "",
+      "best": "",
+      "mode": "free",
+      "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+      "startBtn": "开始兜风 · 7.8 km",
+      "modeChip": "白天 · 晴",
+      "resultVisible": false,
+      "startVisible": true,
+      "pauseVisible": false,
+      "confirmVisible": false,
+      "hudHidden": true,
+      "restoreVisible": false
+    },
+    "pauseFreeze": {
+      "before": {
+        "trafficS": [
+          86.575,
+          3.492,
+          141.167
+        ],
+        "rain": [
+          -13.993,
+          21.125,
+          19.75
+        ],
+        "pedsX": [
+          3090.249,
+          3070.279
+        ],
+        "elapsed": 0.43
+      },
+      "after": {
+        "trafficS": [
+          86.575,
+          3.492,
+          141.167
+        ],
+        "rain": [
+          -13.993,
+          21.125,
+          19.75
+        ],
+        "pedsX": [
+          3090.249,
+          3070.279
+        ],
+        "elapsed": 0.43
+      },
+      "traffic": {
+        "maxDelta": 0,
+        "meanDelta": 0
+      },
+      "peds": {
+        "maxDelta": 0,
+        "meanDelta": 0
+      },
+      "rain": {
+        "maxDelta": 0,
+        "meanDelta": 0
+      },
+      "elapsed": {
+        "before": 0.43,
+        "after": 0.43
+      },
+      "paused": true
+    },
+    "exitConfirm": {
+      "confirmVisible": true,
+      "sub": "才骑了 40 m（全程 7.8 km），现在退出不保存本局记录。",
+      "state": {
+        "phase": "playing",
+        "time": "day",
+        "quality": "fast",
+        "paused": false,
+        "confirmOpen": true,
+        "mode": "free",
+        "elapsed": 0.55,
+        "speedKmh": 0,
+        "s": 40.00000000000016,
+        "total": 7773.7,
+        "lateral": 6.9,
+        "offRoute": false,
+        "road": "无名支路",
+        "x": 3062.2,
+        "z": 276.1,
+        "heading": 1.777,
+        "offRouteLimit": 168
+      }
+    },
+    "exitCancel": {
+      "confirmVisible": false,
+      "paused": false
+    },
+    "exitAfter": {
+      "phase": "ready",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "confirmOpen": false,
+      "mode": "free",
+      "elapsed": 0,
+      "speedKmh": 0,
+      "s": 40.00000000000016,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "无名支路",
+      "x": 3062.2,
+      "z": 276.1,
+      "heading": 1.777,
+      "offRouteLimit": 168
+    },
+    "cases": [
+      {
+        "label": "challenge-1100s-A",
+        "texts": {
+          "dist": "7.8 km",
+          "time": "18:20",
+          "avg": "25.4",
+          "rating": "A",
+          "label": "挑战评级",
+          "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳"
+        },
+        "result": {
+          "mode": "challenge",
+          "km": 7.7737,
+          "elapsed": 1100,
+          "avg": 25.4,
+          "rating": "A",
+          "timed": true,
+          "best": {
+            "freeRuns": 0,
+            "challengeRuns": 1,
+            "bestSec": 1100,
+            "bestRating": "A"
+          }
+        },
+        "best": {
+          "freeRuns": 0,
+          "challengeRuns": 1,
+          "bestSec": 1100,
+          "bestRating": "A"
+        }
+      },
+      {
+        "label": "challenge-900s-S-PB",
+        "texts": {
+          "dist": "7.8 km",
+          "time": "15:00",
+          "avg": "31.1",
+          "rating": "S",
+          "label": "挑战评级",
+          "best": "路线挑战最佳：15:00 · 评级 S · 已挑战 2 次 · 本局刷新最佳"
+        },
+        "result": {
+          "mode": "challenge",
+          "km": 7.7737,
+          "elapsed": 900,
+          "avg": 31.1,
+          "rating": "S",
+          "timed": true,
+          "best": {
+            "freeRuns": 0,
+            "challengeRuns": 2,
+            "bestSec": 900,
+            "bestRating": "S"
+          }
+        },
+        "best": {
+          "freeRuns": 0,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        }
+      },
+      {
+        "label": "free-1200s",
+        "texts": {
+          "dist": "7.8 km",
+          "time": "20:00",
+          "avg": "23.3",
+          "rating": "—",
+          "label": "评级（仅挑战）",
+          "best": "自由兜风完成 1 次 · 路线挑战最佳 15:00（S）"
+        },
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 1200,
+          "avg": 23.3,
+          "rating": "—",
+          "timed": true,
+          "best": {
+            "freeRuns": 1,
+            "challengeRuns": 2,
+            "bestSec": 900,
+            "bestRating": "S"
+          }
+        },
+        "best": {
+          "freeRuns": 1,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        }
+      },
+      {
+        "label": "free-60s-clamp",
+        "texts": {
+          "dist": "7.8 km",
+          "time": "1:00",
+          "avg": "33.1",
+          "rating": "—",
+          "label": "评级（仅挑战）",
+          "best": "自由兜风完成 2 次 · 路线挑战最佳 15:00（S）"
+        },
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 60,
+          "avg": 33.1,
+          "rating": "—",
+          "timed": true,
+          "best": {
+            "freeRuns": 2,
+            "challengeRuns": 2,
+            "bestSec": 900,
+            "bestRating": "S"
+          }
+        },
+        "best": {
+          "freeRuns": 2,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        }
+      },
+      {
+        "label": "free-10s-tooShort",
+        "texts": {
+          "dist": "7.8 km",
+          "time": "0:10",
+          "avg": "—",
+          "rating": "—",
+          "label": "评级（仅挑战）",
+          "best": "自由兜风完成 3 次 · 路线挑战最佳 15:00（S）"
+        },
+        "result": {
+          "mode": "free",
+          "km": 7.7737,
+          "elapsed": 10,
+          "avg": null,
+          "rating": "—",
+          "timed": false,
+          "best": {
+            "freeRuns": 3,
+            "challengeRuns": 2,
+            "bestSec": 900,
+            "bestRating": "S"
+          }
+        },
+        "best": {
+          "freeRuns": 3,
+          "challengeRuns": 2,
+          "bestSec": 900,
+          "bestRating": "S"
+        }
+      }
+    ],
+    "resultHud": {
+      "hud": {
+        "opacity": "0.0204785",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 1440,
+          "h": 810
+        },
+        "text": "自由兜风 · 已完成\n    无名支路\n    下一段 白石洲 B口剩余 0.0 km目标 回白石洲"
+      },
+      "route-card": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 265.4,
+          "h": 118.5
+        },
+        "text": "自由兜风 · 已完成\n    无名支路\n    下一段 白石洲 B口剩余 0.0 km目标 回白石洲"
+      },
+      "mini-card": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 188,
+          "h": 209
+        },
+        "text": "N\n    OSM 实景走廊0.0 km"
+      },
+      "speed-cluster": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 188,
+          "h": 116.8
+        },
+        "text": "0km/h\n    \n    白天 · 晴 · 15:30 · 流畅画质\n    用时 00:10自"
+      },
+      "top-actions": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "flex",
+        "rect": {
+          "w": 274.5,
+          "h": 36
+        },
+        "text": "画质：流畅\n    暂停\n    隐藏界面 H\n    退出"
+      },
+      "hint-bar": {
+        "opacity": "1",
+        "visibility": "hidden",
+        "display": "block",
+        "rect": {
+          "w": 363.8,
+          "h": 30
+        },
+        "text": "W/S 油门刹车 · A/D 转向 · R 回到路线 · Esc 暂停 · H 隐藏界面"
+      },
+      "result-screen": {
+        "opacity": "0.901168",
+        "visibility": "visible",
+        "display": "flex",
+        "rect": {
+          "w": 1440,
+          "h": 810
+        },
+        "text": "到家 · 白石洲地铁站 B口\n    兜风到家\n    不赶时间，7.8 km 的深南大道兜完了，路"
+      }
+    },
+    "resultHudApi": {
+      "speed": "0",
+      "road": "无名支路",
+      "left": "0.0 km",
+      "progress": "99%",
+      "pct": "99%",
+      "quality": "流畅画质",
+      "kicker": "自由兜风 · 已完成",
+      "timer": "用时 00:10",
+      "rating": "",
+      "avg": "",
+      "dist": "",
+      "rtime": "",
+      "best": "",
+      "mode": "free",
+      "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+      "startBtn": "开始兜风 · 7.8 km",
+      "modeChip": "白天 · 晴",
+      "resultVisible": true,
+      "startVisible": false,
+      "pauseVisible": false,
+      "confirmVisible": false,
+      "hudHidden": true,
+      "restoreVisible": false
+    },
+    "hideHud": {
+      "hideHud": true,
+      "restoreVisible": true
+    },
+    "restoreHud": {
+      "speed": "0",
+      "road": "无名支路",
+      "left": "7.7 km",
+      "progress": "1%",
+      "pct": "1%",
+      "quality": "流畅画质",
+      "kicker": "自由兜风 · 车公庙 → 白石洲",
+      "timer": "用时 00:01",
+      "rating": "",
+      "avg": "",
+      "dist": "",
+      "rtime": "",
+      "best": "",
+      "mode": "free",
+      "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+      "startBtn": "开始兜风 · 7.8 km",
+      "modeChip": "白天 · 晴",
+      "resultVisible": false,
+      "startVisible": false,
+      "pauseVisible": false,
+      "confirmVisible": false,
+      "hudHidden": false,
+      "restoreVisible": false
+    }
+  },
+  "classic": {
+    "resultEvent": {
+      "hud": {
+        "speed": "0",
+        "battery": "40%",
+        "status": "70",
+        "wallet": "¥ 50",
+        "clock": "15:30",
+        "weather": "夏 · 白天 · 晴",
+        "routePos": "0 m",
+        "routeDest": "800 m",
+        "routeZone": "S1 写字楼园区出口",
+        "routeHint": "园区路 · 限速 10",
+        "pushOn": false,
+        "section": "S1",
+        "pushing": false,
+        "eventVisible": false,
+        "eventTitle": "逆行电动车迎面而来",
+        "eventDesc": "有车逆着开过来了。",
+        "resultVisible": true,
+        "resultEnding": "体面的一天",
+        "pauseVisible": false,
+        "startVisible": false,
+        "photoVisible": false,
+        "shopPromptVisible": false,
+        "shopPromptText": "",
+        "saveCode": "SZDQ1-eyJ2IjoxLCJjIjpbXSwiZSI6IuS9k-mdoueahOS4gOWkqSIsInQiOiIxNTozMCIsInRzIjo1NTgxNS4zMDAwMDAwMDAwMywiciI6MX0.tvuoal",
+        "chronicleAll": "见闻录（跨局保存 0 条）：尚未解锁",
+        "ruleWarn": "",
+        "hudHidden": true,
+        "bodyClass": ""
+      },
+      "state": {
+        "phase": "finished",
+        "weather": "climate",
+        "section": "S1",
+        "pushing": false,
+        "r04Shown": false,
+        "visitedSections": [
+          "S1"
+        ],
+        "x": -7.15,
+        "z": -758.05,
+        "heading": 0,
+        "speed": 0,
+        "lean": 0,
+        "wheelAngle": 0,
+        "distance": 0,
+        "battery": 40,
+        "status": 70,
+        "wallet": 50,
+        "clockSec": 55815.30000000003,
+        "rideSec": 0.255,
+        "fines": 0,
+        "crashes": 0,
+        "stun": 0,
+        "invuln": 0,
+        "offLaneTime": 0,
+        "wrongWayTime": 0,
+        "violationCooldown": 0,
+        "eventsResolved": 0,
+        "chronicle": [],
+        "lastEventId": "T03",
+        "eco": false,
+        "finishedAt": {
+          "id": "decent",
+          "title": "体面的一天",
+          "sub": "15:30 到家。没被罚，心态还在。把车推进楼道，充电器插上。"
+        },
+        "shopsVisited": [],
+        "shopPrompt": null,
+        "purchased": 0
+      },
+      "bannerHidden": true,
+      "eventTitle": "逆行电动车迎面而来"
+    },
+    "photoRestore": {
+      "camBefore": "first",
+      "photoOn": {
+        "on": true,
+        "az": 0.12435499454676144,
+        "el": 0.22180714128460924,
+        "dist": 4.54560227032678,
+        "count": 0,
+        "lastDataUrl": 0
+      },
+      "camAfter": "first",
+      "restored": true
+    }
+  },
+  "touch": {
+    "topActions": [
+      {
+        "id": "btn-quality",
+        "text": "画质：流畅",
+        "rect": {
+          "w": 86.4,
+          "h": 44
+        }
+      },
+      {
+        "id": "btn-pause",
+        "text": "暂停",
+        "rect": {
+          "w": 50.2,
+          "h": 44
+        }
+      },
+      {
+        "id": "btn-hud",
+        "text": "隐藏界面 H",
+        "rect": {
+          "w": 85.1,
+          "h": 44
+        }
+      },
+      {
+        "id": "btn-exit",
+        "text": "退出",
+        "rect": {
+          "w": 50.2,
+          "h": 44
+        }
+      }
+    ],
+    "pause": {
+      "paused": true,
+      "pauseVisible": true
+    },
+    "pauseButtons": [
+      {
+        "id": "",
+        "text": "白天 15:30",
+        "h": 44
+      },
+      {
+        "id": "",
+        "text": "黄昏 17:40",
+        "h": 44
+      },
+      {
+        "id": "",
+        "text": "入夜 20:00",
+        "h": 44
+      },
+      {
+        "id": "",
+        "text": "雨夜 21:10",
+        "h": 44
+      },
+      {
+        "id": "btn-resume",
+        "text": "继续骑行",
+        "h": 44
+      },
+      {
+        "id": "btn-restart-city",
+        "text": "重新开始",
+        "h": 44
+      },
+      {
+        "id": "btn-quit-city",
+        "text": "结束并退出",
+        "h": 44
+      }
+    ],
+    "hideHud": {
+      "hideHud": true,
+      "restoreVisible": true
+    },
+    "restoreHud": {
+      "speed": "0",
+      "road": "无名支路",
+      "left": "7.7 km",
+      "progress": "1%",
+      "pct": "1%",
+      "quality": "流畅画质",
+      "kicker": "自由兜风 · 车公庙 → 白石洲",
+      "timer": "用时 00:01",
+      "rating": "",
+      "avg": "",
+      "dist": "",
+      "rtime": "",
+      "best": "",
+      "mode": "free",
+      "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+      "startBtn": "开始兜风 · 7.8 km",
+      "modeChip": "白天 · 晴",
+      "resultVisible": false,
+      "startVisible": false,
+      "pauseVisible": false,
+      "confirmVisible": false,
+      "hudHidden": false,
+      "restoreVisible": false
+    }
+  },
+  "rain": {
+    "pauseFreeze": {
+      "before": {
+        "trafficS": [
+          87.63,
+          2.019,
+          142.296
+        ],
+        "rain": [
+          3.117,
+          12.883,
+          0.014
+        ],
+        "pedsX": [
+          3090.198,
+          3070.229
+        ],
+        "elapsed": 0.22
+      },
+      "after": {
+        "trafficS": [
+          87.549,
+          2.132,
+          142.209
+        ],
+        "rain": [
+          3.067,
+          12.484,
+          0.014
+        ],
+        "pedsX": [
+          3090.202,
+          3070.233
+        ],
+        "elapsed": 0.23
+      },
+      "rain": {
+        "maxDelta": 0.399,
+        "meanDelta": 0.15
+      },
+      "paused": true
+    }
+  },
+  "keyboard": {
+    "startActive": {
+      "active": "",
+      "tag": "BODY"
+    },
+    "tabSeq": [
+      {
+        "id": "btn-city",
+        "tag": "A",
+        "text": "真实地图模式 · 自由兜"
+      },
+      {
+        "id": "",
+        "tag": "BODY",
+        "text": "第一章 · 下班回家 ·"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "春"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "夏"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "秋"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "冬"
+      }
+    ]
+  },
+  "errors": []
+}

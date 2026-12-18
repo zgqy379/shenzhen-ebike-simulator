@@ -70,12 +70,12 @@ export const EXTRA_EVENTS = {
     ['答应', '“等我到家！” 心情一下轻了'],
     ['拒绝', '“今天太累了”，有点失落']
   ]),
-  P03: mk('P03', '房东催租', 'people', 'S5 / S6', '房东发来消息：“这个月房租方便转一下吗？”', [
+  P03: mk('P03', '房东催租', 'people', 'S5 城中村', '房东发来消息：“这个月房租方便转一下吗？”', [
     ['立刻转', '先把房租转了，踏实'],
     ['说明天', '“明天发工资转”，心里有点过意不去']
   ]),
-  P04: mk('P04', '肠粉摊', 'people', 'S5 / S6 城中村巷口', '巷口肠粉摊冒着热气，老板问：“靓仔，食咩？”', [
-    ['来一份（4 元）', '热腾腾的鸡蛋肠粉，心态 +15'],
+  P04: mk('P04', '肠粉摊', 'people', 'S5 城中村巷口', '巷口肠粉摊冒着热气，老板问：“靓仔，食咩？”', [
+    ['来一份（8 元）', '热腾腾的鸡蛋肠粉，心态 +15'],
     ['不买', '晚安，回家睡觉']
   ]),
   P05: mk('P05', '修车铺', 'people', 'S5 城中村', '村口修车铺还亮着灯，师傅抬头问：“换电还是修车？”', [
@@ -88,7 +88,7 @@ export const EXTRA_EVENTS = {
     ['无视', '掏出耳机装作没听见']
   ]),
   P07: mk('P07', '街头艺人 / 直播', 'people', 'S4 商业街', '街口有个年轻人支着补光灯直播唱歌，里三层外三层围着。', [
-    ['停下看一会儿', '听着听着，加了一小会儿班'],
+    ['停下看一会儿', '听着听着，忘了时间，回家晚了一点'],
     ['路过', '从人群边上绕过去']
   ]),
   P08: mk('P08', '代驾 / 醉汉', 'people', 'S4 / S5 深夜', '一个喝多了的哥们扶着路边栏杆，手机掉在地上。', [
@@ -99,7 +99,7 @@ export const EXTRA_EVENTS = {
     ['急刹', '一把捏死刹车，在小孩面前停住'],
     ['加速', '想抢过去，结果带倒了小孩']
   ]),
-  P10: mk('P10', '老人慢慢走', 'people', 'S5 / S6', '一位老人拎着菜慢慢走在巷子中间，没有听见身后的车声。', [
+  P10: mk('P10', '老人慢慢走', 'people', 'S5 城中村', '一位老人拎着菜慢慢走在巷子中间，没有听见身后的车声。', [
     ['耐心等', '慢慢跟在后面，等他侧身让路'],
     ['绕行', '从旁边挤过去，差点蹭到菜篮子']
   ]),
@@ -111,8 +111,8 @@ export const EXTRA_EVENTS = {
   A06: mk('A06', '停放时被刮', 'accident', 'S2 / S5 停车', '车停在路边，回来时发现侧板多了一道长长的划痕。', null),
 
   F03: mk('F03', '海湾与跨海大桥', 'scenery', 'S3 特定位置', '楼宇缝隙尽头，海湾和跨海大桥亮起一串灯。', null),
-  F04: mk('F04', '城中村“一线天”与晾衣杆', 'scenery', 'S5 / S6', '握手楼之间只露出一线天，竹竿上晾着的衣服在风里晃。', null),
-  F05: mk('F05', '深夜肠粉摊的热气', 'scenery', 'S5/S6 深夜局', '肠粉摊蒸笼掀开，一团白汽腾腾升起。', null),
+  F04: mk('F04', '城中村“一线天”与晾衣杆', 'scenery', 'S5 城中村', '握手楼之间只露出一线天，竹竿上晾着的衣服在风里晃。', null),
+  F05: mk('F05', '深夜肠粉摊的热气', 'scenery', 'S5 深夜局', '肠粉摊蒸笼掀开，一团白汽腾腾升起。', null),
   F06: mk('F06', '雨后彩虹', 'scenery', '暴雨后', '雨停了一会儿，楼缝之间挂着一道淡淡的彩虹。', null),
 
   // ===== 四季 / 全天候追加 12 事件（春木棉、夏雷雨与凤凰木、秋晴空与簕杜鹃、冬湿冷与打边炉；雨天白线、回南天刹车、雨天卖伞、糖炒栗子） =====
@@ -168,7 +168,7 @@ export const EXTRA_OUTCOMES = {
     { status: -15, wallet: 0, time: 12, text: '你加速冲过去，对方突然横移，两车撞在一起。', kind: 'bad', visual: 'crash' }
   ],
   R03: [
-    { status: -5, wallet: -300, time: 6, text: '“您已闯红灯，罚款 300 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' }
+    { status: -5, wallet: -200, time: 6, text: '“您已闯红灯，罚款 200 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' }
   ],
   R04: [
     { status: -2, wallet: 0, time: 20, text: '你掉头绕行侧巷，多绕了一段路才回到正轨。', kind: 'warn' },
@@ -178,7 +178,7 @@ export const EXTRA_OUTCOMES = {
     { status: -2, wallet: 0, time: 6, text: '“头盔戴好，反光镜也调一调。” 检查通过，口头提醒。', kind: 'warn' }
   ],
   R08: [
-    { status: 2, wallet: 20, time: 6, text: '同事跳上后座，一路上笑得很大声，还给你转了 20 块油钱。', kind: 'good', chronicle: '捎同事一程' },
+    { status: 2, wallet: 20, time: 6, text: '同事跳上后座，一路上笑得很大声，还给你转了 20 块，说请你喝瓶水。', kind: 'good', chronicle: '捎同事一程' },
     { status: -2, wallet: 0, time: 0, text: '你回了句“不顺路”，手机那头沉默了一会儿。', kind: 'warn' }
   ],
   W02: [
@@ -191,7 +191,7 @@ export const EXTRA_OUTCOMES = {
   W05: [{ status: -4, wallet: 0, time: 4, text: '电池温度过高，控制器自动降了功率。', kind: 'warn', battery: -3 }],
   W06: [{ status: -3, wallet: 0, time: 5, text: '一道闪电过后，整条街的灯暗了一瞬。', kind: 'warn', visual: 'rain' }],
   P01: [
-    { status: 3, wallet: 12, time: 25, text: '你帮老周把餐送到路口，他硬塞给你 12 块跑腿费。', kind: 'good', chronicle: '老周' },
+    { status: 3, wallet: 12, time: 25, text: '你帮那位骑手把餐送到路口，他硬塞给你 12 块跑腿费。', kind: 'good', chronicle: '帮骑手送餐' },
     { status: 0, wallet: 0, time: 0, text: '你摇了摇头，骑着车汇入车流。', kind: 'info' }
   ],
   P02: [
@@ -203,7 +203,7 @@ export const EXTRA_OUTCOMES = {
     { status: -2, wallet: 0, time: 0, text: '“明天发工资转。” 发完消息叹了口气。', kind: 'warn' }
   ],
   P04: [
-    { status: 15, wallet: -4, spend: true, time: 5, text: '热腾腾的鸡蛋肠粉下肚，一天的火气都顺了。', kind: 'good' },
+    { status: 15, wallet: -8, spend: true, time: 5, text: '热腾腾的鸡蛋肠粉下肚，一天的火气都顺了。', kind: 'good' },
     { status: 0, wallet: 0, time: 0, text: '你冲老板笑了笑，继续往家赶。', kind: 'info' }
   ],
   P05: [
@@ -216,7 +216,7 @@ export const EXTRA_OUTCOMES = {
     { status: -1, wallet: 0, time: 0, text: '你装作没听见，加快了速度。', kind: 'info' }
   ],
   P07: [
-    { status: 5, wallet: 0, time: 12, text: '你停下车看了一首，围观的人跟着打拍子。', kind: 'good' },
+    { status: 5, wallet: 0, time: 12, text: '你停下车听了一首歌，围观的人跟着打拍子。', kind: 'good' },
     { status: 0, wallet: 0, time: 0, text: '你从人群边上绕了过去。', kind: 'info' }
   ],
   P08: [
@@ -266,7 +266,7 @@ export const EXTRA_OUTCOMES = {
 
 // 无选择事件：自动生效的结果
 export const EXTRA_AUTO = {
-  R03: { status: -5, wallet: -300, time: 6, text: '“您已闯红灯，罚款 300 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' },
+  R03: { status: -5, wallet: -200, time: 6, text: '“您已闯红灯，罚款 200 元。” 短信比你先到路口。', kind: 'bad', visual: 'police' },
   R07: { status: -2, wallet: 0, time: 6, text: '“头盔戴好，反光镜也调一调。” 检查通过，口头提醒。', kind: 'warn' },
   W03: { status: -3, wallet: 0, time: 6, text: '一阵横风扫过来，你压低身体把稳车把。', kind: 'warn', climate: { condition: 'typhoon' } },
   W04: { status: -2, wallet: 0, time: 4, text: '镜面起了雾，墙面和地面都湿漉漉的。', kind: 'warn', climate: { condition: 'humid' } },

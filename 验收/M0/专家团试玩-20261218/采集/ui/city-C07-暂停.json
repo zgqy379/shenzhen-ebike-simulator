@@ -1,0 +1,682 @@
+{
+ "at": "2026-12-18T04:42:25.673Z",
+ "viewport": {
+  "w": 1440,
+  "h": 810,
+  "dpr": 1
+ },
+ "bodyClasses": "",
+ "doc": {
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 810,
+  "ch": 810
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "pause-screen": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": "暂停\n已暂停\n车流、行人与雨都停住了。可以顺手换个时段，再继续骑。\n时段\n白天 15:30\n黄昏 17:40\n入夜 20:00\n雨夜 21:10\n继续骑行\n重新开始\n结束并退出\nW/S 油门 / 刹车\nA/D 转向\nR 回到最近路线\nEsc 继续骑行"
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 530,
+    "y": 18,
+    "w": 380,
+    "h": 33
+   }
+  },
+  "top-actions": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 1154,
+    "y": 752,
+    "w": 264,
+    "h": 36
+   }
+  },
+  "route-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 256,
+    "h": 119
+   }
+  },
+  "mini-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 1230,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 24,
+    "y": 673,
+    "w": 188,
+    "h": 117
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 538,
+    "y": 758,
+    "w": 364,
+    "h": 30
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 22,
+ "textEls": [
+  {
+   "sel": "div.kicker",
+   "text": "暂停",
+   "rect": {
+    "x": 469,
+    "y": 282,
+    "w": 502,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.44,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2#pause-title",
+   "text": "已暂停",
+   "rect": {
+    "x": 469,
+    "y": 302,
+    "w": 502,
+    "h": 48
+   },
+   "fs": 40,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.rsub",
+   "text": "车流、行人与雨都停住了。可以顺手换个时段，再继续骑。",
+   "rect": {
+    "x": 469,
+    "y": 354,
+    "w": 502,
+    "h": 21
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span.label",
+   "text": "时段",
+   "rect": {
+    "x": 469,
+    "y": 396,
+    "w": 34,
+    "h": 16
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 6.97,
+   "letterSpacing": "0.88px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 513,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 592,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 672,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 751,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-resume.btn-primary",
+   "text": "继续骑行",
+   "rect": {
+    "x": 469,
+    "y": 438,
+    "w": 314,
+    "h": 46
+   },
+   "fs": 18,
+   "fw": "400",
+   "color": "rgb(26, 18, 4)",
+   "contrast": 10.2,
+   "letterSpacing": "0.72px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-restart-city.btn-ghost",
+   "text": "重新开始",
+   "rect": {
+    "x": 791,
+    "y": 438,
+    "w": 80,
+    "h": 46
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-quit-city.btn-ghost",
+   "text": "结束并退出",
+   "rect": {
+    "x": 879,
+    "y": 438,
+    "w": 93,
+    "h": 46
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div",
+   "text": "油门 / 刹车",
+   "rect": {
+    "x": 469,
+    "y": 494,
+    "w": 239,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "W/S",
+   "rect": {
+    "x": 469,
+    "y": 495,
+    "w": 21,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div",
+   "text": "转向",
+   "rect": {
+    "x": 732,
+    "y": 494,
+    "w": 239,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "A/D",
+   "rect": {
+    "x": 732,
+    "y": 495,
+    "w": 20,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div",
+   "text": "回到最近路线",
+   "rect": {
+    "x": 469,
+    "y": 514,
+    "w": 239,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "R",
+   "rect": {
+    "x": 469,
+    "y": 515,
+    "w": 7,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div",
+   "text": "继续骑行",
+   "rect": {
+    "x": 732,
+    "y": 514,
+    "w": 239,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b",
+   "text": "Esc",
+   "rect": {
+    "x": 732,
+    "y": 515,
+    "w": 19,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 633,
+    "y": 347,
+    "w": 174,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 611,
+    "y": 375,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 708,
+    "y": 446,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器真实地图场景",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 513,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "contrast": 9.02,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 592,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "contrast": 9.02,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 672,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "contrast": 9.02,
+   "disabled": false
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 751,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   },
+   "fs": 13,
+   "contrast": 16.14,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-resume.btn-primary",
+   "text": "继续骑行",
+   "rect": {
+    "x": 469,
+    "y": 438,
+    "w": 314,
+    "h": 46
+   },
+   "fs": 18,
+   "contrast": 10.2,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-restart-city.btn-ghost",
+   "text": "重新开始",
+   "rect": {
+    "x": 791,
+    "y": 438,
+    "w": 80,
+    "h": 46
+   },
+   "fs": 12.5,
+   "contrast": 16.14,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-quit-city.btn-ghost",
+   "text": "结束并退出",
+   "rect": {
+    "x": 879,
+    "y": 438,
+    "w": 93,
+    "h": 46
+   },
+   "fs": 12.5,
+   "contrast": 16.14,
+   "disabled": false
+  }
+ ],
+ "smallTargets": [
+  {
+   "sel": "button.chip",
+   "text": "白天 15:30",
+   "rect": {
+    "x": 513,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   }
+  },
+  {
+   "sel": "button.chip",
+   "text": "黄昏 17:40",
+   "rect": {
+    "x": 592,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   }
+  },
+  {
+   "sel": "button.chip",
+   "text": "入夜 20:00",
+   "rect": {
+    "x": 672,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   }
+  },
+  {
+   "sel": "button.chip.active",
+   "text": "雨夜 21:10",
+   "rect": {
+    "x": 751,
+    "y": 386,
+    "w": 65,
+    "h": 36
+   }
+  }
+ ],
+ "lowContrast": [],
+ "id": "city-C07-暂停",
+ "label": "真实地图 · Esc 暂停后的界面"
+}

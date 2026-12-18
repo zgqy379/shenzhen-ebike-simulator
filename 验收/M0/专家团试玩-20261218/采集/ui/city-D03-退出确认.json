@@ -1,0 +1,338 @@
+{
+ "at": "2026-12-18T04:42:34.494Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 232,
+    "y": 24,
+    "w": 380,
+    "h": 33
+   }
+  },
+  "top-actions": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 280,
+    "y": 326,
+    "w": 285,
+    "h": 44
+   }
+  },
+  "route-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 254,
+    "h": 108
+   }
+  },
+  "mini-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 634,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 14,
+    "y": 126,
+    "w": 147,
+    "h": 72
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 8,
+ "textEls": [
+  {
+   "sel": "div.kicker",
+   "text": "退出",
+   "rect": {
+    "x": 231,
+    "y": 134,
+    "w": 382,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.44,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2#confirm-title",
+   "text": "结束本次骑行？",
+   "rect": {
+    "x": 231,
+    "y": 150,
+    "w": 382,
+    "h": 33
+   },
+   "fs": 28,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#confirm-sub.rsub",
+   "text": "才骑了 40 m（全程 7.8 km），现在退出不保存本局记录。",
+   "rect": {
+    "x": 231,
+    "y": 185,
+    "w": 382,
+    "h": 21
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-confirm-cancel.btn-primary",
+   "text": "继续骑行",
+   "rect": {
+    "x": 231,
+    "y": 214,
+    "w": 250,
+    "h": 44
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(26, 18, 4)",
+   "contrast": 10.2,
+   "letterSpacing": "0.56px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-confirm-exit.btn-ghost",
+   "text": "退出到开始界面",
+   "rect": {
+    "x": 489,
+    "y": 214,
+    "w": 124,
+    "h": 44
+   },
+   "fs": 14,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 335,
+    "y": 137,
+    "w": 174,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 313,
+    "y": 165,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 410,
+    "y": 236,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器真实地图场景",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-confirm-cancel.btn-primary",
+   "text": "继续骑行",
+   "rect": {
+    "x": 231,
+    "y": 214,
+    "w": 250,
+    "h": 44
+   },
+   "fs": 14,
+   "contrast": 10.2,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-confirm-exit.btn-ghost",
+   "text": "退出到开始界面",
+   "rect": {
+    "x": 489,
+    "y": 214,
+    "w": 124,
+    "h": 44
+   },
+   "fs": 14,
+   "contrast": 16.14,
+   "disabled": false
+  }
+ ],
+ "smallTargets": [],
+ "lowContrast": [],
+ "id": "city-D03-退出确认",
+ "label": "真实地图 · 触屏骑行中点「退出」→ 二次确认（不再直接丢进度）"
+}

@@ -1,0 +1,773 @@
+{
+  "ranAt": "2026-12-18T00:29:04.982Z",
+  "city": {
+    "a1_startHud": {
+      "hud": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "REAL MAP · 车公庙 → 白石洲\n    无名支路\n    下一段 泰然五路剩余 7.7 km\n    \n   "
+      },
+      "route-card": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 22,
+          "y": 18,
+          "w": 184,
+          "h": 118.5
+        },
+        "text": "REAL MAP · 车公庙 → 白石洲\n    无名支路\n    下一段 泰然五路剩余 7.7 km\n    \n   "
+      },
+      "mini-card": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 1230,
+          "y": 18,
+          "w": 188,
+          "h": 209
+        },
+        "text": "N\n    OSM 实景走廊7.7 km"
+      },
+      "speed-cluster": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 24,
+          "y": 690.3,
+          "w": 188,
+          "h": 99.8
+        },
+        "text": "0KM/H\n    \n    ☀ 晴 · 15:30 · 流畅画质"
+      },
+      "top-actions": {
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "rect": {
+          "x": 1207.5,
+          "y": 761,
+          "w": 210.5,
+          "h": 27
+        },
+        "text": "画质：流畅\n    隐藏界面 H\n    退出"
+      },
+      "hint-bar": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 538.1,
+          "y": 758,
+          "w": 363.8,
+          "h": 30
+        },
+        "text": "W/S 油门刹车 · A/D 转向 · R 回到路线 · Esc 暂停 · H 隐藏界面"
+      },
+      "start-screen": {
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "WEB 成品线 · 真实地图模式 · OSM 2026-12\n    车公庙→ 白石洲\n    下班不走五段样板街，走真"
+      },
+      "result-screen": {
+        "opacity": "0",
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "到家 · 白石洲地铁站 B口\n    下班打卡完成\n    从写字楼到城中村，7.8 km 的真实深圳。今天也是平安到家"
+      }
+    },
+    "a1_state": {
+      "phase": "ready",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "s": 40.00000000000016,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "无名支路",
+      "x": 3062.2,
+      "z": 276.1,
+      "heading": 1.777,
+      "offRouteLimit": 168
+    },
+    "a1_hudApi": {
+      "speed": "0",
+      "road": "无名支路",
+      "left": "7.7 km",
+      "progress": "1%",
+      "pct": "1%",
+      "quality": "流畅画质",
+      "resultVisible": false,
+      "startVisible": true
+    },
+    "a2_pauseFreeze": {
+      "before": {
+        "traffic": [
+          83.52,
+          7.908,
+          137.897,
+          28.173,
+          1,
+          82.299,
+          1,
+          136.161,
+          1,
+          3.316
+        ],
+        "peds": [
+          "260.19",
+          "264.25",
+          "259.04",
+          "262.76",
+          "297.44",
+          "264.33",
+          "291.57",
+          "262.88",
+          "260.28",
+          "274.37"
+        ],
+        "hero": {
+          "s": 40,
+          "elapsed": 0.5
+        }
+      },
+      "after": {
+        "traffic": [
+          70.782,
+          25.689,
+          124.263,
+          46.371,
+          1,
+          98.984,
+          1,
+          150.677,
+          1,
+          21.498
+        ],
+        "peds": [
+          "260.19",
+          "264.25",
+          "259.03",
+          "262.76",
+          "297.43",
+          "264.32",
+          "291.52",
+          "262.87",
+          "260.27",
+          "274.32"
+        ],
+        "hero": {
+          "s": 40,
+          "elapsed": 0.5
+        },
+        "paused": true,
+        "rainVisible": false
+      },
+      "trafficMaxDelta": 18.198,
+      "trafficMeanDelta": 11.173,
+      "pedsMaxDelta": 0.05,
+      "pedsMeanDelta": 0.015
+    },
+    "a3_result": {
+      "state": {
+        "phase": "finished",
+        "time": "day",
+        "quality": "fast",
+        "paused": false,
+        "elapsed": 0.73,
+        "speedKmh": 0,
+        "s": 7734.7,
+        "total": 7773.7,
+        "lateral": 6.9,
+        "offRoute": false,
+        "road": "无名支路",
+        "x": -3104.8,
+        "z": -181.1,
+        "heading": 2.775,
+        "offRouteLimit": 168
+      },
+      "hud": {
+        "speed": "0",
+        "road": "无名支路",
+        "left": "0.0 km",
+        "progress": "99%",
+        "pct": "99%",
+        "quality": "流畅画质",
+        "resultVisible": true,
+        "startVisible": false
+      },
+      "texts": {
+        "dist": "7.8 km",
+        "time": "0:01",
+        "avg": "27985.3"
+      },
+      "bodyClass": ""
+    },
+    "a3_resultHud": {
+      "hud": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "REAL MAP · 车公庙 → 白石洲\n    无名支路\n    下一段 白石洲 B口剩余 0.0 km\n    \n "
+      },
+      "route-card": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 22,
+          "y": 18,
+          "w": 184,
+          "h": 118.5
+        },
+        "text": "REAL MAP · 车公庙 → 白石洲\n    无名支路\n    下一段 白石洲 B口剩余 0.0 km\n    \n "
+      },
+      "mini-card": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 1230,
+          "y": 18,
+          "w": 188,
+          "h": 209
+        },
+        "text": "N\n    OSM 实景走廊0.0 km"
+      },
+      "speed-cluster": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 24,
+          "y": 690.3,
+          "w": 188,
+          "h": 99.8
+        },
+        "text": "0KM/H\n    \n    ☀ 晴 · 15:30 · 流畅画质"
+      },
+      "top-actions": {
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "rect": {
+          "x": 1207.5,
+          "y": 761,
+          "w": 210.5,
+          "h": 27
+        },
+        "text": "画质：流畅\n    隐藏界面 H\n    退出"
+      },
+      "hint-bar": {
+        "opacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 538.1,
+          "y": 758,
+          "w": 363.8,
+          "h": 30
+        },
+        "text": "W/S 油门刹车 · A/D 转向 · R 回到路线 · Esc 暂停 · H 隐藏界面"
+      },
+      "result-screen": {
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "到家 · 白石洲地铁站 B口\n    下班打卡完成\n    从写字楼到城中村，7.8 km 的真实深圳。今天也是平安到家"
+      }
+    },
+    "a3_avgRecompute": {
+      "totalKm": 7.77,
+      "elapsedSec": 0.73,
+      "impliedKmh": 27985.3
+    },
+    "a4_afterReplay": {
+      "phase": "playing",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "elapsed": 0.18,
+      "speedKmh": 0,
+      "s": 40.00000000000016,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "无名支路",
+      "x": 3062.2,
+      "z": 276.1,
+      "heading": 1.777,
+      "offRouteLimit": 168
+    },
+    "a4_afterExit": {
+      "phase": "ready",
+      "time": "day",
+      "quality": "fast",
+      "paused": false,
+      "elapsed": 0.18,
+      "speedKmh": 0,
+      "s": 40.00000000000016,
+      "total": 7773.7,
+      "lateral": 6.9,
+      "offRoute": false,
+      "road": "无名支路",
+      "x": 3062.2,
+      "z": 276.1,
+      "heading": 1.777,
+      "offRouteLimit": 168
+    }
+  },
+  "classic": {
+    "a1_startHud": {
+      "hud": {
+        "opacity": "0",
+        "display": "block",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "第一章 · 下班回家 · S1 写字楼园区出口\n      科苑路 → 白石洲城中村\n      \n      0 m园"
+      },
+      "route-card": {
+        "missing": true
+      },
+      "telemetry": {
+        "missing": true
+      },
+      "top-right": {
+        "missing": true
+      },
+      "touch-ui": {
+        "opacity": "1",
+        "display": "none",
+        "visibility": "visible",
+        "pointerEvents": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "text": "油门\n    刹车\n    鸣笛"
+      },
+      "start-screen": {
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 810
+        },
+        "text": "深圳 · 夏 · 白天 · 晴 · 下班路\n    深圳电鸡模拟器\n    SHENZHEN E-BIKE SIMULA"
+      }
+    },
+    "a1_hudApi": {
+      "speed": "0",
+      "battery": "40%",
+      "status": "70",
+      "wallet": "¥ 50",
+      "clock": "18:00",
+      "weather": "夏 · 白天 · 晴",
+      "routePos": "0 m",
+      "routeDest": "800 m",
+      "routeZone": "S1 写字楼园区出口",
+      "routeHint": "园区路 · 限速 10",
+      "pushOn": false,
+      "section": "S1",
+      "pushing": false,
+      "eventVisible": false,
+      "eventTitle": "",
+      "eventDesc": "",
+      "resultVisible": false,
+      "resultEnding": "平凡的一天",
+      "pauseVisible": false,
+      "startVisible": true,
+      "photoVisible": false,
+      "shopPromptVisible": false,
+      "shopPromptText": "",
+      "saveCode": "—",
+      "chronicleAll": "",
+      "bodyClass": ""
+    },
+    "a2_photoRestore": {
+      "camBefore": "first",
+      "photoOn": {
+        "on": true,
+        "az": 0.12624738404712788,
+        "el": 0.24170166279225264,
+        "dist": 3.4823528648682567,
+        "count": 0,
+        "lastDataUrl": 0
+      },
+      "camAfter": "first",
+      "restored": true
+    },
+    "a3_eventPauseFreeze": {
+      "timerBefore": 5.833333333333334,
+      "timerAfter": 5.833333333333334,
+      "pauseVisible": true
+    },
+    "a4_result": {
+      "shopPromptBeforeFinish": {
+        "visible": false,
+        "text": ""
+      },
+      "afterFinish": {
+        "hud": {
+          "speed": "0",
+          "battery": "40%",
+          "status": "70",
+          "wallet": "¥ 50",
+          "clock": "15:31",
+          "weather": "夏 · 白天 · 晴",
+          "routePos": "746 m",
+          "routeDest": "800 m",
+          "routeZone": "S5 城中村深巷",
+          "routeHint": "深巷 · 家就在前面",
+          "pushOn": false,
+          "section": "S5",
+          "pushing": false,
+          "eventVisible": true,
+          "eventTitle": "逆行电动车迎面而来",
+          "eventDesc": "有车逆着开过来了。",
+          "resultVisible": true,
+          "resultEnding": "体面的一天",
+          "pauseVisible": false,
+          "startVisible": false,
+          "photoVisible": false,
+          "shopPromptVisible": false,
+          "shopPromptText": "",
+          "saveCode": "SZDQ1-eyJ2IjoxLCJjIjpbXSwiZSI6IuS9k-mdoueahOS4gOWkqSIsInQiOiIxNTozMSIsInRzIjo1NTg2MS42MDAwMDAwMDAxNSwiciI6MX0.k78uww",
+          "chronicleAll": "见闻录（跨局保存 0 条）：尚未解锁",
+          "bodyClass": ""
+        },
+        "state": {
+          "phase": "finished",
+          "weather": "climate",
+          "section": "S5",
+          "pushing": false,
+          "r04Shown": false,
+          "visitedSections": [
+            "S1",
+            "S5"
+          ],
+          "x": -7,
+          "z": -758.05,
+          "heading": 0,
+          "speed": 0,
+          "lean": 0,
+          "wheelAngle": 0,
+          "distance": 746,
+          "battery": 40,
+          "status": 70,
+          "wallet": 50,
+          "clockSec": 55861.60000000015,
+          "rideSec": 1.026666666666667,
+          "fines": 0,
+          "crashes": 0,
+          "stun": 0,
+          "invuln": 0.6899999999999998,
+          "offLaneTime": 0,
+          "wrongWayTime": 0,
+          "violationCooldown": 0,
+          "eventsResolved": 0,
+          "chronicle": [],
+          "lastEventId": "T03",
+          "eco": false,
+          "finishedAt": {
+            "id": "decent",
+            "title": "体面的一天",
+            "sub": "15:31 到家。没被罚，心态还在。把车推进楼道，充电器插上。"
+          },
+          "shopsVisited": [],
+          "shopPrompt": null,
+          "purchased": 0
+        },
+        "bodyClass": "",
+        "resultText": "体面的一天"
+      },
+      "hudComputed": {
+        "hud": {
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 810
+          },
+          "text": "第一章 · 下班回家 · S5 城中村深巷\n      科苑路 → 白石洲城中村\n      \n      746 m深"
+        },
+        "shop-prompt": {
+          "opacity": "1",
+          "display": "none",
+          "visibility": "visible",
+          "pointerEvents": "auto",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": ""
+        },
+        "result-screen": {
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "pointerEvents": "auto",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 810
+          },
+          "text": "15:31 · 白石洲城中村\n    体面的一天\n    15:31 到家。没被罚，心态还在。把车推进楼道，充电器插上。"
+        }
+      }
+    },
+    "a5_importInvalid": {
+      "result": {
+        "ok": false,
+        "error": "存档码校验失败（可能复制不完整）"
+      },
+      "toast": "",
+      "toastClass": ""
+    }
+  },
+  "touch": {
+    "b1_topActions": [
+      {
+        "text": "画质：流畅",
+        "id": "btn-quality",
+        "visible": true,
+        "rect": {
+          "w": 77.7,
+          "h": 27
+        }
+      },
+      {
+        "text": "隐藏界面 H",
+        "id": "btn-hud",
+        "visible": true,
+        "rect": {
+          "w": 76.6,
+          "h": 27
+        }
+      },
+      {
+        "text": "退出",
+        "id": "btn-exit",
+        "visible": true,
+        "rect": {
+          "w": 44.3,
+          "h": 27
+        }
+      }
+    ],
+    "b1_bodyClass": "touch",
+    "b2_rideButtons": [
+      {
+        "text": "画质：流畅",
+        "id": "btn-quality",
+        "visible": true,
+        "rect": {
+          "w": 77.7,
+          "h": 27
+        }
+      },
+      {
+        "text": "隐藏界面 H",
+        "id": "btn-hud",
+        "visible": true,
+        "rect": {
+          "w": 76.6,
+          "h": 27
+        }
+      },
+      {
+        "text": "退出",
+        "id": "btn-exit",
+        "visible": true,
+        "rect": {
+          "w": 44.3,
+          "h": 27
+        }
+      },
+      {
+        "text": "◀",
+        "id": "",
+        "visible": true,
+        "rect": {
+          "w": 62,
+          "h": 62
+        }
+      },
+      {
+        "text": "▶",
+        "id": "",
+        "visible": true,
+        "rect": {
+          "w": 62,
+          "h": 62
+        }
+      },
+      {
+        "text": "刹",
+        "id": "",
+        "visible": true,
+        "rect": {
+          "w": 62,
+          "h": 62
+        }
+      },
+      {
+        "text": "油",
+        "id": "",
+        "visible": true,
+        "rect": {
+          "w": 62,
+          "h": 62
+        }
+      }
+    ],
+    "b3_afterHide": {
+      "bodyClass": "touch hide-hud",
+      "visibleButtons": [
+        {
+          "text": "画质：流畅",
+          "id": "btn-quality",
+          "visible": true
+        },
+        {
+          "text": "显示界面 H",
+          "id": "btn-hud",
+          "visible": true
+        },
+        {
+          "text": "退出",
+          "id": "btn-exit",
+          "visible": true
+        },
+        {
+          "text": "◀",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "▶",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "刹",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "油",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "白天 15:30",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "黄昏 17:40",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "入夜 20:00",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "雨夜 21:10",
+          "id": "",
+          "visible": true
+        },
+        {
+          "text": "开始下班 · 7.8 km",
+          "id": "btn-start",
+          "visible": true
+        },
+        {
+          "text": "再骑一次",
+          "id": "btn-again",
+          "visible": true
+        },
+        {
+          "text": "换个时段",
+          "id": "btn-back-start",
+          "visible": true
+        }
+      ]
+    }
+  },
+  "errors": []
+}

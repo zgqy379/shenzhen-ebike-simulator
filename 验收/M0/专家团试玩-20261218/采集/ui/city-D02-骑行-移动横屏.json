@@ -1,0 +1,963 @@
+{
+ "at": "2026-12-18T04:42:33.496Z",
+ "viewport": {
+  "w": 844,
+  "h": 390,
+  "dpr": 2
+ },
+ "bodyClasses": "touch",
+ "doc": {
+  "sw": 844,
+  "cw": 844,
+  "sh": 390,
+  "ch": 390
+ },
+ "containers": {
+  "hud": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "text": ""
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   }
+  },
+  "toast": {
+   "shown": true,
+   "display": "block",
+   "opacity": "0.973743",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 232,
+    "y": 24,
+    "w": 380,
+    "h": 33
+   }
+  },
+  "top-actions": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 280,
+    "y": 326,
+    "w": 285,
+    "h": 44
+   }
+  },
+  "route-card": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 254,
+    "h": 108
+   }
+  },
+  "mini-card": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 634,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": true,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 14,
+    "y": 126,
+    "w": 147,
+    "h": 72
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "none",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  }
+ },
+ "overlapPairs": [
+  {
+   "a": "hud",
+   "b": "top-actions",
+   "area": 12540
+  },
+  {
+   "a": "hud",
+   "b": "route-card",
+   "area": 27432
+  },
+  {
+   "a": "hud",
+   "b": "mini-card",
+   "area": 39292
+  },
+  {
+   "a": "hud",
+   "b": "speed-cluster",
+   "area": 10584
+  }
+ ],
+ "subOverlaps": [
+  {
+   "a": "div.vignette:",
+   "b": "div#route-card:",
+   "area": 27432
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#mini-card:",
+   "area": 39292
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#speed-cluster:",
+   "area": 10584
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#top-actions:",
+   "area": 12540
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-quality.mini-btn:画质：电影",
+   "area": 3784
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-pause.mini-btn:暂停",
+   "area": 2200
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-hud.mini-btn:隐藏界面",
+   "area": 3256
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-exit.mini-btn:退出",
+   "area": 2200
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#pad-left.touch-pad:",
+   "area": 8832
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:◀",
+   "area": 4096
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:▶",
+   "area": 4096
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#pad-right.touch-pad:",
+   "area": 8832
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:刹",
+   "area": 4096
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button:油",
+   "area": 4096
+  },
+  {
+   "a": "div.vignette:",
+   "b": "div#toast.show:规则：靠右走非机动车道 · 支路",
+   "area": 12540
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-quality.mini-btn:画质：电影",
+   "area": 3784
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-pause.mini-btn:暂停",
+   "area": 2200
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-hud.mini-btn:隐藏界面",
+   "area": 3256
+  },
+  {
+   "a": "div.vignette:",
+   "b": "button#btn-exit.mini-btn:退出",
+   "area": 2200
+  },
+  {
+   "a": "div#route-card:",
+   "b": "div#toast.show:规则：靠右走非机动车道 · 支路",
+   "area": 1452
+  }
+ ],
+ "textCount": 33,
+ "textEls": [
+  {
+   "sel": "div#route-kicker",
+   "text": "自由兜风 · 车公庙 → 白石洲",
+   "rect": {
+    "x": 40,
+    "y": 28,
+    "w": 236,
+    "h": 13
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "1.68px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#route-road",
+   "text": "无名支路",
+   "rect": {
+    "x": 40,
+    "y": 44,
+    "w": 236,
+    "h": 24
+   },
+   "fs": 22,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.44px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "下一段",
+   "rect": {
+    "x": 40,
+    "y": 72,
+    "w": 83,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#route-next",
+   "text": "泰然五路",
+   "rect": {
+    "x": 77,
+    "y": 73,
+    "w": 46,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "剩余",
+   "rect": {
+    "x": 135,
+    "y": 72,
+    "w": 57,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#route-left",
+   "text": "7.7 km",
+   "rect": {
+    "x": 161,
+    "y": 73,
+    "w": 32,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "目标",
+   "rect": {
+    "x": 204,
+    "y": 72,
+    "w": 72,
+    "h": 16
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#route-goal",
+   "text": "回白石洲",
+   "rect": {
+    "x": 230,
+    "y": 73,
+    "w": 46,
+    "h": 14
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#prog-km",
+   "text": "0.0 / 7.8 km",
+   "rect": {
+    "x": 40,
+    "y": 104,
+    "w": 57,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.6px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#prog-pct",
+   "text": "1%",
+   "rect": {
+    "x": 263,
+    "y": 104,
+    "w": 13,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.6px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#mini-n",
+   "text": "N",
+   "rect": {
+    "x": 789,
+    "y": 33,
+    "w": 20,
+    "h": 20
+   },
+   "fs": 9,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "OSM 实景走廊",
+   "rect": {
+    "x": 643,
+    "y": 203,
+    "w": 64,
+    "h": 15
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#mini-km",
+   "text": "7.7 km",
+   "rect": {
+    "x": 786,
+    "y": 205,
+    "w": 27,
+    "h": 12
+   },
+   "fs": 10,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#speed-num",
+   "text": "0",
+   "rect": {
+    "x": 28,
+    "y": 126,
+    "w": 22,
+    "h": 37
+   },
+   "fs": 52,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "-1.04px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#speed-unit",
+   "text": "km/h",
+   "rect": {
+    "x": 57,
+    "y": 151,
+    "w": 26,
+    "h": 11
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "1.2px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#ride-meta",
+   "text": "· ·",
+   "rect": {
+    "x": 28,
+    "y": 174,
+    "w": 133,
+    "h": 10
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#ride-mode",
+   "text": "白天 · 晴",
+   "rect": {
+    "x": 28,
+    "y": 174,
+    "w": 34,
+    "h": 10
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#ride-time",
+   "text": "15:30",
+   "rect": {
+    "x": 69,
+    "y": 174,
+    "w": 22,
+    "h": 10
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#ride-quality",
+   "text": "电影画质",
+   "rect": {
+    "x": 98,
+    "y": 174,
+    "w": 35,
+    "h": 10
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.34,
+   "letterSpacing": "0.84px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#ride-timer",
+   "text": "用时 00:01",
+   "rect": {
+    "x": 28,
+    "y": 187,
+    "w": 45,
+    "h": 11
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.66px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#ride-goal",
+   "text": "自由兜风 · 不限时",
+   "rect": {
+    "x": 82,
+    "y": 187,
+    "w": 71,
+    "h": 11
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.81,
+   "letterSpacing": "0.66px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-quality.mini-btn",
+   "text": "画质：电影",
+   "rect": {
+    "x": 280,
+    "y": 326,
+    "w": 86,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-pause.mini-btn",
+   "text": "暂停",
+   "rect": {
+    "x": 374,
+    "y": 326,
+    "w": 50,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-hud.mini-btn",
+   "text": "隐藏界面",
+   "rect": {
+    "x": 432,
+    "y": 326,
+    "w": 74,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-exit.mini-btn",
+   "text": "退出",
+   "rect": {
+    "x": 514,
+    "y": 326,
+    "w": 50,
+    "h": 44
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.575px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "◀",
+   "rect": {
+    "x": 18,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "▶",
+   "rect": {
+    "x": 92,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "刹",
+   "rect": {
+    "x": 688,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button",
+   "text": "油",
+   "rect": {
+    "x": 762,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#toast.show",
+   "text": "规则：靠右走非机动车道 · 支路可自由探索 · 按 R 回到最近路线",
+   "rect": {
+    "x": 232,
+    "y": 24,
+    "w": 380,
+    "h": 33
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "nowrap"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 335,
+    "y": 137,
+    "w": 174,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 313,
+    "y": 165,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 410,
+    "y": 236,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器真实地图场景",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 390
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-quality.mini-btn",
+   "text": "画质：电影",
+   "rect": {
+    "x": 280,
+    "y": 326,
+    "w": 86,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-pause.mini-btn",
+   "text": "暂停",
+   "rect": {
+    "x": 374,
+    "y": 326,
+    "w": 50,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-hud.mini-btn",
+   "text": "隐藏界面",
+   "rect": {
+    "x": 432,
+    "y": 326,
+    "w": 74,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-exit.mini-btn",
+   "text": "退出",
+   "rect": {
+    "x": 514,
+    "y": 326,
+    "w": 50,
+    "h": 44
+   },
+   "fs": 11.5,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "◀",
+   "rect": {
+    "x": 18,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "▶",
+   "rect": {
+    "x": 92,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "刹",
+   "rect": {
+    "x": 688,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button",
+   "text": "油",
+   "rect": {
+    "x": 762,
+    "y": 308,
+    "w": 64,
+    "h": 64
+   },
+   "fs": 20,
+   "contrast": 16.72,
+   "disabled": false
+  }
+ ],
+ "smallTargets": [],
+ "lowContrast": [],
+ "id": "city-D02-骑行-移动横屏",
+ "label": "真实地图 · 触屏骑行 HUD 与触控按钮"
+}

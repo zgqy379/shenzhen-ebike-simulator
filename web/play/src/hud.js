@@ -22,7 +22,8 @@ export function createHud(cfg) {
     shopPrompt: $('shop-prompt'), photoUI: $('photo-ui'), photoCount: $('photo-count'),
     saveCode: $('save-code'), saveInput: $('save-code-input'), btnCopyCode: $('btn-copy-code'),
     btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all'),
-    clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead')
+    clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead'),
+    ruleWarn: $('rule-warn')
   };
   let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
@@ -65,12 +66,17 @@ export function createHud(cfg) {
     setLoaderText(t) { if (el.loaderText) el.loaderText.textContent = t; },
     hideLoader() { if (el.loader) { el.loader.classList.add('hidden'); setTimeout(() => { el.loader.style.display = 'none'; }, 700); } },
     fail(msg) { if (el.loaderText) el.loaderText.textContent = msg; if (el.loader) el.loader.classList.add('error'); },
-    showStart() { el.start.classList.remove('hidden'); el.hud.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); },
-    showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); },
-    showPause(b) { el.pause.classList.toggle('hidden', !b); },
+    showStart() {
+      el.start.classList.remove('hidden'); el.hud.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden');
+      this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
+      setTimeout(() => { try { $('btn-start') && $('btn-start').focus({ preventScroll: true }); } catch (e) {} }, 60);
+    },
+    showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); this.setRuleWarn(''); },
+    showPause(b) { el.pause.classList.toggle('hidden', !b); if (b) this.setRuleWarn(''); },
     showResult(ending, st, best, extra = {}) {
       el.result.classList.remove('hidden');
       el.hud.classList.add('hidden');
+      this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
       el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村`;
       el.resultEnding.textContent = ending.title;
       el.resultSub.textContent = ending.sub;
@@ -94,6 +100,14 @@ export function createHud(cfg) {
       if (el.saveCode) el.saveCode.textContent = extra.saveCode || '—';
     },
     setSaveCode(code) { if (el.saveCode) el.saveCode.textContent = code || '—'; },
+    // 规则预警条（超速 / 逆行 / 驶入机动车道）：空字符串表示隐藏
+    setRuleWarn(text, kind = 'warn') {
+      if (!el.ruleWarn) return;
+      if (!text) { el.ruleWarn.classList.add('hidden'); el.ruleWarn.textContent = ''; el.ruleWarn.dataset.kind = ''; return; }
+      if (el.ruleWarn.textContent !== text) el.ruleWarn.textContent = text;
+      el.ruleWarn.dataset.kind = kind;
+      el.ruleWarn.classList.remove('hidden');
+    },
     setShopPrompt(spot) {
       if (!el.shopPrompt) return;
       if (!spot) { el.shopPrompt.classList.add('hidden'); return; }

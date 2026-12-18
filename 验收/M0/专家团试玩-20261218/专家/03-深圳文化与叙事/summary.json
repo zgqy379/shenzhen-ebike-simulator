@@ -1,0 +1,232 @@
+{
+  "persona": "在深圳骑电动车通勤多年的本地玩家 + 资深游戏叙事文案策划",
+  "reviewDate": "2026-12-18",
+  "scope": "Web 成品线经典五段（虚构压缩样板，58 事件/7 店铺/7 结局）与真实地图模式（车公庙 B口→白石洲 B口，OSRM 7.77km + OSM 368 建筑走廊）；M1 事件配置 12 个；开始页/HUD/结算/招牌/路牌静态文案；OSM 署名与第三方声明",
+  "scores": {
+    "shenzhenFlavor": 7,
+    "languageAuthenticity": 6,
+    "narrativeConsistency": 6,
+    "compliance": 6
+  },
+  "scoreNotes": {
+    "shenzhenFlavor": "糖水铺/柠檬茶/猪脚饭/肠粉/士多/城中村深巷/加班晚归/回南天与暴雨夜底色成立；经典模式把真实地名压进虚构样板，削弱沉浸边界。",
+    "languageAuthenticity": "有靓仔/食咩/十蚊/士多等粤语点缀；存在油钱错位、加班比喻误用、结果句式雷同与占位感字幕。",
+    "narrativeConsistency": "两套模式各自闭环；残留不存在的 S6 路段、真实地图写 7 天气而实际 4 时段、个别事件人物称呼脱节。",
+    "compliance": "OSM 署名完整、经典店铺均为品类名；但出现英文警用机构字样、真实银行/豪宅楼宇名进入可读文案、真实属地车牌前缀。"
+  },
+  "highlights": [
+    {
+      "title": "开始页导语有本地生活质感，不端着",
+      "evidence": "web/play/index.html；采集/classic/A01-开始界面-桌面.png、B05-开始界面-竖屏390x844.png",
+      "note": "“下班了。电动车还剩 40% 的电……不赶时间，就慢慢骑。”电量焦虑、赶时间、钻巷子回家都是深圳电鸡通勤真实心理。"
+    },
+    {
+      "title": "路边店品类贴合城中村与夜市生态，全为品类通名",
+      "evidence": "web/play/src/sim.js L33-39；web/showcase/src/sections.js L531-535；采集/classic/A05、A06、A11、A13",
+      "note": "老街糖水铺、手打柠檬茶、潮汕牛肉丸、隆江猪脚饭、肠粉王、24H 便利店、不夜城烧烤；街招含士多/奶茶/手机维修/配件批发，未挂真实品牌。"
+    },
+    {
+      "title": "限行规则落差叙事到位，与需求 S4 禁行一致",
+      "evidence": "web/showcase/src/sections.js L491-493；web/play/src/sim.js L12；web/play/src/events46.js R04；采集/classic/A10-S4步行街-推车.png",
+      "note": "公告牌“电动自行车全天禁行/请下车推行·违者罚款”，HUD“步行街·请下车推行”，事件结果“关掉电门，推着车穿过熙熙攘攘的步行街”。"
+    },
+    {
+      "title": "OSM 署名与第三方声明完整，合规底座扎实",
+      "evidence": "web/play/city.html L201；THIRD_PARTY_NOTICES.md；web/play/assets/CREDITS.md；采集/city/C01、D01",
+      "note": "“真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 仅作原型演示”；ODbL/OSRM/资产来源逐条列明。"
+    },
+    {
+      "title": "天气/时段标签在 HUD、toast、结算三处闭环一致",
+      "evidence": "web/play/src/climate.js；采集/classic/A13、采集/city/C03、C06、C09；playtest-metrics.json climate/time 字段",
+      "note": "夏·白天·晴 / 入夜·暴雨 / 雨夜 21:10 等措辞三处统一，无晴天标签配雨夜画面的穿帮。"
+    },
+    {
+      "title": "真实地图走廊路名来自 OSM 实测，地理可信",
+      "evidence": "web/play/data/city-route.json route.segments；web/play/src/city_map.js roadNameAt；采集/city/C03、C06",
+      "note": "深南大道、深南大道辅路、泰然三路/四路/五路、香蜜湖路辅路；起止门架“车公庙 B口”“白石洲 B口”，走廊与真实骑行路径吻合。"
+    }
+  ],
+  "issues": [
+    {
+      "id": "CUL-01",
+      "severity": "P0",
+      "area": "合规",
+      "title": "限行公告牌出现英文警用机构字样 SHENZHEN TRAFFIC POLICE",
+      "evidence": "web/showcase/src/sections.js L494；采集/classic/A10-S4步行街-推车.png 背景公告牌",
+      "impact": "可读文字直接命名真实警察机构，触碰 MEMORY 警用标识红线与需求 14.2 不仿制真实执法标识条款。",
+      "suggestion": "改为中性虚构标识，如 RESTRICTION ZONE 或 CITY MANAGEMENT；中文主信息保留；不得出现 POLICE、警徽、警用中英文字样。"
+    },
+    {
+      "id": "CUL-02",
+      "severity": "P1",
+      "area": "合规/地名",
+      "title": "真实地图开始页点名真实品牌楼宇：东海国际中心、招商银行大厦",
+      "evidence": "web/play/city.html L176；采集/city/C01-开始界面-桌面.png、D01-开始界面-移动横屏844x390.png",
+      "impact": "招商银行大厦含可识别银行品牌字号，东海国际中心为真实豪宅楼盘名；需求 14.2 要求真实品牌/地名/人物虚构，MEMORY 要求远景不出现形似真实地标高楼。",
+      "suggestion": "改为“深南大道两侧高层写字楼与塔楼，竹子林、白石洲一带”等片区泛称，去掉具体楼宇名。"
+    },
+    {
+      "id": "CUL-03",
+      "severity": "P1",
+      "area": "地名路名",
+      "title": "经典五段（虚构样板）使用真实地名/路名：科苑路、科苑科技园、科苑站 C 口、白石洲村、华强北、深南大道",
+      "evidence": "web/showcase/src/sections.js L263、L296、L352、L365、L417、L443、L482；web/play/index.html 导语；采集/classic/A01、A03、A10；需求 3.1；验收/M1/细节物表.md L202",
+      "impact": "需求 3.1 明确虚构样板不得使用真实道路名/行政区名；经典与真实两套共用白石洲/华强北/深南大道会让玩家分不清实景与虚构。",
+      "suggestion": "经典模式统一改虚构名：科苑路→科创大道/软件园支路；白石洲村→白沙村/白洲围；华强北电子市场→华业电子城；深南大道→深城大道；真实地名只留在 city.html。"
+    },
+    {
+      "id": "CUL-04",
+      "severity": "P1",
+      "area": "事件文案/数据一致性",
+      "title": "事件触发段标记残留不存在的 S6（P03/P04/F04/P10/F05）",
+      "evidence": "web/play/src/events46.js L73、L77、L102、L114、L115；分段表 L343-347",
+      "impact": "游戏只有 S1–S5，S6 属配置迁移残留，玩家会误以为还有第六段。",
+      "suggestion": "把 S5 / S6 统一改为 S5（跨段事件写 S4 / S5），同步核对 EVENT_CONTEXT 与分段触发表。"
+    },
+    {
+      "id": "CUL-05",
+      "severity": "P1",
+      "area": "事件文案",
+      "title": "P07 围观街头艺人结果误用“加班”比喻：听着听着，加了一小会儿班",
+      "evidence": "web/play/src/events46.js L91",
+      "impact": "主角已下班在路上，不存在加班；语义错位，读感出戏。",
+      "suggestion": "“你跟着哼了两句，多耗了一小会儿，才继续往前。”或“站在人群边上听完一段，耽误了几分钟。”"
+    },
+    {
+      "id": "CUL-06",
+      "severity": "P1",
+      "area": "结局结算",
+      "title": "真实地图结算平均速度 2003.1 km/h，数值一眼假",
+      "evidence": "web/play/src/city_main.js L238-242；采集/city/C09-终点结算.png；playtest-metrics.json city-result elapsed=13.97s、s=7734.7m",
+      "impact": "公式用固定路线长 7.8km 除以秒级用时，得出两千多 km/h 的荒谬均速，直接破坏写实定位。",
+      "suggestion": "按实际行驶里程÷实际用时计算；原型阶段若未累计里程，先隐藏平均速度卡片，只保留路线里程/骑行用时。"
+    },
+    {
+      "id": "CUL-07",
+      "severity": "P1",
+      "area": "界面文案",
+      "title": "真实地图数据条写“7 天气/时段氛围”，实际只有 4 个时段",
+      "evidence": "web/play/city.html L184；采集/city/C01、D01；chips：白天 15:30/黄昏 17:40/入夜 20:00/雨夜 21:10",
+      "impact": "7 天气是从经典页抄来的未改文案，玩家对照时段 chips 会发现对不上。",
+      "suggestion": "改为“4 时段 · 雨夜氛围”，与下方四时段选择对齐。"
+    },
+    {
+      "id": "CUL-08",
+      "severity": "P1",
+      "area": "事件文案/前后一致",
+      "title": "P01 描述未引入“老周”，结果文案突然点名老周",
+      "evidence": "web/play/src/events46.js L65-67、L193-195",
+      "impact": "事件内只说“一个外卖骑手”，结果写“你帮老周把餐送到路口”，人物关系脱节，玩家以为漏了剧情。",
+      "suggestion": "描述补称呼“外卖员老周车坏了”，或结果去掉人名改“外卖骑手”；见闻录条目名同步处理。"
+    },
+    {
+      "id": "CUL-09",
+      "severity": "P2",
+      "area": "事件文案/用词地道",
+      "title": "R08 电鸡后座载人结果用“油钱”，载体错位",
+      "evidence": "web/play/src/events46.js L181",
+      "impact": "电动车不收油钱，油钱是燃油车说法，地道度扣分。",
+      "suggestion": "改为“20 块电费/车费”或“辛苦费”。"
+    },
+    {
+      "id": "CUL-10",
+      "severity": "P2",
+      "area": "地名路名",
+      "title": "真实地图 HUD 对外 OSM 无名支路显示占位名“无名支路”（4 段）",
+      "evidence": "web/play/data/city-route.json route.segments；web/play/src/city_map.js roadNameAt；采集/city/C02、C03、C06；playtest-metrics cityHud.road",
+      "impact": "工程占位名直接外露在主 HUD，读感像未填完的半成品。",
+      "suggestion": "无支路名时回退上一条主路名（如深南大道辅路），或只显示下一段路名、当前段留空。"
+    },
+    {
+      "id": "CUL-11",
+      "severity": "P2",
+      "area": "合规边界",
+      "title": "车流车辆号牌使用真实属地简称：粤B·D6688",
+      "evidence": "web/showcase/src/world.js L1521；采集/classic/A05 底部车尾牌",
+      "impact": "粤 B 为真实车辆号牌属地代码，虽非品牌商标，但可被识别为真实地区制式号牌，属边界项。",
+      "suggestion": "原型阶段模糊号牌字符或改虚构牌（去掉真实属地代码）；上架前核实号牌外观合规要求。"
+    },
+    {
+      "id": "CUL-12",
+      "severity": "P2",
+      "area": "事件文案",
+      "title": "多条事件结果收尾句式雷同，情绪区分度低",
+      "evidence": "web/play/src/events46.js T02/T05/T06/T10/P02 等 outcome 组",
+      "impact": "结果多为“动作+安全”短句，模板感偏重，好/坏/平淡结果拉不开层次。",
+      "suggestion": "按类型补感官细节：好结果给温度（热豆浆、伞柄温度），坏结果给身体反应（后颈发紧、手心冒汗），平淡结果给环境声。"
+    },
+    {
+      "id": "CUL-13",
+      "severity": "P2",
+      "area": "事件文案/时令",
+      "title": "F01 落叶在深圳常绿植被背景下略出戏",
+      "evidence": "web/play/src/events46.js F01；需求 7.5 南方常绿植被",
+      "impact": "容易被误读成北方秋天景象。",
+      "suggestion": "改为“几片被风卷下来的落叶贴着路面滚过去”，收窄为风卷残叶。"
+    },
+    {
+      "id": "CUL-14",
+      "severity": "P2",
+      "area": "事件文案",
+      "title": "M1 配置 R01 字幕“上面那个在喊你靠边”指代含糊",
+      "evidence": "game/Assets/Config/Events/R01.json L31",
+      "impact": "事件对象是无人机，“上面那个”指代不明，字幕未承担交代对象的功能。",
+      "suggestion": "“路口上方的无人机在喊你靠边。”"
+    },
+    {
+      "id": "CUL-15",
+      "severity": "P2",
+      "area": "店铺招牌",
+      "title": "S5 深巷“按摩/足浴/棋牌/网咖/住宿”招牌组合偏暧昧暗示",
+      "evidence": "web/showcase/src/world.js 招牌组；采集/classic/A05、A11、A13",
+      "impact": "全球发行下，招牌组合加粉紫霓虹容易被读作擦边业态。",
+      "suggestion": "保留士多/维修/发廊/水果/裁缝等中性品类；足浴按摩换“推拿馆/水疗”或撤下；降低粉紫灯色饱和度。"
+    },
+    {
+      "id": "CUL-16",
+      "severity": "P2",
+      "area": "合规/数据",
+      "title": "R03 闯红灯罚款 300 元需求标注待核，当前直接落确定值",
+      "evidence": "web/play/src/events46.js L171、L269；需求文档 7.3 R03 L512",
+      "impact": "罚款金额未对照现行条例核验，存在法规准确性风险；同库 R01/R06 的 50 元也应一并核对。",
+      "suggestion": "上架前核实现行处罚标准；原型文案可写“罚款（金额以现行条例为准）”，待核数字不做确定值。"
+    },
+    {
+      "id": "CUL-17",
+      "severity": "P2",
+      "area": "界面文案/一致性",
+      "title": "经典模式 HUD 真实地名与 S3 导向牌深南大道同屏，玩家难分虚构与实景",
+      "evidence": "采集/classic/A03 HUD；web/showcase/src/sections.js L417；index.html 与 city.html 入口对照",
+      "impact": "真实地名同时出现在虚构段与真实段，地理参照会串。",
+      "suggestion": "随 CUL-03 完成虚构化后，开始页或 S1 门架明示“本段为虚构样板街景”；两套入口文案互相区分（经典=虚构样板，真实地图=OSM 走廊）。"
+    },
+    {
+      "id": "CUL-18",
+      "severity": "P2",
+      "area": "事件文案/价格手感",
+      "title": "两处肠粉价格不一致：事件摊车 4 元，店铺肠粉王 8 元",
+      "evidence": "web/play/src/events46.js L77-78；web/play/src/sim.js L37",
+      "impact": "同屏出现两个肠粉价位，价格手感失真；需求 7.5 给定摊车 4 元属设定沿用。",
+      "suggestion": "统一口径：点明摊车与堂食差价，或全库拉到 6–10 元贴近行情。"
+    },
+    {
+      "id": "CUL-19",
+      "severity": "P2",
+      "area": "M1 配置文案",
+      "title": "F02“这个颜色挺好看的”、F05“下班了，街上热闹起来”占位感/AI 味偏重",
+      "evidence": "game/Assets/Config/Events/F02.json L10；game/Assets/Config/Events/F05.json",
+      "impact": "M1 配置尚未接引擎，但字幕若沿用，缺乏主角视角与具体对象，有模板占位味。",
+      "suggestion": "F02 改“写字楼一格一格亮起来，灯光铺在路面上”；F05 改“蒸笼掀开，一团白汽在路灯底下腾起来”，用画面细节代替评价句。"
+    }
+  ],
+  "top5": ["CUL-01", "CUL-02", "CUL-03", "CUL-06", "CUL-07"],
+  "unverified": [
+    "未用无头浏览器逐条触发 46 个扩展事件；事件文案基于源码、M1 JSON 与已采集截图/度量 JSON 核对，个别弹窗措辞以引擎接线后为准。",
+    "罚款金额（50/300 元）未对照现行深圳地方条例核验；需求 R03 自标待核。",
+    "截图分辨率有限，A01/A03 右侧绿色灯箱等小字招牌未能逐字辨认，不能排除近似真实品牌字样，需放大复核。",
+    "M1 JSON 为散文式数据底座，尚未接入 Web 成品线，其字幕/选择文案不代表当前游戏内最终显示。",
+    "经典模式保留真实地名未见明确决策记录，本报告按需求 3.1 视为待处理项；若为有意占位需在决策记录补记理由。",
+    "价格手感未做行情抽样，仅按本地通勤经验判断，M0 阶段不作为验收硬门槛。",
+    "已知限制未重复计入：行人仅 walk、车流剪影、门架牌偏大、低端 GPU 未测、不宣称 3A、建筑为 OSM 轮廓+程序化立面非实景还原。"
+  ]
+}

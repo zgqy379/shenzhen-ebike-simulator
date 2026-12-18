@@ -1,0 +1,522 @@
+{
+ "at": "2026-12-18T04:42:28.806Z",
+ "viewport": {
+  "w": 1440,
+  "h": 810,
+  "dpr": 1
+ },
+ "bodyClasses": "",
+ "doc": {
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 810,
+  "ch": 810
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "result-screen": {
+   "shown": true,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": "到家 · 白石洲地铁站 B口\n兜风到家\n不赶时间，7.8 km 的回家路兜完了，路上看了 20 分钟的风景。\n7.8 km\n实际骑行里程\n20:00\n有效骑行用时\n23.3\n平均速度 km/h\n—\n评级（仅挑战）\n自由兜风完成 1 次 · 试试「路线挑战」留下计时记录\n再骑一次\n换个时段 / 玩法\n回五段章节"
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 530,
+    "y": 18,
+    "w": 380,
+    "h": 33
+   }
+  },
+  "top-actions": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 1154,
+    "y": 752,
+    "w": 264,
+    "h": 36
+   }
+  },
+  "route-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 265,
+    "h": 119
+   }
+  },
+  "mini-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 1230,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 24,
+    "y": 673,
+    "w": 188,
+    "h": 117
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 538,
+    "y": 758,
+    "w": 364,
+    "h": 30
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 18,
+ "textEls": [
+  {
+   "sel": "div#result-kicker.kicker",
+   "text": "到家 · 白石洲地铁站 B口",
+   "rect": {
+    "x": 469,
+    "y": 268,
+    "w": 502,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.44,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2#result-title",
+   "text": "兜风到家",
+   "rect": {
+    "x": 469,
+    "y": 288,
+    "w": 502,
+    "h": 48
+   },
+   "fs": 40,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#result-sub.rsub",
+   "text": "不赶时间，7.8 km 的回家路兜完了，路上看了 20 分钟的风景。",
+   "rect": {
+    "x": 469,
+    "y": 340,
+    "w": 502,
+    "h": 21
+   },
+   "fs": 13,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-dist",
+   "text": "7.8 km",
+   "rect": {
+    "x": 469,
+    "y": 390,
+    "w": 118,
+    "h": 28
+   },
+   "fs": 23,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "实际骑行里程",
+   "rect": {
+    "x": 469,
+    "y": 425,
+    "w": 63,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 6.97,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-time",
+   "text": "20:00",
+   "rect": {
+    "x": 595,
+    "y": 390,
+    "w": 118,
+    "h": 28
+   },
+   "fs": 23,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "有效骑行用时",
+   "rect": {
+    "x": 595,
+    "y": 425,
+    "w": 63,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 6.97,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-avg",
+   "text": "23.3",
+   "rect": {
+    "x": 720,
+    "y": 390,
+    "w": 118,
+    "h": 28
+   },
+   "fs": 23,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span",
+   "text": "平均速度 km/h",
+   "rect": {
+    "x": 720,
+    "y": 425,
+    "w": 70,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 6.97,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "b#r-rating",
+   "text": "—",
+   "rect": {
+    "x": 846,
+    "y": 390,
+    "w": 118,
+    "h": 28
+   },
+   "fs": 23,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.44,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "span#r-rating-label",
+   "text": "评级（仅挑战）",
+   "rect": {
+    "x": 846,
+    "y": 425,
+    "w": 74,
+    "h": 15
+   },
+   "fs": 10.5,
+   "fw": "400",
+   "color": "rgb(163, 156, 142)",
+   "contrast": 6.97,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#result-best",
+   "text": "自由兜风完成 1 次 · 试试「路线挑战」留下计时记录",
+   "rect": {
+    "x": 469,
+    "y": 464,
+    "w": 502,
+    "h": 18
+   },
+   "fs": 11.5,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.02,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-again.btn-primary",
+   "text": "再骑一次",
+   "rect": {
+    "x": 469,
+    "y": 498,
+    "w": 278,
+    "h": 46
+   },
+   "fs": 18,
+   "fw": "400",
+   "color": "rgb(26, 18, 4)",
+   "contrast": 10.2,
+   "letterSpacing": "0.72px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "button#btn-back-start.btn-ghost",
+   "text": "换个时段 / 玩法",
+   "rect": {
+    "x": 755,
+    "y": 498,
+    "w": 116,
+    "h": 46
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "a.btn-ghost",
+   "text": "回五段章节",
+   "rect": {
+    "x": 879,
+    "y": 498,
+    "w": 93,
+    "h": 46
+   },
+   "fs": 12.5,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.14,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 633,
+    "y": 347,
+    "w": 174,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 611,
+    "y": 375,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 708,
+    "y": 446,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器真实地图场景",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-again.btn-primary",
+   "text": "再骑一次",
+   "rect": {
+    "x": 469,
+    "y": 498,
+    "w": 278,
+    "h": 46
+   },
+   "fs": 18,
+   "contrast": 10.2,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-back-start.btn-ghost",
+   "text": "换个时段 / 玩法",
+   "rect": {
+    "x": 755,
+    "y": 498,
+    "w": 116,
+    "h": 46
+   },
+   "fs": 12.5,
+   "contrast": 16.14,
+   "disabled": false
+  },
+  {
+   "sel": "a.btn-ghost",
+   "text": "回五段章节",
+   "rect": {
+    "x": 879,
+    "y": 498,
+    "w": 93,
+    "h": 46
+   },
+   "fs": 12.5,
+   "contrast": 16.14,
+   "disabled": false,
+   "href": "./index.html"
+  }
+ ],
+ "smallTargets": [],
+ "lowContrast": [],
+ "id": "city-C09-终点结算",
+ "label": "真实地图 · 终点结算（自由兜风 · 有效用时 20:00 · 均速 23.3 km/h）"
+}

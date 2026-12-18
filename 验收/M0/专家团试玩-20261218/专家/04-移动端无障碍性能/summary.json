@@ -1,0 +1,183 @@
+{
+  "persona": "资深移动端 H5/小游戏体验负责人 兼 无障碍评审（移动端/无障碍/性能体验官）",
+  "scores": {
+    "touchUsability": 5,
+    "smallLayout": 6,
+    "readability": 6,
+    "a11yKeyboard": 2,
+    "loadOffline": 6,
+    "perfRisk": 5
+  },
+  "highlights": [
+    "844×390 下开始/暂停/结算基本一屏不滚动：经典开始 doc 390/390、暂停面板 640×350；城市结算面板 560×314，无横向滚动（probe-result.json / probe-result-fit.json）。",
+    "主操作踏板尺寸够用：经典油门/刹车 80×80、鸣笛 56×56；城市踏板 62×62，拇指落点明确。",
+    "配色不单靠颜色传信息：天气/事件类别除色块外均有中文标签，限速/危险/推行徽标有文字可读。",
+    "离线 PWA 已落地：两页均注册 sw.js，预缓存 154 项，断网二次访问可复用。",
+    "音频自动播放策略合规：首次用户手势后才创建/恢复 AudioContext，经典模式有静音开关。"
+  ],
+  "issues": [
+    {
+      "id": "M-01",
+      "severity": "P0",
+      "area": "键盘可达性",
+      "title": "经典模式键盘 Tab 被拦截，纯键盘无法聚焦任何按钮、进不了游戏",
+      "evidence": "probe-result.json viewports.landscape-844x390.classic.tabTrace 16 次 Tab 焦点全落 body；flows.classicKeyboard.afterEnter='ready'；拦截代码 web/play/src/input.js L42 Tab preventDefault。开始界面 28 个可交互元素。",
+      "impact": "键盘/读屏/外接键盘玩家打不开游戏，事件数字键选择前无入口可达。",
+      "suggestion": "仅在 phase==='playing' 拦截方向键，Tab 永不 preventDefault；按钮保持原生焦点顺序，补 Enter/Space 激活；两页焦点模型统一。"
+    },
+    {
+      "id": "M-02",
+      "severity": "P0",
+      "area": "触屏可用性",
+      "title": "城市模式触屏没有暂停/继续入口",
+      "evidence": "city.html L162-166 #top-actions 仅 画质/隐藏界面/退出；探针两视口 city.controls 无暂停/继续；city_main.js L653-654 仅 pause()/resume() 状态切换无 UI 绑定；D02 截图 采集/city/D02-骑行-移动横屏.png。",
+      "impact": "触屏玩家途中无法暂停，来电/切后台/调时段只能退出重开，进度丢失。",
+      "suggestion": "top-actions 增加暂停按钮（暂停态变继续），加轻量暂停浮层（继续/退出）；visibilitychange 切后台自动暂停。"
+    },
+    {
+      "id": "M-03",
+      "severity": "P0",
+      "area": "触屏热区",
+      "title": "触控热区普遍低于 44×44 CSS px",
+      "evidence": "探针经典横屏 28 控件中 25 个 <44px、城市 16 个中 12 个 <44px：经典 chips 20×25~43×25、图标按钮 46×38；城市 mini-btn 78×27/77×27/44×27、时段 chip 65×31、返回链接 76×17。原始采集 B01/D01 ui JSON；CSS city.html L52 .mini-btn padding 6px 10px。",
+      "impact": "手指粗/潮湿屏幕下易误触，单手骑行操作成本高。",
+      "suggestion": "触控目标最小 44×44，间距 ≥8；chips 行高 ≥36；图标按钮 height 44；mini-btn padding 撑到 44 高；文字链接包 ≥44 高可点区。"
+    },
+    {
+      "id": "M-04",
+      "severity": "P1",
+      "area": "触屏布局/HUD 遮挡",
+      "title": "城市转向踏板压住速度簇，关键 HUD 被遮挡",
+      "evidence": "探针 ride.containers：pad-left ◀ x18 y310 62×62、▶ x90 y310 62×62；speed-cluster x24 y294 188×76；D02 ui JSON：speed-cluster×hud 14288、pad-left×speed-cluster 8308（◀3360/▶3720）；截图 采集/city/D02-骑行-移动横屏.png。",
+      "impact": "骑行中看不清车速/时段/画质，低头辨认增加事故风险。",
+      "suggestion": "速度簇上移到左上路牌下方或缩成左上细条，踏板沉到底部安全区，垂直分层不叠；844 宽下速度簇宽 ≤150px。"
+    },
+    {
+      "id": "M-05",
+      "severity": "P1",
+      "area": "触屏布局",
+      "title": "事件卡弹出后摇杆/踏板未隐藏，选项左缘被触控区压住",
+      "evidence": "B03 ui JSON：event-banner x94 y83 w520 h283；joy-zone×event-layer 7656、telemetry×event-layer 8814；选项 483×53；截图 采集/classic/B03-事件卡-移动横屏.png；结构 index.html L368-372 #touch-ui。",
+      "impact": "点选项易触发转向/油门，选项命中率下降。",
+      "suggestion": "事件弹出时 #touch-ui pointer-events:none（或隐藏踏板/摇杆），选项层 z-index 置顶；选项内边距 ≥16px，热区全宽保持。"
+    },
+    {
+      "id": "M-06",
+      "severity": "P1",
+      "area": "无障碍语义",
+      "title": "aria 语义整体缺失：无 aria-label/role/aria-pressed",
+      "evidence": "探针两页 ariaCount=0；Grep web/play/src 与 HTML 无 aria-*/role=；index.html L320 canvas 无 tabindex，city.html L140 canvas tabindex=0 但无说明；选中态仅靠 .active 与颜色。",
+      "impact": "读屏用户听不到控件是什么/是否选中，键盘焦点落不到画面，与移动端上架无障碍要求有差距。",
+      "suggestion": "按钮补 aria-label，开关 chip 补 aria-pressed；摇杆 role=slider + aria-valuemin/max/now；canvas role=application + aria-label，经典 canvas 加 tabindex=0；补 :focus-visible 焦点描边。"
+    },
+    {
+      "id": "M-07",
+      "severity": "P1",
+      "area": "动效无障碍",
+      "title": "未支持 prefers-reduced-motion，闪白/抖动/粒子不可减弱",
+      "evidence": "探针 rmCss=false、rmMatch=false；闪白 hud.js L201-212（lightning 220ms）；抖动 main.js L512-514/L597/L638/L809；粒子 climate_fx.js L136-216；flash 过渡 index.html L229-230。",
+      "impact": "闪光/抖动可能诱发眩晕不适，前庭敏感用户无法关闭。",
+      "suggestion": "JS 监听 matchMedia reduced-motion，reduce 时关闭 shake/flash/粒子 burst；CSS 媒体查询兜底压缩动画过渡；设置菜单补「减弱动效」开关。"
+    },
+    {
+      "id": "M-08",
+      "severity": "P1",
+      "area": "可读性/对比度",
+      "title": "部分文字对比度不达 WCAG AA（场景 chips 3.97，11.5px）",
+      "evidence": "B01/B04 ui JSON 与探针 controls：4 个经典场景 chip cr=3.97（--faint rgba(242,236,224,.45)，11.5px）；未激活 chips cr 9.33 达标但字号偏小；城市返回链接 cr 9.34。",
+      "impact": "小字在夜景/路面反光下难辨认，低视力用户读取吃力。",
+      "suggestion": "正文/标签 ≥12px；faint 对比度提到 ≥4.5:1（不透明度 .62+ 或压深底色）；未激活 chip 文字不低于 .5 透明度，按钮文字对比度统一复核。"
+    },
+    {
+      "id": "M-09",
+      "severity": "P1",
+      "area": "竖屏布局",
+      "title": "竖屏 390×844 未做布局适配，且无横屏提示",
+      "evidence": "B05 截图 采集/classic/B05-开始界面-竖屏390x844.png：S4/S5 标签挤压换行、天气行换行重叠；探针 portrait：城市 mini-card 138×159、pad y764 62×62、top-actions y721；doc 844/844 无滚动但贴边。竖屏骑行态未实拍（推断）。",
+      "impact": "竖屏手机用户进入后界面拥挤、可点区域变小，且不知道该转屏。",
+      "suggestion": "检测 portrait + coarse 给横屏提示浮层；竖屏二选一：单列上下分栏收紧，或明确不支持并引导转横屏；补竖屏骑行截图回归。"
+    },
+    {
+      "id": "M-10",
+      "severity": "P1",
+      "area": "加载与离线体积",
+      "title": "首包 38.17 MB / 154 项，移动端首载与存储压力大",
+      "evidence": "probe-result.json offline：count 154、totalBytes 40022431、totalMB 38.17、missing 0；最大项 沥青法线 4.94MB、漫反射 3.08MB、SmileySans 字体 2.63MB、粗糙度 2.23MB、AO 2.04MB、three.module 1.27MB；清单 precache-manifest.json；音频 4.42MB。",
+      "impact": "移动网络首载慢、占本地存储，低端机内存/解压压力大。",
+      "suggestion": "纹理改 Basis/ETC2/WebP 并降分辨率，非关键贴图延迟加载；字体子集化拆 woff2；three 按需拆分；manifest 分首屏/场景两类后台预缓存。"
+    },
+    {
+      "id": "M-11",
+      "severity": "P1",
+      "area": "结算面板布局",
+      "title": "经典结算面板在 844×390 横屏纵向溢出，主按钮落在折叠线以下",
+      "evidence": "shots/classic-result2-844x390.png：统计两行/本地最佳/见闻录占满画面下沿，存档码行与再骑一局/回到开始未入镜；shots/classic-result2-390x844.png 竖屏面板 343×613（y16 底 629）按钮 y570-633 可见；probe-result-fit2.json 844 面板 rect 因状态机时序差读成 0×0；CSS index.html L252-256 结果网格、L279 panel max-height:calc(100vh - 56px)，短横屏未单列收紧或内部滚动。",
+      "impact": "横屏玩家看完结算后找不到再骑一局，无法从结算页回到骑行，信息也被裁切。",
+      "suggestion": "短横屏（≤560px 高）结果网格收 2 列、压缩行距/字号，面板 max-height:100vh + overflow-y:auto；结算打开焦点落到再骑一局，按钮行不被裁出视口。"
+    },
+    {
+      "id": "M-12",
+      "severity": "P2",
+      "area": "无障碍/缩放",
+      "title": "视口缩放被禁用，低视力用户无法放大页面",
+      "evidence": "index.html L5 maximum-scale=1, user-scalable=no；city.html L5 user-scalable=no。",
+      "impact": "低视力/老花用户无法放大 HUD 与文字，与无障碍惯例冲突。",
+      "suggestion": "去掉 maximum-scale 与 user-scalable=no；游戏手势用 touch-action:none 局部控制，不在 meta 全局禁缩放。"
+    },
+    {
+      "id": "M-13",
+      "severity": "P2",
+      "area": "音频",
+      "title": "城市模式无音频，也无静音/声音说明入口",
+      "evidence": "city_main.js audioOn=false，不创建音频总线；顶部无声音按钮；开始页未说明无声；经典有声音/配乐开关。",
+      "impact": "玩家不知道本模式为何无声；与经典体验不一致。",
+      "suggestion": "对齐补环境音与静音入口；M0 若保留无声，开始页脚注写明「本模式暂不包含音频」。"
+    },
+    {
+      "id": "M-14",
+      "severity": "P2",
+      "area": "错误态",
+      "title": "加载失败/WebGL 失败错误态无重试按钮",
+      "evidence": "经典 loader.error 红字；城市 error-box 文本 city_main.js L89-92；资源/WebGL2 失败仅显示文字，无重试操作。",
+      "impact": "网络波动或设备不支持时玩家卡死在错误页，无法自行恢复。",
+      "suggestion": "错误框加重试（location.reload 或重走 init）；区分「网络失败可重试」与「设备不支持 WebGL」。"
+    },
+    {
+      "id": "M-15",
+      "severity": "P2",
+      "area": "交互防误触",
+      "title": "城市退出无二次确认，误点丢失骑行进度",
+      "evidence": "btn-exit 直接绑 backToStart()，city_main.js L474、L230-234；骑行中误触即退回开始页。",
+      "impact": "误触退出后里程/时长不保留。",
+      "suggestion": "退出前弹确认浮层「继续骑行/退出本次行程」；已骑里程在结算页可回看。"
+    },
+    {
+      "id": "M-16",
+      "severity": "P2",
+      "area": "布局对齐",
+      "title": "暂停面板主按钮与 ghost 按钮纵向错位",
+      "evidence": "probe-result-fit.json 844x390.pause.btns：继续骑行 x51 y340 536×43；重新开始 x597 y330 90×53；B04 截图 采集/classic/B04-暂停-移动横屏.png。",
+      "impact": "按钮基线/高度不一致，视觉与点按感受偏糙。",
+      "suggestion": "同一行垂直居中对齐；ghost 高度统一 43px、字号 12.5px，内边距对称。"
+    },
+    {
+      "id": "M-17",
+      "severity": "P2",
+      "area": "安全区",
+      "title": "城市安全区只处理上下，左右未适配",
+      "evidence": "city.html L13 仅定义 --safe-t/--safe-b；route-card L22、mini-card L32、踏板 L115 用固定 18/22px；经典四向 safe 已用 index.html L33-36。",
+      "impact": "横屏刘海/圆角/横握遮挡时卡片与踏板可能贴边。",
+      "suggestion": "城市补 --safe-l/--safe-r，卡片/踏板定位引用安全区；横屏左右内边距 ≥安全区值。"
+    },
+    {
+      "id": "M-18",
+      "severity": "P2",
+      "area": "键盘焦点管理",
+      "title": "开始/结算态焦点仍先走 HUD 控件，焦点循环未隔离",
+      "evidence": "探针 landscape-844x390.city.tabTrace：Tab 顺序先 top-actions（画质/隐藏/退出）→ 踏板 → 时段 chip → 开始按钮；HUD 控件在面板之上仍可聚焦。",
+      "impact": "键盘/读屏焦点顺序与视觉层级不符，面板内操作来回跳。",
+      "suggestion": "开始/结算/暂停态把 HUD 控件设 inert 或 tabindex=-1；焦点在面板内循环，面板关闭后恢复。"
+    }
+  ],
+  "top5": ["M-01", "M-02", "M-03", "M-04", "M-06"]
+}

@@ -115,6 +115,21 @@ async function main() {
       check('quality: 切回电影档', ms === 'movie');
     }
 
+    // ---------- 5b. 定位：自由兜风 / 路线挑战（开始界面） ----------
+    const startUi = await page.evaluate(() => ({
+      modes: [...document.querySelectorAll('#cli-mode .chip')].map(c => ({ k: c.dataset.mode, t: c.textContent.trim(), active: c.classList.contains('active') })),
+      emoji: /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u.test(document.body.innerText),
+      text: document.body.innerText,
+      foot: document.querySelector('.start-foot').innerText,
+      kicker: document.querySelector('#start-screen .kicker').textContent
+    }));
+    rec.metrics.startUi = { modes: startUi.modes, kicker: startUi.kicker, emoji: startUi.emoji };
+    check('mode: 开始界面提供「自由兜风 / 路线挑战 · 计时」两档玩法（默认自由兜风）',
+      startUi.modes.length === 2 && startUi.modes[0].k === 'free' && startUi.modes[0].active === true && startUi.modes[1].k === 'challenge' && startUi.modes[0].t.includes('兜风') && startUi.modes[1].t.includes('挑战'),
+      startUi.modes);
+    check('copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），并注明「静音原型」与数据署名',
+      startUi.emoji === false && !/OSM 2026|WEB 成品线/.test(startUi.text) && startUi.foot.includes('OpenStreetMap') && startUi.foot.includes('静音'), { emoji: startUi.emoji, kicker: startUi.kicker });
+
     // ---------- 6. 开始骑行 + HUD + 小地图 ----------
     await page.click('#btn-start', { timeout: SLOW_TIMEOUT });
     await sleep(LITE ? 500 : 900);
@@ -179,6 +194,9 @@ async function main() {
       await shot(file, label);
     }
     await page.evaluate(() => window.__city.setTime('day'));
+    const modeTexts = Object.fromEntries(looks.map(l => [l[0], rec.metrics['look_' + l[0]].mode]));
+    const emojiRe = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+    check('copy: 时段标签为纯文字（白天 · 晴 / 黄昏 / 入夜 / 雨夜），无 emoji', !emojiRe.test(Object.values(modeTexts).join('')) && modeTexts.day === '白天 · 晴' && modeTexts.dusk === '黄昏' && modeTexts.night === '入夜' && modeTexts.rain === '雨夜', modeTexts);
     await sleep(300);
 
     // ---------- 9. 帧率与绘制规模 ----------
@@ -195,23 +213,57 @@ async function main() {
       check('perf: lite 降级渲染可出帧（draw calls ≥ 50、三角面 ≥ 100k）', perf.calls >= 50 && perf.tris >= 100000, rec.metrics.perf);
     }
 
-    // ---------- 10. 暂停 / HUD 隐藏 ----------
+    // ---------- 10. 暂停面板 / 冻结 / HUD 隐藏恢复 / 退出确认 ----------
+    await page.evaluate(() => window.__city.resetBest());
     await page.keyboard.press('KeyH');
-    await sleep(200);
-    const hid = await page.evaluate(() => document.body.classList.contains('hide-hud'));
-    await page.keyboard.press('KeyH');
-    await sleep(200);
-    const shown = await page.evaluate(() => !document.body.classList.contains('hide-hud'));
-    check('ui: H 键隐藏/恢复 HUD', hid === true && shown === true, { hid, shown });
-    await page.keyboard.press('Escape');
-    await sleep(200);
-    const p1 = await page.evaluate(() => window.__city.getState().paused);
-    await page.keyboard.press('Escape');
-    await sleep(200);
-    const p2 = await page.evaluate(() => window.__city.getState().paused);
-    check('ui: Esc 暂停/继续', p1 === true && p2 === false, { p1, p2 });
+    await sleep(250);
+    const hid = await page.evaluate(() => ({ hide: document.body.classList.contains('hide-hud'), restore: window.__city.getHud().restoreVisible }));
+    await page.click('#btn-restore-hud');
+    await sleep(300);
+    const shown = await page.evaluate(() => ({ hide: document.body.classList.contains('hide-hud'), restore: window.__city.getHud().restoreVisible, speed: window.__city.getHud().speed }));
+    check('ui: H 键隐藏 HUD 后出现「显示界面」浮钮，点它即可恢复（不再软锁）', hid.hide === true && hid.restore === true && shown.hide === false && shown.restore === false && shown.speed !== '', { hid, shown });
 
-    // ---------- 11. 终点结算 → 再骑一次 → 返回开始 ----------
+    await page.evaluate(() => { window.__city.setTime('rain'); window.__city.teleport(300, 6.9); });
+    await sleep(350);
+    await page.keyboard.press('Escape');
+    await sleep(200);
+    const pa = await page.evaluate(() => ({ st: window.__city.getState(), hud: window.__city.getHud(), sample: window.__city.freezeSample() }));
+    await sleep(1200);
+    const pb = await page.evaluate(() => ({ st: window.__city.getState(), hud: window.__city.getHud(), sample: window.__city.freezeSample() }));
+    rec.metrics.pause = { pa: pa.sample, pb: pb.sample, elapsedA: pa.st.elapsed, elapsedB: pb.st.elapsed };
+    check('pause: Esc 弹出真正的暂停面板（继续 / 重新开始 / 结束并退出），HUD 隐藏', pa.st.paused === true && pa.hud.pauseVisible === true && pa.hud.hudHidden === true && pb.hud.pauseVisible === true, { paused: pa.st.paused, pauseVisible: pa.hud.pauseVisible, hudHidden: pa.hud.hudHidden });
+    check('pause: 暂停 1.2s 内车流 / 行人 / 雨线 / 计时全部冻结',
+      JSON.stringify(pa.sample.trafficS) === JSON.stringify(pb.sample.trafficS) && JSON.stringify(pa.sample.rain) === JSON.stringify(pb.sample.rain) && JSON.stringify(pa.sample.pedsX) === JSON.stringify(pb.sample.pedsX) && Math.abs(pb.sample.elapsed - pa.sample.elapsed) < 0.05,
+      { traffic: [pa.sample.trafficS, pb.sample.trafficS], rain: [pa.sample.rain, pb.sample.rain], peds: [pa.sample.pedsX, pb.sample.pedsX], elapsed: [pa.sample.elapsed, pb.sample.elapsed] });
+    await shot('07-暂停面板.png', '城市模式暂停面板：继续骑行 / 重新开始 / 结束并退出 + 时段切换');
+    await page.click('#btn-resume');
+    await sleep(300);
+    const resumed = await page.evaluate(() => ({ paused: window.__city.getState().paused, pauseVisible: window.__city.getHud().pauseVisible, hudHidden: window.__city.getHud().hudHidden }));
+    check('pause: 点「继续骑行」→ 恢复骑行，面板收起，HUD 回来', resumed.paused === false && resumed.pauseVisible === false && resumed.hudHidden === false, resumed);
+
+    await page.click('#btn-exit');
+    await sleep(250);
+    const cf = await page.evaluate(() => ({ st: window.__city.getState(), hud: window.__city.getHud() }));
+    await page.click('#btn-confirm-cancel');
+    await sleep(300);
+    const cfCancel = await page.evaluate(() => ({ st: window.__city.getState(), hud: window.__city.getHud() }));
+    check('exit: 骑行中点「退出」先弹确认，不直接丢进度；取消后继续骑行', cf.hud.confirmVisible === true && cf.hud.startVisible === false && cf.st.phase === 'playing' && cfCancel.hud.confirmVisible === false && cfCancel.st.paused === false && cfCancel.st.phase === 'playing', { confirmShown: cf.hud.confirmVisible, pausedAfterCancel: cfCancel.st.paused });
+    await page.keyboard.press('Escape');
+    await sleep(200);
+    await page.click('#btn-quit-city');
+    await sleep(250);
+    const quitConfirm = await page.evaluate(() => ({ st: window.__city.getState(), hud: window.__city.getHud() }));
+    check('exit: 暂停面板点「结束并退出」同样走二次确认', quitConfirm.hud.confirmVisible === true && quitConfirm.hud.startVisible === false && quitConfirm.st.phase === 'playing', { confirmVisible: quitConfirm.hud.confirmVisible, phase: quitConfirm.st.phase });
+    await page.click('#btn-confirm-exit');
+    await sleep(350);
+    const quitDone = await page.evaluate(() => ({ st: window.__city.getState(), hud: window.__city.getHud() }));
+    check('exit: 确认退出 → 回到开始界面、elapsed 归零、HUD 隐藏', quitDone.st.phase === 'ready' && quitDone.hud.startVisible === true && quitDone.hud.hudHidden === true && quitDone.st.elapsed === 0, { phase: quitDone.st.phase, elapsed: quitDone.st.elapsed, start: quitDone.hud.startVisible });
+    await page.click('#btn-start');
+    await sleep(LITE ? 400 : 700);
+    await page.evaluate(() => window.__city.setTime('day'));
+    await sleep(200);
+
+    // ---------- 11. 终点结算（均速口径）→ 再骑一次 → 路线挑战评级与最佳 → 返回开始 ----------
     const elBefore = await page.evaluate(() => window.__city.getState().elapsed);
     await page.evaluate(() => window.__city.finish());
     await sleep(450);
@@ -219,24 +271,66 @@ async function main() {
       st: window.__city.getState(),
       visible: !document.getElementById('result-screen').classList.contains('hidden'),
       dist: document.getElementById('r-dist').textContent, time: document.getElementById('r-time').textContent, avg: document.getElementById('r-avg').textContent,
-      hud: window.__city.getHud()
+      rating: document.getElementById('r-rating').textContent, best: document.getElementById('result-best').textContent,
+      result: window.__city.getResult(), hud: window.__city.getHud()
     }));
-    rec.metrics.result = { dist: res.dist, time: res.time, avg: res.avg, phase: res.st.phase, elapsedBefore: elBefore };
-    check('finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss、均速）',
-      res.st.phase === 'finished' && res.visible === true && res.hud.resultVisible === true && res.dist === '7.8 km' && /^\d+:\d{2}$/.test(res.time) && parseFloat(res.avg) > 0,
-      rec.metrics.result);
-    await shot('06-终点结算.png', '终点结算：白石洲 B口 · 7.8 km 真实地图里程、骑行用时、平均速度');
+    rec.metrics.result = { dist: res.dist, time: res.time, avg: res.avg, rating: res.rating, phase: res.st.phase, elapsedBefore: elBefore, mode: res.st.mode };
+    check('finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss）',
+      res.st.phase === 'finished' && res.visible === true && res.hud.resultVisible === true && res.dist === '7.8 km' && /^\d+:\d{2}$/.test(res.time), rec.metrics.result);
+    check('finish: 有效时长 < 30s 时均速显示「—」而非荒谬值（旧口径曾显示 27985.3 km/h）', res.avg === '—' && res.result && res.result.avg === null && res.result.timed === false, { avg: res.avg, result: res.result });
+    await shot('06-终点结算.png', '终点结算：白石洲 B口 · 7.8 km 真实地图里程、有效用时、均速口径');
     await page.click('#btn-again');
     await sleep(LITE ? 400 : 700);
     const again = await page.evaluate(() => ({ st: window.__city.getState(), resHidden: document.getElementById('result-screen').classList.contains('hidden') }));
     check('finish: 点「再骑一次」→ 回到起点重新骑行（s≈40、elapsed 归零）',
       again.st.phase === 'playing' && again.resHidden === true && Math.abs(again.st.s - 40) < 6 && again.st.elapsed < 2, { phase: again.st.phase, s: again.st.s, elapsed: again.st.elapsed });
-    await page.evaluate(() => window.__city.finish());
+
+    // 正常时长：有效 20:00 骑完 7.7737 km → 均速 23.3 km/h（钳制上限 33.1）
+    await page.evaluate(() => { window.__city.setElapsed(1200); window.__city.finish(); });
     await sleep(350);
+    const res2 = await page.evaluate(() => ({ avg: document.getElementById('r-avg').textContent, time: document.getElementById('r-time').textContent, rating: document.getElementById('r-rating').textContent, result: window.__city.getResult() }));
+    const avgNum = parseFloat(res2.avg);
+    check('finish: 均速 = 实际里程 ÷ 有效时长（20:00 → 23.3 km/h），不超过 33.1 km/h 上限；自由兜风不评级', res2.time === '20:00' && Math.abs(avgNum - 23.3) < 0.15 && avgNum <= 33.1 && res2.rating === '—' && res2.result.mode === 'free', { avg: res2.avg, time: res2.time, rating: res2.rating });
+    await page.click('#btn-again');
+    await sleep(LITE ? 400 : 700);
+    await page.evaluate(() => { window.__city.setElapsed(60); window.__city.finish(); });
+    await sleep(300);
+    const res3 = await page.evaluate(() => ({ avg: document.getElementById('r-avg').textContent, result: window.__city.getResult() }));
+    check('finish: 均速钳制上限 33.1 km/h（60s 骑完 → 显示 33.1 而非 466.4）', res3.avg === '33.1' && res3.result.avg === 33.1, { avg: res3.avg });
     await page.click('#btn-back-start');
+    await sleep(400);
+
+    // 路线挑战：计时 + 评级 S/A/B/C + 本地最佳
+    await page.click('#cli-mode .chip[data-mode="challenge"]');
+    await sleep(200);
+    const chStart = await page.evaluate(() => ({ mode: window.__city.getMode(), btn: document.getElementById('btn-start').textContent, desc: document.getElementById('mode-desc').textContent, kicker: document.getElementById('route-kicker').textContent, goal: document.getElementById('ride-goal').textContent }));
+    check('mode: 开始界面可切到「路线挑战 · 计时」（按钮/说明/HUD 目标同步变化）', chStart.mode === 'challenge' && chStart.btn.includes('挑战') && chStart.desc.includes('评 S') && chStart.kicker.includes('路线挑战'), chStart);
+    await page.click('#btn-start');
+    await sleep(LITE ? 400 : 700);
+    await page.evaluate(() => { window.__city.setElapsed(1100); window.__city.finish(); });
     await sleep(350);
-    const back = await page.evaluate(() => ({ st: window.__city.getState(), start: window.__city.getHud().startVisible, hudHidden: document.getElementById('hud').classList.contains('hidden') }));
-    check('finish: 点「换个时段」→ 回到开始界面（phase=ready、HUD 隐藏）', back.st.phase === 'ready' && back.start === true && back.hudHidden === true, { phase: back.st.phase, start: back.start });
+    const chA = await page.evaluate(() => ({ rating: document.getElementById('r-rating').textContent, best: document.getElementById('result-best').textContent, title: document.getElementById('result-title').textContent, time: document.getElementById('r-time').textContent, result: window.__city.getResult(), saved: window.__city.getBest() }));
+    rec.metrics.challenge = { first: { time: chA.time, rating: chA.rating, best: chA.best, saved: chA.saved } };
+    check('challenge: 18:20（1100s）→ 评级 A，写入本地最佳 18:20', chA.title === '路线挑战完成' && chA.rating === 'A' && chA.time === '18:20' && chA.saved.bestSec === 1100 && chA.saved.bestRating === 'A' && chA.best.includes('18:20'), { rating: chA.rating, time: chA.time, saved: chA.saved, best: chA.best });
+    await shot('08-挑战结算.png', '路线挑战结算：有效用时、均速、评级与本地最佳');
+    await page.click('#btn-again');
+    await sleep(LITE ? 400 : 700);
+    const chTimer = await page.evaluate(() => ({ timer: document.getElementById('ride-timer').textContent, kicker: document.getElementById('route-kicker').textContent, goal: document.getElementById('ride-goal').textContent }));
+    await page.evaluate(() => { window.__city.setElapsed(900); window.__city.finish(); });
+    await sleep(350);
+    const chS = await page.evaluate(() => ({ rating: document.getElementById('r-rating').textContent, best: document.getElementById('result-best').textContent, result: window.__city.getResult(), saved: window.__city.getBest() }));
+    rec.metrics.challenge.second = { timer: chTimer, rating: chS.rating, best: chS.best, saved: chS.saved };
+    check('challenge: HUD 显示计时与目标；15:00（900s）→ 评级 S 并刷新最佳（PB）', chTimer.timer.startsWith('用时 ') && chTimer.goal.length > 0 && chTimer.kicker.includes('路线挑战') && chS.rating === 'S' && chS.saved.bestSec === 900 && chS.saved.bestRating === 'S' && chS.saved.challengeRuns === 2 && chS.best.includes('本局刷新最佳'), { timer: chTimer, rating: chS.rating, saved: chS.saved, best: chS.best });
+    await page.click('#btn-back-start');
+    await sleep(400);
+    await page.click('#cli-mode .chip[data-mode="free"]');
+    await sleep(200);
+    const st1 = await page.evaluate(() => ({ st: window.__city.getState(), start: window.__city.getHud().startVisible, hudHidden: window.__city.getHud().hudHidden, btn: document.getElementById('btn-start').textContent, mode: window.__city.getMode() }));
+    check('finish: 回到开始界面（phase=ready、HUD 隐藏），可切回「自由兜风」', st1.st.phase === 'ready' && st1.start === true && st1.hudHidden === true && st1.mode === 'free' && st1.btn.includes('兜风'), { phase: st1.st.phase, start: st1.start, mode: st1.mode });
+    await page.click('#btn-start');
+    await sleep(LITE ? 400 : 700);
+    const freeRun = await page.evaluate(() => ({ mode: window.__city.getState().mode, kicker: document.getElementById('route-kicker').textContent, goal: document.getElementById('ride-goal').textContent }));
+    check('mode: 自由兜风 HUD 显示「自由兜风」定位与不限时目标', freeRun.mode === 'free' && freeRun.kicker.includes('自由兜风') && freeRun.goal.includes('不限时'), freeRun);
 
     // ---------- 12. 控制台与网络 ----------
     check('net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求',

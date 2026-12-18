@@ -491,7 +491,7 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
       c.font = '800 64px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText('一级限行区', w / 2, 82);
       c.fillStyle = '#ffe15a'; c.font = '800 46px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText('电动自行车全天禁行', w / 2, 168);
       c.fillStyle = '#ffffff'; c.font = '700 38px "PingFang SC","Microsoft YaHei",sans-serif'; c.fillText('请下车推行 · 违者罚款', w / 2, 254);
-      c.fillStyle = '#ffd0a0'; c.font = '600 24px sans-serif'; c.fillText('SHENZHEN TRAFFIC POLICE', w / 2, 306);
+      c.fillStyle = '#ffd0a0'; c.font = '600 24px sans-serif'; c.fillText('NO RIDING · WALK YOUR E-BIKE', w / 2, 306);
     }, aniso);
     cyl(g, 0.05, 0.05, 2.6, mats.steel, 8.6, 1.3, -514, 6);
     cyl(g, 0.05, 0.05, 2.6, mats.steel, 10.2, 1.3, -514, 6);

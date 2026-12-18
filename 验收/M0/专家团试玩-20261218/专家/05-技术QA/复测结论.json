@@ -1,0 +1,131 @@
+{
+  "verdict": "pass-with-minor-residual",
+  "verdictText": "首轮 11 条缺陷 10 条已修复并复测通过，1 条部分修复（QA-11，P3 残留）；P0 清零，P1/P2 全部收敛；本轮新发现 2 条 P3 优化项，无阻断性问题。",
+  "p0Remaining": 0,
+  "p1Remaining": 0,
+  "p2Remaining": 0,
+  "p3Remaining": 1,
+  "resolved": [
+    {
+      "id": "QA-03",
+      "level": "P0",
+      "title": "城市结算均速数值荒谬、口径错误",
+      "status": "已修复",
+      "evidence": "5 组用例：挑战 1100s→25.4 km/h 评级 A 并刷新最佳；挑战 900s→31.1 km/h 评级 S 并刷新最佳；兜风 1200s→23.3 km/h；兜风 60s→钳制 33.1 km/h；兜风 10s→均速/评级「—」、timed=false。qa-retest-result.json → city.cases；源码 city_main.js:287-327。"
+    },
+    {
+      "id": "QA-01",
+      "level": "P1",
+      "title": "暂停未冻结车流与雨线",
+      "status": "已修复",
+      "evidence": "白天暂停 1.2s 车流/行人/雨线/elapsed 最大位移均 0（qa-retest-result.json → city.pauseFreeze）；雨夜暂停后两次 600ms 连续采样，车流/雨线/行人/elapsed 差值全部 0（qa-diag4.cjs 输出 RAIN s1→s2 max deltas 0），排除单帧残留；源码 city_main.js:493,512-516。"
+    },
+    {
+      "id": "QA-02",
+      "level": "P1",
+      "title": "城市触屏无暂停入口",
+      "status": "已修复",
+      "evidence": "触屏顶栏含 #btn-pause（50.2×44）；点击后 paused=true、pauseVisible=true，面板三键（继续骑行/重新开始/结束并退出）在屏内，可 resume 恢复。qa-retest-result.json → touch.pause / touch.pauseButtons；采集截图 city/D02-骑行-移动横屏.png。"
+    },
+    {
+      "id": "QA-04",
+      "level": "P2",
+      "title": "城市开始界面 HUD 漏出",
+      "status": "已修复",
+      "evidence": "开始态 #hud opacity 0 / visibility hidden，路线卡/小地图/速度簇/顶栏/提示条 visibility hidden；getHud().hudHidden=true。qa-retest-result.json → city.startHud / startHudApi；源码 city.html:22-26。"
+    },
+    {
+      "id": "QA-05",
+      "level": "P2",
+      "title": "城市结算界面 HUD 漏出",
+      "status": "已修复",
+      "evidence": "结算态 #hud visibility hidden、hudHidden=true，顶栏与触控件不可见，面板后无 HUD 透出。qa-retest-result.json → city.resultHud / resultHudApi；截图 evidence/rt-city-result.png。"
+    },
+    {
+      "id": "QA-06",
+      "level": "P2",
+      "title": "触屏隐藏界面后不可恢复",
+      "status": "已修复",
+      "evidence": "隐藏后 #btn-restore-hud 浮钮可见（restoreVisible=true，85×44）；点击后 hudHidden=false、界面恢复。qa-retest-result.json → city.hideHud/restoreHud、touch.hideHud/restoreHud；源码 city.html:65-66,220，city_main.js:587-592。"
+    },
+    {
+      "id": "QA-07",
+      "level": "P2",
+      "title": "退出无二次确认、直接丢进度",
+      "status": "已修复",
+      "evidence": "骑行中点退出弹出 #confirm-screen（副标题「才骑了 40 m（全程 7.8 km），现在退出不保存本局记录。」）；取消关闭确认；确认后回开始态。qa-retest-result.json → city.exitConfirm/exitCancel/exitAfter；采集截图 city/D03-退出确认.png、D04-确认退出后-回到开始界面.png；源码 city_main.js:605-617。"
+    },
+    {
+      "id": "QA-08",
+      "level": "P3",
+      "title": "暂停态顶部按钮未禁用",
+      "status": "已修复",
+      "evidence": "暂停面板为全屏模态遮罩（z-30），顶栏按钮被遮罩阻断：暂停态点击 #btn-quality，画质前后均为 fast（未穿透）。qa-diag4.cjs 输出 QUALITY blocked=true；面板三键可见可点。源码 city.html:71-72,113，city_main.js:594-604；截图 evidence/rt-pause-blocked.png。"
+    },
+    {
+      "id": "QA-09",
+      "level": "P3",
+      "title": "退出回开始界面后 elapsed 残留",
+      "status": "已修复",
+      "evidence": "确认退出后 phase=ready、elapsed=0、速度 0、主角回到起点 s=40。qa-retest-result.json → city.exitAfter；源码 city_main.js:277-286。"
+    },
+    {
+      "id": "QA-10",
+      "level": "P3",
+      "title": "经典结算事件卡 DOM 残留",
+      "status": "已修复",
+      "evidence": "事件中直接到家后 eventVisible=false、#event-banner hidden=true；结算画面无事件卡透出。qa-retest-result.json → classic.resultEvent；截图 evidence/rt-classic-result.png；源码 main.js:778（hud.hideEvent()）、hud.js:192。"
+    }
+  ],
+  "open": [
+    {
+      "id": "QA-11",
+      "level": "P3",
+      "title": "非暂停类 toast 随 HUD 隐藏不可见",
+      "status": "部分修复",
+      "evidence": "暂停反馈已改为独立 #pause-screen 面板（不受 hide-hud 影响），首轮「隐藏界面后暂停看不到提示」已解决；残留：#toast 仍在 #hud 内部（city.html:218），「R 回到路线」「蹭到建筑」「新手规则」等非暂停类 toast 在 hide-hud 下一并隐藏。建议把 toast 移出 #hud 层级。"
+    }
+  ],
+  "newFindings": [
+    {
+      "id": "QA-R-01",
+      "level": "P3",
+      "title": "触屏按钮文案仍带键盘键名「H」",
+      "evidence": "触屏形态 #btn-hud 文本「隐藏界面 H」，恢复浮钮「显示界面 H」；触屏无 H 键，键名提示与平台不符。qa-retest-result.json → touch.topActions；采集截图 city/D02-骑行-移动横屏.png；源码 city.html:213,220。建议按指针类型切换文案。"
+    },
+    {
+      "id": "QA-R-02",
+      "level": "P3",
+      "title": "不足 30s 的自由兜风仍计入完成次数",
+      "evidence": "挑战模式短局（<30s）不计入评级；自由兜风短局却 freeRuns+1。探针 free-10s 用例 timed=false 但 freeRuns 由 2 增至 3。qa-retest-result.json → city.cases[4]；源码 city_main.js:321-325（best.freeRuns 无条件 +1）。建议短局同样不计数或标注有效骑行 ≥30s。"
+    }
+  ],
+  "metricsBefore": { "P0": 1, "P1": 2, "P2": 4, "P3": 4 },
+  "metricsAfter": { "P0": 0, "P1": 0, "P2": 0, "P3": 1, "newP3": 2 },
+  "p0Cleared": true,
+  "p1ResolutionRate": "2/2",
+  "p2ResolutionRate": "4/4",
+  "unverified": [
+    "帧率/低端 GPU 表现：按规则不做 FPS 结论；软件渲染与集显长时表现未测。",
+    "城市里程口径：结算仍显示路线全长 7.8 km，未按实际行驶里程统计；观察项，未判定缺陷。",
+    "路名「无名支路」回退：OSM 路段缺名所致，未逐段核对地名正确性。",
+    "长时挂机、横竖屏切换、浏览器后退、localStorage 写坏/跨版本存档码对抗测试未覆盖。",
+    "经典 46 事件库结局/数值链、气候全组合未逐条人工走查。",
+    "QA-R-01 触屏文案、QA-R-02 短局计数口径为建议级优化，未阻断迭代闭环。"
+  ],
+  "evidenceFiles": [
+    "qa-retest-result.json",
+    "qa-diag4.cjs",
+    "evidence/rt-city-pause.png",
+    "evidence/rt-city-result.png",
+    "evidence/rt-city-touch-hide.png",
+    "evidence/rt-city-rain-pause.png",
+    "evidence/rt-classic-result.png",
+    "evidence/rt-pause-blocked.png"
+  ],
+  "crossReference": [
+    "验收/M0/迭代闭环/review-latest.json（25/25 通过，0 控制台错误）",
+    "验收/M0/专家团试玩-20261218/采集/ 刷新截图（C07 暂停面板、C09 结算、D03 退出确认、D04 回开始界面、A10 第三人称追尾、A12 黄昏 S2）"
+  ],
+  "probeErrors": []
+}

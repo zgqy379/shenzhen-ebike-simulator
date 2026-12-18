@@ -1,0 +1,268 @@
+{
+ "at": "2026-12-18T04:42:27.256Z",
+ "viewport": {
+  "w": 1440,
+  "h": 810,
+  "dpr": 1
+ },
+ "bodyClasses": "hide-hud",
+ "doc": {
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 810,
+  "ch": 810
+ },
+ "containers": {
+  "hud": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   }
+  },
+  "start-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "pause-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "result-screen": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "text": ""
+  },
+  "loader": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   }
+  },
+  "toast": {
+   "shown": false,
+   "display": "block",
+   "opacity": "0",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 530,
+    "y": 18,
+    "w": 380,
+    "h": 33
+   }
+  },
+  "top-actions": {
+   "shown": false,
+   "display": "flex",
+   "opacity": "1",
+   "pointerEvents": "auto",
+   "rect": {
+    "x": 1154,
+    "y": 752,
+    "w": 264,
+    "h": 36
+   }
+  },
+  "route-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 22,
+    "y": 18,
+    "w": 256,
+    "h": 119
+   }
+  },
+  "mini-card": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 1230,
+    "y": 18,
+    "w": 188,
+    "h": 209
+   }
+  },
+  "speed-cluster": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 24,
+    "y": 673,
+    "w": 188,
+    "h": 117
+   }
+  },
+  "hint-bar": {
+   "shown": false,
+   "display": "block",
+   "opacity": "1",
+   "pointerEvents": "none",
+   "rect": {
+    "x": 538,
+    "y": 758,
+    "w": 364,
+    "h": 30
+   }
+  }
+ },
+ "overlapPairs": [],
+ "subOverlaps": [],
+ "textCount": 4,
+ "textEls": [
+  {
+   "sel": "button#btn-restore-hud.mini-btn",
+   "text": "显示界面",
+   "rect": {
+    "x": 1354,
+    "y": 16,
+    "w": 70,
+    "h": 36
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.72,
+   "letterSpacing": "0.55px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div.kicker",
+   "text": "REAL MAP · 车公庙 → 白石洲",
+   "rect": {
+    "x": 633,
+    "y": 347,
+    "w": 174,
+    "h": 14
+   },
+   "fs": 11,
+   "fw": "400",
+   "color": "rgb(246, 181, 29)",
+   "contrast": 10.94,
+   "letterSpacing": "1.76px",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "h2",
+   "text": "正在铺开深南大道",
+   "rect": {
+    "x": 611,
+    "y": 375,
+    "w": 218,
+    "h": 41
+   },
+   "fs": 34,
+   "fw": "400",
+   "color": "rgb(242, 236, 224)",
+   "contrast": 16.91,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  },
+  {
+   "sel": "div#loader-text",
+   "text": "就绪",
+   "rect": {
+    "x": 708,
+    "y": 446,
+    "w": 24,
+    "h": 17
+   },
+   "fs": 12,
+   "fw": "400",
+   "color": "rgb(185, 178, 165)",
+   "contrast": 9.45,
+   "letterSpacing": "normal",
+   "overflowX": false,
+   "whiteSpace": "normal"
+  }
+ ],
+ "interactive": [
+  {
+   "sel": "canvas#scene",
+   "text": "深圳电鸡模拟器真实地图场景",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 810
+   },
+   "fs": 16,
+   "contrast": 16.72,
+   "disabled": false
+  },
+  {
+   "sel": "button#btn-restore-hud.mini-btn",
+   "text": "显示界面",
+   "rect": {
+    "x": 1354,
+    "y": 16,
+    "w": 70,
+    "h": 36
+   },
+   "fs": 11,
+   "contrast": 16.72,
+   "disabled": false
+  }
+ ],
+ "smallTargets": [
+  {
+   "sel": "button#btn-restore-hud.mini-btn",
+   "text": "显示界面",
+   "rect": {
+    "x": 1354,
+    "y": 16,
+    "w": 70,
+    "h": 36
+   }
+  }
+ ],
+ "lowContrast": [],
+ "id": "city-C08-隐藏界面H",
+ "label": "真实地图 · H 隐藏界面"
+}
