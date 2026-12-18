@@ -48,6 +48,7 @@ public sealed class M0Pedestrians : MonoBehaviour
     private Transform _root;
     private float _t;
     private RiderController _rider;
+    private Camera _camCache;
     private bool _umbrellaOverride = true;
     private int _partMask = 15; // 位掩码：1/2/4 身体（骨骼网格一体）/ 8 雨伞；15 全开
     private static uint _rngState = 7788u;
@@ -344,7 +345,11 @@ public sealed class M0Pedestrians : MonoBehaviour
         float playerZ = 40f;
         if (_rider == null) _rider = FindObjectOfType<RiderController>();
         if (_rider != null) playerZ = _rider.transform.position.z;
-        else if (Camera.main != null) playerZ = Camera.main.transform.position.z;
+        else
+        {
+            if (_camCache == null) _camCache = Camera.main;
+            if (_camCache != null) playerZ = _camCache.transform.position.z;
+        }
 
         for (int i = 0; i < _peds.Count; i++) UpdatePed(_peds[i], dt, showUmb, playerZ);
     }

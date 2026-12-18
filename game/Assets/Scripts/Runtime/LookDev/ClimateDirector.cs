@@ -142,6 +142,7 @@ public sealed class ClimateDirector : MonoBehaviour
     private Volume _todVolFrom;
     private Volume _todVolTo;
     private ParticleSystem _rain;
+    private Camera _camCache;
     private ParticleSystemRenderer _rainRenderer;
     private float _flashTimer;
     private float _flashLeft;
@@ -350,8 +351,8 @@ public sealed class ClimateDirector : MonoBehaviour
         }
         if (_rain != null)
         {
-            Camera cam = Camera.main;
-            if (cam != null) _rain.transform.position = cam.transform.position;
+            if (_camCache == null) _camCache = Camera.main;
+            if (_camCache != null) _rain.transform.position = _camCache.transform.position;
         }
         ApplyWeather();
     }
