@@ -20,26 +20,26 @@ const LOOKS = {
   // 视觉迭代 R2（光影）：黄昏金橙低阳 + 蓝紫环境；入夜/雨夜抬暗部 + 饱和霓虹发光面 + 湿反射 + 双色主角色补光
   day: {
     label: '白天 15:30', time: '15:30', skyTop: 0x1a55bd, skyHor: 0xb6d5ee, fog: 0xd2d0c8, fogDensity: 0.00078,
-    sun: 0xffe9c4, sunI: 4.6, sunPos: [64, 38, -42], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.84,
-    exposure: 1.04, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0, bounceWarm: [0xffe0b8, 2.0], bounceCool: [0xb0ccff, 1.4], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
+    sun: 0xffe9c4, sunI: 5.2, sunPos: [64, 38, -42], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.70,
+    exposure: 1.03, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0, bounceWarm: [0xffe0c0, 1.8], bounceCool: [0xb8d0ff, 1.2], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
   },
   dusk: {
     label: '黄昏 17:40', time: '17:40', skyTop: 0x1f2a63, skyHor: 0xff9a58, fog: 0xd98a5e, fogDensity: 0.0013,
     sun: 0xff8f48, sunI: 3.2, sunPos: [92, 11, -8], hemiSky: 0x6f76c8, hemiGround: 0xb4673d, hemiI: 1.25,
     exposure: 1.08, emissive: 0.5, glow: 0.10, lamp: 1.9, head: 30, wet: 0.18, rain: 0, sign: 1.25, win: 0.9, reflect: 0.07, roadBright: 0.86, roadGlow: 0.1,
-    bounceWarm: [0xffa46a, 3.4], bounceCool: [0x9a92ff, 2.2], ssrOpacity: 0.52, cloud: 0.5, bloom: 0.62, brief: '黄昏'
+    bounceWarm: [0xffc498, 2.4], bounceCool: [0x9a9cff, 1.6], ssrOpacity: 0.52, cloud: 0.5, bloom: 0.62, brief: '黄昏'
   },
   night: {
     label: '入夜 20:00', time: '20:00', skyTop: 0x060a1e, skyHor: 0x2b1c4a, fog: 0x17132e, fogDensity: 0.00125,
     sun: 0x8fb2ff, sunI: 0.55, sunPos: [-30, 60, 25], hemiSky: 0x4c5f9e, hemiGround: 0x4a3345, hemiI: 1.55,
     exposure: 1.2, emissive: 1.5, glow: 0.10, lamp: 3.0, head: 55, wet: 0.24, rain: 0, sign: 1.75, win: 1.1, reflect: 0.26, roadBright: 1.22, roadGlow: 0.26,
-    bounceWarm: [0xff86b4, 4.2], bounceCool: [0x74b6ff, 3.4], ssrOpacity: 0.72, cloud: 0.28, bloom: 0.8, brief: '入夜'
+    bounceWarm: [0xffd0b8, 2.0], bounceCool: [0x7fb7ff, 2.0], ssrOpacity: 0.72, cloud: 0.28, bloom: 0.8, brief: '入夜'
   },
   rain: {
     label: '雨夜 21:10', time: '21:10', skyTop: 0x04071a, skyHor: 0x281d47, fog: 0x14122b, fogDensity: 0.0024,
     sun: 0x86a8f0, sunI: 0.45, sunPos: [-25, 55, 25], hemiSky: 0x435292, hemiGround: 0x40304a, hemiI: 1.42,
     exposure: 1.18, emissive: 1.65, glow: 0.12, lamp: 3.2, head: 60, wet: 0.95, rain: 0.52, sign: 1.85, win: 1.2, reflect: 0.54, roadBright: 1.5, roadGlow: 0.4,
-    bounceWarm: [0xff8cb4, 4.6], bounceCool: [0x78c8ff, 4.0], ssrOpacity: 0.92, cloud: 0.18, bloom: 0.88, brief: '雨夜'
+    bounceWarm: [0xffd0c0, 2.2], bounceCool: [0x80c0ff, 2.4], ssrOpacity: 0.92, cloud: 0.18, bloom: 0.88, brief: '雨夜'
   }
 };
 

@@ -198,20 +198,21 @@ function makeGroundTex(aniso) {
   for (let b = 0; b < bays; b++) {
     const x0 = b * bw, S = pool[order[b]], ac = S.ac, nm = S.nm, kind = S.kind;
     // R5：每 3 间有 1 间灯箱调暗（深夜打烊/省电），远景不再连成等密度彩虹灯带，仍保留 2/3 亮店招节律
-    const litSign = b % 3 !== 2;
+    const litSign = b % 2 === 0;
     // ---- 招牌带（0–32）：底色 + 霓虹描边 + 自适应字号（裁切在开间内，杜绝溢出重字） ----
     g.fillStyle = S.bg; g.fillRect(x0 + 4, 1, bw - 8, 30);
     g.fillStyle = `rgb(${ac})`; g.fillRect(x0 + 4, 1, bw - 8, 2.6); g.fillRect(x0 + 4, 28.4, bw - 8, 2.6); g.fillRect(x0 + 7, 5, 2.6, 21);
     const sg = g.createLinearGradient(0, 4, 0, 28); sg.addColorStop(0, `rgba(${ac},.20)`); sg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = sg; g.fillRect(x0 + 11, 4, bw - 17, 24);
     const fs = Math.min(27, Math.floor((bw - 30) / nm.length));
+    const fam = b % 3 === 1 ? '"KaiTi","STKaiti","Microsoft YaHei",serif' : (b % 3 === 2 ? '"SimSun","Songti SC","Microsoft YaHei",serif' : '"Microsoft YaHei","PingFang SC",sans-serif');
     g.save(); g.beginPath(); g.rect(x0 + 10, 2, bw - 14, 28); g.clip();
-    g.font = `bold ${fs}px "Microsoft YaHei","PingFang SC",sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.font = `bold ${fs}px ${fam}`; g.textBaseline = 'middle'; g.textAlign = 'center';
     g.shadowColor = `rgba(${ac},.75)`; g.shadowBlur = 5; g.fillStyle = '#fff6e6'; g.fillText(nm, x0 + bw / 2 + 2, 16.5); g.shadowBlur = 0;
     g.restore();
     ge.fillStyle = litSign ? `rgba(${ac},.60)` : `rgba(${ac},.14)`; ge.fillRect(x0 + 4, 1, bw - 8, 2.6); ge.fillRect(x0 + 4, 28.4, bw - 8, 2.6); ge.fillRect(x0 + 7, 5, 2.6, 21);
     ge.save(); ge.beginPath(); ge.rect(x0 + 10, 2, bw - 14, 28); ge.clip();
-    ge.font = `bold ${fs}px "Microsoft YaHei","PingFang SC",sans-serif`; ge.textBaseline = 'middle'; ge.textAlign = 'center';
+    ge.font = `bold ${fs}px ${fam}`; ge.textBaseline = 'middle'; ge.textAlign = 'center';
     ge.fillStyle = litSign ? `rgba(${ac},.95)` : `rgba(${ac},.30)`; ge.fillText(nm, x0 + bw / 2 + 2, 16.5);
     ge.restore();
 
@@ -960,7 +961,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     return geo;
   })();
   // R4 细节（材质补漏）：取消 flatShading（不再像折纸多面体），叠加叶簇斑驳贴图 + 降饱和橄榄绿实例色
-  const leafMesh = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, map: leafTex, emissive: 0x0b1610, emissiveIntensity: 0.32, roughness: 0.92, metalness: 0.0, vertexColors: true }), leaves.length);
+  const leafMesh = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, map: leafTex, emissive: 0x16261c, emissiveIntensity: 0.5, roughness: 0.92, metalness: 0.0, vertexColors: true }), leaves.length);
   const branchMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.088, 1.75, 3, 1, true), new THREE.MeshStandardMaterial({ color: 0x3b2e24, roughness: 0.95, side: THREE.DoubleSide }), leaves.length * 3);
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), QB = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), C = new THREE.Color();
   const UP = new THREE.Vector3(0, 1, 0), DIR = new THREE.Vector3();
@@ -1148,7 +1149,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     const vEnv = (v) => interp(v, [[0, 0], [.05, .42], [.12, .95], [.24, .62], [.42, .30], [.66, .11], [.86, .03], [1, 0]]);
     const hEnv = (u) => interp(u, [[0, 0], [.18, .55], [.38, .92], [.5, 1], [.62, .92], [.82, .55], [1, 0]]);
     const rv = seeded(412), cores = [];
-    for (let i = 0; i < 11; i++) cores.push({ x: 64 + (rv() - 0.5) * W * 0.46, y0: 6 + rv() * 90, len: 180 + rv() * 300, wd: 1.4 + rv() * 3.0, amp: 0.32 + rv() * 0.28, mid: 0.10 + rv() * 0.12 });
+    for (let i = 0; i < 5; i++) cores.push({ x: 64 + (rv() - 0.5) * W * 0.34, y0: 6 + rv() * 90, len: 200 + rv() * 280, wd: 4.5 + rv() * 5.0, amp: 0.15 + rv() * 0.10, mid: 0.04 });
     const rr = seeded(771), breaks = [];
     for (let i = 0; i < 40; i++) breaks.push({ y: Math.floor(rr() * H), dep: rr(), bw: W * (0.32 + rr() * 0.45), bx: rr(), th: 1.0 + rr() * 3.2 });
     const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -1156,7 +1157,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     for (let y = 0; y < H; y++) {
       const v = y / H; const ve = vEnv(v) * (v > 0.72 ? Math.max(0, 1 - (v - 0.72) / 0.28) : 1);
       for (let x = 0; x < W; x++) {
-        const u = x / W; let a = ve * hEnv(u) * 0.78;
+        const u = x / W; let a = ve * hEnv(u) * 0.68;
         for (const co of cores) {
           if (y < co.y0 || y > co.y0 + co.len) continue;
           const dx = x - co.x; const wy = Math.exp(-Math.pow(dx / co.wd, 2) * 0.9);
@@ -1180,7 +1181,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
   const streaks = [];
   const grayMix = new THREE.Color(0x8f9199);
   // 与底商店名同源的霓虹色板（同一批色相），保证倒影色能在上方店招找到来源
-  const shopPal = ['#ffb03c', '#ff5a46', '#ff783c', '#3cdcf5', '#46ffa0', '#b973ff', '#ffc850', '#96f55f', '#ffa046', '#ff5f41', '#46f5af', '#5aafff', '#ff64c8', '#5af0b9', '#ffb437', '#ff8c5f', '#3cb4ff', '#ffcd46'];
+  const shopPal = ['#c9945a', '#b87a50', '#6f9e8a', '#6f88a8', '#a89a6c', '#8d7ea8', '#b39f78'];
   // ① 大店招落点：整块招牌宽度的强倒影束，从路缘一直拉到路心（长度 = 8.4m）
   for (const sp of signSpots) {
     const p = sampleRoute(city, sp.s);
@@ -1196,9 +1197,9 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     const p2 = sampleRoute(city, Math.min(city.total - 2, s + 8));
     if (Math.abs(p2.heading - p.heading) > 0.3) continue;
     const side = k % 2 ? 1 : -1;
-    const len = 4.8 + sr() * 2.4, w = 1.5 + sr() * 0.7;
+    const len = 2.2 + sr() * 1.3, w = 1.0 + sr() * 0.55;
     const lat = side * (8.95 - len * 0.5);
-    const col = new THREE.Color(shopPal[Math.floor(sr() * shopPal.length)]); col.lerp(grayMix, 0.22); col.multiplyScalar(0.58);
+    const col = new THREE.Color(shopPal[Math.floor(sr() * shopPal.length)]); col.lerp(grayMix, 0.22); col.multiplyScalar(0.34);
     streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.rx * side, p.rz * side), w, l: len, col });
   }
   const streakGeo = new THREE.PlaneGeometry(1, 1); streakGeo.rotateX(-Math.PI / 2);
