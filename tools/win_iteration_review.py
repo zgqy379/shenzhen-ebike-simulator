@@ -31,6 +31,11 @@
        GraphicsSettings.asset 的 m_AlwaysIncludedShaders 里（结构检查，不依赖日志）。
     7. 每份包内运行日志必须出现 [Section] loaded( 且 [Section] enter 覆盖 S1–S5 五段
        （P2 五段章节：sections.json 进了 ConfigBundle，SectionDirector 在包里把五段都走了一遍）。
+    8. P3 事件库：WinEventProbe 探针 pass=true（58 条事件、事件池、上下文、7 结局自检）；
+       带 -p3-event-rotation 的包内运行日志（含 [EventLib] 行）必须：
+       [EventLib] loaded(source=bundle,events=58,...) 且 picks ≥ 4、覆盖 ≥3 个段、无相邻重复，
+       每次 pick 的 id 必须在该段事件池里，path=context 的 pick 必须满足 events_library.json 的 EVENT_CONTEXT。
+       —— 门禁用源数据 events_library.json 独立复核，而不是只信探针结论。
 """
 import argparse
 import datetime
@@ -50,12 +55,26 @@ PROBES = [
     ("W3 城区亮度与日景", "W3-城区亮度与日景-20261217/win-tod-probe.json"),
     ("P1 气候系统", "P1-气候系统-20261218/win-climate-probe.json"),
     ("P2 五段章节与规则", "P2-五段章节与规则-20261218/win-section-probe.json"),
+    ("P3 事件库与结局", "P3-事件库与结局-20261218/win-event-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
 CLIMATE_NAME_HINTS = ("climate", "storm", "rain", "thunder", "typhoon", "humid", "clear", "cloudy")
 REQUIRED_SECTIONS = ("S1", "S2", "S3", "S4", "S5")
 POOLS_MIN = 18
+EVENT_LIB_PATH = ROOT / "game" / "Assets" / "Config" / "Rules" / "events_library.json"
+EVENTLIB_PICK_RE = re.compile(
+    r"\[EventLib\] pick #(\d+) id=([A-Z]\d+) name=.*? section=(S\d) pool=(\S+) path=([a-z]+) "
+    r"ctx=(\S+) ctxSource=(\S+) scanned=(\d+) t=([\d.]+)s next=([\d.]+)s")
+
+
+def load_event_library():
+    if not EVENT_LIB_PATH.exists():
+        return None
+    try:
+        return read_json(EVENT_LIB_PATH)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def read_text(path: Path) -> str:
@@ -128,6 +147,20 @@ def check_probes(checks, metrics):
                 "odometerM": run.get("odometerM"),
                 "travelM": run.get("travelM"),
                 "batteryS4Delta": j.get("measurements", {}).get("s4BatteryDelta"),
+            }
+        if label == "P3 事件库与结局":
+            lib = j.get("library", {}) or {}
+            metrics["events"] = {
+                "source": lib.get("source"),
+                "total": lib.get("total"),
+                "extension": lib.get("extension"),
+                "m1": lib.get("m1"),
+                "choiceEvents": lib.get("choiceEvents"),
+                "autoEvents": lib.get("autoEvents"),
+                "outcomeRows": lib.get("outcomeRows"),
+                "contextRules": lib.get("contextRules"),
+                "pools": lib.get("pools"),
+                "endings": len(j.get("endings", []) or []),
             }
 
 
@@ -215,8 +248,67 @@ def check_runs(checks, metrics, run_logs):
         info["sectionSequence"] = seq
         checks.append({"name": "包内运行 %s：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）" % name, "ok": ok_seq,
                        "detail": {"sequence": seq}})
+        # P3 事件轮换（仅对带 [EventLib] 行的日志；独立性：用源 JSON events_library.json 复核 picks）
+        if "[EventLib]" in text:
+            lib = load_event_library()
+            ev = {"loaded": "[EventLib] loaded(" in text and "events=58" in text and "source=bundle" in text,
+                  "picks": [], "problems": []}
+            for m in EVENTLIB_PICK_RE.finditer(text):
+                ev["picks"].append({
+                    "n": int(m.group(1)), "id": m.group(2), "section": m.group(3), "pool": m.group(4),
+                    "path": m.group(5), "ctx": m.group(6), "ctxSource": m.group(7),
+                })
+            picks = ev["picks"]
+            problems = ev["problems"]
+            if lib is None:
+                problems.append("events_library.json 缺失或不可解析")
+            else:
+                ctx_parts_re = re.compile(r"^season=([a-z\-]+),time=([a-z\-]+),condition=([a-z\-]+)$")
+                pools = lib.get("pools", {}) or {}
+                context = lib.get("context", {}) or {}
+                all_ids = set(lib.get("m1Events", []) or []) | {e.get("id") for e in (lib.get("events", []) or [])}
+                for p in picks:
+                    pool = pools.get(p["section"], [])
+                    if p["id"] not in pool:
+                        problems.append("#%d %s 不在 %s 事件池" % (p["n"], p["id"], p["section"]))
+                    if p["id"] not in all_ids:
+                        problems.append("#%d %s 不在 58 条事件库" % (p["n"], p["id"]))
+                    if p["path"] not in ("context", "relaxed", "plain", "cycle"):
+                        problems.append("#%d 未知 path=%s" % (p["n"], p["path"]))
+                    if p["path"] == "context":
+                        cm = ctx_parts_re.match(p["ctx"])
+                        if not cm:
+                            problems.append("#%d ctx 不可解析：%s" % (p["n"], p["ctx"]))
+                        else:
+                            season, time_id, cond = cm.groups()
+                            rule = context.get(p["id"]) or {}
+                            if rule.get("seasons") and season not in rule["seasons"]:
+                                problems.append("#%d %s 不满足季节约束 %s" % (p["n"], p["id"], rule["seasons"]))
+                            if rule.get("times") and time_id not in rule["times"]:
+                                problems.append("#%d %s 不满足时段约束 %s" % (p["n"], p["id"], rule["times"]))
+                            if rule.get("conditions") and cond not in rule["conditions"]:
+                                problems.append("#%d %s 不满足天气约束 %s" % (p["n"], p["id"], rule["conditions"]))
+                for a, b in zip(picks, picks[1:]):
+                    if a["id"] == b["id"]:
+                        problems.append("相邻 pick 重复：%s（#%d→#%d）" % (a["id"], a["n"], b["n"]))
+            sections_hit = []
+            for p in picks:
+                if p["section"] not in sections_hit:
+                    sections_hit.append(p["section"])
+            ok_loaded = ev["loaded"]
+            ok_picks = len(picks) >= 4 and len(sections_hit) >= 3 and not problems
+            ev["sectionsHit"] = sections_hit
+            info["eventLibrary"] = ev
+            checks.append({"name": "包内运行 %s：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）" % name,
+                           "ok": ok_loaded, "detail": {"loaded": ev["loaded"]}})
+            checks.append({"name": "包内运行 %s：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过" % name,
+                           "ok": ok_picks,
+                           "detail": {"picks": len(picks), "sections": sections_hit, "problems": problems[:6]}})
         runs[name] = info
     metrics["runs"] = runs
+    p3_logs = [n for n, i in runs.items() if "eventLibrary" in i]
+    checks.append({"name": "至少一份包内运行日志带 -p3-event-rotation 的证据（含 [EventLib] 行）", "ok": bool(p3_logs),
+                   "detail": {"logs": p3_logs}})
 
 
 def iso_now():
