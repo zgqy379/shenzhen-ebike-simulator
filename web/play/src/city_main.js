@@ -21,25 +21,25 @@ const LOOKS = {
   day: {
     label: '白天 15:30', time: '15:30', skyTop: 0x1a55bd, skyHor: 0xb6d5ee, fog: 0xd2d0c8, fogDensity: 0.00078,
     sun: 0xffe9c4, sunI: 4.6, sunPos: [64, 38, -42], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.84,
-    exposure: 1.04, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0, bounceWarm: [0xffdfb4, 3.2], bounceCool: [0xa8ccff, 2.4], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
+    exposure: 1.04, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0, bounceWarm: [0xffe0b8, 2.0], bounceCool: [0xb0ccff, 1.4], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
   },
   dusk: {
     label: '黄昏 17:40', time: '17:40', skyTop: 0x1f2a63, skyHor: 0xff9a58, fog: 0xd98a5e, fogDensity: 0.0013,
     sun: 0xff8f48, sunI: 3.2, sunPos: [92, 11, -8], hemiSky: 0x6f76c8, hemiGround: 0xb4673d, hemiI: 1.25,
-    exposure: 1.08, emissive: 0.5, glow: 0.55, lamp: 1.9, head: 30, wet: 0.18, rain: 0, sign: 1.25, win: 0.9, reflect: 0.07, roadBright: 0.86, roadGlow: 0.1,
-    bounceWarm: [0xff9050, 5.5], bounceCool: [0x7f86ff, 4.0], ssrOpacity: 0.52, cloud: 0.5, bloom: 0.62, brief: '黄昏'
+    exposure: 1.08, emissive: 0.5, glow: 0.10, lamp: 1.9, head: 30, wet: 0.18, rain: 0, sign: 1.25, win: 0.9, reflect: 0.07, roadBright: 0.86, roadGlow: 0.1,
+    bounceWarm: [0xffa46a, 3.4], bounceCool: [0x9a92ff, 2.2], ssrOpacity: 0.52, cloud: 0.5, bloom: 0.62, brief: '黄昏'
   },
   night: {
     label: '入夜 20:00', time: '20:00', skyTop: 0x060a1e, skyHor: 0x2b1c4a, fog: 0x17132e, fogDensity: 0.00125,
     sun: 0x8fb2ff, sunI: 0.55, sunPos: [-30, 60, 25], hemiSky: 0x4c5f9e, hemiGround: 0x4a3345, hemiI: 1.55,
-    exposure: 1.2, emissive: 1.5, glow: 0.95, lamp: 3.0, head: 55, wet: 0.24, rain: 0, sign: 1.75, win: 1.1, reflect: 0.26, roadBright: 1.22, roadGlow: 0.26,
-    bounceWarm: [0xff4f9e, 6.4], bounceCool: [0x45c6ff, 7.2], ssrOpacity: 0.72, cloud: 0.28, bloom: 0.8, brief: '入夜'
+    exposure: 1.2, emissive: 1.5, glow: 0.10, lamp: 3.0, head: 55, wet: 0.24, rain: 0, sign: 1.75, win: 1.1, reflect: 0.26, roadBright: 1.22, roadGlow: 0.26,
+    bounceWarm: [0xff86b4, 4.2], bounceCool: [0x74b6ff, 3.4], ssrOpacity: 0.72, cloud: 0.28, bloom: 0.8, brief: '入夜'
   },
   rain: {
     label: '雨夜 21:10', time: '21:10', skyTop: 0x04071a, skyHor: 0x281d47, fog: 0x14122b, fogDensity: 0.0024,
     sun: 0x86a8f0, sunI: 0.45, sunPos: [-25, 55, 25], hemiSky: 0x435292, hemiGround: 0x40304a, hemiI: 1.42,
-    exposure: 1.18, emissive: 1.65, glow: 1.05, lamp: 3.2, head: 60, wet: 0.95, rain: 0.52, sign: 1.85, win: 1.2, reflect: 0.54, roadBright: 1.5, roadGlow: 0.4,
-    bounceWarm: [0xff568f, 7.0], bounceCool: [0x3fd0ff, 8.2], ssrOpacity: 0.92, cloud: 0.18, bloom: 0.88, brief: '雨夜'
+    exposure: 1.18, emissive: 1.65, glow: 0.12, lamp: 3.2, head: 60, wet: 0.95, rain: 0.52, sign: 1.85, win: 1.2, reflect: 0.54, roadBright: 1.5, roadGlow: 0.4,
+    bounceWarm: [0xff8cb4, 4.6], bounceCool: [0x78c8ff, 4.0], ssrOpacity: 0.92, cloud: 0.18, bloom: 0.88, brief: '雨夜'
   }
 };
 
@@ -111,7 +111,9 @@ const CleanShader = {
 let cleanPass = null;
 let sun = null, hemi = null, bounceWarm = null, bounceCool = null, sky = null, skyMat = null;
 let heroRoot = null, scooter = null, rider = null, riderFallback = null, headlight = null, headTarget = null, heroShadow = null;
-let peds = null, traffic = null, rainLines = null, rainPos = null, rainVel = null;
+let peds = null, traffic = null, rainLines = null, rainPos = null, rainVel = null, rainLen = null;
+// 视觉迭代 R5（动效）：近景斜雨幕（实例化窄条，带半透明渐变与风斜）+ 地面雨滴涟漪环
+let rainNear = null, rainNearData = null, splashFx = null;
 let miniCtx = null, lastHud = 0, lastMini = 0, toastTimer = 0, camSnap = true;
 let glInfo = 'unknown', software = false;
 let frames = { fps: 0, calls: 0, tris: 0 }, fpsAcc = 0, fpsCnt = 0, statAcc = 0;
@@ -593,6 +595,8 @@ function applyLook(key) {
   }
   map.applyLook({ emissive: L.emissive, glow: L.glow, lamp: L.lamp, wet: L.wet, sign: L.sign, win: L.win, reflect: L.reflect, roadBright: L.roadBright, roadGlow: L.roadGlow, hint: state.phase === 'ready' ? 0.4 : 0.62 });
   if (rainLines) { rainLines.visible = L.rain > 0 && !state.reducedMotion; rainLines.material.opacity = L.rain * 0.62; }
+  if (rainNear) { rainNear.visible = L.rain > 0 && !state.reducedMotion; rainNear.material.opacity = L.rain * 0.44; }
+  if (splashFx) { splashFx.mesh.visible = L.rain > 0 && !state.reducedMotion; splashFx.mesh.material.opacity = L.rain * 0.50; }
   if (ssrPass) ssrPass.opacity = L.ssrOpacity;
   if (bloomPass) bloomPass.strength = L.bloom;
   document.querySelectorAll('#cli-time .chip, #pause-time .chip').forEach(c => { const on = c.dataset.time === state.time; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
@@ -798,8 +802,8 @@ function updateFx(dt, t) {
   sun.target.position.set(hero.x, 0, hero.z); sun.target.updateMatrixWorld();
   // 双色补光跟随主角朝向：暖色右前（店铺/路灯侧）、冷色左后（天空/霓虹反射侧）
   const hfx = -Math.sin(hero.heading), hfz = -Math.cos(hero.heading), hrx = Math.cos(hero.heading), hrz = -Math.sin(hero.heading);
-  bounceWarm.position.set(hero.x + hrx * 2.4 + hfx * 1.2, 2.3, hero.z + hrz * 2.4 + hfz * 1.2);
-  bounceCool.position.set(hero.x - hrx * 2.4 - hfx * 1.0, 2.6, hero.z - hrz * 2.4 - hfz * 1.0);
+  bounceWarm.position.set(hero.x + hrx * 1.9 + hfx * 1.0, 2.5, hero.z + hrz * 1.9 + hfz * 1.0);
+  bounceCool.position.set(hero.x - hrx * 1.9 - hfx * 0.8, 2.7, hero.z - hrz * 1.9 - hfz * 0.8);
   if (heroShadow) {
     heroShadow.position.set(hero.x, 0.092, hero.z);
     heroShadow.rotation.set(-Math.PI / 2, 0, hero.heading);
@@ -828,10 +832,45 @@ function updateFx(dt, t) {
       if (rainPos[i * 6 + 1] < 0.1) {
         const x = camera.position.x + (Math.random() - 0.5) * 46, z = camera.position.z + (Math.random() - 0.5) * 46, y = 16 + Math.random() * 8;
         rainPos[i * 6] = x; rainPos[i * 6 + 1] = y; rainPos[i * 6 + 2] = z;
-        rainPos[i * 6 + 3] = x + 0.06; rainPos[i * 6 + 4] = y - 0.85; rainPos[i * 6 + 5] = z;
+        rainPos[i * 6 + 3] = x + rainLen[i] * 0.17; rainPos[i * 6 + 4] = y - rainLen[i]; rainPos[i * 6 + 5] = z;
       }
     }
     rainLines.geometry.attributes.position.needsUpdate = true;
+  }
+  // R5 动效：近景斜雨幕 + 地面雨滴涟漪（只在雨夜、非暂停/非减少动效时更新）
+  if (rainNear && rainNear.visible && dt > 0 && !frozen) {
+    const camDir = camera.getWorldDirection(_v);
+    const headYaw = Math.atan2(camDir.x, camDir.z);
+    const dummy = rainNearData.dummy, items = rainNearData.items;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      it.y -= it.vel * dt; it.x -= 3.0 * dt;
+      if (it.y < 0.15) { it.x = camera.position.x + (Math.random() - 0.5) * 18; it.z = camera.position.z + (Math.random() - 0.5) * 18; it.y = 8 + Math.random() * 10; }
+      dummy.position.set(it.x, it.y, it.z);
+      dummy.rotation.set(0, headYaw, -0.175, 'YXZ');
+      dummy.scale.set(it.w, it.len, 1);
+      dummy.updateMatrix();
+      rainNear.setMatrixAt(i, dummy.matrix);
+    }
+    rainNear.instanceMatrix.needsUpdate = true;
+  }
+  if (splashFx && splashFx.mesh.visible && dt > 0 && !frozen) {
+    const items = splashFx.items, dummy = splashFx.dummy, col = splashFx.col;
+    const fx = -Math.sin(hero.heading), fz = -Math.cos(hero.heading);
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      it.age += dt;
+      if (it.age >= it.life) {
+        it.age = 0; it.life = 0.34 + Math.random() * 0.3;
+        const d = 3 + Math.random() * 17, lat = (Math.random() - 0.5) * 20;
+        it.x = hero.x + fx * d + (-fz) * lat; it.z = hero.z + fz * d + fx * lat;
+      }
+      const t = it.age / it.life, r = 0.045 + t * (0.15 + it.maxR * 0.22);
+      dummy.position.set(it.x, 0.108, it.z); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.scale.set(r * 2, r * 2 * (0.72 + 0.28 * t), 1);
+      dummy.updateMatrix(); splashFx.mesh.setMatrixAt(i, dummy.matrix);
+      const k = (1 - t) * (1 - t); col.setScalar(0.25 + k * 0.95); splashFx.mesh.setColorAt(i, col);
+    }
+    splashFx.mesh.instanceMatrix.needsUpdate = true; if (splashFx.mesh.instanceColor) splashFx.mesh.instanceColor.needsUpdate = true;
   }
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('show'); }
 }
@@ -1035,8 +1074,8 @@ async function main() {
   sun.shadow.camera.left = -48; sun.shadow.camera.right = 48; sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05;
   scene.add(sun, sun.target);
-  bounceWarm = new THREE.PointLight(0xffe0b6, 2.6, 13, 2); scene.add(bounceWarm);
-  bounceCool = new THREE.PointLight(0x9dc4ff, 1.8, 15, 2); scene.add(bounceCool);
+  bounceWarm = new THREE.PointLight(0xffe0b6, 2.6, 6.5, 2); scene.add(bounceWarm);
+  bounceCool = new THREE.PointLight(0x9dc4ff, 1.8, 7.5, 2); scene.add(bounceCool);
 
   setLoader('按 OSM 轮廓搭建 368 栋建筑与 547 条道路…', 0.3);
   map = buildCityMap(scene, city, { aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
@@ -1067,21 +1106,55 @@ async function main() {
   setLoader('加载 9 位 CC0 骨骼行人…', 0.72);
   let peopleModels = [];
   try { peopleModels = await loadPeople(undefined, { onProgress: (n, total) => setLoader(`加载骨骼行人 ${n}/${total}…`, 0.72 + 0.16 * n / total) }); } catch (e) { console.warn('[city] people load failed', e); }
-  peds = createCityPedestrians(scene, city, peopleModels, { count: 10, seed: 20261218, collides: (x, z) => map.collides(x, z, 0.25) });
+  peds = createCityPedestrians(scene, city, peopleModels, { count: 22, seed: 20261218, collides: (x, z) => map.collides(x, z, 0.25) });
   traffic = createCityTraffic(scene, city, { count: 10, seed: 7 });
 
-  // 雨（LineSegments，跟随相机循环）
+  // 雨层 1：远景细线（LineSegments，跟随相机循环；R5 加长并带风斜，等粗白竖线问题由近景层补厚度层次）
   const RN = 650;
-  rainPos = new Float32Array(RN * 6); rainVel = new Float32Array(RN);
+  rainPos = new Float32Array(RN * 6); rainVel = new Float32Array(RN); rainLen = new Float32Array(RN);
   for (let i = 0; i < RN; i++) {
     const x = (Math.random() - 0.5) * 46, z = (Math.random() - 0.5) * 46, y = Math.random() * 22;
+    rainLen[i] = 0.7 + Math.random() * 0.85;
     rainPos[i * 6] = x; rainPos[i * 6 + 1] = y; rainPos[i * 6 + 2] = z;
-    rainPos[i * 6 + 3] = x + 0.06; rainPos[i * 6 + 4] = y - 0.85; rainPos[i * 6 + 5] = z;
-    rainVel[i] = 17 + Math.random() * 9;
+    rainPos[i * 6 + 3] = x + rainLen[i] * 0.17; rainPos[i * 6 + 4] = y - rainLen[i]; rainPos[i * 6 + 5] = z;
+    rainVel[i] = 15 + Math.random() * 9;
   }
   const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-  rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xaebfe0, transparent: true, opacity: 0.32, depthWrite: false }));
+  rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x93a8cc, transparent: true, opacity: 0.21, depthWrite: false }));
   rainLines.frustumCulled = false; rainLines.visible = false; scene.add(rainLines);
+  // 雨层 2：近景斜雨幕——实例化窄条（自带竖向渐隐 + 横向柔边），有粗细长短差异与斜切，不再是一排等粗竖线
+  const rainStreakTex = (() => {
+    const c = document.createElement('canvas'); c.width = 32; c.height = 128; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, 'rgba(220,232,255,0)'); gr.addColorStop(.16, 'rgba(220,232,255,.55)'); gr.addColorStop(.5, 'rgba(236,242,255,.95)'); gr.addColorStop(.84, 'rgba(210,226,255,.45)'); gr.addColorStop(1, 'rgba(210,226,255,0)');
+    g.fillStyle = gr; g.fillRect(5, 0, 22, 128);
+    g.globalCompositeOperation = 'destination-in';
+    const gh = g.createLinearGradient(0, 0, 32, 0); gh.addColorStop(0, 'rgba(0,0,0,0)'); gh.addColorStop(.5, 'rgba(0,0,0,1)'); gh.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gh; g.fillRect(0, 0, 32, 128);
+    const t = new THREE.CanvasTexture(c); return t;
+  })();
+  const RN2 = 340;
+  const nearItems = [];
+  for (let i = 0; i < RN2; i++) nearItems.push({ x: (Math.random() - 0.5) * 22, y: 1 + Math.random() * 14, z: (Math.random() - 0.5) * 22, vel: 11 + Math.random() * 8, len: 0.70 + Math.random() * 0.85, w: 0.010 + Math.random() * 0.018 });
+  const rainNearGeo = new THREE.PlaneGeometry(1, 1);
+  rainNear = new THREE.InstancedMesh(rainNearGeo, new THREE.MeshBasicMaterial({ map: rainStreakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }), RN2);
+  rainNear.frustumCulled = false; rainNear.visible = false; rainNear.name = 'rain-near'; scene.add(rainNear);
+  rainNearData = { items: nearItems, dummy: new THREE.Object3D() };
+  // 雨层 3：地面雨滴涟漪/水花（实例化圆环，扩散渐隐；只落在车头前方路面）
+  const rippleTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 7; g.beginPath(); g.arc(64, 64, 44, 0, 6.283); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 3.5; g.beginPath(); g.arc(64, 64, 28, 0, 6.283); g.stroke();
+    let sr0 = 6611; const r = () => { sr0 = (sr0 * 1664525 + 1013904223) >>> 0; return sr0 / 4294967296; };
+    for (let i = 0; i < 8; i++) { const a = r() * 6.283, d = 46 + r() * 12; g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(64 + Math.cos(a) * d, 64 + Math.sin(a) * d, 2 + r() * 2.4, 0, 6.283); g.fill(); }
+    const t = new THREE.CanvasTexture(c); return t;
+  })();
+  const SN = 84;
+  const splashItems = [];
+  for (let i = 0; i < SN; i++) splashItems.push({ x: (Math.random() - .5) * 20, z: (Math.random() - .5) * 20, age: Math.random() * 0.5, life: 0.38 + Math.random() * 0.3, maxR: Math.random() * 0.28 });
+  const splashMesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: rippleTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), SN);
+  splashMesh.frustumCulled = false; splashMesh.visible = false; splashMesh.name = 'rain-ripples'; splashMesh.renderOrder = 3; scene.add(splashMesh);
+  splashFx = { mesh: splashMesh, items: splashItems, dummy: new THREE.Object3D(), col: new THREE.Color() };
 
   // 后处理
   composer = new EffectComposer(renderer);
@@ -1224,7 +1297,7 @@ async function main() {
     getHud() { return { speed: soft('speed-num'), road: soft('route-road'), left: soft('route-left'), progress: soft('prog-pct'), pct: soft('prog-pct'), quality: soft('ride-quality'), kicker: soft('route-kicker'), timer: soft('ride-timer'), rating: soft('r-rating'), avg: soft('r-avg'), dist: soft('r-dist'), rtime: soft('r-time'), best: soft('result-best'), mode: state.mode, modeDesc: soft('mode-desc'), startBtn: soft('btn-start'), modeChip: soft('ride-mode'), resultVisible: !$('result-screen').classList.contains('hidden'), startVisible: !$('start-screen').classList.contains('hidden'), pauseVisible: !$('pause-screen').classList.contains('hidden'), confirmVisible: !$('confirm-screen').classList.contains('hidden'), hudHidden: ($('hud') ? $('hud').classList.contains('hidden') : true) || document.body.classList.contains('hide-hud') || ['start-screen', 'result-screen', 'pause-screen', 'confirm-screen'].some(id => $(id) && !$(id).classList.contains('hidden')), restoreVisible: (() => { const r = $('btn-restore-hud'); if (!r) return false; const cs = getComputedStyle(r); return cs.display !== 'none' && cs.visibility !== 'hidden'; })() }; },
     debugPose() { return rider ? { offsets: rider.offsets, holderRot: rider.holder.rotation.toArray(), holderPos: rider.holder.position.toArray(), joints: rider.debugJoints ? rider.debugJoints() : null } : null; },
     _passes: { gtaoPass, ssrPass, bloomPass, renderPass, outputPass, cleanPass },
-    _objs: { peds, traffic, map, scene, heroRoot, rider, sky, rainLines },
+    _objs: { peds, traffic, map, scene, camera, heroRoot, rider, sky, rainLines, rainNear, splashFx },
     setDebugCam(o) { debugCam = o ? { ox: o.ox ?? 0, oy: o.oy ?? 2.2, oz: o.oz ?? -5.5, lx: o.lx ?? 0, ly: o.ly ?? 1.0, lz: o.lz ?? 0 } : null; camSnap = true; return !!debugCam; }
   };
   lastHud = 0;
