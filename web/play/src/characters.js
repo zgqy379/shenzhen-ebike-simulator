@@ -231,7 +231,7 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     const m = models[i % models.length];
     const obj = SkeletonUtils.clone(m.scene);
     obj.scale.setScalar(m.scale);
-    const holder = new THREE.Group(); holder.add(obj);
+    const holder = new THREE.Group();
     obj.position.y = m.offsetY;
     group.add(holder);
     const mixer = new THREE.AnimationMixer(obj);
@@ -242,6 +242,14 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     const idleAct = idleClip && idleClip !== walkClip ? mixer.clipAction(idleClip) : null;
     if (walkAct) { walkAct.play(); walkAct.time = rnd() * Math.max(0.1, walkClip.duration); }
     if (idleAct) { idleAct.play(); idleAct.setEffectiveWeight(0); }
+    // R6：骨骼动画的 scale 轨道会把模型实际高度缩到约 0.5m（旧实现看起来像雪糕筒）；按动画后的真实包围盒套一层等比缩放到 1.68m
+    mixer.update(0.0001);
+    const bb = new THREE.Box3().setFromObject(obj);
+    const hh = Math.max(0.05, bb.max.y - bb.min.y);
+    const wrap = new THREE.Group();
+    obj.position.y -= bb.min.y;
+    wrap.scale.setScalar(1.68 / hh);
+    wrap.add(obj); holder.add(wrap);
     const side = i % 2 ? 1 : -1;
     const it = { holder, mixer, walkAct, idleAct, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, phase: rnd() * 6.28, wave: rnd() > 0.5 };
     place(it, 0, true);
