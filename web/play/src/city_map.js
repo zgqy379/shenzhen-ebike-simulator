@@ -1181,26 +1181,33 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
   const streaks = [];
   const grayMix = new THREE.Color(0x8f9199);
   // 与底商店名同源的霓虹色板（同一批色相），保证倒影色能在上方店招找到来源
-  const shopPal = ['#c9945a', '#b87a50', '#6f9e8a', '#6f88a8', '#a89a6c', '#8d7ea8', '#b39f78'];
-  // ① 大店招落点：整块招牌宽度的强倒影束，从路缘一直拉到路心（长度 = 8.4m）
-  for (const sp of signSpots) {
-    const p = sampleRoute(city, sp.s);
-    const len = 7.2, side = sp.side;
-    const lat = side * (8.95 - len * 0.5);
-    const col = new THREE.Color(sp.ac); col.lerp(grayMix, 0.18); col.multiplyScalar(0.62);
-    streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.rx * side, p.rz * side), w: 2.9, l: len, col });
+  const shopPal = ['#e0a050', '#d86a6a', '#e07a58', '#4fc8dc', '#5fd898', '#b07ad8', '#e0c060', '#6fc0e8'];
+  // R7：湿路倒影沿「行车方向」拉长（真实镜面倒影在视线里朝店招正下方竖直延伸），而非横跨车道
+  function addStreak(s0, side, latAbs, len, w, color, mul, gray = 0.12) {
+    const p = sampleRoute(city, s0);
+    const lat = side * latAbs;
+    const col = new THREE.Color(color); col.lerp(grayMix, gray); col.multiplyScalar(mul);
+    // 亮端朝 +s（店招脚下），向镜头来向（-s）拖出渐隐长尾
+    streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.tx, p.tz), w, l: len, col });
   }
-  // ② 沿街两排底商：每 6.9m 交替一侧一条倒影束，与 3.4m 一间的底商店招节律一致
+  // ① 大店招落点：沿路方向拉长的倒影束，中心向店招前方拖尾
+  for (const sp of signSpots) {
+    const len = 7.2, side = sp.side;
+    addStreak(sp.s - len * 0.18, side, 5.8, len, 2.9, sp.ac, 0.66, 0.16);
+  }
+  // ②b 重点街段（03 雨夜 s≈300 / 05·07 店招街 s≈650）店招正下方倒影，颜色对应上方真实店招
+  for (const fs of [
+    { s: 313, len: 6.8, w: 2.8, col: '#e0aa50' }, { s: 302, len: 6.4, w: 2.5, col: '#b478d8' }, { s: 291, len: 6.0, w: 2.2, col: '#58c4dc' },
+    { s: 655, len: 6.8, w: 2.6, col: '#e0a050' }, { s: 645, len: 6.2, w: 2.3, col: '#58c0d8' }, { s: 636, len: 6.2, w: 2.3, col: '#58d098' }
+  ]) addStreak(fs.s - fs.len * 0.15, 1, 5.2, fs.len, Math.max(3.2, fs.w), fs.col, 0.74, 0.08);
+  // ② 沿街底商倒影：只贴 +side 路缘一侧，顺路向短拖尾
   const sr = seeded(22917);
-  for (let s = 22, k = 0; s < city.total - 22; s += 6.9, k++) {
+  for (let s = 22; s < city.total - 22; s += 6.9) {
     const p = sampleRoute(city, s);
     const p2 = sampleRoute(city, Math.min(city.total - 2, s + 8));
     if (Math.abs(p2.heading - p.heading) > 0.3) continue;
-    const side = k % 2 ? 1 : -1;
-    const len = 2.2 + sr() * 1.3, w = 1.0 + sr() * 0.55;
-    const lat = side * (8.95 - len * 0.5);
-    const col = new THREE.Color(shopPal[Math.floor(sr() * shopPal.length)]); col.lerp(grayMix, 0.22); col.multiplyScalar(0.34);
-    streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.rx * side, p.rz * side), w, l: len, col });
+    const len = 3.0 + sr() * 1.6, w = 1.3 + sr() * 0.55;
+    addStreak(s - len * 0.22, 1, 6.4, len, w, shopPal[Math.floor(sr() * shopPal.length)], 0.46, 0.16);
   }
   const streakGeo = new THREE.PlaneGeometry(1, 1); streakGeo.rotateX(-Math.PI / 2);
   const streakMesh = new THREE.InstancedMesh(streakGeo, streakMat, streaks.length);
