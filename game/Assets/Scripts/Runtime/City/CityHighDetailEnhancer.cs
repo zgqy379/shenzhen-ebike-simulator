@@ -6,10 +6,11 @@ using UnityEngine.Rendering;
 /// <summary>
 /// P8.1c · 城市模式高模/高细节增强（独立附加模块，不改动 CityModeDirector 的场景生成）：
 ///   1) 立面/人行道贴图升级：1024px 立面 albedo+emission、细节铺装（Resources/City/city_facade_* / city_pavement_*）；
-///   2) 行道树替换：隐藏原 96 面低模叶球，按同一条路线/同一种子重建 555 棵高模树
-///      （锥形树干+主枝+次枝+ 232 片几何叶片/棵，叶片使用 4 色叶脉调色板）；
-///   3) 近景街墙立面增强：按相机 90m 流式生成真实几何窗台/窗套/竖梃、空调外机、阳台挑板与栏杆、
-///      楼层腰线、底层店面立柱；原低模网格不删除，只叠加近景几何。
+///   2) 行道树替换：隐藏原 96 面低模叶球，按同一条路线/同一种子重建 554 棵高模树 + 终点广场 6 棵
+///      （锥形树干+主枝+次枝+ 232 片 alpha 裁切叶片/棵，按路线每 120m 分块合并交给视锥剔除）；
+///   3) 近景街墙立面增强：按相机 92m 流式生成真实几何窗台/窗套/竖梃、空调外机、阳台挑板与栏杆、
+///      楼层腰线、底层店面立柱；原低模网格不删除，只叠加近景几何；
+///   4) 终点白石洲广场软装：花池绿篱、长椅、垃圾桶、入口矮桩、广场灯，补 04 机位广场偏空。
 /// 非城市模式或资源缺失时安静退化；对外只读状态供日志与复验脚本核对。
 /// </summary>
 [DefaultExecutionOrder(650)]
@@ -22,6 +23,9 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
     public int TreesRebuilt { get; private set; }
     public int LeavesBuilt { get; private set; }
     public int TreeTriangles { get; private set; }
+    public int TreeChunks { get; private set; }
+    public int PlazaTreesBuilt { get; private set; }
+    public int PlazaPropsBuilt { get; private set; }
     public int ReliefBlocksTotal { get; private set; }
     public int ActiveReliefBlocks { get; private set; }
     public int ReliefTriangles { get; private set; }
@@ -29,6 +33,7 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
 
     private const float ReliefRadiusM = 92f;
     private const int LeavesPerTree = 232;
+    private const float TreeChunkM = 120f;
 
     private bool _done;
     private float _nextScan;
@@ -161,7 +166,9 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
             Applied = true;
             _done = true;
             Debug.Log("[CityHD] 城市高模增强已应用：textures=" + TexturesUpgraded
-                + " trees=" + TreesRebuilt + " leaves=" + LeavesBuilt + " treeTris=" + TreeTriangles
+                + " trees=" + TreesRebuilt + " plazaTrees=" + PlazaTreesBuilt + " treeChunks=" + TreeChunks
+                + " leaves=" + LeavesBuilt + " treeTris=" + TreeTriangles
+                + " plazaProps=" + PlazaPropsBuilt
                 + " blocks=" + ReliefBlocksTotal + " reliefTris=" + ReliefTriangles
                 + " activeBlocks=" + ActiveReliefBlocks);
         }
@@ -282,8 +289,9 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
         leafMat.SetOverrideTag("RenderType", "TransparentCutout");
         leafMat.renderQueue = 2450;
 
-        MeshBuf bark = new MeshBuf();
-        MeshBuf leaves = new MeshBuf();
+        // 按路线 s 每 120m 分块合并（原先 554 棵全并成两张网格，视锥外也被整份提交 GPU；
+        // 分块后交给 Unity 视锥剔除，实测仍保持同样外观，远景块不参与绘制）。
+        SortedDictionary<int, MeshBuf[]> chunks = new SortedDictionary<int, MeshBuf[]>();
         CityRouteData data = inst.Data;
         uint seed = 20261219u;
         int treeIdx = 0;
@@ -295,22 +303,165 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
             float lat = side * (7.55f + Hash01(seed + (uint)treeIdx * 17u) * 0.35f);
             Vector2 p2 = sm.pos + sm.right * lat;
             float scale = 0.85f + Hash01(seed + (uint)treeIdx * 31u) * 0.35f;
-            AddHighDetailTree(bark, leaves, new Vector3(p2.x, 0f, p2.y), scale, (uint)treeIdx, ref leafCount);
+            MeshBuf[] cb = GetTreeChunk(chunks, Mathf.FloorToInt(s / TreeChunkM));
+            AddHighDetailTree(cb[0], cb[1], new Vector3(p2.x, 0f, p2.y), scale, (uint)treeIdx, ref leafCount);
             treeIdx++;
         }
         if (treeIdx == 0) return;
 
-        CreateMeshObject("City_HD_Trunks", bark.ToMesh("City_HD_Trunks"), barkMat, true);
-        CreateMeshObject("City_HD_Foliage", leaves.ToMesh("City_HD_Foliage"), leafMat, true);
+        // 终点广场（白石洲 B 口）补 6 棵同款高模树：地铁口占 +right 侧，开阔侧在 -right；
+        // 校核点：t 沿终点切线（终点收口街墙在 t=17.5m），lat 沿 right（±25m 广场内）。
+        CitySample endS = data.Sample(data.Total);
+        Vector3 endT = new Vector3(endS.tangent.x, 0f, endS.tangent.y).normalized;
+        Vector3 endR = new Vector3(endS.right.x, 0f, endS.right.y).normalized;
+        Vector3 endO = new Vector3(endS.pos.x, 0f, endS.pos.y);
+        float[,] plazaTrees =
+        {
+            { 4.2f, -15.4f, 1.02f }, { 11.0f, -14.0f, 1.10f },
+            { 5.6f, -22.0f, 0.94f }, { 12.2f, -21.4f, 1.04f },
+            { 3.0f, 21.8f, 0.95f }, { 11.6f, 22.0f, 1.00f },
+        };
+        for (int i = 0; i < plazaTrees.GetLength(0); i++)
+        {
+            Vector3 p = endO + endT * plazaTrees[i, 0] + endR * plazaTrees[i, 1];
+            MeshBuf[] cb = GetTreeChunk(chunks, Mathf.FloorToInt((data.Total + plazaTrees[i, 0]) / TreeChunkM));
+            AddHighDetailTree(cb[0], cb[1], p, plazaTrees[i, 2], (uint)(8000 + i), ref leafCount);
+        }
+        PlazaTreesBuilt = plazaTrees.GetLength(0);
+
+        int barkTrisTotal = 0, leafTrisTotal = 0;
+        foreach (KeyValuePair<int, MeshBuf[]> kv in chunks)
+        {
+            string suffix = kv.Key.ToString("000");
+            MeshBuf cb0 = kv.Value[0], cb1 = kv.Value[1];
+            if (cb0.TriCount > 0)
+                CreateMeshObject("City_HD_Trunks_" + suffix, cb0.ToMesh("City_HD_Trunks_" + suffix), barkMat, true);
+            if (cb1.TriCount > 0)
+                CreateMeshObject("City_HD_Foliage_" + suffix, cb1.ToMesh("City_HD_Foliage_" + suffix), leafMat, true);
+            barkTrisTotal += cb0.TriCount;
+            leafTrisTotal += cb1.TriCount;
+        }
+        TreeChunks = chunks.Count;
         // 只隐藏原低模树的两个渲染器，不删除对象，保留统计与兜底。
         oldFoliage.enabled = false;
         if (oldTrunk != null) oldTrunk.enabled = false;
 
         TreesRebuilt = treeIdx;
         LeavesBuilt = leafCount;
-        TreeTriangles = bark.TriCount + leaves.TriCount;
-        Debug.Log("[CityHD] 高模行道树已替换：trees=" + treeIdx + " leaves=" + leafCount
-            + " tris=" + TreeTriangles + " (foliageTris=" + leaves.TriCount + " barkTris=" + bark.TriCount + ")");
+        TreeTriangles = barkTrisTotal + leafTrisTotal;
+        Debug.Log("[CityHD] 高模行道树已替换：trees=" + treeIdx + " plazaTrees=" + PlazaTreesBuilt
+            + " chunks=" + TreeChunks + " leaves=" + leafCount
+            + " tris=" + TreeTriangles + " (foliageTris=" + leafTrisTotal + " barkTris=" + barkTrisTotal + ")");
+        BuildPlazaDressing(inst);
+    }
+
+    private static MeshBuf[] GetTreeChunk(SortedDictionary<int, MeshBuf[]> chunks, int idx)
+    {
+        MeshBuf[] bufs;
+        if (!chunks.TryGetValue(idx, out bufs))
+        {
+            bufs = new MeshBuf[] { new MeshBuf(), new MeshBuf() };
+            chunks[idx] = bufs;
+        }
+        return bufs;
+    }
+
+    // ------------------------------------------------------------------ 终点广场软装（补 W-ART-18「04 广场偏空」）
+    private void BuildPlazaDressing(CityModeDirector inst)
+    {
+        CitySample endS = inst.Data.Sample(inst.Data.Total);
+        Vector3 T = new Vector3(endS.tangent.x, 0f, endS.tangent.y).normalized;
+        Vector3 R = new Vector3(endS.right.x, 0f, endS.right.y).normalized;
+        Vector3 O = new Vector3(endS.pos.x, 0f, endS.pos.y);
+        Quaternion rotT = Quaternion.LookRotation(T, Vector3.up);
+
+        Material matConc = CloneRootMat("City_Mesh_curb", "City_HD_PlazaConcrete");
+        Material matBench = CloneRootMat("City_Mesh_bench", "City_HD_PlazaBench");
+        Material matMetal = CloneRootMat("City_Mesh_metal", "City_HD_PlazaMetal");
+        Material matHedge = CloneRootMat("City_Mesh_green", "City_HD_PlazaHedge");
+        Material matLamp = CloneRootMat("City_Mesh_lampHead", "City_HD_PlazaLamp");
+        if (matHedge != null)
+        {
+            if (matHedge.HasProperty("_BaseColor")) matHedge.SetColor("_BaseColor", new Color(0.16f, 0.33f, 0.14f));
+            if (matHedge.HasProperty("_Smoothness")) matHedge.SetFloat("_Smoothness", 0.10f);
+        }
+
+        MeshBuf conc = new MeshBuf();
+        MeshBuf wood = new MeshBuf();
+        MeshBuf metal = new MeshBuf();
+        MeshBuf hedge = new MeshBuf();
+        MeshBuf lamps = new MeshBuf();
+        int props = 0;
+
+        // 3 组花池 + 修剪绿篱（开阔侧 -R，沿 T 方向成排）
+        float[] planterT = { 3.4f, 8.4f, 13.0f };
+        float planterLat = -18.4f;
+        for (int i = 0; i < planterT.Length; i++)
+        {
+            Vector3 c = O + T * planterT[i] + R * planterLat;
+            AddBox(conc, c + Vector3.up * 0.275f, new Vector3(0.95f, 0.55f, 2.2f), rotT);
+            AddBox(hedge, c + Vector3.up * 0.77f, new Vector3(0.74f, 0.44f, 1.98f), rotT);
+            AddBox(conc, c + Vector3.up * 0.56f, new Vector3(1.02f, 0.06f, 2.26f), rotT);
+            props++;
+        }
+        // 2 张带靠背长椅 + 2 个垃圾桶（靠 -R 一侧，面向广场中心）
+        float[] benchT = { 5.9f, 11.2f };
+        for (int i = 0; i < benchT.Length; i++)
+        {
+            Vector3 c = O + T * benchT[i] + R * (-12.9f);
+            AddBox(wood, c + Vector3.up * 0.46f, new Vector3(0.46f, 0.08f, 1.9f), rotT);
+            AddBox(wood, c + Vector3.up * 0.76f - R * 0.21f, new Vector3(0.07f, 0.46f, 1.9f), rotT);
+            AddBox(metal, c + Vector3.up * 0.22f + T * 0.78f, new Vector3(0.08f, 0.44f, 0.12f), rotT);
+            AddBox(metal, c + Vector3.up * 0.22f - T * 0.78f, new Vector3(0.08f, 0.44f, 0.12f), rotT);
+            props++;
+        }
+        float[] binT = { 7.4f, 9.8f };
+        for (int i = 0; i < binT.Length; i++)
+        {
+            Vector3 c = O + T * binT[i] + R * (-12.6f);
+            AddBox(metal, c + Vector3.up * 0.42f, new Vector3(0.42f, 0.84f, 0.42f), rotT);
+            AddBox(metal, c + Vector3.up * 0.86f, new Vector3(0.46f, 0.05f, 0.46f), rotT);
+            props++;
+        }
+        // 广场入口一排矮桩（沿 T=1.2m，lat -24..-8，避开中央非机动车道）
+        for (float lat = -24f; lat <= -8.5f; lat += 2.2f)
+        {
+            Vector3 c = O + T * 1.2f + R * lat;
+            AddBox(conc, c + Vector3.up * 0.30f, new Vector3(0.16f, 0.60f, 0.16f), rotT);
+            AddBox(metal, c + Vector3.up * 0.62f, new Vector3(0.21f, 0.06f, 0.21f), rotT);
+            props++;
+        }
+        // 2 盏广场灯（-R 侧两角，灯臂朝广场中心 +R）
+        float[] lampT = { 2.0f, 14.5f };
+        float lampLat = -23.6f;
+        for (int i = 0; i < lampT.Length; i++)
+        {
+            Vector3 baseP = O + T * lampT[i] + R * lampLat;
+            AddBox(metal, baseP + Vector3.up * 2.45f, new Vector3(0.10f, 4.9f, 0.10f), rotT);
+            Vector3 armDir = (R * 1.35f + Vector3.up * 0.0f).normalized;
+            Vector3 armMid = baseP + Vector3.up * 4.86f + armDir * 0.68f;
+            AddBox(metal, armMid, new Vector3(0.075f, 0.075f, 1.36f), Quaternion.LookRotation(armDir, Vector3.up));
+            Vector3 headP = baseP + Vector3.up * 4.82f + armDir * 1.36f;
+            AddBox(lamps, headP, new Vector3(0.42f, 0.11f, 0.22f), rotT);
+            props++;
+        }
+
+        if (conc.TriCount > 0)
+        {
+            CreateMeshObject("City_HD_PlazaConcrete", conc.ToMesh("City_HD_PlazaConcrete"), matConc, true);
+            CreateMeshObject("City_HD_PlazaHedge", hedge.ToMesh("City_HD_PlazaHedge"), matHedge, true);
+            CreateMeshObject("City_HD_PlazaBench", wood.ToMesh("City_HD_PlazaBench"), matBench, true);
+            CreateMeshObject("City_HD_PlazaMetal", metal.ToMesh("City_HD_PlazaMetal"), matMetal, true);
+            CreateMeshObject("City_HD_PlazaLamps", lamps.ToMesh("City_HD_PlazaLamps"), matLamp, false);
+        }
+        PlazaPropsBuilt = props;
+    }
+
+    private Material CloneRootMat(string meshName, string matName)
+    {
+        Transform t = _root.Find(meshName);
+        Material src = (t != null) ? t.GetComponent<Renderer>()?.sharedMaterial : null;
+        return CloneSourceMat(src, matName);
     }
 
     private static void SetupSolidMat(Material m, Color baseColor, float smoothness, float metallic, Texture2D tex)

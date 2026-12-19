@@ -440,6 +440,8 @@
 - **验证**：`compile-check` 15/15；`.build-logs/win-p81c/build.log` Succeeded 288.94 MB / 11.98 s，`error CS` 0、Exception 0；包内 1600×900 均衡档 `-city -cityauto -citytest-timescale=10` 125 s 落 4 图，`[CityHD] ... textures=5 trees=554 ... blocks=1037`、`[CitySigns] mirrored=1602` 正常；`[City] prog` 40 采样 fps 均值 40.6（max 44.7），tri 均值 187.8 万 / 峰 217.5 万（R11 基线 ~766k/45fps，同档同机核显；电影档/低端机未测）。归档 `验收/Windows/P8.1c-城市高模增强-20261219/`（4 图 + 4 局部 + 3 前后对比 + run.log + JSON）。
 - **坑**：①Python 2D mask 乘 `[...,None]` 会广播成 (1024,1024,1024,3) OOM，先 2D 再升维；②C# `Update()` 成功时需同步 `_done=true`，否则永不调 `UpdateRelief(false)`；③立面窗格坐标从 fL 起算要 `-hw`，塔楼竖翅同理；④并行会话频繁占 Tuanjie 锁，`another Tuanjie instance` 是对方在构建，等其 `[BUILD] ... 结束` 再抢；勿杀正在跑的进程；⑤`_AlphaClip`/`_ALPHATEST_ON`/`RenderType=TransparentCutout`/queue 2450 缺一 alpha 裁切不生效。
 - **诚实边界**：程序化原型升级，树叶仍几何卡片 + alpha，远景仍贴图平面；04 广场仍空、远景橙色剪影/行人造型/光照 GI 未动；不宣称对标 GTA6。
+- **R12 收尾（2026-12-19 夜）**：`BuildTrees` 改按 s 每 120m 分块（65 块，命名 `City_HD_Trunks_000…` / `City_HD_Foliage_000…`）+ 广场 6 棵高模树：`trees=554 plazaTrees=6 chunks=65 leaves=129920 tris=407680`；`BuildPlazaDressing` 补 17 件软装（3 花池+绿篱/2 长椅/2 垃圾桶/8 矮桩/2 广场灯，网格 `City_HD_Plaza*`，克隆原场景材质），避开地铁口 +R 10.6..16.6 / t 4..12 与收口街墙 t=17.5。
+- **R12 验证**：隔离 worktree 构建 `.build-logs/win-p81c2i` Succeeded 279.75 MB / `error CS` 0；包内完整路线 113.5 s 4 图 0 Exception，valid 44 采样 fps 均值 42.08（max 45）vs 前 42.63 持平，tri 均值 834,774 vs 1,974,475（−57.7%）、峰 1,039,545 vs 2,175,089（−52.2%）、dc 502；balanced/cinema/smooth 八机位巡览各 8 图 0 错；证据 `验收/Windows/P8.1c-城市高模增强-20261219/收尾-分块与广场/`；W-ART-18 改「已修复·待复评」。并行文档有未提交改动时：用 `git show HEAD:<file>` 生成干净副本加自己的 hunk，再临时 `GIT_INDEX_FILE` + `hash-object`/`update-index` 提交，别把并行段带进来。
 
 
 ## Windows 端 P9 界面与交互补齐（2026-12-19 实测）

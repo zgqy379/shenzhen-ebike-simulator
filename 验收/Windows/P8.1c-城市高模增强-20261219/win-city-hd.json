@@ -1,7 +1,7 @@
 {
-  "task": "P8.1c 城市高模增强（HD 贴图 + 高模行道树 + 近景立面浮雕）",
+  "task": "P8.1c 城市高模增强（HD 贴图 + 高模行道树 + 近景立面浮雕 + R12 分块剔除与广场软装）",
   "date": "2026-12-19",
-  "status": "verified_in_player",
+  "status": "verified_in_player_pending_independent_review",
   "module": "game/Assets/Scripts/Runtime/City/CityHighDetailEnhancer.cs",
   "generator": "game/Tools/City/generate_city_hd_textures.py",
   "textures": {
@@ -21,34 +21,81 @@
     ]
   },
   "runtime": {
-    "exe": ".build-logs/win-p81c/build/ShenzhenEbikeSim.exe",
+    "exe": ".build-logs/win-p81c2i/build/ShenzhenEbikeSim.exe",
     "args": "-screen-fullscreen 0 -screen-width 1600 -screen-height 900 -city -cityauto -citytest-timescale=10 -quality=balanced -cityshot-dir=<dir>",
-    "log": "包内实跑/run.log",
+    "log": "收尾-分块与广场/包内实跑/run.log",
     "exceptions": 0,
     "shader_errors": 0,
     "log_lines": [
-      "[CityHD] 高模行道树已替换：trees=554 leaves=128528 tris=403312 (foliageTris=257056 barkTris=146256)",
-      "[CityHD] 城市高模增强已应用：textures=5 trees=554 leaves=128528 treeTris=403312 blocks=1037 reliefTris=0 activeBlocks=0",
+      "[CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=65 leaves=129920 tris=407680 (foliageTris=259840 barkTris=147840)",
+      "[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=65 leaves=129920 treeTris=407680 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0",
       "[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512"
     ]
   },
-  "trees": {"count": 554, "leaves": 128528, "leaves_per_tree": 232, "tris": 403312, "foliage_tris": 257056, "bark_tris": 146256, "alpha_clip": true, "double_sided": true},
-  "facade_relief": {"blocks_total": 1037, "radius_m": 92, "rebuild_move_m": 3, "rebuild_interval_s": 0.2, "active_blocks_min": 0, "active_blocks_max": 49, "relief_tris_max": 83484},
-  "performance": {"fps_avg": 40.6, "fps_max": 44.7, "tri_avg": 1878159, "tri_max": 2175089, "quality": "balanced", "resolution": "1600x900", "note": "本机核显实跑日志采样；未测电影档/低端机；R11 低模基线约 766k tri / 45fps"},
+  "trees": {
+    "route_count": 554,
+    "plaza_count": 6,
+    "count": 560,
+    "chunks": 65,
+    "chunk_m": 120,
+    "leaves": 129920,
+    "leaves_per_tree": 232,
+    "tris": 407680,
+    "foliage_tris": 259840,
+    "bark_tris": 147840,
+    "alpha_clip": true,
+    "double_sided": true
+  },
+  "plaza_dressing": {
+    "props": 17,
+    "trees_added": 6,
+    "breakdown": {"planters_with_hedge": 3, "benches": 2, "bins": 2, "bollards": 8, "lamps": 2},
+    "meshes": ["City_HD_PlazaConcrete", "City_HD_PlazaHedge", "City_HD_PlazaBench", "City_HD_PlazaMetal", "City_HD_PlazaLamps"],
+    "layout_note": "终点坐标系 T 沿切线、R 沿 right；地铁口占 +R 10.6..16.6 / t 4..12，收口街墙 t=17.5；软装布置在开阔侧 -R 与 +R 广场边"
+  },
+  "facade_relief": {"blocks_total": 1037, "radius_m": 92, "rebuild_move_m": 3, "rebuild_interval_s": 0.2, "active_blocks_min": 0, "active_blocks_max": 41, "relief_tris_max": 83568},
+  "performance": {
+    "fps_avg_all": 40.25,
+    "fps_avg_valid": 42.08,
+    "fps_min_valid": 24.6,
+    "fps_max": 45.0,
+    "tri_avg": 834774,
+    "tri_min": 651625,
+    "tri_max": 1039545,
+    "dc_avg": 502,
+    "samples_all": 46,
+    "samples_valid": 44,
+    "quality": "balanced",
+    "resolution": "1600x900",
+    "baseline_r12_before": {"fps_avg_valid": 42.63, "fps_min_valid": 29.0, "fps_max": 44.7, "tri_avg": 1974475, "tri_min": 1856315, "tri_max": 2175089, "dc_avg": 471, "valid_samples": 39, "exe": ".build-logs/win-p81c/build/ShenzhenEbikeSim.exe", "log": "包内实跑/run.log"},
+    "note": "本机核显实跑日志采样；与 R12 前对比三角面均值 -57.7%、峰值 -52.2%，fps 基本持平（测试时有并行构建/巡览占机）；R11 低模基线约 766k tri / 45fps"
+  },
+  "quality_regression": {
+    "balanced_tour": "收尾-分块与广场/巡览-balanced/",
+    "cinema_tour_log": "收尾-分块与广场/巡览-cinema/tour.log",
+    "cinema_tour_images": 4,
+    "cinema_note": "8 图落盘、0 Exception/Shader error；本机核显 SSR 报 unsupported，档位正常",
+    "smooth_tour_log": "收尾-分块与广场/巡览-smooth/tour.log",
+    "smooth_tour_images": 3,
+    "smooth_note": "8 图落盘、0 Exception/Shader error；shadows=off 下高模树/立面/广场正常"
+  },
   "compile_check": "15/15 assemblies OK (game/Tools/compile-check.ps1)",
-  "build": {"log": ".build-logs/win-p81c/build.log", "result": "Succeeded", "sizeMB": 288.94, "time_s": 11.98, "error_cs": 0, "warnings": 78},
+  "build": {"log": ".build-logs/win-p81c2i/build.log", "result": "Succeeded", "sizeMB": 279.75, "time_s": 90.37, "error_cs": 0, "warnings": 1044, "note": "基于 65d1fa5 的隔离 worktree 出包，避开并行会话未提交改动与工程锁"},
   "shots": [
-    {"file": "包内实跑/city-01-开局-车公庙.png", "w": 1600, "h": 900, "mean_luma": 0.4151, "bytes": 1739213, "note": "开局：高模树冠、1024 立面亮窗、窗台/阳台浮雕、石砖人行道"},
-    {"file": "包内实跑/city-02-沿途-深南大道.png", "w": 1600, "h": 900, "mean_luma": 0.4006, "bytes": 1475539, "note": "沿途：近景树冠 5 团叶簇 + 232 片叶，立面窗框/空调外机/阳台可辨"},
-    {"file": "包内实跑/city-03-沿途-白石洲方向.png", "w": 1600, "h": 900, "mean_luma": 0.4259, "bytes": 1632833, "note": "67% 街墙：铺装石砖、立面浮雕、树冠均正常，无错位"},
-    {"file": "包内实跑/city-04-到达-白石洲.png", "w": 1600, "h": 900, "mean_luma": 0.2513, "bytes": 1064648, "note": "终点：正面连排店招 + 高模立面/窗台/阳台/空调外机；结算卡遮挡中央"}
+    {"file": "收尾-分块与广场/包内实跑/city-01-开局-车公庙.png", "w": 1600, "h": 900, "mean_luma": 0.4015, "bytes": 1724571, "note": "开局：分块高模树冠、1024 立面亮窗、窗台/阳台浮雕、石砖人行道"},
+    {"file": "收尾-分块与广场/包内实跑/city-02-沿途-深南大道.png", "w": 1600, "h": 900, "mean_luma": 0.4026, "bytes": 1474523, "note": "沿途：树冠分块后观感一致；远景 OSM 楼为 HD 亮窗网格而非橙色剪影"},
+    {"file": "收尾-分块与广场/包内实跑/city-03-沿途-白石洲方向.png", "w": 1600, "h": 900, "mean_luma": 0.4309, "bytes": 1663064, "note": "67% 街墙：铺装石砖、立面浮雕、分块树冠正常，无错位"},
+    {"file": "收尾-分块与广场/包内实跑/city-04-到达-白石洲.png", "w": 1600, "h": 900, "mean_luma": 0.2527, "bytes": 1083117, "note": "终点：新增广场树/长椅/花池绿篱/垃圾桶/矮桩/广场灯，结算卡遮挡中央"}
   ],
-  "comparisons": ["对照/高模前后-01-车公庙.png", "对照/高模前后-02-深南大道.png", "对照/高模前后-04-白石洲.png"],
-  "crops": ["局部/局部-高模行道树-02.png", "局部/局部-高模立面与树-01.png", "局部/局部-高模立面贴图-04.png", "局部/局部-高模铺装-03.png"],
+  "initial_shots_dir": "包内实跑/",
+  "comparisons": ["对照/高模前后-01-车公庙.png", "对照/高模前后-02-深南大道.png", "对照/高模前后-04-白石洲.png", "对照/高模收尾-04广场前后-右半.png"],
+  "crops": ["局部/局部-高模行道树-02.png", "局部/局部-高模立面与树-01.png", "局部/局部-高模立面贴图-04.png", "局部/局部-高模铺装-03.png", "收尾-分块与广场/局部-04广场软装右半.png"],
+  "issue_list_update": {"id": "W-ART-18", "status": "已修复·待复评", "note": "四类残余（橱窗/拟字招、树冠球、橙色剪影、04 广场空）已由 P8.1b/P8.1c+R12 处理；待独立视觉复评"},
   "not_covered": [
     "叶片为几何卡片 + alpha 裁切，极近景能看出片状；非写实植物资产",
-    "立面浮雕仅相机 92m 内流式生成，远景仍为贴图平面；未测电影档与低端机",
-    "04 终点广场偏空、远景 OSM 橙色剪影、行人/骑手造型、整体光照/GI 未动",
-    "不对标 GTA6，截图不作写实宣传素材"
+    "立面浮雕仅相机 92m 内流式生成，远景 OSM 楼共用 HD 贴图后不再橙色剪影但仍是平面贴图、无独立体量",
+    "树分块使三角面均值/峰值下降约 52–58%，但 fps 基本持平（本机核显 balanced 约 42 fps，cinema 未达 60）；起步 s≈300 仍有既有重帧",
+    "04 广场软装为克制的程序化几何；行人/骑手造型、整体光照/GI 未动",
+    "W-ART-18 待独立复评；不对标 GTA6，截图不作写实宣传素材"
   ]
 }
