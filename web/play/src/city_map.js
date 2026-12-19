@@ -156,8 +156,10 @@ function makeFacadeTex(kind, aniso) {
 // 视觉迭代 R4（细节）：底商 8 开间 / 2048×256 物理分辨率的一店一貌立面——
 // 招牌按开间裁切并自适应字号（不再溢出拼接），8 间不重名；橱窗加入透视天花/侧墙/地面、
 // 后墙纵深、吊灯、按店型区分的内容剪影（餐饮菜单柜台 / 零售货架 / 维修工具与车影 / 服务柜台）。
+// 视觉迭代 R8（P2）：底商由 8 开间扩到 16 开间（同名招牌周期 27m→54m，08/07 同屏不重复）；字号收进开间留边，避免近景被屏幕边缘切字
+const GROUND_BAYS = 16;
 function makeGroundTex(aniso) {
-  const LW = 1024, LH = 128, K = 2, bays = 8, bw = LW / bays;
+  const K = 2, bays = GROUND_BAYS, bw = 128, LW = bays * bw, LH = 128;
   const c = document.createElement('canvas'); c.width = LW * K; c.height = LH * K;
   const g = c.getContext('2d'); g.scale(K, K);
   const e = document.createElement('canvas'); e.width = LW * K; e.height = LH * K;
@@ -204,7 +206,7 @@ function makeGroundTex(aniso) {
     g.fillStyle = `rgb(${ac})`; g.fillRect(x0 + 4, 1, bw - 8, 2.6); g.fillRect(x0 + 4, 28.4, bw - 8, 2.6); g.fillRect(x0 + 7, 5, 2.6, 21);
     const sg = g.createLinearGradient(0, 4, 0, 28); sg.addColorStop(0, `rgba(${ac},.20)`); sg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = sg; g.fillRect(x0 + 11, 4, bw - 17, 24);
-    const fs = Math.min(27, Math.floor((bw - 30) / nm.length));
+    const fs = Math.min(24, Math.floor((bw - 44) / nm.length));
     const fam = b % 3 === 1 ? '"KaiTi","STKaiti","Microsoft YaHei",serif' : (b % 3 === 2 ? '"SimSun","Songti SC","Microsoft YaHei",serif' : '"Microsoft YaHei","PingFang SC",sans-serif');
     g.save(); g.beginPath(); g.rect(x0 + 10, 2, bw - 14, 28); g.clip();
     g.font = `bold ${fs}px ${fam}`; g.textBaseline = 'middle'; g.textAlign = 'center';
@@ -412,7 +414,7 @@ function makeShopWinTex(accent) {
     const y = 22 + r * 20;
     g.fillStyle = 'rgba(18,14,11,.5)'; g.fillRect(8, y + 11, W - 16, 4);
     for (let x = 14; x < W - 14; x += 19) {
-      g.fillStyle = `hsla(${(x * 7 + r * 53) % 360},58%,58%,.42)`;
+      g.fillStyle = `hsla(${(x * 7 + r * 53) % 360},46%,50%,.34)`;
       g.fillRect(x, y, 10, 10);
     }
   }
@@ -443,25 +445,25 @@ function makeBladeTex(name, sub, accent) {
   g.lineWidth = 4.5; g.strokeRect(7, 7, W - 14, H - 14);
   g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; g.strokeRect(10.5, 10.5, W - 21, H - 21);
   // 顶部 24H 徽章
-  g.fillStyle = accent; g.beginPath(); g.arc(W / 2, 40, 15, 0, 6.283); g.fill();
-  g.fillStyle = '#080a0e'; g.font = 'bold 17px Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('24H', W / 2, 41);
-  g.fillStyle = accent; g.fillRect(24, 67, W - 48, 2);
-  // 竖排店名：最多 4 字，字高 58–66，亮芯 + 深色描边保证可读
+  g.fillStyle = accent; g.beginPath(); g.arc(W / 2, 32, 14, 0, 6.283); g.fill();
+  g.fillStyle = '#080a0e'; g.font = 'bold 16px Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('24H', W / 2, 33);
+  g.fillStyle = accent; g.fillRect(24, 54, W - 48, 2);
+  // R8（P2）：竖排店名加大字芯并统一为亮白芯（不再隔字换色），加粗深描边 + 外晕，远处青/绿竖招也能辨字
   const chars = [...name].slice(0, 4);
-  const fs = chars.length >= 4 ? 58 : 68;
-  const step = chars.length >= 4 ? 82 : 94;
-  const cy = 232, y0 = cy - (chars.length - 1) * step * 0.5;
+  const fs = chars.length >= 4 ? 64 : 72;
+  const step = chars.length >= 4 ? 86 : 96;
+  const cy = 248, y0 = cy - (chars.length - 1) * step * 0.5;
   g.font = `bold ${fs}px "Microsoft YaHei","PingFang SC",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let i = 0; i < chars.length; i++) {
     const y = y0 + i * step;
-    g.lineWidth = 5; g.strokeStyle = 'rgba(5,7,10,.9)'; g.strokeText(chars[i], W / 2, y);
-    g.shadowColor = accent; g.shadowBlur = 6;
-    g.fillStyle = i % 2 === 0 ? accent : '#fff5e8'; g.fillText(chars[i], W / 2, y);
+    g.lineWidth = 7; g.strokeStyle = 'rgba(4,6,9,.95)'; g.strokeText(chars[i], W / 2, y);
+    g.shadowColor = accent; g.shadowBlur = 8;
+    g.fillStyle = '#fff6e8'; g.fillText(chars[i], W / 2, y);
     g.shadowBlur = 0;
   }
-  g.fillStyle = accent; g.fillRect(24, H - 58, W - 48, 2);
-  g.fillStyle = 'rgba(255,248,236,.92)'; g.font = 'bold 16px "Microsoft YaHei","PingFang SC",sans-serif'; g.fillText((sub || '').slice(0, 4), W / 2, H - 34);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  g.fillStyle = accent; g.fillRect(24, H - 42, W - 48, 2);
+  g.fillStyle = 'rgba(255,248,236,.92)'; g.font = 'bold 15px "Microsoft YaHei","PingFang SC",sans-serif'; g.fillText((sub || '').slice(0, 4), W / 2, H - 22);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
 function buildRibbon(city, offA, offB, y, opts = {}) {
@@ -601,17 +603,18 @@ function buildBuildings(city, aniso) {
       if (el < 0.4) continue;
       // 外法线由多边形有向面积决定（投影后 +X 东、+Z 南，绕序与地理坐标相反）
       const nx = wsign * ez / el, nz = -wsign * ex / el;
-      // 首层底商（8 开间一排，每开间约 3m 宽的街铺尺度）
-      const gu0 = groundOff + perim / (G.bay * 8), gu1 = groundOff + (perim + el) / (G.bay * 8);
-      // R3 材质：环向为逆时针(wsign>0)的楼栋，边方向在室外观感里指向屏幕左，反转 U 保证底商店名从左到右正向可读
-      const flipU = wsign > 0;
-      pushQuad(ground, 0, x1, z1, x2, z2, 0, baseH, nx, nz, flipU ? gu1 : gu0, flipU ? gu0 : gu1, 0, baseH / BASE_H, tr, tg, tb, 0.84, 1.0, wsign, ex, ez);
+      // R3 材质：环向为逆时针(wsign>0)的楼栋，边方向在室外观感里指向屏幕左，需反向 U 保证底商店名从左到右正向可读。
+      // R8（P2）：U 必须沿整圈周长连续（groundOff − perim/…），旧实现逐边交换 gu0/gu1 会在每个转角产生 1–2 个开间的相位跳变，
+      // 导致两面临街墙在转角处各显示半截招牌、视觉叠成“糖水铺吞面”这类错字；连续后转角两侧开间自然衔接。
+      const su = wsign > 0 ? -1 : 1;
+      const gu0 = groundOff + su * perim / (G.bay * GROUND_BAYS), gu1 = groundOff + su * (perim + el) / (G.bay * GROUND_BAYS);
+      pushQuad(ground, 0, x1, z1, x2, z2, 0, baseH, nx, nz, gu0, gu1, 0, baseH / BASE_H, tr, tg, tb, 0.84, 1.0, wsign, ex, ez);
       // 标准层
       if (hasUpper) {
         const u0 = perim / uScale, u1 = (perim + el) / uScale;
         const v0 = baseH / vScale, v1 = h / vScale;
         const cb = 0.62 + 0.38 * (baseH / h);
-        pushQuad(G, 0, x1, z1, x2, z2, baseH, h, nx, nz, flipU ? u1 : u0, flipU ? u0 : u1, v0, v1, tr, tg, tb, cb, 1.0, wsign, ex, ez);
+        pushQuad(G, 0, x1, z1, x2, z2, baseH, h, nx, nz, wsign > 0 ? u1 : u0, wsign > 0 ? u0 : u1, v0, v1, tr, tg, tb, cb, 1.0, wsign, ex, ez);
       }
       // 女儿墙：楼顶轮廓收口，代替原来光秃的平顶（非索引三角形，和屋顶多边形共用同一 BufferGeometry）
       const pc = 0.36;
@@ -623,13 +626,13 @@ function buildBuildings(city, aniso) {
     // 屋顶
     const rr = 0.15 + rnd() * 0.05, rg = 0.16 + rnd() * 0.05, rb = 0.17 + rnd() * 0.05;
     addPolyGeometry(roof.pos, roof.nor, roof.col, flat, h + 0.05, rr, rg, rb);
-    // 屋顶机房：只给中高层，收小体量、压回冷灰混凝土色（旧的暖灰被日照推到亮黄，像调试方块）
+    // 屋顶机房：只给中高层，收小体量、压回冷灰混凝土色（配合 addBox 颜色通道修复，不再出现亮黄残块）
     if (h >= 45) {
       const cx = (minx + maxx) / 2, cz = (minz + maxz) / 2;
       const bw = Math.min(maxx - minx, maxz - minz) * (0.12 + rnd() * 0.10);
       const bh = 1.2 + rnd() * 1.8;
       addBox(roof.pos, roof.nor, roof.col, cx + (rnd() - .5) * (maxx - minx) * 0.22, h, cz + (rnd() - .5) * (maxz - minz) * 0.22, bw, bh, bw, 0.075, 0.08, 0.09);
-      // R5：天线/桅杆改为深冷钢灰（旧暖灰在白天高曝下被推成亮黄块）
+      // R5/R8：天线/桅杆用深冷钢灰（深色细杆不抢天际线，颜色通道修复后按设定正常着色）
       if (h >= 80) addBox(roof.pos, roof.nor, roof.col, cx, h + bh, cz, 0.16, 5 + rnd() * 4, 0.16, 0.11, 0.12, 0.14);
     }
   }
@@ -684,8 +687,10 @@ function buildBuildings(city, aniso) {
 
 function addBox(pos, nor, col, cx, y0, cz, w, h, d, r, g, b) {
   const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2, y1 = y0 + h;
-  const quad = (a, b, c, d2, nx, ny, nz) => {
-    pos.push(...a, ...b, ...c, ...a, ...c, ...d2);
+  // R8（P2）：内层 quad 参数曾命名为 b，遮蔽了外层的蓝色通道 b，导致 col.push(r,g,b) 把顶点数组写进 Float32 颜色缓冲区变成 NaN，
+  // 屋顶机房/天线因此被 GPU 渲染成亮黄色残块（06 塔顶黄斑的真因）；改名 p0..p3 后恢复深冷钢灰。
+  const quad = (p0, p1, p2, p3, nx, ny, nz) => {
+    pos.push(...p0, ...p1, ...p2, ...p0, ...p2, ...p3);
     for (let i = 0; i < 6; i++) { nor.push(nx, ny, nz); col.push(r, g, b); }
   };
   quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], 0, 1, 0);
@@ -961,7 +966,8 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     return geo;
   })();
   // R4 细节（材质补漏）：取消 flatShading（不再像折纸多面体），叠加叶簇斑驳贴图 + 降饱和橄榄绿实例色
-  const leafMesh = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, map: leafTex, emissive: 0x16261c, emissiveIntensity: 0.5, roughness: 0.92, metalness: 0.0, vertexColors: true }), leaves.length);
+  const leafMesh = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, map: leafTex, emissive: 0x20382a, emissiveIntensity: 0.55, roughness: 0.9, metalness: 0.0, vertexColors: true }), leaves.length);
+  const leafMatRef = leafMesh.material;
   const branchMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.088, 1.75, 3, 1, true), new THREE.MeshStandardMaterial({ color: 0x3b2e24, roughness: 0.95, side: THREE.DoubleSide }), leaves.length * 3);
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), QB = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), C = new THREE.Color();
   const UP = new THREE.Vector3(0, 1, 0), DIR = new THREE.Vector3();
@@ -969,7 +975,8 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
   leaves.forEach((t, i) => {
     P.set(t.x, 0, t.z); S.set(t.sc, t.sc, t.sc); Q.setFromAxisAngle(UP, t.yaw); M.compose(P, Q, S); leafMesh.setMatrixAt(i, M);
     // R4：橄榄绿/深绿自然绿化（黄绿→深绿），压暗降饱和；地图贴图的叶簇亮斑再补一点层次
-    C.setHSL(0.215 + t.hue * 0.065, 0.28 + t.hue * 0.11, 0.115 + t.hue * 0.05);
+    // R8（P2）：夜间霓虹环境下树冠不再是一团近黑绿块；基色略提亮，并随路灯/夜景强度补一点冷绿环境自发光
+    C.setHSL(0.215 + t.hue * 0.065, 0.27 + t.hue * 0.11, 0.135 + t.hue * 0.055);
     leafMesh.setColorAt(i, C);
     for (let b = 0; b < 3; b++) {
       const ang = t.yaw + b * 2.094, tilt = 0.62 + 0.1 * Math.sin(t.hue * 9 + b);
@@ -1099,7 +1106,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     if (collidesWith(colliders, x + p.rx * side * 1.2, z + p.rz * side * 1.2)) continue;
     const [name, sub, bg, fg, ac] = signWords[i];
     const tex = makeSignTex(name, sub, bg, fg, ac);
-    const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); signMats.push(mat);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); signMats.push(mat);
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.45), mat);
     // 面向路心（-side 方向）
     const nx = -side * p.rx, nz = -side * p.rz;
@@ -1110,21 +1117,22 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     const bladeMat = new THREE.MeshBasicMaterial({ map: makeBladeTex(name, sub, ac), toneMapped: false, side: THREE.DoubleSide });
     signMats.push(bladeMat);
     const blade = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 3.3), bladeMat);
-    blade.position.set(x + nx * 1.15, 6.55, z + nz * 1.15);
+    blade.position.set(x + nx * 1.15, 4.85, z + nz * 1.15); // R8（P2）：从 5.4 降到 4.85，05 拍照环绕机位不再切掉竖招顶部与 24H 徽章
     blade.rotation.y = Math.atan2(p.tx, p.tz);
     blade.name = 'sign-blade-' + i; root.add(blade);
     // 灯箱背板 + 两根落地立柱 + 橱窗框（全部合并进同一个 sign-frames mesh，只加 1 个 draw call）
-    pushOrientedBox(sb.pos, sb.nor, sb.col, x - nx * 0.07, 3.35, z - nz * 0.07, 5.96, 1.62, 0.12, plane.rotation.y, 0.045, 0.05, 0.06);
+    // R8（P2）：灯箱背板/立柱与发光面拉开 ≥0.1m，消除单侧店招在 20m 斜视时的 z-fighting 点阵（05 左侧“报刊亭”花屏根因）
+    pushOrientedBox(sb.pos, sb.nor, sb.col, x - nx * 0.17, 3.35, z - nz * 0.17, 5.96, 1.62, 0.12, plane.rotation.y, 0.045, 0.05, 0.06);
     for (const d of [-2.55, 2.55]) {
-      addBox(sb.pos, sb.nor, sb.col, x - nx * 0.07 + p.tx * d, 0.16, z - nz * 0.07 + p.tz * d, 0.11, 2.52, 0.11, 0.085, 0.095, 0.11);
+      addBox(sb.pos, sb.nor, sb.col, x - nx * 0.17 + p.tx * d, 0.16, z - nz * 0.17 + p.tz * d, 0.11, 2.52, 0.11, 0.085, 0.095, 0.11);
     }
-    pushOrientedBox(sb.pos, sb.nor, sb.col, x - nx * 0.02, 1.45, z - nz * 0.02, 5.78, 1.9, 0.1, plane.rotation.y, 0.04, 0.044, 0.052);
+    pushOrientedBox(sb.pos, sb.nor, sb.col, x - nx * 0.09, 1.45, z - nz * 0.09, 5.78, 1.9, 0.1, plane.rotation.y, 0.04, 0.044, 0.052);
     // 雨棚
     const aw = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.14, 1.5), new THREE.MeshStandardMaterial({ color: new THREE.Color(ac).multiplyScalar(0.55), roughness: 0.8 }));
     aw.position.set(x + nx * 0.5, 2.55, z + nz * 0.5); aw.rotation.y = plane.rotation.y; aw.castShadow = true;
     root.add(aw);
     // 暖/冷色橱窗灯箱（R2：带内容贴图 + 亮度由 applyLook 控制）
-    const winMat = new THREE.MeshBasicMaterial({ map: makeShopWinTex(ac), toneMapped: false }); winMats.push(winMat);
+    const winMat = new THREE.MeshBasicMaterial({ map: makeShopWinTex(ac), toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); winMats.push(winMat);
     const win = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.7), winMat);
     win.position.set(x + nx * 0.045, 1.45, z + nz * 0.045); win.rotation.y = plane.rotation.y; root.add(win);
   }
@@ -1146,18 +1154,19 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
       for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const a = st[i - 1], b = st[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); }
       return st[st.length - 1][1];
     };
-    const vEnv = (v) => interp(v, [[0, 0], [.05, .42], [.12, .95], [.24, .62], [.42, .30], [.66, .11], [.86, .03], [1, 0]]);
-    const hEnv = (u) => interp(u, [[0, 0], [.18, .55], [.38, .92], [.5, 1], [.62, .92], [.82, .55], [1, 0]]);
+    // R8（P2）：倒影收窄成“上窄下宽、带亮核”的竖向条纹（不再是一团柔边水雾）；亮核集中在中轴 2–4px，横向边缘快速收掉
+    const vEnv = (v) => interp(v, [[0, 0], [.03, .34], [.08, 1.0], [.17, .78], [.32, .46], [.5, .22], [.7, .085], [.87, .025], [1, 0]]);
+    const hEnv = (u) => interp(u, [[0, 0], [.2, 0], [.31, .26], [.41, .72], [.5, 1], [.59, .72], [.69, .26], [.8, 0], [1, 0]]);
     const rv = seeded(412), cores = [];
-    for (let i = 0; i < 5; i++) cores.push({ x: 64 + (rv() - 0.5) * W * 0.34, y0: 6 + rv() * 90, len: 200 + rv() * 280, wd: 4.5 + rv() * 5.0, amp: 0.15 + rv() * 0.10, mid: 0.04 });
+    for (let i = 0; i < 5; i++) cores.push({ x: 64 + (rv() - 0.5) * W * 0.24, y0: 4 + rv() * 42, len: 280 + rv() * 168, wd: 2.2 + rv() * 2.2, amp: 0.26 + rv() * 0.12, mid: 0.05 });
     const rr = seeded(771), breaks = [];
-    for (let i = 0; i < 40; i++) breaks.push({ y: Math.floor(rr() * H), dep: rr(), bw: W * (0.32 + rr() * 0.45), bx: rr(), th: 1.0 + rr() * 3.2 });
+    for (let i = 0; i < 34; i++) breaks.push({ y: Math.floor(rr() * H), dep: rr(), bw: W * (0.26 + rr() * 0.34), bx: rr(), th: 0.8 + rr() * 2.0 });
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'); const im = g.createImageData(W, H); const d = im.data;
     for (let y = 0; y < H; y++) {
       const v = y / H; const ve = vEnv(v) * (v > 0.72 ? Math.max(0, 1 - (v - 0.72) / 0.28) : 1);
       for (let x = 0; x < W; x++) {
-        const u = x / W; let a = ve * hEnv(u) * 0.68;
+        const u = x / W; let a = ve * hEnv(u) * 0.52 * (0.86 + 0.14 * Math.sin(x * 1.31 + 0.7));
         for (const co of cores) {
           if (y < co.y0 || y > co.y0 + co.len) continue;
           const dx = x - co.x; const wy = Math.exp(-Math.pow(dx / co.wd, 2) * 0.9);
@@ -1169,7 +1178,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
           if (y < bk.y || y > bk.y + bk.th) continue;
           const ux = bk.bx + bk.bw / W; if (u < bk.bx || u > ux) continue;
           const edge = Math.sin(Math.PI * (u - bk.bx) / (ux - bk.bx)); const by = Math.sin(Math.PI * (y - bk.y) / bk.th);
-          a *= 1 - Math.min(0.72, (0.06 + v * 0.28 + bk.dep * 0.16) * 2.2 * edge * by);
+          a *= 1 - Math.min(0.6, (0.05 + v * 0.24 + bk.dep * 0.14) * 2.0 * edge * by);
         }
         const o = (y * W + x) * 4; d[o] = 255; d[o + 1] = 255; d[o + 2] = 255; d[o + 3] = Math.max(0, Math.min(255, Math.round(a * 255)));
       }
@@ -1190,24 +1199,31 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     // 亮端朝 +s（店招脚下），向镜头来向（-s）拖出渐隐长尾
     streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.tx, p.tz), w, l: len, col });
   }
-  // ① 大店招落点：沿路方向拉长的倒影束，中心向店招前方拖尾
+  // ① 大店招落点：沿路方向拉长的窄条倒影束
   for (const sp of signSpots) {
-    const len = 7.2, side = sp.side;
-    addStreak(sp.s - len * 0.18, side, 5.8, len, 2.9, sp.ac, 0.66, 0.16);
+    const len = 8.2, side = sp.side;
+    addStreak(sp.s - len * 0.42, side, 6.7, len, 1.9, sp.ac, 0.68, 0.12);
   }
-  // ②b 重点街段（03 雨夜 s≈300 / 05·07 店招街 s≈650）店招正下方倒影，颜色对应上方真实店招
+  // ②b 重点街段：按 16 开间底商（连续周长 UV）实测店招位置/颜色对齐
+  // 03 雨夜：电鸡快修(绿) s≈303.5 / 电动车行(琥珀) s≈308 / 巷口早餐(橙) s≈312.5
+  // 05·07：云吞面(琥珀) s≈648.3 / 柠檬茶(绿) s≈652.5 / 快递驿站(紫) s≈658
+  // s 记的是店招脚下，倒影亮端压在店招下略 +0.4m，向镜头来向拖尾；lat 靠近右路缘并随店招错开，避免整片叠成一团
   for (const fs of [
-    { s: 313, len: 6.8, w: 2.8, col: '#e0aa50' }, { s: 302, len: 6.4, w: 2.5, col: '#b478d8' }, { s: 291, len: 6.0, w: 2.2, col: '#58c4dc' },
-    { s: 655, len: 6.8, w: 2.6, col: '#e0a050' }, { s: 645, len: 6.2, w: 2.3, col: '#58c0d8' }, { s: 636, len: 6.2, w: 2.3, col: '#58d098' }
-  ]) addStreak(fs.s - fs.len * 0.15, 1, 5.2, fs.len, Math.max(3.2, fs.w), fs.col, 0.74, 0.08);
-  // ② 沿街底商倒影：只贴 +side 路缘一侧，顺路向短拖尾
+    { s: 303.5, len: 10.5, w: 1.75, lat: 7.1, col: '#46ffa0', mul: 0.82 },
+    { s: 308.0, len: 11.0, w: 1.85, lat: 6.5, col: '#ffcd46', mul: 0.78 },
+    { s: 312.5, len: 11.5, w: 1.7, lat: 6.0, col: '#ffb437', mul: 0.72 },
+    { s: 648.3, len: 10.5, w: 1.6, lat: 6.35, col: '#ffa050', mul: 0.85 },
+    { s: 652.5, len: 10.0, w: 1.5, lat: 6.95, col: '#96f55f', mul: 0.72 },
+    { s: 658.0, len: 11.0, w: 1.5, lat: 6.05, col: '#b973ff', mul: 0.74 }
+  ]) addStreak(fs.s - fs.len * 0.5 + 0.4, 1, fs.lat, fs.len, fs.w, fs.col, fs.mul, 0.05);
+  // ② 沿街底商倒影：只贴 +side 路缘一侧，细长弱条，顺路向短拖尾
   const sr = seeded(22917);
-  for (let s = 22; s < city.total - 22; s += 6.9) {
+  for (let s = 22; s < city.total - 22; s += 9.2) {
     const p = sampleRoute(city, s);
     const p2 = sampleRoute(city, Math.min(city.total - 2, s + 8));
     if (Math.abs(p2.heading - p.heading) > 0.3) continue;
-    const len = 3.0 + sr() * 1.6, w = 1.3 + sr() * 0.55;
-    addStreak(s - len * 0.22, 1, 6.4, len, w, shopPal[Math.floor(sr() * shopPal.length)], 0.46, 0.16);
+    const len = 4.0 + sr() * 1.8, w = 1.1 + sr() * 0.45;
+    addStreak(s - len * 0.22, 1, 6.6, len, w, shopPal[Math.floor(sr() * shopPal.length)], 0.4, 0.16);
   }
   const streakGeo = new THREE.PlaneGeometry(1, 1); streakGeo.rotateX(-Math.PI / 2);
   const streakMesh = new THREE.InstancedMesh(streakGeo, streakMat, streaks.length);
@@ -1331,6 +1347,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     for (const k of Object.keys(B.mats)) B.mats[k].emissiveIntensity = look.emissive * (emMul[k] || 0.75);
     glowMat.opacity = look.glow;
     lampMat.emissiveIntensity = look.lamp;
+    leafMatRef.emissiveIntensity = 0.24 + Math.min(2.2, look.lamp || 0) * 0.2;
     hintMat.opacity = look.hint;
     for (const m of signMats) m.color.setScalar(look.sign);
     for (const m of winMats) m.color.setScalar(look.win);

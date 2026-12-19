@@ -1,0 +1,209 @@
+{
+  "tag": "r8d",
+  "ranAt": "2026-12-19T03:20:30.085Z",
+  "url": "http://127.0.0.1:64398/web/play/city.html?nosw=1",
+  "lite": false,
+  "shots": [
+    {
+      "file": "01-chase-dusk-s93.png",
+      "label": "黄昏主干道 · 追尾骑行中（车流/行人动画）",
+      "state": {
+        "fps": 53,
+        "calls": 661,
+        "tris": 1559820,
+        "heap": 62,
+        "time": "dusk",
+        "s": 97.48588059243988,
+        "speedKmh": 20,
+        "photoOn": false,
+        "view": "chase",
+        "phase": "playing"
+      }
+    },
+    {
+      "file": "02-street-dusk-s2600.png",
+      "label": "黄昏街景 · 路侧低机位看街道纵深",
+      "state": {
+        "fps": 57.3,
+        "calls": 570,
+        "tris": 1563762,
+        "heap": 63,
+        "time": "dusk",
+        "s": 2600,
+        "speedKmh": 0,
+        "photoOn": false,
+        "view": "chase",
+        "phase": "playing"
+      }
+    },
+    {
+      "file": "03-chase-rain-s300.png",
+      "label": "雨夜 · 追尾骑行中（雨丝/湿路反射）",
+      "state": {
+        "fps": 51.1,
+        "calls": 638,
+        "tris": 1562822,
+        "heap": 69,
+        "time": "rain",
+        "s": 304.4949097231623,
+        "speedKmh": 20,
+        "photoOn": false,
+        "view": "chase",
+        "phase": "playing"
+      }
+    },
+    {
+      "file": "04-neon-night-s1450.png",
+      "label": "入夜沿街店铺 · 人行道侧低机位（主角 + 底商）",
+      "state": {
+        "fps": 53.5,
+        "calls": 687,
+        "tris": 1566324,
+        "heap": 69,
+        "time": "night",
+        "s": 1432,
+        "speedKmh": 0,
+        "photoOn": false,
+        "view": "chase",
+        "phase": "playing"
+      }
+    },
+    {
+      "file": "05-photo-orbit-night-s650.png",
+      "label": "入夜 · 拍照模式环绕旋转中（旋转中的帧）",
+      "state": {
+        "fps": 53.8,
+        "calls": 553,
+        "tris": 1556824,
+        "heap": 50,
+        "time": "night",
+        "s": 650.0000000000001,
+        "speedKmh": 0,
+        "photoOn": true,
+        "view": "chase",
+        "phase": "playing"
+      }
+    },
+    {
+      "file": "06-far-day-s5050.png",
+      "label": "白天 · 远景骑行中（建筑体量与街道尺度）",
+      "state": {
+        "fps": 61.3,
+        "calls": 699,
+        "tris": 1559682,
+        "heap": 46,
+        "time": "day",
+        "s": 5053.521174579919,
+        "speedKmh": 17.9,
+        "photoOn": false,
+        "view": "far",
+        "phase": "playing"
+      }
+    },
+    {
+      "file": "07-neon-sign-night-s650.png",
+      "label": "入夜 · 店招霓虹与湿路倒影（路心机位）",
+      "state": {
+        "fps": 58.5,
+        "calls": 577,
+        "tris": 1557000,
+        "heap": 49,
+        "time": "night",
+        "s": 648,
+        "speedKmh": 0,
+        "photoOn": false,
+        "view": "chase",
+        "phase": "playing"
+      }
+    }
+  ],
+  "perf": {
+    "baselineDusk": {
+      "sample": [
+        {
+          "fps": 51.9,
+          "calls": 599,
+          "tris": 1559292,
+          "heap": 61
+        },
+        {
+          "fps": 53,
+          "calls": 599,
+          "tris": 1559292,
+          "heap": 61
+        },
+        {
+          "fps": 51.5,
+          "calls": 596,
+          "tris": 1559256,
+          "heap": 60
+        },
+        {
+          "fps": 55.3,
+          "calls": 575,
+          "tris": 1559054,
+          "heap": 60
+        },
+        {
+          "fps": 57.8,
+          "calls": 575,
+          "tris": 1559054,
+          "heap": 63
+        },
+        {
+          "fps": 54.5,
+          "calls": 575,
+          "tris": 1559054,
+          "heap": 63
+        }
+      ],
+      "avgFps": 54,
+      "quality": "movie",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "final": {
+      "stats": {
+        "fps": 51.12813564565,
+        "calls": 654,
+        "tris": 1553008,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "software": false,
+        "lite": false,
+        "quality": "movie",
+        "time": "day",
+        "phase": "playing",
+        "paused": false,
+        "mode": "free"
+      },
+      "heapMB": 47
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "boot": {
+    "ready": true,
+    "error": null,
+    "stats": {
+      "fps": 0,
+      "calls": 675,
+      "tris": 1553648,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "software": false,
+      "lite": false,
+      "quality": "movie",
+      "time": "day",
+      "phase": "ready",
+      "paused": false,
+      "mode": "free"
+    }
+  },
+  "interactions": {
+    "viewCycle": true,
+    "horn": true,
+    "photoOn": true,
+    "photoOff": true,
+    "moved": true,
+    "errors": 0
+  }
+}

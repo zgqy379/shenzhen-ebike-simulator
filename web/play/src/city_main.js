@@ -19,9 +19,10 @@ const UI = {};
 const LOOKS = {
   // 视觉迭代 R2（光影）：黄昏金橙低阳 + 蓝紫环境；入夜/雨夜抬暗部 + 饱和霓虹发光面 + 湿反射 + 双色主角色补光
   day: {
-    label: '白天 15:30', time: '15:30', skyTop: 0x1a55bd, skyHor: 0xb6d5ee, fog: 0xd2d0c8, fogDensity: 0.00078,
-    sun: 0xffe9c4, sunI: 5.2, sunPos: [64, 38, -42], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.70,
-    exposure: 1.03, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.95, roadGlow: 0, bounceWarm: [0xffe0c0, 1.8], bounceCool: [0xb8d0ff, 1.2], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
+    label: '白天 15:30', time: '15:30', skyTop: 0x1a55bd, skyHor: 0xbad7ef, fog: 0xcfd3cf, fogDensity: 0.00070,
+    // R8（P2）：白天主光压低太阳高度角（[74,31,-40]）+ 降环境光占比，立面/树影/车体明暗更有体积，不再一片平灰
+    sun: 0xfff0d2, sunI: 5.65, sunPos: [74, 31, -40], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.60,
+    exposure: 1.02, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.93, roadGlow: 0, bounceWarm: [0xffe0c0, 1.8], bounceCool: [0xb8d0ff, 1.45], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
   },
   dusk: {
     label: '黄昏 17:40', time: '17:40', skyTop: 0x1f2a63, skyHor: 0xff9a58, fog: 0xd98a5e, fogDensity: 0.0013,
@@ -590,7 +591,8 @@ function applyLook(key) {
   headlight.intensity = L.head;
   if (skyMat) {
     skyMat.uniforms.top.value.setHex(L.skyTop); skyMat.uniforms.hor.value.setHex(L.skyHor);
-    skyMat.uniforms.sunDir.value.set(sx, sy, sz).normalize(); skyMat.uniforms.sunCol.value.setHex(L.sun);
+    // R8（P2）：天空太阳光斑方位与平行主光解耦并偏转 26°，避免 06 远景里太阳圆盘贴着高楼屋顶边缘露出亮黄细条（屋顶设备的颜色 NaN 残块另由 city_map.js addBox 修复）
+    { const cs = Math.cos(0.45), sn = Math.sin(0.45); skyMat.uniforms.sunDir.value.set(sx * cs + sz * sn, sy, -sx * sn + sz * cs).normalize(); skyMat.uniforms.sunCol.value.setHex(L.sun); }
     skyMat.uniforms.cloud.value = L.cloud; skyMat.uniforms.night.value = key === 'night' || key === 'rain' ? 1 : 0;
   }
   map.applyLook({ emissive: L.emissive, glow: L.glow, lamp: L.lamp, wet: L.wet, sign: L.sign, win: L.win, reflect: L.reflect, roadBright: L.roadBright, roadGlow: L.roadGlow, hint: state.phase === 'ready' ? 0.4 : 0.62 });
