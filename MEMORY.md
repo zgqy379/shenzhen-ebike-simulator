@@ -430,7 +430,17 @@
 - **成果**：W-ART-18 第一刀——新增 `game/Tools/City/generate_city_shopfronts.py` 与 `game/Assets/Scripts/Runtime/City/CityShopfrontEnhancer.cs`；`Resources/City/city_shopfronts_16.png` 4096×512（16 列 × 256×512，得意黑 OFL），16 个与 Web 基线一致的店名（糖水铺/牛肉丸/猪脚饭/便利店/贴膜/电鸡快修/快递驿站/石磨肠粉/柠檬茶/云吞面/烧烤档/鲜果捞/剪艺理发/街坊药房/巷口早餐/阿嬷奶茶）各配副标 + 三窗格橱窗（吊灯/菜单牌/蒸笼汤锅/货架商品/海报墙/工作台/营业中牌）。运行时把 `City_Mesh_shopfront` 的 3,286 个旧 4 列 UV 重映射到新 16 列并克隆 `City_Shopfront_16` 材质（`_BaseMap`/`_EmissionMap`/`_EmissionColor=(0.72,0.64,0.50)`/`_Smoothness=0.36`），`BayOrder` 打散开间。
 - **镜像坑**：`City_Mesh_shopfront` 两侧街墙四边面绕序相反，同图集一侧会反字。本项目 `cross(up, normal)` 指向屏幕左：原样映射（run1）左正右反；`Dot(tangent,cross)<0` 翻转（run2）把左翻反右仍反；改 `>0`（run3）两侧全部正读。日志 `[CitySigns] ... quads=3286 mirrored=1602 bays=16 atlas=4096x512`（计数随场景随机 1602–1684，含少数非底商四边形）。判别符号必须包内截图对照。
 - **验证**：`compile-check` 15 程序集过；`.build-logs/win-r11/build3.log` Succeeded 274.08 MB / 59.68 s / error CS 0，图集导入 8.0 MB（2.9%）；包内 1600×900 均衡档 0 Exception，图 `验收/Windows/P8.1b-城市店招与橱窗图集-20261219/包内实跑/`（01 luma 0.4621、02 luma 0.4509）；对照图在 `对照/`。Tuanjie 首启重导他线模型约 230 s，超时勿杀，重启后 59 s 完成；成功日志后进程仍驻留需 kill。
-- **未决/弱项**：仅重拍 01/02，03/04 未复验；树冠低模球、远景 OSM 橙色剪影、04 广场空、W-PLAY-07 街景生命未动；仍是低模原型观感，不对标 GTA6、不作写实宣传素材。
+- **未决/弱项**：~~仅重拍 01/02，03/04 未复验~~ → **已补**（同一 `win-r11/build3` 完整路线 125 s，四机位归档 `包内实跑/03-沿途-白石洲方向.png`、`04-到达-白石洲.png`）；树冠低模球、立面 256px 贴图、铺装已由 P8.1c 城市高模增强接手；远景 OSM 橙色剪影、04 广场空、W-PLAY-07 街景生命仍留 P9；仍是程序化原型观感，不对标 GTA6、不作写实宣传素材。
+
+## Windows 端 P8.1c 城市高模增强（2026-12-19 实测）
+
+- **成果**：独立运行时模块 `game/Assets/Scripts/Runtime/City/CityHighDetailEnhancer.cs` + 离线生成器 `game/Tools/City/generate_city_hd_textures.py`（不改 `CityModeDirector.cs`、不碰并行电鸡/P9 文件），`-city` 模式自动启用、资源缺失安静退化。10 张 HD 贴图（4.65 MB）放 `game/Assets/Resources/City/`：3 类立面 1024² albedo+emission（8×6 窗格 12m 模块）、人行道 512×1024 石砖、地面 512²、叶片 128² RGBA（4 色带 + alpha 叶形）、树皮 128×256。运行时替换立面/人行道/地面材质 `textures=5`，基色改白、emission 颜色按类型设。
+- **高模树**：隐藏原 `City_Mesh_foliage`/`City_Mesh_trunk`（不删除），按 Director 原算法重建 `City_HD_Trunks` + `City_HD_Foliage`：`trees=554`、每棵 5 环 8 边树干 + 5 主枝 + 4 次枝 + 232 片叶（5 团 88/38/38/34/34）；`leaves=128528`、`tris=403312`（叶 257,056 / 树皮 146,256）；叶片材质 URP Lit `_ALPHATEST_ON` + `_Cutoff=0.45` + `_Cull=0`；叶片 PNG 必须是 RGBA（`save_png` 支持 4 通道），RGB 轮廓外保持满色防 mip 黑边。
+- **立面浮雕**：复刻街墙块表（`wallSeed=20261219`、village/specialGap/lowKiosk/bendClash + 4 块终点收口；`blocks=1037`），相机 92m 内流式生成 `City_HD_FacadeRelief_{Trim,Frame,AC}` 三张合并网格（底层立柱/腰线/塔楼竖翅、窗台/窗套/竖梃/阳台、空调外机），相机移动 >3m 且间隔 0.2s 重建；实跑每帧 0–49 栋、浮雕 0–83k tri。材质源：trim 克隆 `City_Mesh_curb`、frame/metal、AC 克隆 curb。
+- **验证**：`compile-check` 15/15；`.build-logs/win-p81c/build.log` Succeeded 288.94 MB / 11.98 s，`error CS` 0、Exception 0；包内 1600×900 均衡档 `-city -cityauto -citytest-timescale=10` 125 s 落 4 图，`[CityHD] ... textures=5 trees=554 ... blocks=1037`、`[CitySigns] mirrored=1602` 正常；`[City] prog` 40 采样 fps 均值 40.6（max 44.7），tri 均值 187.8 万 / 峰 217.5 万（R11 基线 ~766k/45fps，同档同机核显；电影档/低端机未测）。归档 `验收/Windows/P8.1c-城市高模增强-20261219/`（4 图 + 4 局部 + 3 前后对比 + run.log + JSON）。
+- **坑**：①Python 2D mask 乘 `[...,None]` 会广播成 (1024,1024,1024,3) OOM，先 2D 再升维；②C# `Update()` 成功时需同步 `_done=true`，否则永不调 `UpdateRelief(false)`；③立面窗格坐标从 fL 起算要 `-hw`，塔楼竖翅同理；④并行会话频繁占 Tuanjie 锁，`another Tuanjie instance` 是对方在构建，等其 `[BUILD] ... 结束` 再抢；勿杀正在跑的进程；⑤`_AlphaClip`/`_ALPHATEST_ON`/`RenderType=TransparentCutout`/queue 2450 缺一 alpha 裁切不生效。
+- **诚实边界**：程序化原型升级，树叶仍几何卡片 + alpha，远景仍贴图平面；04 广场仍空、远景橙色剪影/行人造型/光照 GI 未动；不宣称对标 GTA6。
+
 
 ## Windows 端 P9 界面与交互补齐（2026-12-19 实测）
 
