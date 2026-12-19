@@ -55,6 +55,7 @@ import argparse
 import datetime
 import decimal
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -75,6 +76,7 @@ PROBES = [
     ("P5 五层音频", "P5-五层音频-20261218/win-audio-probe.json"),
     ("P6 角色与动画", "P6-角色与动画-20261218/win-character-probe.json"),
     ("P7 三档画质与性能", "P7-画质与性能-20261218/win-quality-probe.json"),
+    ("P8 真实地图街区", "P8-真实地图街区-20261219/win-city-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -1238,6 +1240,150 @@ def check_p7_evidence(checks, metrics):
     metrics["p7Evidence"] = {"cold": cold_detail, "soak": rows}
 
 
+def _median(vals):
+    s = sorted(vals)
+    n = len(s)
+    if n == 0:
+        return None
+    return s[n // 2] if n % 2 == 1 else (s[n // 2 - 1] + s[n // 2]) / 2.0
+
+
+def check_p8_evidence(checks, metrics):
+    """独立复核 P8 真实地图街区：源数据重算路线/计数 + 探针 JSON + P8 新包构建/实跑日志 + 包内真实 dc/tri。"""
+    p8_dir = WIN_DIR / "P8-真实地图街区-20261219"
+    route_path = ROOT / "game" / "Assets" / "Resources" / "City" / "city_route.json"
+    probe_path = p8_dir / "win-city-probe.json"
+    detail = {"data": {}, "package": {}, "perf": {}}
+
+    # 1) 源数据 + 探针独立复核
+    ok_data = False
+    try:
+        rd = read_json(route_path)
+        route = rd.get("route", {}) or {}
+        flat = route.get("points", []) or []
+        pts = [(float(flat[i]), float(flat[i + 1])) for i in range(0, len(flat) - 1, 2)]
+        calc_len = sum(math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) for i in range(1, len(pts)))
+        counts = rd.get("counts", {}) or {}
+        sources = rd.get("sources", []) or []
+        src_ok = any("OpenStreetMap" in s and "ODbL" in s for s in sources) and any("OSRM" in s for s in sources)
+        src_ok = src_ok and len(rd.get("buildings", []) or []) == 368 and len(rd.get("roads", []) or []) == 547 \
+            and len(rd.get("greens", []) or []) == 76 and len(rd.get("waters", []) or []) == 17
+        j = read_json(probe_path)
+        data = j.get("data", {}) or {}
+        world = j.get("world", {}) or {}
+        legacy = j.get("legacyIsolation", {}) or {}
+        start = j.get("start", {}) or {}
+        ride = j.get("autoRide", {}) or {}
+        perf = j.get("performance", {}) or {}
+        shots = j.get("screenshots", {}) or {}
+        shot_files = [s.strip() for s in str(shots.get("files", "")).split(",") if s.strip()]
+        shot_infos = []
+        for name in shot_files:
+            p = p8_dir / name
+            shot_infos.append({"name": name, "bytes": p.stat().st_size if p.exists() else 0})
+        shots_ok = (len(shot_files) == 4 and all(s["bytes"] > 100000 for s in shot_infos)
+                    and all(0.02 < float(shots.get(k, -1)) < 0.6 for k in ("startLuma", "midLuma", "endLuma", "finishLuma")))
+        data_ok = (abs(calc_len - 7773.7) <= 2.0 and len(pts) == 57 and src_ok
+                   and abs(float(data.get("routeDistance", 0)) - 7773.7) <= 2.0 and int(data.get("points", 0)) == 57
+                   and int(data.get("buildings", 0)) == 368 and int(data.get("roads", 0)) == 547
+                   and int(data.get("greens", 0)) == 76 and int(data.get("waters", 0)) == 17 and data.get("ok") is True)
+        world_ok = (world.get("ok") is True and int(world.get("buildings", 0)) == 368 and int(world.get("roads", 0)) == 547
+                    and int(world.get("greens", 0)) == 76 and int(world.get("waters", 0)) == 17
+                    and 1 <= int(world.get("buildingMeshes", 0)) <= 6 and int(world.get("worldTriangles", 0)) > 0
+                    and float(world.get("bikeLaneWidthM", 0)) == 2.0)
+        legacy_ok = bool(legacy) and all(v is True for v in legacy.values())
+        start_ok = (abs(float(start.get("s", 0)) - 40.0) <= 1.5 and abs(float(start.get("lateral", 0)) - 5.05) <= 0.2
+                    and start.get("lateralInBikeLane") is True and start.get("hudOk") is True
+                    and "城市" in str(start.get("hudProgressLine", "")) and "路名" in str(start.get("hudRouteLine", "")))
+        ride_ok = (ride.get("finished") is True and ride.get("ok") is True and int(ride.get("offRouteSamples", -1)) == 0
+                   and int(ride.get("routeSamples", 0)) > 1000
+                   and float(ride.get("bikeLaneRatio", 0)) >= 0.90 and float(ride.get("maxAbsLateral", 99)) <= 8.9
+                   and float(ride.get("finalS", 0)) >= 7773.7 - 50.0 and 120 <= float(ride.get("wallSeconds", 0)) <= 300)
+        perf_ok = (int(perf.get("samples", 0)) >= 8 and float(perf.get("medianFps", 0)) >= 20
+                   and 1 <= int(perf.get("geometryRenderers", 0)) <= 600
+                   and 0 < int(perf.get("geometryTriangles", 0)) <= 2500000 and perf.get("withinBudget") is True)
+        ok_data = data_ok and world_ok and legacy_ok and start_ok and ride_ok and perf_ok and shots_ok and j.get("pass") is True
+        detail["data"] = {"routeCalcLen": round(calc_len, 1), "routePoints": len(pts), "countsMatch": src_ok,
+                          "worldOk": world_ok, "legacyOk": legacy_ok, "startOk": start_ok, "rideOk": ride_ok,
+                          "probePerfOk": perf_ok, "shots": shot_infos, "shotsOk": shots_ok,
+                          "ride": {k: ride.get(k) for k in ("finished", "finalS", "wallSeconds", "gameSeconds",
+                                                             "maxAbsLateral", "meanAbsLateral", "offRouteSamples", "bikeLaneRatio")}}
+    except Exception as e:  # noqa: BLE001
+        detail["data"] = {"error": str(e)[:240]}
+    checks.append({"name": "P8 真实地图数据与探针独立复核：city_route.json 重算路线 7773.7 m/57 点/368 楼/547 路/76 绿地/17 水系，OSM+OSRM 来源；探针 12/12，起点车道/世界隔离/HUD/全程自动骑行 0 出界/4 图存在",
+                   "ok": ok_data, "detail": detail["data"]})
+
+    # 2) P8 新包构建 + 包内自动实跑日志
+    ok_pkg = False
+    build_log = ROOT / ".build-logs" / "win-p8" / "build.log"
+    run_log = ROOT / ".build-logs" / "win-p8" / "run-city.log"
+    try:
+        bt = read_text(build_log) if build_log.exists() else ""
+        build_ok = "result=Succeeded" in bt and "error CS" not in bt
+        text = read_text(run_log) if run_log.exists() else ""
+        m_world = re.search(r"\[City\] world generated: meshes=(\d+) buildingMeshes=(\d+) buildings=(\d+) roads=(\d+) greens=(\d+) waters=(\d+)", text)
+        m_fin = re.search(r"\[City\] FINISH s=([\d.]+) wallSeconds=([\d.]+) gameSeconds=([\d.]+) maxAbsLat=([\d.]+) meanAbsLat=([\d.]+) off=(\d+)/(\d+) bikeLane=(\d+)/(\d+)", text)
+        m_tier = re.findall(r"\[Quality\] apply tier=(\w+)", text)
+        tier = m_tier[-1] if m_tier else ""
+        world_ok = bool(m_world) and m_world.groups()[:6] == ("19", "3", "368", "547", "76", "17")
+        fin_ok = False
+        fin_detail = {}
+        if m_fin:
+            s, wall, game, maxlat, meanlat, off, rs, bl, bs = m_fin.groups()
+            fin_detail = {"s": float(s), "wallSeconds": float(wall), "gameSeconds": float(game),
+                          "maxAbsLat": float(maxlat), "meanAbsLat": float(meanlat),
+                          "off": int(off), "routeSamples": int(rs), "bikeLaneRatio": round(int(bl) / max(1, int(bs)), 3)}
+            ratio = int(bl) / max(1, int(bs))
+            fin_ok = (float(s) >= 7773.7 - 50 and 120 <= float(wall) <= 300 and 1000 <= float(game) <= 1200
+                      and float(maxlat) <= 8.9 and float(meanlat) <= 8.9 and int(off) == 0
+                      and int(rs) > 1000 and ratio >= 0.90)
+        shot_dir = p8_dir / "包内实跑"
+        shot_names = ["city-01-开局-车公庙.png", "city-02-沿途-深南大道.png",
+                      "city-03-沿途-白石洲方向.png", "city-04-到达-白石洲.png"]
+        pk_shots = [{"name": n, "bytes": (shot_dir / n).stat().st_size if (shot_dir / n).exists() else 0} for n in shot_names]
+        shots_ok = all(s["bytes"] > 100000 for s in pk_shots)
+        no_err = "Exception" not in text and "NullReference" not in text
+        ok_pkg = build_ok and world_ok and fin_ok and shots_ok and no_err and tier in ("cinema", "balanced", "smooth")
+        detail["package"] = {"buildResultSucceeded": "result=Succeeded" in bt, "buildErrorCS": "error CS" in bt,
+                             "worldOk": world_ok, "finishOk": fin_ok, "finish": fin_detail,
+                             "tier": tier, "shots": pk_shots, "shotsOk": shots_ok, "noException": no_err}
+    except Exception as e:  # noqa: BLE001
+        detail["package"] = {"error": str(e)[:240]}
+    checks.append({"name": "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+                   "ok": ok_pkg, "detail": detail["package"]})
+
+    # 3) 包内真实帧预算（P8 探针编辑器下 dc/tri=0，以包内 [M1-PERF] 为准）
+    ok_perf = False
+    try:
+        text = read_text(run_log) if run_log.exists() else ""
+        idx = text.find("[City] world generated")
+        tail = text[idx:] if idx >= 0 else ""
+        rows = []
+        for m in re.finditer(r"\[M1-PERF\] fps=([\d.]+) frameMs=([\d.]+) drawCalls=(\d+) triangles=(\d+)", tail):
+            fps, frame_ms, dc, tri = float(m.group(1)), float(m.group(2)), int(m.group(3)), int(m.group(4))
+            if dc > 0 and tri > 0:
+                rows.append({"fps": fps, "frameMs": frame_ms, "dc": dc, "tri": tri})
+        med_fps = _median([r["fps"] for r in rows])
+        med_dc = _median([r["dc"] for r in rows])
+        med_tri = _median([r["tri"] for r in rows])
+        max_dc = max([r["dc"] for r in rows], default=0)
+        max_tri = max([r["tri"] for r in rows], default=0)
+        min_fps = min([r["fps"] for r in rows], default=0)
+        ok_perf = (len(rows) >= 20 and med_fps is not None and med_dc is not None and med_tri is not None
+                   and med_fps >= 28.0 and min_fps >= 20.0
+                   and med_dc <= 600 and max_dc <= 600 and med_tri <= 2500000 and max_tri <= 2500000)
+        detail["perf"] = {"samples": len(rows), "medianFps": med_fps, "minFps": min_fps,
+                          "medianDrawCalls": med_dc, "maxDrawCalls": max_dc,
+                          "medianTriangles": med_tri, "maxTriangles": max_tri,
+                          "budgetDrawCalls": 600, "budgetTriangles": 2500000}
+    except Exception as e:  # noqa: BLE001
+        detail["perf"] = {"error": str(e)[:240]}
+    checks.append({"name": "P8 包内帧预算：[City] 世界生成后的真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M（11.6 电影档预算）",
+                   "ok": ok_perf, "detail": detail["perf"]})
+
+    metrics["p8Evidence"] = detail
+
+
 def iso_now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
@@ -1270,6 +1416,7 @@ def main(argv=None):
     run_logs = [p for p in run_logs if p.exists()]
     check_runs(checks, metrics, run_logs)
     check_p7_evidence(checks, metrics)
+    check_p8_evidence(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

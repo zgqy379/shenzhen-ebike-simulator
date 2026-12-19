@@ -92,12 +92,23 @@ public class M0Hud : MonoBehaviour
         GraphicsQualityDirector quality = GraphicsQualityDirector.Instance;
         bool qualityOn = quality != null && quality.Applied;
         bool noticeOn = qualityOn && quality.NoticeActive;
-        float h = ((climateOn ? 196f : 170f) + (sectionOn ? 20f : 0f) + (qualityOn ? 20f : 0f) + (noticeOn ? 20f : 0f)) * s;
+        CityModeDirector city = CityModeDirector.Instance;
+        bool cityOn = city != null && city.Active;
+        w = (cityOn ? 320f : 272f) * s;
+        float h = ((climateOn ? 196f : 170f) + (cityOn ? 40f : 0f) + (sectionOn ? 20f : 0f) + (qualityOn ? 20f : 0f) + (noticeOn ? 20f : 0f)) * s;
 
         GUI.DrawTexture(new Rect(x - 8f * s, y - 8f * s, w, h), _panel);
 
-        GUI.Label(new Rect(x, y, w, 22f * s), "深圳电鸡模拟器 · M0 技术 Demo", _title);
+        GUI.Label(new Rect(x, y, w, 22f * s), cityOn ? "深圳电鸡模拟器 · 城市模式" : "深圳电鸡模拟器 · M0 技术 Demo", _title);
         y += 26f * s;
+
+        if (cityOn)
+        {
+            GUI.Label(new Rect(x, y, w, 20f * s), city.HudProgressLine(), _line);
+            y += 20f * s;
+            GUI.Label(new Rect(x, y, w, 20f * s), city.HudRouteLine(), _line);
+            y += 20f * s;
+        }
 
         if (climateOn)
         {

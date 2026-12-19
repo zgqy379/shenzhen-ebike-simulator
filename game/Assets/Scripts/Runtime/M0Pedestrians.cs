@@ -61,6 +61,7 @@ public sealed class M0Pedestrians : MonoBehaviour
     private static void Bootstrap()
     {
         if (HasFlag(OffFlag)) return;
+        if (CityModeDirector.IsCityRequested) return; // P8 城市模式不生成 Q 版行人（避开 W-ART-10 近景撕裂）
         if (Instance != null) return;
         if (FindObjectOfType<RiderController>() == null) return;
         if (GameObject.Find("M0_Sidewalk") == null) return; // 只在带 M0 人行道的场景安装
