@@ -136,3 +136,9 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - **检查点**：`ddb06f3`（本地 main，未 push）。报告 `验收/M0/迭代闭环/视觉迭代-20261218/视觉迭代报告-R8清P2.md`，终版截图 `shots-r8/` 7 张 + `06-tower-crop.png`，评审 `reviews/review-r8.md`，经验 `经验沉淀/2026-12-19-视觉迭代R8清P2.md`。
 - **改动**：底商 8→16 开间（`GROUND_BAYS=16`，4096×256）并改整圈连续 UV，消除 01/03 切字与 05「糖水铺吞面」转角叠字；sign/win 材质加 `polygonOffset` 并后移背板，修报刊亭点阵花屏；`streakTex` 改 5 条窄亮核 + 34 条细断纹，按实测招牌重排 03/05/07 特征倒影；行人 4.5m 避让、4 名橱窗浏览者、步频步幅相位差 + `ped-contact-shadows` 接地影；竖招字号加大统一亮白芯，blade y 4.85（05 顶部徽章完整）；**修 `addBox` 内层 `quad` 形参 `b` 遮蔽外层蓝色通道导致屋顶颜色属性 NaN、机房/天线被画成亮黄的 bug**（06 塔顶黄块真因），天空太阳光斑方位偏转 26°；树冠自发光随路灯提亮；白天主光压低到 `[74,31,-40]`。
 - **验证**：独立评审无 P0/P1、可正式收尾，余 4 条可选 P2（05/07 倒影条带偏直、02 远处接地影淡、05 右缘「手机维修」被屏幕裁切、行人摆幅略小）；`visual-loop-capture r8d` 7/7、errors=0、交互全 true、baselineDusk 54.0 fps；`city-smoke` GPU 55/55（证据 `验收/M0/迭代闭环/visual-r8-smoke/`）；`iteration-review` 57/58（仅 classic T-01 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。
+
+## 视觉迭代 R9：收 R8 可选 P2（2026-12-19）
+
+- **检查点**：`7fa3005`（本地 main 未 push）。报告 `验收/M0/迭代闭环/视觉迭代-20261218/视觉迭代报告-R9收可选P2.md`，截图 `shots-r9/`，评审 `reviews/review-r9.md`，经验 `经验沉淀/2026-12-19-视觉迭代R9收可选P2.md`。
+- **改动**：`city_map.js` `hEnv` 加宽 + 中轴亮核二次衰减，`addStreak` 增加 `tilt` 分叉，03/05/07 特征倒影加宽到 2.05–2.35 且长度/横向落点错开；底商池第 5 位改 2 字「贴膜」并在开间内左移，05 右缘两字完整；普通店名左移 7px、blade y 4.65，05 竖招四字与 24H 徽章完整。`characters.js` 接地影放大加深（.88×.56、opacity .8），`legAmp .42–.58`、`armAmp .30–.45`、bob .03。
+- **验证**：独立评审 `review-r9.md` **无 P0/P1、可正式收尾**；4 条可选 P2 均改善，06 塔顶黄块确认消除；余 P2 可忽略（05 绿条略长、02/04 暗底影极淡、05 竖招外框贴边不切字、远景人物略僵）。`visual-loop-capture r9e` 7/7、errors=0、交互全 true、baselineDusk 54.2 fps；`city-smoke` GPU 55/55（证据 `验收/M0/迭代闭环/visual-r9-smoke/`）；`iteration-review` 57/58（仅 classic T-01 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。
