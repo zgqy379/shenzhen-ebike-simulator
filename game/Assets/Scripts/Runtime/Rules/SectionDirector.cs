@@ -316,6 +316,7 @@ public sealed class SectionDirector : MonoBehaviour
     private static void Bootstrap()
     {
         if (HasFlag(OptOutFlag)) return;
+        if (CityModeDirector.IsCityRequested) return;
         if (FindObjectOfType<SectionDirector>() != null) return;
         if (FindObjectOfType<RiderController>() == null) return;
         Ensure();

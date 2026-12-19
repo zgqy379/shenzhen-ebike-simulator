@@ -114,6 +114,7 @@ public sealed class M0EventRideBridge : MonoBehaviour
     private static void Bootstrap()
     {
         if (HasCommandLineFlag(OptOutFlag)) return;
+        if (CityModeDirector.IsCityRequested) return;
         if (FindObjectOfType<M0EventRideBridge>() != null) return;
 
         RiderController rider = FindObjectOfType<RiderController>();
