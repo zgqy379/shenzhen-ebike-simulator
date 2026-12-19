@@ -79,6 +79,7 @@ PROBES = [
     ("P8 真实地图街区", "P8-真实地图街区-20261219/win-city-probe.json"),
     ("P8.1 城市视觉返工", "P8.1-城市视觉返工-20261219/win-city-probe.json"),
     ("P9 界面与交互补齐", "P9-界面与交互补齐-20261219/win-p9-probe.json"),
+    ("P10 全界面入口补齐", "P10-全界面入口补齐-20261219/win-p10-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -1609,8 +1610,96 @@ def check_p9_evidence(checks, metrics):
     metrics["p9Evidence"] = detail
 
 
-def iso_now():
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+def check_p10_evidence(checks, metrics):
+    """独立复核 P10 全界面入口补齐：主菜单/角色载具/设置/存档码/开始骑行/手机浮层/暂停/返回主菜单与重启 + 1280/1024 各 10 张包内巡览图。"""
+    p10_dir = WIN_DIR / "P10-全界面入口补齐-20261219"
+    probe_path = p10_dir / "win-p10-probe.json"
+    detail = {"probe": {}, "package": {}}
+
+    ok_probe = False
+    try:
+        j = read_json(probe_path)
+        mm = j.get("mainMenu", {}) or {}
+        ld = j.get("loadout", {}) or {}
+        st = j.get("settings", {}) or {}
+        sv = j.get("saveCode", {}) or {}
+        sc = j.get("startCity", {}) or {}
+        ph = j.get("phoneOverlay", {}) or {}
+        pz = j.get("pause", {}) or {}
+        rr = j.get("returnAndRestart", {}) or {}
+        cm = j.get("checks", {}) or {}
+        menu_ok = (mm.get("ok") is True and mm.get("mounted") is True and mm.get("visible") is True
+                   and mm.get("frozen") is True and mm.get("inputLocked") is True and mm.get("itemsOk") is True
+                   and all(k in str(mm.get("items", "")) for k in ("开始骑行", "角色与载具", "见闻录与存档码", "设置", "退出游戏"))
+                   and mm.get("saveSummaryOk") is True and "已收工" in str(mm.get("saveSummary", "")))
+        loadout_ok = (ld.get("ok") is True and all(ld.get(k) is True for k in ("panelOk", "summaryOk", "appliedOk", "colorsOk", "prefsOk", "resetOk"))
+                      and int(ld.get("paintSlots", 0)) >= 1 and int(ld.get("topSlots", 0)) >= 1 and int(ld.get("bottomSlots", 0)) >= 1
+                      and str(ld.get("afterReset", "")) == "0:0")
+        settings_ok = (st.get("ok") is True and all(st.get(k) is True for k in ("panelOk", "summaryOk", "pinnedBalancedOk", "pinnedCinemaOk",
+                                                                              "qualityPrefOk", "muteOk", "unmuteOk", "fullscreenToggleOk", "fullscreenRestoreOk")))
+        save_ok = (sv.get("ok") is True and all(sv.get(k) is True for k in ("panelOk", "codeFormatOk", "importOk", "invalidRejectOk", "diskOk"))
+                   and str(sv.get("codePrefix", "")) == "SZDQ1" and int(sv.get("codeLen", 0)) >= 100
+                   and int(sv.get("mergedChronicle", 0)) >= 2 and sv.get("mergedTime") == "18:42" and sv.get("mergedEnding") == "体面的一天")
+        start_ok = (sc.get("ok") is True and all(sc.get(k) is True for k in ("startCityOk", "cityActiveOk", "menuHiddenOk", "launchOverrideOk", "loadoutOk", "loadoutColorsOk"))
+                    and "浅蓝衬衫" in str(sc.get("detail", "")) and "碧波蓝" in str(sc.get("detail", "")))
+        phone_ok = (ph.get("ok") is True and all(ph.get(k) is True for k in ("hudExists", "phoneCountOk", "tabsOk", "hudSelfCheckOk", "journalCloseOk"))
+                    and "手机" in str(ph.get("summary", "")) and "phoneTabs=True" in str(ph.get("detail", "")))
+        pause_ok = (pz.get("ok") is True and all(pz.get(k) is True for k in ("openOk", "frozenOk", "timeStopOk", "summaryOk", "settingsInPauseOk",
+                                                                            "panelCloseKeepsPauseOk", "loadoutInPauseOk", "liveApplyOk", "closeOk",
+                                                                            "resumeTimeOk", "inputUnlockOk"))
+                    and float(pz.get("pauseDeltaTime", 99)) < 0.05
+                    and all(k in str(pz.get("summary", "")) for k in ("继续骑行", "角色与载具", "设置", "重新开始本程", "返回主菜单"))
+                    and "炭灰外套" in str(pz.get("liveDetail", "")) and "暗夜黑" in str(pz.get("liveDetail", "")))
+        rr_ok = (rr.get("ok") is True and all(rr.get(k) is True for k in ("menuOk", "cityGoneOk", "overrideOk", "frozenOk", "saveKeptOk",
+                                                                        "loadoutKeptOk", "restartCityOk", "restartLoadoutOk")))
+        ok_probe = (j.get("pass") is True and len(cm) == 8 and all(cm.values())
+                    and menu_ok and loadout_ok and settings_ok and save_ok and start_ok and phone_ok and pause_ok and rr_ok)
+        detail["probe"] = {"pass": j.get("pass"), "checks": len(cm), "menuOk": menu_ok, "loadoutOk": loadout_ok,
+                           "settingsOk": settings_ok, "saveOk": save_ok, "startOk": start_ok, "phoneOk": phone_ok,
+                           "pauseOk": pause_ok, "returnRestartOk": rr_ok}
+    except Exception as e:  # noqa: BLE001
+        detail["probe"] = {"error": str(e)[:240]}
+    checks.append({"name": "P10 探针独立复核：主菜单 5 项/冻结锁输入、4 装扮 5 车漆实时换色与持久化、画质/静音/全屏设置、SZDQ1 导入落盘、开始骑行重载套用、手机三 Tab、暂停冻结/暂停内设置与换装/恢复、返回主菜单与再次开始，8/8 子项通过",
+                   "ok": ok_probe, "detail": detail["probe"]})
+
+    ok_pkg = False
+    try:
+        build_log = p10_dir / "win-p10-build.log"
+        bt = read_text(build_log) if build_log.exists() else ""
+        build_ok = "result=Succeeded" in bt and "error CS" not in bt
+        size_m = re.search(r"sizeMB=([\d.]+)", bt)
+        prefix_expected = ["p10-01", "p10-02", "p10-03", "p10-04", "p10-05", "p10-06", "p10-07", "p10-08", "p10-09", "p10-10"]
+        tours = []
+        all_ok = build_ok
+        for label, log_name, sub in (("1280", "win-p10-tour.log", "包内实跑"), ("1024", "win-p10-tour-1024.log", "响应式1024x700")):
+            lp = p10_dir / log_name
+            tt = read_text(lp) if lp.exists() else ""
+            shot_list = re.findall(r"\[MenuP10\] shot (.+?) bytes=(\d+)", tt)
+            files = sorted((p10_dir / sub).glob("p10-*.png"))
+            names_ok = (len(shot_list) == 10 and len(files) == 10
+                        and all(any(p.name.startswith(pre) for p in files) for pre in prefix_expected)
+                        and all(any(p.name == n for p in files) for n, _ in shot_list))
+            sizes_ok = all(p.stat().st_size > 200000 for p in files) and all(int(b) > 200000 for _, b in shot_list)
+            tour_ok = ("[MenuP10] main menu ready" in tt and "[MenuP10] TOUR BEGIN" in tt
+                       and "[MenuP10] city layer reloaded" in tt and "[MenuP10] CITY TOUR BEGIN" in tt
+                       and "[MenuP10] TOUR FINISH shots=10" in tt)
+            no_err = "Exception" not in tt and "NullReference" not in tt
+            ok_one = bool(tt) and tt.count("main menu ready") >= 1 and tour_ok and names_ok and sizes_ok and no_err
+            all_ok = all_ok and ok_one
+            tours.append({"label": label, "tourOk": tour_ok, "namesOk": names_ok, "sizesOk": sizes_ok,
+                          "noException": no_err, "shots": len(files), "minBytes": min([p.stat().st_size for p in files], default=0)})
+        ok_pkg = all_ok
+        detail["package"] = {"buildSucceeded": "result=Succeeded" in bt, "buildErrorCS": "error CS" in bt,
+                             "buildSizeMB": float(size_m.group(1)) if size_m else None, "tours": tours}
+    except Exception as e:  # noqa: BLE001
+        detail["package"] = {"error": str(e)[:240]}
+    checks.append({"name": "P10 包内实跑：新包 result=Succeeded / error CS 0；1280x720 与 1024x700 两轮巡览各出 10 张截图（主菜单/角色载具/设置/存档码/暂停/暂停内设置/暂停内角色载具/手机三 Tab，均 >200KB），主菜单→城市重载链路正常、无异常",
+                   "ok": ok_pkg, "detail": detail["package"]})
+
+    metrics["p10Evidence"] = detail
+
+
+def iso_now():    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
 def main(argv=None):
@@ -1644,6 +1733,7 @@ def main(argv=None):
     check_p8_evidence(checks, metrics)
     check_p81_evidence(checks, metrics)
     check_p9_evidence(checks, metrics)
+    check_p10_evidence(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

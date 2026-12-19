@@ -306,8 +306,10 @@ public sealed class CityInteractionDirector : MonoBehaviour
         float udt = Time.unscaledDeltaTime;
         UpdateClock();
 
-        // 任何界面打开都冻结驾驶输入；关闭后恢复。
-        M0Input.InputLocked = PhotoMode || ShopOpen || JournalOpen;
+        // 任何界面打开都冻结驾驶输入；关闭后恢复。P10：暂停菜单打开时完全冻结交互输入与时钟。
+        bool paused = GameMenuController.IsCityPaused;
+        M0Input.InputLocked = paused || PhotoMode || ShopOpen || JournalOpen;
+        if (paused) return;
 
         if (!IsModalOpen)
         {

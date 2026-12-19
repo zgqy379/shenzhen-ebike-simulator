@@ -39,7 +39,7 @@ public sealed class CityHud : MonoBehaviour
             if (it == null) return "";
             return string.Join(" | ", new[]
             {
-                "收工 · 路牌与仪表", "车公庙 → 白石洲", "km/h", "电量", "钱包", "心态", "见闻", "拍照", "存档码", "SZDQ1"
+                "收工 · 路牌与仪表", "车公庙 → 白石洲", "km/h", "电量", "钱包", "心态", "见闻", "拍照", "手机", "存档码", "SZDQ1"
             });
         }
     }
@@ -77,6 +77,16 @@ public sealed class CityHud : MonoBehaviour
 
     private bool _importOpen;
     private string _importText = "";
+    private int _phoneTab = 2; // 0 导航 1 消息 2 见闻·存档
+
+    public const int PhoneTabCount = 3;
+    public int PhoneTab { get { return _phoneTab; } }
+
+    public void SetPhoneTab(int tab)
+    {
+        int m = ((tab % PhoneTabCount) + PhoneTabCount) % PhoneTabCount;
+        _phoneTab = m;
+    }
 
     private void Start()
     {
@@ -458,7 +468,7 @@ public sealed class CityHud : MonoBehaviour
         }
         else if (it.JournalOpen)
         {
-            DrawJournalModal(it, w, h, s);
+            DrawPhoneModal(it, w, h, s);
         }
         else if (it.RideComplete)
         {
@@ -514,7 +524,7 @@ public sealed class CityHud : MonoBehaviour
         Rect keys = KeysRect(w, h, s);
         DrawGlass(keys, 12f * s);
         Label(new Rect(keys.x + 14f * s, keys.y + 10f * s, keys.width - 24f * s, 22f * s), "V 视角 · C 电影 · P 拍照", _smallMuted);
-        Label(new Rect(keys.x + 14f * s, keys.y + 34f * s, keys.width - 24f * s, 22f * s), "E 店铺 · Tab 见闻录 · F1 隐藏", _smallMuted);
+        Label(new Rect(keys.x + 14f * s, keys.y + 34f * s, keys.width - 24f * s, 22f * s), "E 店铺 · Tab 手机 · Esc 暂停", _smallMuted);
 
         // ---- 电影镜头标 ----
         ChaseCamera cam = it.CameraRig;
@@ -811,6 +821,255 @@ public sealed class CityHud : MonoBehaviour
         Label(new Rect(rx, right.yMax - 34f * s, right.width - 32f * s, 22f * s), "存档码只包含见闻、结局、最佳用时与次数，不含账号信息。", _smallMuted);
     }
 
+    // ------------------------------------------------------------
+    // P10 手机浮层（Tab / J）：导航 / 消息 / 见闻·存档（SZDQ1）
+    // ------------------------------------------------------------
+
+    private static readonly string[] PhoneTabs = { "导航", "消息", "见闻·存档" };
+
+    private void DrawPhoneModal(CityInteractionDirector it, float w, float h, float s)
+    {
+        DrawScrim(0.72f);
+        float pw = Mathf.Min(w - 40f * s, 470f * s);
+        float ph = Mathf.Min(h - 34f * s, 640f * s);
+        Rect phone = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        DrawRounded(new Rect(phone.x + 4f * s, phone.y + 6f * s, pw, ph), new Color(0f, 0f, 0f, 0.38f), new Color(0, 0, 0, 0), 34f * s);
+        DrawRounded(phone, new Color(0.03f, 0.038f, 0.046f, 0.985f), new Color(1f, 1f, 1f, 0.22f), 34f * s);
+        Rect screen = new Rect(phone.x + 12f * s, phone.y + 12f * s, pw - 24f * s, ph - 24f * s);
+        DrawRounded(screen, new Color(0.07f, 0.085f, 0.10f, 0.985f), new Color(1f, 1f, 1f, 0.08f), 25f * s);
+        // 听筒刘海
+        Rect notch = new Rect(phone.center.x - 46f * s, phone.y + 20f * s, 92f * s, 18f * s);
+        DrawRounded(notch, new Color(0.008f, 0.010f, 0.013f, 0.96f), new Color(0, 0, 0, 0), 9f * s);
+
+        // 状态栏
+        float statusY = phone.y + 44f * s;
+        LabelColored(new Rect(screen.x + 18f * s, statusY, 90f * s, 20f * s), CityInteractionDirector.FormatClock(it.ClockSec), _digitSmall, Ink);
+        Label(new Rect(screen.xMax - 184f * s, statusY, 168f * s, 20f * s), "收工助手 · 5G", _centerMuted);
+
+        // 三个 Tab
+        float tabY = phone.y + 70f * s;
+        float tabX = screen.x + 14f * s;
+        float tabW = screen.width - 28f * s;
+        float th = 34f * s;
+        float gap = 6f * s;
+        float tw = (tabW - gap * 2f) / 3f;
+        int newTab = _phoneTab;
+        for (int i = 0; i < PhoneTabCount; i++)
+        {
+            Rect tr = new Rect(tabX + i * (tw + gap), tabY, tw, th);
+            if (Button(tr, PhoneTabs[i], i == _phoneTab)) newTab = i;
+        }
+        _phoneTab = newTab;
+        DrawRect(new Rect(tabX, tabY + th + 5f * s, tabW, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.08f));
+
+        Rect content = new Rect(tabX, tabY + th + 12f * s, tabW, screen.yMax - (tabY + th + 12f * s) - 12f * s);
+        if (_phoneTab == 0) DrawPhoneNav(it, content, s);
+        else if (_phoneTab == 1) DrawPhoneMessages(it, content, s);
+        else DrawPhoneJournal(it, content, s);
+    }
+
+    private void DrawPhoneNav(CityInteractionDirector it, Rect c, float s)
+    {
+        CityModeDirector city = CityModeDirector.Instance;
+        if (city == null || city.Data == null) return;
+        float x = c.x, y = c.y, cw = c.width;
+        float totalKm = city.Data.Total / 1000f;
+        int pct = Mathf.Clamp(Mathf.RoundToInt(city.Progress01 * 100f), 0, 100);
+
+        Rect hero = new Rect(x, y, cw, 168f * s);
+        DrawRounded(hero, new Color(0.055f, 0.135f, 0.145f, 0.92f), new Color(Teal.r, Teal.g, Teal.b, 0.45f), 14f * s);
+        LabelColored(new Rect(hero.x + 16f * s, hero.y + 12f * s, cw - 32f * s, 18f * s), "回家路线 · NAVIGATION", _smallMuted, Teal);
+        Label(new Rect(hero.x + 16f * s, hero.y + 30f * s, cw - 100f * s, 38f * s), "车公庙 → 白石洲", _modalTitle);
+        LabelColored(new Rect(hero.xMax - 86f * s, hero.y + 34f * s, 70f * s, 26f * s), pct + "%", _digitSmall, Teal);
+        Label(new Rect(hero.x + 16f * s, hero.y + 68f * s, cw - 32f * s, 20f * s),
+            totalKm.ToString("0.0", CultureInfo.InvariantCulture) + " km · 沿深南大道 · 非机动车道 2 m", _smallMuted);
+        Rect barBg = new Rect(hero.x + 16f * s, hero.y + 94f * s, cw - 32f * s, 6f * s);
+        DrawRounded(barBg, new Color(1f, 1f, 1f, 0.14f), new Color(0, 0, 0, 0), 3f * s);
+        float fillW = Mathf.Max(3f * s, barBg.width * Mathf.Clamp01(city.Progress01));
+        DrawRounded(new Rect(barBg.x, barBg.y, fillW, barBg.height), Teal, new Color(0, 0, 0, 0), 3f * s);
+        string road = string.IsNullOrEmpty(city.CurrentRoadName) ? "深南大道" : city.CurrentRoadName;
+        Label(new Rect(hero.x + 16f * s, hero.y + 112f * s, cw - 142f * s, 26f * s), FitText(_optionTitle, road, cw - 142f * s), _optionTitle);
+        Label(new Rect(hero.xMax - 126f * s, hero.y + 114f * s, 110f * s, 22f * s),
+            "剩余 " + (city.RemainingMeters / 1000f).ToString("0.0", CultureInfo.InvariantCulture) + " km", _digitRight);
+        float etaSec = it.ClockSec + city.RemainingMeters / 4.5f;
+        Label(new Rect(hero.x + 16f * s, hero.y + 140f * s, cw - 32f * s, 20f * s),
+            "预计 " + CityInteractionDirector.FormatClock(etaSec) + " 到家 · 当前 " + CityInteractionDirector.FormatClock(it.ClockSec), _smallMuted);
+
+        y += 178f * s;
+        // 下一家店
+        ShopDef next = null;
+        if (it.Shops != null)
+        {
+            for (int i = 0; i < it.Shops.Length; i++)
+            {
+                ShopDef sDef = it.Shops[i];
+                if (it.IsVisited(sDef.id)) continue;
+                if (sDef.S + 10f < city.RouteS) continue;
+                if (next == null || sDef.S < next.S) next = sDef;
+            }
+        }
+        Rect nextRect = new Rect(x, y, cw, 74f * s);
+        DrawRounded(nextRect, new Color(1f, 1f, 1f, 0.05f), new Color(1f, 1f, 1f, 0.10f), 12f * s);
+        DrawCircle(new Vector2(nextRect.x + 20f * s, nextRect.y + 24f * s), 5f * s, next != null ? Amber : Teal);
+        LabelColored(new Rect(nextRect.x + 34f * s, nextRect.y + 10f * s, cw - 48f * s, 18f * s), "下一家街边小店", _smallMuted, Amber);
+        if (next != null)
+        {
+            float d = Mathf.Max(0f, next.S - city.RouteS);
+            Label(new Rect(nextRect.x + 34f * s, nextRect.y + 28f * s, cw - 48f * s, 26f * s), next.name + " · " + (next.side == "L" ? "路左侧" : "路右侧"), _optionTitle);
+            Label(new Rect(nextRect.x + 34f * s, nextRect.y + 52f * s, cw - 48f * s, 18f * s),
+                (d >= 1000f ? (d / 1000f).ToString("0.0", CultureInfo.InvariantCulture) + " km" : Mathf.RoundToInt(d) + " m") + " 后到达 · 骑近后按 E 进店", _smallMuted);
+        }
+        else
+        {
+            Label(new Rect(nextRect.x + 34f * s, nextRect.y + 30f * s, cw - 48f * s, 26f * s), "七家店都看过了，专心回家", _optionTitle);
+            Label(new Rect(nextRect.x + 34f * s, nextRect.y + 52f * s, cw - 48f * s, 18f * s), "前方白石洲地铁站-B口", _smallMuted);
+        }
+
+        y += 84f * s;
+        float hw = (cw - 10f * s) * 0.5f;
+        Rect w1 = new Rect(x, y, hw, 52f * s);
+        Rect w2 = new Rect(x + hw + 10f * s, y, hw, 52f * s);
+        DrawPhoneStat(w1, "天气", it.HudWeather, s);
+        DrawPhoneStat(w2, "已探店铺", it.VisitedCount + "/" + (it.Shops != null ? it.Shops.Length : 7) + " · 照片 " + it.PhotoCount, s);
+
+        y += 64f * s;
+        LabelColored(new Rect(x, y, cw, 18f * s), "七家小店 · 沿途进度", _smallMuted, Teal);
+        y += 24f * s;
+        int totalShops = it.Shops != null ? it.Shops.Length : 7;
+        float step = (cw - 16f * s) / Mathf.Max(1, totalShops - 1);
+        DrawRect(new Rect(x + 8f * s, y + 10f * s, cw - 16f * s, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.10f));
+        for (int i = 0; i < totalShops; i++)
+        {
+            ShopDef sd = it.Shops != null && i < it.Shops.Length ? it.Shops[i] : null;
+            bool vis = sd != null && it.IsVisited(sd.id);
+            bool isNext = next != null && sd != null && sd.id == next.id;
+            Vector2 center = new Vector2(x + 8f * s + step * i, y + 10f * s);
+            DrawCircle(center, isNext ? 7f * s : 5f * s, vis ? Teal : (isNext ? Amber : new Color(0.45f, 0.5f, 0.55f, 1f)));
+            Label(new Rect(center.x - 18f * s, center.y + 10f * s, 36f * s, 18f * s), (i + 1).ToString(CultureInfo.InvariantCulture),
+                isNext ? _centerAccent : _centerMuted);
+        }
+        Label(new Rect(x, c.yMax - 22f * s, cw, 20f * s), "手机看路两不误 · Tab / Esc 收起", _smallMuted);
+    }
+
+    private void DrawPhoneMessages(CityInteractionDirector it, Rect c, float s)
+    {
+        float x = c.x, y = c.y, cw = c.width;
+        LabelColored(new Rect(x, y, cw, 18f * s), "收工消息 · MESSAGES", _smallMuted, Teal);
+        Label(new Rect(x, y + 20f * s, cw, 30f * s), "沿途来信", _optionTitle);
+        y += 56f * s;
+
+        List<string> heads = new List<string>();
+        List<string> bodies = new List<string>();
+        heads.Add("18:20 · 下班打卡");
+        bodies.Add("从车公庙出发，沿深南大道骑回白石洲。");
+        if (!string.IsNullOrEmpty(it.LastToast))
+        {
+            heads.Add("刚刚 · 行程");
+            bodies.Add(it.LastToast);
+        }
+        IList<string> chron = it.Chronicle;
+        int added = 0;
+        for (int i = chron.Count - 1; i >= 0 && added < 3; i--)
+        {
+            heads.Add("见闻 · 收工路上");
+            bodies.Add(chron[i]);
+            added++;
+        }
+        if (chron.Count == 0 && string.IsNullOrEmpty(it.LastToast))
+        {
+            heads.Add("提示 · 收工助手");
+            bodies.Add("路过街边小店时按 E 停一停，买点吃的再回家。");
+        }
+        float rowH = 62f * s;
+        for (int i = 0; i < heads.Count && i < 5; i++)
+        {
+            Rect r = new Rect(x, y + i * (rowH + 7f * s), cw, rowH);
+            if (r.yMax > c.yMax - 28f * s) break;
+            bool latest = i == heads.Count - 1;
+            DrawRounded(r, new Color(1f, 1f, 1f, latest ? 0.07f : 0.04f), new Color(1f, 1f, 1f, latest ? 0.14f : 0.08f), 11f * s);
+            DrawCircle(new Vector2(r.x + 16f * s, r.y + 18f * s), 4f * s, latest ? Amber : Teal);
+            LabelColored(new Rect(r.x + 28f * s, r.y + 8f * s, r.width - 44f * s, 18f * s), heads[i], _smallMuted, latest ? Amber : Teal);
+            Label(new Rect(r.x + 28f * s, r.y + 28f * s, r.width - 44f * s, 26f * s), FitText(_small, bodies[i], r.width - 44f * s), _small);
+        }
+        Label(new Rect(x, c.yMax - 22f * s, cw, 20f * s), "消息随行程实时更新 · 见闻可同步到 SZDQ1 存档码", _smallMuted);
+    }
+
+    private void DrawPhoneJournal(CityInteractionDirector it, Rect c, float s)
+    {
+        float x = c.x, y = c.y, cw = c.width;
+        LabelColored(new Rect(x, y, cw, 18f * s), "见闻录 · JOURNAL / SZDQ1", _smallMuted, Teal);
+        Label(new Rect(x, y + 18f * s, cw, 28f * s), "收工路上的七家店", _optionTitle);
+        y += 50f * s;
+        float sw = (cw - 18f * s) / 4f;
+        DrawPhoneStat(new Rect(x, y, sw, 44f * s), "里程", (_cityKm()) + " km", s);
+        DrawPhoneStat(new Rect(x + sw + 6f * s, y, sw, 44f * s), "店铺", it.VisitedCount + "/" + (it.Shops != null ? it.Shops.Length : 7), s);
+        DrawPhoneStat(new Rect(x + (sw + 6f * s) * 2f, y, sw, 44f * s), "照片", it.PhotoCount.ToString(CultureInfo.InvariantCulture), s);
+        DrawPhoneStat(new Rect(x + (sw + 6f * s) * 3f, y, sw, 44f * s), "心态", it.Mood.ToString(CultureInfo.InvariantCulture), s);
+        y += 52f * s;
+
+        LabelColored(new Rect(x, y, 160f * s, 18f * s), "见闻条目", _smallMuted, Teal);
+        IList<string> chron = it.Chronicle;
+        if (chron.Count > 0)
+            Label(new Rect(x + cw - 120f * s, y, 120f * s, 18f * s), "共 " + chron.Count + " 条", _smallMuted);
+        y += 20f * s;
+        if (chron.Count == 0)
+        {
+            Label(new Rect(x, y, cw, 44f * s), "还没有见闻。骑近街边小店按 E 停下来尝尝。", _bodyMuted);
+            y += 46f * s;
+        }
+        else
+        {
+            int start = Mathf.Max(0, chron.Count - 4);
+            for (int i = start; i < chron.Count; i++)
+            {
+                float rowY = y + (i - start) * 23f * s;
+                DrawCircle(new Vector2(x + 5f * s, rowY + 11f * s), 3f * s, i == chron.Count - 1 ? Amber : Teal);
+                Label(new Rect(x + 15f * s, rowY, cw - 20f * s, 22f * s), FitText(_small, chron[i], cw - 20f * s), _small);
+            }
+            y += Mathf.Min(4, chron.Count) * 23f * s + 6f * s;
+        }
+
+        LabelColored(new Rect(x, y, cw, 18f * s), "存档码 SZDQ1", _smallMuted, Teal);
+        y += 20f * s;
+        string code = it.ExportSaveCode();
+        Rect codeRect = new Rect(x, y, cw, 108f * s);
+        DrawRounded(codeRect, new Color(0f, 0f, 0f, 0.32f), new Color(1f, 1f, 1f, 0.10f), 8f * s);
+        Label(new Rect(codeRect.x + 10f * s, codeRect.y + 7f * s, codeRect.width - 20f * s, codeRect.height - 12f * s), code, _journalCode);
+        y += 114f * s;
+
+        float bw = (cw - 10f * s) * 0.5f;
+        if (Button(new Rect(x, y, bw, 34f * s), "复制存档码", true)) it.CopySaveCodeToClipboard();
+        if (Button(new Rect(x + bw + 10f * s, y, bw, 34f * s), _importOpen ? "收起导入" : "导入存档码", false)) _importOpen = !_importOpen;
+        y += 42f * s;
+        if (_importOpen)
+        {
+            Rect inputRect = new Rect(x, y, cw - 118f * s, 34f * s);
+            DrawRounded(inputRect, new Color(0f, 0f, 0f, 0.35f), new Color(1f, 1f, 1f, 0.16f), 8f * s);
+            _importText = GUI.TextField(new Rect(inputRect.x + 4f * s, inputRect.y + 2f * s, inputRect.width - 8f * s, inputRect.height - 4f * s), _importText, 4096, _inputStyle);
+            if (Button(new Rect(x + cw - 108f * s, y, 108f * s, 34f * s), "确认导入", true))
+            {
+                if (it.ImportSaveCodeFromUi(_importText))
+                {
+                    _importText = "";
+                    _importOpen = false;
+                }
+            }
+            y += 40f * s;
+        }
+        if (!string.IsNullOrEmpty(it.LastImportMessage))
+        {
+            Label(new Rect(x, y, cw, 20f * s), it.LastImportMessage, _smallMuted);
+        }
+        Label(new Rect(x, c.yMax - 20f * s, cw, 18f * s), "存档码只包含见闻、结局、最佳用时与次数，不含账号信息。", _smallMuted);
+    }
+
+    private void DrawPhoneStat(Rect r, string label, string value, float s)
+    {
+        DrawRounded(r, new Color(1f, 1f, 1f, 0.045f), new Color(1f, 1f, 1f, 0.09f), 9f * s);
+        Label(new Rect(r.x + 9f * s, r.y + 5f * s, r.width - 14f * s, 16f * s), label, _smallMuted);
+        Label(new Rect(r.x + 9f * s, r.y + 21f * s, r.width - 14f * s, 22f * s), FitText(_digitSmall, value, r.width - 14f * s), _digitSmall);
+    }
+
     private string _cityKm()
     {
         CityModeDirector c = CityModeDirector.Instance;
@@ -830,20 +1089,29 @@ public sealed class CityHud : MonoBehaviour
     private void DrawFinishCard(CityInteractionDirector it, float w, float h, float s)
     {
         DrawScrim(0.34f);
-        float pw = 540f * s, ph = 278f * s;
+        float pw = 540f * s, ph = 330f * s;
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 20f * s);
         DrawRounded(panel, new Color(0.06f, 0.072f, 0.085f, 0.95f), new Color(Amber.r, Amber.g, Amber.b, 0.35f), 20f * s);
-        DrawRect(new Rect(panel.x + 26f * s, panel.y + 26f * s, 44f * s, 4f * s), Amber);
-        LabelColored(new Rect(panel.x + 26f * s, panel.y + 38f * s, pw - 52f * s, 22f * s), "收工 · 路牌与仪表", _smallMuted, Amber);
-        Label(new Rect(panel.x + 26f * s, panel.y + 58f * s, pw - 52f * s, 52f * s), "收工 · 到家了", _centerTitle);
-        LabelColored(new Rect(panel.x, panel.y + 112f * s, pw, 24f * s),
+        DrawRect(new Rect(panel.x + 26f * s, panel.y + 24f * s, 44f * s, 4f * s), Amber);
+        LabelColored(new Rect(panel.x + 26f * s, panel.y + 36f * s, pw - 52f * s, 22f * s), "收工 · 路牌与仪表", _smallMuted, Amber);
+        Label(new Rect(panel.x + 26f * s, panel.y + 56f * s, pw - 52f * s, 48f * s), "收工 · 到家了", _centerTitle);
+        LabelColored(new Rect(panel.x, panel.y + 106f * s, pw, 24f * s),
             CityInteractionDirector.FormatClock(it.ClockSec) + " · 白石洲地铁站-B口", _centerMuted, Muted);
         if (!string.IsNullOrEmpty(it.FinishEndingTitle))
         {
-            LabelColored(new Rect(panel.x, panel.y + 144f * s, pw, 28f * s), "结局 · " + it.FinishEndingTitle, _centerAccent, Amber);
+            LabelColored(new Rect(panel.x, panel.y + 134f * s, pw, 28f * s), "结局 · " + it.FinishEndingTitle, _centerAccent, Amber);
         }
-        Label(new Rect(panel.x + 24f * s, panel.y + 182f * s, pw - 48f * s, 28f * s), it.FinishSummary, _centerBody);
-        Label(new Rect(panel.x + 24f * s, panel.yMax - 48f * s, pw - 48f * s, 24f * s), "按 Tab 查看见闻录与 SZDQ1 存档码", _centerMuted);
+        Label(new Rect(panel.x + 24f * s, panel.y + 168f * s, pw - 48f * s, 26f * s), it.FinishSummary, _centerBody);
+        Label(new Rect(panel.x + 24f * s, panel.y + 200f * s, pw - 48f * s, 22f * s), "按 Tab 打开手机查看见闻录与 SZDQ1 存档码", _centerMuted);
+        float bw = (pw - 64f * s) * 0.5f;
+        if (Button(new Rect(panel.x + 26f * s, panel.yMax - 62f * s, bw, 40f * s), "再来一程", true))
+        {
+            GameMenuController.RestartCity();
+        }
+        if (Button(new Rect(panel.x + 26f * s + bw + 12f * s, panel.yMax - 62f * s, bw, 40f * s), "返回主菜单", false))
+        {
+            GameMenuController.ReturnToMainMenu();
+        }
     }
 }
