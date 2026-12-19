@@ -80,6 +80,7 @@ PROBES = [
     ("P8.1 城市视觉返工", "P8.1-城市视觉返工-20261219/win-city-probe.json"),
     ("P9 界面与交互补齐", "P9-界面与交互补齐-20261219/win-p9-probe.json"),
     ("P10 全界面入口补齐", "P10-全界面入口补齐-20261219/win-p10-probe.json"),
+    ("P11 界面打磨与拍照取证（探针回归）", "P11-界面打磨与拍照取证-20261220/win-p10-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -1699,6 +1700,119 @@ def check_p10_evidence(checks, metrics):
     metrics["p10Evidence"] = detail
 
 
+def check_p11_evidence(checks, metrics):
+    """独立复核 P11 界面打磨与拍照取证：隔离 worktree 清洁构建与探针回归、概念主视觉/设置记录行/收起看效果、1280+1024 各 10 图、包内快门落盘 W-QA-18。"""
+    p11_dir = WIN_DIR / "P11-界面打磨与拍照取证-20261220"
+    detail = {"probe": {}, "package": {}, "photo": {}, "polish": {}}
+
+    # 1) 探针回归（清洁 worktree）
+    ok_probe = False
+    try:
+        j = read_json(p11_dir / "win-p10-probe.json")
+        cm = j.get("checks", {}) or {}
+        mm = j.get("mainMenu", {}) or {}
+        ld = j.get("loadout", {}) or {}
+        st = j.get("settings", {}) or {}
+        sv = j.get("saveCode", {}) or {}
+        sc = j.get("startCity", {}) or {}
+        ph = j.get("phoneOverlay", {}) or {}
+        pz = j.get("pause", {}) or {}
+        rr = j.get("returnAndRestart", {}) or {}
+        ok_probe = (j.get("pass") is True and len(cm) == 8 and all(cm.values())
+                    and mm.get("ok") is True and mm.get("itemsOk") is True
+                    and all(k in str(mm.get("items", "")) for k in ("开始骑行", "角色与载具", "见闻录与存档码", "设置", "退出游戏"))
+                    and ld.get("ok") is True and st.get("ok") is True and sv.get("diskOk") is True
+                    and sc.get("ok") is True and ph.get("ok") is True and pz.get("ok") is True and rr.get("ok") is True)
+        detail["probe"] = {"pass": j.get("pass"), "checks": len(cm), "allTrue": all(cm.values()) if cm else False}
+    except Exception as e:  # noqa: BLE001
+        detail["probe"] = {"error": str(e)[:240]}
+    checks.append({"name": "P11 探针回归（隔离 worktree）：WinP10Probe 8/8 通过（主菜单/角色载具/设置/存档码/开始骑行/手机三 Tab/暂停/返回主菜单与重启）",
+                   "ok": ok_probe, "detail": detail["probe"]})
+
+    # 2) 清洁构建 + 1280/1024 两轮各 10 图
+    ok_pkg = False
+    try:
+        bt = read_text(p11_dir / "win-p11-build.log") if (p11_dir / "win-p11-build.log").exists() else ""
+        build_ok = "result=Succeeded" in bt and "error CS" not in bt
+        size_m = re.search(r"sizeMB=([\d.]+)", bt)
+        time_m = re.search(r"time=([0-9:.]+)", bt)
+        prefix_expected = ["p10-01", "p10-02", "p10-03", "p10-04", "p10-05", "p10-06", "p10-07", "p10-08", "p10-09", "p10-10"]
+        tours = []
+        all_ok = build_ok
+        for label, log_name, sub in (("1280", "win-p10-tour.log", "包内实跑"), ("1024", "win-p10-tour-1024.log", "响应式1024x700")):
+            tt = read_text(p11_dir / log_name) if (p11_dir / log_name).exists() else ""
+            shot_list = re.findall(r"\[MenuP10\] shot (.+?) bytes=(\d+)", tt)
+            files = sorted((p11_dir / sub).glob("p10-*.png"))
+            names_ok = (len(shot_list) == 10 and len(files) == 10
+                        and all(any(p.name.startswith(pre) for p in files) for pre in prefix_expected)
+                        and all(any(p.name == n for p in files) for n, _ in shot_list))
+            sizes_ok = all(p.stat().st_size > 200000 for p in files) and all(int(b) > 200000 for _, b in shot_list)
+            menu_png = [p for p in files if p.name.startswith("p10-01")]
+            menu_ok = bool(menu_png) and menu_png[0].stat().st_size > 280000
+            tour_ok = ("[MenuP10] main menu ready" in tt and "[MenuP10] TOUR BEGIN" in tt
+                       and "[MenuP10] city layer reloaded" in tt and "[MenuP10] CITY TOUR BEGIN" in tt
+                       and "[MenuP10] TOUR FINISH shots=10" in tt)
+            no_err = "Exception" not in tt and "NullReference" not in tt
+            ok_one = bool(tt) and tour_ok and names_ok and sizes_ok and menu_ok and no_err
+            all_ok = all_ok and ok_one
+            tours.append({"label": label, "tourOk": tour_ok, "namesOk": names_ok, "sizesOk": sizes_ok,
+                          "menuShotOk": menu_ok, "noException": no_err, "shots": len(files),
+                          "minBytes": min([p.stat().st_size for p in files], default=0)})
+        ok_pkg = all_ok
+        detail["package"] = {"buildSucceeded": "result=Succeeded" in bt, "buildErrorCS": "error CS" in bt,
+                             "buildSizeMB": float(size_m.group(1)) if size_m else None,
+                             "buildTime": time_m.group(1) if time_m else None, "tours": tours}
+    except Exception as e:  # noqa: BLE001
+        detail["package"] = {"error": str(e)[:240]}
+    checks.append({"name": "P11 清洁构建与包内巡览：result=Succeeded / error CS 0；1280x720 与 1024x700 各 10 张（含概念主视觉主菜单 >280KB），主菜单→城市重载正常、无异常",
+                   "ok": ok_pkg, "detail": detail["package"]})
+
+    # 3) W-QA-18：快门真实落盘（日志 + 归档 PNG 文件头/大小）
+    ok_photo = False
+    try:
+        photo_path = p11_dir / "拍照取证" / "szdq-city-photo-01.png"
+        photo_bytes = photo_path.stat().st_size if photo_path.exists() else 0
+        photo_head = photo_path.read_bytes()[:8] if photo_path.exists() else b""
+        png_ok = photo_head == b"\x89PNG\r\n\x1a\n"
+        per_log = []
+        for label, log_name in (("1280", "win-p10-tour.log"), ("1024", "win-p10-tour-1024.log")):
+            tt = read_text(p11_dir / log_name) if (p11_dir / log_name).exists() else ""
+            m = re.search(r"\[MenuP10\] photo evidence path=(.+?) exists=True bytes=(\d+) png=True count=1 err=\s*$", tt, re.M)
+            per_log.append({"label": label, "logOk": bool(m), "bytes": int(m.group(2)) if m else 0})
+        log_ok = all(x["logOk"] for x in per_log)
+        size_match = per_log[0]["bytes"] == photo_bytes and photo_bytes > 200000
+        ok_photo = png_ok and log_ok and size_match
+        detail["photo"] = {"png": png_ok, "photoBytes": photo_bytes, "log": per_log, "sizeMatch": size_match}
+    except Exception as e:  # noqa: BLE001
+        detail["photo"] = {"error": str(e)[:240]}
+    checks.append({"name": "W-QA-18 包内快门落盘：1280/1024 两轮均输出 photo evidence exists=True png=True count=1 err 为空；归档 szdq-city-photo-01.png 具 PNG 文件头、>200KB 且与日志字节数一致",
+                   "ok": ok_photo, "detail": detail["photo"]})
+
+    # 4) W-UI-04/05/06 代码与资源证据
+    ok_polish = False
+    try:
+        src = read_text(ROOT / "game" / "Assets" / "Scripts" / "Runtime" / "Menu" / "GameMenuController.cs")
+        res = ROOT / "game" / "Assets" / "Resources" / "Menu" / "main_menu_bg.jpg"
+        res_readme = ROOT / "game" / "Assets" / "Resources" / "Menu" / "README.md"
+        flags = {
+            "menuBackdropResource": "Menu/main_menu_bg" in src and res.exists() and res.stat().st_size > 300000,
+            "conceptLabel": "主视觉为概念图" in src,
+            "smoothGradient": "MenuLeftGradient" in src and "TextureFormat.RGBA32" in src,
+            "resizeHandleButton": "收起看效果" in src and "已收起面板" in src,
+            "settingsRecordRow": "收工记录" in src and "查看存档码" in src and "540f * s" in src,
+            "indexMargin": src.count("r.xMax - 58f * s") >= 2,
+            "assetReadme": res_readme.exists() and "概念图" in read_text(res_readme),
+        }
+        ok_polish = all(flags.values())
+        detail["polish"] = flags
+    except Exception as e:  # noqa: BLE001
+        detail["polish"] = {"error": str(e)[:240]}
+    checks.append({"name": "P11 界面打磨代码/资源复核：主菜单接概念主视觉并显式标注、1D 贴图平滑渐变；角色载具「收起看效果」；设置页收工记录行与「查看存档码」；暂停/主菜单序号右移 10px 留边",
+                   "ok": ok_polish, "detail": detail["polish"]})
+
+    metrics["p11Evidence"] = detail
+
+
 def iso_now():    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
@@ -1734,6 +1848,7 @@ def main(argv=None):
     check_p81_evidence(checks, metrics)
     check_p9_evidence(checks, metrics)
     check_p10_evidence(checks, metrics)
+    check_p11_evidence(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

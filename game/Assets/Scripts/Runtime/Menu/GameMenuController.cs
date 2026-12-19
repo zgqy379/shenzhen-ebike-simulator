@@ -110,6 +110,9 @@ public sealed class GameMenuController : MonoBehaviour
     private float _styleScale = -1f;
     private Texture2D _whiteTex;
     private Texture2D _roundTex;
+    private Texture2D _menuBg;
+    private bool _menuBgTried;
+    private Texture2D _menuGradTex;
     private Font _display;
     private Font _digits;
 
@@ -852,14 +855,64 @@ public sealed class GameMenuController : MonoBehaviour
     // 主菜单
     // ------------------------------------------------------------
 
+    private Texture2D MenuBackdrop()
+    {
+        if (_menuBgTried) return _menuBg;
+        _menuBgTried = true;
+        try { _menuBg = Resources.Load<Texture2D>("Menu/main_menu_bg"); }
+        catch { _menuBg = null; }
+        return _menuBg;
+    }
+
+    private Texture2D MenuLeftGradient()
+    {
+        if (_menuGradTex != null) return _menuGradTex;
+        const int n = 256;
+        Texture2D tex = new Texture2D(n, 1, TextureFormat.RGBA32, false);
+        tex.name = "SZDQ_MenuLeftGradient";
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        tex.hideFlags = HideFlags.HideAndDontSave;
+        Color[] cols = new Color[n];
+        for (int i = 0; i < n; i++)
+        {
+            float t = (i + 0.5f) / n;
+            float a = t < 0.58f ? 0.90f : Mathf.Lerp(0.90f, 0f, Mathf.InverseLerp(0.58f, 1f, t));
+            cols[i] = new Color(0.022f, 0.03f, 0.036f, a);
+        }
+        tex.SetPixels(cols);
+        tex.Apply(false, false);
+        _menuGradTex = tex;
+        return _menuGradTex;
+    }
+
     private void DrawMainMenu()
     {
         float w = Screen.width, h = Screen.height, s = _scale;
-        DrawScrim(0.62f);
-        // 左侧品牌区深色渐变块（近似实色 + 细线分隔）
-        Rect left = new Rect(0f, 0f, Mathf.Min(w * 0.56f, 760f * s), h);
-        DrawRect(left, new Color(0.028f, 0.036f, 0.044f, 0.88f));
-        DrawRect(new Rect(left.xMax - Mathf.Max(1f, s), 0f, Mathf.Max(1f, s), h), new Color(1f, 1f, 1f, 0.08f));
+        Texture2D bg = MenuBackdrop();
+        if (bg != null)
+        {
+            // P11 / W-UI-05：主菜单改用美术方向概念主视觉（1920×1080，已裁掉原图底部白条），
+            // 不再把 M0Demo 的 Q 版行人/蓝棚小卖部露在菜单后面；概念图仅作首屏主视觉，页脚有显式标注。
+            DrawRect(new Rect(0f, 0f, w, h), new Color(0.018f, 0.024f, 0.03f, 1f));
+            // 画面略放大并右移，让主视觉里的下班骑手落在左侧品牌区与右侧菜单之间
+            float bw = w * 1.12f, bh = h * 1.12f;
+            GUI.DrawTexture(new Rect(w * 0.08f, -h * 0.06f, bw, bh), bg, ScaleMode.ScaleAndCrop);
+            DrawRect(new Rect(0f, 0f, w, h), new Color(0.012f, 0.018f, 0.024f, 0.14f));
+            // 左侧品牌区：深色 → 透明的横向渐变（1D 贴图一次绘制，避免分带条纹），只压住标题与副标题区域
+            float gx1 = w * 0.56f;
+            GUI.DrawTexture(new Rect(0f, 0f, gx1, h), MenuLeftGradient(), ScaleMode.StretchToFill, true);
+            // 左缘补一条纯色，避免主视觉右移后露出底色边界
+            DrawRect(new Rect(0f, 0f, w * 0.08f + 2f, h), new Color(0.018f, 0.024f, 0.03f, 1f));
+        }
+        else
+        {
+            DrawScrim(0.62f);
+            // 左侧品牌区深色渐变块（近似实色 + 细线分隔）
+            Rect left = new Rect(0f, 0f, Mathf.Min(w * 0.56f, 760f * s), h);
+            DrawRect(left, new Color(0.028f, 0.036f, 0.044f, 0.88f));
+            DrawRect(new Rect(left.xMax - Mathf.Max(1f, s), 0f, Mathf.Max(1f, s), h), new Color(1f, 1f, 1f, 0.08f));
+        }
 
         float lx = 68f * s;
         float top = Mathf.Max(58f * s, h * 0.11f);
@@ -874,7 +927,7 @@ public sealed class GameMenuController : MonoBehaviour
         P9BestFile save = SaveData;
         Label(new Rect(lx, h - 96f * s, 560f * s, 22f * s), "收工记录：" + MenuSaveStore.SummaryLine(save), _smallMuted);
         Label(new Rect(lx, h - 66f * s, 560f * s, 22f * s), "鼠标点击 或 数字键 1–5 选择 · Enter 确认 · Esc 返回", _smallMuted);
-        Label(new Rect(lx, h - 40f * s, 560f * s, 20f * s), "深圳电鸡模拟器 · Windows 原型 · 键鼠操作", _smallMuted);
+        Label(new Rect(lx, h - 40f * s, 560f * s, 20f * s), "深圳电鸡模拟器 · Windows 原型 · 键鼠操作 · 主视觉为概念图（非实机画面）", _smallMuted);
 
         // 右侧菜单面板
         float pw = 420f * s;
@@ -908,16 +961,16 @@ public sealed class GameMenuController : MonoBehaviour
         if (primary)
         {
             DrawRounded(r, hover ? new Color(0.26f, 0.86f, 0.80f, 1f) : Teal, new Color(1f, 1f, 1f, 0.18f), 14f * s);
-            Label(new Rect(r.x + 16f * s, r.y + 12f * s, r.width - 60f * s, 30f * s), title, _itemTitleOn);
-            Label(new Rect(r.x + 16f * s, r.y + 44f * s, r.width - 60f * s, 20f * s), desc, _itemDescOn);
-            LabelColored(new Rect(r.xMax - 52f * s, r.y + 18f * s, 36f * s, 22f * s), index, _itemIndexOn, TealDeep);
+            Label(new Rect(r.x + 16f * s, r.y + 12f * s, r.width - 72f * s, 30f * s), title, _itemTitleOn);
+            Label(new Rect(r.x + 16f * s, r.y + 44f * s, r.width - 72f * s, 20f * s), desc, _itemDescOn);
+            LabelColored(new Rect(r.xMax - 58f * s, r.y + 18f * s, 34f * s, 22f * s), index, _itemIndexOn, TealDeep);
         }
         else
         {
             DrawRounded(r, hover ? new Color(1f, 1f, 1f, 0.13f) : new Color(1f, 1f, 1f, 0.055f), new Color(1f, 1f, 1f, 0.12f), 14f * s);
-            Label(new Rect(r.x + 16f * s, r.y + 12f * s, r.width - 60f * s, 30f * s), title, _itemTitle);
-            Label(new Rect(r.x + 16f * s, r.y + 44f * s, r.width - 60f * s, 20f * s), desc, _itemDesc);
-            Label(new Rect(r.xMax - 52f * s, r.y + 18f * s, 36f * s, 22f * s), index, _itemIndex);
+            Label(new Rect(r.x + 16f * s, r.y + 12f * s, r.width - 72f * s, 30f * s), title, _itemTitle);
+            Label(new Rect(r.x + 16f * s, r.y + 44f * s, r.width - 72f * s, 20f * s), desc, _itemDesc);
+            Label(new Rect(r.xMax - 58f * s, r.y + 18f * s, 34f * s, 22f * s), index, _itemIndex);
         }
         if (HitButton(r) && onClick != null) onClick();
     }
@@ -980,16 +1033,16 @@ public sealed class GameMenuController : MonoBehaviour
         if (primary)
         {
             DrawRounded(r, hover ? new Color(0.26f, 0.86f, 0.80f, 1f) : Teal, new Color(1f, 1f, 1f, 0.18f), 12f * s);
-            Label(new Rect(r.x + 16f * s, r.y + 8f * s, r.width - 60f * s, 26f * s), title, MakeStyleOn(_itemTitleOn, TealDeep, 20f));
-            Label(new Rect(r.x + 16f * s, r.y + 33f * s, r.width - 60f * s, 18f * s), desc, _itemDescOn);
-            LabelColored(new Rect(r.xMax - 48f * s, r.y + 16f * s, 32f * s, 20f * s), index, _itemIndexOn, TealDeep);
+            Label(new Rect(r.x + 16f * s, r.y + 8f * s, r.width - 72f * s, 26f * s), title, MakeStyleOn(_itemTitleOn, TealDeep, 20f));
+            Label(new Rect(r.x + 16f * s, r.y + 33f * s, r.width - 72f * s, 18f * s), desc, _itemDescOn);
+            LabelColored(new Rect(r.xMax - 58f * s, r.y + 16f * s, 34f * s, 20f * s), index, _itemIndexOn, TealDeep);
         }
         else
         {
             DrawRounded(r, hover ? new Color(1f, 1f, 1f, 0.13f) : new Color(1f, 1f, 1f, 0.055f), new Color(1f, 1f, 1f, 0.12f), 12f * s);
-            Label(new Rect(r.x + 16f * s, r.y + 8f * s, r.width - 60f * s, 26f * s), title, _itemTitle);
-            Label(new Rect(r.x + 16f * s, r.y + 33f * s, r.width - 60f * s, 18f * s), desc, _itemDesc);
-            Label(new Rect(r.xMax - 48f * s, r.y + 16f * s, 32f * s, 20f * s), index, _itemIndex);
+            Label(new Rect(r.x + 16f * s, r.y + 8f * s, r.width - 72f * s, 26f * s), title, _itemTitle);
+            Label(new Rect(r.x + 16f * s, r.y + 33f * s, r.width - 72f * s, 18f * s), desc, _itemDesc);
+            Label(new Rect(r.xMax - 58f * s, r.y + 16f * s, 34f * s, 20f * s), index, _itemIndex);
         }
         if (HitButton(r) && onClick != null) onClick();
     }
@@ -1030,7 +1083,7 @@ public sealed class GameMenuController : MonoBehaviour
         float ph = Mathf.Min(h - 44f * s, 600f * s);
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawPanelFrame(panel, "CHARACTER & RIDE · 角色与载具", "下班换装，挑一辆电鸡",
-            "点击即换装并记住选择 · 收起面板即可看到骑手与车漆 · Esc 返回", s);
+            "点击即换装并记住选择 · 点「收起看效果」即可看到骑手与车漆 · Esc 返回", s);
 
         float top = panel.y + 112f * s;
         float bottom = panel.yMax - 62f * s;
@@ -1085,12 +1138,17 @@ public sealed class GameMenuController : MonoBehaviour
         }
 
         string applied = RiderLoadout.DescribeScene();
-        Label(new Rect(panel.x + 158f * s, panel.yMax - 48f * s, pw - 316f * s, 34f * s),
+        Label(new Rect(panel.x + 158f * s, panel.yMax - 48f * s, pw - 426f * s, 34f * s),
             FitText(_smallMuted, "当前：" + RiderLoadout.GetOutfit(RiderLoadout.OutfitIndex).name + " · " + RiderLoadout.GetPaint(RiderLoadout.PaintIndex).name
-            + (applied.StartsWith("outfit=") ? " · 已实时套用" : " · 进入骑行后套用"), pw - 316f * s), _smallMuted);
+            + (applied.StartsWith("outfit=") ? " · 已实时套用" : " · 进入骑行后套用"), pw - 426f * s), _smallMuted);
         if (ActionButton(new Rect(panel.x + 28f * s, panel.yMax - 48f * s, 116f * s, 34f * s), "恢复默认", false))
         {
             RiderLoadout.ResetDefaults();
+        }
+        if (ActionButton(new Rect(panel.xMax - 258f * s, panel.yMax - 48f * s, 110f * s, 34f * s), "收起看效果", false))
+        {
+            ClosePanel();
+            ShowNotice("已收起面板：在主菜单 / 暂停菜单查看骑手与车漆");
         }
         if (ActionButton(new Rect(panel.xMax - 138f * s, panel.yMax - 48f * s, 110f * s, 34f * s), "完成", true))
         {
@@ -1101,14 +1159,14 @@ public sealed class GameMenuController : MonoBehaviour
     private void DrawSettingsPanel(float w, float h, float s)
     {
         float pw = Mathf.Min(w - 48f * s, 680f * s);
-        float ph = Mathf.Min(h - 48f * s, 480f * s);
+        float ph = Mathf.Min(h - 48f * s, 540f * s);
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawPanelFrame(panel, "SETTINGS · 设置", "画质、声音与显示", "设置立即生效并记住 · Esc 返回", s);
 
         float y = panel.y + 120f * s;
         float lx = panel.x + 32f * s;
         float lw = pw - 64f * s;
-        float rowH = 62f * s;
+        float rowH = 58f * s;
 
         Label(new Rect(lx, y, 180f * s, 22f * s), "画质档位", _body);
         Label(new Rect(lx + 120f * s, y, lw - 120f * s, 22f * s), "当前：" + QualityNames[CurrentQualityChoice()] + " · 自动档会按帧率在 3 秒基准后选档", _smallMuted);
@@ -1148,7 +1206,17 @@ public sealed class GameMenuController : MonoBehaviour
 
         DrawRect(new Rect(lx, y, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
         y += 16f * s;
-        Label(new Rect(lx, y, lw, 20f * s), "提示：画质、静音与显示设置会保存在本机，下次启动自动沿用；自动化取证仍可用命令行参数覆盖。", _smallMuted);
+        Label(new Rect(lx, y, 180f * s, 22f * s), "收工记录", _body);
+        P9BestFile rec = SaveData;
+        Rect rb = new Rect(panel.xMax - 32f * s - 140f * s, y - 4f * s, 140f * s, 36f * s);
+        Label(new Rect(lx + 120f * s, y, lw - 120f * s - 146f * s, 22f * s),
+            FitText(_smallMuted, MenuSaveStore.SummaryLine(rec), lw - 120f * s - 146f * s), _smallMuted);
+        if (ActionButton(rb, "查看存档码", false)) OpenSavePanel();
+        y += rowH;
+
+        DrawRect(new Rect(lx, y, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
+        y += 12f * s;
+        Label(new Rect(lx, y, lw, 20f * s), "提示：画质、静音与显示设置会保存在本机，下次启动自动沿用。", _smallMuted);
 
         if (ActionButton(new Rect(panel.xMax - 138f * s, panel.yMax - 48f * s, 110f * s, 34f * s), "返回", true))
             ClosePanel();
@@ -1368,6 +1436,52 @@ public sealed class GameMenuController : MonoBehaviour
             yield return new WaitForSecondsRealtime(0.45f);
             yield return ShotRoutine("p10-10-手机-见闻存档.png");
             it.SetJournal(false);
+        }
+
+        // P11 / W-QA-18：在真实包内触发一次快门，等 ScreenCapture 异步落盘并核对 PNG 文件头与大小。
+        if (it != null)
+        {
+            it.SetPhotoMode(true);
+            if (it.PhotoMode)
+            {
+                it.OrbitPhoto(140f, -24f);
+                yield return new WaitForSecondsRealtime(0.55f);
+                string photoPath = it.CapturePhoto();
+                float waitedPhoto = 0f;
+                while (waitedPhoto < 2.0f && it.IsCapturingPhoto)
+                {
+                    yield return new WaitForSecondsRealtime(0.1f);
+                    waitedPhoto += 0.1f;
+                }
+                bool photoExists = !string.IsNullOrEmpty(photoPath) && File.Exists(photoPath);
+                while (!photoExists && waitedPhoto < 3.2f)
+                {
+                    yield return new WaitForSecondsRealtime(0.1f);
+                    waitedPhoto += 0.1f;
+                    photoExists = !string.IsNullOrEmpty(photoPath) && File.Exists(photoPath);
+                }
+                long photoBytes = photoExists ? new FileInfo(photoPath).Length : 0L;
+                bool photoPng = false;
+                if (photoExists && photoBytes >= 8)
+                {
+                    try
+                    {
+                        byte[] head = new byte[8];
+                        using (FileStream fs = File.OpenRead(photoPath)) fs.Read(head, 0, 8);
+                        photoPng = head[0] == 0x89 && head[1] == 0x50 && head[2] == 0x4E && head[3] == 0x47
+                            && head[4] == 0x0D && head[5] == 0x0A && head[6] == 0x1A && head[7] == 0x0A;
+                    }
+                    catch (Exception e) { Debug.Log("[MenuP10] photo evidence read error=" + e.Message); }
+                }
+                Debug.Log("[MenuP10] photo evidence path=" + photoPath + " exists=" + photoExists + " bytes=" + photoBytes
+                    + " png=" + photoPng + " count=" + it.PhotoCount + " err=" + it.LastPhotoError);
+                it.SetPhotoMode(false);
+                yield return new WaitForSecondsRealtime(0.25f);
+            }
+            else
+            {
+                Debug.Log("[MenuP10] photo evidence path= exists=False bytes=0 png=False count=" + it.PhotoCount + " err=SetPhotoMode_failed");
+            }
         }
         Debug.Log("[MenuP10] TOUR FINISH shots=10 dir=" + _tourDir);
         yield return new WaitForSecondsRealtime(1.1f);
