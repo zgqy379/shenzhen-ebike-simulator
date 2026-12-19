@@ -78,6 +78,7 @@ PROBES = [
     ("P7 三档画质与性能", "P7-画质与性能-20261218/win-quality-probe.json"),
     ("P8 真实地图街区", "P8-真实地图街区-20261219/win-city-probe.json"),
     ("P8.1 城市视觉返工", "P8.1-城市视觉返工-20261219/win-city-probe.json"),
+    ("P9 界面与交互补齐", "P9-界面与交互补齐-20261219/win-p9-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -1503,6 +1504,111 @@ def check_p81_evidence(checks, metrics):
     metrics["p81Evidence"] = detail
 
 
+def check_p9_evidence(checks, metrics):
+    """独立复核 P9 界面与交互补齐：探针 10 项 + 字体/3D 仪表/电影镜头/7 店/SZDQ1/收工 + 包内 8 张正式 HUD 截图。"""
+    p9_dir = WIN_DIR / "P9-界面与交互补齐-20261219"
+    probe_path = p9_dir / "win-p9-probe.json"
+    detail = {"probe": {}, "package": {}}
+
+    # 1) 编辑器探针 JSON
+    ok_probe = False
+    try:
+        j = read_json(probe_path)
+        hud = j.get("hud", {}) or {}
+        dash = j.get("dashboard", {}) or {}
+        life = j.get("streetLife", {}) or {}
+        cam = j.get("camera", {}) or {}
+        shops = j.get("shops", {}) or {}
+        photo = j.get("photo", {}) or {}
+        js = j.get("journalSave", {}) or {}
+        fin = j.get("finish", {}) or {}
+        rt = j.get("rtShots", {}) or {}
+        rt_files = [s.strip() for s in str(rt.get("files", "")).split(",") if s.strip()]
+        rt_ok = (rt.get("ok") is True and len(rt_files) == 7
+                 and all((p9_dir / "探针RT" / n).exists() and (p9_dir / "探针RT" / n).stat().st_size > 300000 for n in rt_files))
+        hud_ok = (hud.get("ok") is True and hud.get("fontsOk") is True and hud.get("layoutsOk") is True
+                  and hud.get("selfCheckOk") is True
+                  and str(hud.get("displayFont", "")).startswith("SmileySans") and str(hud.get("digitsFont", "")).startswith("Barlow"))
+        dash_ok = (dash.get("ok") is True and 0.5 <= float(dash.get("forwardLocal", 0)) <= 0.7
+                   and 1.15 <= float(dash.get("upLocal", 0)) <= 1.35
+                   and abs(float(dash.get("viewportFirstX", 0)) - 0.5) <= 0.05
+                   and 0.10 <= float(dash.get("viewportFirstY", 0)) <= 0.30)
+        life_ok = (life.get("ok") is True and int(life.get("pedestrians", 0)) == 10
+                   and int(life.get("skeletal", 0)) == 10 and int(life.get("walkAnims", 0)) == 10
+                   and int(life.get("props", 0)) >= 55)
+        cam_ok = (cam.get("ok") is True and cam.get("viewCycleOk") is True and cam.get("firstPersonOk") is True
+                  and cam.get("cinematicOk") is True and cam.get("cinematicAutoReturnOk") is True
+                  and "cine-side" in str(cam.get("cinematicTrace", "")) and "auto:chase" in str(cam.get("cinematicTrace", "")))
+        shops_ok = (shops.get("ok") is True and int(shops.get("stalls", 0)) == 7 and int(shops.get("goodsTotal", 0)) == 16
+                    and str(shops.get("names", "")).count("/") == 6 and str(shops.get("sides", "")) == "LLRLLRL"
+                    and all(shops.get(k) is True for k in ("shopDataOk", "promptOk", "openCancelOk", "buyOk", "leaveOk",
+                                                           "visitedBlockOk", "ignoreVisitedOk"))
+                    and shops.get("noMoneyReason") == "no-money" and shops.get("leaveReason") == "leave"
+                    and int(shops.get("purchased", 0)) == 6 and int(shops.get("wallet", -1)) == 2
+                    and int(shops.get("visited", 0)) == 6 and int(shops.get("chronicle", 0)) == 6)
+        photo_ok = (photo.get("ok") is True and all(photo.get(k) is True for k in ("enterOk", "orbitZoomOk", "captureOk", "exitOk"))
+                    and int(photo.get("photoCount", 0)) == 1 and "szdq-city-photo-01.png" in str(photo.get("path", "")))
+        js_ok = (js.get("ok") is True and all(js.get(k) is True for k in ("openOk", "closeOk", "codeFormatOk", "payloadOk",
+                                                                       "selfImportOk", "clipboardOk", "badRejectOk",
+                                                                       "foreignMergeOk", "dupOk", "uiBadOk", "diskOk"))
+                 and str(js.get("codePrefix", "")) == "SZDQ1-" and int(js.get("codeLength", 0)) >= 200
+                 and int(js.get("mergedRuns", 0)) == 3 and int(js.get("mergedTimeSec", 0)) == 1148
+                 and js.get("mergedEnding") == "体面的一天" and int(js.get("chronicleAfterForeign", 0)) >= 8)
+        fin_ok = (fin.get("ok") is True and fin.get("reached") is True and fin.get("ending") == "体面的一天"
+                  and all(fin.get(k) is True for k in ("endingOk", "runsOk", "bestTimeOk", "chronicleOk",
+                                                        "blockShopOk", "blockPhotoOk", "journalAfterFinishOk", "idempotentOk"))
+                  and int(fin.get("runs", 0)) == 4 and int(fin.get("bestTimeSec", 0)) == 1148
+                  and int(fin.get("chronicle", 0)) == 9 and str(fin.get("summary", "")).startswith("里程 7.8 km · 心态 100")
+                  and "照片 1" in str(fin.get("summary", "")))
+        checks_map = j.get("checks", {}) or {}
+        ok_probe = (j.get("pass") is True and len(checks_map) == 10 and all(checks_map.values())
+                    and hud_ok and dash_ok and life_ok and cam_ok and shops_ok and photo_ok and js_ok and fin_ok and rt_ok)
+        detail["probe"] = {"pass": j.get("pass"), "hudOk": hud_ok, "dashOk": dash_ok, "lifeOk": life_ok, "camOk": cam_ok,
+                           "shopsOk": shops_ok, "photoOk": photo_ok, "journalSaveOk": js_ok, "finishOk": fin_ok,
+                           "rtOk": rt_ok, "rtFiles": len(rt_files), "codeLength": js.get("codeLength"),
+                           "mergedRuns": js.get("mergedRuns"), "finishSummary": fin.get("summary")}
+    except Exception as e:  # noqa: BLE001
+        detail["probe"] = {"error": str(e)[:240]}
+    checks.append({"name": "P9 探针独立复核：得意黑+Barlow 字体/三分辨率布局自检、第一人称 3D 仪表可见、10 骨骼行人、5 机位+电影镜头自动回落、7 店 16 商品、拍照、SZDQ1 导入导出合并、收工结算、7 张 RT 图，10/10 子项通过",
+                   "ok": ok_probe, "detail": detail["probe"]})
+
+    # 2) 包内 8 张正式 HUD 截图 + 构建/巡览日志
+    ok_pkg = False
+    try:
+        build_log = p9_dir / "win-p9-build.log"
+        tour_log = p9_dir / "win-p9-tour.log"
+        bt = read_text(build_log) if build_log.exists() else ""
+        tt = read_text(tour_log) if tour_log.exists() else ""
+        build_ok = "result=Succeeded" in bt and "error CS" not in bt
+        build_size = re.search(r"sizeMB=([\d.]+)", bt)
+        world_m = re.search(r"\[City\] world generated: meshes=(\d+) buildingMeshes=(\d+) buildings=(\d+) roads=(\d+) greens=(\d+) waters=(\d+) trees=(\d+) lamps=(\d+) signs=(\d+) landmarks=(\d+) guardrailSegments=(\d+)", tt)
+        world_ok = bool(world_m) and world_m.groups()[:6] == ("25", "3", "368", "547", "76", "17") and world_m.group(10) == "12"
+        shop_m = re.search(r"\[CityP9\] interaction ready shops=(\d+) stalls=(\d+) dashboard=(\w+)", tt)
+        ready_ok = bool(shop_m) and shop_m.group(1) == "7" and shop_m.group(2) == "7" and shop_m.group(3) == "True"
+        tour_ok = "[CityP9] TOUR BEGIN" in tt and "[CityP9] TOUR FINISH shots=8" in tt
+        shot_names = re.findall(r"\[CityP9\] shot (.+?) bytes=(\d+)", tt)
+        shot_dir = p9_dir / "包内实跑"
+        pngs = sorted(shot_dir.glob("city-p9-*.png"))
+        expected_prefixes = ["city-p9-01", "city-p9-02", "city-p9-03", "city-p9-04",
+                             "city-p9-05", "city-p9-06", "city-p9-07", "city-p9-08"]
+        names_ok = (len(shot_names) == 8 and len(pngs) == 8
+                    and all(any(p.name.startswith(pre) for p in pngs) for pre in expected_prefixes))
+        sizes_ok = all(p.stat().st_size > 300000 for p in pngs) and all(int(b) > 300000 for _, b in shot_names)
+        no_err = "Exception" not in tt and "NullReference" not in tt
+        ok_pkg = build_ok and world_ok and ready_ok and tour_ok and names_ok and sizes_ok and no_err
+        detail["package"] = {"buildSucceeded": "result=Succeeded" in bt, "buildErrorCS": "error CS" in bt,
+                             "buildSizeMB": float(build_size.group(1)) if build_size else None,
+                             "worldOk": world_ok, "readyOk": ready_ok, "tourOk": tour_ok, "namesOk": names_ok,
+                             "sizesOk": sizes_ok, "noException": no_err,
+                             "shots": [{"name": p.name, "bytes": p.stat().st_size} for p in pngs]}
+    except Exception as e:  # noqa: BLE001
+        detail["package"] = {"error": str(e)[:240]}
+    checks.append({"name": "P9 包内实跑：新包 result=Succeeded / error CS 0；25 mesh 世界、7 店 7 摊位、仪表就绪；P9 巡览 TOUR BEGIN/FINISH 产出 8 张 1280x720 正式 HUD 截图（>300KB/张）、无异常",
+                   "ok": ok_pkg, "detail": detail["package"]})
+
+    metrics["p9Evidence"] = detail
+
+
 def iso_now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
@@ -1537,6 +1643,7 @@ def main(argv=None):
     check_p7_evidence(checks, metrics)
     check_p8_evidence(checks, metrics)
     check_p81_evidence(checks, metrics)
+    check_p9_evidence(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

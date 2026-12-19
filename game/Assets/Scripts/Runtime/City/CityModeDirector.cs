@@ -43,6 +43,7 @@ public sealed class CityModeDirector : MonoBehaviour
     }
 
     public bool Active { get; private set; }
+    public CityInteractionDirector Interaction { get; private set; }
     public CityRouteData Data { get; private set; }
     public CityWorldStats World { get; private set; }
 
@@ -188,6 +189,12 @@ public sealed class CityModeDirector : MonoBehaviour
 
         bool auto = HasArg(AutoFlag) || Environment.GetEnvironmentVariable(AutoEnv) == "1";
         if (auto) SetAutoPilot(true);
+
+        // P9 界面与交互补齐：正式 HUD、3D 仪表、店铺互动、拍照、见闻录/存档码、街景生命。
+        GameObject interactionGo = new GameObject("[CityInteraction]");
+        interactionGo.transform.SetParent(transform, false);
+        Interaction = interactionGo.AddComponent<CityInteractionDirector>();
+        Interaction.Init(this, _rider);
 
         ApplyAtmosphere();
         Debug.Log("[City] world generated: meshes=" + World.meshes + " buildingMeshes=" + World.buildingMeshes
@@ -510,6 +517,7 @@ public sealed class CityModeDirector : MonoBehaviour
     private void UpdateShots()
     {
         if (_shotDir == null || _autoReachedFinish) return;
+        if (CityInteractionDirector.IsP9TourActive) return; // P9 巡览自己截图，避免两套截图互相干扰
         if (_shotIndex == 0 && RouteS >= 46f) { CaptureShot("city-01-开局-车公庙.png"); _shotIndex = 1; }
         else if (_shotIndex == 1 && RouteS >= 2300f) { CaptureShot("city-02-沿途-深南大道.png"); _shotIndex = 2; }
         else if (_shotIndex == 2 && RouteS >= 5200f) { CaptureShot("city-03-沿途-白石洲方向.png"); _shotIndex = 3; }
