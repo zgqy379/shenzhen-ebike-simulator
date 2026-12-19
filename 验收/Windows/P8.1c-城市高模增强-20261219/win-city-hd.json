@@ -1,0 +1,54 @@
+{
+  "task": "P8.1c 城市高模增强（HD 贴图 + 高模行道树 + 近景立面浮雕）",
+  "date": "2026-12-19",
+  "status": "verified_in_player",
+  "module": "game/Assets/Scripts/Runtime/City/CityHighDetailEnhancer.cs",
+  "generator": "game/Tools/City/generate_city_hd_textures.py",
+  "textures": {
+    "dir": "game/Assets/Resources/City/",
+    "total_bytes": 4876596,
+    "files": [
+      {"file": "city_facade_tower_albedo.png", "size": "1024x1024", "bytes": 1041423},
+      {"file": "city_facade_tower_emission.png", "size": "1024x1024", "bytes": 23180},
+      {"file": "city_facade_residential_albedo.png", "size": "1024x1024", "bytes": 1138824},
+      {"file": "city_facade_residential_emission.png", "size": "1024x1024", "bytes": 25640},
+      {"file": "city_facade_commercial_albedo.png", "size": "1024x1024", "bytes": 982274},
+      {"file": "city_facade_commercial_emission.png", "size": "1024x1024", "bytes": 40187},
+      {"file": "city_pavement_walk.png", "size": "512x1024", "bytes": 1040154},
+      {"file": "city_pavement_ground.png", "size": "512x512", "bytes": 503424},
+      {"file": "city_leaf_palette.png", "size": "128x128 RGBA alpha-cutout", "bytes": 27975},
+      {"file": "city_bark.png", "size": "128x256", "bytes": 53515}
+    ]
+  },
+  "runtime": {
+    "exe": ".build-logs/win-p81c/build/ShenzhenEbikeSim.exe",
+    "args": "-screen-fullscreen 0 -screen-width 1600 -screen-height 900 -city -cityauto -citytest-timescale=10 -quality=balanced -cityshot-dir=<dir>",
+    "log": "包内实跑/run.log",
+    "exceptions": 0,
+    "shader_errors": 0,
+    "log_lines": [
+      "[CityHD] 高模行道树已替换：trees=554 leaves=128528 tris=403312 (foliageTris=257056 barkTris=146256)",
+      "[CityHD] 城市高模增强已应用：textures=5 trees=554 leaves=128528 treeTris=403312 blocks=1037 reliefTris=0 activeBlocks=0",
+      "[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512"
+    ]
+  },
+  "trees": {"count": 554, "leaves": 128528, "leaves_per_tree": 232, "tris": 403312, "foliage_tris": 257056, "bark_tris": 146256, "alpha_clip": true, "double_sided": true},
+  "facade_relief": {"blocks_total": 1037, "radius_m": 92, "rebuild_move_m": 3, "rebuild_interval_s": 0.2, "active_blocks_min": 0, "active_blocks_max": 49, "relief_tris_max": 83484},
+  "performance": {"fps_avg": 40.6, "fps_max": 44.7, "tri_avg": 1878159, "tri_max": 2175089, "quality": "balanced", "resolution": "1600x900", "note": "本机核显实跑日志采样；未测电影档/低端机；R11 低模基线约 766k tri / 45fps"},
+  "compile_check": "15/15 assemblies OK (game/Tools/compile-check.ps1)",
+  "build": {"log": ".build-logs/win-p81c/build.log", "result": "Succeeded", "sizeMB": 288.94, "time_s": 11.98, "error_cs": 0, "warnings": 78},
+  "shots": [
+    {"file": "包内实跑/city-01-开局-车公庙.png", "w": 1600, "h": 900, "mean_luma": 0.4151, "bytes": 1739213, "note": "开局：高模树冠、1024 立面亮窗、窗台/阳台浮雕、石砖人行道"},
+    {"file": "包内实跑/city-02-沿途-深南大道.png", "w": 1600, "h": 900, "mean_luma": 0.4006, "bytes": 1475539, "note": "沿途：近景树冠 5 团叶簇 + 232 片叶，立面窗框/空调外机/阳台可辨"},
+    {"file": "包内实跑/city-03-沿途-白石洲方向.png", "w": 1600, "h": 900, "mean_luma": 0.4259, "bytes": 1632833, "note": "67% 街墙：铺装石砖、立面浮雕、树冠均正常，无错位"},
+    {"file": "包内实跑/city-04-到达-白石洲.png", "w": 1600, "h": 900, "mean_luma": 0.2513, "bytes": 1064648, "note": "终点：正面连排店招 + 高模立面/窗台/阳台/空调外机；结算卡遮挡中央"}
+  ],
+  "comparisons": ["对照/高模前后-01-车公庙.png", "对照/高模前后-02-深南大道.png", "对照/高模前后-04-白石洲.png"],
+  "crops": ["局部/局部-高模行道树-02.png", "局部/局部-高模立面与树-01.png", "局部/局部-高模立面贴图-04.png", "局部/局部-高模铺装-03.png"],
+  "not_covered": [
+    "叶片为几何卡片 + alpha 裁切，极近景能看出片状；非写实植物资产",
+    "立面浮雕仅相机 92m 内流式生成，远景仍为贴图平面；未测电影档与低端机",
+    "04 终点广场偏空、远景 OSM 橙色剪影、行人/骑手造型、整体光照/GI 未动",
+    "不对标 GTA6，截图不作写实宣传素材"
+  ]
+}
