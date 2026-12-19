@@ -87,6 +87,8 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
     private ChromaticAberration _ovChromatic;
     private MotionBlur _ovMotionBlur;
     private DepthOfField _ovDof;
+    private ColorAdjustments _ovColorAdjust;
+    private QualityBlobShadowRig _blobRig;
 
     public sealed class QualityTierDef
     {
@@ -528,6 +530,19 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
             _overrideVolume.priority = 100f;
             _overrideVolume.weight = smooth ? 1f : 0f;
         }
+        UpdateBlobShadows(smooth);
+    }
+
+    /// <summary>P7.1 设计收口：流畅档关闭实时阴影后用贴花假阴影给角色/车辆接地，不增加阴影视图。</summary>
+    private void UpdateBlobShadows(bool smooth)
+    {
+        if (_blobRig == null)
+        {
+            GameObject go = new GameObject(QualityBlobShadowRig.NodeName);
+            go.transform.SetParent(transform, false);
+            _blobRig = go.AddComponent<QualityBlobShadowRig>();
+        }
+        if (_blobRig != null) _blobRig.SetVisible(smooth);
     }
 
     private void EnsurePostOverrideObjects()
@@ -568,6 +583,14 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
         _ovDof = _overrideProfile.Add<DepthOfField>(true);
         _ovDof.mode.Override(DepthOfFieldMode.Off);
         _ovDof.active = true;
+
+        // P7.1 设计收口：关闭 Bloom/SSAO/暗角后补偿流畅档曝光与对比，避免画面发灰过亮（D-P7-01 / W-ART-11）。
+        _ovColorAdjust = _overrideProfile.Add<ColorAdjustments>(true);
+        _ovColorAdjust.postExposure.Override(-0.10f);
+        _ovColorAdjust.contrast.Override(10f);
+        _ovColorAdjust.saturation.Override(-2f);
+        _ovColorAdjust.colorFilter.Override(new Color(1f, 0.985f, 0.965f, 1f));
+        _ovColorAdjust.active = true;
     }
 
     private void ApplySsr(QualityTier tier)
@@ -680,4 +703,143 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
     }
 
     public bool NoticeActive { get { return !string.IsNullOrEmpty(LastNotice) && Time.unscaledTime < NoticeUntil; } }
+}
+
+/// <summary>
+/// 流畅档贴花假阴影：用一张径向渐隐透明 quad 给主角/行人/AI 车接地。
+/// 仅在流畅档可见；不参与实时阴影贴图，开销为每目标 2 三角面。
+/// </summary>
+public sealed class QualityBlobShadowRig : MonoBehaviour
+{
+    public const string NodeName = "M0_QualityBlobShadows";
+
+    private sealed class Entry
+    {
+        public Transform target;
+        public GameObject quad;
+        public float width;
+        public float length;
+    }
+
+    private readonly List<Entry> _entries = new List<Entry>();
+    private Material _mat;
+    private Mesh _mesh;
+    private float _nextScan;
+    private bool _visible;
+    private bool _logged;
+
+    public int ShadowCount { get { return _entries.Count; } }
+
+    public void SetVisible(bool visible)
+    {
+        _visible = visible;
+        if (gameObject.activeSelf != visible) gameObject.SetActive(visible);
+        if (visible) EnsureAsset();
+    }
+
+    private void EnsureAsset()
+    {
+        if (_mat != null) return;
+        Shader sh = Shader.Find("SZDQ/BlobShadow");
+        if (sh == null)
+        {
+            Debug.LogWarning("[Quality] 找不到 SZDQ/BlobShadow shader，流畅档假阴影跳过");
+            return;
+        }
+        _mat = new Material(sh);
+        _mat.name = "M0_QualityBlobShadowMat";
+        _mat.SetColor("_Color", new Color(0f, 0f, 0f, 0.52f));
+        _mat.renderQueue = 3040;
+
+        _mesh = new Mesh();
+        _mesh.name = "M0_BlobShadowQuad";
+        _mesh.vertices = new[]
+        {
+            new Vector3(-0.5f, 0f, -0.5f), new Vector3(0.5f, 0f, -0.5f),
+            new Vector3(-0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, 0.5f)
+        };
+        _mesh.uv = new[]
+        {
+            new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f)
+        };
+        _mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
+        _mesh.RecalculateBounds();
+    }
+
+    private void LateUpdate()
+    {
+        if (!_visible) return;
+        EnsureAsset();
+        if (_mat == null) return;
+        if (Time.unscaledTime >= _nextScan || _entries.Count == 0)
+        {
+            _nextScan = Time.unscaledTime + 1.5f;
+            Rebind();
+        }
+        float y = 0.035f;
+        for (int i = _entries.Count - 1; i >= 0; i--)
+        {
+            Entry e = _entries[i];
+            if (e.target == null || !e.target.gameObject.activeInHierarchy)
+            {
+                if (e.quad != null) Destroy(e.quad);
+                _entries.RemoveAt(i);
+                continue;
+            }
+            Vector3 p = e.target.position;
+            e.quad.transform.position = new Vector3(p.x, y, p.z);
+            e.quad.transform.rotation = Quaternion.Euler(0f, e.target.eulerAngles.y, 0f);
+            e.quad.transform.localScale = new Vector3(e.width, 1f, e.length);
+        }
+        if (!_logged && _entries.Count > 0)
+        {
+            _logged = true;
+            Debug.Log("[Quality] " + NodeName + " active targets=" + _entries.Count);
+        }
+    }
+
+    private void Rebind()
+    {
+        RiderController rider = FindObjectOfType<RiderController>();
+        if (rider != null) AddTarget(rider.transform, 0.85f, 2.05f);
+        AICruiser[] cars = FindObjectsOfType<AICruiser>();
+        for (int i = 0; i < cars.Length; i++)
+        {
+            if (cars[i] != null && cars[i].gameObject.activeInHierarchy) AddTarget(cars[i].transform, 1.9f, 4.25f);
+        }
+        GameObject pedRoot = GameObject.Find("M0_Pedestrians_Root");
+        if (pedRoot != null)
+        {
+            Transform t = pedRoot.transform;
+            for (int i = 0; i < t.childCount; i++)
+            {
+                Transform c = t.GetChild(i);
+                if (c != null && c.name.StartsWith("Ped_")) AddTarget(c, 0.62f, 0.62f);
+            }
+        }
+    }
+
+    private void AddTarget(Transform target, float width, float length)
+    {
+        if (target == null) return;
+        for (int i = 0; i < _entries.Count; i++)
+            if (_entries[i].target == target) return;
+        GameObject q = new GameObject("BlobShadow_" + target.name);
+        q.transform.SetParent(transform, false);
+        MeshFilter mf = q.AddComponent<MeshFilter>();
+        mf.sharedMesh = _mesh;
+        MeshRenderer mr = q.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = _mat;
+        mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        mr.receiveShadows = false;
+        mr.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+        mr.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+        _entries.Add(new Entry { target = target, quad = q, width = width, length = length });
+    }
+
+    private void OnDestroy()
+    {
+        if (_mesh != null) Destroy(_mesh);
+        if (_mat != null) Destroy(_mat);
+    }
 }
