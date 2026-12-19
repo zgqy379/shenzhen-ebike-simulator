@@ -15,6 +15,12 @@ using UnityEngine;
 ///   - 新增电机底噪（跟随负载的带通"毛边"）与幅值微抖；胎噪改成 80–400 Hz 低频路噪打底；
 ///   - 听感目标：低频路噪/风噪打底 + 加速"嗡嗡" + 轻啸叫，而不是 763 Hz 纯音蜂鸣器。
 ///
+/// 2026-12-19 听感返工（第 3 轮 / P5.1，对应 motor_params.json 同日改动）：
+///   - 用户反馈"太吵"：原版 25 km/h 匀速 −17.0 LUFS / 峰值 −3.9 dBFS，持续压过配乐与环境；
+///   - 依据真实直驱轮毂电机基准（35–45 dB 近静音、风噪/胎噪随速度主导、音调性比响度更烦人）
+///     主增益 0.52→0.32，6 次×0.30、2 次×0.12，12/18 次与电机底噪/胎噪/风噪收敛；
+///   - 目标：25 km/h 匀速约 −25.5 LUFS、峰值 ≤ −12 dBFS；6 次啸叫仍为最强谱峰，r≥0.9999。
+///
 /// 实现方式：OnAudioFilterRead 在音频线程逐帧写缓冲，主线程每帧只更新目标速度与负载，
 /// 音频线程在 32 帧块内做线性插值（与离线脚本的块内线性斜坡完全一致，便于频谱对标）。
 ///
@@ -38,7 +44,7 @@ public class MotorSound : MonoBehaviour
     /// <summary>需求 5.3 硬门槛：任何情况下不超过 25 km/h。</summary>
     public const float MaxSpeedKmh = 25f;
     /// <summary>离线脚本的主增益，用于保持引擎内与离线样例同一响度量级。</summary>
-    public const double MasterGain = 0.52;
+    public const double MasterGain = 0.32;
     /// <summary>离线脚本的随机种子，保证噪声序列与 wav 样例同源。</summary>
     public const int NoiseSeed = 20261213;
 
@@ -53,17 +59,17 @@ public class MotorSound : MonoBehaviour
     public const double GearDecay = 0.985;
 
     // ---- 胎噪 / 风噪 / 电机底噪（「胎噪」「风噪」「电机底噪」） ----
-    public const double TireAmp = 3.4;
+    public const double TireAmp = 1.2;
     public const double TireSpeedExp = 1.3;
-    public const double TireLp = 0.05;
+    public const double TireLp = 0.06;
     public const double TireHp = 0.004;
-    public const double WindAmp = 0.80;
+    public const double WindAmp = 0.35;
     public const double WindSpeedExp = 2.0;
-    public const double WindLp = 0.20;
-    public const double WindHp = 0.03;
-    public const double MotorNoiseAmp = 0.90;
-    public const double MotorNoiseLp = 0.20;
-    public const double MotorNoiseHp = 0.03;
+    public const double WindLp = 0.16;
+    public const double WindHp = 0.02;
+    public const double MotorNoiseAmp = 0.22;
+    public const double MotorNoiseLp = 0.10;
+    public const double MotorNoiseHp = 0.02;
     public const double WobFeedback = 0.998;
     public const double WobStep = 0.0015;
 
@@ -78,12 +84,12 @@ public class MotorSound : MonoBehaviour
 
     private static readonly Harmonic[] Harmonics =
     {
-        new Harmonic(1,  0.03, 0.03, 0.0, false),
-        new Harmonic(2,  0.10, 0.12, 0.4, false),
-        new Harmonic(4,  0.03, 0.06, 2.0, false),
-        new Harmonic(6,  0.36, 0.06, 0.0, false),
-        new Harmonic(12, 0.03, 0.05, 0.7, false),
-        new Harmonic(18, 0.01, 0.02, 1.9, false),
+        new Harmonic(1,  0.03,  0.02, 0.0, false),
+        new Harmonic(2,  0.12,  0.08, 0.4, false),
+        new Harmonic(4,  0.04,  0.04, 2.0, false),
+        new Harmonic(6,  0.30,  0.03, 0.0, false),
+        new Harmonic(12, 0.015, 0.012, 0.7, false),
+        new Harmonic(18, 0.004, 0.004, 1.9, false),
     };
 
     private const double TwoPi = 6.283185307179586;

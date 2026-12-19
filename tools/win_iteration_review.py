@@ -47,6 +47,9 @@
        包内日志含 [Audio] installed(clips=48 ... source=bundle)、五段 [Audio] section(...) 切段
        且各段配乐权重按 Web 公式复核、[Audio] cue(...) 事件音、雷声/闪电 strike 随气候门控
        （雨量 >0.55 才 thunder、lightning=True 才有 strike，晴天两者为 0）。
+   11. P5.1 音频听感返工：主总线保护 AudioMasterGuard 已挂 AudioListener 且处理音频帧（−6 dBFS、2.5:1、
+       上限 −1 dBFS）；48 项 Windows 母带报告无削波且峰值/时长/格式合规；S1–S5 稳态骑行混音落 −27…−24 LUFS；
+       电机 25 km/h 独立 −27…−24 LUFS / 峰值 ≤ −11 dBFS；电机声三元 parity PASS 且频谱 r≥0.999。
 """
 import argparse
 import datetime
@@ -283,6 +286,111 @@ def newest_completed_build_log(log_dir: Path):
     return cands[0] if cands else None
 
 
+def check_p51_audio(checks, metrics):
+    """独立复核 P5.1 音频听感返工证据：母带报告、混音审计、电机声三元/频谱。不调用 ffmpeg，纯结构+数值校验。"""
+    base = ROOT / "音频" / "M1五层" / "P5.1听感返工"
+    master_path = base / "master_report.json"
+    mix_path = base / "mix_report.json"
+    parity_path = ROOT / "音频" / "电机声" / "parity_result.json"
+    analysis_path = ROOT / "音频" / "电机声" / "analysis.json"
+    detail = {"master": {}, "mix": {}, "motor": {}}
+    ok_master = False
+    try:
+        mr = read_json(master_path)
+        files = mr.get("files", []) or []
+        sm = mr.get("summary", {}) or {}
+        clipped_src = sorted(sm.get("clippedSources", []) or [])
+        clipped_out = sm.get("clippedOutputs", []) or []
+        peak_viol = [f["file"] for f in files if float(f.get("outPeak", 0)) > float(f.get("peakCap", -99)) + 0.6]
+        dur_viol = [f["file"] for f in files if abs(float(f.get("outDurationS", 0)) - float(f.get("sourceDurationS", 0))) > 0.08]
+        missing_files = []
+        for f in files:
+            p = AUDIO_PLAY_DIR / f["file"]
+            if not p.exists() or p.stat().st_size < 256 or p.read_bytes()[:4] != b"OggS":
+                missing_files.append(f["file"])
+        by_name = {f["file"]: f for f in files}
+        thunder_ok = all(float(by_name[n].get("outPeak", 0)) <= -1.5 for n in ("thunder_1.ogg", "thunder_2.ogg"))
+        r01_ok = float(by_name.get("ev_r01_drone.ogg", {}).get("outPeak", 0)) <= -3.0
+        ok_master = (len(files) == 48 and clipped_src == ["thunder_1.ogg", "thunder_2.ogg"] and len(clipped_out) == 0
+                     and float(sm.get("maxOutPeakDb", 0)) <= -1.5 and not peak_viol and not dur_viol and not missing_files
+                     and thunder_ok and r01_ok)
+        detail["master"] = {"count": len(files), "clippedSources": clipped_src, "clippedOutputs": clipped_out,
+                            "maxOutPeakDb": sm.get("maxOutPeakDb"), "peakViolations": peak_viol[:5],
+                            "durationViolations": dur_viol[:5], "missingOrBadOgg": missing_files[:5],
+                            "thunderOk": thunder_ok, "r01Peak": by_name.get("ev_r01_drone.ogg", {}).get("outPeak")}
+    except Exception as e:  # noqa: BLE001
+        detail["master"] = {"error": str(e)[:200]}
+    checks.append({"name": "P5.1 舒适化母带：48 项 Windows Ogg 无削波（旧 thunder 真峰值 +1.3/+1.1 已回落到 ≤ −1.5），R01 ≤ −3 dBFS（旧峰值 −1.4），峰值/时长/实体 OggS 合规",
+                   "ok": ok_master, "detail": detail["master"]})
+
+    ok_mix = False
+    try:
+        mx = read_json(mix_path)
+        secs = mx.get("sections", {}) or {}
+        sec_ok = (len(secs) == 5 and all(-27.0 <= float(v.get("lufs", 99)) <= -24.0 and float(v.get("peak", 99)) <= -10.0
+                                          for v in secs.values()))
+        motor = mx.get("motorCruise25Kmh", {}) or {}
+        motor_ok = (-27.0 <= float(motor.get("lufs", 99)) <= -24.0 and float(motor.get("peak", 99)) <= -11.0)
+        extreme = mx.get("extremeStack", {}) or {}
+        ex_ok = float(extreme.get("peak", 99)) <= -1.0
+        ok_mix = mx.get("pass") is True and sec_ok and motor_ok and ex_ok
+        detail["mix"] = {"pass": mx.get("pass"), "sections": {k: [v.get("lufs"), v.get("peak")] for k, v in secs.items()},
+                         "motor": [motor.get("lufs"), motor.get("peak")], "extremePeak": extreme.get("peak"),
+                         "sectionOk": sec_ok, "motorOk": motor_ok, "extremeOk": ex_ok}
+    except Exception as e:  # noqa: BLE001
+        detail["mix"] = {"error": str(e)[:200]}
+    checks.append({"name": "P5.1 混音审计：S1–S5 稳态骑行 −27…−24 LUFS 且真峰值 ≤ −10 dBFS（旧实测 −17.7…−17.3 / −5.6…−5.0），电机 25 km/h 独立 −27…−24 LUFS，极端叠加峰值 ≤ −1 dBFS",
+                   "ok": ok_mix, "detail": detail["mix"]})
+
+    ok_motor = False
+    try:
+        par = read_json(parity_path)
+        ana = read_json(analysis_path)
+        smp = ana.get("samples", {}) or {}
+        sw = smp.get("sweep", {}) or {}
+        rd = smp.get("ride", {}) or {}
+        r_ok = float(sw.get("pearson_r_freq_vs_speed", 0)) >= 0.999 and float(rd.get("pearson_r_freq_vs_speed", 0)) >= 0.999
+        lvl_ok = float(rd.get("peak_dbfs", 0)) <= -10.0 and float(rd.get("rms_dbfs", 0)) <= -23.0 and float(sw.get("peak_dbfs", 0)) <= -12.0
+        ok_motor = (par.get("结论") == "PASS" and par.get("失败") == 0 and int(par.get("通过") or 0) >= 58 and r_ok and lvl_ok)
+        detail["motor"] = {"parity": par.get("结论"), "passed": par.get("通过"), "failed": par.get("失败"),
+                           "sweepR": sw.get("pearson_r_freq_vs_speed"), "rideR": rd.get("pearson_r_freq_vs_speed"),
+                           "ridePeak": rd.get("peak_dbfs"), "rideRms": rd.get("rms_dbfs")}
+    except Exception as e:  # noqa: BLE001
+        detail["motor"] = {"error": str(e)[:200]}
+    checks.append({"name": "P5.1 电机声：三元参数（JSON/Python/C#）58 项 parity PASS；25 km/h 频谱跟踪 r≥0.999；ride 峰值 ≤ −10 dBFS / RMS ≤ −23 dBFS（旧 −3.3 / −25.5 中的峰值已收敛）",
+                   "ok": ok_motor, "detail": detail["motor"]})
+    metrics["p51Audio"] = detail
+
+    ok_runtime = False
+    try:
+        logs = {}
+        for key, name in (("storm", "run-p51-storm.log"), ("spring", "run-p51-spring.log")):
+            p = ROOT / ".build-logs" / "win-p51" / name
+            logs[key] = p.read_text(encoding="utf-8", errors="ignore") if p.exists() else ""
+
+        def _guard(t):
+            return ("[Audio] masterGuard(attached=True" in t and "[Audio] masterGuardProcessing(frames=" in t
+                    and "peakReductionDb=" in t and "Exception" not in t and "NullReference" not in t)
+
+        s, c = logs["storm"], logs["spring"]
+        storm_th = s.count("[Audio] thunder(")
+        storm_st = s.count("[Audio] strike(")
+        spring_th = c.count("[Audio] thunder(")
+        spring_st = c.count("[Audio] strike(")
+        sec_ok = all(("[Audio] section(id=S%d," % i) in s for i in range(1, 6))
+        ok_runtime = (_guard(s) and _guard(c) and "installed(clips=48" in s and "installed(clips=48" in c
+                      and storm_th >= 1 and 1 <= storm_st <= 16 and sec_ok
+                      and spring_th == 0 and spring_st == 0 and "本轮结算" in s and "本轮结算" in c)
+        detail["runtime"] = {"storm": {"thunder": storm_th, "strike": storm_st, "sections": sec_ok,
+                                       "guard": _guard(s), "settled": "本轮结算" in s},
+                             "spring": {"thunder": spring_th, "strike": spring_st, "guard": _guard(c),
+                                        "settled": "本轮结算" in c}}
+    except Exception as e:  # noqa: BLE001
+        detail["runtime"] = {"error": str(e)[:200]}
+    checks.append({"name": "P5.1 包内实跑：新包暴雨/春晴均 masterGuard attached+processing、48 项 bundle 安装、五段齐全、正常结算；春晴 0 雷 0 strike，暴雨雷声/闪电受门控且 strike ≤16/88s（旧 12/64.5s）",
+                   "ok": ok_runtime, "detail": detail["runtime"]})
+
+
 def check_probes(checks, metrics):
     for label, rel in PROBES:
         path = WIN_DIR / rel
@@ -479,7 +587,7 @@ def check_p5_probe(checks, metrics, j):
     sub = j.get("checks", {}) or {}
     need = ("clips48", "layerCounts", "manifestSourceBundle", "clipDurationsMatch", "clipFormatMatch", "loopsPlaying",
             "musicSync", "ambienceOffsetSpread", "duckLogs", "cueTable", "cueR01", "cueDedupe", "cueT05",
-            "cuePendingDrained", "uiVehicleApi", "outcomeRules", "thunderTick", "thunderStrike")
+            "cuePendingDrained", "uiVehicleApi", "outcomeRules", "thunderTick", "thunderStrike", "masterGuard")
     bad_sub = [k for k in need if sub.get(k) is not True]
     notes = j.get("notes", {}) or {}
     lt = notes.get("loopTimes", "")
@@ -495,6 +603,20 @@ def check_p5_probe(checks, metrics, j):
                                                               "strikeCount": summary.get("strikeCount"),
                                                               "duckLogCount": summary.get("duckLogCount")},
                               "loopTimes": lt}})
+    guard_note = str(notes.get("masterGuard", ""))
+    guard_ok = (sub.get("masterGuard") is True and summary.get("masterGuardAttached") is True
+                and summary.get("masterGuardProcessing") is True
+                and int(summary.get("masterGuardProcessedFrames") or 0) > 0
+                and abs(float(summary.get("thunderTickGain") or 0) - 0.42) < 0.002
+                and abs(float(summary.get("thunderStrikeGain") or 0) - 0.45) < 0.002
+                and abs(float(summary.get("thunderStrikeMinInterval") or 0) - 2.5) < 0.002
+                and "red(0.25/1.0/10.0)=0.000/3.600/21.000" in guard_note)
+    checks.append({"name": "P5.1 主总线保护：AudioMasterGuard 已挂 AudioListener 并处理最终混音帧，雷声 gain 0.42/0.45 且 strike 最小间隔 2.5 s",
+                   "ok": guard_ok,
+                   "detail": {"note": guard_note, "attached": summary.get("masterGuardAttached"),
+                              "processing": summary.get("masterGuardProcessing"),
+                              "frames": summary.get("masterGuardProcessedFrames"),
+                              "peakReductionDb": summary.get("masterGuardPeakReductionDb")}})
     metrics["audio"] = {
         "installed": summary.get("installed"),
         "cases": len(cases),
@@ -1135,6 +1257,7 @@ def main(argv=None):
     metrics = {}
 
     check_probes(checks, metrics)
+    check_p51_audio(checks, metrics)
     check_shaders(checks, metrics)
 
     build_log = Path(args.build_log) if args.build_log else newest_completed_build_log(log_dir)
