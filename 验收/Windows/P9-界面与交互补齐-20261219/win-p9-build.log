@@ -1,0 +1,1845 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-dqy" at "2026-12-19T13:08:04.6062946Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 22524, path: "C:/Program Files/Tuanjie Hub/TuanjieLicensingClient_V1/Tuanjie.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Ewh6oimqBOropg==","messageType":"HandshakeRequest","protocolVersion":"1.12","userAgent":"TuanjieEditor/2022.3.62t20 (Windows; U; Windows NT 10.0; zh)","externalCorrelationId":"6857916200923066952"} at 1797685684
+[Licensing::Client] Successfully receive message: {"protocolVersion":"1.12","sessionId":"00e313739b4d418c869abaf8bb1567d9","context":{"DeviceName":"ZGQY","DeviceModel":"HP ProBook 465 16 inch G11 Notebook PC (HP)","PhysicalMemoryMB":"32029","SystemLanguageISO":"zh","ProcessorCount":"16","ProcessorType":"AMD Ryzen 7 7735U with Radeon Graphics         ","OperatingSystem":"Windows 10  (10.0.26300) 64bit","OperatingSystemNumeric":"1000","Legacy.MachineBinding1":"00330-80000-00000-AA742","Legacy.MachineBinding2":"40A45_00_40C0B1_A4.D","Legacy.MachineBinding4":"NUNENDUyOUM5Rg==","Legacy.MachineBinding5":"18:82:57:4e:e7:49","EnvironmentUser":"dqy","EnvironmentDomain":"ZGQY","EnvironmentHostname":"ZGQY"},"assemblyProductVersion":"1.14.0+af049b8","machineId":"35vFQQhPsFNHQ8ABXBsID10zTK4=","correlationId":"e073242e229d1453cd87296d4ce5b7d9","responseCode":200,"responseStatus":"Handshake successful","messageType":"HandshakeResponse"} at 1797685684
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.14.0+af049b8
+  Session Id:              00e313739b4d418c869abaf8bb1567d9
+  Correlation Id:          e073242e229d1453cd87296d4ce5b7d9
+  External correlation Id: 6857916200923066952
+  Machine Id:              35vFQQhPsFNHQ8ABXBsID10zTK4=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-dqy" (connect: 0.00s, validation: 0.12s, handshake: 0.03s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-dqy-notifications" at "2026-12-19T13:08:04.7550678Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"1DiunPtWD2+Wwg==","messageType":"UpdateLicenseRequest","AccessToken":"","OrgId":"","ProjectId":"","forceUpdateLicense":true} at 1797685684
+[Licensing::Client] Successfully receive message: {"responseCode":200,"responseStatus":"Licenses updated.","messageType":"UpdateLicenseResponse","authorizationCheck":"1DiunPtWD2+WwgQbWv63bjEgUWeZ"} at 1797685685
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685684, endTime: 1797685685)
+[Licensing::Client] Successfully updated license
+Built from 'tuanjie/1.11/staging' branch; Version is '2022.3.62t20 (cb1d03ff0a43) revision 13311235'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) 64bit Professional' Language: 'zh' Physical Memory: 32029 MB
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1OeBQ==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.legacy.pro","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685685
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948502000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1OeBQF4maqAtvLwHXdH"} at 1797685685
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685685, endTime: 1797685685)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "F4-JSZF-RDZP-2S6R-7EHM-XXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1OeBQ==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.headless","com.unity.editor.ui"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685685
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948502000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.ui","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1OeBQF4maqAtvLwHXdE"} at 1797685686
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685685, endTime: 1797685686)
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+D:\Program Files\Tuanjie 2022.3.62t20\Editor\Tuanjie.exe
+-batchmode
+-projectPath
+E:\深圳电鸡模拟器\game
+-executeMethod
+BuildScript.BuildWindowsW3
+-logFile
+E:\深圳电鸡模拟器\.build-logs\p9-build.log
+Successfully changed project path to: E:\深圳电鸡模拟器\game
+E:/深圳电鸡模拟器/game
+[Memory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [33716]  Target information:
+
+Player connection [33716]  * "[IP] 172.17.192.1 [Port] 55504 [Flags] 2 [Guid] 784085434 [EditorId] 784085434 [Version] 1048832 [Id] WindowsEditor(7,zgqy) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33716]  * "[IP] 192.168.54.1 [Port] 55504 [Flags] 2 [Guid] 784085434 [EditorId] 784085434 [Version] 1048832 [Id] WindowsEditor(7,zgqy) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33716]  * "[IP] 192.168.16.1 [Port] 55504 [Flags] 2 [Guid] 784085434 [EditorId] 784085434 [Version] 1048832 [Id] WindowsEditor(7,zgqy) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33716]  * "[IP] 192.168.1.16 [Port] 55504 [Flags] 2 [Guid] 784085434 [EditorId] 784085434 [Version] 1048832 [Id] WindowsEditor(7,zgqy) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [33716] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [33716] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+AS: AutoStreaming module initializing.
+[LiveLink] LiveLink library is loaded successfully. Initializing...
+Begin write certificate to file.
+Write certificate complete, return 1.
+InitScreenManager.StartServer, cert is C:/Users/dqy/AppData/Roaming/Tuanjie/33316-rest-certificate.pem
+Start HTTP server port 38000, HTTPS server port 38443.
+[Package Manager] UpmClient::Connect -- Connected to IPC stream "Upm-33316" after 0.0 seconds.
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1OeBw==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.ui","com.unity.editor.headless","com.unity.editor.dark-skin","com.unity.editor.disable-splash-screen","com.unity.editor.legacy.embedded","com.unity.editor.legacy.pro","com.unity.editor.platforms.android","com.unity.editor.platforms.android.pro","com.unity.editor.platforms.ios","com.unity.editor.platforms.ios.pro","com.unity.editor.platforms.nintendo3ds","com.unity.editor.platforms.ps4","com.unity.editor.platforms.pzazz","com.unity.editor.platforms.uwp","com.unity.editor.platforms.uwp.pro","com.unity.editor.platforms.vita","com.unity.editor.platforms.xboxone","com.unity.editor.platforms.switch1","com.unity.editor.platforms.switch2","com.unity.editor.watermarks.disable","com.unity.editor.watermarks.edu","com.unity.editor.watermarks.prototyping","com.unity.editor.watermarks.trial","com.unity.editor.time-limited-license","com.unity.editor.internal-developer","com.unity.tiny","cn.tuanjie.hmirp","com.unity.editor.unity.compliant","com.unity.editor.platforms.minigame","com.unity.editor.watermarks.forcedisable","com.unity.editor.guid.encryption","com.unity.editor.open-harmony.analytics.disabled","com.unity.editor.mini-game.analytics.disabled","com.unity.editor.last.activation.date","com.unity.editor.unity.expiration.2d","com.unity.editor.unity.expiration.7d","com.unity.editor.playableads.watermark","com.unity.editor.android.analytics.enable","com.unity.editor.ios.analytics.enable"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685687
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948502000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.platforms.android","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.platforms.uwp","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.platforms.minigame","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.platforms.ios","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.guid.encryption","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.ui","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.unity.expiration.2d","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.ios.analytics.enable","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.android.analytics.enable","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.watermarks.forcedisable","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.last.activation.date","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.unity.compliant","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.mini-game.analytics.disabled","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.time-limited-license","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1OeBwF4maqAtv+l6He4"} at 1797685687
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685687, endTime: 1797685687)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1OeBw==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.allow-mix-usage","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685687
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948502000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1OeBwF4maqAtv+l6He4"} at 1797685687
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685687, endTime: 1797685687)
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1OeCA==","messageType":"EntitlementDetailsRequest","entitlementIds":[],"packageEntitlementIds":["com.unity.cloud.gltfast","com.unity.feature.development","com.unity.meshopt.decompress","com.unity.modules.tuanjiegi","com.unity.modules.screencapture","com.unity.render-pipelines.universal","com.unity.textmeshpro","com.unity.timeline","com.unity.ugui","com.unity.modules.ui","com.unity.modules.imgui","com.unity.modules.director","com.unity.modules.animation","com.unity.modules.audio","com.unity.modules.particlesystem","com.unity.mathematics","com.unity.burst","com.unity.render-pipelines.core","com.unity.shadergraph","com.unity.render-pipelines.universal-config","com.unity.modules.imageconversion","com.unity.ide.visualstudio","com.unity.ide.rider","com.unity.ide.vscode","com.unity.editorcoroutines","com.unity.performance.profile-analyzer","com.unity.test-framework","com.unity.testtools.codecoverage","com.unity.modules.jsonserialize","com.unity.modules.unitywebrequest","com.unity.collections","com.unity.searcher","com.unity.modules.physics","com.unity.modules.terrain","com.unity.settings-manager","com.unity.ext.nunit","com.unity.nuget.mono-cecil"],"includeCustomData":false} at 1797685688
+[Licensing::Client] Successfully receive message: {"freeEntitlementIds":["com.unity.cloud.gltfast","com.unity.feature.development","com.unity.meshopt.decompress","com.unity.modules.tuanjiegi","com.unity.modules.screencapture","com.unity.render-pipelines.universal","com.unity.textmeshpro","com.unity.timeline","com.unity.ugui","com.unity.modules.ui","com.unity.modules.imgui","com.unity.modules.director","com.unity.modules.animation","com.unity.modules.audio","com.unity.modules.particlesystem","com.unity.mathematics","com.unity.burst","com.unity.render-pipelines.core","com.unity.shadergraph","com.unity.render-pipelines.universal-config","com.unity.modules.imageconversion","com.unity.ide.visualstudio","com.unity.ide.rider","com.unity.ide.vscode","com.unity.editorcoroutines","com.unity.performance.profile-analyzer","com.unity.test-framework","com.unity.testtools.codecoverage","com.unity.modules.jsonserialize","com.unity.modules.unitywebrequest","com.unity.collections","com.unity.searcher","com.unity.modules.physics","com.unity.modules.terrain","com.unity.settings-manager","com.unity.ext.nunit","com.unity.nuget.mono-cecil"],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 0 entitlement groups and 37 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1OeCAF4maqAtiqWDI6/"} at 1797685688
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685688, endTime: 1797685688)
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 37 packages:
+  Packages from [https://packages.tuanjie.cn]:
+    com.unity.cloud.gltfast@6.6.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.cloud.gltfast@6.6.0)
+    com.unity.meshopt.decompress@0.2.0-exp.1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.meshopt.decompress@0.2.0-exp.1)
+    com.unity.textmeshpro@3.0.6 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.textmeshpro@3.0.6)
+    com.unity.timeline@1.6.2 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.timeline@1.6.2)
+    com.unity.mathematics@1.3.2 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.mathematics@1.3.2)
+    com.unity.burst@1.8.30-t3 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.burst@1.8.30-t3)
+    com.unity.ide.visualstudio@2.0.22 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ide.visualstudio@2.0.22)
+    com.unity.ide.rider@3.0.36 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ide.rider@3.0.36)
+    com.unity.ide.vscode@1.2.5 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ide.vscode@1.2.5)
+    com.unity.editorcoroutines@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.editorcoroutines@1.0.0)
+    com.unity.performance.profile-analyzer@1.2.3 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.performance.profile-analyzer@1.2.3)
+    com.unity.test-framework@1.1.33 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.test-framework@1.1.33)
+    com.unity.testtools.codecoverage@1.2.6 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6)
+    com.unity.collections@1.5.1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.collections@1.5.1)
+    com.unity.searcher@4.9.2 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.searcher@4.9.2)
+    com.unity.settings-manager@2.1.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.settings-manager@2.1.0)
+    com.unity.ext.nunit@1.0.6 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ext.nunit@1.0.6)
+    com.unity.nuget.mono-cecil@1.11.4 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.nuget.mono-cecil@1.11.4)
+  Built-in packages:
+    com.unity.feature.development@1.0.1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.feature.development@1.0.1)
+    com.unity.modules.tuanjiegi@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.tuanjiegi@1.0.0)
+    com.unity.modules.screencapture@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.screencapture@1.0.0)
+    com.unity.render-pipelines.universal@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.render-pipelines.universal@14.2.0-t1)
+    com.unity.ugui@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.director@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.director@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.render-pipelines.core@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.render-pipelines.core@14.2.0-t1)
+    com.unity.shadergraph@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.shadergraph@14.2.0-t1)
+    com.unity.render-pipelines.universal-config@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.render-pipelines.universal-config@14.2.0-t1)
+    com.unity.modules.imageconversion@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 2.16 seconds
+[Package Manager] Done resolving packages in 6.00 seconds
+[Package Manager] Registered 37 packages:
+  Packages from [https://packages.tuanjie.cn]:
+    com.unity.cloud.gltfast@6.6.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.cloud.gltfast@6.6.0)
+    com.unity.meshopt.decompress@0.2.0-exp.1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.meshopt.decompress@0.2.0-exp.1)
+    com.unity.textmeshpro@3.0.6 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.textmeshpro@3.0.6)
+    com.unity.timeline@1.6.2 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.timeline@1.6.2)
+    com.unity.mathematics@1.3.2 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.mathematics@1.3.2)
+    com.unity.burst@1.8.30-t3 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.burst@1.8.30-t3)
+    com.unity.ide.visualstudio@2.0.22 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ide.visualstudio@2.0.22)
+    com.unity.ide.rider@3.0.36 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ide.rider@3.0.36)
+    com.unity.ide.vscode@1.2.5 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ide.vscode@1.2.5)
+    com.unity.editorcoroutines@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.editorcoroutines@1.0.0)
+    com.unity.performance.profile-analyzer@1.2.3 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.performance.profile-analyzer@1.2.3)
+    com.unity.test-framework@1.1.33 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.test-framework@1.1.33)
+    com.unity.testtools.codecoverage@1.2.6 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6)
+    com.unity.collections@1.5.1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.collections@1.5.1)
+    com.unity.searcher@4.9.2 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.searcher@4.9.2)
+    com.unity.settings-manager@2.1.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.settings-manager@2.1.0)
+    com.unity.ext.nunit@1.0.6 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ext.nunit@1.0.6)
+    com.unity.nuget.mono-cecil@1.11.4 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.nuget.mono-cecil@1.11.4)
+  Built-in packages:
+    com.unity.feature.development@1.0.1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.feature.development@1.0.1)
+    com.unity.modules.tuanjiegi@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.tuanjiegi@1.0.0)
+    com.unity.modules.screencapture@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.screencapture@1.0.0)
+    com.unity.render-pipelines.universal@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.render-pipelines.universal@14.2.0-t1)
+    com.unity.ugui@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.ugui@1.0.0)
+    com.unity.modules.ui@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.ui@1.0.0)
+    com.unity.modules.imgui@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.imgui@1.0.0)
+    com.unity.modules.director@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.director@1.0.0)
+    com.unity.modules.animation@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.animation@1.0.0)
+    com.unity.modules.audio@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.audio@1.0.0)
+    com.unity.modules.particlesystem@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.particlesystem@1.0.0)
+    com.unity.render-pipelines.core@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.render-pipelines.core@14.2.0-t1)
+    com.unity.shadergraph@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.shadergraph@14.2.0-t1)
+    com.unity.render-pipelines.universal-config@14.2.0-t1 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.render-pipelines.universal-config@14.2.0-t1)
+    com.unity.modules.imageconversion@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.imageconversion@1.0.0)
+    com.unity.modules.jsonserialize@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.jsonserialize@1.0.0)
+    com.unity.modules.unitywebrequest@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.unitywebrequest@1.0.0)
+    com.unity.modules.physics@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.physics@1.0.0)
+    com.unity.modules.terrain@1.0.0 (location: E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.modules.terrain@1.0.0)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+Artifact Garbage Collection - Removed 1 unused hashed content files
+Refreshing native plugins compatible for Editor in 18.81 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+THR RenderingThread disabled!
+[Subsystems] Discovering subsystems at path D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path E:/深圳电鸡模拟器/game/Assets
+GfxDevice: creating device client; threaded=0; jobified=0
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1OfBg==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.cluster","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685696
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1OfBgF4maqAtqqXh5kI"} at 1797685696
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685696, endTime: 1797685696)
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/Managed'
+Mono path[1] = 'D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=0.0.0.0:56316
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+Begin MonoManager ReloadAssembly
+Registering precompiled tuanjie dll's ...
+Register platform support module: D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Module] Error: The connection with the Unity Licensing Client has been lost. Attempting to reconnect.
+[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-dqy" failed because channel doesn't exist; code: "0x80000002"
+[Licensing::Module] GetFullLicensingClientPath:	 C:\Program Files\Tuanjie Hub\TuanjieLicensingClient_V1\Tuanjie.Licensing.Client.exe
+[Licensing::Module] Successfully launched the LicensingClient (PId: 6180)
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-dqy" at "2026-12-19T13:08:20.0133326Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 6180, path: "C:/Program Files/Tuanjie Hub/TuanjieLicensingClient_V1/Tuanjie.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Ewh6oimqBOsgkQ==","messageType":"HandshakeRequest","protocolVersion":"1.12","userAgent":"TuanjieEditor/2022.3.62t20 (Windows; U; Windows NT 10.0; zh)","externalCorrelationId":"6857916200923066952"} at 1797685700
+[Licensing::Client] Successfully receive message: {"protocolVersion":"1.12","sessionId":"9611b67dc67642a49ad97b1c36165860","context":{"DeviceName":"ZGQY","DeviceModel":"HP ProBook 465 16 inch G11 Notebook PC (HP)","PhysicalMemoryMB":"32029","SystemLanguageISO":"zh","ProcessorCount":"16","ProcessorType":"AMD Ryzen 7 7735U with Radeon Graphics         ","OperatingSystem":"Windows 10  (10.0.26300) 64bit","OperatingSystemNumeric":"1000","Legacy.MachineBinding1":"00330-80000-00000-AA742","Legacy.MachineBinding2":"40A45_00_40C0B1_A4.D","Legacy.MachineBinding4":"NUNENDUyOUM5Rg==","Legacy.MachineBinding5":"18:82:57:4e:e7:49","EnvironmentUser":"dqy","EnvironmentDomain":"ZGQY","EnvironmentHostname":"ZGQY"},"assemblyProductVersion":"1.14.0+af049b8","machineId":"35vFQQhPsFNHQ8ABXBsID10zTK4=","correlationId":"e9a671f3bf083b7059c52ec3ca068432","responseCode":200,"responseStatus":"Handshake successful","messageType":"HandshakeResponse"} at 1797685700
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.14.0+af049b8
+  Session Id:              9611b67dc67642a49ad97b1c36165860
+  Correlation Id:          e9a671f3bf083b7059c52ec3ca068432
+  External correlation Id: 6857916200923066952
+  Machine Id:              35vFQQhPsFNHQ8ABXBsID10zTK4=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-dqy" (connect: 2.53s, validation: 0.02s, handshake: 0.28s)
+[Licensing::Module] Connected to LicensingClient (PId: 6180, launch time: 0.08, total connection time: 2.83s)
+[Licensing::Module] The re-connection attempt was successful.
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4A==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.platforms.openharmony","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685700
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.platforms.openharmony","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4L4V4JH71j9r2pPx"} at 1797685700
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685700, endTime: 1797685700)
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: D:/Program Files/Tuanjie 2022.3.62t20/Editor/Data/PlaybackEngines/OpenHarmonyPlayer/UnityEditor.OpenHarmony.Extensions.dll
+Registered in 3.091665 seconds.
+- Loaded All Assemblies, in  3.748 seconds
+Native extension for OpenHarmony target not found
+OpenHarmony Extension - Scanning For HDC Devices 1 ms
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 502 ms
+Native extension for WebGL target not found
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.wechat","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685701
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.wechat","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4b4V4JH71sc8QG9d"} at 1797685701
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685701, endTime: 1797685701)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.douyin","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685701
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.douyin","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4b4V4JH71sc8QG9d"} at 1797685701
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685701, endTime: 1797685701)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.xiaomi","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685701
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.xiaomi","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4b4V4JH71sc8QG9d"} at 1797685701
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685701, endTime: 1797685701)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.kuaishou","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685701
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.kuaishou","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4b4V4JH71sc8QG9d"} at 1797685701
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685701, endTime: 1797685701)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.taptap","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685701
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.taptap","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4b4V4JH71sc8QG9d"} at 1797685701
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685701, endTime: 1797685701)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.metaapp233","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685701
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.metaapp233","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4b4V4JH71sc8QG9e"} at 1797685702
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685701, endTime: 1797685702)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LN4g==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.minigame.subplatform.minihost","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685702
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.minigame.subplatform.minihost","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LN4r4V4JH71oKsB4Ns"} at 1797685702
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685702, endTime: 1797685702)
+[Licensing::Client] Successfully resolved entitlement details
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.714 seconds
+Domain Reload Profiling: 5461ms
+	BeginReloadAssembly (365ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (39ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (3138ms)
+	LoadAllAssembliesAndSetupDomain (194ms)
+		LoadAssemblies (368ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (187ms)
+			TypeCache.Refresh (185ms)
+				TypeCache.ScanAssembly (169ms)
+			ScanForSourceGeneratedMonoScriptInfo (1ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (1714ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1664ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (590ms)
+			SetLoadedEditorAssemblies (5ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (2ms)
+			ProcessInitializeOnLoadAttributes (1048ms)
+			ProcessInitializeOnLoadMethodAttributes (19ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+Application.AssetDatabase Initial Refresh Start
+The GUID inside 'Assets/Config/Audio/play_audio_manifest.json.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Editor/Segment.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Editor/Segment/SegmentSceneBuilder.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Editor/Segment/SZDQ.Editor.Segment.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Editor/WinAudioProbe.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Config.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Config/Json.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Config/JsonSchema.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Config/RoutePlan.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Config/RouteSpec.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Config/SZDQ.Config.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Core.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Core/EventBus.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Core/FixedStepper.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Core/SeededRng.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Core/SZDQ.Core.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Runtime/Audio/AudioDirector.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Runtime/Audio/AudioPlayManifest.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Save.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Save/SaveFile.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Scripts/Save/SZDQ.Save.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests/EditMode.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests/EditMode/DataFoundationTests.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests/EditMode/SZDQ.Tests.EditMode.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests/Shared.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests/Shared/DataFoundationChecks.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+The GUID inside 'Assets/Tests/Shared/SZDQ.Tests.Shared.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: D:\Program Files\Tuanjie 2022.3.62t20\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: E:/深圳电鸡模拟器/game
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 3s775ms
+[435/780    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[606/780    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[772/780    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(165,45): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(169,13): warning CS0618: 'Screen.SetResolution(int, int, bool, int)' is obsolete: 'SetResolution(int, int, bool, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(175,44): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+
+Assets\Scripts\Runtime\City\CityModeDirector.cs(1298,14): warning CS0219: The variable 'flatGround' is assigned but its value is never used
+
+Assets\Scripts\Runtime\City\CityDashboard.cs(36,20): warning CS0414: The field 'CityDashboard._weatherShown' is assigned but its value is never used
+[774/780    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 143 defines and 286 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[775/780    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 145 defines and 246 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[777/780    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[778/780    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+*** Tundra build success (3.70 seconds), 7 items updated, 780 evaluated
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(165,45): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(169,13): warning CS0618: 'Screen.SetResolution(int, int, bool, int)' is obsolete: 'SetResolution(int, int, bool, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(175,44): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+Assets\Scripts\Runtime\City\CityModeDirector.cs(1298,14): warning CS0219: The variable 'flatGround' is assigned but its value is never used
+Assets\Scripts\Runtime\City\CityDashboard.cs(36,20): warning CS0414: The field 'CityDashboard._weatherShown' is assigned but its value is never used
+AssetDatabase: script compilation time: 4.674358s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.778 seconds
+Refreshing native plugins compatible for Editor in 5.35 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Start importing Assets/Scripts/Runtime/City/CityHud.cs using Guid(2a0505784e15c4e47bedbaf1c23d505d) Importer(Primary)  -> (artifact id: '3486df9a30bf901aad9456322b8db4c1') in 0.012697 seconds
+Refreshing native plugins compatible for Editor in 7.35 ms, found 0 plugins.
+Native extension for OpenHarmony target not found
+Native extension for WindowsStandalone target not found
+Native extension for Android target not found
+Native extension for WebGL target not found
+[GlassUnlock] InitializeOnLoad: update callback registered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+GlassPerfProbeUnlocked:.cctor () (at Assets/Editor/GlassPerfProbeUnlocked.cs:89)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: Assets/Editor/GlassPerfProbeUnlocked.cs Line: 89)
+
+[GlassPerf] InitializeOnLoad: update callback registered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+GlassPerfProbe:.cctor () (at Assets/Editor/GlassPerfProbe.cs:77)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: Assets/Editor/GlassPerfProbe.cs Line: 77)
+
+[EventLoopDryRun] InitializeOnLoad: update callback registered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+EventLoopDryRun:.cctor () (at Assets/Editor/EventLoopDryRun.cs:63)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: Assets/Editor/EventLoopDryRun.cs Line: 63)
+
+[M0Realism] InitializeOnLoad: update callback registered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+M0RealismProbe:.cctor () (at Assets/Editor/M0RealismProbe.cs:68)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: Assets/Editor/M0RealismProbe.cs Line: 68)
+
+[WiringDryRun] InitializeOnLoad: update callback registered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WiringDryRun:.cctor () (at Assets/Editor/WiringDryRun.cs:46)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: Assets/Editor/WiringDryRun.cs Line: 46)
+
+[M0PlayVerify] InitializeOnLoad: update callback registered
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+M0PlayVerify:.cctor () (at Assets/Editor/M0PlayVerify.cs:53)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+(Filename: Assets/Editor/M0PlayVerify.cs Line: 53)
+
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.520 seconds
+Domain Reload Profiling: 2298ms
+	BeginReloadAssembly (275ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (6ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (29ms)
+	RebuildCommonClasses (46ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (27ms)
+	LoadAllAssembliesAndSetupDomain (416ms)
+		LoadAssemblies (431ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (196ms)
+			TypeCache.Refresh (164ms)
+				TypeCache.ScanAssembly (147ms)
+			ScanForSourceGeneratedMonoScriptInfo (22ms)
+			ResolveRequiredComponents (8ms)
+	FinalizeReload (1521ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1178ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (39ms)
+			SetLoadedEditorAssemblies (7ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (72ms)
+			ProcessInitializeOnLoadAttributes (822ms)
+			ProcessInitializeOnLoadMethodAttributes (233ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (27ms)
+Refreshing native plugins compatible for Editor in 5.54 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=1aaa5aa53944ccf45b996cd58b7a64fd): Total: 9.948 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=1689 ms
+		Asset DB Callback time: managed=1162 ms, native=18 ms
+		Scripting: domain reloads=1, domain reload time=2358 ms, compile time=4678 ms, other=37 ms
+		Project Asset Count: scripts=4616, non-scripts=1985
+		Asset File Changes: new=0, changed=1, moved=0, deleted=200
+		Scan Filter Count: 0
+		OnDemandAssets Count:0
+	InvokeBeforeRefreshCallbacks: 0.754ms
+	ApplyChangesToAssetFolders: 0.041ms
+	Scan: 108.277ms
+	OnSourceAssetsModified: 3.741ms
+	UnregisterDeletedAssets: 0.750ms
+	GetAllGuidsForCategorization: 1.711ms
+	CategorizeAssets: 147.221ms
+	ImportOutOfDateAssets: 1594.611ms (-3132.451ms without children)
+		ImportManagerImport: 16.113ms (2.958ms without children)
+			ImportInProcess: 13.122ms
+			UpdateCategorizedAssets: 0.033ms
+		CompileScripts: 4677.639ms
+		ReloadNativeAssets: 0.024ms
+		UnloadImportedAssets: 28.913ms
+		ReloadImportedAssets: 0.337ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.984ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 1.051ms
+	PostProcessAllAssets: 1169.801ms
+	Hotreload: 7.093ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 3.253ms
+	PersistCurrentRevisions: 1.258ms
+	UnloadStreamsEnd: 0.049ms
+	GenerateScriptTypeHashes: 2.458ms
+	Untracked: 6909.270ms
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler TuanjieShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 11.287ms
+Initializing Tuanjie extensions:
+Start importing Library/Resources using Guid(4243eec13b526924ca5759bcae5a3b09) Importer(Primary)  -> (artifact id: '756f159ad10eab92aa9470241c32e514') in 0.011312 seconds
+Refreshing native plugins compatible for Editor in 9.73 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=307a53dad63f8684c961ee6974f777aa): Total: 0.103 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Enep4j5Zml4+HQ==","messageType":"ProductNameRequest","Value":"com.szdq.shenzhenebike"} at 1797685713
+[Licensing::Client] Successfully receive message: {"responseCode":200,"messageType":"ProductNameResponse"} at 1797685713
+[Licensing::Client] Error: ProductNameResponse could not be deserialized
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-深圳电鸡模拟器
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 931 unused Assets / (9.2 MB). Loaded Objects now: 4467.
+Memory consumption went from 183.1 MB to 173.9 MB.
+Total: 7.311100 ms (FindLiveObjects: 0.377400 ms CreateObjectMapping: 0.225500 ms MarkObjects: 4.244900 ms  DeleteObjects: 2.459700 ms)
+
+Start importing Assets/Resources/ConfigBundle.json using Guid(95b32d19130e4f5aa77db48a04fbe376) Importer(Primary)  -> (artifact id: 'a2fe247c256f7afd935f4f4afa819f4c') in 0.012354 seconds
+Refreshing native plugins compatible for Editor in 6.78 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9f0997a0a97edcb449307de73a29f9b8): Total: 0.083 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[ConfigBundle] 写入 49 个配置 JSON → Assets/Resources/ConfigBundle.json
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+ConfigBundleBuilder:Build () (at Assets/Editor/ConfigBundleBuilder.cs:56)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:122)
+
+(Filename: Assets/Editor/ConfigBundleBuilder.cs Line: 56)
+
+[BUILD] Player 设置：SZDQ Studio / 深圳电鸡模拟器 / com.szdq.shenzhenebike
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+BuildScript:ConfigurePlayer (UnityEditor.BuildTarget) (at Assets/Editor/BuildScript.cs:83)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:88)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+(Filename: Assets/Editor/BuildScript.cs Line: 83)
+
+[BUILD] Windows-W3 开始：target=StandaloneWindows64 scenes=Assets/Scenes/M0Demo.unity, Assets/Scenes/M1_Segment.unity out=E:\深圳电鸡模拟器\.build-logs\win-p9\build\ShenzhenEbikeSim.exe
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:92)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+(Filename: Assets/Editor/BuildScript.cs Line: 92)
+
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LP4Q==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685721
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LP4b4V4JH71oHoBJhA"} at 1797685722
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685721, endTime: 1797685722)
+[Licensing::Client] Successfully resolved entitlement details
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) Importer(Primary)  -> (artifact id: 'b0e1ab09c0610aa9f49a9153a1a6d2e6') in 0.004352 seconds
+Refreshing native plugins compatible for Editor in 6.23 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8913d2b0b8f41f74ca69afe29ebd0ce8): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zNlZWR1LP4g==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1797685722
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-JSZF-RDZP-2S6R-7EHM-YF42","entitlementGroupIdHash":"1c933b14d8fb920b49ed355ca038c743755c7bf5","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1797948511000,"matchedEntitlements":[{"entitlementId":"com.unity.editor","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"allowedProjects":["com.szdq.shenzhenebike","深圳电鸡模拟器"],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zNlZWR1LP4r4V4JH71vat8Ttq"} at 1797685722
+[Licensing::Client] Attempt to check time stamp (startTime: 1797685722, endTime: 1797685722)
+[Licensing::Client] Successfully resolved entitlement details
+Starting: D:\Program Files\Tuanjie 2022.3.62t20\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: E:/深圳电鸡模拟器/game
+ExitCode: 0 Duration: 1s622ms
+[2/3        1s] BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json
+Field 'System.Numerics.Vector2 SixLabors.Fonts.GlyphInstance/ControlPointCollection::SecondControlPoint' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector2
+
+Field 'System.Numerics.Vector2 SixLabors.Fonts.GlyphInstance/ControlPointCollection::ThirdControlPoint' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector2
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.ComplexVector4::Real' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.ComplexVector4::Imaginary' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V0L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V0R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V1L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V1R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V2L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V2R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V3L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V3R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V4L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V4R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V5L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V5R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V6L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V6R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V7L' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Block8x8F::V7R' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V0' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V1' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V2' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V3' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V4' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V5' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V6' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Formats.Jpeg.Components.Decoder.ColorConverters.JpegColorConverter/Vector4Octet::V7' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Tuples.Vector4Pair::A' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+
+Field 'System.Numerics.Vector4 SixLabors.ImageSharp.Tuples.Vector4Pair::B' from 'E:\深圳电鸡模拟器\game\Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll', exception Failed to resolve System.Numerics.Vector4
+*** Tundra build success (1.56 seconds), 1 items updated, 3 evaluated
+The GUID inside 'Assets/Config/Audio/play_audio_manifest.json.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Editor/Segment.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Editor/Segment/SegmentSceneBuilder.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Editor/Segment/SZDQ.Editor.Segment.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Editor/WinAudioProbe.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Config.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Config/Json.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Config/JsonSchema.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Config/RoutePlan.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Config/RouteSpec.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Config/SZDQ.Config.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Core.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Core/EventBus.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Core/FixedStepper.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Core/SeededRng.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Core/SZDQ.Core.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Runtime/Audio/AudioDirector.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Runtime/Audio/AudioPlayManifest.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Save.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Save/SaveFile.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Scripts/Save/SZDQ.Save.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests/EditMode.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests/EditMode/DataFoundationTests.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests/EditMode/SZDQ.Tests.EditMode.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests/Shared.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests/Shared/DataFoundationChecks.cs.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+The GUID inside 'Assets/Tests/Shared/SZDQ.Tests.Shared.asmdef.meta' cannot be extracted by the YAML Parser. Attempting to extract it via string matching instead. Please verify the file does not contain unexpected data.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Compute shader GetFilter1To1Shaderdlplkmhaihcdjmodb_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shaderdlplkmhaihcdjmodb_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 10
+Compute shader GetAlignRayShaderhbkjockeiicbemcpj_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetAlignRayShaderhbkjockeiicbemcpj_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetReprojectHistoryForTransparencyShadergafecaipblginebff_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetReprojectHistoryForTransparencyShadergafecaipblginebff_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetShaderfngjpahimkamigjld_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetShaderfngjpahimkamigjld_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 6
+Compute shader QuadFromHistoryShaderopainljepclgnekik_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'QuadFromHistoryShaderopainljepclgnekik_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader SpatialDenoiseShaderplpbfngdcknfhbbak_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'SpatialDenoiseShaderplpbfngdcknfhbbak_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 2
+Compute shader SeperableFilterShadermacdncjpkeindkiih_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'SeperableFilterShadermacdncjpkeindkiih_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetBorrowShaderibogajjdmmoojglpb_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetBorrowShaderibogajjdmmoojglpb_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetNofilterShaderccdkeofomgjonlaei_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderccdkeofomgjonlaei_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetNofilterShadermoeaajjehmcpcjnnj_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShadermoeaajjehmcpcjnnj_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 10
+Compute shader GetAlignRayShaderbhecdkkhchkfkdfio_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetAlignRayShaderbhecdkkhchkfkdfio_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetConvertSHShaderpldbijkbegkinagmo_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetConvertSHShaderpldbijkbegkinagmo_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetFilter1ToNLoopShaderhdmpnfnejlkpnfnkj_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1ToNLoopShaderhdmpnfnejlkpnfnkj_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetNofilterShaderlamfhadlgjikneooi_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderlamfhadlgjikneooi_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader IntegrateScreenSpaceShadercomnpgaepbpkejkoi_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'IntegrateScreenSpaceShadercomnpgaepbpkejkoi_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 10
+Compute shader GetNofilterShaderpagejpfnhaellffni_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderpagejpfnhaellffni_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader IntegrateShaderngjigmgflnlnmjajn_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'IntegrateShaderngjigmgflnlnmjajn_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetFilter1ToNCustomShaderbjpebcdnjjmhhkdfp_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1ToNCustomShaderbjpebcdnjjmhhkdfp_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetCompositeSpecularTexturesShaderhnkeggekjbeaegkgb_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetCompositeSpecularTexturesShaderhnkeggekjbeaegkgb_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 2
+Compute shader GetVisualizeDirSampleShaderdhikpoigciggbahen_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetVisualizeDirSampleShaderdhikpoigciggbahen_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 8
+Compute shader BlendHistoryQuadsShadergmegjmklkkfiaglmg_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'BlendHistoryQuadsShadergmegjmklkkfiaglmg_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetFilter1ToNLoopShaderkcbjnlnfiokdgjkan_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1ToNLoopShaderkcbjnlnfiokdgjkan_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetFilter1To1Shaderigdmofdldocbooamj_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shaderigdmofdldocbooamj_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetCommonReprojectHistoryTexturesShaderhehoidlofbipgplai_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetCommonReprojectHistoryTexturesShaderhehoidlofbipgplai_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 8
+Compute shader GetFilter1To1Shadernkadklgoelkhlnfna_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shadernkadklgoelkhlnfna_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetFilter1To1Shaderagfebaggiocjgjigf_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shaderagfebaggiocjgjigf_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetShaderjefiliafpfjabmdmd_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetShaderjefiliafpfjabmdmd_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 6
+Compute shader GetBorrowShaderejofkgbhcdjjofnbk_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetBorrowShaderejofkgbhcdjjofnbk_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetNofilterShaderkgdmdpafcoknnngpm_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderkgdmdpafcoknnngpm_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetFilter1ToNCustomShaderehpfahdbcflndbcij_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1ToNCustomShaderehpfahdbcflndbcij_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader GetNofilterShaderclefcmgkacakcikob_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderclefcmgkacakcikob_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetNofilterShadercbbimjadllfpimmlh_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShadercbbimjadllfpimmlh_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GISampleBentNormalUpdaterlfafbagbonfkkjfcn_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GISampleBentNormalUpdaterlfafbagbonfkkjfcn_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetNofilterShaderjmldbekaajnbelioa_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderjmldbekaajnbelioa_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 10
+Compute shader GetNofilterShaderlmholfkadooijfcim_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderlmholfkadooijfcim_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetNofilterShadercolndenekbbohdhcf_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShadercolndenekbbohdhcf_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 10
+Compute shader GetNofilterShaderdjakemadfncpdcofl_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderdjakemadfncpdcofl_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetFilter1To1Shaderplafbhdjjpafomoad_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shaderplafbhdjjpafomoad_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader IntegrateShaderelkkcogjeemncebmo_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'IntegrateShaderelkkcogjeemncebmo_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetNofilterShaderdhofokjbbbjmkklmh_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderdhofokjbbbjmkklmh_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetNofilterShaderohkegiajnkakfeakk_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderohkegiajnkakfeakk_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader SeperableFilterShadermacdncjpkeimdkiih_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'SeperableFilterShadermacdncjpkeimdkiih_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetGenerateDistributionShaderjomildljidnfckfmf_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetGenerateDistributionShaderjomildljidnfckfmf_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 3
+Compute shader TemporalDenoiseShaderdejamjbokmcagehkf_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'TemporalDenoiseShaderdejamjbokmcagehkf_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Material.hlsl'. at line 6
+Compute shader GetConvertSHShadernmahgchjefahfeidj_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetConvertSHShadernmahgchjefahfeidj_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetFilter1To1Shaderhnheimfjhmadekgam_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shaderhnheimfjhmadekgam_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetNofilterShaderndfedmjpbaijkgaaa_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderndfedmjpbaijkgaaa_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 7
+Compute shader GetFilter1To1Shaderomkhbdhjfgbbakeoa_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetFilter1To1Shaderomkhbdhjfgbbakeoa_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader GetNofilterShaderpcejhidclhfmlbjke_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'GetNofilterShaderpcejhidclhfmlbjke_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 11
+Compute shader IntegrateScreenSpaceShaderkdnimknhnfnkigdji_kernel.compute was not imported correctly.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:100)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+[Assets/Editor/BuildScript.cs line 100]
+
+Shader error in 'IntegrateScreenSpaceShaderkdnimknhnfnkigdji_kernel.compute': Couldn't open include file 'Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl'. at line 10
+Refreshing native plugins compatible for Editor in 5.90 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=d311de81d14631942b02cd53b66bab4e): Total: 1.970 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=199 (actual=0, local cache=199, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=160 ms
+		Asset DB Callback time: managed=15 ms, native=1793 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=4617, non-scripts=2184
+		Asset File Changes: new=199, changed=199, moved=0, deleted=0
+		Scan Filter Count: 0
+		OnDemandAssets Count:0
+	InvokeBeforeRefreshCallbacks: 0.001ms
+	ApplyChangesToAssetFolders: 0.045ms
+	Scan: 122.462ms
+	OnSourceAssetsModified: 8.405ms
+	GetAllGuidsForCategorization: 0.306ms
+	CategorizeAssets: 20.570ms
+	ImportOutOfDateAssets: 4.148ms (1.568ms without children)
+		ReloadNativeAssets: 0.020ms
+		UnloadImportedAssets: 0.097ms
+		ReloadImportedAssets: 0.005ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.260ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 1.198ms
+	PostProcessAllAssets: 1794.667ms
+	Hotreload: 6.604ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.214ms
+	UnloadStreamsBegin: 0.046ms
+	PersistCurrentRevisions: 0.994ms
+	UnloadStreamsEnd: 0.045ms
+	Untracked: 11.305ms
+[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
+BuildPlayer: start building target 19
+Starting: D:\Program Files\Tuanjie 2022.3.62t20\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: E:/深圳电鸡模拟器/game
+ExitCode: 0 Duration: 4s372ms
+[419/573    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[471/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.TestRunner.pdb
+[472/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.TestRunner.dll
+[473/573    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[504/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Core.dll
+[506/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.UI.dll
+[507/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+[508/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Internal.dll
+[509/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.dll
+[510/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.dll
+[511/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.Newtonsoft.dll
+[512/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.dll
+[513/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.dll
+[514/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.dots.dll
+[515/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Game.dll
+[516/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Meshopt.Decompress.Documentation.Examples.dll
+[517/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.dll
+[518/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Platform.dll
+[519/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Input.dll
+[520/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.dll
+[521/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.World.dll
+[522/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll
+[523/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.dots.pdb
+[524/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.TextMeshPro.pdb
+[525/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Meshopt.Decompress.dll
+[526/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Game.pdb
+[527/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.Newtonsoft.pdb
+[528/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.pdb
+[529/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Platform.pdb
+[530/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.pdb
+[531/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Save.dll
+[532/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.dll
+[533/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.pdb
+[534/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.pdb
+[535/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Tests.Shared.pdb
+[536/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.Export.dll
+[537/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Save.pdb
+[538/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.pdb
+[539/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Input.pdb
+[540/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.pdb
+[541/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.UI.pdb
+[542/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Meshopt.Decompress.Documentation.Examples.pdb
+[543/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.pdb
+[544/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Timeline.pdb
+[545/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Agents.pdb
+[546/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.pdb
+[547/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.Export.pdb
+[548/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.dll
+[549/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Events.dll
+[550/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/glTFast.pdb
+[551/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Timeline.dll
+[552/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.pdb
+[553/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.pdb
+[554/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.World.pdb
+[555/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Config.pdb
+[556/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Internal.pdb
+[557/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.UI.pdb
+[558/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Meshopt.Decompress.pdb
+[559/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Events.pdb
+[560/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll
+[561/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Core.pdb
+[562/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.UI.dll
+[563/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Config.dll
+[564/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Agents.dll
+[565/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.TextMeshPro.dll
+[566/573    1s] Csc Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll (+2 others)
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(165,45): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(169,13): warning CS0618: 'Screen.SetResolution(int, int, bool, int)' is obsolete: 'SetResolution(int, int, bool, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(175,44): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+
+Assets\Scripts\Runtime\City\CityModeDirector.cs(1298,14): warning CS0219: The variable 'flatGround' is assigned but its value is never used
+
+Assets\Scripts\Runtime\City\CityDashboard.cs(36,20): warning CS0414: The field 'CityDashboard._weatherShown' is assigned but its value is never used
+[567/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/SZDQ.Tests.Shared.dll
+[568/573    0s] ILPostProcess Library/Bee/artifacts/1900b0aP.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll, with 132 defines and 200 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[569/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.pdb
+[570/573    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll
+[572/573    1s] BuildPlayerDataGenerator Library/BuildPlayerData/Player/RuntimeInitializeOnLoads.json (+1 other)
+*** Tundra build success (4.30 seconds), 71 items updated, 573 evaluated
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(165,45): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(169,13): warning CS0618: 'Screen.SetResolution(int, int, bool, int)' is obsolete: 'SetResolution(int, int, bool, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+Assets\Scripts\Runtime\M1FrameRatePolicy.cs(175,44): warning CS0618: 'Resolution.refreshRate' is obsolete: 'Resolution.refreshRate is obsolete. Use refreshRateRatio instead.'
+Assets\Scripts\Runtime\City\CityModeDirector.cs(1298,14): warning CS0219: The variable 'flatGround' is assigned but its value is never used
+Assets\Scripts\Runtime\City\CityDashboard.cs(36,20): warning CS0414: The field 'CityDashboard._weatherShown' is assigned but its value is never used
+Not rebuilding Data files -- no changes
+Asset Pipeline Refresh (id=8dc74d181aa1028428e6554fa0a98a20): Total: 0.090 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+
+
+Mono dependencies included in the build
+Dependency assembly - System.Data.dll
+Dependency assembly - Unity.Collections.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Shaders.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - System.Net.Http.dll
+Dependency assembly - SZDQ.Core.dll
+Dependency assembly - Unity.Meshopt.Decompress.Documentation.Examples.dll
+Dependency assembly - System.Runtime.dll
+Dependency assembly - SZDQ.Tests.Shared.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.dll
+Dependency assembly - Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+Dependency assembly - Unity.Mathematics.dll
+Dependency assembly - System.Xml.dll
+Dependency assembly - Assembly-CSharp.dll
+Dependency assembly - System.dll
+Dependency assembly - Unity.Burst.dll
+Dependency assembly - SZDQ.Game.dll
+Dependency assembly - Unity.Burst.Unsafe.dll
+Dependency assembly - System.IO.Compression.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Config.Runtime.dll
+Dependency assembly - System.Runtime.Serialization.dll
+Dependency assembly - System.Data.DataSetExtensions.dll
+Dependency assembly - Unity.RenderPipelines.Core.ShaderLibrary.dll
+Dependency assembly - System.Numerics.dll
+Dependency assembly - Unity.RenderPipeline.Universal.ShaderLibrary.dll
+Dependency assembly - Unity.Timeline.dll
+Dependency assembly - mscorlib.dll
+Dependency assembly - SZDQ.Save.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - SZDQ.UI.dll
+Dependency assembly - glTFast.dots.dll
+Dependency assembly - Unity.TextMeshPro.dll
+Dependency assembly - Unity.Meshopt.Decompress.dll
+Dependency assembly - glTFast.Export.dll
+Dependency assembly - glTFast.Newtonsoft.dll
+Dependency assembly - System.Transactions.dll
+Dependency assembly - SZDQ.Events.dll
+Dependency assembly - System.IO.Compression.FileSystem.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Core.dll
+Dependency assembly - System.Security.dll
+Dependency assembly - Unity.RenderPipelines.Universal.2D.Internal.dll
+Dependency assembly - System.EnterpriseServices.dll
+Dependency assembly - Unity.Collections.LowLevel.ILSupport.dll
+Dependency assembly - SZDQ.Agents.dll
+Dependency assembly - SZDQ.Platform.dll
+Dependency assembly - Mono.Security.dll
+Dependency assembly - glTFast.dll
+Dependency assembly - UnityEngine.UI.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Runtime.dll
+Dependency assembly - SZDQ.Input.dll
+Dependency assembly - SZDQ.World.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - SZDQ.Config.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+
+Starting: D:\Program Files\Tuanjie 2022.3.62t20\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --dagfile="Library/Bee/Player2384c04a.dag" --profile="Library/Bee/backend1.traceevents" Player
+WorkingDir: E:/深圳电鸡模拟器/game
+DisplayProgressbar: Incremental Player Build
+E:/深圳电鸡模拟器/game/Library/PackageCache/com.unity.burst@1.8.30-t3/.Runtime\bcl.exe exited after 4297 ms.
+stdout:
+Starting 1 library requests
+Done
+stderr:
+
+ExitCode: 0 Duration: 4s530ms
+Refreshing native plugins compatible for Editor in 5.80 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+
+-------------------------------------------------------------------------------
+Build Report
+Information on used Assets is not available, since player data was not rebuilt.
+Do a clean build to view the Asset build report information.
+-------------------------------------------------------------------------------
+Build succeeded. BuildSettings licensing values: isNoWatermarkBuild=1, isEducationalBuild=0, isPrototypingBuild=0, hasPublishingRights=0, isPlayableAdsWatermarkEnabled=0, isTrial=0, licenseExpirationTime='-' (UTC: -)
+Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 272 unused Assets / (4.4 MB). Loaded Objects now: 4641.
+Memory consumption went from 181.9 MB to 177.5 MB.
+Total: 12.611500 ms (FindLiveObjects: 0.313400 ms CreateObjectMapping: 0.194300 ms MarkObjects: 7.702200 ms  DeleteObjects: 4.398000 ms)
+
+DisplayProgressNotification: Build Successful
+Build Finished, Result: Success.
+##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797685738502,"processId":33316,"steps":[{"description":"Preprocess Player","duration":171},{"description":"Prepare For Build","duration":123},{"description":"ProducePlayerScriptAssemblies","duration":8700},{"description":"Verify Build setup","duration":260},{"description":"Prepare assets for target platform","duration":95},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":1562},{"description":"Postprocess built player","duration":4873}],"duration":15785}
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.538 ms
+	Integration:            280.368 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   280.918 ms
+Unloading 0 unused Assets / (75.4 KB). Loaded Objects now: 4602.
+Memory consumption went from 168.1 MB to 168.0 MB.
+Total: 6.281500 ms (FindLiveObjects: 0.336500 ms CreateObjectMapping: 0.199200 ms MarkObjects: 5.644900 ms  DeleteObjects: 0.098300 ms)
+
+[BUILD] Windows-W3 结束：result=Succeeded sizeMB=288.94 time=00:00:15.9710594 errors=50 warnings=83
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+BuildScript:Build (string,UnityEditor.BuildTarget,string) (at Assets/Editor/BuildScript.cs:102)
+BuildScript:BuildWindowsW3 () (at Assets/Editor/BuildScript.cs:123)
+
+(Filename: Assets/Editor/BuildScript.cs Line: 102)
+
+D3D11 device created for Microsoft Media Foundation video decoding.
+[Project] Loading completed in 54.502 seconds
+	Project init time: 				27.468 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.000 seconds
+		Asset Database init time: 		8.996 seconds
+		Global illumination init time: 	0.010 seconds
+		Assemblies load time: 			5.476 seconds
+		Tuanjie extensions init time: 	0.005 seconds
+		Asset Database refresh time: 	12.008 seconds
+	Scene opening time: 			25.434 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797685738870,"processId":33316,"projectLoad":54.5017085,"projectInit":27.468061,"templateInit":0.0,"packageManagerInit":0.0001795,"assetDatabaseInit":8.9955103,"globalIlluminationInit":0.0099396,"assembliesLoad":5.4759961,"unityExtensionsInit":0.0048564,"assetDatabaseRefresh":12.0081535,"sceneOpening":25.4343377}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797685738870,"processId":33316,"editorVersion":"2022.3.62t20 (cb1d03ff0a43)","branch":"tuanjie/1.11/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Connection to LicenseClient-dqy-notifications lost
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-dqy-notifications" at "2026-12-19T13:08:58.8701878Z"
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/dqy/AppData/LocalLow/Tuanjie/Caches/GiCache. Took: 0.037s, timestamps: [54.516 - 54.553]
+[00:00:00] Builtin Sky manager started.
+OpenHarmony Extension - Scanning For HDC Devices 1 ms
+[00:00:00] Finished 1 Bake Ambient Probe job (0.00s execute, 0.00s integrate, 0.05s wallclock)
+[00:00:00] Finished 1 Bake Ambient Probe job (0.00s execute, 0.00s integrate, 0.05s wallclock)
+OpenHarmony Extension - Scanning For HDC Devices 0 ms
+Attempted to call .Dispose on an already disposed CancellationTokenSource
+OpenHarmony Extension - Scanning For HDC Devices 0 ms

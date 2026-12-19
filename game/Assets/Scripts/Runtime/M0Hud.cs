@@ -66,6 +66,8 @@ public class M0Hud : MonoBehaviour
     private void OnGUI()
     {
         if (!visible || rider == null) return;
+        // P9：城市模式改由 CityHud 绘制正式「收工 · 路牌与仪表」HUD；旧调试 HUD 只保留给 M0 遗留场景与历史探针。
+        if (CityModeDirector.Instance != null && CityModeDirector.Instance.Active) return;
 
         if (_title == null)
         {

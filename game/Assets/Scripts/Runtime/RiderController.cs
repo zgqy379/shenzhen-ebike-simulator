@@ -288,6 +288,20 @@ public class RiderController : MonoBehaviour
         if (visualRoot != null) visualRoot.localRotation = Quaternion.identity;
     }
 
+    /// <summary>P9 拍照/菜单用：立即刹停（内速与刚体速度清零），避免打开叠层后车继续滑行。</summary>
+    public void FreezeMotion()
+    {
+        _speedMs = 0f;
+        _throttle = 0f;
+        _brake = 1f;
+        _steerSmooth = 0f;
+        if (_rb != null)
+        {
+            _rb.velocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+        }
+    }
+
     private void Update()
     {
         // 输入采集放 Update（键鼠每帧都会变），物理推进放 FixedUpdate。

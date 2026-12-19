@@ -18,6 +18,9 @@ using UnityEngine.InputSystem;
 /// </summary>
 public static class M0Input
 {
+    /// <summary>P9：店铺菜单 / 见闻录 / 拍照模式打开时冻结驾驶输入（Interaction 每帧写入）。</summary>
+    public static bool InputLocked;
+
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
     // ---------- 新 Input System 独占模式 ----------
     private static Keyboard Kb
@@ -35,6 +38,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return 0f;
             Keyboard kb = Kb;
             float keyboard = (kb != null && (kb.wKey.isPressed || kb.upArrowKey.isPressed)) ? 1f : 0f;
             return M0TouchState.MergeNonNegative(keyboard, M0TouchState.Throttle);
@@ -46,6 +50,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return 0f;
             Keyboard kb = Kb;
             float keyboard = (kb != null &&
                 (kb.sKey.isPressed || kb.downArrowKey.isPressed || kb.spaceKey.isPressed)) ? 1f : 0f;
@@ -58,6 +63,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return 0f;
             Keyboard kb = Kb;
             float keyboard = 0f;
             if (kb != null)
@@ -74,6 +80,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return false;
             Mouse m = Ms;
             return m != null && m.rightButton.isPressed;
         }
@@ -87,6 +94,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return Vector2.zero;
             Mouse m = Ms;
             if (m == null) return Vector2.zero;
             return m.delta.ReadValue() * 0.05f;
@@ -99,6 +107,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return 0f;
             float keyboard = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) ? 1f : 0f;
             return M0TouchState.MergeNonNegative(keyboard, M0TouchState.Throttle);
         }
@@ -108,6 +117,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return 0f;
             float keyboard = (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.Space))
                 ? 1f
                 : 0f;
@@ -119,6 +129,7 @@ public static class M0Input
     {
         get
         {
+            if (InputLocked) return 0f;
             float keyboard = 0f;
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) keyboard -= 1f;
             if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) keyboard += 1f;
@@ -128,12 +139,12 @@ public static class M0Input
 
     public static bool LookHeld
     {
-        get { return Input.GetMouseButton(1); }
+        get { return !InputLocked && Input.GetMouseButton(1); }
     }
 
     public static Vector2 LookDelta
     {
-        get { return new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")); }
+        get { return InputLocked ? Vector2.zero : new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")); }
     }
 #endif
 
@@ -183,5 +194,182 @@ public static class M0Input
             return Input.GetKeyDown(KeyCode.M);
 #endif
         }
+    }
+
+    // ---------- P9 城市交互与镜头按键（同样双输入系统兼容） ----------
+
+    public static bool InteractPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.eKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.E);
+#endif
+        }
+    }
+
+    public static bool PhotoTogglePressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.pKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.P);
+#endif
+        }
+    }
+
+    public static bool ViewCyclePressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.vKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.V);
+#endif
+        }
+    }
+
+    public static bool CinematicPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.cKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.C);
+#endif
+        }
+    }
+
+    public static bool JournalPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && (kb.tabKey.wasPressedThisFrame || kb.jKey.wasPressedThisFrame);
+#else
+            return Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.J);
+#endif
+        }
+    }
+
+    public static bool ConfirmPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
+#else
+            return Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter);
+#endif
+        }
+    }
+
+    public static bool CancelPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            return kb != null && kb.escapeKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.Escape);
+#endif
+        }
+    }
+
+    /// <summary>数字键 1–4，店铺菜单选项与拍照等用。</summary>
+    public static bool NumberPressed(int n)
+    {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+        Keyboard kb = Keyboard.current;
+        if (kb == null) return false;
+        switch (n)
+        {
+            case 1: return kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame;
+            case 2: return kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame;
+            case 3: return kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame;
+            case 4: return kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame;
+            default: return false;
+        }
+#else
+        switch (n)
+        {
+            case 1: return Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1);
+            case 2: return Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2);
+            case 3: return Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3);
+            case 4: return Input.GetKeyDown(KeyCode.Alpha4) || Input.GetKeyDown(KeyCode.Keypad4);
+            default: return false;
+        }
+#endif
+    }
+
+    /// <summary>拍照模式环绕：A/左 为 -1，D/右 为 +1；不受 InputLocked 影响。</summary>
+    public static float RawPhotoOrbit
+    {
+        get
+        {
+            float v = 0f;
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            if (kb != null)
+            {
+                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) v -= 1f;
+                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) v += 1f;
+            }
+#else
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) v -= 1f;
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) v += 1f;
+#endif
+            return v;
+        }
+    }
+
+    /// <summary>拍照模式缩放：W/上 拉近 +1，S/下 拉远 -1；不受 InputLocked 影响。</summary>
+    public static float RawPhotoZoom
+    {
+        get
+        {
+            float v = 0f;
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            Keyboard kb = Keyboard.current;
+            if (kb != null)
+            {
+                if (kb.wKey.isPressed || kb.upArrowKey.isPressed) v += 1f;
+                if (kb.sKey.isPressed || kb.downArrowKey.isPressed) v -= 1f;
+            }
+#else
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) v += 1f;
+            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) v -= 1f;
+#endif
+            return v;
+        }
+    }
+
+    /// <summary>拍照模式左键拖动（鼠标位移，不受 InputLocked 影响）。</summary>
+    public static bool RawMouseDrag(out Vector2 delta)
+    {
+        delta = Vector2.zero;
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+        Mouse m = Mouse.current;
+        if (m == null || !m.leftButton.isPressed) return false;
+        delta = m.delta.ReadValue() * 0.05f;
+        return true;
+#else
+        if (!Input.GetMouseButton(0)) return false;
+        delta = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
+        return true;
+#endif
     }
 }

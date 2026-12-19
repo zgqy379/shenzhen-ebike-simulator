@@ -1,8 +1,12 @@
 # Fonts
 
+P9 正式 HUD 字体（2026-12-19 从 `UI设计/字体/` 复制，许可均为 OFL 1.1，可随游戏分发）：
+
+- `SmileySans-Oblique.ttf`：得意黑 Smiley Sans v2.0.1，显示字体（标题、中文标签、正文）；许可见 `SmileySans-OFL.txt`。
+- `Barlow-SemiBold.ttf`：Barlow SemiBold，数字/仪表读数；许可见 `Barlow-OFL.txt`。
 - `NotoSansSC-Regular.otf`：Noto Sans SC Regular 子集，OFL 1.1（见 `NotoSansSC-LICENSE.txt`）。
   - 来源：https://github.com/notofonts/noto-cjk （`Sans/SubsetOTF/SC/NotoSansSC-Regular.otf`）
   - 生成：`python -m fontTools.subset NotoSansSC-Regular.full.otf --text-file=font-charset.txt --output-file=NotoSansSC-Regular.otf --layout-features='*' --no-hinting`
-  - charset 收集自 `game/Assets/Scripts/Runtime/**/*.cs` 与 `game/Assets/Config/**/*.json` 当前全部用字 + ASCII + 常用中文标点（P8 城市模式新增文案后为 1,574 个源码字符 / cmap 1,575 字形，356,600 B，约 348 KB；2026-12-19 更新）。
-  - 用于 `RuntimeFont.Get()`，解决 WebGL 无系统字体回退导致 HUD / 事件面板中文全部空白的问题（2026-12-16 浏览器实测）。
-  - 新增文案用字超出当前字符集时，重新收集 charset 并子集化。
+  - 用于 `RuntimeFont.Get()`（旧 M0Hud / TextMesh / 探针兜底），解决 WebGL 无系统字体回退导致中文空白的问题（2026-12-16 浏览器实测发现）。
+
+`RuntimeFont.GetDisplay()` 取得意黑，`RuntimeFont.GetDigits()` 取 Barlow；繁体版整包按既定口径换思源黑体 Heavy（`UI设计/字体/SourceHanSansTW-Heavy.otf`），本包仍为简体版。

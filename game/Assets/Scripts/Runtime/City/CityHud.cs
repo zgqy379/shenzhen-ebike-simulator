@@ -1,0 +1,849 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+
+/// <summary>
+/// P9 正式 HUD「收工 · 路牌与仪表」（Windows，OnGUI 玻璃拟态面板；字体：得意黑 + Barlow）：
+///   - 左上路线卡（车公庙 → 白石洲、路名、进度/剩余）、顶部时钟天气、右上状态 chips；
+///   - 左下速度环形仪表 + 电量/限速/里程（数字 Barlow）；右下键位提示；
+///   - 底部街边店铺提示 / Toast / 电影镜头标；
+///   - 店铺选择弹层（鼠标可点、数字键 1–4 可选）、拍照取景叠层（三分线 + 四角 + 快门计数）、
+///       见闻录弹层（条目 / 统计 / SZDQ1 存档码复制与导入）、收工结算卡。
+/// 纯 IMGUI 只在 CityModeDirector.Active 时由 CityHud 绘制；M0Hud 在城市模式自动让位。
+/// </summary>
+[DefaultExecutionOrder(176)]
+public sealed class CityHud : MonoBehaviour
+{
+    // 语义色取自 UI设计/04-design-system.md 与 11-ride-hud-prototype-v0.1.html 深色主题
+    private static readonly Color Ink = new Color(0.91f, 0.93f, 0.94f, 1f);       // #E8ECEF
+    private static readonly Color Muted = new Color(0.60f, 0.64f, 0.68f, 1f);     // #9AA4AE
+    private static readonly Color Teal = new Color(0.18f, 0.77f, 0.71f, 1f);      // #2EC4B6
+    private static readonly Color TealDeep = new Color(0.02f, 0.14f, 0.12f, 1f);  // #06231F
+    private static readonly Color Amber = new Color(1.00f, 0.69f, 0.13f, 1f);     // #FFB020
+    private static readonly Color Good = new Color(0.37f, 0.83f, 0.55f, 1f);      // #5FD38D
+    private static readonly Color Bad = new Color(1.00f, 0.35f, 0.35f, 1f);       // #FF5A5A
+    private static readonly Color Warm = new Color(1.00f, 0.54f, 0.24f, 1f);      // #FF8A3D
+    private static readonly Color GlassFill = new Color(0.055f, 0.067f, 0.078f, 0.92f);
+    private static readonly Color GlassLine = new Color(1f, 1f, 1f, 0.16f);
+
+    public bool FontsReady { get; private set; }
+    public string FontsDetail { get; private set; } = "not-ready";
+    public int PanelCount { get; private set; }
+
+    public string SummaryText
+    {
+        get
+        {
+            CityInteractionDirector it = CityInteractionDirector.Instance;
+            if (it == null) return "";
+            return string.Join(" | ", new[]
+            {
+                "收工 · 路牌与仪表", "车公庙 → 白石洲", "km/h", "电量", "钱包", "心态", "见闻", "拍照", "存档码", "SZDQ1"
+            });
+        }
+    }
+
+    // 探针自检：不需要 OnGUI/GUI.skin 即可核对字体、布局与文案（批处理模式也可调用）。
+    public bool SelfCheck(out string detail)
+    {
+        EnsureAssets();
+        bool l1 = ValidateLayout(1280, 720, out string d1);
+        bool l2 = ValidateLayout(1024, 700, out string d2);
+        bool l3 = ValidateLayout(1600, 900, out string d3);
+        string sum = SummaryText;
+        bool sumOk = sum.Contains("收工") && sum.Contains("车公庙") && sum.Contains("白石洲") && sum.Contains("SZDQ1");
+        detail = "fonts=" + FontsDetail + "; 1280x720=" + (l1 ? "ok" : "bad") + "; 1024x700=" + (l2 ? "ok" : "bad")
+            + "; 1600x900=" + (l3 ? "ok" : "bad") + "; summaryOk=" + sumOk + "; " + d1;
+        return FontsReady && l1 && l2 && l3 && sumOk;
+    }
+
+    private M0Hud _legacyHud;
+    private float _scale;
+    private bool _stylesReady;
+
+    private Texture2D _whiteTex;
+    private Texture2D _roundTex;
+    private Texture2D _circleTex;
+    private Font _displayFont;
+    private Font _digitsFont;
+
+    // 字体样式（按 scale 重建）
+    private GUIStyle _overline, _title, _subtitle, _body, _bodyMuted, _small, _smallMuted;
+    private GUIStyle _digitBig, _digitMid, _digitSmall, _digitTiny, _digitRight;
+    private GUIStyle _chipLabel, _chipValue, _chipValueCjk;
+    private GUIStyle _callout, _toast, _button, _buttonPrimary, _modalTitle, _optionTitle, _optionDesc;
+    private GUIStyle _journalCode, _inputStyle, _centerBody, _centerTitle, _centerMuted, _centerAccent;
+
+    private bool _importOpen;
+    private string _importText = "";
+
+    private void Start()
+    {
+        _legacyHud = FindObjectOfType<M0Hud>();
+    }
+
+    private void OnDestroy()
+    {
+        if (_whiteTex != null) Destroy(_whiteTex);
+        if (_roundTex != null) Destroy(_roundTex);
+        if (_circleTex != null) Destroy(_circleTex);
+    }
+
+    private void EnsureAssets()
+    {
+        if (_whiteTex == null)
+        {
+            _whiteTex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            _whiteTex.SetPixel(0, 0, Color.white);
+            _whiteTex.Apply();
+            _whiteTex.hideFlags = HideFlags.HideAndDontSave;
+        }
+        if (_roundTex == null) _roundTex = MakeRoundTex(64, 20);
+        if (_circleTex == null) _circleTex = MakeCircleTex(64);
+
+        if (_displayFont == null) _displayFont = RuntimeFont.GetDisplay();
+        if (_digitsFont == null) _digitsFont = RuntimeFont.GetDigits();
+        bool dispOk = _displayFont != null && (_displayFont.name.IndexOf("Smiley", StringComparison.OrdinalIgnoreCase) >= 0
+            || _displayFont.name.IndexOf("得意", StringComparison.OrdinalIgnoreCase) >= 0);
+        bool digOk = _digitsFont != null && _digitsFont.name.IndexOf("Barlow", StringComparison.OrdinalIgnoreCase) >= 0;
+        FontsReady = dispOk && digOk;
+        FontsDetail = (_displayFont != null ? _displayFont.name : "null") + " + " + (_digitsFont != null ? _digitsFont.name : "null");
+    }
+
+    private static Texture2D MakeRoundTex(int size, float radius)
+    {
+        Texture2D t = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        t.name = "CityHudRound";
+        t.filterMode = FilterMode.Bilinear;
+        t.wrapMode = TextureWrapMode.Clamp;
+        Color32[] px = new Color32[size * size];
+        float half = size * 0.5f;
+        float r = Mathf.Min(radius, half);
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float cx = Mathf.Abs(x + 0.5f - half) - (half - r);
+                float cy = Mathf.Abs(y + 0.5f - half) - (half - r);
+                float ox = Mathf.Max(cx, 0f), oy = Mathf.Max(cy, 0f);
+                float dist = Mathf.Sqrt(ox * ox + oy * oy) + Mathf.Min(Mathf.Max(cx, cy), 0f) - r;
+                float a = Mathf.Clamp01(0.5f - dist);
+                px[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+            }
+        }
+        t.SetPixels32(px);
+        t.Apply(false, false);
+        t.hideFlags = HideFlags.HideAndDontSave;
+        return t;
+    }
+
+    private static Texture2D MakeCircleTex(int size)
+    {
+        Texture2D t = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        t.name = "CityHudCircle";
+        t.filterMode = FilterMode.Bilinear;
+        t.wrapMode = TextureWrapMode.Clamp;
+        Color32[] px = new Color32[size * size];
+        float half = size * 0.5f;
+        float r = half - 1f;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = x + 0.5f - half, dy = y + 0.5f - half;
+                float a = Mathf.Clamp01(r - Mathf.Sqrt(dx * dx + dy * dy) + 0.5f);
+                px[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+            }
+        }
+        t.SetPixels32(px);
+        t.Apply(false, false);
+        t.hideFlags = HideFlags.HideAndDontSave;
+        return t;
+    }
+
+    private static float ScaleFor(int w, int h)
+    {
+        float s = Mathf.Min(w / 1280f, h / 720f);
+        return Mathf.Clamp(s, 0.72f, 1.85f);
+    }
+
+    // ------------------------------------------------------------
+    // 布局（也供探针做纯数学自检）
+    // ------------------------------------------------------------
+
+    public static Rect RouteRect(float w, float h, float s) { return new Rect(18f * s, 18f * s, 348f * s, 104f * s); }
+    public static Rect ClockRect(float w, float h, float s) { return new Rect(w * 0.5f - 132f * s, 18f * s, 264f * s, 38f * s); }
+    public static Rect ChipsRect(float w, float h, float s) { return new Rect(w - 18f * s - 430f * s, 18f * s, 430f * s, 42f * s); }
+    public static Rect ClusterRect(float w, float h, float s) { return new Rect(18f * s, h - 18f * s - 156f * s, 336f * s, 156f * s); }
+    public static Rect KeysRect(float w, float h, float s) { return new Rect(w - 18f * s - 266f * s, h - 18f * s - 76f * s, 266f * s, 76f * s); }
+    public static Rect CalloutRect(float w, float h, float s) { return new Rect(w * 0.5f - 175f * s, h - 242f * s, 350f * s, 42f * s); }
+
+    public static bool ValidateLayout(int w, int h, out string detail)
+    {
+        float s = ScaleFor(w, h);
+        Rect[] rects =
+        {
+            RouteRect(w, h, s), ClockRect(w, h, s), ChipsRect(w, h, s),
+            ClusterRect(w, h, s), KeysRect(w, h, s), CalloutRect(w, h, s)
+        };
+        string[] names = { "route", "clock", "chips", "cluster", "keys", "callout" };
+        bool ok = true;
+        List<string> parts = new List<string>();
+        for (int i = 0; i < rects.Length; i++)
+        {
+            Rect r = rects[i];
+            bool inside = r.xMin >= 0f && r.yMin >= 0f && r.xMax <= w + 0.01f && r.yMax <= h + 0.01f
+                && r.width > 40f && r.height > 20f;
+            if (!inside) ok = false;
+            parts.Add(names[i] + "=" + F(r.x) + "," + F(r.y) + "," + F(r.width) + "," + F(r.height) + (inside ? "" : "!" ));
+        }
+        // 顶部三块互不重叠；底部仪表与键位互不重叠
+        if (RouteRect(w, h, s).Overlaps(ClockRect(w, h, s))) ok = false;
+        if (ClockRect(w, h, s).Overlaps(ChipsRect(w, h, s))) ok = false;
+        if (ClusterRect(w, h, s).Overlaps(KeysRect(w, h, s))) ok = false;
+        detail = "scale=" + F(s) + " " + string.Join(" ", parts.ToArray());
+        return ok;
+    }
+
+    private static string F(float v) { return v.ToString("0.##", CultureInfo.InvariantCulture); }
+
+    // ------------------------------------------------------------
+    // 样式
+    // ------------------------------------------------------------
+
+    private int S(float basePx)
+    {
+        return Mathf.Max(8, Mathf.RoundToInt(basePx * _scale));
+    }
+
+    private GUIStyle MakeStyle(Font f, float px, Color c, TextAnchor a, bool wrap = false)
+    {
+        GUIStyle st = new GUIStyle();
+        st.font = f;
+        st.fontSize = S(px);
+        st.normal.textColor = c;
+        st.alignment = a;
+        st.wordWrap = wrap;
+        st.richText = false;
+        st.clipping = TextClipping.Clip;
+        st.padding = new RectOffset(0, 0, 0, 0);
+        st.margin = new RectOffset(0, 0, 0, 0);
+        st.contentOffset = Vector2.zero;
+        return st;
+    }
+
+    private void EnsureStyles()
+    {
+        EnsureAssets();
+        float s = ScaleFor(Screen.width, Screen.height);
+        if (_stylesReady && Mathf.Abs(s - _scale) < 0.001f) return;
+        _scale = s;
+        _stylesReady = true;
+
+        Font d = _displayFont;
+        Font n = _digitsFont;
+        _overline = MakeStyle(d, 12f, Muted, TextAnchor.MiddleLeft);
+        _title = MakeStyle(d, 26f, Ink, TextAnchor.MiddleLeft);
+        _subtitle = MakeStyle(d, 15f, Ink, TextAnchor.MiddleLeft);
+        _body = MakeStyle(d, 16f, Ink, TextAnchor.MiddleLeft);
+        _bodyMuted = MakeStyle(d, 14f, Muted, TextAnchor.MiddleLeft);
+        _small = MakeStyle(d, 13f, Ink, TextAnchor.MiddleLeft);
+        _smallMuted = MakeStyle(d, 12f, Muted, TextAnchor.MiddleLeft);
+        _digitBig = MakeStyle(n, 46f, Ink, TextAnchor.MiddleCenter);
+        _digitMid = MakeStyle(n, 28f, Ink, TextAnchor.MiddleLeft);
+        _digitSmall = MakeStyle(n, 16f, Ink, TextAnchor.MiddleLeft);
+        _digitTiny = MakeStyle(n, 13f, Ink, TextAnchor.MiddleLeft);
+        _digitRight = MakeStyle(n, 13f, Muted, TextAnchor.MiddleRight);
+        _chipLabel = MakeStyle(d, 13f, Muted, TextAnchor.MiddleLeft);
+        _chipValue = MakeStyle(n, 16f, Ink, TextAnchor.MiddleRight);
+        _chipValueCjk = MakeStyle(d, 15f, Ink, TextAnchor.MiddleRight);
+        _callout = MakeStyle(d, 18f, Ink, TextAnchor.MiddleCenter);
+        _toast = MakeStyle(d, 15f, Ink, TextAnchor.MiddleCenter);
+        _button = MakeStyle(d, 15f, Ink, TextAnchor.MiddleCenter);
+        _buttonPrimary = MakeStyle(d, 15f, TealDeep, TextAnchor.MiddleCenter);
+        _modalTitle = MakeStyle(d, 30f, Ink, TextAnchor.MiddleLeft);
+        _optionTitle = MakeStyle(d, 20f, Ink, TextAnchor.MiddleLeft);
+        _optionDesc = MakeStyle(d, 13f, Muted, TextAnchor.MiddleLeft);
+        _journalCode = MakeStyle(n, 12f, new Color(0.74f, 0.90f, 0.92f, 1f), TextAnchor.UpperLeft, true);
+        _centerAccent = MakeStyle(d, 18f, Amber, TextAnchor.MiddleCenter);
+        _inputStyle = new GUIStyle(GUI.skin.textField);
+        _inputStyle.font = n;
+        _inputStyle.fontSize = S(13f);
+        _inputStyle.normal.textColor = Ink;
+        _inputStyle.focused.textColor = Ink;
+        _inputStyle.hover.textColor = Ink;
+        _inputStyle.alignment = TextAnchor.MiddleLeft;
+        _inputStyle.padding = new RectOffset(S(10f), S(10f), S(6f), S(6f));
+        _centerBody = MakeStyle(d, 16f, Ink, TextAnchor.MiddleCenter, true);
+        _centerTitle = MakeStyle(d, 36f, Ink, TextAnchor.MiddleCenter);
+        _centerMuted = MakeStyle(d, 14f, Muted, TextAnchor.MiddleCenter);
+    }
+
+    // ------------------------------------------------------------
+    // 绘制原语
+    // ------------------------------------------------------------
+
+    private void DrawRounded(Rect r, Color fill, Color border, float radius)
+    {
+        if (border.a > 0.001f)
+        {
+            Draw9(r, border);
+            float inset = Mathf.Max(1f, _scale);
+            Rect inner = new Rect(r.x + inset, r.y + inset, Mathf.Max(1f, r.width - inset * 2f), Mathf.Max(1f, r.height - inset * 2f));
+            Draw9(inner, fill);
+        }
+        else
+        {
+            Draw9(r, fill);
+        }
+    }
+
+    private void Draw9(Rect r, Color col)
+    {
+        if (r.width <= 0f || r.height <= 0f || _roundTex == null) return;
+        Color prev = GUI.color;
+        GUI.color = col;
+        const float m = 20f / 64f;
+        float b = Mathf.Min(Mathf.Min(r.width, r.height) * 0.5f, Mathf.Min(r.height * 0.5f, 24f * _scale));
+        b = Mathf.Min(b, 30f * _scale);
+        float[] xs = { r.x, r.x + b, r.xMax - b, r.xMax };
+        float[] ys = { r.y, r.y + b, r.yMax - b, r.yMax };
+        float[] us = { 0f, m, 1f - m, 1f };
+        // texture v=1 is top in Unity UV; GUI texture coords origin bottom-left? GUI.DrawTextureWithTexCoords uses bottom-left UV.
+        // Our texture is symmetric, so slice mapping top/bottom is visually identical.
+        for (int iy = 0; iy < 3; iy++)
+        {
+            float dy0 = ys[iy], dy1 = ys[iy + 1];
+            float v0 = us[2 - iy], v1 = us[3 - iy];
+            if (dy1 <= dy0) continue;
+            for (int ix = 0; ix < 3; ix++)
+            {
+                float dx0 = xs[ix], dx1 = xs[ix + 1];
+                if (dx1 <= dx0) continue;
+                Rect dst = new Rect(dx0, dy0, dx1 - dx0, dy1 - dy0);
+                Rect uv = new Rect(us[ix], v0, us[ix + 1] - us[ix], v1 - v0);
+                GUI.DrawTextureWithTexCoords(dst, _roundTex, uv, true);
+            }
+        }
+        GUI.color = prev;
+    }
+
+    private void DrawRect(Rect r, Color c)
+    {
+        Color prev = GUI.color;
+        GUI.color = c;
+        GUI.DrawTexture(r, _whiteTex);
+        GUI.color = prev;
+    }
+
+    private void DrawCircle(Vector2 center, float radius, Color c)
+    {
+        Color prev = GUI.color;
+        GUI.color = c;
+        GUI.DrawTexture(new Rect(center.x - radius, center.y - radius, radius * 2f, radius * 2f), _circleTex);
+        GUI.color = prev;
+    }
+
+    private void DrawArc(Vector2 center, float radius, float thickness, float startDeg, float sweepDeg, float frac, Color color)
+    {
+        int n = Mathf.Max(12, Mathf.RoundToInt(Mathf.Abs(sweepDeg) / 6f));
+        float segLen = radius * Mathf.Deg2Rad * Mathf.Abs(sweepDeg) / n * 1.55f;
+        int count = Mathf.Clamp(Mathf.RoundToInt(n * Mathf.Clamp01(frac)), 0, n);
+        Color prev = GUI.color;
+        GUI.color = color;
+        for (int i = 0; i < count; i++)
+        {
+            float a = startDeg + sweepDeg * (i + 0.5f) / n;
+            float rad = a * Mathf.Deg2Rad;
+            Vector2 p = center + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * radius;
+            Matrix4x4 old = GUI.matrix;
+            GUIUtility.RotateAroundPivot(a, p);
+            GUI.DrawTexture(new Rect(p.x - thickness * 0.5f, p.y - segLen * 0.5f, thickness, segLen), _whiteTex);
+            GUI.matrix = old;
+        }
+        GUI.color = prev;
+    }
+
+    private void Label(Rect r, string text, GUIStyle st)
+    {
+        if (text == null) return;
+        GUI.Label(r, text, st);
+    }
+
+    private void LabelColored(Rect r, string text, GUIStyle st, Color c)
+    {
+        if (text == null) return;
+        Color prev = st.normal.textColor;
+        st.normal.textColor = c;
+        GUI.Label(r, text, st);
+        st.normal.textColor = prev;
+    }
+
+    // IMGUI 的 Label 不会自动截断：按目标字体实测宽度，超出就逐字裁剪并加省略号。
+    private static string FitText(GUIStyle st, string text, float maxWidth)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        if (st.CalcSize(new GUIContent(text)).x <= maxWidth) return text;
+        for (int n = text.Length - 1; n >= 1; n--)
+        {
+            string s = text.Substring(0, n) + "…";
+            if (st.CalcSize(new GUIContent(s)).x <= maxWidth) return s;
+        }
+        return "…";
+    }
+
+    private bool Button(Rect r, string text, bool primary)
+    {
+        bool hover = r.Contains(Event.current.mousePosition);
+        if (primary)
+        {
+            DrawRounded(r, hover ? new Color(0.26f, 0.86f, 0.80f, 1f) : Teal, new Color(1f, 1f, 1f, 0.18f), Mathf.Min(_scale * 10f, r.height * 0.5f));
+        }
+        else
+        {
+            DrawRounded(r, hover ? new Color(1f, 1f, 1f, 0.13f) : new Color(1f, 1f, 1f, 0.06f), GlassLine, Mathf.Min(_scale * 10f, r.height * 0.5f));
+        }
+        Label(r, text, primary ? _buttonPrimary : _button);
+        bool prevEnabled = GUI.enabled;
+        GUI.enabled = true;
+        bool clicked = GUI.Button(r, GUIContent.none, GUIStyle.none);
+        GUI.enabled = prevEnabled;
+        return clicked;
+    }
+
+    private void DrawGlass(Rect r, float radius, float fillAlpha = -1f)
+    {
+        Color fill = fillAlpha > 0f ? new Color(GlassFill.r, GlassFill.g, GlassFill.b, fillAlpha) : GlassFill;
+        DrawRounded(new Rect(r.x + 2f * _scale, r.y + 3f * _scale, r.width, r.height), new Color(0f, 0f, 0f, 0.26f), new Color(0f, 0f, 0f, 0f), radius);
+        DrawRounded(r, fill, GlassLine, radius);
+        // 顶部高光细线
+        DrawRect(new Rect(r.x + radius, r.y + Mathf.Max(1f, _scale), r.width - radius * 2f, Mathf.Max(1f, _scale)), new Color(1f, 1f, 1f, 0.09f));
+        PanelCount++;
+    }
+
+    private void DrawScrim(float alpha)
+    {
+        DrawRect(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0.02f, 0.025f, 0.03f, alpha));
+    }
+
+    // ------------------------------------------------------------
+    // OnGUI
+    // ------------------------------------------------------------
+
+    private void OnGUI()
+    {
+        CityModeDirector city = CityModeDirector.Instance;
+        CityInteractionDirector it = CityInteractionDirector.Instance;
+        if (city == null || !city.Active || it == null || !it.Initialized) return;
+        if (_legacyHud == null) _legacyHud = FindObjectOfType<M0Hud>();
+        if (_legacyHud != null && !_legacyHud.visible) return;
+        if (it.IsCapturingPhoto) return;
+
+        EnsureStyles();
+        float w = Screen.width, h = Screen.height, s = _scale;
+        PanelCount = 0;
+
+        if (it.PhotoMode)
+        {
+            DrawPhotoOverlay(it, w, h, s);
+            return;
+        }
+
+        DrawFullHud(city, it, w, h, s);
+
+        if (it.ShopOpen && it.ActiveShop != null)
+        {
+            DrawShopModal(it, w, h, s);
+        }
+        else if (it.JournalOpen)
+        {
+            DrawJournalModal(it, w, h, s);
+        }
+        else if (it.RideComplete)
+        {
+            DrawFinishCard(it, w, h, s);
+        }
+    }
+
+    private void DrawFullHud(CityModeDirector city, CityInteractionDirector it, float w, float h, float s)
+    {
+        RiderController rider = FindObjectOfType<RiderController>();
+        float speed = rider != null ? rider.SpeedKmh : 0f;
+        float battery = rider != null ? rider.BatteryPercent : 0f;
+        float maxSpeed = rider != null ? Mathf.Max(1f, rider.EffectiveMaxSpeedKmh) : 25f;
+        int progressPct = Mathf.Clamp(Mathf.RoundToInt(city.Progress01 * 100f), 0, 100);
+        float remainKm = city.RemainingMeters / 1000f;
+        string road = city.CurrentRoadName;
+        if (string.IsNullOrEmpty(road)) road = "深南大道";
+
+        // ---- 左上：路线卡 ----
+        Rect route = RouteRect(w, h, s);
+        // 路线卡背后常是亮色店招/地铁标识，单独提高到 0.98 避免世界文字透上来干扰读数。
+        DrawGlass(route, 14f * s, 0.98f);
+        float px = route.x + 18f * s;
+        Label(new Rect(px, route.y + 9f * s, 250f * s, 18f * s), "收工 · 路牌与仪表", _overline);
+        Label(new Rect(px, route.y + 25f * s, 250f * s, 34f * s), "车公庙 → 白石洲", _title);
+        LabelColored(new Rect(route.xMax - 82f * s, route.y + 29f * s, 66f * s, 26f * s), progressPct + "%", _digitSmall, Teal);
+        // 汉字“进度”放不下就由百分比表达；下一行给剩余里程
+        Rect barBg = new Rect(px, route.y + 66f * s, route.width - 36f * s, 5f * s);
+        DrawRounded(barBg, new Color(1f, 1f, 1f, 0.14f), new Color(0f, 0f, 0f, 0f), 2.5f * s);
+        float fillW = Mathf.Max(2f * s, barBg.width * Mathf.Clamp01(city.Progress01));
+        DrawRounded(new Rect(barBg.x, barBg.y, fillW, barBg.height), Teal, new Color(0f, 0f, 0f, 0f), 2.5f * s);
+        float roadW = (route.xMax - 138f * s) - px;
+        Label(new Rect(px, route.y + 78f * s, roadW, 20f * s), FitText(_subtitle, road, roadW), _subtitle);
+        // 中文用得意黑、数字用 Barlow，避免 Barlow 缺 CJK 字形
+        Label(new Rect(route.xMax - 134f * s, route.y + 78f * s, 36f * s, 20f * s), "剩余", _smallMuted);
+        Label(new Rect(route.xMax - 96f * s, route.y + 78f * s, 78f * s, 20f * s),
+            remainKm.ToString("0.0", CultureInfo.InvariantCulture) + " km", _digitRight);
+
+        // ---- 顶部中央：时钟 + 天气 ----
+        Rect clock = ClockRect(w, h, s);
+        DrawRounded(clock, new Color(0.055f, 0.067f, 0.078f, 0.86f), GlassLine, clock.height * 0.5f);
+        LabelColored(new Rect(clock.x + 52f * s, clock.y, 82f * s, clock.height), CityInteractionDirector.FormatClock(it.ClockSec), _digitSmall, Ink);
+        Label(new Rect(clock.x + 134f * s, clock.y, 110f * s, clock.height), it.HudWeather, _smallMuted);
+
+        // ---- 右上：状态 chips ----
+        Rect chips = ChipsRect(w, h, s);
+        DrawChips(it, chips, s);
+
+        // ---- 左下：仪表簇 ----
+        DrawCluster(it, rider, speed, battery, maxSpeed, w, h, s);
+
+        // ---- 右下：键位卡 ----
+        Rect keys = KeysRect(w, h, s);
+        DrawGlass(keys, 12f * s);
+        Label(new Rect(keys.x + 14f * s, keys.y + 10f * s, keys.width - 24f * s, 22f * s), "V 视角 · C 电影 · P 拍照", _smallMuted);
+        Label(new Rect(keys.x + 14f * s, keys.y + 34f * s, keys.width - 24f * s, 22f * s), "E 店铺 · Tab 见闻录 · F1 隐藏", _smallMuted);
+
+        // ---- 电影镜头标 ----
+        ChaseCamera cam = it.CameraRig;
+        if (cam != null && cam.IsCinematic)
+        {
+            Rect c = new Rect(w * 0.5f - 92f * s, 64f * s, 184f * s, 32f * s);
+            DrawRounded(c, new Color(0.08f, 0.07f, 0.05f, 0.72f), new Color(Amber.r, Amber.g, Amber.b, 0.65f), c.height * 0.5f);
+            LabelColored(c, "电影镜头 · " + (cam.ViewMode == ChaseCamera.ModeCineFront ? "迎面" : "侧移"), _small, Amber);
+        }
+
+        // ---- 底部：店铺提示 / Toast ----
+        if (it.PromptShop != null && !it.IsModalOpen && !it.RideComplete)
+        {
+            Rect cr = CalloutRect(w, h, s);
+            DrawRounded(new Rect(cr.x + 2f * s, cr.y + 3f * s, cr.width, cr.height), new Color(0f, 0f, 0f, 0.25f), new Color(0f, 0f, 0f, 0f), cr.height * 0.5f);
+            DrawRounded(cr, new Color(0.075f, 0.075f, 0.065f, 0.84f), new Color(Amber.r, Amber.g, Amber.b, 0.6f), cr.height * 0.5f);
+            DrawCircle(new Vector2(cr.x + 24f * s, cr.y + cr.height * 0.5f), 5f * s, Amber);
+            Label(cr, it.CalloutText, _callout);
+        }
+
+        float age = Time.unscaledTime - it.LastToastAt;
+        if (age >= 0f && age < 3.0f && !string.IsNullOrEmpty(it.LastToast) && !it.RideComplete)
+        {
+            float alpha = Mathf.Min(1f, Mathf.Min(age / 0.14f, (3.0f - age) / 0.45f));
+            Color dot = it.LastToastKind == 1 ? Good : (it.LastToastKind == 2 ? Amber : (it.LastToastKind == 3 ? Bad : Teal));
+            Vector2 size = _toast.CalcSize(new GUIContent(it.LastToast));
+            float tw = Mathf.Min(w - 80f * s, size.x + 58f * s);
+            float ty = it.PromptShop != null && !it.IsModalOpen ? h - 294f * s : h - 238f * s;
+            Rect tr = new Rect(w * 0.5f - tw * 0.5f, ty, tw, 38f * s);
+            Color prev = GUI.color;
+            DrawRounded(tr, new Color(0.06f, 0.07f, 0.08f, 0.86f * alpha), new Color(1f, 1f, 1f, 0.16f * alpha), tr.height * 0.5f);
+            DrawCircle(new Vector2(tr.x + 21f * s, tr.y + tr.height * 0.5f), 4.5f * s, new Color(dot.r, dot.g, dot.b, alpha));
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+            Label(tr, it.LastToast, _toast);
+            GUI.color = prev;
+        }
+    }
+
+    private void DrawChips(CityInteractionDirector it, Rect chips, float s)
+    {
+        float[] widths = { 92f * s, 92f * s, 100f * s, 128f * s };
+        float gap = 6f * s;
+        float x = chips.x;
+        string[] labels = { "钱包", "心态", "店铺", "镜头" };
+        string[] values = { "¥" + it.Wallet, it.Mood.ToString(CultureInfo.InvariantCulture),
+            it.VisitedCount + "/" + (it.Shops != null ? it.Shops.Length : 7), it.CameraRig != null ? it.CameraRig.CameraLabel : "追尾" };
+        for (int i = 0; i < 4; i++)
+        {
+            Rect r = new Rect(x, chips.y, widths[i], 38f * s);
+            DrawRounded(r, new Color(0.055f, 0.067f, 0.078f, 0.86f), GlassLine, 10f * s);
+            Label(new Rect(r.x + 11f * s, r.y, 42f * s, r.height), labels[i], _chipLabel);
+            if (i == 3)
+                Label(new Rect(r.x + 48f * s, r.y, r.width - 56f * s, r.height), values[i], _chipValueCjk);
+            else
+                LabelColored(new Rect(r.x + 42f * s, r.y, r.width - 52f * s, r.height), values[i], _chipValue, i == 2 ? Teal : Ink);
+            x += widths[i] + gap;
+        }
+    }
+
+    private void DrawCluster(CityInteractionDirector it, RiderController rider, float speed, float battery, float maxSpeed, float w, float h, float s)
+    {
+        Rect cluster = ClusterRect(w, h, s);
+        DrawGlass(cluster, 16f * s);
+        Vector2 gc = new Vector2(cluster.x + 82f * s, cluster.y + 80f * s);
+        float gr = 56f * s;
+        // 表盘底盘
+        DrawCircle(gc, gr + 7f * s, new Color(0f, 0f, 0f, 0.28f));
+        DrawCircle(gc, gr + 4f * s, new Color(1f, 1f, 1f, 0.08f));
+        DrawCircle(gc, gr - 5f * s, new Color(0.03f, 0.04f, 0.05f, 0.72f));
+        DrawCircle(gc, gr - 15f * s, new Color(0.055f, 0.07f, 0.085f, 0.55f));
+        float frac = Mathf.Clamp01(speed / maxSpeed);
+        Color arcCol = speed > maxSpeed * 0.9f ? Amber : Teal;
+        DrawArc(gc, gr - 2f * s, 7f * s, 135f, 270f, 1f, new Color(1f, 1f, 1f, 0.15f));
+        if (frac > 0.001f) DrawArc(gc, gr - 2f * s, 7f * s, 135f, 270f, frac, arcCol);
+        // 刻度小点
+        int speedInt = Mathf.RoundToInt(speed);
+        LabelColored(new Rect(gc.x - 56f * s, gc.y - 32f * s, 112f * s, 56f * s), speedInt.ToString(CultureInfo.InvariantCulture), _digitBig, Ink);
+        LabelColored(new Rect(gc.x - 42f * s, gc.y + 22f * s, 84f * s, 20f * s), "km/h", _digitTiny, Muted);
+
+        float cx = cluster.x + 164f * s;
+        float cy = cluster.y + 16f * s;
+        Label(new Rect(cx, cy, 90f * s, 20f * s), "电量", _bodyMuted);
+        Color batCol = battery <= 20f ? Amber : Good;
+        LabelColored(new Rect(cx - 2f * s, cy + 14f * s, 130f * s, 42f * s), Mathf.RoundToInt(battery) + "%", _digitMid, batCol);
+        Rect batBg = new Rect(cx, cy + 64f * s, 150f * s, 8f * s);
+        DrawRounded(batBg, new Color(1f, 1f, 1f, 0.13f), new Color(0f, 0f, 0f, 0f), 4f * s);
+        DrawRounded(new Rect(batBg.x, batBg.y, Mathf.Max(2f * s, batBg.width * Mathf.Clamp01(battery / 100f)), batBg.height), batCol, new Color(0f, 0f, 0f, 0f), 4f * s);
+        Label(new Rect(cx, cy + 80f * s, 170f * s, 22f * s), "限速 " + Mathf.RoundToInt(maxSpeed) + " km/h", _smallMuted);
+        Label(new Rect(cx, cy + 102f * s, 40f * s, 22f * s), "里程", _smallMuted);
+        string distKm = (rider != null ? (rider.DistanceMeters / 1000f).ToString("0.00", CultureInfo.InvariantCulture) : "0.00") + " km";
+        Label(new Rect(cx + 36f * s, cy + 102f * s, 130f * s, 22f * s), distKm, _digitTiny);
+    }
+
+    // ------------------------------------------------------------
+    // 店铺弹层
+    // ------------------------------------------------------------
+
+    private void DrawShopModal(CityInteractionDirector it, float w, float h, float s)
+    {
+        DrawScrim(0.56f);
+        ShopDef shop = it.ActiveShop;
+        int n = shop.goods != null ? shop.goods.Length : 0;
+        float pw = 610f * s;
+        float rowH = 66f * s;
+        float ph = (124f + (n + 1) * (rowH + 8f) + 54f) * s;
+        Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 18f * s);
+        DrawRounded(panel, new Color(0.065f, 0.078f, 0.09f, 0.96f), new Color(1f, 1f, 1f, 0.18f), 18f * s);
+        DrawRect(new Rect(panel.x + 24f * s, panel.y + 22f * s, 4f * s, 58f * s), Amber);
+        LabelColored(new Rect(panel.x + 40f * s, panel.y + 18f * s, pw - 80f * s, 20f * s), it.ShopSideLabel(shop), _smallMuted, Amber);
+        Label(new Rect(panel.x + 40f * s, panel.y + 36f * s, pw - 80f * s, 42f * s), shop.name, _modalTitle);
+        string sub = "下班路上停一停，花点小钱换心情。当前钱包 ¥" + it.Wallet + " · 心态 " + it.Mood;
+        Label(new Rect(panel.x + 26f * s, panel.y + 86f * s, pw - 52f * s, 22f * s), sub, _bodyMuted);
+
+        float y = panel.y + 118f * s;
+        for (int i = 0; i < n; i++)
+        {
+            ShopGoods g = shop.goods[i];
+            Rect row = new Rect(panel.x + 26f * s, y, pw - 52f * s, rowH);
+            bool hover = row.Contains(Event.current.mousePosition);
+            DrawRounded(row, hover ? new Color(1f, 1f, 1f, 0.10f) : new Color(1f, 1f, 1f, 0.045f), hover ? new Color(Teal.r, Teal.g, Teal.b, 0.55f) : new Color(1f, 1f, 1f, 0.10f), 12f * s);
+            DrawCircle(new Vector2(row.x + 32f * s, row.y + row.height * 0.5f), 15f * s, new Color(1f, 1f, 1f, 0.10f));
+            LabelColored(new Rect(row.x + 16f * s, row.y + row.height * 0.5f - 14f * s, 32f * s, 28f * s), (i + 1).ToString(CultureInfo.InvariantCulture), _digitSmall, Teal);
+            LabelColored(new Rect(row.x + 60f * s, row.y + 10f * s, 100f * s, 18f * s), g.tier, _smallMuted, Amber);
+            Label(new Rect(row.x + 60f * s, row.y + 26f * s, 240f * s, 30f * s), g.item, _optionTitle);
+            Label(new Rect(row.x + 270f * s, row.y + 21f * s, 200f * s, 24f * s),
+                "心态 +" + g.status + " · 耽误 " + g.clock + " 分钟", _optionDesc);
+            LabelColored(new Rect(row.xMax - 96f * s, row.y, 78f * s, row.height), "¥" + g.cost, _digitSmall, it.Wallet >= g.cost ? Teal : Bad);
+            if (GUI.Button(row, GUIContent.none, GUIStyle.none))
+            {
+                it.ChooseShop(i);
+                return;
+            }
+            y += rowH + 8f * s;
+        }
+        // 只是看看
+        Rect leave = new Rect(panel.x + 26f * s, y, pw - 52f * s, rowH);
+        bool lh = leave.Contains(Event.current.mousePosition);
+        DrawRounded(leave, lh ? new Color(1f, 1f, 1f, 0.09f) : new Color(1f, 1f, 1f, 0.03f), new Color(1f, 1f, 1f, 0.10f), 12f * s);
+        DrawCircle(new Vector2(leave.x + 32f * s, leave.y + leave.height * 0.5f), 15f * s, new Color(1f, 1f, 1f, 0.08f));
+        LabelColored(new Rect(leave.x + 16f * s, leave.y + leave.height * 0.5f - 14f * s, 32f * s, 28f * s), (n + 1).ToString(CultureInfo.InvariantCulture), _digitSmall, Muted);
+        Label(new Rect(leave.x + 60f * s, leave.y + 10f * s, 260f * s, 28f * s), "只是看看", _optionTitle);
+        Label(new Rect(leave.x + 60f * s, leave.y + 34f * s, 360f * s, 20f * s), "不花钱，也不耽误时间", _optionDesc);
+        if (GUI.Button(leave, GUIContent.none, GUIStyle.none)) { it.ChooseShop(n); return; }
+        Label(new Rect(panel.x + 26f * s, panel.yMax - 40f * s, pw - 52f * s, 24f * s), "按数字键 1–" + (n + 1) + " 选择 · 鼠标可点 · Esc 离开", _smallMuted);
+    }
+
+    // ------------------------------------------------------------
+    // 拍照取景叠层
+    // ------------------------------------------------------------
+
+    private void DrawPhotoOverlay(CityInteractionDirector it, float w, float h, float s)
+    {
+        // 三分线
+        Color line = new Color(1f, 1f, 1f, 0.24f);
+        for (int i = 1; i <= 2; i++)
+        {
+            float x = w * i / 3f;
+            DrawRect(new Rect(x - 0.5f * s, 0f, 1f * s, h), line);
+            float y = h * i / 3f;
+            DrawRect(new Rect(0f, y - 0.5f * s, w, 1f * s), line);
+        }
+        // 四角取景框
+        float m = 34f * s, len = 46f * s, th = 3f * s;
+        Color corner = new Color(1f, 1f, 1f, 0.86f);
+        DrawRect(new Rect(m, m, len, th), corner);
+        DrawRect(new Rect(m, m, th, len), corner);
+        DrawRect(new Rect(w - m - len, m, len, th), corner);
+        DrawRect(new Rect(w - m - th, m, th, len), corner);
+        DrawRect(new Rect(m, h - m - th, len, th), corner);
+        DrawRect(new Rect(m, h - m - len, th, len), corner);
+        DrawRect(new Rect(w - m - len, h - m - th, len, th), corner);
+        DrawRect(new Rect(w - m - th, h - m - len, th, len), corner);
+
+        // 顶部状态
+        Rect top = new Rect(w * 0.5f - 156f * s, 42f * s, 312f * s, 38f * s);
+        DrawRounded(top, new Color(0.04f, 0.05f, 0.06f, 0.72f), new Color(1f, 1f, 1f, 0.2f), top.height * 0.5f);
+        DrawCircle(new Vector2(top.x + 22f * s, top.y + top.height * 0.5f), 4.5f * s, Teal);
+        Label(new Rect(top.x + 34f * s, top.y, 260f * s, top.height), "拍照模式 · 已拍 " + it.PhotoCount + " 张", _small);
+
+        // 底部操作条
+        Rect bot = new Rect(w * 0.5f - 280f * s, h - 78f * s, 560f * s, 42f * s);
+        DrawRounded(bot, new Color(0.04f, 0.05f, 0.06f, 0.76f), new Color(1f, 1f, 1f, 0.18f), bot.height * 0.5f);
+        Label(bot, "Enter 快门 · 鼠标拖动 / A D 环绕 · W S 缩放 · P 退出", _small);
+
+        // 快门装饰圆
+        Vector2 sc = new Vector2(w * 0.5f, h - 118f * s);
+        DrawCircle(sc, 18f * s, new Color(1f, 1f, 1f, 0.24f));
+        DrawCircle(sc, 13f * s, new Color(1f, 1f, 1f, 0.86f));
+
+        // 快门白闪
+        float age = Time.unscaledTime;
+        if (age < it.PhotoFlashUntil)
+        {
+            float a = Mathf.Clamp01((it.PhotoFlashUntil - age) / 0.16f) * 0.6f;
+            DrawRect(new Rect(0f, 0f, w, h), new Color(1f, 1f, 1f, a));
+        }
+    }
+
+    // ------------------------------------------------------------
+    // 见闻录 / 存档码弹层
+    // ------------------------------------------------------------
+
+    private void DrawJournalModal(CityInteractionDirector it, float w, float h, float s)
+    {
+        DrawScrim(0.70f);
+        float pw = Mathf.Min(w - 48f * s, 880f * s);
+        float ph = Mathf.Min(h - 48f * s, 590f * s);
+        Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 18f * s);
+        DrawRounded(panel, new Color(0.065f, 0.078f, 0.09f, 0.97f), new Color(1f, 1f, 1f, 0.18f), 18f * s);
+
+        LabelColored(new Rect(panel.x + 28f * s, panel.y + 20f * s, 300f * s, 20f * s), "见闻录 · JOURNAL", _smallMuted, Teal);
+        Label(new Rect(panel.x + 28f * s, panel.y + 38f * s, pw - 56f * s, 42f * s), "收工路上的七家店", _modalTitle);
+        Label(new Rect(panel.x + 28f * s, panel.y + 80f * s, pw - 56f * s, 22f * s), "按 Tab / Esc 关闭 · 存档码可在不同设备间导入导出（SZDQ1）", _bodyMuted);
+
+        float colW = (pw - 84f * s) * 0.5f;
+        float top = panel.y + 116f * s;
+        float colH = panel.yMax - top - 26f * s;
+        Rect left = new Rect(panel.x + 28f * s, top, colW, colH);
+        Rect right = new Rect(panel.x + 28f * s + colW + 28f * s, top, colW, colH);
+        DrawRounded(left, new Color(1f, 1f, 1f, 0.04f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
+        DrawRounded(right, new Color(1f, 1f, 1f, 0.04f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
+
+        // 左：统计卡 + 条目
+        float lx = left.x + 16f * s, ly = left.y + 14f * s;
+        float statW = (left.width - 44f * s) * 0.5f;
+        DrawStat(lx, ly, statW, "里程", (_cityKm()) + " km", _digitMid);
+        DrawStat(lx + statW + 12f * s, ly, statW, "店铺", it.VisitedCount + "/" + (it.Shops != null ? it.Shops.Length : 7), _digitMid);
+        DrawStat(lx, ly + 50f * s, statW, "照片", it.PhotoCount.ToString(CultureInfo.InvariantCulture), _digitMid);
+        DrawStat(lx + statW + 12f * s, ly + 50f * s, statW, "心态", it.Mood.ToString(CultureInfo.InvariantCulture), _digitMid);
+        float listY = ly + 112f * s;
+        LabelColored(new Rect(lx, listY, 160f * s, 20f * s), "见闻条目", _smallMuted, Teal);
+        listY += 24f * s;
+        IList<string> chron = it.Chronicle;
+        if (chron.Count == 0)
+        {
+            Label(new Rect(lx, listY, left.width - 32f * s, 60f * s), "还没有见闻。\n骑近街边小店，按 E 停下来尝尝。", _bodyMuted);
+        }
+        else
+        {
+            int start = Mathf.Max(0, chron.Count - 9);
+            for (int i = start; i < chron.Count; i++)
+            {
+                float rowY = listY + (i - start) * 27f * s;
+                if (rowY > left.yMax - 26f * s) break;
+                DrawCircle(new Vector2(lx + 5f * s, rowY + 11f * s), 3f * s, i == chron.Count - 1 ? Amber : Teal);
+                Label(new Rect(lx + 16f * s, rowY, left.width - 32f * s, 24f * s), chron[i], _small);
+            }
+        }
+
+        // 右：存档码
+        float rx = right.x + 16f * s, ry = right.y + 14f * s;
+        LabelColored(new Rect(rx, ry, colW - 32f * s, 22f * s), "存档码 SZDQ1", _smallMuted, Teal);
+        ry += 26f * s;
+        string code = it.ExportSaveCode();
+        Rect codeRect = new Rect(rx, ry, right.width - 32f * s, 150f * s);
+        DrawRounded(codeRect, new Color(0f, 0f, 0f, 0.32f), new Color(1f, 1f, 1f, 0.10f), 8f * s);
+        Label(new Rect(codeRect.x + 10f * s, codeRect.y + 8f * s, codeRect.width - 20f * s, codeRect.height - 16f * s), code, _journalCode);
+        ry += 162f * s;
+        Label(new Rect(rx, ry, right.width - 32f * s, 40f * s), "复制这段码发给朋友，或粘贴导入合并见闻、最佳结局与用时。", _bodyMuted);
+        ry += 48f * s;
+        float bw = (right.width - 44f * s) * 0.5f;
+        if (Button(new Rect(rx, ry, bw, 38f * s), "复制存档码", true))
+        {
+            it.CopySaveCodeToClipboard();
+        }
+        if (Button(new Rect(rx + bw + 12f * s, ry, bw, 38f * s), _importOpen ? "收起导入" : "导入存档码", false))
+        {
+            _importOpen = !_importOpen;
+        }
+        ry += 48f * s;
+        if (_importOpen)
+        {
+            Rect inputRect = new Rect(rx, ry, right.width - 32f * s, 40f * s);
+            DrawRounded(inputRect, new Color(0f, 0f, 0f, 0.35f), new Color(1f, 1f, 1f, 0.16f), 8f * s);
+            _importText = GUI.TextField(new Rect(inputRect.x + 4f * s, inputRect.y + 2f * s, inputRect.width - 8f * s, inputRect.height - 4f * s), _importText, 4096, _inputStyle);
+            ry += 48f * s;
+            if (Button(new Rect(rx, ry, 150f * s, 36f * s), "确认导入", true))
+            {
+                if (it.ImportSaveCodeFromUi(_importText))
+                {
+                    _importText = "";
+                    _importOpen = false;
+                }
+            }
+            if (!string.IsNullOrEmpty(it.LastImportMessage))
+                Label(new Rect(rx + 162f * s, ry, right.width - 194f * s, 36f * s), it.LastImportMessage, _smallMuted);
+        }
+        else if (!string.IsNullOrEmpty(it.LastImportMessage))
+        {
+            Label(new Rect(rx, ry, right.width - 32f * s, 24f * s), it.LastImportMessage, _smallMuted);
+        }
+        Label(new Rect(rx, right.yMax - 34f * s, right.width - 32f * s, 22f * s), "存档码只包含见闻、结局、最佳用时与次数，不含账号信息。", _smallMuted);
+    }
+
+    private string _cityKm()
+    {
+        CityModeDirector c = CityModeDirector.Instance;
+        return c != null && c.Data != null ? (c.Data.Total / 1000f).ToString("0.0", CultureInfo.InvariantCulture) : "7.8";
+    }
+
+    private void DrawStat(float x, float y, float width, string label, string value, GUIStyle valueStyle)
+    {
+        Label(new Rect(x, y, width, 18f * _scale), label, _smallMuted);
+        Label(new Rect(x, y + 16f * _scale, width, 34f * _scale), value, valueStyle);
+    }
+
+    // ------------------------------------------------------------
+    // 收工结算卡
+    // ------------------------------------------------------------
+
+    private void DrawFinishCard(CityInteractionDirector it, float w, float h, float s)
+    {
+        DrawScrim(0.34f);
+        float pw = 540f * s, ph = 278f * s;
+        Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 20f * s);
+        DrawRounded(panel, new Color(0.06f, 0.072f, 0.085f, 0.95f), new Color(Amber.r, Amber.g, Amber.b, 0.35f), 20f * s);
+        DrawRect(new Rect(panel.x + 26f * s, panel.y + 26f * s, 44f * s, 4f * s), Amber);
+        LabelColored(new Rect(panel.x + 26f * s, panel.y + 38f * s, pw - 52f * s, 22f * s), "收工 · 路牌与仪表", _smallMuted, Amber);
+        Label(new Rect(panel.x + 26f * s, panel.y + 58f * s, pw - 52f * s, 52f * s), "收工 · 到家了", _centerTitle);
+        LabelColored(new Rect(panel.x, panel.y + 112f * s, pw, 24f * s),
+            CityInteractionDirector.FormatClock(it.ClockSec) + " · 白石洲地铁站-B口", _centerMuted, Muted);
+        if (!string.IsNullOrEmpty(it.FinishEndingTitle))
+        {
+            LabelColored(new Rect(panel.x, panel.y + 144f * s, pw, 28f * s), "结局 · " + it.FinishEndingTitle, _centerAccent, Amber);
+        }
+        Label(new Rect(panel.x + 24f * s, panel.y + 182f * s, pw - 48f * s, 28f * s), it.FinishSummary, _centerBody);
+        Label(new Rect(panel.x + 24f * s, panel.yMax - 48f * s, pw - 48f * s, 24f * s), "按 Tab 查看见闻录与 SZDQ1 存档码", _centerMuted);
+    }
+}

@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-19T05:53:53.280Z",
+  "ranAt": "2026-12-19T13:11:06.165Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 67,
-    "passed": 67,
+    "total": 70,
+    "passed": 70,
     "failed": 0
   },
   "errors": [],
@@ -333,6 +333,16 @@
         "path": "P8.1-城市视觉返工-20261219/win-city-probe.json",
         "pass": true,
         "subChecks": 12,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P9 界面与交互补齐：pass=true 且 10 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P9-界面与交互补齐-20261219/win-p9-probe.json",
+        "pass": true,
+        "subChecks": 10,
         "failed": []
       }
     },
@@ -1134,6 +1144,75 @@
         "budgetDrawCalls": 600,
         "budgetTriangles": 2500000
       }
+    },
+    {
+      "name": "P9 探针独立复核：得意黑+Barlow 字体/三分辨率布局自检、第一人称 3D 仪表可见、10 骨骼行人、5 机位+电影镜头自动回落、7 店 16 商品、拍照、SZDQ1 导入导出合并、收工结算、7 张 RT 图，10/10 子项通过",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "hudOk": true,
+        "dashOk": true,
+        "lifeOk": true,
+        "camOk": true,
+        "shopsOk": true,
+        "photoOk": true,
+        "journalSaveOk": true,
+        "finishOk": true,
+        "rtOk": true,
+        "rtFiles": 7,
+        "codeLength": 543,
+        "mergedRuns": 3,
+        "finishSummary": "里程 7.8 km · 心态 100 · 花费 ¥48 · 见闻 9 · 照片 1"
+      }
+    },
+    {
+      "name": "P9 包内实跑：新包 result=Succeeded / error CS 0；25 mesh 世界、7 店 7 摊位、仪表就绪；P9 巡览 TOUR BEGIN/FINISH 产出 8 张 1280x720 正式 HUD 截图（>300KB/张）、无异常",
+      "ok": true,
+      "detail": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 288.94,
+        "worldOk": true,
+        "readyOk": true,
+        "tourOk": true,
+        "namesOk": true,
+        "sizesOk": true,
+        "noException": true,
+        "shots": [
+          {
+            "name": "city-p9-01-正式HUD-追尾.png",
+            "bytes": 1163767
+          },
+          {
+            "name": "city-p9-02-第一人称-3D仪表.png",
+            "bytes": 1185500
+          },
+          {
+            "name": "city-p9-03-电影镜头-侧移.png",
+            "bytes": 854174
+          },
+          {
+            "name": "city-p9-04-店铺外摆与提示.png",
+            "bytes": 922766
+          },
+          {
+            "name": "city-p9-05-店铺互动菜单.png",
+            "bytes": 661839
+          },
+          {
+            "name": "city-p9-06-拍照模式.png",
+            "bytes": 915205
+          },
+          {
+            "name": "city-p9-07-见闻录与存档码.png",
+            "bytes": 453514
+          },
+          {
+            "name": "city-p9-08-收工结算.png",
+            "bytes": 678417
+          }
+        ]
+      }
     }
   ],
   "metrics": {
@@ -1196,6 +1275,11 @@
       "P8.1 城市视觉返工": {
         "pass": true,
         "subChecks": 12,
+        "failed": []
+      },
+      "P9 界面与交互补齐": {
+        "pass": true,
+        "subChecks": 10,
         "failed": []
       }
     },
@@ -2258,6 +2342,69 @@
         "maxTriangles": 1013839,
         "budgetDrawCalls": 600,
         "budgetTriangles": 2500000
+      }
+    },
+    "p9Evidence": {
+      "probe": {
+        "pass": true,
+        "hudOk": true,
+        "dashOk": true,
+        "lifeOk": true,
+        "camOk": true,
+        "shopsOk": true,
+        "photoOk": true,
+        "journalSaveOk": true,
+        "finishOk": true,
+        "rtOk": true,
+        "rtFiles": 7,
+        "codeLength": 543,
+        "mergedRuns": 3,
+        "finishSummary": "里程 7.8 km · 心态 100 · 花费 ¥48 · 见闻 9 · 照片 1"
+      },
+      "package": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 288.94,
+        "worldOk": true,
+        "readyOk": true,
+        "tourOk": true,
+        "namesOk": true,
+        "sizesOk": true,
+        "noException": true,
+        "shots": [
+          {
+            "name": "city-p9-01-正式HUD-追尾.png",
+            "bytes": 1163767
+          },
+          {
+            "name": "city-p9-02-第一人称-3D仪表.png",
+            "bytes": 1185500
+          },
+          {
+            "name": "city-p9-03-电影镜头-侧移.png",
+            "bytes": 854174
+          },
+          {
+            "name": "city-p9-04-店铺外摆与提示.png",
+            "bytes": 922766
+          },
+          {
+            "name": "city-p9-05-店铺互动菜单.png",
+            "bytes": 661839
+          },
+          {
+            "name": "city-p9-06-拍照模式.png",
+            "bytes": 915205
+          },
+          {
+            "name": "city-p9-07-见闻录与存档码.png",
+            "bytes": 453514
+          },
+          {
+            "name": "city-p9-08-收工结算.png",
+            "bytes": 678417
+          }
+        ]
       }
     }
   }
