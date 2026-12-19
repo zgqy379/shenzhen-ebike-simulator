@@ -589,6 +589,24 @@ public static class WinAudioProbe
         bool r01Shape = r01 != null && r01.Length == 2 && r01[1].Delay > 0.5f && r01[1].Bus == "sfx";
         _checks["cueTable"] = cueEntries == 43 && allCuesLoaded && visualOk && r01Shape;
 
+        // P5.1 听感返工：主总线保护（AudioListener 上 AudioMasterGuard）安装、处理帧数与传递函数
+        float redSilent = AudioMasterGuard.ComputeReductionDb(0.25f);
+        float redAt0 = AudioMasterGuard.ComputeReductionDb(1.0f);
+        float redLoud = AudioMasterGuard.ComputeReductionDb(10.0f);
+        bool guardAttached = _director != null && _director.MasterGuardAttached;
+        bool guardProcessing = _director != null && _director.MasterGuardProcessing;
+        bool guardMath = Mathf.Abs(redSilent) < 0.001f && Mathf.Abs(redAt0 - 3.6f) < 0.02f && Mathf.Abs(redLoud - 21.0f) < 0.05f
+            && Mathf.Abs(AudioMasterGuard.ThresholdDb - (-6.0f)) < 0.001f
+            && Mathf.Abs(AudioMasterGuard.Ratio - 2.5f) < 0.001f
+            && Mathf.Abs(AudioMasterGuard.CeilingDb - (-1.0f)) < 0.001f;
+        _checks["masterGuard"] = guardAttached && guardMath;
+        _notes["masterGuard"] = "attached=" + guardAttached + " processing=" + guardProcessing
+            + " frames=" + (_director != null ? _director.MasterGuardProcessedFrames : 0)
+            + " peakRedDb=" + F3(_director != null ? _director.MasterGuardPeakReductionDb : 0f)
+            + " red(0.25/1.0/10.0)=" + F3(redSilent) + "/" + F3(redAt0) + "/" + F3(redLoud)
+            + " thunderGains=" + F3(AudioDirector.ThunderTickGain) + "/" + F3(AudioDirector.ThunderStrikeGain)
+            + " minInterval=" + F3(AudioDirector.ThunderStrikeMinInterval);
+
         if (!_checks.ContainsKey("cueR01")) _checks["cueR01"] = false;
         if (!_checks.ContainsKey("cueDedupe")) _checks["cueDedupe"] = false;
         if (!_checks.ContainsKey("uiVehicleApi")) _checks["uiVehicleApi"] = false;
@@ -656,6 +674,13 @@ public static class WinAudioProbe
         summary.Set("duckLogCount", JsonValue.Number(_director != null ? _director.DuckLogCount : 0));
         summary.Set("sectionLogCount", JsonValue.Number(_director != null ? _director.SectionLogCount : 0));
         summary.Set("sfxCount", JsonValue.Number(_director != null ? _director.SfxCount : 0));
+        summary.Set("masterGuardAttached", JsonValue.Bool(_director != null && _director.MasterGuardAttached));
+        summary.Set("masterGuardProcessing", JsonValue.Bool(_director != null && _director.MasterGuardProcessing));
+        summary.Set("masterGuardProcessedFrames", JsonValue.Number(_director != null ? _director.MasterGuardProcessedFrames : 0));
+        summary.Set("masterGuardPeakReductionDb", JsonValue.Number(double.Parse(F3(_director != null ? _director.MasterGuardPeakReductionDb : 0f), CultureInfo.InvariantCulture)));
+        summary.Set("thunderTickGain", JsonValue.Number(double.Parse(F3(AudioDirector.ThunderTickGain), CultureInfo.InvariantCulture)));
+        summary.Set("thunderStrikeGain", JsonValue.Number(double.Parse(F3(AudioDirector.ThunderStrikeGain), CultureInfo.InvariantCulture)));
+        summary.Set("thunderStrikeMinInterval", JsonValue.Number(double.Parse(F3(AudioDirector.ThunderStrikeMinInterval), CultureInfo.InvariantCulture)));
         root.Set("summary", summary);
 
         JsonValue notes = JsonValue.NewObject();

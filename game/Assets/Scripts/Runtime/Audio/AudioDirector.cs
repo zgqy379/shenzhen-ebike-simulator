@@ -10,7 +10,8 @@ using UnityEngine;
 ///   环境 11 路（bedCity … ambVillage）按路段 + 雨量遮挡（S4 骑楼 0.62 / S1 楼宇 0.78）+ 暂停/拍照压低做 0.45 s 指数平滑；
 ///   一次性层：事件 cue 表（43 个事件 id → 48 项清单里的 clip，含 gain/delay/pan/bus）、UI 4 音、载具边沿 3 音（加速/刹车/转向）、
 ///   喇叭（H 键，0.22 s 冷却）、碰撞/摔倒、outcome/sting；
-///   雷声：雨量 >0.55 时 12 s 首冷却后 16–38 s 随机播 thunder1/2（0.5 增益，声像 ±0.6），闪电瞬间 ThunderStrike()（0.6 增益，amb 总线）。
+///   雷声：雨量 >0.55 时 12 s 首冷却后 16–38 s 随机播 thunder1/2（0.42 增益，声像 ±0.6），闪电瞬间 ThunderStrike()（0.45 增益，最小间隔 2.5 s，amb 总线，P5.1 听感返工）。
+///   P5.1：AudioMasterGuard 挂在 AudioListener（主总线前馈压缩限幅），诊断见 MasterGuard* 属性。
 /// 素材：Resources/Audio/Play/&lt;file&gt;（48 项 Ogg Vorbis，由 tools/export_win_audio.py 从 web/play/audio/*.ogg(Opus) 原样转码），
 ///       清单 Config/Audio/play_audio_manifest.json（随 ConfigBundle 进包）。
 /// 连续电机声继续由 MotorSound.cs 物理合成负责（P0 已验证）；清单里的 motor_ride.ogg 作废层素材随包加载但不参与混音，见规划文档边界说明。
@@ -142,6 +143,12 @@ public sealed class AudioDirector : MonoBehaviour
     private float _prevBrake;
     private float _prevSteer;
     private float _thunderCooldown = ThunderInitialCooldown;
+    private float _lastThunderStrikeUnscaled = -999f;
+    private bool _loggedMasterGuardProcessing;
+    private bool _loggedMasterGuardActive;
+    public const float ThunderTickGain = 0.42f;
+    public const float ThunderStrikeGain = 0.45f;
+    public const float ThunderStrikeMinInterval = 2.5f;
     private int _lastFlashes = -1;
     private float _nextBridgeLookupAt;
     private float[] _musicSmoothed = new float[4];
@@ -480,6 +487,12 @@ public sealed class AudioDirector : MonoBehaviour
         _clipsByKey.TryGetValue("vehChain", out chainClip);
         _chainSource = CreateLoop("Audio_Veh_chain", chainClip, 128);
 
+        // P5.1 主总线保护（等价 Web DynamicsCompressor + 真峰值保护），挂在 AudioListener 上接管最终混音
+        AudioMasterGuard guard = AudioMasterGuard.EnsureAttached();
+        Debug.Log("[Audio] masterGuard(attached=" + (guard != null) + ", listener=" + (guard != null ? guard.name : "-")
+            + ", thresholdDb=" + F(AudioMasterGuard.ThresholdDb, "F1") + ", ratio=" + F(AudioMasterGuard.Ratio, "F1")
+            + ", ceilingDb=" + F(AudioMasterGuard.CeilingDb, "F1") + ")");
+
         for (int i = 0; i < SfxPoolSize; i++)
         {
             GameObject go = new GameObject("Audio_SfxPool_" + i);
@@ -557,6 +570,11 @@ public sealed class AudioDirector : MonoBehaviour
         }
     }
 
+    public bool MasterGuardAttached { get { return AudioMasterGuard.Instance != null; } }
+    public bool MasterGuardProcessing { get { AudioMasterGuard g = AudioMasterGuard.Instance; return g != null && g.IsProcessing; } }
+    public int MasterGuardProcessedFrames { get { AudioMasterGuard g = AudioMasterGuard.Instance; return g != null ? g.ProcessedFrames : 0; } }
+    public float MasterGuardPeakReductionDb { get { AudioMasterGuard g = AudioMasterGuard.Instance; return g != null ? g.PeakReductionDb : 0f; } }
+    public float MasterGuardCurrentReductionDb { get { AudioMasterGuard g = AudioMasterGuard.Instance; return g != null ? g.CurrentReductionDb : 0f; } }
     public int PoolCount { get { return _pool.Count; } }
     public int PendingShotCount { get { return _pending.Count; } }
     public uint RngState { get { return _rng; } }
@@ -709,6 +727,19 @@ public sealed class AudioDirector : MonoBehaviour
 
         SyncFromScene(now);
 
+        if (!_loggedMasterGuardProcessing && MasterGuardProcessing)
+        {
+            _loggedMasterGuardProcessing = true;
+            Debug.Log("[Audio] masterGuardProcessing(frames=" + MasterGuardProcessedFrames + ", sampleRate=" + AudioSettings.outputSampleRate
+                + ", peakReductionDb=" + F(MasterGuardPeakReductionDb, "F2") + ")");
+        }
+        if (!_loggedMasterGuardActive && MasterGuardProcessing && MasterGuardPeakReductionDb > 0.05f)
+        {
+            _loggedMasterGuardActive = true;
+            Debug.Log("[Audio] masterGuardActive(frames=" + MasterGuardProcessedFrames + ", peakReductionDb=" + F(MasterGuardPeakReductionDb, "F2")
+                + ", currentReductionDb=" + F(MasterGuardCurrentReductionDb, "F2") + ")");
+        }
+
         if (!string.IsNullOrEmpty(_activeEventId) && _activeEventHoldUntil > 0f && now >= _activeEventHoldUntil)
         {
             _activeEventId = null;
@@ -796,7 +827,7 @@ public sealed class AudioDirector : MonoBehaviour
                 _thunderCooldown = 16f + Rnd() * 22f;
                 string name = Rnd() < 0.5f ? "thunder1" : "thunder2";
                 float pan = (Rnd() * 2f - 1f) * 0.6f;
-                if (PlaySfx(name, 0.5f, 1f, pan, 0f, "sfx", false))
+                if (PlaySfx(name, ThunderTickGain, 1f, pan, 0f, "sfx", false))
                 {
                     ThunderCount++;
                     LastThunderName = name;
@@ -812,13 +843,18 @@ public sealed class AudioDirector : MonoBehaviour
     public void PrimeThunderCooldown(float seconds)
     {
         _thunderCooldown = seconds;
+        _lastThunderStrikeUnscaled = -999f;
     }
 
     public bool ThunderStrike()
     {
+        // P5.1：闪电 strike 最小间隔 2.5 s，避免暴雨 64 s 内 12 连击；被节流的 strike 不消耗 RNG，
+        // 探针单次调用与 Web 同序（rolls[14],[15] 仍对应本次 name/pan）。
+        if (Time.unscaledTime - _lastThunderStrikeUnscaled < ThunderStrikeMinInterval) return false;
+        _lastThunderStrikeUnscaled = Time.unscaledTime;
         string name = Rnd() < 0.5f ? "thunder1" : "thunder2";
         float pan = (Rnd() * 2f - 1f) * 0.55f;
-        bool ok = PlaySfx(name, 0.6f, 1f, pan, 0f, "amb", false);
+        bool ok = PlaySfx(name, ThunderStrikeGain, 1f, pan, 0f, "amb", false);
         if (ok)
         {
             StrikeCount++;

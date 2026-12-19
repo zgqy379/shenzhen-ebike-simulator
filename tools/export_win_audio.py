@@ -82,6 +82,12 @@ def main(argv):
         if abs(dur - exp) > DURATION_TOLERANCE_S and abs(dur - exp) / max(exp, 0.01) > 0.01:
             bad_dur.append((meta["file"], exp, round(dur, 3)))
 
+    if not check_only:
+        master = ROOT / "tools" / "audio" / "master_win_audio.py"
+        if not master.exists():
+            raise SystemExit("缺少 P5.1 舒适化母带脚本：" + str(master))
+        subprocess.check_call([sys.executable, str(master)])
+
     out_manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     same = out_manifest == manifest
     print("[win-audio] entries=%d layers=%s converted=%d missing=%d bad_dur=%d total_mb=%.2f manifest_equal=%s"
