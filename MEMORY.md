@@ -355,6 +355,15 @@
 - R7 回归：capture 7/7 errors=0 交互全 true；`city-smoke` GPU 54/55（唯一失败 `perf: 电影画质 fps 20.2≥24`，R5 同款既有 flake，证据 `验收/M0/迭代闭环/visual-r7-smoke/`）；`iteration-review` 57/58（唯一失败 T-01 经典开始面板 403>374 旧项，0 控制台/网络错）；`play-smoke` GPU 68/69（classic 同款旧项，0 控制台错）；LF `CRLF files: none`。这 3 个失败均与 R7 两个改动文件无关，未隐藏、未改无关文件。
 - 坑：Gobkit 行人本身就是 Q 版，缩 GLB 无效；倒影画布 `destination-in/out` 会废 alpha，须纯像素算 alpha；路灯 `glowMesh` 259 个地面光晕会成底部巨型琥珀块；倒影必须沿切线且处于镜头可见侧；`city-smoke`/`iteration-review`/`play-smoke` 共同写结果 JSON，按 GPU 最后跑覆盖 lite。
 
+## 2026-12-19 Web 城市模式视觉迭代 R8（清 R7 评审 P2，实测）
+
+- 提交：`ddb06f3`（代码 + `验收/M0/迭代闭环/视觉迭代-20261218/{视觉迭代报告-R8清P2.md,shots-r8/*,reviews/review-r8.md}` + `visual-r8-smoke/`，本地 main 未 push；前序 R7 `fa14603`）。
+- R8 关键代码：`city_map.js` `GROUND_BAYS=16`、底商画布 4096×256、字号 `min(24, floor((bw-44)/len))`；底商 U 改整圈连续 `su=wsign>0?-1:1`、`gu0=groundOff+su*perim/(G.bay*16)`、`gu1=groundOff+su*(perim+el)/(G.bay*16)`；sign/win 材质 `polygonOffset:true,factor:-2,units:-2`，灯箱背板 0.17、橱窗 0.09；blade y=4.85；`streakTex` 5 条窄亮核 + 34 条细断纹，特征倒影 03 s303.5/s308/s312.5、05/07 s648.3/s652.5/s658；`addBox` 内层 `quad(p0,p1,p2,p3,...)` 修复颜色 NaN；树冠 emissive 随 lamp 联动。`characters.js` 行人 4.5m 最小间距避让、4 名 `browse` 浏览者、`rate 3.7–4.65/legAmp .34–.48/armAmp .23–.35/yawJit ±.05`、`ped-contact-shadows` InstancedMesh（canvas 64 径向渐变、opacity .55、y=Y+0.012、depthWrite false）。`city_main.js` `LOOKS.day` sunPos `[74,31,-40]`、sunI 5.65、hemiI .60、exposure 1.02、bounceCool 1.45、fogDensity .00070；sky sunDir 绕 Y 偏转 0.45 rad。
+- **关键坑（重要）**：`addBox` 内层 `quad` 形参 `b` 遮蔽外层蓝色通道 `b`，`col.push(r,g,b)` 把顶点数组写进 Float32 颜色属性 → `roofs` 3480 个 NaN，屋顶机房/天线被 GPU 渲染成亮黄（06 塔顶黄块真因）。用 `page.evaluate` 逐网格隐藏 + Raycaster + 颜色属性扫描定位；不要凭画面猜 z-fighting/太阳。`makeBladeTex` 05 竖招切顶靠 y 5.4→4.85 解决；05 报刊亭点阵花屏靠 `polygonOffset` + 拉开背板解决。
+- R8 评审：`review-r8.md` 无 P0/P1、可正式收尾，余可选 P2（05/07 倒影条偏直、02 远处接地影淡、05 右缘手机维修被屏幕裁切、行人摆幅略小）；评审称 06 黄斑仍在为旧图/误读，像素复核上半幅高饱和黄像素 = 0。
+- R8 回归：`visual-loop-capture r8d` 7/7、errors=0、交互全 true、baselineDusk 54.0 fps（51.1–61.3）、calls 553–699、tris ≈1.56M、heap 46–69 MB；`city-smoke` GPU **55/55**（perf 通过）；`iteration-review` 57/58（仅 classic T-01 403>374 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。测试覆盖的旧证据已 `git checkout --` 还原。本机 capture 并行任务下曾漂到 29.7 fps，未用作归档。
+- 经验：`经验沉淀/2026-12-19-视觉迭代R8清P2.md`。
+
 ## Windows 端 P7 三档画质与性能（2026-12-19 实测）
 
 - 配置/资产：`game/Assets/Resources/Quality/quality_tiers.json`（三档：cinema/balanced/smooth；defaultTier=auto；benchmarkSeconds=3.0；autoDowngrade belowTargetRatio=.8/sustainSeconds=8/minIntervalSeconds=15；电影 60/1.0/2x/2 级联 2048 软/50m/全后期；均衡 45/0.85/1x/1 级联 1024 无软/35m；流畅 30/0.7/1x/阴影关/512/HDR true/后处理覆盖）；三份 URP 资产 `URP_Cinema`（复制 UniversalRP_Cinema 引用 UniversalRenderer_Cinema + WinSSAO/WinPlanarReflection）、`URP_Balanced`（同 Cinema 渲染器，MSAA1/0.85/35/1 级联/1024/无软）、`URP_Smooth`（基础 UniversalRenderPipeline 渲染器无特性、阴影关、shadowDistance 0、HDR=true/ColorGradingMode=1），均带 32 位 hex meta。`URP_Balanced` 目前仍带 WinSSAO/WinPlanarReflection 特性（均衡档 SSAO 未关，与 11.6 中档口径偏差，见 W-PERF-04）。
