@@ -11,3 +11,5 @@
 {"ranAt": "2026-12-19T13:11:06.165Z", "total": 70, "passed": 70, "failed": 0, "failedChecks": []}
 {"ranAt": "2026-12-19T14:19:06.456Z", "total": 73, "passed": 73, "failed": 0, "failedChecks": []}
 {"ranAt": "2026-12-19T14:24:12.216Z", "total": 73, "passed": 73, "failed": 0, "failedChecks": []}
+{"ranAt": "2026-12-19T17:48:26.803Z", "total": 78, "passed": 73, "failed": 5, "failedChecks": ["P5.1 包内实跑：新包暴雨/春晴均 masterGuard attached+processing、48 项 bundle 安装、五段齐全、正常结算；春晴 0 雷 0 strike，暴雨雷声/闪电受门控且 strike ≤16/88s（旧 12/64.5s）", "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在", "P8 包内帧预算：[City] 世界生成后的真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M（11.6 电影档预算）", "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在", "P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M"]}
+{"ranAt": "2026-12-19T17:49:08.688Z", "total": 78, "passed": 78, "failed": 0, "failedChecks": []}

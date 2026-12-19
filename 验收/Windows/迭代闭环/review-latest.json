@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-19T14:24:12.216Z",
+  "ranAt": "2026-12-19T17:49:08.688Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 73,
-    "passed": 73,
+    "total": 78,
+    "passed": 78,
     "failed": 0
   },
   "errors": [],
@@ -351,6 +351,16 @@
       "ok": true,
       "detail": {
         "path": "P10-全界面入口补齐-20261219/win-p10-probe.json",
+        "pass": true,
+        "subChecks": 8,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P11 界面打磨与拍照取证（探针回归）：pass=true 且 8 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P11-界面打磨与拍照取证-20261220/win-p10-probe.json",
         "pass": true,
         "subChecks": 8,
         "failed": []
@@ -1268,6 +1278,81 @@
           }
         ]
       }
+    },
+    {
+      "name": "P11 探针回归（隔离 worktree）：WinP10Probe 8/8 通过（主菜单/角色载具/设置/存档码/开始骑行/手机三 Tab/暂停/返回主菜单与重启）",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "checks": 8,
+        "allTrue": true
+      }
+    },
+    {
+      "name": "P11 清洁构建与包内巡览：result=Succeeded / error CS 0；1280x720 与 1024x700 各 10 张（含概念主视觉主菜单 >280KB），主菜单→城市重载正常、无异常",
+      "ok": true,
+      "detail": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 274.67,
+        "buildTime": "3927",
+        "tours": [
+          {
+            "label": "1280",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "menuShotOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 279667
+          },
+          {
+            "label": "1024",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "menuShotOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 264056
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-QA-18 包内快门落盘：1280/1024 两轮均输出 photo evidence exists=True png=True count=1 err 为空；归档 szdq-city-photo-01.png 具 PNG 文件头、>200KB 且与日志字节数一致",
+      "ok": true,
+      "detail": {
+        "png": true,
+        "photoBytes": 509155,
+        "log": [
+          {
+            "label": "1280",
+            "logOk": true,
+            "bytes": 509155
+          },
+          {
+            "label": "1024",
+            "logOk": true,
+            "bytes": 413386
+          }
+        ],
+        "sizeMatch": true
+      }
+    },
+    {
+      "name": "P11 界面打磨代码/资源复核：主菜单接概念主视觉并显式标注、1D 贴图平滑渐变；角色载具「收起看效果」；设置页收工记录行与「查看存档码」；暂停/主菜单序号右移 10px 留边",
+      "ok": true,
+      "detail": {
+        "menuBackdropResource": true,
+        "conceptLabel": true,
+        "smoothGradient": true,
+        "resizeHandleButton": true,
+        "settingsRecordRow": true,
+        "indexMargin": true,
+        "assetReadme": true
+      }
     }
   ],
   "metrics": {
@@ -1338,6 +1423,11 @@
         "failed": []
       },
       "P10 全界面入口补齐": {
+        "pass": true,
+        "subChecks": 8,
+        "failed": []
+      },
+      "P11 界面打磨与拍照取证（探针回归）": {
         "pass": true,
         "subChecks": 8,
         "failed": []
@@ -2504,6 +2594,67 @@
             "minBytes": 254428
           }
         ]
+      }
+    },
+    "p11Evidence": {
+      "probe": {
+        "pass": true,
+        "checks": 8,
+        "allTrue": true
+      },
+      "package": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 274.67,
+        "buildTime": "3927",
+        "tours": [
+          {
+            "label": "1280",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "menuShotOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 279667
+          },
+          {
+            "label": "1024",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "menuShotOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 264056
+          }
+        ]
+      },
+      "photo": {
+        "png": true,
+        "photoBytes": 509155,
+        "log": [
+          {
+            "label": "1280",
+            "logOk": true,
+            "bytes": 509155
+          },
+          {
+            "label": "1024",
+            "logOk": true,
+            "bytes": 413386
+          }
+        ],
+        "sizeMatch": true
+      },
+      "polish": {
+        "menuBackdropResource": true,
+        "conceptLabel": true,
+        "smoothGradient": true,
+        "resizeHandleButton": true,
+        "settingsRecordRow": true,
+        "indexMargin": true,
+        "assetReadme": true
       }
     }
   }
