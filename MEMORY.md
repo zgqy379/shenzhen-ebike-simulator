@@ -479,3 +479,12 @@
 - **门禁/文档**：`tools/win_iteration_review.py` **73/73**（P10 PROBES + `check_p10_evidence` 3 项），记录 `review-2026-12-19T14-24-12-216Z.json`；设计复审 6.8/10 通过（P0=0 P1=0），专家团第 11 轮技术通过；`规划/Windows端P10-全界面入口补齐.md`、`经验沉淀/2026-12-19-P10全界面入口补齐.md`。
 - **坑（重要）**：①`RuntimeInitializeOnLoadMethod` 不随 `LoadScene` 重跑，跨场景逻辑挂 `sceneLoaded`；②`sceneLoaded` 回调里现挂的 `RiderLoadoutView` 可能错过 `Start` 协程 → `Update` 按 key 幂等补 `ApplyNow`；③编辑器 batchmode `Screen.fullScreen` setter 不改变实际值 → 维护 `FullscreenDesired` 意图值；④探针静态路径/备份在停 Play 后域重载会清零 → 存 `SessionState`、路径现取 `MenuSaveStore.SavePath`；⑤菜单层 execution order 190 晚于交互层，Esc 关店铺/手机同帧会误开暂停 → `_wasModalLastFrame` 吞同帧 Esc；⑥并行 `VehicleGarage` 自动弹窗会污染 P10 取证 → `-garage-off` 且主菜单反射禁用已存在车库。
 - **未决/边界**：W-UI-04（角色面板居中遮挡骑手，已改文案缓解）、W-UI-05（主菜单背景 M0Demo 街景含 Q 版行人/车库棚）、W-UI-06（1024 暂停编号贴边/设置页留白）open·P11；W-PLAY-07 部分关闭·P11（车流 0 仍在）；W-UI-01/02/03、W-QA-18、W-ART-18 延续；全屏真实效果、鼠标真实点击、与并行 `VehicleGarage` 联合行为未验；P10 证据包构建时工作区含并行未提交的 V3 电鸡/载具车库/R12 高模/店招增强，P10 不依赖它们。
+
+## 城市车流 P8.1d（2026-12-20）
+
+- **模块**：`game/Assets/Scripts/Runtime/City/CityTrafficEnhancer.cs`（+meta，未并入其它提交），自身 `[RuntimeInitializeOnLoadMethod]` 自动挂载；不改 `CityModeDirector`。`-traffic-off` / `SZDQ_TRAFFIC_OFF=1` 关闭。
+- **车道/车种**：同向 lat 3.0（轿车/厢货/轿车 8.9 m/s）、1.0（出租/轿车 7.6）；对向 lat -1.3（轿车×3 8.6）、-3.65（公交/轿车 7.8）；每车 4 子网格，10 车 40 DC、`meshTris=1306`、`sceneTris=3202`，日志 `[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=1306 sceneTris=3202 speedKmh=32-27`。
+- **实测**：正式包 `.build-logs/win-p81d/build/ShenzhenEbikeSim.exe`（构建 `build3.log` Succeeded 279.82MB / 83.3s / error CS 0 / errors=100 未逐条归因）。巡览 `SZDQ_CITY_P9_TOUR=1` 1280×720 8 图 + `[CityP9] TOUR FINISH shots=8`；balanced 1600×900 全路线 `FINISH s=7772.1 wall=114.5s game=1138.7 maxAbsLat=5.53 meanAbsLat=4.97 off=0/4756 bikeLane=4632/4756`。37 条有效采样 fps 41.48 / tri 均值 869,227 / 峰 1,055,837 / DC 均值 576.3 / 峰 734；对照 R12 42.08 / 834,774 / 1,039,545 / 502（fps 持平，DC +40 来自车流）。
+- **证据/文档**：`验收/Windows/P8.1d-城市车流-20261220/{报告.md,win-city-traffic.json,实跑/,巡览/,局部/}`；`经验沉淀/2026-12-20-城市车流P8.1d.md`；W-PLAY-07 改「部分关闭·P8.1d」。
+- **坑**：`Loft` 需 `xOff` 才不丢 `AddBox.center.x`；补丁 DLL 注入旧包不会注册 `RuntimeInitializeOnLoadMethod`；并行构建被终止后清 `Library/Bee,Artifacts,BuildPlayerData,PlayerDataCache,Temp` 再重建；统计有效样本排除 `dc=0` 且 `finished` 是字符串 `"False"`。
+- **边界**：纯视觉氛围车，无碰撞/变道/红绿灯/跟车与玩法判定；程序化简化车型；仅 balanced 与 P9 巡览复测；不宣称对标 GTA6。

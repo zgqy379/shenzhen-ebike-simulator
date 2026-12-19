@@ -1,0 +1,129 @@
+{
+  "task": "P8.1d 城市车流补强（W-PLAY-07 残余：空街无车）",
+  "date": "2026-12-20",
+  "status": "verified_in_player_pending_independent_review",
+  "module": "game/Assets/Scripts/Runtime/City/CityTrafficEnhancer.cs",
+  "baseline": "728144f（P10 全界面入口补齐）",
+  "summary": "独立运行时附加模块 CityTrafficEnhancer：沿路线 4 条机动车道循环 10 辆程序化车辆（轿车/出租车/厢式货车/城市公交），无碰撞、无变道/红绿灯/跟车 AI，仅作街面氛围；支持 -traffic-off 与 SZDQ_TRAFFIC_OFF=1 关闭。",
+  "build": {
+    "log": ".build-logs/win-p81d/build3.log",
+    "exe": ".build-logs/win-p81d/build/ShenzhenEbikeSim.exe",
+    "result": "Succeeded",
+    "sizeMB": 279.82,
+    "time_s": 83.32,
+    "warnings": 1073,
+    "errors_reported": 100,
+    "error_cs": 0,
+    "note": "基于 728144f 的隔离 worktree .box-agent-scratch/build_p81d/wt 出包（仅加 CityTrafficEnhancer.cs + .meta），避开主工作区并行未提交改动；错误日志显示 error CS 0 处，errors=100 为清缓存重建导入期的非 C# 错误计数未逐条归因；前两次尝试 build.log/build2.log 因并行会话抢占与 Library/Bee 残留失败或卡在 Player 阶段，清理缓存后 build3 成功"
+  },
+  "traffic": {
+    "cars": 10,
+    "lanes": 4,
+    "mesh_tris_total": 1306,
+    "scene_tris": 3202,
+    "draw_calls_added": 40,
+    "submeshes_per_car": 4,
+    "vehicle_types": ["sedan", "taxi", "van", "bus"],
+    "lanes_spec": [
+      {"dir": "same", "lat": 3.0, "speed_mps": 8.9, "speed_kmh": 32, "types": ["sedan", "van", "sedan"], "offsets_m": [22, 78, 132]},
+      {"dir": "same", "lat": 1.0, "speed_mps": 7.6, "speed_kmh": 27, "types": ["taxi", "sedan"], "offsets_m": [48, 114]},
+      {"dir": "opposite", "lat": -1.3, "speed_mps": 8.6, "speed_kmh": 31, "types": ["sedan", "sedan", "sedan"], "offsets_m": [26, 80, 136]},
+      {"dir": "opposite", "lat": -3.65, "speed_mps": 7.8, "speed_kmh": 28, "types": ["bus", "sedan"], "offsets_m": [58, 126]}
+    ],
+    "spawn_window": {"ahead_m": 166, "behind_m": 30, "same_dir_recycle_behind_m": [27, 35], "opposite_recycle_ahead_m": [128, 164], "near_end_deactivate_s": ["total-34", "total-10"]},
+    "smoothing": {"s_offsets_m": [-1.6, 0, 1.6], "s_weights": [0.25, 0.5, 0.25], "heading_span_m": 1.8},
+    "disable_switches": ["-traffic-off", "SZDQ_TRAFFIC_OFF=1"],
+    "log_line": "[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=1306 sceneTris=3202 speedKmh=32-27"
+  },
+  "runtime_tour": {
+    "exe": ".build-logs/win-p81d/build/ShenzhenEbikeSim.exe",
+    "args": "-screen-fullscreen 0 -screen-width 1280 -screen-height 720 -city -cityshot-dir=<dir>；环境变量 SZDQ_CITY_P9_TOUR=1",
+    "dir": "巡览/",
+    "log": "巡览/tour.log",
+    "shots": 8,
+    "exceptions": 0,
+    "shader_errors": 0,
+    "traffic_log_lines": 1,
+    "finish_line": "[CityP9] TOUR FINISH shots=8",
+    "note": "正式包启动即自动启用 CityTrafficEnhancer（自身 RuntimeInitializeOnLoadMethod），无需打补丁或外部钩子"
+  },
+  "runtime_full_route": {
+    "exe": ".build-logs/win-p81d/build/ShenzhenEbikeSim.exe",
+    "args": "-screen-fullscreen 0 -screen-width 1600 -screen-height 900 -city -cityauto -citytest-timescale=10 -quality=balanced -cityshot-dir=<dir>",
+    "dir": "实跑/",
+    "log": "实跑/run.log",
+    "quality": "balanced",
+    "resolution": "1600x900",
+    "exceptions": 0,
+    "error_cs": 0,
+    "finish_line": "[City] FINISH s=7772.1 wallSeconds=114.5 gameSeconds=1138.7 maxAbsLat=5.53 meanAbsLat=4.97 off=0/4756 bikeLane=4632/4756",
+    "wall_seconds": 114.5,
+    "game_seconds": 1138.7,
+    "off_samples": "0/4756",
+    "bike_lane_samples": "4632/4756",
+    "shots_files": ["实跑/city-01-开局-车公庙.png", "实跑/city-02-沿途-深南大道.png", "实跑/city-03-沿途-白石洲方向.png", "实跑/city-04-到达-白石洲.png"],
+    "city_hd_log": "[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=65 leaves=129920 treeTris=407680 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0"
+  },
+  "performance": {
+    "quality": "balanced",
+    "resolution": "1600x900",
+    "prog_samples_raw": 41,
+    "samples_valid": 37,
+    "excluded_samples": [
+      {"s": 40.0, "fps": 0.0, "dc": 0, "tri": 0, "reason": "启动首帧"},
+      {"s": 152.1, "fps": 0.2, "dc": 0, "tri": 0, "reason": "截图/加载停顿，dc=0 无渲染统计"}
+    ],
+    "fps_avg_raw_all": 40.49,
+    "fps_avg_valid": 41.48,
+    "fps_min_valid": 28.0,
+    "fps_max_valid": 43.6,
+    "tri_avg": 869227,
+    "tri_max": 1055837,
+    "dc_avg": 576.3,
+    "dc_max": 734,
+    "baseline_r12": {
+      "fps_avg_valid": 42.08,
+      "fps_min_valid": 24.6,
+      "fps_max": 45.0,
+      "tri_avg": 834774,
+      "tri_max": 1039545,
+      "dc_avg": 502,
+      "valid_samples": 44,
+      "source": "验收/Windows/P8.1c-城市高模增强-20261219/收尾-分块与广场/包内实跑/run.log",
+      "exe": ".build-logs/win-p81c2i/build/ShenzhenEbikeSim.exe"
+    },
+    "delta_vs_r12": {
+      "fps_avg_valid": "-0.60（约 -1.4%，在噪声范围）",
+      "tri_avg": "+34453（约 +4.1%）",
+      "tri_max": "+16292（约 +1.6%）",
+      "dc_avg": "+74.3（约 +14.8%；其中车流新增 40，其余含 P10 基线差异）"
+    },
+    "note": "本机核显实跑日志采样；与 R12 相比帧率基本持平，三角面与 DC 小幅增加。车流为 10 车 × 4 子网格 = 40 DC；仅复测 balanced，cinema/smooth 本包未复测"
+  },
+  "shots": [
+    {"file": "实跑/city-01-开局-车公庙.png", "w": 1600, "h": 900, "mean_luma": 0.4032, "bytes": 1721212, "note": "开局：同向车道前方白色轿车与车流，对向蓝色公交经过；HUD/高模街景正常"},
+    {"file": "实跑/city-02-沿途-深南大道.png", "w": 1600, "h": 900, "mean_luma": 0.4077, "bytes": 1483122, "note": "深南大道 29%：同向外侧车道厢式货车前行，街面不再空车"},
+    {"file": "实跑/city-03-沿途-白石洲方向.png", "w": 1600, "h": 900, "mean_luma": 0.3945, "bytes": 1620521, "note": "67%：同向白色轿车尾部与对向公交前脸同框；右侧边缘为正在驶过的对向车尾"},
+    {"file": "实跑/city-04-到达-白石洲.png", "w": 1600, "h": 900, "mean_luma": 0.2493, "bytes": 1065063, "note": "终点结算卡；接近终点时车流按逻辑停用，不遮挡结算"},
+    {"file": "巡览/city-p9-01-正式HUD-追尾.png", "w": 1280, "h": 720, "mean_luma": 0.3836, "bytes": 1125179, "note": "正式 HUD 追尾：同向白车/青绿出租车/白车/厢式车与对向公交同框"},
+    {"file": "巡览/city-p9-02-第一人称-3D仪表.png", "w": 1280, "h": 720, "mean_luma": 0.3941, "bytes": 1176181, "note": "第一人称 3D 仪表：该机位时刻路面无车，无回归"},
+    {"file": "巡览/city-p9-03-电影镜头-侧移.png", "w": 1280, "h": 720, "mean_luma": 0.3748, "bytes": 851103, "note": "电影侧移镜头：面向店铺，无车入画，无回归"},
+    {"file": "巡览/city-p9-04-店铺外摆与提示.png", "w": 1280, "h": 720, "mean_luma": 0.3919, "bytes": 922468, "note": "店铺外摆与提示：远处对向公交可见"},
+    {"file": "巡览/city-p9-05-店铺互动菜单.png", "w": 1280, "h": 720, "mean_luma": 0.1778, "bytes": 661082, "note": "店铺互动菜单，无回归"},
+    {"file": "巡览/city-p9-06-拍照模式.png", "w": 1280, "h": 720, "mean_luma": 0.4198, "bytes": 914744, "note": "拍照模式，无回归"},
+    {"file": "巡览/city-p9-07-见闻录与存档码.png", "w": 1280, "h": 720, "mean_luma": 0.1278, "bytes": 524729, "note": "见闻录与存档码，无回归"},
+    {"file": "巡览/city-p9-08-收工结算.png", "w": 1280, "h": 720, "mean_luma": 0.2456, "bytes": 673730, "note": "收工结算，无回归"}
+  ],
+  "crops": [
+    "局部/局部-四车车队与对向公交-巡览01.png",
+    "局部/局部-同向轿车与对向公交-实跑03.png"
+  ],
+  "issue_list_update": {"id": "W-PLAY-07", "status": "部分关闭·P8.1d", "note": "P8.1d 已补 10 辆纯视觉程序化车流（四车道循环；无碰撞/变道/红绿灯/跟车与玩法判定）；主菜单背景另见 W-UI-05"},
+  "not_covered": [
+    "车流为纯视觉氛围车辆：无物理碰撞、无变道/红绿灯/跟车/让行 AI，不参与玩法判定与事件",
+    "车辆为程序化简化造型（轿车/出租车/厢式货车/城市公交），非写实 3A 级资产",
+    "仅 balanced 1600×900 全路线与 1280×720 P9 巡览实测；cinema/smooth 未复测本包",
+    "构建 summary errors=100 未逐条归因；已知 error CS=0、result=Succeeded",
+    "W-PLAY-07 的 W-UI-05 主菜单背景属并行 P11 范围，不在本轮"
+  ]
+}
