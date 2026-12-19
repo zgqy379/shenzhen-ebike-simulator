@@ -84,6 +84,9 @@ public sealed class WetRoadLook : MonoBehaviour
         }
         if (_mat == null) _mat = new Material(sh);
         _mat.SetFloat("_Wetness", _wetness);
+        // P7.1 设计收口：Realistic wet asphalt, not a mirror lake (D-P7-02 / W-ART-12).
+        _mat.SetFloat("_ReflStrength", 0.22f);
+        _mat.SetFloat("_PuddleScale", 1.0f);
 
         _overlay = GameObject.CreatePrimitive(PrimitiveType.Quad);
         _overlay.name = "M0_WetRoadOverlay";

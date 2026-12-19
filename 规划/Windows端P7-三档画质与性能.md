@@ -81,3 +81,12 @@
 - **W-QA-13（新，低，已修复并复测）**：新增运行期脚本 `GraphicsQualityDirector.cs` 后 Tuanjie 首遍构建源列表漏脚本瞬态 2 行 `error CS`，旧 DLL 仍有类导致 L1 假成功；刷新时间戳重建后 `error CS` 0 行。新增脚本后先确认构建日志 `error CS` 0 行与 DLL 含类。
 - **W-QA-14（新，低，已修复并复测）**：P7 探针首版两坑：`ApplyTier` 未先 `LoadCatalogIfNeeded()` 报缺档位定义；探测按枚举数值索引 `TierIds` 导致档位/截图错位（enum Smooth=0..Cinema=2 vs 数组 cinema..smooth）→ 改 `TierOrder` 显式映射 + `ApplyTier` 内加载表，probe4 9/9。
 - **延续 open**：W-ART-10（Q 版行人风格）、W-ART-08/09、W-ART-06（S4/S5，P8）、W-AUDIO-01/02/03、W-PLAY-02/03/04/05、W-QA-03/04/07/08/11/12。下一包按路线 **P8 真实地图开放街区**（车公庙→白石洲 7.8 km，OSM/OSRM）；建议先排 P7 视觉/预算收口小包（W-ART-11 流畅档观感 + 均衡档关 SSAO + 合批降 DC）再进 P8，或与 P8 并行。
+
+## P7.1 设计团队审查后视觉收口（2026-12-19）
+
+> 触发：独立设计团队 6 角色闭门看图 6.6/10「有条件通过」，P0=0，P1 三项（D-P7-01/02/03），要求先修视觉硬伤再进 P8。报告见 `验收/Windows/迭代闭环/设计团队审查报告-P7视觉与体验基线-20261219.md`。
+
+- **流畅档调色 + 贴花假阴影（D-P7-01 / W-ART-11）**：`GraphicsQualityDirector.PostOverride` 增 `ColorAdjustments`（postExposure=-0.10、contrast=10、saturation=-2、colorFilter=(1,0.985,0.965)）；新增 `QualityBlobShadowRig`（同文件，不新增脚本）与 `Resources/Quality/BlobShadow.shader`（URP 透明径向渐隐，黑 alpha 0.55），仅流畅档激活，每 1.5 s 重扫目标，跟随骑手 0.85×2.05、AI 车 1.9×4.25、近景行人 0.62×0.62，共享运行时 mesh/材质，y=0.035。
+- **SSR 强度收敛（D-P7-02 / W-ART-12）**：`WetRoadLook.Rebuild()` `_ReflStrength=0.22`、`_PuddleScale=1.0`（试过 0.60/0.50、0.36/0.72）；强制开启倒影可辨、不再整片镜面。
+- **复测**：离线编译 15 程序集通过；`WinQualityProbe` 8 版 `.build-logs/p7-quality-probe8-p71.log` → pass=true 9/9；`tiers.*.meanLuma` 电影 0.1390 / 均衡 0.1439 / 流畅 0.1668；`cinemaVsSmoothPixelDiffMean=0.04191`；blob targets=25；4 张探针图覆盖更新（`01-画质-电影/02-均衡/03-流畅/04-SSR强制开启-电影`）。
+- **未关闭**：流畅档影调/假阴影观感待用户目检（W-ART-11 部分收口）；Q 版行人风格延续 W-ART-10 列 P9；结算面板重排列 W-ART-13 列 P9。P7.1 未重跑 54 项门禁（证据 JSON 与 4 图已更新，门禁下次随 P8 扩展一并重跑）。
