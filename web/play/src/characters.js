@@ -245,7 +245,7 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     group.add(holder);
     const side = i % 2 ? 1 : -1;
     const it = { holder, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, browse: i % 6 === 2, phase: rnd() * 6.28,
-      rate: 3.7 + rnd() * 0.95, legAmp: 0.34 + rnd() * 0.14, armAmp: 0.23 + rnd() * 0.12, yawJit: (rnd() - 0.5) * 0.1,
+      rate: 3.7 + rnd() * 0.95, legAmp: 0.42 + rnd() * 0.16, armAmp: 0.30 + rnd() * 0.15, yawJit: (rnd() - 0.5) * 0.1,
       cloth: CLOTHES[Math.floor(rnd() * CLOTHES.length)], pants: PANTS[Math.floor(rnd() * PANTS.length)], skin: SKIN[Math.floor(rnd() * SKIN.length)], hair: HAIR[Math.floor(rnd() * HAIR.length)], hs: 0.9 + rnd() * 0.14 };
     place(it, 0, true);
     items.push(it);
@@ -263,11 +263,12 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   const pedShadowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
     const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31);
-    gr.addColorStop(0, 'rgba(0,0,0,.68)'); gr.addColorStop(.52, 'rgba(0,0,0,.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, 'rgba(0,0,0,.88)'); gr.addColorStop(.52, 'rgba(0,0,0,.58)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
   })();
   const shadowGeo = new THREE.PlaneGeometry(1, 1); shadowGeo.rotateX(-Math.PI / 2);
-  const shadowM = new THREE.InstancedMesh(shadowGeo, new THREE.MeshBasicMaterial({ map: pedShadowTex, transparent: true, opacity: 0.55, color: 0x000000, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), N);
+  // R9（P2）：接地影加深并放大一圈，02 远处行人也明确“落地”
+  const shadowM = new THREE.InstancedMesh(shadowGeo, new THREE.MeshBasicMaterial({ map: pedShadowTex, transparent: true, opacity: 0.8, color: 0x000000, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), N);
   shadowM.name = 'ped-contact-shadows'; shadowM.frustumCulled = false; shadowM.renderOrder = 1;
   for (const m of [torsoM, headM, hairM, legM, armM, shadowM]) { m.frustumCulled = false; group.add(m); }
   torsoM.name = 'ped-torso'; headM.name = 'ped-head'; hairM.name = 'ped-hair'; legM.name = 'ped-legs'; armM.name = 'ped-arms';
@@ -302,7 +303,7 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
       }
       const p = sampleRoute(city, it.s);
       const lat = it.side * it.lane;
-      const wx = it.browse ? 0 : Math.sin(time * 0.35 + it.phase) * 0.05;
+      const wx = it.browse ? 0 : Math.sin(time * 0.35 + it.phase) * 0.07;
       const x = p.x + p.rx * lat - p.tz * wx, z = p.z + p.rz * lat + p.tx * wx;
       it.holder.position.set(x, Y, z);
       // 步行者沿行进方向（带 ±0.05 rad 朝向抖动）；橱窗浏览者面向店铺、缓慢左右张望，不再全员“立正”
@@ -316,10 +317,10 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
       const s = it.hs;
       const ph = time * it.rate * (0.85 + 0.15 * it.speed) + it.phase;
       const sw = (paused || it.browse) ? 0 : Math.sin(ph);
-      const bob = (paused || it.browse) ? 0 : Math.abs(Math.cos(ph)) * 0.022;
+      const bob = (paused || it.browse) ? 0 : Math.abs(Math.cos(ph)) * 0.03;
       const rx = Math.cos(yaw), rz = -Math.sin(yaw);
-      // 接地影：椭圆软影贴在人行道面上（比脚底略高 0.012m，避免与铺砖 z-fighting）
-      dummy.position.set(x, Y + 0.012, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(0.66 * s, 1, 0.44 * s); dummy.updateMatrix(); shadowM.setMatrixAt(i, dummy.matrix);
+      // 接地影：椭圆软影贴在人行道面上（比脚底略高 0.012m，避免与铺砖 z-fighting）；R9 放大到 0.88×0.56
+      dummy.position.set(x, Y + 0.012, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(0.88 * s, 1, 0.56 * s); dummy.updateMatrix(); shadowM.setMatrixAt(i, dummy.matrix);
       // 躯干（略宽肩，浏览者带一点侧身重心）
       dummy.position.set(x, Y + bob + 1.06 * s, z); dummy.rotation.set(0, yaw, it.browse ? Math.sin(time * 0.5 + it.phase) * 0.03 : 0); dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
       // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7；浏览者轻转头部）

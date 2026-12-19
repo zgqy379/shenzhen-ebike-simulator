@@ -179,7 +179,8 @@ function makeGroundTex(aniso) {
     { nm: '云吞面', ac: '255,160,70', bg: '#1e160f', kind: 'food' },
     { nm: '烧烤档', ac: '255,95,65', bg: '#201211', kind: 'food' },
     { nm: '鲜果捞', ac: '70,245,175', bg: '#101e18', kind: 'retail' },
-    { nm: '手机维修', ac: '90,175,255', bg: '#101927', kind: 'service' },
+    // R9（P2）：05 右缘卡在开间中段，3–4 字店名都会切末字；改 2 字“贴膜”（24px 字号），居中后整词完整入画
+    { nm: '贴膜', ac: '90,175,255', bg: '#101927', kind: 'service' },
     { nm: '剪艺理发', ac: '255,100,200', bg: '#211221', kind: 'service' },
     { nm: '街坊药房', ac: '90,240,185', bg: '#0f1c17', kind: 'retail' },
     { nm: '巷口早餐', ac: '255,180,55', bg: '#1e180f', kind: 'food' },
@@ -210,12 +211,12 @@ function makeGroundTex(aniso) {
     const fam = b % 3 === 1 ? '"KaiTi","STKaiti","Microsoft YaHei",serif' : (b % 3 === 2 ? '"SimSun","Songti SC","Microsoft YaHei",serif' : '"Microsoft YaHei","PingFang SC",sans-serif');
     g.save(); g.beginPath(); g.rect(x0 + 10, 2, bw - 14, 28); g.clip();
     g.font = `bold ${fs}px ${fam}`; g.textBaseline = 'middle'; g.textAlign = 'center';
-    g.shadowColor = `rgba(${ac},.75)`; g.shadowBlur = 5; g.fillStyle = '#fff6e6'; g.fillText(nm, x0 + bw / 2 + 2, 16.5); g.shadowBlur = 0;
+    g.shadowColor = `rgba(${ac},.75)`; g.shadowBlur = 5; g.fillStyle = '#fff6e6'; g.fillText(nm, x0 + bw / 2 + (nm.length <= 2 ? -17 : -5), 16.5); g.shadowBlur = 0;
     g.restore();
     ge.fillStyle = litSign ? `rgba(${ac},.60)` : `rgba(${ac},.14)`; ge.fillRect(x0 + 4, 1, bw - 8, 2.6); ge.fillRect(x0 + 4, 28.4, bw - 8, 2.6); ge.fillRect(x0 + 7, 5, 2.6, 21);
     ge.save(); ge.beginPath(); ge.rect(x0 + 10, 2, bw - 14, 28); ge.clip();
     ge.font = `bold ${fs}px ${fam}`; ge.textBaseline = 'middle'; ge.textAlign = 'center';
-    ge.fillStyle = litSign ? `rgba(${ac},.95)` : `rgba(${ac},.30)`; ge.fillText(nm, x0 + bw / 2 + 2, 16.5);
+    ge.fillStyle = litSign ? `rgba(${ac},.95)` : `rgba(${ac},.30)`; ge.fillText(nm, x0 + bw / 2 + (nm.length <= 2 ? -17 : -5), 16.5);
     ge.restore();
 
     // ---- 橱窗 / 卷闸门（36–114） ----
@@ -1117,7 +1118,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     const bladeMat = new THREE.MeshBasicMaterial({ map: makeBladeTex(name, sub, ac), toneMapped: false, side: THREE.DoubleSide });
     signMats.push(bladeMat);
     const blade = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 3.3), bladeMat);
-    blade.position.set(x + nx * 1.15, 4.85, z + nz * 1.15); // R8（P2）：从 5.4 降到 4.85，05 拍照环绕机位不再切掉竖招顶部与 24H 徽章
+    blade.position.set(x + nx * 1.15, 4.65, z + nz * 1.15); // R9：再降 0.2m，抵消拍照环绕不同方位角带来的顶部几个像素裁切
     blade.rotation.y = Math.atan2(p.tx, p.tz);
     blade.name = 'sign-blade-' + i; root.add(blade);
     // 灯箱背板 + 两根落地立柱 + 橱窗框（全部合并进同一个 sign-frames mesh，只加 1 个 draw call）
@@ -1154,9 +1155,9 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
       for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const a = st[i - 1], b = st[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); }
       return st[st.length - 1][1];
     };
-    // R8（P2）：倒影收窄成“上窄下宽、带亮核”的竖向条纹（不再是一团柔边水雾）；亮核集中在中轴 2–4px，横向边缘快速收掉
+    // R9（P2 微调）：横向包络加宽并给中轴亮核做二次衰减，避免宽条像“细线灯带”；竖向仍亮头在店招脚下、尾部渐隐
     const vEnv = (v) => interp(v, [[0, 0], [.03, .34], [.08, 1.0], [.17, .78], [.32, .46], [.5, .22], [.7, .085], [.87, .025], [1, 0]]);
-    const hEnv = (u) => interp(u, [[0, 0], [.2, 0], [.31, .26], [.41, .72], [.5, 1], [.59, .72], [.69, .26], [.8, 0], [1, 0]]);
+    const hEnv = (u) => interp(u, [[0, 0], [.10, 0], [.22, .22], [.34, .74], [.5, 1], [.66, .74], [.78, .22], [.9, 0], [1, 0]]);
     const rv = seeded(412), cores = [];
     for (let i = 0; i < 5; i++) cores.push({ x: 64 + (rv() - 0.5) * W * 0.24, y0: 4 + rv() * 42, len: 280 + rv() * 168, wd: 2.2 + rv() * 2.2, amp: 0.26 + rv() * 0.12, mid: 0.05 });
     const rr = seeded(771), breaks = [];
@@ -1166,7 +1167,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     for (let y = 0; y < H; y++) {
       const v = y / H; const ve = vEnv(v) * (v > 0.72 ? Math.max(0, 1 - (v - 0.72) / 0.28) : 1);
       for (let x = 0; x < W; x++) {
-        const u = x / W; let a = ve * hEnv(u) * 0.52 * (0.86 + 0.14 * Math.sin(x * 1.31 + 0.7));
+        const u = x / W; let a = ve * hEnv(u) * 0.46 * (0.86 + 0.14 * Math.sin(x * 1.31 + 0.7)) * (0.72 + 0.32 * Math.exp(-Math.pow((u - 0.5) / 0.11, 2)));
         for (const co of cores) {
           if (y < co.y0 || y > co.y0 + co.len) continue;
           const dx = x - co.x; const wy = Math.exp(-Math.pow(dx / co.wd, 2) * 0.9);
@@ -1191,31 +1192,32 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
   const grayMix = new THREE.Color(0x8f9199);
   // 与底商店名同源的霓虹色板（同一批色相），保证倒影色能在上方店招找到来源
   const shopPal = ['#e0a050', '#d86a6a', '#e07a58', '#4fc8dc', '#5fd898', '#b07ad8', '#e0c060', '#6fc0e8'];
-  // R7：湿路倒影沿「行车方向」拉长（真实镜面倒影在视线里朝店招正下方竖直延伸），而非横跨车道
-  function addStreak(s0, side, latAbs, len, w, color, mul, gray = 0.12) {
+  // R7/R9：湿路倒影沿「行车方向」拉长（真实镜面倒影在视线里朝店招正下方竖直延伸），而非横跨车道；
+  // R9 增加可选 tilt，让并排倒影略向路心/路缘分叉，不再像等距平行的彩色灯带
+  function addStreak(s0, side, latAbs, len, w, color, mul, gray = 0.12, tilt = 0) {
     const p = sampleRoute(city, s0);
     const lat = side * latAbs;
     const col = new THREE.Color(color); col.lerp(grayMix, gray); col.multiplyScalar(mul);
     // 亮端朝 +s（店招脚下），向镜头来向（-s）拖出渐隐长尾
-    streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.tx, p.tz), w, l: len, col });
+    streaks.push({ x: p.x + p.rx * lat, z: p.z + p.rz * lat, yaw: Math.atan2(p.tx, p.tz) + tilt, w, l: len, col });
   }
   // ① 大店招落点：沿路方向拉长的窄条倒影束
   for (const sp of signSpots) {
     const len = 8.2, side = sp.side;
-    addStreak(sp.s - len * 0.42, side, 6.7, len, 1.9, sp.ac, 0.68, 0.12);
+    addStreak(sp.s - len * 0.42, side, 6.7, len, 2.1, sp.ac, 0.68, 0.12);
   }
   // ②b 重点街段：按 16 开间底商（连续周长 UV）实测店招位置/颜色对齐
   // 03 雨夜：电鸡快修(绿) s≈303.5 / 电动车行(琥珀) s≈308 / 巷口早餐(橙) s≈312.5
   // 05·07：云吞面(琥珀) s≈648.3 / 柠檬茶(绿) s≈652.5 / 快递驿站(紫) s≈658
-  // s 记的是店招脚下，倒影亮端压在店招下略 +0.4m，向镜头来向拖尾；lat 靠近右路缘并随店招错开，避免整片叠成一团
+  // R9：宽度 1.5→2.0+，长度/亮度/横向落点与 tilt 各自错开，避免三条等宽等长平行像彩虹灯带
   for (const fs of [
-    { s: 303.5, len: 10.5, w: 1.75, lat: 7.1, col: '#46ffa0', mul: 0.82 },
-    { s: 308.0, len: 11.0, w: 1.85, lat: 6.5, col: '#ffcd46', mul: 0.78 },
-    { s: 312.5, len: 11.5, w: 1.7, lat: 6.0, col: '#ffb437', mul: 0.72 },
-    { s: 648.3, len: 10.5, w: 1.6, lat: 6.35, col: '#ffa050', mul: 0.85 },
-    { s: 652.5, len: 10.0, w: 1.5, lat: 6.95, col: '#96f55f', mul: 0.72 },
-    { s: 658.0, len: 11.0, w: 1.5, lat: 6.05, col: '#b973ff', mul: 0.74 }
-  ]) addStreak(fs.s - fs.len * 0.5 + 0.4, 1, fs.lat, fs.len, fs.w, fs.col, fs.mul, 0.05);
+    { s: 303.5, len: 11.5, w: 2.30, lat: 7.0, col: '#46ffa0', mul: 0.80, tilt: -0.045 },
+    { s: 308.0, len: 9.8, w: 2.20, lat: 6.3, col: '#ffcd46', mul: 0.80, tilt: 0.050 },
+    { s: 312.5, len: 12.0, w: 2.10, lat: 5.9, col: '#ffb437', mul: 0.72, tilt: 0.020 },
+    { s: 648.3, len: 12.0, w: 2.35, lat: 6.1, col: '#ffa050', mul: 0.90, tilt: 0.055 },
+    { s: 652.5, len: 8.4, w: 2.05, lat: 7.45, col: '#96f55f', mul: 0.66, tilt: -0.060 },
+    { s: 658.0, len: 9.8, w: 2.25, lat: 5.5, col: '#b973ff', mul: 0.74, tilt: 0.030 }
+  ]) addStreak(fs.s - fs.len * 0.5 + 0.4, 1, fs.lat, fs.len, fs.w, fs.col, fs.mul, 0.05, fs.tilt);
   // ② 沿街底商倒影：只贴 +side 路缘一侧，细长弱条，顺路向短拖尾
   const sr = seeded(22917);
   for (let s = 22; s < city.total - 22; s += 9.2) {
