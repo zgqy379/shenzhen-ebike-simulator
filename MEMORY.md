@@ -424,3 +424,10 @@
 - **构建/包内**：`.build-logs/win-p81/build.log` Succeeded 254.62 MB / 39.42 s / error CS 0；`run-city2.log` 203 s：`hitch frameMs=4124 skipped` → `benchmark fps=59.2 frames=178 picked=balanced` → `apply balanced target45`；FINISH s=7771.4 wall=189.5s off=0/8555 bikeLane=97.5%；65 有效 `[M1-PERF]` fps 中位 45（min 43.8）/dc 中位 131（125–172）/tri 中位 766,443（764,523–1,013,839）。`-cityshot-dir=` **必须等号形式**，拆成两个命令行参数不会请求截图且无报错。
 - **门禁/文档**：`tools/win_iteration_review.py` 67/67（P8.1 PROBES 1 + `check_p81_evidence` 3），记录 `review-2026-12-19T05-53-53-280Z.json`；设计复审报告 `设计团队审查报告-P8.1城市视觉返工-20261219.md`、专家团第 9 轮、规划 `Windows端P8.1-城市视觉返工.md`、经验 `2026-12-19-P8.1城市视觉返工.md`；问题清单 52 行（W-ART-14..17/W-QA-15/W-PERF-05 已修复并复测，W-ART-18 新 P2，W-PLAY-07 转 P9）。
 - **未决**：W-ART-18（橱窗像素/拟字/树冠低模/远景橙色剪影/04 广场空）P2、W-PLAY-07（无街景生命/临时 HUD/仅 CLI）P2 转 P9；P5.1 听感、P7/P8.1 人工目检待用户；Web 端 W-AUDIO-04 未同步。
+
+## Windows 端 P8.1b 城市店招与橱窗图集（2026-12-19 实测）
+
+- **成果**：W-ART-18 第一刀——新增 `game/Tools/City/generate_city_shopfronts.py` 与 `game/Assets/Scripts/Runtime/City/CityShopfrontEnhancer.cs`；`Resources/City/city_shopfronts_16.png` 4096×512（16 列 × 256×512，得意黑 OFL），16 个与 Web 基线一致的店名（糖水铺/牛肉丸/猪脚饭/便利店/贴膜/电鸡快修/快递驿站/石磨肠粉/柠檬茶/云吞面/烧烤档/鲜果捞/剪艺理发/街坊药房/巷口早餐/阿嬷奶茶）各配副标 + 三窗格橱窗（吊灯/菜单牌/蒸笼汤锅/货架商品/海报墙/工作台/营业中牌）。运行时把 `City_Mesh_shopfront` 的 3,286 个旧 4 列 UV 重映射到新 16 列并克隆 `City_Shopfront_16` 材质（`_BaseMap`/`_EmissionMap`/`_EmissionColor=(0.72,0.64,0.50)`/`_Smoothness=0.36`），`BayOrder` 打散开间。
+- **镜像坑**：`City_Mesh_shopfront` 两侧街墙四边面绕序相反，同图集一侧会反字。本项目 `cross(up, normal)` 指向屏幕左：原样映射（run1）左正右反；`Dot(tangent,cross)<0` 翻转（run2）把左翻反右仍反；改 `>0`（run3）两侧全部正读。日志 `[CitySigns] ... quads=3286 mirrored=1602 bays=16 atlas=4096x512`（计数随场景随机 1602–1684，含少数非底商四边形）。判别符号必须包内截图对照。
+- **验证**：`compile-check` 15 程序集过；`.build-logs/win-r11/build3.log` Succeeded 274.08 MB / 59.68 s / error CS 0，图集导入 8.0 MB（2.9%）；包内 1600×900 均衡档 0 Exception，图 `验收/Windows/P8.1b-城市店招与橱窗图集-20261219/包内实跑/`（01 luma 0.4621、02 luma 0.4509）；对照图在 `对照/`。Tuanjie 首启重导他线模型约 230 s，超时勿杀，重启后 59 s 完成；成功日志后进程仍驻留需 kill。
+- **未决/弱项**：仅重拍 01/02，03/04 未复验；树冠低模球、远景 OSM 橙色剪影、04 广场空、W-PLAY-07 街景生命未动；仍是低模原型观感，不对标 GTA6、不作写实宣传素材。
