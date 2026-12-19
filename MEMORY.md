@@ -373,6 +373,14 @@
 - 教训：05 是拍照环绕旋转中帧，相机方位角随抓拍时刻变；贴画缘的部件必须留 ≥0.3m 余量。05 右缘开间中心已近屏幕右边，居中文字屏宽 >46px 即切，2 字店名必须 24px + 开间内左移。
 - 经验：`经验沉淀/2026-12-19-视觉迭代R9收可选P2.md`。
 
+## 2026-12-19 Web 城市模式视觉迭代 R10（最终打磨收尾，冻结基线）
+
+- 提交：`b6b2018`（代码 + `视觉迭代报告-R10打磨收尾.md` + `shots-r10/*` + `reviews/review-r10.md` + `visual-r10-smoke/`，本地 main 未 push；前序 R9 `7fa3005`）。
+- R10 改动：`city_map.js` 柠檬茶倒影 `len 8.4→6.4 / w 1.95 / lat 7.2 / mul .60`，blade y `4.65→4.42`；`characters.js` 接地影渐变中心 .94、opacity .95、尺寸 1.04×0.66；步行者躯干 Euler（YXZ）前倾 0.065、扭转 `0.07*sw`、侧倾 `0.045*sw`，头部反向 `-0.035` 稳头。
+- R10 评审：`review-r10.md` **P0/P1 均无，上轮 4 条 P2 均改善到位，确认无新问题；最终判断「通过，迭代闭环」，建议冻结当前版本作为本轮基线**；余 P2 可不改：02/04 接地影仍偏淡、05 绿倒影饱和度略高、06 白天仍偏阴天平光。
+- R10 回归：`visual-loop-capture r10a` 7/7、errors=0、交互全 true、baselineDusk 55.8 fps（48.3–64.6）、calls 553–699、tris ≈1.56M、heap 40–63 MB；`city-smoke` GPU 55/55；`iteration-review` 57/58（仅 classic T-01 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。旧证据已还原。
+- 状态：R1–R10 视觉迭代闭环，当前版本冻结为基线；后续若再改视觉需新开轮次并重截 7 机位对照。经验：`经验沉淀/2026-12-19-视觉迭代R10打磨收尾.md`。
+
 ## Windows 端 P7 三档画质与性能（2026-12-19 实测）
 
 - 配置/资产：`game/Assets/Resources/Quality/quality_tiers.json`（三档：cinema/balanced/smooth；defaultTier=auto；benchmarkSeconds=3.0；autoDowngrade belowTargetRatio=.8/sustainSeconds=8/minIntervalSeconds=15；电影 60/1.0/2x/2 级联 2048 软/50m/全后期；均衡 45/0.85/1x/1 级联 1024 无软/35m；流畅 30/0.7/1x/阴影关/512/HDR true/后处理覆盖）；三份 URP 资产 `URP_Cinema`（复制 UniversalRP_Cinema 引用 UniversalRenderer_Cinema + WinSSAO/WinPlanarReflection）、`URP_Balanced`（同 Cinema 渲染器，MSAA1/0.85/35/1 级联/1024/无软）、`URP_Smooth`（基础 UniversalRenderPipeline 渲染器无特性、阴影关、shadowDistance 0、HDR=true/ColorGradingMode=1），均带 32 位 hex meta。`URP_Balanced` 目前仍带 WinSSAO/WinPlanarReflection 特性（均衡档 SSAO 未关，与 11.6 中档口径偏差，见 W-PERF-04）。
