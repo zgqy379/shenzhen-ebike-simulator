@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-19T04:49:13.550Z",
+  "ranAt": "2026-12-19T05:53:53.280Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 63,
-    "passed": 63,
+    "total": 67,
+    "passed": 67,
     "failed": 0
   },
   "errors": [],
@@ -321,6 +321,16 @@
       "ok": true,
       "detail": {
         "path": "P8-真实地图街区-20261219/win-city-probe.json",
+        "pass": true,
+        "subChecks": 12,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P8.1 城市视觉返工：pass=true 且 12 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P8.1-城市视觉返工-20261219/win-city-probe.json",
         "pass": true,
         "subChecks": 12,
         "failed": []
@@ -1026,6 +1036,104 @@
         "budgetDrawCalls": 600,
         "budgetTriangles": 2500000
       }
+    },
+    {
+      "name": "P8.1 探针独立复核：世界 25 mesh/12 地标/368 楼/554 树/1292 护栏，4 张 1600x900 截图 luma 0.03–0.6，全程自动骑行 0 出界、非机动车道 ≥90%，12/12 子项通过",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "worldOk": true,
+        "rideOk": true,
+        "perfOk": true,
+        "meshes": 25,
+        "landmarks": 12,
+        "worldTriangles": 225670,
+        "shots": [
+          {
+            "name": "01-开局-车公庙.png",
+            "bytes": 1380618
+          },
+          {
+            "name": "02-沿途-深南大道.png",
+            "bytes": 1268125
+          },
+          {
+            "name": "03-终点-白石洲.png",
+            "bytes": 1285273
+          },
+          {
+            "name": "04-到达-白石洲.png",
+            "bytes": 1126025
+          }
+        ],
+        "geometryTriangles": 274356,
+        "ride": {
+          "finished": true,
+          "finalS": 7770.87,
+          "wallSeconds": 192.2,
+          "offRouteSamples": 0,
+          "bikeLaneRatio": 0.972
+        }
+      }
+    },
+    {
+      "name": "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+      "ok": true,
+      "detail": {
+        "buildResultSucceeded": true,
+        "buildErrorCS": false,
+        "worldOk": true,
+        "finishOk": true,
+        "finish": {
+          "s": 7771.4,
+          "wallSeconds": 189.5,
+          "gameSeconds": 1135.7,
+          "maxAbsLat": 5.64,
+          "meanAbsLat": 4.97,
+          "off": 0,
+          "routeSamples": 8555,
+          "bikeLaneRatio": 0.975
+        },
+        "tier": "balanced",
+        "picked": "balanced",
+        "benchmarkFps": 59.2,
+        "hitchSkipOk": true,
+        "shots": [
+          {
+            "name": "city-01-开局-车公庙.png",
+            "bytes": 820036
+          },
+          {
+            "name": "city-02-沿途-深南大道.png",
+            "bytes": 689296
+          },
+          {
+            "name": "city-03-沿途-白石洲方向.png",
+            "bytes": 715657
+          },
+          {
+            "name": "city-04-到达-白石洲.png",
+            "bytes": 566161
+          }
+        ],
+        "shotsOk": true,
+        "noException": true
+      }
+    },
+    {
+      "name": "P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M",
+      "ok": true,
+      "detail": {
+        "samples": 65,
+        "medianFps": 45.0,
+        "minFps": 43.8,
+        "medianDrawCalls": 131,
+        "maxDrawCalls": 172,
+        "medianTriangles": 766443,
+        "maxTriangles": 1013839,
+        "budgetDrawCalls": 600,
+        "budgetTriangles": 2500000
+      }
     }
   ],
   "metrics": {
@@ -1081,6 +1189,11 @@
         "failed": []
       },
       "P8 真实地图街区": {
+        "pass": true,
+        "subChecks": 12,
+        "failed": []
+      },
+      "P8.1 城市视觉返工": {
         "pass": true,
         "subChecks": 12,
         "failed": []
@@ -2055,6 +2168,94 @@
         "maxDrawCalls": 72,
         "medianTriangles": 151132.0,
         "maxTriangles": 151372,
+        "budgetDrawCalls": 600,
+        "budgetTriangles": 2500000
+      }
+    },
+    "p81Evidence": {
+      "probe": {
+        "pass": true,
+        "worldOk": true,
+        "rideOk": true,
+        "perfOk": true,
+        "meshes": 25,
+        "landmarks": 12,
+        "worldTriangles": 225670,
+        "shots": [
+          {
+            "name": "01-开局-车公庙.png",
+            "bytes": 1380618
+          },
+          {
+            "name": "02-沿途-深南大道.png",
+            "bytes": 1268125
+          },
+          {
+            "name": "03-终点-白石洲.png",
+            "bytes": 1285273
+          },
+          {
+            "name": "04-到达-白石洲.png",
+            "bytes": 1126025
+          }
+        ],
+        "geometryTriangles": 274356,
+        "ride": {
+          "finished": true,
+          "finalS": 7770.87,
+          "wallSeconds": 192.2,
+          "offRouteSamples": 0,
+          "bikeLaneRatio": 0.972
+        }
+      },
+      "package": {
+        "buildResultSucceeded": true,
+        "buildErrorCS": false,
+        "worldOk": true,
+        "finishOk": true,
+        "finish": {
+          "s": 7771.4,
+          "wallSeconds": 189.5,
+          "gameSeconds": 1135.7,
+          "maxAbsLat": 5.64,
+          "meanAbsLat": 4.97,
+          "off": 0,
+          "routeSamples": 8555,
+          "bikeLaneRatio": 0.975
+        },
+        "tier": "balanced",
+        "picked": "balanced",
+        "benchmarkFps": 59.2,
+        "hitchSkipOk": true,
+        "shots": [
+          {
+            "name": "city-01-开局-车公庙.png",
+            "bytes": 820036
+          },
+          {
+            "name": "city-02-沿途-深南大道.png",
+            "bytes": 689296
+          },
+          {
+            "name": "city-03-沿途-白石洲方向.png",
+            "bytes": 715657
+          },
+          {
+            "name": "city-04-到达-白石洲.png",
+            "bytes": 566161
+          }
+        ],
+        "shotsOk": true,
+        "noException": true
+      },
+      "perf": {
+        "samples": 65,
+        "medianFps": 45.0,
+        "minFps": 43.8,
+        "medianDrawCalls": 131,
+        "maxDrawCalls": 172,
+        "medianTriangles": 766443,
+        "maxTriangles": 1013839,
         "budgetDrawCalls": 600,
         "budgetTriangles": 2500000
       }

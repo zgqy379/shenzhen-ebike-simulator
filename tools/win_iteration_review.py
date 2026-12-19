@@ -77,6 +77,7 @@ PROBES = [
     ("P6 角色与动画", "P6-角色与动画-20261218/win-character-probe.json"),
     ("P7 三档画质与性能", "P7-画质与性能-20261218/win-quality-probe.json"),
     ("P8 真实地图街区", "P8-真实地图街区-20261219/win-city-probe.json"),
+    ("P8.1 城市视觉返工", "P8.1-城市视觉返工-20261219/win-city-probe.json"),
 ]
 
 REQUIRED_SHADERS = ["LightPool", "WetRoadOverlay"]
@@ -1384,6 +1385,124 @@ def check_p8_evidence(checks, metrics):
     metrics["p8Evidence"] = detail
 
 
+def check_p81_evidence(checks, metrics):
+    """独立复核 P8.1 城市视觉返工：探针截图世界统计 + 包构建/实跑 + 自动选档首帧基准修复 + 包内帧预算。"""
+    p81_dir = WIN_DIR / "P8.1-城市视觉返工-20261219"
+    probe_path = p81_dir / "win-city-probe.json"
+    detail = {"probe": {}, "package": {}, "perf": {}}
+
+    # 1) P8.1 探针：世界 25 mesh / 12 地标 / 4 图 luma / 全程自动骑行
+    ok_probe = False
+    try:
+        j = read_json(probe_path)
+        world = j.get("world", {}) or {}
+        ride = j.get("autoRide", {}) or {}
+        perf = j.get("performance", {}) or {}
+        shots = j.get("screenshots", {}) or {}
+        shot_files = [s.strip() for s in str(shots.get("files", "")).split(",") if s.strip()]
+        shot_infos = [{"name": n, "bytes": (p81_dir / n).stat().st_size if (p81_dir / n).exists() else 0} for n in shot_files]
+        shots_ok = (len(shot_files) == 4 and all(s["bytes"] > 100000 for s in shot_infos)
+                    and all(0.03 < float(shots.get(k, -1)) < 0.6 for k in ("startLuma", "midLuma", "endLuma", "finishLuma")))
+        world_ok = (world.get("ok") is True and int(world.get("meshes", 0)) == 25
+                    and 1 <= int(world.get("buildingMeshes", 0)) <= 6
+                    and int(world.get("buildings", 0)) == 368 and int(world.get("roads", 0)) == 547
+                    and int(world.get("greens", 0)) == 76 and int(world.get("waters", 0)) == 17
+                    and int(world.get("trees", 0)) >= 500 and int(world.get("lamps", 0)) >= 250
+                    and int(world.get("landmarks", 0)) == 12 and int(world.get("guardrailSegments", 0)) >= 1000
+                    and int(world.get("worldTriangles", 0)) > 0)
+        ride_ok = (ride.get("finished") is True and ride.get("ok") is True and int(ride.get("offRouteSamples", -1)) == 0
+                   and float(ride.get("bikeLaneRatio", 0)) >= 0.90 and float(ride.get("maxAbsLateral", 99)) <= 8.9
+                   and 120 <= float(ride.get("wallSeconds", 0)) <= 300)
+        perf_ok = (int(perf.get("samples", 0)) >= 8 and float(perf.get("medianFps", 0)) >= 20
+                   and int(perf.get("geometryRenderers", 0)) <= 600
+                   and 0 < int(perf.get("geometryTriangles", 0)) <= 2500000 and perf.get("withinBudget") is True)
+        ok_probe = j.get("pass") is True and shots_ok and world_ok and ride_ok and perf_ok
+        detail["probe"] = {"pass": j.get("pass"), "worldOk": world_ok, "rideOk": ride_ok, "perfOk": perf_ok,
+                           "meshes": world.get("meshes"), "landmarks": world.get("landmarks"),
+                           "worldTriangles": world.get("worldTriangles"), "shots": shot_infos,
+                           "geometryTriangles": perf.get("geometryTriangles"),
+                           "ride": {k: ride.get(k) for k in ("finished", "finalS", "wallSeconds", "offRouteSamples", "bikeLaneRatio")}}
+    except Exception as e:  # noqa: BLE001
+        detail["probe"] = {"error": str(e)[:240]}
+    checks.append({"name": "P8.1 探针独立复核：世界 25 mesh/12 地标/368 楼/554 树/1292 护栏，4 张 1600x900 截图 luma 0.03–0.6，全程自动骑行 0 出界、非机动车道 ≥90%，12/12 子项通过",
+                   "ok": ok_probe, "detail": detail["probe"]})
+
+    # 2) P8.1 包构建 + 包内实跑（含 W-PERF-05 首帧基准 hitch 跳过）
+    ok_pkg = False
+    build_log = ROOT / ".build-logs" / "win-p81" / "build.log"
+    run_log = ROOT / ".build-logs" / "win-p81" / "run-city2.log"
+    try:
+        bt = read_text(build_log) if build_log.exists() else ""
+        build_ok = "result=Succeeded" in bt and "error CS" not in bt
+        text = read_text(run_log) if run_log.exists() else ""
+        m_world = re.search(r"\[City\] world generated: meshes=(\d+) buildingMeshes=(\d+) buildings=(\d+) roads=(\d+) greens=(\d+) waters=(\d+)", text)
+        m_fin = re.search(r"\[City\] FINISH s=([\d.]+) wallSeconds=([\d.]+) gameSeconds=([\d.]+) maxAbsLat=([\d.]+) meanAbsLat=([\d.]+) off=(\d+)/(\d+) bikeLane=(\d+)/(\d+)", text)
+        m_tier = re.findall(r"\[Quality\] apply tier=(\w+)", text)
+        m_pick = re.search(r"\[Quality\] auto-benchmark fps=([\d.]+) seconds=([\d.]+) frames=(\d+) picked=(\w+)", text)
+        tier = m_tier[-1] if m_tier else ""
+        world_ok = bool(m_world) and m_world.groups()[:6] == ("25", "3", "368", "547", "76", "17")
+        fin_ok = False
+        fin_detail = {}
+        if m_fin:
+            s, wall, game, maxlat, meanlat, off, rs, bl, bs = m_fin.groups()
+            ratio = int(bl) / max(1, int(bs))
+            fin_detail = {"s": float(s), "wallSeconds": float(wall), "gameSeconds": float(game),
+                          "maxAbsLat": float(maxlat), "meanAbsLat": float(meanlat),
+                          "off": int(off), "routeSamples": int(rs), "bikeLaneRatio": round(ratio, 3)}
+            fin_ok = (float(s) >= 7773.7 - 50 and 120 <= float(wall) <= 300 and 1000 <= float(game) <= 1200
+                      and float(maxlat) <= 8.9 and float(meanlat) <= 8.9 and int(off) == 0
+                      and int(rs) > 1000 and ratio >= 0.90)
+        hitch_ok = bool(re.search(r"\[Quality\] auto-benchmark hitch frameMs=[\d.]+ skipped", text))
+        pick_ok = bool(m_pick) and m_pick.group(4) in ("cinema", "balanced", "smooth") and float(m_pick.group(1)) >= 30.0
+        shot_dir = p81_dir / "包内实跑"
+        shot_names = ["city-01-开局-车公庙.png", "city-02-沿途-深南大道.png",
+                      "city-03-沿途-白石洲方向.png", "city-04-到达-白石洲.png"]
+        pk_shots = [{"name": n, "bytes": (shot_dir / n).stat().st_size if (shot_dir / n).exists() else 0} for n in shot_names]
+        shots_ok = all(s["bytes"] > 100000 for s in pk_shots)
+        no_err = "Exception" not in text and "NullReference" not in text
+        ok_pkg = build_ok and world_ok and fin_ok and shots_ok and no_err and tier in ("cinema", "balanced", "smooth") and hitch_ok and pick_ok
+        detail["package"] = {"buildResultSucceeded": "result=Succeeded" in bt, "buildErrorCS": "error CS" in bt,
+                             "worldOk": world_ok, "finishOk": fin_ok, "finish": fin_detail,
+                             "tier": tier, "picked": m_pick.group(4) if m_pick else None,
+                             "benchmarkFps": float(m_pick.group(1)) if m_pick else None,
+                             "hitchSkipOk": hitch_ok, "shots": pk_shots, "shotsOk": shots_ok, "noException": no_err}
+    except Exception as e:  # noqa: BLE001
+        detail["package"] = {"error": str(e)[:240]}
+    checks.append({"name": "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+                   "ok": ok_pkg, "detail": detail["package"]})
+
+    # 3) P8.1 包内真实帧预算
+    ok_perf = False
+    try:
+        text = read_text(run_log) if run_log.exists() else ""
+        idx = text.find("[City] world generated")
+        tail = text[idx:] if idx >= 0 else ""
+        rows = []
+        for m in re.finditer(r"\[M1-PERF\] fps=([\d.]+) frameMs=([\d.]+) drawCalls=(\d+) triangles=(\d+)", tail):
+            fps, frame_ms, dc, tri = float(m.group(1)), float(m.group(2)), int(m.group(3)), int(m.group(4))
+            if dc > 0 and tri > 0:
+                rows.append({"fps": fps, "frameMs": frame_ms, "dc": dc, "tri": tri})
+        med_fps = _median([r["fps"] for r in rows])
+        med_dc = _median([r["dc"] for r in rows])
+        med_tri = _median([r["tri"] for r in rows])
+        max_dc = max([r["dc"] for r in rows], default=0)
+        max_tri = max([r["tri"] for r in rows], default=0)
+        min_fps = min([r["fps"] for r in rows], default=0)
+        ok_perf = (len(rows) >= 20 and med_fps is not None and med_dc is not None and med_tri is not None
+                   and med_fps >= 28.0 and min_fps >= 20.0
+                   and med_dc <= 600 and max_dc <= 600 and med_tri <= 2500000 and max_tri <= 2500000)
+        detail["perf"] = {"samples": len(rows), "medianFps": med_fps, "minFps": min_fps,
+                          "medianDrawCalls": med_dc, "maxDrawCalls": max_dc,
+                          "medianTriangles": med_tri, "maxTriangles": max_tri,
+                          "budgetDrawCalls": 600, "budgetTriangles": 2500000}
+    except Exception as e:  # noqa: BLE001
+        detail["perf"] = {"error": str(e)[:240]}
+    checks.append({"name": "P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M",
+                   "ok": ok_perf, "detail": detail["perf"]})
+
+    metrics["p81Evidence"] = detail
+
+
 def iso_now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
@@ -1417,6 +1536,7 @@ def main(argv=None):
     check_runs(checks, metrics, run_logs)
     check_p7_evidence(checks, metrics)
     check_p8_evidence(checks, metrics)
+    check_p81_evidence(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

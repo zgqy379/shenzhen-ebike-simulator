@@ -76,6 +76,8 @@ public sealed class CityModeDirector : MonoBehaviour
     private float _logTimer;
     private float _atmoTimer;
     private bool _autoReachedFinish;
+    private Light _fillLight;
+    private Material _citySky;
     private float _lastProgressS;
     private float _stuckTimer;
     private int _stuckCount;
@@ -305,10 +307,44 @@ public sealed class CityModeDirector : MonoBehaviour
         {
             cam.farClipPlane = Mathf.Max(cam.farClipPlane, 850f);
         }
-        if (RenderSettings.fog)
+        // P8.1：城市模式改用纯天空 HDRI（WinSky_Day = kloofendal puresky，无任何建筑/穹顶轮廓），
+        // 运行时复制材质并染成黄昏暖调，避免 M0 照片天空盒与 WinSky_Dusk 的欧式穹顶进入画面。
+        if (_citySky == null)
         {
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.0021f;
+            Material srcSky = Resources.Load<Material>("LookDev/WinSky_Day");
+            if (srcSky != null)
+            {
+                _citySky = new Material(srcSky);
+                _citySky.name = "CitySky_GoldenDusk";
+                if (_citySky.HasProperty("_Tint")) _citySky.SetColor("_Tint", new Color(0.94f, 0.72f, 0.60f, 1f));
+                if (_citySky.HasProperty("_Exposure")) _citySky.SetFloat("_Exposure", 0.82f);
+                if (_citySky.HasProperty("_Rotation")) _citySky.SetFloat("_Rotation", 200f);
+            }
+        }
+        if (_citySky != null) RenderSettings.skybox = _citySky;
+        if (cam != null)
+        {
+            if (_citySky != null) cam.clearFlags = CameraClearFlags.Skybox;
+            else
+            {
+                if (cam.clearFlags == CameraClearFlags.Skybox) cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = new Color(0.43f, 0.36f, 0.41f, 1f);
+            }
+        }
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogDensity = 0.00145f;
+        RenderSettings.fogColor = new Color(0.56f, 0.47f, 0.47f, 1f);
+        if (_fillLight == null)
+        {
+            GameObject lg = new GameObject("City_FillLight");
+            lg.transform.SetParent(transform, false);
+            _fillLight = lg.AddComponent<Light>();
+            _fillLight.type = LightType.Directional;
+            _fillLight.color = new Color(1.0f, 0.82f, 0.68f, 1f);
+            _fillLight.intensity = 0.55f;
+            _fillLight.shadows = LightShadows.None;
+            lg.transform.rotation = Quaternion.Euler(34f, -28f, 0f);
         }
     }
 
@@ -751,21 +787,24 @@ public sealed class CityRouteData
 // -------------------------------------------------------------------
 public static class CitySceneGenerator
 {
-    private static readonly Color GroundColor = new Color(0.055f, 0.060f, 0.070f);
-    private static readonly Color RoadColor = new Color(0.085f, 0.090f, 0.102f);
-    private static readonly Color BikeColor = new Color(0.115f, 0.108f, 0.098f);
-    private static readonly Color WalkColor = new Color(0.205f, 0.198f, 0.185f);
-    private static readonly Color PaintWhite = new Color(0.78f, 0.78f, 0.74f);
-    private static readonly Color PaintYellow = new Color(0.78f, 0.58f, 0.12f);
-    private static readonly Color GreenColor = new Color(0.075f, 0.145f, 0.080f);
-    private static readonly Color WaterColor = new Color(0.045f, 0.095f, 0.125f);
-    private static readonly Color RoofColor = new Color(0.075f, 0.080f, 0.090f);
-    private static readonly Color MetalColor = new Color(0.16f, 0.175f, 0.19f);
+    private static readonly Color GroundColor = new Color(0.26f, 0.25f, 0.235f);
+    private static readonly Color RoadColor = new Color(0.25f, 0.265f, 0.30f);
+    private static readonly Color BikeColor = new Color(0.34f, 0.225f, 0.175f);
+    private static readonly Color WalkColor = new Color(0.325f, 0.305f, 0.280f);
+    private static readonly Color CurbColor = new Color(0.55f, 0.53f, 0.49f);
+    private static readonly Color PaintWhite = new Color(0.86f, 0.86f, 0.82f);
+    private static readonly Color PaintYellow = new Color(0.86f, 0.66f, 0.18f);
+    private static readonly Color GreenColor = new Color(0.20f, 0.34f, 0.18f);
+    private static readonly Color WaterColor = new Color(0.13f, 0.22f, 0.28f);
+    private static readonly Color RoofColor = new Color(0.22f, 0.23f, 0.25f);
+    private static readonly Color MetalColor = new Color(0.36f, 0.38f, 0.42f);
     private static readonly Color LampColor = new Color(1.0f, 0.76f, 0.42f);
-    private static readonly Color FoliageColor = new Color(0.09f, 0.17f, 0.085f);
-    private static readonly Color TrunkColor = new Color(0.12f, 0.09f, 0.07f);
-    private static readonly Color MetroTeal = new Color(0.07f, 0.44f, 0.48f);
-    private static readonly Color SignDark = new Color(0.06f, 0.08f, 0.13f);
+    private static readonly Color FoliageColor = new Color(0.16f, 0.31f, 0.13f);
+    private static readonly Color TrunkColor = new Color(0.26f, 0.19f, 0.13f);
+    private static readonly Color MetroSteel = new Color(0.25f, 0.29f, 0.34f);
+    private static readonly Color GlassColor = new Color(0.20f, 0.32f, 0.36f);
+    private static readonly Color PaifangRed = new Color(0.55f, 0.10f, 0.075f);
+    private static readonly Color SignDark = new Color(0.10f, 0.12f, 0.16f);
 
     private sealed class MB
     {
@@ -823,8 +862,9 @@ public static class CitySceneGenerator
         st.root = root;
 
         Dictionary<string, MB> mb = new Dictionary<string, MB>();
-        string[] keys = { "ground", "road", "bike", "walk", "paintWhite", "paintYellow", "guardrail",
-            "green", "water", "roof", "facadeTower", "facadeRes", "facadeComm",
+        string[] keys = { "ground", "road", "bike", "walk", "curb", "paintWhite", "paintYellow", "guardrail",
+            "green", "water", "roof", "facadeTower", "facadeRes", "facadeComm", "shopfront",
+            "neonWarm", "neonCyan", "neonRed", "paifang", "glass",
             "foliage", "trunk", "metal", "lampHead", "shelter", "metro", "signBoard", "bench" };
         for (int i = 0; i < keys.Length; i++) mb[keys[i]] = new MB();
         MB B(string k) { return mb[k]; }
@@ -846,8 +886,18 @@ public static class CitySceneGenerator
         st.routeCorridorTriangles += B("road").TriCount;
         int bikeTri0 = B("bike").TriCount;
         AddRibbon(B("bike"), rp, 4.05f, 6.05f, 0.004f, 4f);
-        AddRibbon(B("walk"), rp, -8.9f, -5.02f, 0.012f, 4f);
-        AddRibbon(B("walk"), rp, 6.07f, 8.9f, 0.012f, 4f);
+        // 街道断面：人行道/前场铺装加宽到 12.9 m，接住沿街底商建筑；路缘石抬高收边，杜绝路侧黑色空洞。
+        AddRibbon(B("walk"), rp, -16.5f, -5.02f, 0.012f, 3f);
+        AddRibbon(B("walk"), rp, 6.07f, 16.5f, 0.012f, 3f);
+        AddRibbon(B("curb"), rp, -5.26f, -5.02f, 0.020f, 1f);
+        AddRibbon(B("curb"), rp, 6.05f, 6.29f, 0.020f, 1f);
+        // 终点铺装广场：盖住路线尽头外的 OSM 草地色块，给「到达白石洲」镜头一个收束的地面
+        CitySample endPl = data.Sample(data.Total);
+        Vector3 eT = new Vector3(endPl.tangent.x, 0f, endPl.tangent.y);
+        Vector3 eR = new Vector3(endPl.right.x, 0f, endPl.right.y);
+        Vector3 eP0 = new Vector3(endPl.pos.x, 0.030f, endPl.pos.y) + eT * 0.4f;
+        B("walk").Quad(eP0 - eR * 25f, eP0 + eR * 25f, eP0 + eR * 25f + eT * 30f, eP0 - eR * 25f + eT * 30f,
+            new Vector2(0f, 0f), new Vector2(16.7f, 0f), new Vector2(16.7f, 10f), new Vector2(0f, 10f), Vector3.up);
         // edge / centre paint
         AddRibbon(B("paintWhite"), rp, -4.98f, -4.86f, 0.006f, 3f);
         AddRibbon(B("paintWhite"), rp, 3.82f, 3.94f, 0.006f, 3f);
@@ -923,6 +973,7 @@ public static class CitySceneGenerator
             }
             if (j.buildings != null)
             {
+                int skippedIntrusive = 0;
                 for (int i = 0; i < j.buildings.Length; i++)
                 {
                     CityModeDirector.CityBuildingJson b = j.buildings[i];
@@ -930,11 +981,28 @@ public static class CitySceneGenerator
                     if (pts.Count < 3) continue;
                     float h = Mathf.Clamp(b.h, 6f, 160f);
                     string k = b.k ?? "tower";
+                    // 少数 OSM 建筑贴到走廊/人行道内（最近边距 <12.2 m），直接画会变成贴着镜头的大黑墙并压住底商街墙，跳过绘制（仍计入 OSM 建筑统计）。
+                    float minDist = float.MaxValue;
+                    for (int p = 0; p < pts.Count; p++)
+                    {
+                        Vector2 q0 = pts[p];
+                        Vector2 q1 = pts[(p + 1) % pts.Count];
+                        CityQuery cqv = data.Query(q0.x, q0.y);
+                        if (cqv.dist < minDist) minDist = cqv.dist;
+                        CityQuery cqm = data.Query((q0.x + q1.x) * 0.5f, (q0.y + q1.y) * 0.5f);
+                        if (cqm.dist < minDist) minDist = cqm.dist;
+                    }
+                    st.buildings++;
+                    if (minDist < 16.5f)
+                    {
+                        skippedIntrusive++;
+                        continue;
+                    }
                     MB walls = k == "commercial" ? B("facadeComm") : (k == "residential" ? B("facadeRes") : B("facadeTower"));
                     AddBuilding(walls, B("roof"), pts, h);
                     for (int p = 0; p < pts.Count; p++) Grow(pts[p].x, pts[p].y);
-                    st.buildings++;
                 }
+                if (skippedIntrusive > 0) Debug.Log("[City] skipped intrusive OSM buildings near corridor: " + skippedIntrusive);
             }
         }
         st.roads = roadCount;
@@ -946,6 +1014,92 @@ public static class CitySceneGenerator
         float pad = 220f;
         float gx0 = minX - pad, gx1 = maxX + pad, gz0 = minZ - pad, gz1 = maxZ + pad;
         AddFlatQuad(B("ground"), new Vector2(gx0, gz0), new Vector2(gx1, gz0), new Vector2(gx1, gz1), new Vector2(gx0, gz1), -0.075f, 24f);
+
+        // ---- 沿街底商街墙：OSM 建筑大多离路线 30–100 m，路侧留出黑空洞。
+        // 这里沿路线两侧补齐连续的 2–6 层街墙 + 底层橱窗店招 + 竖向霓虹牌，形成深圳街道峡谷。
+        int streetBlocks = 0;
+        int shopfrontBays = 0;
+        uint wallSeed = 20261219u;
+        for (int sideIdx = 0; sideIdx < 2; sideIdx++)
+        {
+            int side = sideIdx == 0 ? -1 : 1;
+            int blockIdx = 0;
+            float sCursor = 14f;
+            // 终点白石洲地铁口在 +right 一侧，该侧街墙提前 24 m 收口给地铁口让位；另一侧一直排到终点前 5 m，避免到达镜头看到空地
+            float sWallEnd = side > 0 ? data.Total - 24f : data.Total - 5f;
+            while (sCursor < sWallEnd)
+            {
+                uint h0 = wallSeed + (uint)(sideIdx * 7919 + blockIdx * 131);
+                float hs = Hash01(h0);
+                bool village = sCursor > data.Total - 950f;
+                float width = village ? 7.0f + hs * 3.2f : 9.0f + hs * 5.2f;
+                float sMid = sCursor + width * 0.5f;
+                float gapPhase = Hash01(h0 + 77u);
+                bool specialGap = Mathf.Abs(sMid - 620f) < 13f || Mathf.Abs(sMid - 7160f) < 22f;
+                bool rawGap = (blockIdx % 8 == 4) || gapPhase < 0.06f;
+                bool lowKiosk = rawGap && !specialGap;
+                bool gap = specialGap;
+                if (!gap)
+                {
+                    CitySample sm = data.Sample(sMid);
+                    Vector3 tanV = new Vector3(sm.tangent.x, 0f, sm.tangent.y);
+                    Vector3 rightV = new Vector3(sm.right.x, 0f, sm.right.y);
+                    float h1 = Hash01(h0 + 211u);
+                    float h2 = Hash01(h0 + 503u);
+                    float h3 = Hash01(h0 + 887u);
+                    float innerLat = lowKiosk ? 14.0f : (village ? 13.05f + h1 * 0.9f : 13.15f + h1 * 2.2f);
+                    float depth = lowKiosk ? 4.8f : (village ? 8.0f + h2 * 2.6f : 9.0f + h2 * 5.0f);
+                    float height;
+                    if (lowKiosk) height = 4.35f;
+                    else if (village) height = 11.0f + h2 * 10.5f;
+                    else if (h3 > 0.86f) height = 21.0f + h2 * 13.0f;
+                    else height = 7.6f + h3 * 10.5f;
+                    Vector3 frontCenter = new Vector3(sm.pos.x, 0f, sm.pos.y) + rightV * (side * innerLat);
+                    // 弯道内侧/掉头环线处跳过会压到路面的街墙块，避免建筑横在路中央
+                    Vector3 fcL = frontCenter - tanV * (width * 0.5f);
+                    Vector3 fcR = frontCenter + tanV * (width * 0.5f);
+                    CityQuery cqC = data.Query(frontCenter.x, frontCenter.z);
+                    bool bendClash = cqC.dist < innerLat - 2.2f
+                        || data.Query(fcL.x, fcL.z).dist < 8.4f
+                        || data.Query(fcR.x, fcR.z).dist < 8.4f;
+                    if (bendClash) { sCursor += width + (village ? 0.20f : 0.35f); blockIdx++; continue; }
+                    float pick = Hash01(h0 + 1201u);
+                    MB walls = pick < 0.38f ? B("facadeTower") : (pick < 0.68f ? B("facadeComm") : B("facadeRes"));
+                    if (village) walls = pick < 0.62f ? B("facadeRes") : B("facadeComm");
+                    byte shopCol = (byte)((int)(Hash01(h0 + 1601u) * 4f) & 3);
+                    MB neon = pick < 0.34f ? B("neonWarm") : (pick < 0.67f ? B("neonCyan") : B("neonRed"));
+                    bool withNeon = !lowKiosk && h3 > 0.38f;
+                    AddStreetBlock(walls, B("roof"), B("shopfront"), B("metal"), neon,
+                        frontCenter, tanV, rightV, side, width, depth, height, shopCol, withNeon, h1, h2);
+                    streetBlocks++;
+                    int bays = Mathf.Max(1, Mathf.RoundToInt(width / 4.3f));
+                    shopfrontBays += bays;
+                }
+                sCursor += width + (village ? 0.20f : 0.35f);
+                blockIdx++;
+            }
+        }
+        // 终点村口收口街墙：横跨终点广场后方，给「到达白石洲」镜头一面亮着橱窗的城中村立面
+        {
+            CitySample capS = data.Sample(data.Total);
+            Vector3 capT = new Vector3(capS.tangent.x, 0f, capS.tangent.y);
+            Vector3 capR = new Vector3(capS.right.x, 0f, capS.right.y);
+            Vector3 capO = new Vector3(capS.pos.x, 0f, capS.pos.y);
+            float[] capLat = { -20.25f, -6.75f, 6.75f, 20.25f };
+            float[] capH = { 13.5f, 17.5f, 14.5f, 19.0f };
+            for (int i = 0; i < capLat.Length; i++)
+            {
+                Vector3 fc = capO + capT * 17.5f + capR * capLat[i];
+                uint ch = wallSeed + (uint)(9100 + i * 37);
+                MB cw = i % 2 == 0 ? B("facadeRes") : B("facadeComm");
+                MB cn = i % 2 == 0 ? B("neonWarm") : B("neonCyan");
+                AddStreetBlock(cw, B("roof"), B("shopfront"), B("metal"), cn,
+                    fc, capR, capT, 1, 13.5f, 8.0f, capH[i], (byte)((i + 1) & 3), i % 2 == 0, Hash01(ch), Hash01(ch + 13u));
+                streetBlocks++;
+                shopfrontBays += 3;
+            }
+        }
+        Debug.Log("[City] street wall generated: blocks=" + streetBlocks + " shopfrontBays=" + shopfrontBays);
 
         // ---- trees along route sidewalks (align Web tree count >= 500) ----
         uint seed = 20261219u;
@@ -1000,10 +1154,11 @@ public static class CitySceneGenerator
             st.shelters++;
         }
 
-        // ---- landmarks: 2 metro entrances + 7 route stamps + 10 road name signs = 17 signs ----
-        Material matMetro = MakeLit("City_MetroTeal", MetroTeal, 0.56f, 0.18f, new Color(0.02f, 0.16f, 0.18f), null);
+        // ---- landmarks: 2 metro entrances + near-start metro canopy + footbridge + paifang + 7 route stamps + road signs ----
+        Material matMetro = MakeLit("City_MetroSteel", MetroSteel, 0.50f, 0.45f, Color.black, null);
+        Material matGlass = MakeLit("City_MetroGlass", GlassColor, 0.86f, 0.15f, new Color(0.025f, 0.065f, 0.075f), null);
         Material matSign = MakeLit("City_SignBoard", SignDark, 0.24f, 0.1f, Color.black, null);
-        PrepareMaterials(matMetro, matSign);
+        PrepareMaterials(matMetro, matSign, matGlass);
 
         CitySample startS = data.Sample(2f);
         Vector2 sp2 = startS.pos + startS.right * 11.2f;
@@ -1012,11 +1167,24 @@ public static class CitySceneGenerator
         st.startLandmarkPos = startPos;
         st.landmarks++;
 
-        CitySample endS = data.Sample(data.Total - 3f);
-        Vector2 ep2 = endS.pos + endS.right * 11.2f;
+        // 起点前方 70 m 再放一座可见地铁口雨棚，保证开局截图能认出「车公庙」不是普通街道
+        CitySample nearS = data.Sample(74f);
+        Vector2 np2 = nearS.pos + nearS.right * 11.1f;
+        CreateMetroEntrance(root, "MetroEntrance_NearStart", "车公庙地铁站·B口", new Vector3(np2.x, 0f, np2.y), nearS.headingDeg, B("metro"), B("signBoard"));
+        st.landmarks++;
+
+        CitySample endS = data.Sample(data.Total);
+        Vector2 ep2 = endS.pos + endS.right * 13.6f + endS.tangent * 8f;
         Vector3 endPos = new Vector3(ep2.x, 0f, ep2.y);
         CreateMetroEntrance(root, "Landmark_Metro_End", data.EndName, endPos, endS.headingDeg, B("metro"), B("signBoard"));
         st.endLandmarkPos = endPos;
+        st.landmarks++;
+
+        // 车公庙人行天桥（s=620）与白石洲村口牌坊（终点前约 420 m）
+        AddFootbridge(B("metal"), B("walk"), B("guardrail"), data.Sample(620f));
+        st.landmarks++;
+        CitySample pfS = data.Sample(data.Total - 430f);
+        AddPaifang(root, B("paifang"), B("roof"), B("neonWarm"), "白石洲村口", pfS);
         st.landmarks++;
 
         string[] stampNames = { "车公庙天桥", "深南大道花坛", "香蜜湖路牌", "华强北天桥", "燕南路骑楼", "华侨城路口", "白石洲村口牌坊" };
@@ -1054,10 +1222,14 @@ public static class CitySceneGenerator
         }
 
         // ---- materials & renderers ----
-        Material matGround = MakeLit("City_Ground", GroundColor, 0.18f, 0f, Color.black, null);
+        Texture2D texGround = MakePavementTexture("ground", 2111);
+        Texture2D texWalk = MakePavementTexture("walk", 3779);
+        Texture2D texShop = MakeShopfrontTexture();
+        Material matGround = MakeLit("City_Ground", Color.white, 0.10f, 0f, Color.black, texGround);
         Material matRoad = MakeLit("City_Road", RoadColor, 0.34f, 0f, Color.black, null);
         Material matBike = MakeLit("City_BikeLane", BikeColor, 0.32f, 0f, Color.black, null);
-        Material matWalk = MakeLit("City_Sidewalk", WalkColor, 0.20f, 0f, Color.black, null);
+        Material matWalk = MakeLit("City_Sidewalk", Color.white, 0.16f, 0f, Color.black, texWalk);
+        Material matCurb = MakeLit("City_Curb", CurbColor, 0.18f, 0f, Color.black, null);
         Material matWhite = MakeLit("City_PaintWhite", PaintWhite, 0.22f, 0f, Color.black, null);
         Material matYellow = MakeLit("City_PaintYellow", PaintYellow, 0.22f, 0f, Color.black, null);
         Material matGuard = MakeLit("City_Guardrail", MetalColor, 0.48f, 0.35f, Color.black, null);
@@ -1067,9 +1239,15 @@ public static class CitySceneGenerator
         Texture2D texTower = MakeFacadeTexture("tower", 7331);
         Texture2D texRes = MakeFacadeTexture("residential", 4519);
         Texture2D texComm = MakeFacadeTexture("commercial", 9973);
-        Material matTower = MakeLit("City_Facade_Tower", new Color(0.10f, 0.115f, 0.135f), 0.26f, 0.05f, new Color(0.82f, 0.88f, 1.0f), texTower);
-        Material matRes = MakeLit("City_Facade_Residential", new Color(0.14f, 0.125f, 0.115f), 0.16f, 0f, new Color(1.0f, 0.78f, 0.52f), texRes);
-        Material matComm = MakeLit("City_Facade_Commercial", new Color(0.12f, 0.105f, 0.105f), 0.24f, 0.02f, new Color(1.0f, 0.72f, 0.42f), texComm);
+        Material matTower = MakeLit("City_Facade_Tower", new Color(0.19f, 0.205f, 0.235f), 0.30f, 0.08f, new Color(0.62f, 0.70f, 0.85f), texTower);
+        Material matRes = MakeLit("City_Facade_Residential", new Color(0.24f, 0.215f, 0.195f), 0.18f, 0f, new Color(0.88f, 0.66f, 0.42f), texRes);
+        Material matComm = MakeLit("City_Facade_Commercial", new Color(0.23f, 0.20f, 0.19f), 0.26f, 0.03f, new Color(0.92f, 0.64f, 0.36f), texComm);
+        Material matShopfront = MakeLit("City_Shopfront", Color.white, 0.30f, 0f, new Color(0.58f, 0.50f, 0.38f), texShop);
+        Material matNeonWarm = MakeLit("City_NeonWarm", new Color(0.9f, 0.55f, 0.2f), 0.2f, 0f, new Color(2.2f, 1.3f, 0.45f), null);
+        Material matNeonCyan = MakeLit("City_NeonCyan", new Color(0.15f, 0.65f, 0.75f), 0.2f, 0f, new Color(0.35f, 1.5f, 1.75f), null);
+        Material matNeonRed = MakeLit("City_NeonRed", new Color(0.85f, 0.18f, 0.12f), 0.2f, 0f, new Color(2.1f, 0.45f, 0.28f), null);
+        Material matPaifang = MakeLit("City_PaifangRed", PaifangRed, 0.30f, 0f, new Color(0.12f, 0.015f, 0.010f), null);
+        Material matGlassM = matGlass;
         Material matFoliage = MakeLit("City_Foliage", FoliageColor, 0.10f, 0f, Color.black, null);
         Material matTrunk = MakeLit("City_Trunk", TrunkColor, 0.10f, 0f, Color.black, null);
         Material matMetal = MakeLit("City_Metal", MetalColor, 0.52f, 0.45f, Color.black, null);
@@ -1083,6 +1261,7 @@ public static class CitySceneGenerator
             new KeyValuePair<string, Material>("road", matRoad),
             new KeyValuePair<string, Material>("bike", matBike),
             new KeyValuePair<string, Material>("walk", matWalk),
+            new KeyValuePair<string, Material>("curb", matCurb),
             new KeyValuePair<string, Material>("paintWhite", matWhite),
             new KeyValuePair<string, Material>("paintYellow", matYellow),
             new KeyValuePair<string, Material>("guardrail", matGuard),
@@ -1092,6 +1271,12 @@ public static class CitySceneGenerator
             new KeyValuePair<string, Material>("facadeTower", matTower),
             new KeyValuePair<string, Material>("facadeRes", matRes),
             new KeyValuePair<string, Material>("facadeComm", matComm),
+            new KeyValuePair<string, Material>("shopfront", matShopfront),
+            new KeyValuePair<string, Material>("neonWarm", matNeonWarm),
+            new KeyValuePair<string, Material>("neonCyan", matNeonCyan),
+            new KeyValuePair<string, Material>("neonRed", matNeonRed),
+            new KeyValuePair<string, Material>("paifang", matPaifang),
+            new KeyValuePair<string, Material>("glass", matGlassM),
             new KeyValuePair<string, Material>("foliage", matFoliage),
             new KeyValuePair<string, Material>("trunk", matTrunk),
             new KeyValuePair<string, Material>("metal", matMetal),
@@ -1115,7 +1300,9 @@ public static class CitySceneGenerator
             g.AddComponent<MeshFilter>().sharedMesh = mesh;
             MeshRenderer mr = g.AddComponent<MeshRenderer>();
             mr.sharedMaterial = specs[i].Value;
-            if (key == "ground" || key == "road" || key == "bike" || key == "walk" || key == "paintWhite" || key == "paintYellow" || key == "green" || key == "water")
+            if (key == "ground" || key == "road" || key == "bike" || key == "walk" || key == "curb"
+                || key == "paintWhite" || key == "paintYellow" || key == "green" || key == "water"
+                || key == "shopfront" || key.StartsWith("neon"))
                 mr.shadowCastingMode = ShadowCastingMode.Off;
             if (key == "facadeTower" || key == "facadeRes" || key == "facadeComm")
                 st.buildingMeshes++;
@@ -1279,6 +1466,79 @@ public static class CitySceneGenerator
         }
     }
 
+    private static void AddStreetBlock(MB walls, MB roof, MB shopfront, MB cornice, MB neon,
+        Vector3 frontCenter, Vector3 tanV, Vector3 rightV, int side, float width, float depth, float height,
+        byte shopCol, bool withNeon, float h1, float h2)
+    {
+        Vector3 outward = rightV * side;
+        Vector3 backCenter = frontCenter + outward * depth;
+        Vector3 fL = frontCenter - tanV * (width * 0.5f);
+        Vector3 fR = frontCenter + tanV * (width * 0.5f);
+        Vector3 bL = backCenter - tanV * (width * 0.5f);
+        Vector3 bR = backCenter + tanV * (width * 0.5f);
+        Vector3 nFront = -outward;
+        AddStreetWall(walls, fL, fR, height, nFront, 0.13f, width);
+        AddStreetWall(walls, bR, bL, height, outward, 3.3f, width);
+        AddStreetWall(walls, fR, bR, height, tanV, 6.7f, depth);
+        AddStreetWall(walls, bL, fL, height, -tanV, 9.9f, depth);
+
+        Vector3 r0 = new Vector3(fL.x, height, fL.z);
+        Vector3 r1 = new Vector3(fR.x, height, fR.z);
+        Vector3 r2 = new Vector3(bR.x, height, bR.z);
+        Vector3 r3 = new Vector3(bL.x, height, bL.z);
+        roof.Quad(r0, r1, r2, r3, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f), Vector3.up);
+        // 顶部女儿墙压边，避免薄纸片屋顶感
+        Quaternion rot = Quaternion.LookRotation(tanV, Vector3.up);
+        AddBox(cornice, new Vector3(frontCenter.x, height + 0.18f, frontCenter.z) - outward * 0.18f,
+            new Vector3(0.42f, 0.36f, width + 0.1f), rot);
+
+        // 底层连续店招 + 橱窗（每 4.3 m 开间，UV 从 4 列店招图集取一列）
+        int bays = Mathf.Max(1, Mathf.RoundToInt(width / 4.3f));
+        float y0 = 0.16f, y1 = 4.35f;
+        for (int j = 0; j < bays; j++)
+        {
+            float t0 = j / (float)bays;
+            float t1 = (j + 1) / (float)bays;
+            Vector3 a = Vector3.Lerp(fL, fR, t0) - outward * 0.12f;
+            Vector3 b = Vector3.Lerp(fL, fR, t1) - outward * 0.12f;
+            float colU = ((shopCol + j) & 3) * 0.25f;
+            Vector3 a0 = new Vector3(a.x, y0, a.z);
+            Vector3 b0 = new Vector3(b.x, y0, b.z);
+            Vector3 b1 = new Vector3(b.x, y1, b.z);
+            Vector3 a1 = new Vector3(a.x, y1, a.z);
+            shopfront.Quad(a0, b0, b1, a1,
+                new Vector2(colU + 0.004f, 0.01f), new Vector2(colU + 0.246f, 0.01f),
+                new Vector2(colU + 0.246f, 0.99f), new Vector2(colU + 0.004f, 0.99f), nFront);
+        }
+
+        // 店招下沿雨棚（深金属色）+ 上方檐口线脚
+        Vector3 canopy = frontCenter - outward * 0.46f + Vector3.up * 4.48f;
+        AddBox(cornice, canopy, new Vector3(1.05f, 0.14f, width - 0.25f), rot);
+        AddBox(cornice, frontCenter - outward * 0.22f + Vector3.up * 3.30f, new Vector3(0.55f, 0.10f, width - 0.5f), rot);
+
+        if (withNeon)
+        {
+            float signSide = h1 > 0.5f ? 1f : -1f;
+            Vector3 sgnPos = frontCenter - outward * 0.62f + tanV * (signSide * width * 0.28f)
+                + Vector3.up * (5.4f + h2 * 1.9f);
+            AddBox(neon, sgnPos, new Vector3(0.16f, 2.2f + h2 * 1.3f, 0.62f), rot);
+        }
+    }
+
+    private static void AddStreetWall(MB walls, Vector3 a2, Vector3 b2, float height, Vector3 normal, float uBase, float faceWidth)
+    {
+        Vector3 a = new Vector3(a2.x, -0.02f, a2.z);
+        Vector3 b = new Vector3(b2.x, -0.02f, b2.z);
+        Vector3 c = new Vector3(b2.x, height, b2.z);
+        Vector3 d = new Vector3(a2.x, height, a2.z);
+        float u0 = uBase;
+        float u1 = uBase + faceWidth / 12f;
+        float v0 = 0f;
+        float v1 = height / 12f;
+        walls.Quad(a, b, c, d,
+            new Vector2(u0, v0), new Vector2(u1, v0), new Vector2(u1, v1), new Vector2(u0, v1), normal);
+    }
+
     private static void AddBox(MB b, Vector3 center, Vector3 size, Quaternion rot)
     {
         Vector3 half = size * 0.5f;
@@ -1309,24 +1569,53 @@ public static class CitySceneGenerator
 
     private static void AddTree(MB trunk, MB foliage, Vector3 basePos, float scale)
     {
-        float h = 2.7f * scale;
+        float h = 2.8f * scale;
         AddBox(trunk, basePos + Vector3.up * (h * 0.5f), new Vector3(0.18f * scale, h, 0.18f * scale), Quaternion.identity);
-        float cy = h + 1.3f * scale;
-        float r = 1.45f * scale;
-        Vector3 top = basePos + Vector3.up * (cy + 1.55f * scale);
-        Vector3 bot = basePos + Vector3.up * (cy - 1.15f * scale);
-        Vector3 midC = basePos + Vector3.up * cy;
-        const int seg = 6;
-        for (int i = 0; i < seg; i++)
+        float cy = h + 1.25f * scale;
+        float r = 1.32f * scale;
+        // 低模球状树冠（两团错位叶球），替代原来的双锥菱形，避免远看像黑色菱形路牌
+        AddFoliageBlob(foliage, basePos + Vector3.up * cy, r, 1.05f);
+        AddFoliageBlob(foliage, basePos + Vector3.up * (cy + 0.35f * scale) + new Vector3(0.75f * scale, 0f, 0.5f * scale), r * 0.70f, 1.0f);
+    }
+
+    private static void AddFoliageBlob(MB foliage, Vector3 c, float radius, float squashY)
+    {
+        const int seg = 8, rings = 4;
+        for (int ring = 0; ring < rings; ring++)
         {
-            float a0 = (i / (float)seg) * Mathf.PI * 2f;
-            float a1 = ((i + 1) / (float)seg) * Mathf.PI * 2f;
-            Vector3 r0 = midC + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * r;
-            Vector3 r1 = midC + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * r;
-            Vector3 n0 = new Vector3(Mathf.Cos(a0), 0.35f, Mathf.Sin(a0)).normalized;
-            Vector3 n1 = new Vector3(Mathf.Cos(a1), 0.35f, Mathf.Sin(a1)).normalized;
-            foliage.Tri(top, r1, r0, new Vector2(0.5f, 1f), new Vector2(1f, 0.5f), new Vector2(0f, 0.5f), n1);
-            foliage.Tri(bot, r0, r1, new Vector2(0.5f, 0f), new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), n0);
+            float p0 = Mathf.PI * ring / rings;
+            float p1 = Mathf.PI * (ring + 1) / rings;
+            float y0 = Mathf.Cos(p0) * radius * squashY;
+            float rad0 = Mathf.Sin(p0) * radius;
+            float y1 = Mathf.Cos(p1) * radius * squashY;
+            float rad1 = Mathf.Sin(p1) * radius;
+            for (int s = 0; s < seg; s++)
+            {
+                float a0 = Mathf.PI * 2f * s / seg;
+                float a1 = Mathf.PI * 2f * (s + 1) / seg;
+                Vector3 n00 = new Vector3(Mathf.Cos(a0) * rad0, y0 / Mathf.Max(0.01f, squashY), Mathf.Sin(a0) * rad0);
+                Vector3 n01 = new Vector3(Mathf.Cos(a1) * rad0, y0 / Mathf.Max(0.01f, squashY), Mathf.Sin(a1) * rad0);
+                Vector3 n10 = new Vector3(Mathf.Cos(a0) * rad1, y1 / Mathf.Max(0.01f, squashY), Mathf.Sin(a0) * rad1);
+                Vector3 n11 = new Vector3(Mathf.Cos(a1) * rad1, y1 / Mathf.Max(0.01f, squashY), Mathf.Sin(a1) * rad1);
+                Vector3 v00 = c + new Vector3(Mathf.Cos(a0) * rad0, y0, Mathf.Sin(a0) * rad0);
+                Vector3 v01 = c + new Vector3(Mathf.Cos(a1) * rad0, y0, Mathf.Sin(a1) * rad0);
+                Vector3 v10 = c + new Vector3(Mathf.Cos(a0) * rad1, y1, Mathf.Sin(a0) * rad1);
+                Vector3 v11 = c + new Vector3(Mathf.Cos(a1) * rad1, y1, Mathf.Sin(a1) * rad1);
+                float u0 = s / (float)seg, u1 = (s + 1) / (float)seg;
+                float v0 = 1f - ring / (float)rings, v1 = 1f - (ring + 1) / (float)rings;
+                if (ring == 0)
+                {
+                    foliage.Tri(v00, v10, v11, new Vector2((u0 + u1) * 0.5f, v0), new Vector2(u0, v1), new Vector2(u1, v1), (n10 + n11).normalized);
+                }
+                else if (ring == rings - 1)
+                {
+                    foliage.Tri(v00, v10, v01, new Vector2(u0, v0), new Vector2((u0 + u1) * 0.5f, v1), new Vector2(u1, v0), (n00 + n01).normalized);
+                }
+                else
+                {
+                    foliage.Quad(v00, v10, v11, v01, new Vector2(u0, v0), new Vector2(u0, v1), new Vector2(u1, v1), new Vector2(u1, v0), n00.normalized);
+                }
+            }
         }
     }
 
@@ -1349,7 +1638,21 @@ public static class CitySceneGenerator
         AddBox(local, new Vector3(0f, 0.09f, 0f), new Vector3(6.4f, 0.18f, 8.4f), Quaternion.identity);
         // stair back wall
         AddBox(local, new Vector3(0f, 1.4f, 3.95f), new Vector3(5.2f, 2.6f, 0.18f), Quaternion.identity);
+        // 屋面钢梁划分 + 只在顶部保留玻璃雨棚（去掉近景看像大平板的侧面整块玻璃）
+        for (int i = 0; i < 4; i++) AddBox(local, new Vector3(0f, 3.40f, -2.7f + i * 1.8f), new Vector3(5.9f, 0.10f, 0.16f), Quaternion.identity);
+        AddBox(local, new Vector3(-2.86f, 2.2f, 0.15f), new Vector3(0.09f, 0.10f, 5.4f), Quaternion.identity);
+        AddBox(local, new Vector3(2.86f, 2.2f, 0.15f), new Vector3(0.09f, 0.10f, 5.4f), Quaternion.identity);
         AttachMesh(root, local, _currentMetroMat, false);
+
+        // 玻璃雨棚顶板（钢架玻璃）
+        if (_currentGlassMat != null)
+        {
+            MB glass = new MB();
+            AddBox(glass, new Vector3(0f, 3.74f, 0f), new Vector3(5.55f, 0.07f, 7.45f), Quaternion.identity);
+            GameObject glassGo = new GameObject("Glass");
+            glassGo.transform.SetParent(root.transform, false);
+            AttachMesh(glassGo, glass, _currentGlassMat, false);
+        }
 
         GameObject sign = new GameObject("SignBoard");
         sign.transform.SetParent(root.transform, false);
@@ -1361,7 +1664,7 @@ public static class CitySceneGenerator
 
         GameObject textGo = new GameObject("Text");
         textGo.transform.SetParent(root.transform, false);
-        textGo.transform.localPosition = new Vector3(0f, 3.15f, -4.16f);
+        textGo.transform.localPosition = new Vector3(0f, 3.15f, -3.94f);
         TextMesh tm = textGo.AddComponent<TextMesh>();
         Font font = RuntimeFont.Get();
         if (font != null) { tm.font = font; }
@@ -1374,21 +1677,7 @@ public static class CitySceneGenerator
         MeshRenderer tr = textGo.GetComponent<MeshRenderer>();
         if (tr != null && font != null && font.material != null) tr.sharedMaterial = font.material;
 
-        // duplicate front text on the other side for reverse approach
-        GameObject textGo2 = new GameObject("TextBack");
-        textGo2.transform.SetParent(root.transform, false);
-        textGo2.transform.localPosition = new Vector3(0f, 3.15f, -3.94f);
-        textGo2.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-        TextMesh tm2 = textGo2.AddComponent<TextMesh>();
-        if (font != null) tm2.font = font;
-        tm2.fontSize = 48;
-        tm2.characterSize = 0.075f;
-        tm2.anchor = TextAnchor.MiddleCenter;
-        tm2.alignment = TextAlignment.Center;
-        tm2.color = new Color(0.96f, 0.98f, 0.96f);
-        tm2.text = label ?? "地铁站";
-        MeshRenderer tr2 = textGo2.GetComponent<MeshRenderer>();
-        if (tr2 != null && font != null && font.material != null) tr2.sharedMaterial = font.material;
+        // 反面文字与正面使用同一无深度遮挡字体材质，会叠影；城市模式只保留朝向来车方向的一面
     }
 
     private static void AddPillar(MB b, Vector3 basePos, float height)
@@ -1426,7 +1715,87 @@ public static class CitySceneGenerator
         if (tr != null && font != null && font.material != null) tr.sharedMaterial = font.material;
     }
 
-    private static Material _currentMetroMat, _currentSignMat;
+    private static Material _currentMetroMat, _currentSignMat, _currentGlassMat;
+
+    // 车公庙人行天桥：横跨路线的人行桥（s=620），桥面 22 m、净高 5.5 m、两侧栏杆 + 坡道
+    private static void AddFootbridge(MB metal, MB walk, MB rail, CitySample sm)
+    {
+        Vector3 c = new Vector3(sm.pos.x, 0f, sm.pos.y);
+        Quaternion rot = Quaternion.Euler(0f, sm.headingDeg, 0f);
+        Vector3 fwd = rot * Vector3.forward;
+        Vector3 rgt = rot * Vector3.right;
+        AddBox(metal, c + Vector3.up * 5.62f, new Vector3(22.4f, 0.34f, 3.0f), rot);
+        AddBox(walk, c + Vector3.up * 5.82f, new Vector3(21.8f, 0.06f, 2.45f), rot);
+        AddBox(rail, c + Vector3.up * 6.48f + fwd * 1.42f, new Vector3(22.4f, 1.02f, 0.10f), rot);
+        AddBox(rail, c + Vector3.up * 6.48f - fwd * 1.42f, new Vector3(22.4f, 1.02f, 0.10f), rot);
+        for (int i = -1; i <= 1; i += 2)
+        {
+            AddBox(metal, c + rgt * (i * 9.9f) + Vector3.up * 2.8f, new Vector3(0.55f, 5.6f, 0.55f), rot);
+            // 两侧坡道落到人行道，避免桥面悬空
+            Vector3 top = c + rgt * (i * 11.1f) + Vector3.up * 5.5f - fwd * 0.4f;
+            Vector3 bottom = c + rgt * (i * 11.1f) + Vector3.up * 0.18f + fwd * 7.2f;
+            AddSlopedBox(metal, top, bottom, 1.9f, 0.24f);
+            AddBeam(rail, top + fwd * 0.95f + Vector3.up * 0.95f, bottom + fwd * 0.95f + Vector3.up * 0.95f, 0.07f);
+            AddBeam(rail, top - fwd * 0.95f + Vector3.up * 0.95f, bottom - fwd * 0.95f + Vector3.up * 0.95f, 0.07f);
+        }
+    }
+
+    private static void AddSlopedBox(MB b, Vector3 a, Vector3 c, float width, float thickness)
+    {
+        Vector3 d = c - a;
+        float len = d.magnitude;
+        if (len < 0.05f) return;
+        Vector3 mid = (a + c) * 0.5f;
+        Quaternion q = Quaternion.LookRotation(d / len, Vector3.up);
+        // 局部 Z 沿坡向；宽度沿局部 X；厚度沿局部 Y
+        AddBox(b, mid, new Vector3(thickness, width, len), q);
+    }
+
+    // 白石洲村口牌坊：红柱 + 双层横梁 + 深色瓦顶 + 金色匾额（“白石洲村口”）
+    private static void AddPaifang(GameObject parent, MB red, MB roof, MB gold, string label, CitySample sm)
+    {
+        Vector3 c = new Vector3(sm.pos.x, 0f, sm.pos.y);
+        Quaternion rot = Quaternion.Euler(0f, sm.headingDeg, 0f);
+        Vector3 fwd = rot * Vector3.forward;
+        Vector3 rgt = rot * Vector3.right;
+        for (int i = -1; i <= 1; i += 2)
+        {
+            Vector3 basePos = c + rgt * (i * 9.3f);
+            AddBox(red, basePos + Vector3.up * 0.35f, new Vector3(1.25f, 0.7f, 1.25f), rot);
+            AddBox(red, basePos + Vector3.up * 3.65f, new Vector3(0.86f, 7.3f, 0.86f), rot);
+        }
+        AddBox(red, c + Vector3.up * 6.85f, new Vector3(20.8f, 0.78f, 1.05f), rot);
+        AddBox(red, c + Vector3.up * 8.15f, new Vector3(17.8f, 0.55f, 0.82f), rot);
+        AddBox(roof, c + Vector3.up * 8.62f, new Vector3(18.6f, 0.34f, 1.65f), rot);
+        AddBox(roof, c + Vector3.up * 7.35f, new Vector3(20.9f, 0.22f, 1.35f), rot);
+        AddBox(gold, c + Vector3.up * 7.52f + fwd * 0.54f, new Vector3(4.4f, 1.15f, 0.10f), rot);
+        AddBox(gold, c + Vector3.up * 7.52f - fwd * 0.54f, new Vector3(4.4f, 1.15f, 0.10f), rot);
+        AddWorldText(parent, "PaifangTextF", label, c + Vector3.up * 7.52f + fwd * 0.62f, sm.headingDeg, 0.20f);
+        AddWorldText(parent, "PaifangTextB", label, c + Vector3.up * 7.52f - fwd * 0.62f, sm.headingDeg + 180f, 0.20f);
+    }
+
+    private static void AddWorldText(GameObject parent, string name, string label, Vector3 pos, float yawDeg, float charSize)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(parent.transform, false);
+        go.transform.position = pos;
+        go.transform.rotation = Quaternion.Euler(0f, yawDeg, 0f);
+        TextMesh tm = go.AddComponent<TextMesh>();
+        Font font = RuntimeFont.Get();
+        if (font != null) tm.font = font;
+        tm.fontSize = 64;
+        tm.characterSize = charSize;
+        tm.anchor = TextAnchor.MiddleCenter;
+        tm.alignment = TextAlignment.Center;
+        tm.color = new Color(1.0f, 0.90f, 0.62f);
+        tm.text = label ?? "";
+        MeshRenderer tr = go.GetComponent<MeshRenderer>();
+        if (tr != null)
+        {
+            if (font != null && font.material != null) tr.sharedMaterial = font.material;
+            tr.shadowCastingMode = ShadowCastingMode.Off;
+        }
+    }
 
     private static void AttachMesh(GameObject go, MB mb, Material mat, bool castShadows)
     {
@@ -1466,9 +1835,143 @@ public static class CitySceneGenerator
         return m;
     }
 
+    private static Texture2D MakePavementTexture(string kind, int seed)
+    {
+        const int size = 256;
+        const int tile = 64;
+        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
+        tex.name = "CityPavement_" + kind;
+        tex.wrapMode = TextureWrapMode.Repeat;
+        tex.filterMode = FilterMode.Bilinear;
+        tex.anisoLevel = 4;
+        Color32[] px = new Color32[size * size];
+        uint state = (uint)seed * 2654435761u + 97u;
+        bool walk = kind == "walk";
+        int br = walk ? 162 : 130;
+        int bg = walk ? 153 : 122;
+        int bb = walk ? 140 : 112;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                int tx = x / tile;
+                int ty = y / tile;
+                float h = Hash01(state + (uint)(tx * 37 + ty * 71 + seed));
+                int jitter = (int)(h * 18f) - 9;
+                int n = (int)(Hash01(state + (uint)(x * 131 + y * 997)) * 16f) - 8;
+                bool seam = (x % tile) < 2 || (y % tile) < 2;
+                int v = (seam ? -18 : 0) + jitter + (n / 3);
+                // 盲道/路缘附近的浅色斑驳与轻微湿润反光冷暖变化
+                if (!walk && ((tx + ty) % 5 == 0)) v += 6;
+                px[y * size + x] = new Color32(
+                    (byte)Mathf.Clamp(br + v, 0, 255),
+                    (byte)Mathf.Clamp(bg + v, 0, 255),
+                    (byte)Mathf.Clamp(bb + v - (walk ? 0 : 4), 0, 255), 255);
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply(true, true);
+        return tex;
+    }
+
+    // 4 列店招图集：每列 = 上层彩色招牌（抽象字块）+ 下层暖光橱窗/玻璃门/卷帘
+    private static Texture2D MakeShopfrontTexture()
+    {
+        const int W = 512, H = 256, cols = 4;
+        int bw = W / cols;
+        Texture2D tex = new Texture2D(W, H, TextureFormat.RGBA32, true);
+        tex.name = "CityShopfrontAtlas";
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        tex.anisoLevel = 4;
+        Color32[] px = new Color32[W * H];
+        Color32[] signs =
+        {
+            new Color32(176, 42, 34, 255), new Color32(30, 108, 104, 255),
+            new Color32(208, 132, 36, 255), new Color32(34, 70, 136, 255),
+        };
+        uint state = 20261219u;
+        for (int y = 0; y < H; y++)
+        {
+            for (int x = 0; x < W; x++)
+            {
+                int col = Mathf.Min(cols - 1, x / bw);
+                int lx = x - col * bw;
+                Color32 c;
+                if (y < 12)
+                {
+                    c = new Color32(42, 40, 38, 255);
+                }
+                else if (y < 168)
+                {
+                    // 橱窗：暖光/冷白玻璃交替，内部货架剪影，深色窗框与竖梃
+                    bool cool = col == 1 || col == 3;
+                    int baseR = cool ? 176 : 232;
+                    int baseG = cool ? 205 : 196;
+                    int baseB = cool ? 212 : 150;
+                    bool frame = lx < 3 || lx > bw - 4 || (lx % 34) < 3 || y == 166 || y == 167 || y < 20;
+                    if (frame)
+                    {
+                        c = new Color32(38, 35, 33, 255);
+                    }
+                    else
+                    {
+                        float h = Hash01(state + (uint)(col * 41 + (lx / 13) * 13 + (y / 17) * 57));
+                        int dim = h > 0.74f ? -30 : (h > 0.46f ? -12 : 4);
+                        // 上部灯光渐亮、下部柜台暗带
+                        dim += Mathf.RoundToInt((y - 60f) / 100f * 14f);
+                        if (y < 58 && (lx / 26) % 2 == 0) dim -= 16;
+                        c = new Color32(
+                            (byte)Mathf.Clamp(baseR + dim, 0, 255),
+                            (byte)Mathf.Clamp(baseG + dim, 0, 255),
+                            (byte)Mathf.Clamp(baseB + dim, 0, 255), 255);
+                    }
+                    // 玻璃门把手
+                    if (col == 2 && lx >= 60 && lx <= 68 && y > 38 && y < 62) c = new Color32(210, 200, 175, 255);
+                }
+                else if (y < 194)
+                {
+                    c = new Color32(46, 42, 40, 255);
+                }
+                else
+                {
+                    Color32 bg = signs[col];
+                    bool border = lx < 4 || lx > bw - 5 || y < 197 || y > H - 4;
+                    if (border) c = new Color32((byte)(bg.r * 0.55f), (byte)(bg.g * 0.55f), (byte)(bg.b * 0.55f), 255);
+                    else
+                    {
+                        c = bg;
+                        // 抽象汉字招牌：每列 4 个 22×34 字格，用竖向/横向笔画块拟字
+                        int cellW = 25;
+                        int gx = (lx - 10) / cellW;
+                        int gxp = (lx - 10) % cellW;
+                        int gy = y - 204;
+                        if (gx >= 0 && gx < 4 && gxp >= 2 && gxp < 21 && gy >= 2 && gy < 40)
+                        {
+                            uint gh = (uint)(col * 97 + gx * 53 + 7) * 2654435761u;
+                            int pattern = (int)(Hash01(gh) * 4f) & 3;
+                            bool vStroke = (pattern == 0 || pattern == 2) && gxp >= 9 && gxp < 12 && gy > 4 && gy < 34;
+                            bool vStroke2 = pattern == 3 && ((gxp >= 5 && gxp < 8) || (gxp >= 14 && gxp < 17)) && gy > 5 && gy < 35;
+                            bool hTop = gy >= 7 && gy < 10 && gxp > 3 && gxp < 19;
+                            bool hMid = gy >= 17 && gy < 20 && gxp > 4 && gxp < 18 && pattern != 1;
+                            bool hBot = gy >= 29 && gy < 32 && gxp > 3 && gxp < 19;
+                            bool boxBits = pattern == 1 && ((gy >= 8 && gy < 11 && gxp > 5 && gxp < 17) || (gy >= 28 && gy < 31 && gxp > 5 && gxp < 17) || (gy > 8 && gy < 31 && (gxp == 6 || gxp == 15)));
+                            bool stroke = vStroke || vStroke2 || hTop || hMid || hBot || boxBits;
+                            if (stroke) c = new Color32(250, 242, 216, 255);
+                        }
+                    }
+                }
+                px[y * W + x] = c;
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply(true, true);
+        return tex;
+    }
+
     private static Texture2D MakeFacadeTexture(string kind, int seed)
     {
-        const int size = 128;
+        const int size = 256;
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
         tex.name = "CityFacade_" + kind;
         tex.wrapMode = TextureWrapMode.Repeat;
@@ -1476,11 +1979,11 @@ public static class CitySceneGenerator
         tex.anisoLevel = 4;
         Color32[] px = new Color32[size * size];
         Color32 baseWall;
-        if (kind == "tower") baseWall = new Color32(34, 42, 52, 255);
-        else if (kind == "residential") baseWall = new Color32(58, 48, 42, 255);
-        else baseWall = new Color32(52, 42, 38, 255);
+        if (kind == "tower") baseWall = new Color32(64, 78, 96, 255);
+        else if (kind == "residential") baseWall = new Color32(100, 86, 76, 255);
+        else baseWall = new Color32(92, 78, 72, 255);
 
-        const int cols = 4, rows = 4;
+        const int cols = 8, rows = 6;
         float cw = size / (float)cols;
         float rh = size / (float)rows;
         uint state = (uint)seed * 2654435761u + 17u;
@@ -1493,7 +1996,7 @@ public static class CitySceneGenerator
                 float fx = (x % cw) / cw;
                 float fy = (y % rh) / rh;
                 Color32 c = baseWall;
-                bool frame = fx < 0.16f || fx > 0.84f || fy < 0.22f || fy > 0.84f;
+                bool frame = fx < 0.22f || fx > 0.78f || fy < 0.24f || fy > 0.80f;
                 if (frame)
                 {
                     int wallJit = (int)(Hash01(state + (uint)(cx * 7 + cy * 13)) * 14f) - 7;
@@ -1502,15 +2005,15 @@ public static class CitySceneGenerator
                 else
                 {
                     float lit = Hash01(state + (uint)(cx * 31 + cy * 67 + (x / 8) * 3));
-                    bool on = lit > (kind == "commercial" ? 0.22f : 0.48f);
+                    bool on = lit > (kind == "commercial" ? 0.42f : 0.66f);
                     if (on)
                     {
                         if (kind == "tower")
-                            c = lit > 0.82f ? new Color32(200, 224, 255, 255) : new Color32(150, 186, 235, 255);
+                            c = lit > 0.86f ? new Color32(188, 212, 240, 255) : new Color32(120, 154, 196, 255);
                         else if (kind == "residential")
-                            c = lit > 0.78f ? new Color32(255, 214, 150, 255) : new Color32(235, 176, 104, 255);
+                            c = lit > 0.84f ? new Color32(238, 196, 136, 255) : new Color32(196, 146, 90, 255);
                         else
-                            c = lit > 0.80f ? new Color32(255, 220, 160, 255) : new Color32(255, 164, 84, 255);
+                            c = lit > 0.84f ? new Color32(244, 202, 140, 255) : new Color32(214, 138, 72, 255);
                     }
                     else
                     {
@@ -1534,9 +2037,10 @@ public static class CitySceneGenerator
     }
 
     // Hook materials for landmarks created before main material list is built.
-    public static void PrepareMaterials(Material metro, Material signBoard)
+    public static void PrepareMaterials(Material metro, Material signBoard, Material glass)
     {
         _currentMetroMat = metro;
         _currentSignMat = signBoard;
+        _currentGlassMat = glass;
     }
 }
