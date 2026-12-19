@@ -220,12 +220,19 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   }
   function place(it, heroS, first = false) {
     const dir = it.dir;
-    const ahead = dir > 0 ? (8 + rnd() * 40) : -(8 + rnd() * 40);
-    const firstOff = (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * 26);
-    it.s = Math.max(2, Math.min(city.total - 2, heroS + (first ? firstOff : ahead)));
-    it.lane = 9.5 + rnd() * 1.1;
-    it.speed = 1.05 + rnd() * 0.55;
-    const sp = spotAt(it.s, it.side, it.lane);
+    // R8（P2）：不再把 4 个人挤在人行道上“立正排排站”——首次落位摊开到 ±(9..70)m，且同侧最小间距 4.5m
+    let cand = it.s, side = it.side, lane = it.browse ? 11.4 : (9.2 + rnd() * 1.9);
+    for (let tr = 0; tr < 10; tr++) {
+      const off = first ? (rnd() < 0.5 ? -1 : 1) * (9 + rnd() * 61) : dir * (12 + rnd() * 55);
+      cand = Math.max(2, Math.min(city.total - 2, heroS + off));
+      let clash = false;
+      for (const o of items) if (o !== it && o.side === side && Math.abs(o.s - cand) < 4.5) { clash = true; break; }
+      if (!clash) break;
+    }
+    it.s = cand;
+    it.lane = lane;
+    it.speed = it.browse ? 0 : (1.0 + rnd() * 0.5);
+    const sp = spotAt(it.s, side, it.lane);
     it.side = sp.side; it.lane = sp.lane;
   }
   const CLOTHES = [0x35414d, 0x5a4c42, 0x485246, 0x6f4540, 0x7b7d82, 0x3d5560, 0x8c7c63, 0x2d3039];
@@ -237,7 +244,8 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     const holder = new THREE.Group();
     group.add(holder);
     const side = i % 2 ? 1 : -1;
-    const it = { holder, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, phase: rnd() * 6.28,
+    const it = { holder, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, browse: i % 6 === 2, phase: rnd() * 6.28,
+      rate: 3.7 + rnd() * 0.95, legAmp: 0.34 + rnd() * 0.14, armAmp: 0.23 + rnd() * 0.12, yawJit: (rnd() - 0.5) * 0.1,
       cloth: CLOTHES[Math.floor(rnd() * CLOTHES.length)], pants: PANTS[Math.floor(rnd() * PANTS.length)], skin: SKIN[Math.floor(rnd() * SKIN.length)], hair: HAIR[Math.floor(rnd() * HAIR.length)], hs: 0.9 + rnd() * 0.14 };
     place(it, 0, true);
     items.push(it);
@@ -251,7 +259,17 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   const hairM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.109, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.58), mat(), N);
   const legM = new THREE.InstancedMesh(pv(0.135, 0.82, 0.16, -0.41), mat(), N * 2);
   const armM = new THREE.InstancedMesh(pv(0.10, 0.56, 0.12, -0.28), mat(), N * 2);
-  for (const m of [torsoM, headM, hairM, legM, armM]) { m.frustumCulled = false; group.add(m); }
+  // R8（P2）：行人接地影（单 InstancedMesh，1 draw call）——脚下椭圆软阴影，解决“悬空/无阴影纸片人”
+  const pedShadowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+    gr.addColorStop(0, 'rgba(0,0,0,.68)'); gr.addColorStop(.52, 'rgba(0,0,0,.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+  })();
+  const shadowGeo = new THREE.PlaneGeometry(1, 1); shadowGeo.rotateX(-Math.PI / 2);
+  const shadowM = new THREE.InstancedMesh(shadowGeo, new THREE.MeshBasicMaterial({ map: pedShadowTex, transparent: true, opacity: 0.55, color: 0x000000, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), N);
+  shadowM.name = 'ped-contact-shadows'; shadowM.frustumCulled = false; shadowM.renderOrder = 1;
+  for (const m of [torsoM, headM, hairM, legM, armM, shadowM]) { m.frustumCulled = false; group.add(m); }
   torsoM.name = 'ped-torso'; headM.name = 'ped-head'; hairM.name = 'ped-hair'; legM.name = 'ped-legs'; armM.name = 'ped-arms';
   const cTmp = new THREE.Color();
   items.forEach((it, i) => {
@@ -269,50 +287,59 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       if (!paused) {
-        const adv = it.dir * it.speed * dt;
-        let ns = it.s + adv;
-        if (ns < 1 || ns > city.total - 1) { it.dir *= -1; ns = Math.max(1, Math.min(city.total - 1, it.s - adv * 0.2)); }
-        if (Math.abs(ns - heroS) > 96) { place(it, heroS, false); }
+        if (it.browse) { if (Math.abs(it.s - heroS) > 96) place(it, heroS, false); }
         else {
-          const sp = collides ? spotAt(ns, it.side, it.lane) : null;
-          if (!sp || sp.ok) { it.s = ns; if (sp) { it.side = sp.side; it.lane = sp.lane; } }
-          else { it.dir *= -1; }
+          const adv = it.dir * it.speed * dt;
+          let ns = it.s + adv;
+          if (ns < 1 || ns > city.total - 1) { it.dir *= -1; ns = Math.max(1, Math.min(city.total - 1, it.s - adv * 0.2)); }
+          if (Math.abs(ns - heroS) > 96) { place(it, heroS, false); }
+          else {
+            const sp = collides ? spotAt(ns, it.side, it.lane) : null;
+            if (!sp || sp.ok) { it.s = ns; if (sp) { it.side = sp.side; it.lane = sp.lane; } }
+            else { it.dir *= -1; }
+          }
         }
       }
       const p = sampleRoute(city, it.s);
       const lat = it.side * it.lane;
-      const wx = Math.sin(time * 0.35 + it.phase) * 0.05;
+      const wx = it.browse ? 0 : Math.sin(time * 0.35 + it.phase) * 0.05;
       const x = p.x + p.rx * lat - p.tz * wx, z = p.z + p.rz * lat + p.tx * wx;
       it.holder.position.set(x, Y, z);
-      const fx = it.dir * p.tx, fz = it.dir * p.tz;
-      const yaw = Math.atan2(fx, fz);
+      // 步行者沿行进方向（带 ±0.05 rad 朝向抖动）；橱窗浏览者面向店铺、缓慢左右张望，不再全员“立正”
+      let yaw;
+      if (it.browse) yaw = Math.atan2(it.side * p.rx, it.side * p.rz) + Math.sin(time * 0.32 + it.phase) * 0.14;
+      else yaw = Math.atan2(it.dir * p.tx, it.dir * p.tz) + it.yawJit;
       it.holder.rotation.y = yaw;
       const vis = Math.abs(it.s - heroS) < 105;
       it.holder.visible = vis;
-      if (!vis) { torsoM.setMatrixAt(i, zero); headM.setMatrixAt(i, zero); hairM.setMatrixAt(i, zero); legM.setMatrixAt(i * 2, zero); legM.setMatrixAt(i * 2 + 1, zero); armM.setMatrixAt(i * 2, zero); armM.setMatrixAt(i * 2 + 1, zero); continue; }
-      const ph = time * 4.6 * it.speed + it.phase, sw = paused ? 0 : Math.sin(ph);
-      const bob = paused ? 0 : Math.abs(Math.cos(ph)) * 0.022;
-      const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      if (!vis) { torsoM.setMatrixAt(i, zero); headM.setMatrixAt(i, zero); hairM.setMatrixAt(i, zero); legM.setMatrixAt(i * 2, zero); legM.setMatrixAt(i * 2 + 1, zero); armM.setMatrixAt(i * 2, zero); armM.setMatrixAt(i * 2 + 1, zero); shadowM.setMatrixAt(i, zero); continue; }
       const s = it.hs;
-      // 躯干（略宽肩）
-      dummy.position.set(x, Y + bob + 1.06 * s, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
-      // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7）
-      dummy.position.set(x, Y + bob + 1.475 * s, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(0.92 * s, 1.14 * s, 0.96 * s); dummy.updateMatrix(); headM.setMatrixAt(i, dummy.matrix);
-      dummy.position.set(x - fx * 0.018, Y + bob + 1.50 * s, z - fz * 0.018); dummy.rotation.set(0, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); hairM.setMatrixAt(i, dummy.matrix);
-      // 双腿交替迈步
+      const ph = time * it.rate * (0.85 + 0.15 * it.speed) + it.phase;
+      const sw = (paused || it.browse) ? 0 : Math.sin(ph);
+      const bob = (paused || it.browse) ? 0 : Math.abs(Math.cos(ph)) * 0.022;
+      const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      // 接地影：椭圆软影贴在人行道面上（比脚底略高 0.012m，避免与铺砖 z-fighting）
+      dummy.position.set(x, Y + 0.012, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(0.66 * s, 1, 0.44 * s); dummy.updateMatrix(); shadowM.setMatrixAt(i, dummy.matrix);
+      // 躯干（略宽肩，浏览者带一点侧身重心）
+      dummy.position.set(x, Y + bob + 1.06 * s, z); dummy.rotation.set(0, yaw, it.browse ? Math.sin(time * 0.5 + it.phase) * 0.03 : 0); dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
+      // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7；浏览者轻转头部）
+      dummy.position.set(x, Y + bob + 1.475 * s, z); dummy.rotation.set(0, yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : 0), 0); dummy.scale.set(0.92 * s, 1.14 * s, 0.96 * s); dummy.updateMatrix(); headM.setMatrixAt(i, dummy.matrix);
+      dummy.position.set(x - Math.sin(yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : 0)) * 0.018, Y + bob + 1.50 * s, z - Math.cos(yaw) * 0.018); dummy.rotation.set(0, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); hairM.setMatrixAt(i, dummy.matrix);
+      // 双腿交替迈步（每人不同步频/步幅；浏览者并脚微屈）
       for (let k = 0; k < 2; k++) {
-        const sd = k ? 1 : -1, ang = sw * 0.42 * sd;
+        const sd = k ? 1 : -1, ang = sw * it.legAmp * sd;
         dummy.position.set(x + rx * sd * 0.105 * s, Y + 0.84 * s, z + rz * sd * 0.105 * s);
         dummy.rotation.set(ang, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); legM.setMatrixAt(i * 2 + k, dummy.matrix);
       }
-      // 双臂反相摆动，肘部略向外
+      // 双臂反相摆动，肘部略向外；浏览者手臂小幅自然晃动
       for (let k = 0; k < 2; k++) {
-        const sd = k ? 1 : -1, ang = -sw * 0.34 * sd;
+        const sd = k ? 1 : -1;
+        const ang = it.browse ? Math.sin(time * 0.6 + it.phase + k * 1.7) * 0.05 : (-sw * it.armAmp * sd + 0.04 * sd);
         dummy.position.set(x + rx * sd * 0.255 * s, Y + bob + 1.30 * s, z + rz * sd * 0.255 * s);
         dummy.rotation.set(ang, yaw, sd * 0.07); dummy.scale.set(s, s, s); dummy.updateMatrix(); armM.setMatrixAt(i * 2 + k, dummy.matrix);
       }
     }
-    torsoM.instanceMatrix.needsUpdate = true; headM.instanceMatrix.needsUpdate = true; hairM.instanceMatrix.needsUpdate = true; legM.instanceMatrix.needsUpdate = true; armM.instanceMatrix.needsUpdate = true;
+    torsoM.instanceMatrix.needsUpdate = true; headM.instanceMatrix.needsUpdate = true; hairM.instanceMatrix.needsUpdate = true; legM.instanceMatrix.needsUpdate = true; armM.instanceMatrix.needsUpdate = true; shadowM.instanceMatrix.needsUpdate = true;
   }
   // 初始摆位（避免首帧塌在原点）
   update(0, 0, 0, true);
