@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-19T13:11:06.165Z",
+  "ranAt": "2026-12-19T14:24:12.216Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 70,
-    "passed": 70,
+    "total": 73,
+    "passed": 73,
     "failed": 0
   },
   "errors": [],
@@ -343,6 +343,16 @@
         "path": "P9-界面与交互补齐-20261219/win-p9-probe.json",
         "pass": true,
         "subChecks": 10,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P10 全界面入口补齐：pass=true 且 8 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P10-全界面入口补齐-20261219/win-p10-probe.json",
+        "pass": true,
+        "subChecks": 8,
         "failed": []
       }
     },
@@ -1213,6 +1223,51 @@
           }
         ]
       }
+    },
+    {
+      "name": "P10 探针独立复核：主菜单 5 项/冻结锁输入、4 装扮 5 车漆实时换色与持久化、画质/静音/全屏设置、SZDQ1 导入落盘、开始骑行重载套用、手机三 Tab、暂停冻结/暂停内设置与换装/恢复、返回主菜单与再次开始，8/8 子项通过",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "checks": 8,
+        "menuOk": true,
+        "loadoutOk": true,
+        "settingsOk": true,
+        "saveOk": true,
+        "startOk": true,
+        "phoneOk": true,
+        "pauseOk": true,
+        "returnRestartOk": true
+      }
+    },
+    {
+      "name": "P10 包内实跑：新包 result=Succeeded / error CS 0；1280x720 与 1024x700 两轮巡览各出 10 张截图（主菜单/角色载具/设置/存档码/暂停/暂停内设置/暂停内角色载具/手机三 Tab，均 >200KB），主菜单→城市重载链路正常、无异常",
+      "ok": true,
+      "detail": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 289.04,
+        "tours": [
+          {
+            "label": "1280",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 271427
+          },
+          {
+            "label": "1024",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 254428
+          }
+        ]
+      }
     }
   ],
   "metrics": {
@@ -1280,6 +1335,11 @@
       "P9 界面与交互补齐": {
         "pass": true,
         "subChecks": 10,
+        "failed": []
+      },
+      "P10 全界面入口补齐": {
+        "pass": true,
+        "subChecks": 8,
         "failed": []
       }
     },
@@ -2403,6 +2463,45 @@
           {
             "name": "city-p9-08-收工结算.png",
             "bytes": 678417
+          }
+        ]
+      }
+    },
+    "p10Evidence": {
+      "probe": {
+        "pass": true,
+        "checks": 8,
+        "menuOk": true,
+        "loadoutOk": true,
+        "settingsOk": true,
+        "saveOk": true,
+        "startOk": true,
+        "phoneOk": true,
+        "pauseOk": true,
+        "returnRestartOk": true
+      },
+      "package": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 289.04,
+        "tours": [
+          {
+            "label": "1280",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 271427
+          },
+          {
+            "label": "1024",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 254428
           }
         ]
       }

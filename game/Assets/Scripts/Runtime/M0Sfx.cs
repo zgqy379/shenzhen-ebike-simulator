@@ -19,7 +19,14 @@ public static class M0Sfx
 
     public static void ToggleMute()
     {
-        Muted = !Muted;
+        SetMuted(!Muted);
+    }
+
+    /// <summary>P10 设置页：显式设置静音（与 M 键共用一个全局 AudioListener.volume 开关）。</summary>
+    public static void SetMuted(bool on)
+    {
+        if (Muted == on) return;
+        Muted = on;
         AudioListener.volume = Muted ? 0f : 1f;
         Debug.Log("[M0Audio] 静音=" + Muted);
     }

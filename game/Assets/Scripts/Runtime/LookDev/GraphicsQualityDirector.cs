@@ -697,6 +697,32 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
         ApplyTier(tier, true);
     }
 
+    /// <summary>P10 设置页：切回自动选档并重新跑 3 秒基准。</summary>
+    public void SetAutoMode()
+    {
+        _testFpsCap = 0f;
+        CurrentMode = Mode.Auto;
+        _minIntervalSeconds = 15f;
+        _sustainSeconds = 8f;
+        ApplyTier(QualityTier.Cinema, true);
+        BeginBenchmark(_benchmarkSeconds, 0f);
+        LastNotice = "画质：自动";
+        NoticeUntil = Time.unscaledTime + 2.5f;
+        Debug.Log(Marker + " user-auto tier=cinema benchmark=" + _benchmarkSeconds.ToString("F1", CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>P10 设置页：显式固定某一档（不依赖命令行参数）。</summary>
+    public void SetPinnedTier(QualityTier tier)
+    {
+        _testFpsCap = 0f;
+        _phaseBench = false;
+        CurrentMode = Mode.Pinned;
+        ApplyTier(tier, true);
+        LastNotice = "画质：" + (CurrentDef != null ? CurrentDef.displayName : TierId(tier));
+        NoticeUntil = Time.unscaledTime + 2.5f;
+        Debug.Log(Marker + " user-pinned tier=" + TierId(tier));
+    }
+
     private void LoadCatalogIfNeeded()
     {
         if (_defs.Count == 0) LoadCatalog();

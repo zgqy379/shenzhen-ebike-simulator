@@ -32,10 +32,15 @@ public sealed class CityModeDirector : MonoBehaviour
 
     public static CityModeDirector Instance { get; private set; }
 
+    /// <summary>P10 菜单入口：0=按命令行/环境变量自动判断，1=强制进入城市模式，-1=强制停在主菜单（跨场景重载保持）。</summary>
+    public static int LaunchOverride = 0;
+
     public static bool IsCityRequested
     {
         get
         {
+            if (LaunchOverride > 0) return true;
+            if (LaunchOverride < 0) return false;
             if (HasArg(CityFlag)) return true;
             string v = Environment.GetEnvironmentVariable(ProbeEnv);
             return v == "1" || string.Equals(v, "true", StringComparison.OrdinalIgnoreCase);
@@ -90,8 +95,21 @@ public sealed class CityModeDirector : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+        EnsureCityForCurrentScene();
+    }
+
+    private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnsureCityForCurrentScene();
+    }
+
+    private static void EnsureCityForCurrentScene()
+    {
         if (!IsCityRequested) return;
         if (Instance != null) return;
+        if (FindObjectOfType<CityModeDirector>() != null) return;
         GameObject go = new GameObject("[CityModeDirector]");
         go.AddComponent<CityModeDirector>();
     }

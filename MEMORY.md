@@ -443,6 +443,13 @@
 - **R12 收尾（2026-12-19 夜）**：`BuildTrees` 改按 s 每 120m 分块（65 块，命名 `City_HD_Trunks_000…` / `City_HD_Foliage_000…`）+ 广场 6 棵高模树：`trees=554 plazaTrees=6 chunks=65 leaves=129920 tris=407680`；`BuildPlazaDressing` 补 17 件软装（3 花池+绿篱/2 长椅/2 垃圾桶/8 矮桩/2 广场灯，网格 `City_HD_Plaza*`，克隆原场景材质），避开地铁口 +R 10.6..16.6 / t 4..12 与收口街墙 t=17.5。
 - **R12 验证**：隔离 worktree 构建 `.build-logs/win-p81c2i` Succeeded 279.75 MB / `error CS` 0；包内完整路线 113.5 s 4 图 0 Exception，valid 44 采样 fps 均值 42.08（max 45）vs 前 42.63 持平，tri 均值 834,774 vs 1,974,475（−57.7%）、峰 1,039,545 vs 2,175,089（−52.2%）、dc 502；balanced/cinema/smooth 八机位巡览各 8 图 0 错；证据 `验收/Windows/P8.1c-城市高模增强-20261219/收尾-分块与广场/`；W-ART-18 改「已修复·待复评」。并行文档有未提交改动时：用 `git show HEAD:<file>` 生成干净副本加自己的 hunk，再临时 `GIT_INDEX_FILE` + `hash-object`/`update-index` 提交，别把并行段带进来。
 
+## 主角电鸡模型（2026-12-19，hero-v3-20261219）
+
+- 生成器 `game/Tools/Ebike/generate_ebike_detail_v2.py` 已升级 V3：`_super_xy`/`loft_z_super`/`loft_y_super` 超椭圆放样（power 3.8–5.0）做真实新国标方正板件；盾形前围、横向圆角矩形嵌入式大灯、方形座桶大侧板、扁踏板 + 防滑筋、黑色电池仓立板、黑色大包覆后挡泥、横向圆角矩形红色尾灯；14 部件 14,868 顶点 / 19,306 三角面。
+- 装配链：`EbikeDetailPipeline.Build` → `EbikeHeroProbe.Run`；实际 prefab 19 renderers / 41,784 三角面 / 12 材质；实拍 8 图 + `ebike-hero-probe.json` 在 `验收/M0/电鸡模型精度升级-20261219/`。
+- 尾灯 pipeline 自发光已校色为 `(0.86,0.018,0.012)×1.35`（URP ACES 下旧值偏橙）；探针版本标签 `hero-v3-20261219`。
+- 台账已同步 34 条（14 OBJ / prefab / 12 EBDetail 材质 / 5 M0Art 漆面 / 7 张 Hero 贴图），`verify_asset_ledger.py` 本任务 0 错；剩 3 条 `aud_motor_*` 哈希不符是并行音频会话的改动，别替它们改。
+- 教训：椭圆/椭球做电鸡必卡通；真实新国标是「板件 + 圆角」；大灯嵌进前围而不是挂头罩；后挡泥用黑色大弧壳；并行会话下跑 Tuanjie 一定查进程、用 `Start-Process -Wait`、并核对日志是否 `another Tuanjie instance` 或 `error CS`。
 
 ## Windows 端 P9 界面与交互补齐（2026-12-19 实测）
 
@@ -453,3 +460,22 @@
 - **探针/构建/巡览**：`WinP9Probe.Run` pass=true 10/10（exit=0，默认输出 `验收/Windows/P9-界面与交互补齐-20261219/`，7 张 RT 图）；构建 `sizeMB=288.94 time=00:00:15.97 error CS 0`；包内巡览 `SZDQ_CITY_P9_TOUR=1` + `ShenzhenEbikeSim.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -city "-cityshot-dir=<绝对目录>" -logFile <log>` → 8 张（453–1,185 KB），1024×700 复跑 8/8；日志归档 `win-p9-tour.log`/`win-p9-build.log`。
 - **门禁/文档**：`tools/win_iteration_review.py` 70/70（P9 PROBES + `check_p9_evidence` 2 项），记录 `review-2026-12-19T13-11-06-165Z.json`；设计复审 6.7/10 通过（P0=0 P1=0），专家团第 10 轮技术通过；问题清单 55 行（W-UI-01..03、W-QA-18 新 P2；W-PLAY-07/W-ART-18 部分关闭·P10）。
 - **未决/坑**：①拍照快门 PNG 在编辑器 batchmode 不落盘（`fileExistsInEditor=false`），包内巡览未按快门 → W-QA-18 待 P10 包内触发 Enter 校验文件头；②P9 证据包构建时工作区含并行会话未提交的 `CityShopfrontEnhancer.cs`/店招图集（截图店招更清晰），不计入 P9 提交，P9 不依赖；③城市仍仅 `-city` 入口、无主菜单/暂停、车流 0（W-PLAY-07 残余）；④树冠/远景剪影/04 广场空（W-ART-18 残余）；⑤P5.1 听感、P7/P8.1/P9 人工目检仍待用户。
+
+
+## 载具车库：10 款可选载具（2026-12-19）
+
+- 唯一配置 `game/Assets/Resources/Vehicles/vehicle_catalog.json`（10 款，合规 ≤25 km/h）；代码 `game/Assets/Scripts/Runtime/Vehicles/{VehicleCatalog,VehicleAppearance,VehicleGarage,VehicleGarageEvidence}.cs`。
+- 交互：正常启动自动弹车库（约 0.45 s），之后 G 开关；1–0/方向键/鼠标选，Enter 确认，Esc 取消；选择存 `PlayerPrefs["sv_vehicle_id_v1"]`；自动化命令行（`-m0-`/`-city`/`-p9`/`-probe`/`-garage-evidence` 等）不自动弹；`-garage-off` 整体关。
+- 10 款差异 = V3 主车身 + MPB 漆色 + 运行时几何配件套件（前篮/电池侧包/餐箱/手机架/雨棚/补丁胶带/折叠锁扣/重载护栏/越野辅灯护杠）+ RiderController 参数（极速/加速/制动/转弯/倾角/wetness/耗电/车重）；`Delivery_Box` 复用 prefab 子节点；无新增 OBJ/贴图/材质。
+- 取证：`验收/M0/载具选择-10款-20261219/` 13 图 + `garage-evidence.json` pass=true/10 项 applyChecks 全 ok；构建 `.build-logs/win-garage/build3.log`（Succeeded, error CS 0）；日志 `evidence-player3.log`。
+- 坑：车库全部用 `RuntimeFont.GetDisplay()`（Noto 子集缺「墨珍巧碧琥珀锈练荷钢苔」）；RT 1200×660 匹配面板；Destroy 前先改名旧配件根；打包 exe 必须设 WorkingDirectory；ScreenCapture 落盘要等帧+最终检查加 0.7 s；并行 Tuanjie 抢锁要轮询不杀。
+
+## Windows 端 P10 全界面入口补齐（2026-12-19 实测）
+
+- **新文件（未并入 P9 提交，P10 自有）**：`game/Assets/Scripts/Runtime/Menu/{GameMenuController.cs,RiderLoadout.cs,MenuSaveStore.cs}`（+meta，目录 `Menu.meta`）；`game/Assets/Editor/WinP10Probe.cs`（+meta）。
+- **启动口径**：普通双击（无自动化参数）→ 主菜单；`-menu` 或 `SZDQ_MENU_PROBE=1`/`SZDQ_MENU_TOUR=1` 强制主菜单；`-city`/`SZDQ_CITY_PROBE`/`SZDQ_CITY_P9_TOUR` 直达城市；batchmode 默认不挂主菜单（除强制 probe）；`-garage-off` 不算自动化参数。`GameMenuController` 为 `DontDestroyOnLoad` 单例 + `sceneLoaded` 状态机；`CityModeDirector.LaunchOverride` 0/1/-1 跨重载保留（探针结束要归零）。
+- **界面结构**：主菜单 5 项「开始骑行 | 角色与载具 | 见闻录与存档码 | 设置 | 退出游戏」；暂停 5 项「继续骑行 | 角色与载具 | 设置 | 重新开始本程 | 返回主菜单」；设置三段（画质 自动/流畅/均衡/电影、声音、显示）；角色与载具 4 套装扮 + 5 款车漆（白衬衫/浅蓝/炭灰/暖橙；石墨灰/珍珠白/碧波蓝/暖阳黄/暗夜黑），PlayerPrefs `szdq_menu_outfit_v1/paint_v1`；手机三 Tab `PhoneTabCount=3`（0 导航 / 1 消息 / 2 见闻·存档）。偏好 key：`szdq_menu_quality_v1`（0 自动/1 流畅/2 均衡/3 电影）、`szdq_menu_muted_v1`、`szdq_menu_fullscreen_v1`。
+- **探针/构建/巡览**：`WinP10Probe.Run` 需加 `-garage-off`，默认输出 `验收/Windows/P10-全界面入口补齐-20261219/win-p10-probe.json`（可用 `SZDQ_P10_PROBE_DIR` 覆盖）；本次 pass=true 8/8（exit=0），测试前用 `SessionState` 备份存档与偏好并在结束还原。构建 `sizeMB=289.04 time=00:00:17.16 error CS 0`。包内巡览 `SZDQ_MENU_TOUR=1` + `ShenzhenEbikeSim.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -garage-off "-cityshot-dir=<绝对目录>" -logFile <log>` → 主菜单 4 图 → `city layer reloaded` → 城市 6 图，`TOUR FINISH shots=10`；1024×700 复跑 10/10；输出 `p10-01-主菜单.png` … `p10-10-手机-见闻存档.png`。
+- **门禁/文档**：`tools/win_iteration_review.py` **73/73**（P10 PROBES + `check_p10_evidence` 3 项），记录 `review-2026-12-19T14-24-12-216Z.json`；设计复审 6.8/10 通过（P0=0 P1=0），专家团第 11 轮技术通过；`规划/Windows端P10-全界面入口补齐.md`、`经验沉淀/2026-12-19-P10全界面入口补齐.md`。
+- **坑（重要）**：①`RuntimeInitializeOnLoadMethod` 不随 `LoadScene` 重跑，跨场景逻辑挂 `sceneLoaded`；②`sceneLoaded` 回调里现挂的 `RiderLoadoutView` 可能错过 `Start` 协程 → `Update` 按 key 幂等补 `ApplyNow`；③编辑器 batchmode `Screen.fullScreen` setter 不改变实际值 → 维护 `FullscreenDesired` 意图值；④探针静态路径/备份在停 Play 后域重载会清零 → 存 `SessionState`、路径现取 `MenuSaveStore.SavePath`；⑤菜单层 execution order 190 晚于交互层，Esc 关店铺/手机同帧会误开暂停 → `_wasModalLastFrame` 吞同帧 Esc；⑥并行 `VehicleGarage` 自动弹窗会污染 P10 取证 → `-garage-off` 且主菜单反射禁用已存在车库。
+- **未决/边界**：W-UI-04（角色面板居中遮挡骑手，已改文案缓解）、W-UI-05（主菜单背景 M0Demo 街景含 Q 版行人/车库棚）、W-UI-06（1024 暂停编号贴边/设置页留白）open·P11；W-PLAY-07 部分关闭·P11（车流 0 仍在）；W-UI-01/02/03、W-QA-18、W-ART-18 延续；全屏真实效果、鼠标真实点击、与并行 `VehicleGarage` 联合行为未验；P10 证据包构建时工作区含并行未提交的 V3 电鸡/载具车库/R12 高模/店招增强，P10 不依赖它们。
