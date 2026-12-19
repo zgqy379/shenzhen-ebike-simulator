@@ -364,6 +364,15 @@
 - R8 回归：`visual-loop-capture r8d` 7/7、errors=0、交互全 true、baselineDusk 54.0 fps（51.1–61.3）、calls 553–699、tris ≈1.56M、heap 46–69 MB；`city-smoke` GPU **55/55**（perf 通过）；`iteration-review` 57/58（仅 classic T-01 403>374 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。测试覆盖的旧证据已 `git checkout --` 还原。本机 capture 并行任务下曾漂到 29.7 fps，未用作归档。
 - 经验：`经验沉淀/2026-12-19-视觉迭代R8清P2.md`。
 
+## 2026-12-19 Web 城市模式视觉迭代 R9（收 R8 可选 P2，实测）
+
+- 提交：`7fa3005`（代码 + `验收/M0/迭代闭环/视觉迭代-20261218/{视觉迭代报告-R9收可选P2.md,shots-r9/*,reviews/review-r9.md}` + `visual-r9-smoke/`，本地 main 未 push；前序 R8 `ddb06f3`）。
+- R9 关键代码：`city_map.js` `hEnv` .10–.90，alpha `0.46*(0.86+0.14*sin)*(0.72+0.32*exp(-((u-.5)/.11)^2))`；`addStreak(...,gray,tilt)` 第 9 参 tilt；特征倒影宽 2.05–2.35、长 8.4–12.0、lat 5.5/6.1/6.3/7.0/7.45、mul .66–.90、tilt ±.045–.06；`signSpots` w 2.1；底商池第 5 位 `手机维修`→`贴膜`（2 字 24px，中心 `bw/2-17`，普通店名 `bw/2-5`）；blade y 4.65。`characters.js` 接地影渐变 .88/.58、opacity .8、尺寸 .88×.56；legAmp .42–.58、armAmp .30–.45、bob .03、wx .07。
+- R9 评审：`review-r9.md` 无 P0/P1、可正式收尾；4 条可选 P2 均改善，06 塔顶黄块确认消除；余 P2 可忽略（05 绿条略长、02/04 暗底影极淡、05 竖招外框贴边不切字、远景人物略僵）。
+- R9 回归：`visual-loop-capture r9e` 7/7、errors=0、交互全 true、baselineDusk 54.2 fps（51.6–60.9）、calls 553–699、tris ≈1.56M、heap 36–64 MB；`city-smoke` GPU 55/55；`iteration-review` 57/58（仅 classic T-01 403>374 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。测试覆盖旧证据已还原。
+- 教训：05 是拍照环绕旋转中帧，相机方位角随抓拍时刻变；贴画缘的部件必须留 ≥0.3m 余量。05 右缘开间中心已近屏幕右边，居中文字屏宽 >46px 即切，2 字店名必须 24px + 开间内左移。
+- 经验：`经验沉淀/2026-12-19-视觉迭代R9收可选P2.md`。
+
 ## Windows 端 P7 三档画质与性能（2026-12-19 实测）
 
 - 配置/资产：`game/Assets/Resources/Quality/quality_tiers.json`（三档：cinema/balanced/smooth；defaultTier=auto；benchmarkSeconds=3.0；autoDowngrade belowTargetRatio=.8/sustainSeconds=8/minIntervalSeconds=15；电影 60/1.0/2x/2 级联 2048 软/50m/全后期；均衡 45/0.85/1x/1 级联 1024 无软/35m；流畅 30/0.7/1x/阴影关/512/HDR true/后处理覆盖）；三份 URP 资产 `URP_Cinema`（复制 UniversalRP_Cinema 引用 UniversalRenderer_Cinema + WinSSAO/WinPlanarReflection）、`URP_Balanced`（同 Cinema 渲染器，MSAA1/0.85/35/1 级联/1024/无软）、`URP_Smooth`（基础 UniversalRenderPipeline 渲染器无特性、阴影关、shadowDistance 0、HDR=true/ColorGradingMode=1），均带 32 位 hex meta。`URP_Balanced` 目前仍带 WinSSAO/WinPlanarReflection 特性（均衡档 SSAO 未关，与 11.6 中档口径偏差，见 W-PERF-04）。
