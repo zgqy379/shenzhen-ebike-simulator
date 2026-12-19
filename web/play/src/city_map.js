@@ -1118,7 +1118,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     const bladeMat = new THREE.MeshBasicMaterial({ map: makeBladeTex(name, sub, ac), toneMapped: false, side: THREE.DoubleSide });
     signMats.push(bladeMat);
     const blade = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 3.3), bladeMat);
-    blade.position.set(x + nx * 1.15, 4.65, z + nz * 1.15); // R9：再降 0.2m，抵消拍照环绕不同方位角带来的顶部几个像素裁切
+    blade.position.set(x + nx * 1.15, 4.42, z + nz * 1.15); // R10：再降 0.23m，拍照环绕 05 外框顶部也离开画缘
     blade.rotation.y = Math.atan2(p.tx, p.tz);
     blade.name = 'sign-blade-' + i; root.add(blade);
     // 灯箱背板 + 两根落地立柱 + 橱窗框（全部合并进同一个 sign-frames mesh，只加 1 个 draw call）
@@ -1215,7 +1215,7 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     { s: 308.0, len: 9.8, w: 2.20, lat: 6.3, col: '#ffcd46', mul: 0.80, tilt: 0.050 },
     { s: 312.5, len: 12.0, w: 2.10, lat: 5.9, col: '#ffb437', mul: 0.72, tilt: 0.020 },
     { s: 648.3, len: 12.0, w: 2.35, lat: 6.1, col: '#ffa050', mul: 0.90, tilt: 0.055 },
-    { s: 652.5, len: 8.4, w: 2.05, lat: 7.45, col: '#96f55f', mul: 0.66, tilt: -0.060 },
+    { s: 652.5, len: 6.4, w: 1.95, lat: 7.2, col: '#96f55f', mul: 0.60, tilt: -0.060 },
     { s: 658.0, len: 9.8, w: 2.25, lat: 5.5, col: '#b973ff', mul: 0.74, tilt: 0.030 }
   ]) addStreak(fs.s - fs.len * 0.5 + 0.4, 1, fs.lat, fs.len, fs.w, fs.col, fs.mul, 0.05, fs.tilt);
   // ② 沿街底商倒影：只贴 +side 路缘一侧，细长弱条，顺路向短拖尾

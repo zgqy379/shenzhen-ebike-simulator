@@ -263,12 +263,12 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   const pedShadowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
     const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31);
-    gr.addColorStop(0, 'rgba(0,0,0,.88)'); gr.addColorStop(.52, 'rgba(0,0,0,.58)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, 'rgba(0,0,0,.94)'); gr.addColorStop(.52, 'rgba(0,0,0,.68)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
   })();
   const shadowGeo = new THREE.PlaneGeometry(1, 1); shadowGeo.rotateX(-Math.PI / 2);
-  // R9（P2）：接地影加深并放大一圈，02 远处行人也明确“落地”
-  const shadowM = new THREE.InstancedMesh(shadowGeo, new THREE.MeshBasicMaterial({ map: pedShadowTex, transparent: true, opacity: 0.8, color: 0x000000, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), N);
+  // R9/R10（P2）：接地影加深并放大一圈，02 远处/暗底行人也明确“落地”
+  const shadowM = new THREE.InstancedMesh(shadowGeo, new THREE.MeshBasicMaterial({ map: pedShadowTex, transparent: true, opacity: 0.95, color: 0x000000, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), N);
   shadowM.name = 'ped-contact-shadows'; shadowM.frustumCulled = false; shadowM.renderOrder = 1;
   for (const m of [torsoM, headM, hairM, legM, armM, shadowM]) { m.frustumCulled = false; group.add(m); }
   torsoM.name = 'ped-torso'; headM.name = 'ped-head'; hairM.name = 'ped-hair'; legM.name = 'ped-legs'; armM.name = 'ped-arms';
@@ -319,12 +319,16 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
       const sw = (paused || it.browse) ? 0 : Math.sin(ph);
       const bob = (paused || it.browse) ? 0 : Math.abs(Math.cos(ph)) * 0.03;
       const rx = Math.cos(yaw), rz = -Math.sin(yaw);
-      // 接地影：椭圆软影贴在人行道面上（比脚底略高 0.012m，避免与铺砖 z-fighting）；R9 放大到 0.88×0.56
-      dummy.position.set(x, Y + 0.012, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(0.88 * s, 1, 0.56 * s); dummy.updateMatrix(); shadowM.setMatrixAt(i, dummy.matrix);
-      // 躯干（略宽肩，浏览者带一点侧身重心）
-      dummy.position.set(x, Y + bob + 1.06 * s, z); dummy.rotation.set(0, yaw, it.browse ? Math.sin(time * 0.5 + it.phase) * 0.03 : 0); dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
-      // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7；浏览者轻转头部）
-      dummy.position.set(x, Y + bob + 1.475 * s, z); dummy.rotation.set(0, yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : 0), 0); dummy.scale.set(0.92 * s, 1.14 * s, 0.96 * s); dummy.updateMatrix(); headM.setMatrixAt(i, dummy.matrix);
+      // 接地影：椭圆软影贴在人行道面上（比脚底略高 0.012m，避免与铺砖 z-fighting）；R10 放大到 1.04×0.66
+      dummy.position.set(x, Y + 0.012, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(1.04 * s, 1, 0.66 * s); dummy.updateMatrix(); shadowM.setMatrixAt(i, dummy.matrix);
+      // 躯干（R10：步行者随步相前倾、扭转与侧倾，远景不再像一根直立盒子）
+      dummy.position.set(x, Y + bob + 1.06 * s, z);
+      dummy.rotation.set(it.browse ? 0 : 0.065, yaw + (it.browse ? 0 : 0.07 * sw), it.browse ? Math.sin(time * 0.5 + it.phase) * 0.03 : 0.045 * sw);
+      dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
+      // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7；浏览者轻转头部，步行者略低/反向稳头）
+      dummy.position.set(x, Y + bob + 1.475 * s, z);
+      dummy.rotation.set(it.browse ? 0 : -0.035, yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : -0.035 * sw), 0);
+      dummy.scale.set(0.92 * s, 1.14 * s, 0.96 * s); dummy.updateMatrix(); headM.setMatrixAt(i, dummy.matrix);
       dummy.position.set(x - Math.sin(yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : 0)) * 0.018, Y + bob + 1.50 * s, z - Math.cos(yaw) * 0.018); dummy.rotation.set(0, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); hairM.setMatrixAt(i, dummy.matrix);
       // 双腿交替迈步（每人不同步频/步幅；浏览者并脚微屈）
       for (let k = 0; k < 2; k++) {
