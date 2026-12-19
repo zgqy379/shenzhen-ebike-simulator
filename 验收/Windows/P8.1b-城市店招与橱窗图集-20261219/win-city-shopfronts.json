@@ -1,0 +1,49 @@
+{
+  "task": "P8.1b 城市店招与橱窗图集（W-ART-18 第一刀）",
+  "date": "2026-12-19",
+  "baseline_commit": "2d8a3bc",
+  "status": "verified_in_player",
+  "atlas": {
+    "file": "game/Assets/Resources/City/city_shopfronts_16.png",
+    "size": "4096x512",
+    "columns": 16,
+    "cell": "256x512",
+    "bytes": 359547,
+    "imported_bundle_size": "8.0 mb (2.9%)",
+    "shops": ["糖水铺", "牛肉丸", "猪脚饭", "便利店", "贴膜", "电鸡快修", "快递驿站", "石磨肠粉", "柠檬茶", "云吞面", "烧烤档", "鲜果捞", "剪艺理发", "街坊药房", "巷口早餐", "阿嬷奶茶"],
+    "generator": "game/Tools/City/generate_city_shopfronts.py"
+  },
+  "enhancer": "game/Assets/Scripts/Runtime/City/CityShopfrontEnhancer.cs",
+  "compile_check": "15/15 assemblies OK (game/Tools/compile-check.ps1)",
+  "build": {
+    "log": ".build-logs/win-r11/build3.log",
+    "result": "Succeeded",
+    "sizeMB": 274.08,
+    "time_s": 59.68,
+    "error_cs": 0,
+    "shots": [
+      {"run": "run1/build1", "mirrored": 1684, "result": "左侧正读，右侧整面镜像反字（已修复）"},
+      {"run": "run2/build2", "mirrored": 1684, "result": "翻转条件取反方向错误，左侧被翻成反字，右侧仍反字（已修复）"},
+      {"run": "run3/build3", "mirrored": 1602, "result": "左右两侧店招/海报全部正读（当前归档）"}
+    ]
+  },
+  "runtime": {
+    "exe": ".build-logs/win-r11/build3/ShenzhenEbikeSim.exe",
+    "args": "-screen-fullscreen 0 -screen-width 1600 -screen-height 900 -city -cityauto -citytest-timescale=10 -quality=balanced -cityshot-dir=<dir>",
+    "log_lines": [
+      "[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512",
+      "[City] screenshot requested .../city-01-开局-车公庙.png",
+      "[City] screenshot requested .../city-02-沿途-深南大道.png"
+    ],
+    "exceptions": 0
+  },
+  "shots": [
+    {"file": "包内实跑/01-开局-车公庙.png", "w": 1600, "h": 900, "mean_luma": 0.4621, "bytes": 1285728, "note": "左侧 巷口早餐/便利店/快递驿站，右侧 便利店/鲜果捞/快递驿站 均正读"},
+    {"file": "包内实跑/02-沿途-深南大道.png", "w": 1600, "h": 900, "mean_luma": 0.4509, "bytes": 1030361, "note": "左侧 剪艺理发/牛肉丸/贴膜，右侧 阿嬷奶茶/烧烤档/电鸡快修 均正读"}
+  ],
+  "not_covered": [
+    "03/04 机位本轮未重拍（仅验证 01/02 起步与沿途街墙）",
+    "W-ART-18 其余项（树冠低模球、远景 OSM 橙色剪影、04 广场偏空）未动",
+    "城市街景仍为低模原型观感，不作写实宣传素材"
+  ]
+}
