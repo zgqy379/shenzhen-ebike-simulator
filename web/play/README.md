@@ -142,3 +142,9 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 - **检查点**：`7fa3005`（本地 main 未 push）。报告 `验收/M0/迭代闭环/视觉迭代-20261218/视觉迭代报告-R9收可选P2.md`，截图 `shots-r9/`，评审 `reviews/review-r9.md`，经验 `经验沉淀/2026-12-19-视觉迭代R9收可选P2.md`。
 - **改动**：`city_map.js` `hEnv` 加宽 + 中轴亮核二次衰减，`addStreak` 增加 `tilt` 分叉，03/05/07 特征倒影加宽到 2.05–2.35 且长度/横向落点错开；底商池第 5 位改 2 字「贴膜」并在开间内左移，05 右缘两字完整；普通店名左移 7px、blade y 4.65，05 竖招四字与 24H 徽章完整。`characters.js` 接地影放大加深（.88×.56、opacity .8），`legAmp .42–.58`、`armAmp .30–.45`、bob .03。
 - **验证**：独立评审 `review-r9.md` **无 P0/P1、可正式收尾**；4 条可选 P2 均改善，06 塔顶黄块确认消除；余 P2 可忽略（05 绿条略长、02/04 暗底影极淡、05 竖招外框贴边不切字、远景人物略僵）。`visual-loop-capture r9e` 7/7、errors=0、交互全 true、baselineDusk 54.2 fps；`city-smoke` GPU 55/55（证据 `验收/M0/迭代闭环/visual-r9-smoke/`）；`iteration-review` 57/58（仅 classic T-01 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。
+
+## 视觉迭代 R10：最终打磨收尾并冻结基线（2026-12-19）
+
+- **检查点**：`b6b2018`（本地 main 未 push）。报告 `验收/M0/迭代闭环/视觉迭代-20261218/视觉迭代报告-R10打磨收尾.md`，截图 `shots-r10/`，评审 `reviews/review-r10.md`，经验 `经验沉淀/2026-12-19-视觉迭代R10打磨收尾.md`。
+- **改动**：柠檬茶倒影 `len 8.4→6.4 / w 1.95 / lat 7.2 / mul .60`，05 绿条缩短不再横贯半幅；blade y `4.65→4.42`，05 竖招外框四边完整离开画缘；行人接地影渐变 .94 / opacity .95 / 尺寸 1.04×0.66；步行者躯干随步相前倾 0.065、扭转 0.07*sw、侧倾 0.045*sw、头部反向稳头 -0.035。
+- **验证**：独立评审 `review-r10.md` **P0/P1 均无，上轮 4 条 P2 均改善到位，确认无新问题；最终判断「通过，迭代闭环」，建议冻结当前版本作为本轮基线**；余 P2 可不改（02/04 接地影仍偏淡、05 绿倒影饱和度略高、06 白天仍偏阴天平光）。`visual-loop-capture r10a` 7/7、errors=0、交互全 true、baselineDusk 55.8 fps；`city-smoke` GPU 55/55（证据 `验收/M0/迭代闭环/visual-r10-smoke/`）；`iteration-review` 57/58（仅 classic T-01 旧项）；`play-smoke` GPU 68/69（同 classic 旧项）；LF `CRLF files: none`。
