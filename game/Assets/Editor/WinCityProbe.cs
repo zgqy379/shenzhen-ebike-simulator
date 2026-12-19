@@ -67,6 +67,7 @@ public static class WinCityProbe
     private static float _perfSampleWall;
     private static int _perfLastFrame = -1;
     private static float _perfWindowStartWall;
+    private static float _shotStageWall;
     private static float _perfNextSampleWall;
     private static int _geoRenderers;
     private static int _geoTriangles;
@@ -126,7 +127,7 @@ public static class WinCityProbe
         {
             string overrideDir = Environment.GetEnvironmentVariable("SZDQ_CITY_PROBE_DIR");
             if (!string.IsNullOrEmpty(overrideDir)) return Path.GetFullPath(overrideDir);
-            return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "验收", "Windows", "P8-真实地图街区-20261219"));
+            return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "验收", "Windows", "P8.1-城市视觉返工-20261219"));
         }
     }
 
@@ -207,28 +208,45 @@ public static class WinCityProbe
                 return;
 
             case "shot_start":
-                if (_stepFrame == 0) { _city.ResetRiderToStart(); _city.ApplyAtmosphere(); }
+                if (_stepFrame == 0) { _city.ResetRiderToStart(); _city.ApplyAtmosphere(); SnapChase(); _shotStageWall = Time.realtimeSinceStartup; }
                 _stepFrame++;
-                if (_stepFrame < 28) return;
+                if (_stepFrame < 28 || Time.realtimeSinceStartup - _shotStageWall < 0.35f) return;
+                SnapChase();
                 _shotLumaStart = SaveShot("01-开局-车公庙.png", out _shotStartOk);
                 CaptureStaticFacts();
                 EnterStage("shot_mid");
                 return;
 
             case "shot_mid":
-                if (_stepFrame == 0) { _city.TeleportToS(3000f); _city.ApplyAtmosphere(); }
+                if (_stepFrame == 0) { _city.TeleportToS(3000f); _city.ApplyAtmosphere(); SnapChase(); _shotStageWall = Time.realtimeSinceStartup; }
                 _stepFrame++;
-                if (_stepFrame < 30) return;
+                if (_stepFrame < 8 || Time.realtimeSinceStartup - _shotStageWall < 0.45f) return;
+                SnapChase();
                 _shotLumaMid = SaveShot("02-沿途-深南大道.png", out _shotMidOk);
                 EnterStage("shot_end");
                 return;
 
             case "shot_end":
-                if (_stepFrame == 0) { _city.TeleportToS(_city.Data.Total - 85f); _city.ApplyAtmosphere(); }
+                if (_stepFrame == 0) { _city.TeleportToS(_city.Data.Total - 475f); _city.ApplyAtmosphere(); SnapChase(); _shotStageWall = Time.realtimeSinceStartup; }
                 _stepFrame++;
-                if (_stepFrame < 30) return;
+                if (_stepFrame < 8 || Time.realtimeSinceStartup - _shotStageWall < 0.45f) return;
+                SnapChase();
                 _shotLumaEnd = SaveShot("03-终点-白石洲.png", out _shotEndOk);
+                if (Environment.GetEnvironmentVariable("SZDQ_CITY_QUICK_SHOTS") == "1")
+                {
+                    EnterStage("shot_finish_preview");
+                    return;
+                }
                 EnterStage("ride_prepare");
+                return;
+
+            case "shot_finish_preview":
+                if (_stepFrame == 0) { _city.TeleportToS(_city.Data.Total - 3.5f); _city.ApplyAtmosphere(); SnapChase(); _shotStageWall = Time.realtimeSinceStartup; }
+                _stepFrame++;
+                if (_stepFrame < 8 || Time.realtimeSinceStartup - _shotStageWall < 0.45f) return;
+                SnapChase();
+                SaveShot("04-到达-白石洲.png", out _);
+                Finish(false, "quick shots only");
                 return;
 
             case "ride_prepare":
@@ -462,6 +480,12 @@ public static class WinCityProbe
             + " trees=" + _worldTrees + " lamps=" + _worldLamps + " signs=" + _worldSigns + " landmarks=" + _worldLandmarks
             + " guardrails=" + _worldGuardrails + " bMeshes=" + _worldBuildingMeshCount + " startS=" + F(_startS) + " startLat=" + F(_startLateral)
             + " hudOk=" + _hudOk + " legacyOk=" + _legacyHiddenOk + " landmarksOk=" + _landmarksOk);
+    }
+
+    private static void SnapChase()
+    {
+        ChaseCamera cc = UnityEngine.Object.FindObjectOfType<ChaseCamera>();
+        if (cc != null) cc.SnapToTarget();
     }
 
     private static void CaptureGeometryFacts()

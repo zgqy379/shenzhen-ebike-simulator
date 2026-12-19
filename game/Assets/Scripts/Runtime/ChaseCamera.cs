@@ -50,6 +50,24 @@ public class ChaseCamera : MonoBehaviour
         if (target != null) _rider = target.GetComponent<RiderController>();
     }
 
+    /// <summary>立刻把机位/朝向贴到目标身后（探针传送取景/开场复位用，跳过指数平滑）。</summary>
+    public void SnapToTarget()
+    {
+        if (target == null) return;
+        _yawOffset = 0f;
+        _pitch = 8f;
+        float yaw = target.eulerAngles.y;
+        Quaternion rot = Quaternion.Euler(_pitch, yaw, 0f);
+        transform.position = target.position + rot * baseOffset;
+        Vector3 lookAt = target.position + Vector3.up * 1.10f;
+        transform.rotation = Quaternion.LookRotation(lookAt - transform.position, Vector3.up);
+        if (_camera != null)
+        {
+            float speed01 = _rider != null ? Mathf.Clamp01(_rider.SpeedKmh / Mathf.Max(1f, maxSpeedKmh)) : 0f;
+            _camera.fieldOfView = Mathf.Lerp(fovAtRest, fovAtMaxSpeed, speed01);
+        }
+    }
+
     private void LateUpdate()
     {
         if (target == null) return;

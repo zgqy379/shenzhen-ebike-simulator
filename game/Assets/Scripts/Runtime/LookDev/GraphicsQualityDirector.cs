@@ -76,6 +76,7 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
     private float _lastDowngradeAt = -999f;
     private float _testFpsCap;
     private bool _firstFrameLogged;
+    private bool _benchHitchLogged;
     private bool _overrideWarnedLowFps;
 
     private GameObject _overrideGo;
@@ -276,6 +277,20 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
 
         if (_phaseBench)
         {
+            // P8.1 / W-PERF-05：首帧加载卡顿（>0.5 s 的离群帧）不计入自动画质基准，重置 3 s 采样窗口。
+            float dt = Time.unscaledDeltaTime;
+            if (dt > 0.5f)
+            {
+                _benchStart = now;
+                _benchFrames = 0;
+                if (!_benchHitchLogged)
+                {
+                    _benchHitchLogged = true;
+                    Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                        Marker + " auto-benchmark hitch frameMs={0:F0} skipped", dt * 1000f));
+                }
+                return;
+            }
             _benchFrames++;
             float elapsed = now - _benchStart;
             if (elapsed >= _benchmarkSeconds && elapsed > 0f)
@@ -626,6 +641,7 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
         LastBenchmarkFps = 0f;
         _benchStart = Time.unscaledTime;
         _benchFrames = 0;
+        _benchHitchLogged = false;
         if (_testFpsCap > 0f)
         {
             QualitySettings.vSyncCount = 0;
