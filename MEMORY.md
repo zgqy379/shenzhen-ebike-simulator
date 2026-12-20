@@ -523,3 +523,5 @@
 - **Web**：`web/play/index.html` `@media(max-height:560px)` 把 `#btn-credits` 压成 18px 小字链后 844×390 触屏开始面板 scrollH=clientH=366；2026-12-20 复跑 iteration-review 58/58、play-smoke 69/69、city-smoke 55/55。
 - **授权**：`C:\ProgramData\Tuanjie\Tuanjie_lic.ulf` StopDate=2026-12-22T18:42:42，UpdateDate=2026-12-20T17:42:42（12-20 01:42 刷新）；12-20 13:48 批处理实测可用。
 - **P11**：采用 main 工作区「载具统一入口」线；`feat/p11-polish` 分支留档不合并。快门实测 1280×720 654,726 B、1024×700 512,558 B（旧记 638,087 B 有误）。
+- **干净导入**：2026-12-20 在 `.box-agent-scratch/clean-import-test/game`（Assets+Packages+ProjectSettings 副本，无 Library）跑团结批处理：37 个包解析 97.9 s、`error CS` 0、`[MetaHeal] scanned=701; fixed=0; allHexAfterFix=True; danglingRefs=45 (19)`；副本 `verify_meta_guids.py --root` PASS。修完 guid 后清 Library 重新导入不断链、不再写 Base64。
+- **CI**：main@`ed05c2b` 推送后 `CI Verify (static)` run 50590921262 **success**、`Web Play Smoke` run 50590921238 **success**（play-smoke + city-smoke 步骤均 success）；Android/WebGL Build 仍 queued。直连 github.com 被重置，推送需走本机代理 `127.0.0.1:7890`（`git -c http.proxy=... push`）。
