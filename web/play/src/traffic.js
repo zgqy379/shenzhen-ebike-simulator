@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ROUTE, mulberry32 } from './sim.js';
+import { ROUTE, SHOP_SPOTS, mulberry32 } from './sim.js';
 
 // 轻量 AI 车流：外卖骑手 / 普通电动车（需求 8.1：15–25 km/h 守规矩为主，25–45 km/h 外卖骑手穿插）。
 // 几何体共享、材质共享，控制 draw call 增量。
@@ -113,23 +113,50 @@ export function createTraffic(scene, { seed = 4242, count = 7, model = null } = 
   }
 
   function laneXFor(lane) { return lane === 0 ? -7.85 + rnd() * 1.65 : 0.4 + rnd() * 4.2; }
+  function baseSpeedFor(a) { return a.delivery ? 4.8 + rnd() * 2.6 : 3.3 + rnd() * 1.9; }
+  const stats = { overtakes: 0, pullovers: 0, yields: 0 };
   function place(a, z) {
     // 车道分布：多数在非机动车道（x -7.9..-5.9），少数在机动车道（x 0.5..4.5）
-    a.lane = rnd() < 0.32 ? 1 : 0;
-    a.x = a.laneX = laneXFor(a.lane);
+    const wrongWay = !!a.wrongWay;
+    a.lane = wrongWay ? 0 : (rnd() < 0.32 ? 1 : 0);
+    // 逆行骑手（i%6===5，约 2/12）沿 +z 朝玩家骑来：走非机动车道靠内一侧（-6.6..-6.1）
+    a.laneX = wrongWay ? -6.6 + rnd() * 0.5 : laneXFor(a.lane);
+    a.x = a.laneX;
     a.z = z;
+    a.dir = wrongWay ? 1 : -1;
+    a.kind = a.delivery ? 'delivery' : 'commuter';
     // 外卖骑手偏快（需求 8.1：25–45 km/h，但为可玩性在 demo 中取 4.8–7.4 m/s），普通 3.3–5.2 m/s
-    a.speed = a.delivery ? 4.8 + rnd() * 2.6 : 3.3 + rnd() * 1.9;
-    a.phase = rnd() * Math.PI * 2;
+    a.baseSpeed = baseSpeedFor(a);
+    a.speed = a.baseSpeed;
+    a.state = 'cruise'; a.stateT = 0; a.stateDur = 0; a.overtakeX = 0; a.pulloverX = 0;
+    a.weaveAmp = a.delivery ? 0.22 : 0.08; a.weavePhase = rnd() * Math.PI * 2;
+    a.phase = rnd() * Math.PI * 2; a.rolling = false;
     a.group.position.set(a.x, 0, a.z);
+    a.group.rotation.y = a.dir === 1 ? Math.PI : 0;
   }
 
   for (let i = 0; i < count; i++) {
     const delivery = i % 2 === 0 || rnd() < 0.3;
     const group = makeBike(i, delivery);
-    const a = { group, wheels: group.userData.wheels, delivery };
+    const a = { group, wheels: group.userData.wheels, delivery, wrongWay: i % 6 === 5, kindSeed: i };
     place(a, ROUTE.startZ - 13 - i * 14 - rnd() * 6);
     items.push(a);
+  }
+
+  function recycle(a, player) {
+    if (a.dir === 1) {
+      // 逆行骑手：从玩家前方远处骑过来（-z 侧），越过玩家后回到前方
+      a.z = Math.max(ROUTE.endZ + 8, Math.min(player.z - 34, player.z - 46 - rnd() * 34));
+      a.lane = 0; a.laneX = -6.6 + rnd() * 0.5; a.x = a.laneX;
+    } else {
+      a.z = player.z - 22 - rnd() * 48;
+      if (a.z > ROUTE.startZ - 2) a.z = ROUTE.startZ - 12 - rnd() * 20;
+      a.lane = rnd() < 0.32 ? 1 : 0;
+      a.laneX = laneXFor(a.lane);
+      a.x = a.laneX;
+    }
+    a.state = 'cruise'; a.stateT = 0; a.rolling = false;
+    a.baseSpeed = baseSpeedFor(a); a.speed = a.baseSpeed;
   }
 
   let t = 0;
@@ -139,37 +166,100 @@ export function createTraffic(scene, { seed = 4242, count = 7, model = null } = 
     for (const a of items) {
       if (narrowAlley && a.lane === 1) { a.group.visible = false; continue; }
       a.group.visible = true;
-      a.z -= a.speed * dt;
-      // 玩家附近的横向避让（需求 8.2）：同车道 9 m 内（前方或后方来车）按较快的 1.6 m/s 横移绕开，不再穿过主角
-      const dz = a.z - player.z;
-      let targetX = a.laneX;
-      if (a.lane === 0 && dz < 6.5 && dz > -11 && Math.abs(a.x - player.x) < 1.05) {
-        const side = a.x >= player.x ? 1 : -1;
-        targetX = Math.max(-8.0, Math.min(-5.88, player.x + side * 1.0));
-        // 若另一侧更宽裕则换边
-        if (Math.abs(targetX - player.x) < 0.85) targetX = Math.max(-8.0, Math.min(-5.88, player.x - side * 1.0));
-        a.x += (targetX - a.x) * (1 - Math.exp(-2.6 * dt));
+      a.stateT += dt;
+      // —— 行为状态机（2026-12-20 生态补强 v2）——
+      //  cruise 巡行 → overtake 借道超车 / pullover 外卖临停 / yield 跟车礼让 → cruise
+      const dzP = (a.z - player.z) * -a.dir; // 玩家在 AI 行驶方向前方为正（米）
+      const sameLaneNear = a.lane === 0 && dzP > -11 && dzP < 6.5 && Math.abs(a.x - player.x) < 1.05;
+      if (a.state === 'overtake' || a.state === 'pullover' || a.state === 'yield') {
+        if (a.stateT > a.stateDur) { a.state = 'cruise'; a.stateT = 0; a.stateDur = 0; }
       } else {
-        a.x += (a.laneX - a.x) * (1 - Math.exp(-0.8 * dt));
+        if (a.dir === -1 && a.delivery && a.lane === 0 && a.speed > 1.2 && a.z > player.z - 70 && a.z < player.z - 5) {
+          // 外卖临停：送餐到店门口，靠边停 4–7 s 再走
+          for (const sp of SHOP_SPOTS) {
+            const gap = a.z - sp.z;
+            if (gap > -0.2 && gap < 0.7 && rnd() < 0.5) {
+              a.state = 'pullover'; a.stateT = 0; a.stateDur = 4 + rnd() * 3.2;
+              a.pulloverX = sp.side === 'L' ? -7.96 : -5.94;
+              stats.pullovers++;
+              break;
+            }
+          }
+          // 借道超车：前方同向同车道有慢车 → 横移 0.85 m 借道并提速 12%
+          if (a.state === 'cruise') for (const b of items) {
+            if (b === a || b.dir !== a.dir) continue;
+            const dzAhead = (a.z - b.z) * -a.dir;
+            if (dzAhead > 0.4 && dzAhead < 5.5 && Math.abs(b.x - a.x) < 0.8 && a.speed > b.speed + 0.25) {
+              a.state = 'overtake'; a.stateT = 0; a.stateDur = 2.0 + rnd() * 1.4;
+              a.overtakeX = Math.max(-8.02, Math.min(-5.9, b.x + (a.x >= b.x ? 0.85 : -0.85)));
+              stats.overtakes++;
+              break;
+            }
+          }
+        }
+        // 礼让：同车道玩家在正前方 1.2–6 m，按概率不绕行而是减速跟一段（其余照样横移绕开）
+        if (sameLaneNear && dzP > 1.2 && dzP < 6 && a.state === 'cruise' && !a.rolling) {
+          a.rolling = true;
+          if (a.dir === -1 && rnd() < 0.3) { a.state = 'yield'; a.stateT = 0; a.stateDur = 1.4 + rnd() * 0.8; stats.yields++; }
+        }
+        if (!sameLaneNear) a.rolling = false;
       }
-      // 循环：始终在玩家前方再生（适配 800 m 长路线）
-      if (a.z < player.z - 85 || a.z < ROUTE.endZ + 4) {
-        a.z = player.z - 22 - rnd() * 48;
-        if (a.z > ROUTE.startZ - 2) a.z = ROUTE.startZ - 12 - rnd() * 20;
-        a.lane = rnd() < 0.32 ? 1 : 0;
-        a.laneX = laneXFor(a.lane);
-        a.x = a.laneX;
-        a.speed = a.delivery ? 4.8 + rnd() * 2.6 : 3.3 + rnd() * 1.9;
+      // —— 速度 ——
+      if (a.state === 'pullover') {
+        a.speed = Math.max(0, a.speed - 7.0 * dt);
+      } else if (a.state === 'yield') {
+        const want = Math.max(0, Math.min(a.baseSpeed, (player.speed || 0) + 0.4));
+        a.speed += (want - a.speed) * Math.min(1, dt * 2.6);
+      } else {
+        const want = a.baseSpeed * (a.state === 'overtake' ? 1.12 : 1);
+        a.speed += (want - a.speed) * Math.min(1, dt * 1.5);
       }
-      if (a.z < player.z - 85) a.z = player.z - 30;
-      if (a.z > player.z + 30) a.z = Math.max(ROUTE.endZ + 10, player.z - 20 - rnd() * 40);
+      // —— 横向 ——
+      const side = a.x >= player.x ? 1 : -1;
+      let targetX = a.laneX;
+      let dodge = false;
+      if (sameLaneNear && a.state !== 'pullover' && a.state !== 'yield') {
+        // 玩家附近的横向避让（需求 8.2）：同车道 11 m 内（前方或后方来车）按 1.6 m/s 横移绕开，不再穿过主角
+        targetX = Math.max(-8.0, Math.min(-5.88, player.x + side * 1.0));
+        if (Math.abs(targetX - player.x) < 0.85) targetX = Math.max(-8.0, Math.min(-5.88, player.x - side * 1.0));
+        dodge = true;
+      } else if (a.state === 'overtake' && a.lane === 0) {
+        targetX = a.overtakeX;
+      } else if (a.state === 'pullover') {
+        targetX = a.pulloverX || a.laneX;
+      }
+      const weave = (a.state === 'cruise' && a.dir === -1 && a.lane === 0) ? Math.sin(t * 0.8 + a.weavePhase) * a.weaveAmp : 0;
+      const k = dodge ? 2.6 : (a.state === 'pullover' ? 1.2 : 1.0);
+      a.x += (targetX + weave - a.x) * (1 - Math.exp(-k * dt));
+      if (a.lane === 0) a.x = Math.max(-8.05, Math.min(-5.85, a.x));
+      // —— 位移 ——
+      a.z += a.dir * a.speed * dt;
+      // 循环：顺行始终在玩家前方再生；逆行越过玩家后回到前方远处
+      if (a.dir === 1) {
+        if (a.z > player.z + 24 || Math.abs(a.z - player.z) > 96) recycle(a, player);
+      } else if (a.z < player.z - 85 || a.z < ROUTE.endZ + 4 || a.z > player.z + 32 || Math.abs(a.z - player.z) > 96) {
+        recycle(a, player);
+      }
       a.group.position.set(a.x, 0, a.z);
-      a.group.rotation.y = 0.02 * Math.sin(t * 1.3 + a.phase);
+      a.group.rotation.y = (a.dir === 1 ? Math.PI : 0) + 0.02 * Math.sin(t * 1.3 + a.phase);
       a.group.rotation.z = 0.015 * Math.sin(t * 2.1 + a.phase);
       for (const w of a.wheels) w.rotation.x -= (a.speed * dt) / 0.24;
     }
   }
 
   function setVisible(v) { for (const a of items) a.group.visible = !!v; }
-  return { items, update, setVisible };
+  function info() {
+    const states = {}, kinds = {}; let wrongWay = 0;
+    for (const a of items) {
+      states[a.state] = (states[a.state] || 0) + 1;
+      kinds[a.kind] = (kinds[a.kind] || 0) + 1;
+      if (a.dir === 1) wrongWay++;
+    }
+    return {
+      count: items.length, states, kinds, wrongWay,
+      overtakes: stats.overtakes, pullovers: stats.pullovers, yields: stats.yields,
+      items: items.map(a => ({ x: +a.x.toFixed(2), z: +a.z.toFixed(2), lane: a.lane, dir: a.dir, state: a.state, kind: a.kind, speed: +a.speed.toFixed(2) }))
+    };
+  }
+  return { items, update, setVisible, info };
 }

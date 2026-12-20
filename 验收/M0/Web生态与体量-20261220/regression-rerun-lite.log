@@ -1,0 +1,238 @@
+=== play-smoke LITE ===
+[PASS] load: 场景与配置加载完成  {"loadMs":12304}
+[PASS] config: 读取 game/Assets/Config 成功（12 M1 + 68 扩展 = 80 事件）  {"sources":18,"events":80,"errors":[]}
+[PASS] config: 参数与需求基准一致  {"maxSpeedKmh":25,"accelTime0to20s":4.5,"brakeDistance20DryM":3.2,"minTurnRadiusM":1.8,"maxLeanDeg":18,"batteryStartPercent":40,"clockStart":"18:00"}
+[PASS] world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位  {"streetLength":852,"routeLength":800,"buildings":122,"signs":281,"traffic":12,"pedestrians":32,"shops":7}
+[PASS] eco: 生态 v2 就位（32 名 7 类行人含驻足/摊主/看手机；12 辆 2 类车流含 2 辆逆行）  {"p":{"count":32,"archetypes":{"commuter":7,"phone":4,"courier":4,"student":6,"elder":3,"browser":4,"vendor":4},"states":{"walk":24,"browser":4,"vendor":4},"drawCalls":10},"t":{"count":12,"states":{"cruise":12},"kinds":{"delivery":8,"commuter":4},"wrongWay":2,"overtakes":0,"pullovers":0,"yields":0}}
+[shot] 01-开始界面.png
+[PASS] ui: 加载后显示开始界面
+[PASS] start: 点击开始后进入骑行 HUD  {"routeDest":"800 m","weather":"雨夜霓虹 · 暴雨"}
+[PASS] ride: 按住 W 前进且 HUD 速度一致  {"speedKmh":6.9,"hud":"7","z":40.5}
+[PASS] ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）  {"speedKmh":6.9}
+[shot] 02-骑行-雨夜.png
+[PASS] section: S1 园区出口限速 10 km/h（按住 W 到底也不超）  {"speedKmh":10,"section":"S1"}
+[PASS] ride: S3 最高速度硬上限 ≤ 25 km/h  {"speedKmh":25,"section":"S3"}
+[PASS] ride: 刹车减速（雨夜 ×1.4 制动距离）  {"speedKmh":6.4}
+[PASS] ride: A 左转改变航向/横移  {"dx":-0.44,"headingDeg":31.7,"leanDeg":6.9}
+[PASS] ride: 倾角 ≤ 18°  {"leanDeg":6.9}
+[shot] 11-第一人称-仪表盘.png
+[PASS] camera: V 在追尾/第一人称/远景间切换  {"cam1":"first","cam2":"far","cam3":"chase","firstPos":[-7,1.34,-43.87]}
+[PASS] sections: 五段场景装配 + SF3D 电鸡（Draco）解码加载成功  {"models":{"scooter":true,"rider_scooter":false,"food_cart":false,"street_tree":false,"delivery_trike":false},"counts":{"S1":88,"S2":173,"S3":169,"S4":71,"S5":202},"visible":{"S1":true,"S2":true,"S3":false,"S4":false,"S5":false}}
+[PASS] section: 超速驶入 S4 步行街触发 R04「误入一级限行区」  {"section":"S4","z":-520.3,"event":"R04"}
+[shot] 15-S4-误入步行街-R04.png
+[PASS] section: 选择推行 → 进入推车模式（限速 6 km/h、HUD 推行徽标、解锁「限行区」）  {"pushing":true,"speedKmh":6,"pushOn":true,"chronicle":["写字楼园区出口","三分离主干道","推着电鸡逛步行街","限行区"]}
+[PASS] section: S4 步行街电门无效（推行 ≤ 6 km/h、不耗电）  {"speedKmh":6,"batteryBefore":39.49368936520184,"batteryAfter":39.49368936520184}
+[shot] 16-S4-步行街-灯笼与地砖.png
+[PASS] section: S5 深巷车道收窄 + 限速 10 km/h  {"section":"S5","x":-5.65,"speedKmh":10,"routeHint":"深巷 · 家就在前面"}
+[shot] 17-S5-城中村深巷.png
+[shot] 18-S1-写字楼园区出口.png
+[shot] 19-S2-商务区辅道.png
+[shot] 19b-S3-路牌门架与人行天桥.png
+[PASS] audio: Web Audio 启动且分层配乐在推进（90 BPM / 12 小节）  {"ready":true,"context":"running","musicOn":true,"musicStep0":68,"musicStep1":70,"buffers":48,"fallbackMusic":false}
+[PASS] audio: 48 项 Ogg Opus 资产全部解码（M1五层 + Web 分轨/环境/UI）  {"total":48,"loaded":48,"failed":0,"ready":true,"buffers":48,"layerSources":["musicRelease","musicRhythm","musicMain","musicTension"],"fallbackMusic":false}
+[PASS] audio: 动态分层配乐随路段切换（S1 园区→S3 三分离→S4 步行街→S5 深巷）  {"S1":{"main":0.72,"tension":0.03,"rhythm":0.1,"release":0.04},"S3":{"main":0.68,"tension":0.1,"rhythm":0.34,"release":0.02},"S4":{"main":0.58,"tension":0.04,"rhythm":0.55,"release":0.117},"S5":{"main":0.5,"tension":0.03,"rhythm":0.09,"release":0.6}}
+[PASS] audio: 五段环境层 + 暴雨层随场景/天气响应  {"S1":{"bedCity":0.46,"bedTraffic":0.138,"bedAc":0.42,"ambMainRoad":0.129,"ambNightStreet":0.22,"ambHeavyRain":0.644,"ambBridge":0,"ambConstruction":0,"ambOffice":0.72,"ambMarket":0,"ambVillage":0},"S4":{"bedCity":0.44,"bedTraffic":0.125,"bedAc":0.12,"ambMainRoad":0,"ambNightStreet":0.3,"ambHeavyRain":0.512,"ambBridge":0,"ambConstruction":0.1,"ambOffice":0,"ambMarket":1,"ambVillage":0},"S5":{"bedCity":0.44,"bedTraffic":0.111,"bedAc":0.52,"ambMainRoad":0,"ambNightStreet":0.22,"ambHeavyRain":0.825,"ambBridge":0,"ambConstruction":0.08,"ambOffice":0,"ambMarket":0,"ambVillage":0.95}}
+[PASS] audio: 电机连续合成频率随车速线性变化（f_e=5.0841Hz/km/h，6 阶啸叫）  {"m0":{"hz":0,"whineHz":0,"f_e":0,"gain":0,"sampleGain":0,"tireGain":0,"windGain":0,"chainGain":0,"load":0.35,"active":false,"mode":"idle"},"m1":{"hz":49.011,"whineHz":294.07,"f_e":49.011,"gain":0.1665,"sampleGain":0.1747,"tireGain":0.0305,"windGain":0.0067,"chainGain":0.0108,"load":0.35,"active":true,"mode":"synth+sample"},"m2":{"hz":99.761,"whineHz":598.56,"f_e":99.761,"gain":0.2078,"sampleGain":0.2181,"tireGain":0.0768,"windGain":0.0277,"chainGain":0.022,"load":0.35,"active":true,"mode":"synth+sample"},"hzRatio":2.035}
+[PASS] audio: 新国标喇叭采样触发（vehHorn，替换旧 392/494Hz 方波）  {"hornSfx":"vehHorn","sfxCount":[6,7],"recent":["evR05WrongLane","uiConfirm","vehHorn","vehHorn"]}
+[shot] 13-店铺互动.png
+[PASS] shop: 按 E 弹出店铺选择层（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口；底栏冗余取消钮已移除），确认前不扣钱不耗时  {"vis":true,"name":"老街糖水铺","btns":["小吃 · 芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5","饮料 · 杨枝甘露心态 +8 · 花 ¥8 · 耽误 5 分钟¥8","只是看看不花钱，也不耽误时间不买"],"wallet":50,"choice":true,"cancel":false}
+[PASS] shop: 选「来一份」后消费 ¥5、心态 +6、记入已访店铺，面板关闭  {"walletBefore":50,"walletAfter":45,"statusBefore":72,"statusAfter":78,"purchased":1}
+[PASS] shop: 同一家店不可重复购买
+[PASS] shop: 购买后街边门头出现已购标记（#shop-marks 独立层，不遮挡交互）  {"marks":["已购 · 老街糖水铺"],"layerZ":"22"}
+[PASS] audio: 店铺消费成功触发支付音效（evPayment）  {"recent":["vehHorn","vehHorn","uiClick","evPayment","uiConfirm"]}
+[PASS] event: T03 弹出选择型事件横幅  {"id":"T03","choices":3}
+[PASS] cinematic: T03 迎面事件自动切电影·迎面镜头（≤3s）  {"mode":"cine-front"}
+[shot] 03-事件-逆行电鸡.png
+[PASS] event: 数字键 3 选择后事件解决并扣状态  {"eventsResolvedBefore":1,"eventsResolvedAfter":2,"statusBefore":78,"statusAfter":63}
+[PASS] audio: 事件 cue 音效库触发（T03 → evT03Headon）  {"lastCueId":"T03","lastOutcome":{"eventId":"T03","kind":"bad","visual":"crash","sfx":"evCollision","skipped":false},"recent":["evPayment","uiConfirm","evT03Headon","uiConfirm","evCollision","evFall"]}
+[PASS] event: W01 突降暴雨切换为雨夜场景并扣心态  {"weather":"night-rain","statusBefore":63,"statusAfter":61}
+[PASS] event: 进入机动车道 2.5s 触发 R01 无人机喊话  {"id":"R01","kind":"choice"}
+[shot] 04-事件-无人机喊话.png
+[PASS] event: R01 靠边接受检查扣 50 元并计入罚款  {"walletBefore":45,"walletAfter":-5,"fines":1}
+[PASS] pause: Esc 打开暂停面板
+[PASS] pause: 暂停时事件倒计时冻结  {"beforePause":5.68,"pausedA":5.68,"pausedB":5.68}
+[shot] 05-暂停面板.png
+[PASS] pause: 继续后事件倒计时恢复且面板关闭  {"resumedTimer":5.23}
+[shot] 10-连续时段-黄昏.png
+[shot] 10b-连续时段-入夜.png
+[PASS] time: 黄昏→入夜 连续时段随游戏时钟插值切换  {"weather":"dusk-to-night","duskLabel":"黄昏→入夜 · 连续时段","nightLabel":"黄昏→入夜 · 连续时段"}
+[shot] 12-电影镜头-侧移.png
+[shot] 12b-电影镜头-迎面.png
+[PASS] cinematic: C 触发侧移镜头且 3s 自动回落；cine-front 可独立触发  {"side":"cine-side","sideTimer":2.39,"fellBack":true,"after":"chase","front":"cine-front","frontTimer":2.44}
+[PASS] photo: Tab 进入拍照模式（暂停模拟、隐藏 HUD、取景框显示）  {"photoVisible":true,"bodyClass":"photo-mode","distDelta":0}
+[shot] 14-拍照模式.png
+[PASS] photo: 轨道旋转 / 缩放 / 拍摄导出 JPEG 成功  {"orbit":{"az":-0.5956450054532387,"el":0.46180714128460887},"capture":{"count":1,"length":44631,"prefix":"data:image/jpeg;base64,"}}
+[PASS] photo: 退出拍照恢复 HUD 与骑行  {"bodyClass":""}
+[PASS] perf: 桌面运行态帧率  {"fps":119.8,"calls":524,"tris":570672,"renderer":"ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)","lite":true,"note":"lite 模式跳过逐帧 GL 绘制，仅验证主循环与统计可读，不代表真实渲染帧率"}
+[PASS] finish: 到达 800m 终点弹出结算  {"ending":"推车回家","state":{"clock":"19:19","wallet":-5,"status":64,"distance":800,"eventsResolved":4,"fines":1,"purchased":1},"saveCodePrefix":"SZDQ1-eyJ2Ij"}
+[PASS] save: 结算展示校验存档码与跨局见闻录  {"codeLen":322,"chronicle":["写字楼园区出口","三分离主干道","推着电鸡逛步行街","限行区","深巷尽头的家","辅道上的公交站","味道·老街糖水铺","大厦亮灯"]}
+[shot] 06-结算界面.png
+[PASS] save: 存档码清空后导入可恢复见闻录，损坏码被校验拒绝  {"cleared":0,"imported":true,"restored":8,"bad":"存档码校验失败（可能复制不完整）"}
+[PASS] restart: 再来一局重置状态  {"phase":"riding","distance":0,"wallet":50}
+[shot] 07-骑行-晴日.png
+[shot] 08-骑行-黄昏.png
+[PASS] crash: 摔车扣心态 15 / 损失 8 秒 / 1s 硬直  {"crashes":1,"stun":0.73,"status":55}
+[PASS] mobile: 844×390 开始界面四行气候选择与主按钮同屏，不出现内部滚动  {"startTop":264,"startBottom":312,"vh":390,"scrollH":366,"clientH":366,"rows":4}
+[PASS] mobile: 触屏环境启用虚拟摇杆与踏板  {"bodyTouch":true,"display":"block","joy":true}
+[PASS] mobile: 按住油门踏板电鸡加速  {"speedKmh":10,"fps":119.8,"calls":554,"tris":537764}
+[PASS] mobile: 模拟移动视口帧率可测  {"fps":119.8,"calls":554,"lite":true,"note":"lite 模式帧率仅代表主循环，不代表真实渲染帧率"}
+[shot] 09-移动端触屏-横屏.png
+[PASS] pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载  {"sw":{"manifest":true,"supported":true,"scope":"http://127.0.0.1:64875/web/play/","controller":true},"cache":{"caches":["szdq-web-play-v10"],"entries":158},"offlineSources":18}
+[PASS] events: 80 事件库全部可触发（12 M1 + 68 扩展，含四季/天气/人物新事件）  {"total":80,"missing":[],"auto":37,"choice":43,"autoIds":["T01","R06","W01","F01","F02","R03","R07","W03","W04","W05","W06","A01","A02","A03","A04","A06","F03","F04","F05","F06","W07","W08","W09","A08","F07","F08","F09","F10","F11","R10","W10","W11","W12","F12","F13","F14","F15"],"badChoice":null,"resolved":43}
+[PASS] ending: 答应同事夜宵局 → 结算结局「夜宵局」  {"event":"P02","chronicle":["写字楼园区出口","夜宵局"],"status":74,"fines":0,"clockSec":66068.80000000005,"ending":"夜宵局"}
+[shot] 20-结局-夜宵局.png
+[PASS] climate: 无参数默认进入「夏 · 白天 · 晴」日景（不再默认雨夜）  {"selection":{"season":"summer","time":"day","weather":"clear"},"label":"夏 · 白天 · 晴","current":{"exposure":1.44,"sun":9.96,"hemi":2.4,"rain":0,"wind":0.08,"wetness":0.03,"reflect":0.22,"env":"day-clear","season":"summer","timeKey":"day","condition":"clear","combo":true},"fx":{"petals":0,"leaves":0,"debris":0,"motes":32,"rainbowSec":0,"rainbowVisible":false},"clockStart":"18:00"}
+[shot] 21-开始界面-默认夏白天晴.png
+[PASS] climate: 开始菜单点击 春/黄昏/小雨 → 选择与 HUD/开场标语同步且时钟跳到 17:20  {"selection":{"season":"spring","time":"golden","weather":"light-rain"},"label":"春 · 黄昏 · 小雨","stateClockSec":62400,"kicker":"深圳 · 春 · 黄昏 · 小雨 · 下班路","weatherHud":"春 · 黄昏 · 小雨","brakeMul":1.2}
+[shot] 22-骑行-夏白天晴.png
+[PASS] climate: 骑行 HUD 时钟/天气与 combo 状态一致（15:3x · 夏 · 白天 · 晴）  {"clock":"15:33","weatherHud":"夏 · 白天 · 晴","stWeather":"climate","statsWeather":"climate","statsClimate":"夏 · 白天 · 晴"}
+[shot] 30-暂停面板-气候切换.png
+[PASS] climate: 暂停面板切换 冬/蓝调/小雨 → 湿路反光、刹车 ×1.2、HUD 同步并恢复骑行  {"selection":{"season":"winter","time":"blue","weather":"light-rain"},"label":"冬 · 蓝调 · 小雨","current":{"exposure":1.163,"sun":0.59,"hemi":0.98,"rain":0.28,"wind":0.12,"wetness":0.74,"reflect":0.78,"env":"night-rain","season":"winter","timeKey":"blue","condition":"light-rain","combo":true},"brakeMul":1.2,"foliage":"winter","hudAfter":"冬 · 蓝调 · 小雨","clockAfter":"18:05"}
+[shot] 25-冬-蓝调-小雨.png
+[PASS] climate: 四季切换 → 树冠染色与季节粒子（春花瓣 72+浮尘 20 / 夏浮尘 32 / 秋落叶 54 / 冬无叶）  {"spring":{"petals":72,"leaves":0,"motes":20,"debris":0,"foliage":"spring","sun":9.4,"exposure":1.44,"env":"day-clear","season":"spring"},"summer":{"petals":0,"leaves":0,"motes":32,"debris":0,"foliage":"summer","sun":9.96,"exposure":1.44,"env":"day-clear","season":"summer"},"autumn":{"petals":0,"leaves":54,"motes":0,"debris":0,"foliage":"autumn","sun":9.59,"exposure":1.44,"env":"day-clear","season":"autumn"},"winter":{"petals":0,"leaves":0,"motes":0,"debris":0,"foliage":"winter","sun":8.08,"exposure":1.44,"env":"day-clear","season":"winter"}}
+[shot] 23-春-白天-晴.png
+[shot] 24-秋-白天-晴.png
+[PASS] climate: 五时段（白天/黄昏/蓝调/入夜/深夜）→ 太阳光强单调递减，时钟 15:30→17:20→18:05→19:30→22:30  {"day":{"sun":9.96,"exposure":1.44,"env":"day-clear","timeKey":"day","clock":"15:30","hud":"夏 · 白天 · 晴"},"golden":{"sun":6.57,"exposure":1.26,"env":"dusk-wet","timeKey":"golden","clock":"17:20","hud":"夏 · 黄昏 · 晴"},"blue":{"sun":1.22,"exposure":1.14,"env":"night-rain","timeKey":"blue","clock":"18:05","hud":"夏 · 蓝调 · 晴"},"night":{"sun":0.25,"exposure":1.2,"env":"night-rain","timeKey":"night","clock":"19:30","hud":"夏 · 入夜 · 晴"},"late":{"sun":0.21,"exposure":1.14,"env":"night-rain","timeKey":"late","clock":"22:30","hud":"夏 · 深夜 · 晴"}}
+[PASS] climate: 七种天气（晴/阴/小雨/暴雨/雷暴/台风前/回南天）→ 雨量/湿度/风/反光/刹车/闪电/粒子各异  {"clear":{"rain":0,"wetness":0.03,"wind":0.08,"reflect":0.22,"sun":9.96,"exposure":1.44,"env":"day-clear","brakeMul":1,"lightning":false,"debris":0,"hud":"夏 · 白天 · 晴","label":"夏 · 白天 · 晴"},"cloudy":{"rain":0,"wetness":0.2,"wind":0.12,"reflect":0.36,"sun":2.79,"exposure":1.397,"env":"dusk-wet","brakeMul":1.05,"lightning":false,"debris":0,"hud":"夏 · 白天 · 阴","label":"夏 · 白天 · 阴"},"light-rain":{"rain":0.28,"wetness":0.74,"wind":0.12,"reflect":0.78,"sun":3.79,"exposure":1.296,"env":"dusk-wet","brakeMul":1.2,"lightning":false,"debris":0,"hud":"夏 · 白天 · 小雨","label":"夏 · 白天 · 小雨"},"storm":{"rain":0.88,"wetness":1,"wind":0.24,"reflect":1,"sun":3.39,"exposure":1.32,"env":"night-rain","brakeMul":1.4,"lightning":true,"debris":18,"hud":"夏 · 白天 · 暴雨","label":"夏 · 白天 · 暴雨"},"thunder":{"rain":0.82,"wetness":1,"wind":0.28,"reflect":1,"sun":3.39,"exposure":1.254,"env":"night-rain","brakeMul":1.4,"lightning":true,"debris":0,"hud":"夏 · 白天 · 雷暴","label":"夏 · 白天 · 雷暴"},"typhoon":{"rain":0.38,"wetness":0.6,"wind":0.62,"reflect":0.68,"sun":3.99,"exposure":1.325,"env":"dusk-wet","brakeMul":1.25,"lightning":false,"debris":46,"hud":"夏 · 白天 · 台风前","label":"夏 · 白天 · 台风前"},"humid":{"rain":0.03,"wetness":0.9,"wind":0.05,"reflect":0.85,"sun":4.48,"exposure":1.411,"env":"dusk-wet","brakeMul":1.15,"lightning":false,"debris":0,"hud":"夏 · 白天 · 回南天","label":"夏 · 白天 · 回南天"}}
+[PASS] climate: 事件库按季节/时段/天气过滤（夏白天=雷阵雨/凤凰花；春=木棉/回南天；秋=晴空；冬夜=打边炉）  {"summerDayClear":{"W01":false,"W04":false,"W07":true,"W08":true,"W09":false,"F02":false,"F06":false,"F07":false,"F08":true,"F09":false,"F10":false,"F11":false,"A07":false,"A08":false,"P11":false,"P12":false},"springDayClear":{"W01":false,"W04":true,"W07":false,"W08":false,"W09":false,"F02":false,"F06":false,"F07":true,"F08":false,"F09":false,"F10":true,"F11":false,"A07":false,"A08":false,"P11":false,"P12":false},"springDayHumid":{"W01":false,"W04":true,"W07":false,"W08":false,"W09":false,"F02":false,"F06":true,"F07":false,"F08":false,"F09":false,"F10":true,"F11":false,"A07":true,"A08":true,"P11":false,"P12":false},"autumnDayClear":{"W01":false,"W04":false,"W07":false,"W08":true,"W09":false,"F02":false,"F06":false,"F07":false,"F08":false,"F09":true,"F10":true,"F11":false,"A07":false,"A08":false,"P11":false,"P12":false},"winterNightClear":{"W01":false,"W04":false,"W07":false,"W08":false,"W09":true,"F02":true,"F06":false,"F07":false,"F08":false,"F09":false,"F10":false,"F11":true,"A07":false,"A08":false,"P11":false,"P12":true}}
+[shot] 26-夏-白天-雷暴-闪电.png
+[shot] 27-春-白天-回南天.png
+[shot] 28-秋-入夜-台风前.png
+[PASS] climate: 事件 W07 午后雷阵雨 → 2.2s 平滑过渡到 夏·白天·雷暴（曝光 1.25 可读、刹车 ×1.4、提示条）  {"mid":{"trans":true,"selection":{"season":"summer","time":"day","weather":"thunder"},"label":"夏 · 白天 · 雷暴","stWeather":"climate","toast":"午后雷阵雨说来就来，豆大的雨点砸在车把上，路面转眼积起水光。"},"done":{"trans":false,"meta":"夏 · 白天 · 雷暴","current":{"exposure":1.254,"sun":3.39,"hemi":2.7,"rain":0.82,"wind":0.28,"wetness":1,"reflect":1,"env":"night-rain","season":"summer","timeKey":"day","condition":"thunder","combo":true},"brakeMul":1.4,"hud":"夏 · 白天 · 雷暴","status":68,"weather":"climate","fx":{"petals":0,"leaves":0,"debris":0,"motes":0,"rainbowSec":0,"rainbowVisible":false}}}
+[shot] 29-事件-雨后彩虹.png
+[PASS] climate: 事件 F06 雨后彩虹 → 雨停转晴（夏·白天·晴）+ 彩虹弧可见 + 见闻录  {"mid":{"label":"夏 · 白天 · 晴","condition":"clear","trans":true,"rainbowVisible":true,"rainbowSec":19.19},"done":{"trans":false,"meta":"夏 · 白天 · 晴","current":{"exposure":1.44,"sun":9.96,"hemi":2.4,"rain":0,"wind":0.08,"wetness":0.03,"reflect":0.22,"env":"day-clear","season":"summer","timeKey":"day","condition":"clear","combo":true},"rainbowVisible":true,"rainbowSec":17.29,"env":"day-clear","rain":0,"hud":"夏 · 白天 · 晴","chronicle":["写字楼园区出口","三分离主干道","推着电鸡逛步行街","雨后彩虹"]}}
+[PASS] climate: 事件 F07 木棉花开 → 春·白天·晴花瓣爆发（56 片）+ 见闻录  {"before":{"petals":72},"after":{"petals":56,"label":"春 · 白天 · 晴","chron":["三分离主干道","推着电鸡逛步行街","雨后彩虹","木棉花开"]}}
+--- 汇总 ---
+检查 70/70 通过；控制台错误 0 / 页面异常 0 / 失败请求 0 / 外部请求 0
+play-lite exit=0
+=== city-smoke LITE ===
+[PASS] load: 真实地图页面加载完成  {"loadMs":2992,"version":"0.3.0"}
+[PASS] map: OSRM 路线 7.8 km（7773.7 m）  {"routeM":7773.7}
+[PASS] map: OSM 走廊规模（368 建筑 / 547 道路 / 76 绿地 / 17 水系 / 544 树 / 259 路灯 / 17 路牌）  {"routeM":7773.7,"buildings":368,"roads":547,"greens":76,"waters":17,"trees":544,"lamps":259,"signs":17,"lane":{"dashes":3352,"turnDashesSkipped":104,"subdiv":6},"rhythm":{"markers":25,"shelters":9},"rhythmProps":34,"buildingMeshes":4,"drawRootChildren":179,"bounds":{"minx":-3380,"maxx":3084,"minz":-382,"maxz":372},"ssrSelects":["road-surface","side-roads"],"ssrEnabled":false,"gtaoEnabled":false,"ssrOpacity":0.3}
+[PASS] map: 建筑按材质合并网格（≤ 6 个 draw mesh）+ SSR 反射体为路面与侧路  {"buildingMeshes":4,"ssrSelects":["road-surface","side-roads"]}
+[PASS] map(迭代4): 车道虚线细分并在转弯口让出（不切角）+ 长直路节奏道具（里程牌 ≥ 20 / 候车亭 ≥ 6）  {"lane":{"dashes":3352,"turnDashesSkipped":104,"subdiv":6},"rhythm":{"markers":25,"shelters":9}}
+[PASS] rider: 高模主角骑手 + 骨骼就位（≥ 30k 三角面、蒙皮网格、≥ 18 骨骼）  {"tris":35114,"skinned":7,"bones":20}
+[PASS] people: 9 个 CC0 行人 GLB 全部加载并激活（每个 1.5k–6k 三角面，含 walk/idle clip）  {"models":9,"active":40,"clips":["attack","death","hit","idle","run","walk","special"]}
+[PASS] traffic: 街面车流 10 辆实例化车辆  {"count":10,"states":{"cruise":10},"kinds":{"delivery":4,"commuter":6},"pullovers":0,"drawCalls":12,"items":[{"s":388.7,"dir":-1,"kind":"delivery","state":"cruise","speed":-4.87},{"s":1166.1,"dir":1,"kind":"commuter","state":"cruise","speed":4.35},{"s":1943.4,"dir":-1,"kind":"commuter","state":"cruise","speed":-5.89},{"s":2720.8,"dir":1,"kind":"delivery","state":"cruise","speed":5.55},{"s":3498.2,"dir":-1,"kind":"commuter","state":"cruise","speed":-4.54},{"s":4275.5,"dir":1,"kind":"commuter","state":"cruise","speed":4.44},{"s":5052.9,"dir":-1,"kind":"delivery","state":"cruise","speed":-5.63},{"s":5830.3,"dir":1,"kind":"commuter","state":"cruise","speed":6.99},{"s":6607.6,"dir":-1,"kind":"commuter","state":"cruise","speed":-4.69},{"s":7385,"dir":1,"kind":"delivery","state":"cruise","speed":5.72}]}
+[PASS] ui: 加载完成后进入开始界面（loader 隐藏、HUD 隐藏）  {"speed":"0","road":"泰然三路 → 泰然五路 支路口","left":"7.7 km","progress":"1%","pct":"1%","quality":"流畅画质","kicker":"自由兜风 · 车公庙 → 白石洲","timer":"用时 00:00","rating":"","avg":"","dist":"","rtime":"","best":"","mode":"free","modeDesc":"自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。","startBtn":"开始兜风 · 7.8 km","modeChip":"白天 · 晴","resultVisible":false,"startVisible":true,"pauseVisible":false,"confirmVisible":false,"hudHidden":true,"restoreVisible":false}
+[shot] 01-开始界面-lite.png
+[PASS] ui: 开始按钮可用
+[PASS] quality: lite 降级默认「流畅」档（fast，无 SSR/GTAO），直接渲染  {"q":"fast","lite":true}
+[PASS] mode: 开始界面提供「自由兜风 / 路线挑战 · 计时」两档玩法（默认自由兜风）  [{"k":"free","t":"自由兜风","active":true},{"k":"challenge","t":"路线挑战 · 计时","active":false}]
+[PASS] copy: 城市页面无 emoji、无开发期标注（OSM 2026-12 / WEB 成品线），注明合成鸣笛音与数据署名  {"emoji":false,"kicker":"真实地图模式 · 自由兜风 / 路线挑战","foot":"真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 城市模式含合成鸣笛音，其余音频见五段章节\n← 返回五段章节"}
+[PASS] copy(迭代4): 开始界面键位说明含 E 进店 / F 鸣笛 / V 视角 / T 拍照  {"keyHelp":"\n      W / ↑ 油门（33 km/h 解限）S / ↓ / 空格 刹车\n      A D / ← → 转向（可离路线自由探索）R 回到最近路线\n      E 进店聊聊 / 补给 · F 鸣笛T 拍照模式\n      V 切视角：追尾 / 第一人称 / 远景Esc / P 暂停\n      H 隐藏 / 显示界面\n    "}
+[PASS] start: 点击开始 → 进入骑行（起始里程 40m、速度 0、HUD 显示）  {"phase":"playing","s":40.00000000000016}
+[PASS] hud: 初始读数（0 km/h、路名、剩余里程 ≈ 7.7 km、进度 1%）  {"speed":"0","road":"泰然三路 → 泰然五路 支路口","left":"7.7 km","progress":"1%","pct":"1%","quality":"流畅画质","kicker":"自由兜风 · 车公庙 → 白石洲","timer":"用时 00:00","rating":"","avg":"","dist":"","rtime":"","best":"","mode":"free","modeDesc":"自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。","startBtn":"开始兜风 · 7.8 km","modeChip":"白天 · 晴","resultVisible":false,"startVisible":false,"pauseVisible":false,"confirmVisible":false,"hudHidden":false,"restoreVisible":false}
+[PASS] minimap: 220×220 小地图已绘制（底图 + 琥珀色路线）  {"w":220,"h":220,"lit":3868,"routeColored":719}
+[PASS] ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）  {"speedKmh":32.4,"s":54.005093662900535,"ds":14,"lateral":6.9,"road":"泰然三路 → 泰然五路 支路口"}
+[PASS] ride: 按住 A 转向 → 车头朝向变化 ≥ 0.1 rad  {"headingBefore":1.777,"headingAfter":1.9,"delta":0.123}
+[PASS] ride: 偏离路线（lat 40m）按 R 进入骑回过程（非瞬移），约 2.6s 骑回路线（|lat| ≤ 7.4、offRoute=false）  {"offLateral":40,"offFlag":true,"midReturning":true,"midLateral":37.63,"backLateral":6.9,"backOff":false}
+[PASS] look: day 时段切换（时间 15:30、雨丝隐藏、场景光源在位数）  {"time":"day","rideTime":"15:30","mode":"白天 · 晴","rainVisible":false,"rainOpacity":0,"lights":4}
+[shot] 02-骑行-白天-lite.png
+[PASS] look: dusk 时段切换（时间 17:40、雨丝隐藏、场景光源在位数）  {"time":"dusk","rideTime":"17:40","mode":"黄昏","rainVisible":false,"rainOpacity":0,"lights":4}
+[shot] 03-骑行-黄昏-lite.png
+[PASS] look: night 时段切换（时间 20:00、雨丝隐藏、场景光源在位数）  {"time":"night","rideTime":"20:00","mode":"入夜","rainVisible":false,"rainOpacity":0,"lights":4}
+[shot] 04-骑行-入夜-lite.png
+[PASS] look: rain 时段切换（时间 21:10、雨丝显示、场景光源在位数）  {"time":"rain","rideTime":"21:10","mode":"雨夜","rainVisible":true,"rainOpacity":0.3224,"lights":4}
+[shot] 05-骑行-雨夜-lite.png
+[PASS] copy: 时段标签为纯文字（白天 · 晴 / 黄昏 / 入夜 / 雨夜），无 emoji  {"day":"白天 · 晴","dusk":"黄昏","night":"入夜","rain":"雨夜"}
+[PASS] perf: lite 降级渲染可出帧（draw calls ≥ 50、三角面 ≥ 100k）  {"calls":127,"tris":288466,"quality":"fast","lite":true}
+[PASS] ui: H 键隐藏 HUD 后出现「显示界面」浮钮，点它即可恢复（不再软锁）  {"hid":{"hide":true,"restore":true},"shown":{"hide":false,"restore":false,"speed":"0"}}
+[PASS] pause: Esc 弹出真正的暂停面板（继续 / 重新开始 / 结束并退出），HUD 隐藏  {"paused":true,"pauseVisible":true,"hudHidden":true}
+[PASS] pause: 暂停 1.2s 内车流 / 行人 / 雨线 / 计时全部冻结  {"traffic":[[328.634,355.185,417.809],[328.634,355.185,417.809]],"rain":[[2896.493,15.836,206.424],[2896.493,15.836,206.424]],"peds":[[2862.282,2885.419],[2862.282,2885.419]],"elapsed":[12.21,12.21]}
+[shot] 07-暂停面板-lite.png
+[PASS] pause: 点「继续骑行」→ 恢复骑行，面板收起，HUD 回来  {"paused":false,"pauseVisible":false,"hudHidden":false}
+[PASS] exit: 骑行中点「退出」先弹确认，不直接丢进度；取消后继续骑行  {"confirmShown":true,"pausedAfterCancel":false}
+[PASS] exit: 暂停面板点「结束并退出」同样走二次确认  {"confirmVisible":true,"phase":"playing"}
+[PASS] exit: 确认退出 → 回到开始界面、elapsed 归零、HUD 隐藏  {"phase":"ready","elapsed":0,"start":true}
+[PASS] finish: 到达终点 → 结算页显示（7.8 km、用时 mm:ss）  {"dist":"7.8 km","time":"0:00","avg":"—","rating":"—","phase":"finished","elapsedBefore":0.62,"mode":"free"}
+[PASS] finish: 有效时长 < 30s 时均速显示「—」而非荒谬值（旧口径曾显示 27985.3 km/h）  {"avg":"—","result":{"mode":"free","km":7.7737,"elapsed":0.62,"avg":null,"rating":"—","timed":false,"best":{"freeRuns":0,"challengeRuns":0,"bestSec":null,"bestRating":null},"stamps":[],"stops":[],"encounters":[],"hornCount":0,"photoCount":0,"view":"chase","codex":{"stamps":[],"stops":[],"encounters":[],"runs":1},"autoDegraded":false}}
+[shot] 06-终点结算-lite.png
+[PASS] finish: 点「再骑一次」→ 回到起点重新骑行（s≈40、elapsed 归零）  {"phase":"playing","s":40.00000000000016,"elapsed":0.42}
+[PASS] finish: 均速 = 实际里程 ÷ 有效时长（20:00 → 23.3 km/h），不超过 33.1 km/h 上限；自由兜风不评级  {"avg":"23.3","time":"20:00","rating":"—"}
+[PASS] finish: 均速钳制上限 33.1 km/h（60s 骑完 → 显示 33.1 而非 466.4）  {"avg":"33.1"}
+[PASS] mode: 开始界面可切到「路线挑战 · 计时」（按钮/说明/HUD 目标同步变化）  {"mode":"challenge","btn":"开始挑战 · 7.8 km","desc":"路线挑战：沿路线尽快骑到白石洲 B口，按有效用时评 S（≤16:00）/ A（≤20:00）/ B（≤26:00）/ C，记录本地最佳。","kicker":"路线挑战 · 计时中","goal":"评级 S ≤16:00"}
+[PASS] challenge: 18:20（1100s）→ 评级 A，写入本地最佳 18:20  {"rating":"A","time":"18:20","saved":{"freeRuns":2,"challengeRuns":1,"bestSec":1100,"bestRating":"A"},"best":"路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳"}
+[shot] 08-挑战结算-lite.png
+[PASS] challenge: HUD 显示计时与目标；15:00（900s）→ 评级 S 并刷新最佳（PB）  {"timer":{"timer":"用时 00:00","kicker":"路线挑战 · 计时中","goal":"评级 S ≤16:00"},"rating":"S","saved":{"freeRuns":2,"challengeRuns":2,"bestSec":900,"bestRating":"S"},"best":"路线挑战最佳：15:00 · 评级 S · 已挑战 2 次 · 本局刷新最佳"}
+[PASS] finish: 回到开始界面（phase=ready、HUD 隐藏），可切回「自由兜风」  {"phase":"ready","start":true,"mode":"free"}
+[PASS] mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）  {"mode":"free","kicker":"自由兜风 · 车公庙 → 白石洲","goal":"打卡 0/16"}
+[PASS] eco: 城市生态 v2（40 名 5 类行人 / 10 辆 2 类车流 / 内容池 16 打卡 + 8 补给 + 16 路遇）  {"kinds":{"walker":24,"browser":5,"jog":3,"elder":3,"phone":5},"traffic":{"delivery":4,"commuter":6},"totals":{"stamps":16,"stops":8,"encounters":16}}
+[PASS] iter4: 靠近路边店显示「按 E 进店」；按 E 打开对话分支（店名/店主台词，未直接记补给）  {"prompt":"按 E 进店 · 车公庙 24H 便利店（矿泉水）","dlg":{"vis":true,"title":"车公庙 24H 便利店","line":"刚下班？进来拿瓶水，坐门口吹会儿空调再走。","inter":{"view":"chase","hornCount":0,"photoOn":false,"photoCount":0,"photo":{"az":0.55,"el":0.3,"dist":8.2},"dialogue":{"stop":"cp1","asked":false,"line":"刚下班？进来拿瓶水，坐门口吹会儿空调再走。","reply":"出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"},"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"inert":false}}
+[PASS] iter4: 对话分支「问路」给出下一段指引，面板保持打开且不消耗补给  {"reply":"店主：“出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。”","dialogue":{"stop":"cp1","asked":true,"line":"刚下班？进来拿瓶水，坐门口吹会儿空调再走。","reply":"出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"}}
+[shot] 09-路边店对话-lite.png
+[PASS] iter4: 对话选择「补给」→ 记录歇脚 1/3、关闭对话、提示含店名  {"col":{"stamps":[],"stops":["cp1"],"stampTotal":16,"stopTotal":8,"prompt":null,"returning":false},"toast":"在「车公庙 24H 便利店」歇了口气 · 补给 1/8"}
+[PASS] iter4: F 键鸣笛 → 计数器 +1，触屏「喇叭」按钮在 DOM 中可用  {"before":0,"after":1,"btn":true}
+[shot] 10-视角-第一人称-lite.png
+[shot] 11-视角-远景-lite.png
+[PASS] iter4: V 键循环三种视角（追尾 → 第一人称隐藏车身 → 远景 → 追尾），按钮文字同步  {"v1":{"view":"first","heroVisible":false,"label":"视角：第一人称"},"v2":"far","v3":"chase"}
+[shot] 12-拍照模式-lite.png
+[PASS] iter4: T 键进入拍照模式（隐藏 HUD、显示拍照栏）；可环绕/缩放/拍一张（计数+1）；T 退出恢复 HUD  {"ph":{"inter":{"view":"chase","hornCount":1,"photoOn":true,"photoCount":0,"photo":{"az":1.199,"el":0.3,"dist":8.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"photoUi":true,"body":true,"hudOp":"0","hudVis":"hidden"},"ph2":{"o":{"az":0.869,"el":0.348,"dist":8.2},"z":7.2,"c":{"count":1,"bytes":612726},"inter":{"view":"chase","hornCount":1,"photoOn":true,"photoCount":1,"photo":{"az":0.869,"el":0.348,"dist":7.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true}},"ph3":{"inter":{"view":"chase","hornCount":1,"photoOn":false,"photoCount":1,"photo":{"az":0.869,"el":0.348,"dist":7.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"photoUi":false,"body":false,"hudOp":"1","hudVis":"visible"}}
+[PASS] iter4: 路遇事件弹出（暂停用时，1.2 选项按钮可点）→ 选择后记录、关闭并重排下次触发  {"title":"并排的外卖小哥","el":[2.84,2.84],"encDone":{"inter":{"view":"chase","hornCount":1,"photoOn":false,"photoCount":1,"photo":{"az":0.869,"el":0.348,"dist":7.2},"dialogue":null,"encounter":null,"encounters":[{"id":"courier","choice":"点点头"}],"encounterNext":39.5,"heroVisible":true},"hidden":true,"toast":"“走咯，前面路口见。”"}}
+[PASS] iter4: 结算补充「路遇 1 次」与 interactions 字段（hornCount/photoCount/encounters/view）  {"extra":"沿途打卡 0 / 16 · 路边补给 1 / 8 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 0/16 · 补给 1/8 · 路遇 1/16 · 已骑 6 趟","result":{"mode":"free","km":7.7737,"elapsed":3.06,"avg":null,"rating":"—","timed":false,"best":{"freeRuns":2,"challengeRuns":2,"bestSec":900,"bestRating":"S"},"stamps":[],"stops":["cp1"],"encounters":[{"id":"courier","choice":"点点头"}],"hornCount":1,"photoCount":1,"view":"chase","codex":{"stamps":[],"stops":["cp1"],"encounters":["courier"],"runs":6},"autoDegraded":false}}
+[PASS] net: 无控制台错误 / 无页面异常 / 无失败请求 / 无外部网络请求  {"consoleErrors":0,"pageErrors":0,"failedResponses":0,"external":0}
+--- 汇总 ---
+检查 53/53 通过；控制台错误 0 / 页面异常 0 / 失败请求 0 / 外部请求 0
+city-lite exit=0
+=== iteration-review LITE ===
+[PASS] C-01 开始界面不透出 HUD（visibility hidden / opacity 0）  {"vis":"hidden","op":"0"}
+[PASS] C-02 开始界面展示规则提示与「自由兜风 / 路线挑战」入口  {"rules":"规则：靠右走非机动车道 · 不逆行 · S4 步","city":"真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →"}
+[PASS] C-03 进入页面后焦点在开始按钮（键盘可直接 Enter 出发）  {"active":"btn-start"}
+[PASS] C-04 开始界面 Tab 键在按钮间正常走焦点（≥ 5 个不同控件，非全部落 body）  {"uniq":10,"sample":[{"tag":"A","id":"btn-city","t":"真实地图模式 · 自由兜"},{"tag":"A","id":"btn-credits","t":"制作与致谢 · 第三方素"},{"tag":"BODY","id":"","t":"第一章 · 下班回家 ·"},{"tag":"CANVAS","id":"scene","t":""},{"tag":"BUTTON","id":"","t":"春"},{"tag":"BUTTON","id":"","t":"夏"}]}
+[PASS] C-05 骑行中 Tab 仍可进入 / 退出拍照模式（焦点不抢按钮）  {"ph1":true,"ph2":false}
+[PASS] C-06 规则预警条已就位（#rule-warn），HUD 可见  {"section":"S1"}
+[PASS] C-13 经典店铺气泡锚定门头：投影点取门头上沿（非路中央/车尾），气泡位于锚点上方 12px 且箭指锚点；当前目标店铺门头出现高亮（7 家描边就位）  {"anchor":{"x":791.7825510755571,"y":170.65165997556434,"rawX":792,"rawY":171,"clamped":false,"spot":"sugar"},"rect":{"left":627.796875,"right":955.765625,"top":121.640625,"bottom":158.640625,"cx":791.78125},"dataset":{"rawX":"792","rawY":"171","clamped":"false"},"hl":{"visible":["sugar"],"target":"sugar","visited":[],"opacity":0.77,"visibleMat":true,"count":7}}
+[PASS] C-08 店铺选择层：按 E 弹出面板（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口，无冗余取消钮），确认前钱包不变  {"vis":true,"name":"老街糖水铺","btns":["小吃 · 芝麻糊心态 +6 · 花 ¥5 · 耽误 4 分钟¥5","饮料 · 杨枝甘露心态 +8 · 花 ¥8 · 耽误 5 分钟¥8","只是看看不花钱，也不耽误时间不买"],"desc":"2 种可选 · 主食 / 小吃 / 饮料各有不同价格、心态与耗时。停好车，再决定要不要来一份。","wallet":50,"cancel":false}
+[PASS] C-09 选「只是看看」：关闭面板、不扣钱、不计已访、不耗时  {"vis":false,"wallet":50,"purchased":0}
+[PASS] C-10 选「小吃·芝麻糊」：扣 ¥5、心态 +6、记为已访并关闭面板  {"wallet":[50,45],"status":[70,76],"purchased":1}
+[PASS] C-10b 已购店铺在门头位置显示「已购」标记（#shop-marks 层）  {"n":1,"txt":["已购 · 老街糖水铺"]}
+[PASS] C-13b 已购店铺门头高亮保持常亮（visited 含 sugar 且高亮可见），不随进店气泡关闭而消失  {"visible":["sugar"],"target":null,"visited":["sugar"],"opacity":0.69,"visibleMat":true,"count":7}
+[PASS] C-11 暂停面板展示本局行程数据（进度 / 电量 / 心态 / 用时 / 化解事件）  {"paused":true,"text":"进度 64 / 800 m · 电量 40% · 心态 76 · 用时 00:03 · 已化解 0 个事件","shopHidden":true}
+[PASS] C-12 第一人称隐藏后视镜 / 风挡 / 车把仪表（不再大黑盘与仪表重复），追尾视角恢复  {"first":{"cameraMode":"first","mirrorsVisible":false,"dashVisible":false,"screenVisible":false,"shieldVisible":false},"chase":{"cameraMode":"chase","mirrorsVisible":true,"dashVisible":true,"screenVisible":true,"shieldVisible":true}}
+[PASS] C-13 事件头不再外露编号（T03/P01），顶部天气标签不与时钟卡重复  {"evName":"","evDisp":"none","weatherDisp":"none","clock":"夏 · 白天 · 下班"}
+[PASS] C-14 加载/WebGL 失败态出现可点的「重新加载」重试按钮（≥44 高）  {"disp":"flex","err":true,"h":44,"w":94,"text":"重新加载"}
+[PASS] C-15 无障碍语义：chips 带 aria-pressed，画布可聚焦且有标签  {}
+[PASS] C-15b 经典隐藏遮罩与 inert/aria-hidden 对称（开始/暂停/结算/店铺四层一致）  {"start-screen":{"hidden":true,"inert":true,"aria":true},"pause-screen":{"hidden":true,"inert":true,"aria":true},"result-screen":{"hidden":true,"inert":true,"aria":true},"shop-screen":{"hidden":true,"inert":true,"aria":true}}
+[PASS] C-07 经典 844×390 结算：标题/数据/存档码/两按钮全部在一屏内，无需内部滚动（修复前按钮被挤出）  {"vh":390,"panelScroll":336,"panelClient":336,"fit":true,"btnAgainBottom":356.828125,"endingBottom":80.65625}
+[PASS] C-16 经典结算展示事件进度 X/80 与结局解锁 X/7  {"text":"本局见闻：写字楼园区出口、味道·老街糖水铺、帮骑手送餐　|　事件进度 1 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 最快到家 15:35 · 共 1 局"}
+[PASS] T-01 经典触屏 844×390 开始：四行气候 + 开始 + 城市入口同屏，无内部滚动  {"vh":390,"rows":4,"btnBottom":312,"cityBottom":360,"panelScroll":366,"panelClient":366,"docScroll":390,"docClient":390}
+[PASS] T-02 经典触屏开始界面热区 ≥ 44×44（气候 chips / 开始 / 城市入口）  {"count":20,"small":[]}
+[PASS] T-02b 触屏开始页规则摘要虽隐藏，但入口元信息一行保留「靠右行 · 不逆行 · 步行街推车」  {"meta":"800 m · 80 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"}
+[PASS] T-03 经典触屏主控热区 ≥ 56×56（油门 / 刹车 / 鸣笛 = 需求 56dp）  ["94×94","80×80","56×56"]
+[PASS] T-04 经典触屏骑行中开始界面已隐藏、HUD 可见  {"start":false}
+[PASS] T-04b 转向摇杆具备 slider 语义（role/tabindex/aria-label/valuemin/max/now/valuetext），键盘 ← 可驱动并复位  {"joyState0":{"role":"slider","tab":"0","label":"转向摇杆","now":"0","min":"-1","max":"1","text":"居中"},"joyState1":{"now":"1","text":"左转"},"joyState2":"0"}
+[PASS] T-05 经典触屏事件卡不与油门/刹车/鸣笛/摇杆重叠（含油门右上角：事件卡右缘不越过油门左缘）  {"event":"P01","overlaps":[],"bannerRight":637,"throttleLeft":730}
+[PASS] T-06 经典触屏 844×390 结算：主/次按钮均在屏内且在折叠线以上，热区 ≥ 44  {"fit":true,"panelScroll":366,"panelClient":366,"again":{"bottom":373.84375,"h":48},"menu":{"bottom":373.84375,"h":58}}
+[PASS] T-07 经典触屏竖屏：显示横屏提示、无横向溢出、结算重玩按钮可及  {"hintDisp":"block","hintText":"提示：横屏视野更宽、触控更顺手","overflowX":0,"again":{"x":23.390625,"y":637,"w":239.21875,"h":48,"right":262.609375,"bottom":685,"vis":true}}
+[PASS] D-01 城市开始界面不透出 HUD（修复前 HUD 叠在开始卡片上）  {"vis":"hidden","op":"0"}
+[PASS] D-02 开始界面明示「自由兜风 / 路线挑战」，全页无 emoji、无开发期标注  {"vis":"hidden","op":"0","modes":["自由兜风","路线挑战 · 计时"],"emoji":false,"kicker":"真实地图模式 · 自由兜风 / 路线挑战"}
+[PASS] D-03 城市 Esc 弹出暂停面板（继续 / 重新开始 / 结束并退出），HUD 同时隐藏  {"paused":true,"vis":"visible","op":"1","hudVis":"hidden","buttons":[true,true,true],"pauseVisible":true}
+[PASS] D-12 城市兜风 HUD 不显示计时（与路线挑战区分），路线提示含转向  {"timerDisp":"none","roads":["泰然三路","泰然三路 → 泰然五路 支路口","泰然五路","泰然四路","香蜜湖路辅路","香蜜湖路辅路 → 深南大道辅路 支路口","深南大道辅路","深南大道辅路 → 深南大道 支路口","深南大道","深南大道辅路支路口"],"badRoad":[],"turnText":"直行 · 距终点 7.7 km","turnArrow":"↑","turnVis":true,"toastParent":"BODY"}
+[PASS] D-13 城市路名兜底不再出现「无名支路」（改前后有名路段/辅路支路口）  {"count":10,"sample":["泰然三路","泰然三路 → 泰然五路 支路口","泰然五路","泰然四路","香蜜湖路辅路","香蜜湖路辅路 → 深南大道辅路 支路口"],"bad":[]}
+[PASS] D-14 提示 toast 已移出 #hud 容器（隐藏 HUD 时仍可见）  {"parent":"BODY"}
+[PASS] D-15 偏航提示「回路线骑回」→ 回正不再是瞬移：先进入正在骑回主路状态与引导箭头，途中仍在回骑，约 2.6s 内回到路线  {"a":true,"afterTrigger":{"st":{"phase":"playing","time":"day","quality":"movie","paused":false,"confirmOpen":false,"mode":"free","reducedMotion":false,"turn":{"arrow":"↩","text":"正在骑回主路 · 约 1.4 秒"},"elapsed":1.61,"speedKmh":0,"s":800,"total":7773.7,"lateral":40,"offRoute":true,"road":"香蜜湖路辅路","x":2730.1,"z":-170.7,"heading":1.777,"offRouteLimit":168,"stamps":[],"stops":[],"returning":true,"prompt":null,"view":"chase","photoOn":false,"photoCount":0,"hornCount":0,"dialogue":null,"encounter":null,"encounterCount":0},"text":"正在骑回主路 · 约 1.4 秒"},"mid":{"phase":"playing","time":"day","quality":"movie","paused":false,"confirmOpen":false,"mode":"free","reducedMotion":false,"turn":{"arrow":"↩","text":"正在骑回主路 · 约 1.4 秒"},"elapsed":2.32,"speedKmh":12.2,"s":1043.537848082984,"total":7773.7,"lateral":7.55,"offRoute":false,"road":"深南大道辅路","x":2730.2,"z":-170,"heading":-2.963,"offRouteLimit":168,"stamps":[],"stops":[],"returning":true,"prompt":null,"view":"chase","photoOn":false,"photoCount":0,"hornCount":0,"dialogue":null,"encounter":null,"encounterCount":0},"end":{"phase":"playing","time":"day","quality":"movie","paused":false,"confirmOpen":false,"mode":"free","reducedMotion":false,"turn":{"arrow":"↑","text":"直行 · 距终点 6.7 km"},"elapsed":4.65,"speedKmh":0,"s":1043.537848082984,"total":7773.7,"lateral":6.9,"offRoute":false,"road":"深南大道辅路","x":2730.3,"z":-169.4,"heading":1.749,"offRouteLimit":168,"stamps":[],"stops":[],"returning":false,"prompt":null,"view":"chase","photoOn":false,"photoCount":0,"hornCount":0,"dialogue":null,"encounter":null,"encounterCount":0}}
+[PASS] D-19 城市兜风内容层：经过打卡点自动盖章（1/16），兜风目标显示打卡进度  {"col":{"stamps":["st1"],"stops":[],"stampTotal":16,"stopTotal":8,"prompt":null,"returning":false},"goal":"打卡 1/16","toast":"撞到建筑 · 往路中间靠"}
+[PASS] D-20 城市路边店对话分支：靠近显示「按 E 进店」；按 E 打开对话（店名/台词），2 问路给出店主回复且保持打开，1 补给记录 1/3 并关闭，提示隐藏  {"stop1":{"col":{"stamps":["st1"],"stops":[],"stampTotal":16,"stopTotal":8,"prompt":"cp1","returning":false},"vis":true,"text":"按 E 进店 · 车公庙 24H 便利店（矿泉水）"},"stopDlg":{"vis":true,"title":"车公庙 24H 便利店","line":"刚下班？进来拿瓶水，坐门口吹会儿空调再走。","inter":{"view":"chase","hornCount":0,"photoOn":false,"photoCount":0,"photo":{"az":0.55,"el":0.3,"dist":8.2},"dialogue":{"stop":"cp1","asked":false,"line":"刚下班？进来拿瓶水，坐门口吹会儿空调再走。","reply":"出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"},"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"inert":false},"stopAsk":{"reply":"店主：“出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。”","replyVis":true,"inter":{"view":"chase","hornCount":0,"photoOn":false,"photoCount":0,"photo":{"az":0.55,"el":0.3,"dist":8.2},"dialogue":{"stop":"cp1","asked":true,"line":"刚下班？进来拿瓶水，坐门口吹会儿空调再走。","reply":"出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。"},"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true}},"stop2":{"col":{"stamps":["st1"],"stops":["cp1"],"stampTotal":16,"stopTotal":8,"prompt":null,"returning":false},"toast":"在「车公庙 24H 便利店」歇了口气 · 补给 1/8","promptVis":false,"dlgVis":false,"inter":{"view":"chase","hornCount":0,"photoOn":false,"photoCount":0,"photo":{"az":0.55,"el":0.3,"dist":8.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true}}}
+[PASS] D-22 城市鸣笛：F 键触发（计数器 +1，合成音惰性初始化不抛错），触屏「喇叭」按钮存在  {"before":0,"after":1,"btn":true}
+[PASS] D-23 城市视角循环：V 键 追尾 → 第一人称（隐藏车身）→ 远景 → 追尾，按钮文字同步  {"view1":{"v":"first","heroVisible":false,"label":"视角：第一人称"},"view2":"far","view3":"chase"}
+[PASS] D-24 城市拍照模式：T 进入（隐藏 HUD/显示拍照栏），拖拽函数环绕 + 缩放 + 拍一张计数 1（输出 PNG dataURL），T 退出恢复 HUD  {"photoOn":{"inter":{"view":"chase","hornCount":1,"photoOn":true,"photoCount":0,"photo":{"az":1.199,"el":0.3,"dist":8.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"ui":true,"body":true,"hudOp":"0","shotBtn":"ref: <Node>","active":"btn-photo-shot"},"photoAct":{"o":{"az":0.924,"el":0.34,"dist":8.2},"z":7.2,"c":{"count":1,"bytes":2052226},"inter":{"view":"chase","hornCount":1,"photoOn":true,"photoCount":1,"photo":{"az":0.924,"el":0.34,"dist":7.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true}},"photoOff":{"inter":{"view":"chase","hornCount":1,"photoOn":false,"photoCount":1,"photo":{"az":0.924,"el":0.34,"dist":7.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"ui":false,"body":false,"hudOp":"1","hudVis":"visible"}}
+[PASS] D-25 城市路遇事件：随机事件弹窗（2 个选项）弹出期间用时/物理冻结，选择后记录、关闭并重排下次触发  {"title":"路边修车阿伯","elapsed":[7.64,7.64],"encDone":{"inter":{"view":"chase","hornCount":1,"photoOn":false,"photoCount":1,"photo":{"az":0.924,"el":0.34,"dist":7.2},"dialogue":null,"encounter":null,"encounters":[{"id":"repair","choice":"上点油"}],"encounterNext":57.3,"heroVisible":true},"hidden":true,"toast":"阿伯两下搞定：“再骑两公里，链条还是顺的。”"}}
+[PASS] D-16 城市无障碍语义：模式/时段 chips 有 aria-pressed，隐藏的暂停层 inert  {"chips":["true","false","true","false","false","false"],"startInert":true,"pauseInert":true}
+[PASS] D-04 路线挑战 HUD：定位 kicker + 计时 + 目标（评级线）  {"kicker":"路线挑战 · 计时中","timer":"用时 00:01","goal":"评级 S ≤16:00","mode":"challenge"}
+[PASS] D-05 城市结算均速口径：18:20 → 25.4 km/h、评级 A、有本地最佳；结果页无 emoji；额外行展示沿途打卡/补给/路遇  {"time":"18:20","avg":"25.4","rating":"A","best":"路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳","extra":"沿途打卡 0 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 行记累计：打卡 0/16 · 补给 0/8 · 路遇 0/16 · 已骑 1 趟"}
+[PASS] D-21 两模式结算版式统一：城市结算改为左对齐收据式面板（左缘与经典同为 clamp(20px,6vw,96px) 侧留白，面板 ≤600 宽）  {"extra":"沿途打卡 0 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 行记累计：打卡 0/16 · 补给 0/8 · 路遇 0/16 · 已骑 1 趟","result":{"mode":"challenge","km":7.7737,"elapsed":1100,"avg":25.4,"rating":"A","timed":true,"best":{"freeRuns":0,"challengeRuns":1,"bestSec":1100,"bestRating":"A"},"stamps":[],"stops":[],"encounters":[],"hornCount":0,"photoCount":0,"view":"chase","codex":{"stamps":[],"stops":[],"encounters":[],"runs":1},"autoDegraded":false},"panelX":86,"panelW":600,"vw":1440}
+[PASS] D-06 城市触屏 844×390 开始界面一屏内（主按钮不被挤出）+ 热区 ≥ 44  {"btnBottom":323.765625,"vh":390,"scroll":[366,366],"small":[]}
+[PASS] D-07 城市触屏骑行：速度簇不与 ◀▶ 重叠，顶部操作条不压方向/踏板/小地图（修复前速度簇压住 ◀）  []
+[PASS] D-08 城市触屏热区：顶部操作 4 键 ≥ 44（且暂停入口可点），方向/踏板 ≥ 56  {"btns":[{"k":"#btn-quality","w":86,"h":44,"vis":true},{"k":"#btn-pause","w":50,"h":44,"vis":true},{"k":"#btn-hud","w":74,"h":44,"vis":true},{"k":"#btn-exit","w":50,"h":44,"vis":true}],"pads":[{"w":64,"h":64,"t":"◀"},{"w":64,"h":64,"t":"▶"},{"w":64,"h":64,"t":"刹"},{"w":64,"h":64,"t":"油"}]}
+[PASS] D-17 城市触屏「回路线」按钮可见且 ≥44 热区，小地图卡片收敛到 ≤150 宽，返回锚点 ≥44 高  {"routeBtn":{"x":244.3828125,"y":326,"w":62.234375,"h":44,"right":306.6171875,"bottom":370,"vis":true},"routeText":"回路线","mini":{"x":674,"y":18,"w":148,"h":171,"right":822,"bottom":189,"vis":true},"startFoot":{"x":42.1875,"y":327.765625,"w":80.25,"h":44,"right":122.4375,"bottom":371.765625,"vis":false},"toastParent":"BODY"}
+[PASS] D-27 城市触屏快捷操作：喇叭 / 视角 / 拍照 三键可见且 ≥44，整条操作带不与方向键/踏板/顶部操作/小地图/路线牌重叠、不出屏  {"disp":"flex","btns":[{"w":56,"h":44,"y":248,"bottom":292},{"w":86,"h":44,"y":248,"bottom":292},{"w":56,"h":44,"y":248,"bottom":292}],"overlaps":[]}
+[PASS] D-27b 城市触屏「歇脚/进店」钮：近店可见且 ≥44 热区，离开店位后隐藏  {"near":{"promptVis":true},"b":{"w":50,"h":44,"vis":true},"away":"none"}
+[PASS] D-28 城市触屏快捷操作可点：点喇叭计数 +1、点视角切第一人称、点拍照进入并可由「退出」返回（焦点回拍照键）  {"horn":[0,1],"view":"first","heroVisible":false,"pt1":{"inter":{"view":"chase","hornCount":1,"photoOn":true,"photoCount":0,"photo":{"az":-0.29,"el":0.3,"dist":8.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"ui":true,"exitVis":true},"pt2":{"inter":{"view":"chase","hornCount":1,"photoOn":false,"photoCount":0,"photo":{"az":-0.29,"el":0.3,"dist":8.2},"dialogue":null,"encounter":null,"encounters":[],"encounterNext":26,"heroVisible":true},"ui":false,"active":"btn-photo"}}
+[PASS] D-09 城市触屏有暂停入口：点「暂停」弹出面板，三键均在屏内且热区 ≥ 44（修复前触屏无暂停）  {"paused":true,"btns":[{"k":"#btn-resume","h":44,"bottom":282},{"k":"#btn-restart-city","h":44,"bottom":282},{"k":"#btn-quit-city","h":44,"bottom":282}]}
+[PASS] D-10 城市触屏隐藏界面后出现「显示界面」浮钮（≥44），一点即恢复（修复前隐藏后全黑软锁）  {"hid":{"hudVis":"hidden","restore":{"display":"flex","vis":"visible","w":74,"h":44}},"restored":{"hudVis":"visible","hudHidden":false,"restoreDisplay":"none"}}
+[PASS] D-11 城市触屏 844×390 结算：核心数据与重玩按钮在屏内（无折叠线以下的操作）  {"fit":true,"scroll":[302,302],"again":{"bottom":335.078125,"h":44}}
+[PASS] D-18 城市触屏竖屏：显示横屏提示（含深色背板）、全屏遮罩压暗、不横向溢出、结算主按钮可及 ≥44  {"hintDisp":"block","hintText":"提示：横屏视野更宽、触控更顺手","hintBg":"rgb(18, 16, 13)","overflowX":0,"resultBtn":{"x":52.390625,"y":525.765625,"w":177.296875,"h":46,"right":229.6875,"bottom":571.765625,"vis":true},"overlayBg":"rgba(7, 7, 6, 0.96) none"}
+[PASS] X-01 对比度：弱化文字（--faint / 副文）对暖黑底 ≥ 4.5:1（修复前 --faint .45 仅 3.97）  {"classic":{"faintOnBg":6.72,"subOnBg":9.16},"city":{"subOnBg":9.34,"faintOnBg":7.21}}
+--- 汇总 ---
+自检 58/58 通过；控制台/网络错误 0
+iteration exit=0

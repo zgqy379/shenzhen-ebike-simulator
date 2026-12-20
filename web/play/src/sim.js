@@ -3,6 +3,7 @@
 // 或需求文档 5.3 / 4.2 / 4.4 基准值，且带明确出处。
 import { getChoiceOutcomes } from './config.js';
 import { EXTRA_EVENTS, EXTRA_OUTCOMES, EXTRA_AUTO, EXTRA_DEFAULT_CHOICE, SECTION_EVENT_POOLS, eventMatchesClimate } from './events46.js';
+import { CODEX_ENTRIES, evaluateCodex } from './codex.js';
 
 // Web 五段路线（需求 6.2 五段结构在 800 m 上压缩呈现）：S1 园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街（禁行，只能推行）→ S5 城中村深巷到家
 export const SECTIONS = [
@@ -99,14 +100,17 @@ export function computeEnding(s) {
     id: 'no-ride', title: '今天不宜骑车',
     sub: `${formatClock(s.clockSec)} 到家，车筐歪着，裤子破了两个洞。今天先这样吧。车停好，明天再骑慢一点。`
   };
-  if (s.battery <= 0 || s.wallet < 0) return {
-    id: 'push-home', title: '推车回家',
-    // W-11：钱包为负时明确说明是「罚款欠费」，而不是含糊的「钱包见底」
-    sub: `${s.wallet < 0 ? `一路罚款把钱包扣成了负数（欠 ¥${-s.wallet}）` : '电量见底'}${s.battery <= 0 && s.wallet < 0 ? '，电量也耗尽了' : ''}。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。`
-  };
+  // 2026-12-20 可达性修复：两次罚款 = 100 元 > 起始 50 + 全部事件收入 40，钱包必为负；
+  // 若「推车回家（钱包 <0）」先判，「罚款单」在当前数值下永远不可达。故被罚 ≥2 次优先判「罚款单」，
+  // 「推车回家」仍覆盖 电量归零 / 单次罚款+消费致负 / 纯消费致负。
   if (s.fines >= 2) return {
     id: 'fines', title: '罚款单',
     sub: `一路被罚了 ${s.fines} 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。`
+  };
+  if (s.battery <= 0 || s.wallet < 0) return {
+    id: 'push-home', title: '推车回家',
+    // W-11：钱包为负时明确说明是「罚款欠费」，而不是含糊的「钱包见底」
+    sub: `${s.wallet < 0 ? (s.fines > 0 ? `一路罚款把钱包扣成了负数（欠 ¥${-s.wallet}）` : `钱包见底（欠 ¥${-s.wallet}）`) : '电量见底'}${s.battery <= 0 && s.wallet < 0 ? '，电量也耗尽了' : ''}。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。`
   };
   if (s.status < 30) return {
     id: 'rough', title: '狼狈的一天',
@@ -128,7 +132,7 @@ export function computeEnding(s) {
 
 export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {}) {
   const rnd = mulberry32(seed);
-  // 合并 Web 扩展事件库（46 个）到 M1 配置源（12 个），共 58 个事件
+  // 合并 Web 扩展事件库（68 个）到 M1 配置源（12 个），共 80 个事件
   if (cfg && cfg.events) for (const [id, doc] of Object.entries(EXTRA_EVENTS)) if (!cfg.events[id]) cfg.events[id] = doc;
   const startClock = parseClock(cfg.clockStart, 18 * 3600);
   const st = {
@@ -151,9 +155,24 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   let banner = null;      // { id, title, desc, timer }
   let climateRule = null; // 组合气候规则（季节×时段×天气），存在时 st.weather='climate'，优先于 WEATHER_RULES
   let climateCtx = null;  // { season, time, condition } 用于事件自动轮换上下文过滤
-  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [] };
+  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [], codex: [] };
   const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
   const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
+
+  // 见闻录第二类（2026-12-20）：按「在某季节/时段/天气里骑够 20 秒 / 买过某店 / 走过某段」自动解锁；累积器不持久化，随 reset 清零
+  const codexAccum = { season: {}, time: {}, condition: {} };
+  let codexTick = 0;
+  function tickCodex(force = false) {
+    if (!force && (codexTick += 1) % 15 !== 0) return; // 约每 15 帧（0.25 s）判定一次，开销可忽略
+    const fresh = evaluateCodex(st, { climate: climateCtx, accum: codexAccum });
+    for (const e of fresh) {
+      if (st.chronicle.includes(e.title)) continue;
+      st.chronicle.push(e.title);
+      emit('codex', e);
+      emit('toast', { text: `见闻录 +「${e.title}」`, kind: 'good', codex: true });
+    }
+  }
+  function resetCodexAccum() { codexAccum.season = {}; codexAccum.time = {}; codexAccum.condition = {}; codexTick = 0; }
 
   function timeNorm() {
     // 18:00 → 19:15 视为黄昏入夜过渡（0→1），之后保持深夜
@@ -181,6 +200,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       shopsVisited: [], shopPrompt: null, purchased: 0
     });
     eventTimer = 5.0; eventCursor = 0; activeEvent = null; banner = null; shopChoice = null;
+    resetCodexAccum();
   }
 
   function start() {
@@ -395,6 +415,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.shopsVisited.push(s.id);
     st.purchased += 1;
     st.shopPrompt = null;
+    tickCodex(true);
     const text = `在「${s.name}」买了一份${item}（¥${cost}）。心态 +${addStatus}，耽误 ${addClock} 分钟。`;
     emit('toast', { text, kind: 'good', main: `在「${s.name}」买了${item}`, sub: `¥${cost} · 心态 +${addStatus} · ${addClock} 分钟` });
     return { id: s.id, ok: true, bought: true, item, cost, status: addStatus, clock: addClock, text };
@@ -413,6 +434,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
   function finish() {
     if (st.phase === 'finished') return;
+    tickCodex(true);
     st.phase = 'finished';
     st.speed = 0;
     st.finishedAt = computeEnding(st);
@@ -495,6 +517,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       const prev = sec.id;
       st.section = nextSec.id;
       if (!st.visitedSections.includes(nextSec.id)) st.visitedSections.push(nextSec.id);
+      tickCodex(true);
       emit('section', nextSec, prev);
       if (nextSec.id === 'S4' && !st.r04Shown) {
         st.r04Shown = true;
@@ -526,6 +549,14 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
     st.shopPrompt = findNearbyShop();
 
+    // 见闻录：累积「在当下季节/时段/天气里骑了多久」，并周期判定解锁
+    if (climateCtx) {
+      if (climateCtx.season) codexAccum.season[climateCtx.season] = (codexAccum.season[climateCtx.season] || 0) + d;
+      if (climateCtx.time) codexAccum.time[climateCtx.time] = (codexAccum.time[climateCtx.time] || 0) + d;
+      if (climateCtx.condition) codexAccum.condition[climateCtx.condition] = (codexAccum.condition[climateCtx.condition] || 0) + d;
+    }
+    tickCodex();
+
     // 到家
     if (st.z <= ROUTE.endZ) {
       st.z = ROUTE.endZ; st.distance = ROUTE.length;
@@ -550,6 +581,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       else if (st.weather === 'climate') st.weather = 'night-rain';
     },
     climateContext() { return climateCtx; },
-    setSection(id, silent = false) { const s = SECTIONS.find(x => x.id === id); if (s) { st.section = s.id; if (!st.visitedSections.includes(s.id)) st.visitedSections.push(s.id); if (!silent) emit('section', s, null); } }
+    setSection(id, silent = false) { const s = SECTIONS.find(x => x.id === id); if (s) { st.section = s.id; if (!st.visitedSections.includes(s.id)) st.visitedSections.push(s.id); tickCodex(true); if (!silent) emit('section', s, null); } },
+    codexInfo() { return { pool: CODEX_ENTRIES.length, titles: CODEX_ENTRIES.map(e => e.title), accum: JSON.parse(JSON.stringify(codexAccum)), unlockedCount: st.chronicle.length }; }
   };
 }

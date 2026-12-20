@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-12-20T05:56:00.538Z",
-  "lite": false,
+  "ranAt": "2026-12-20T08:48:05.004Z",
+  "lite": true,
   "summary": {
     "total": 58,
     "passed": 58,
@@ -91,19 +91,19 @@
       "ok": true,
       "detail": {
         "anchor": {
-          "x": 791.9586591973539,
-          "y": 170.64837728385115,
+          "x": 791.7825510755571,
+          "y": 170.65165997556434,
           "rawX": 792,
           "rawY": 171,
           "clamped": false,
           "spot": "sugar"
         },
         "rect": {
-          "left": 627.96875,
-          "right": 955.9375,
+          "left": 627.796875,
+          "right": 955.765625,
           "top": 121.640625,
           "bottom": 158.640625,
-          "cx": 791.953125
+          "cx": 791.78125
         },
         "dataset": {
           "rawX": "792",
@@ -116,7 +116,7 @@
           ],
           "target": "sugar",
           "visited": [],
-          "opacity": 0.6,
+          "opacity": 0.77,
           "visibleMat": true,
           "count": 7
         }
@@ -183,7 +183,7 @@
         "visited": [
           "sugar"
         ],
-        "opacity": 0.88,
+        "opacity": 0.69,
         "visibleMat": true,
         "count": 7
       }
@@ -282,10 +282,10 @@
       }
     },
     {
-      "name": "C-16 经典结算展示事件进度 X/58 与结局解锁 X/7",
+      "name": "C-16 经典结算展示事件进度 X/80 与结局解锁 X/7",
       "ok": true,
       "detail": {
-        "text": "本局见闻：帮骑手送餐　|　事件进度 1 / 58 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 最快到家 15:35 · 共 1 局"
+        "text": "本局见闻：写字楼园区出口、味道·老街糖水铺、帮骑手送餐　|　事件进度 1 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 最快到家 15:35 · 共 1 局"
       }
     },
     {
@@ -314,7 +314,7 @@
       "name": "T-02b 触屏开始页规则摘要虽隐藏，但入口元信息一行保留「靠右行 · 不逆行 · 步行街推车」",
       "ok": true,
       "detail": {
-        "meta": "800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
+        "meta": "800 m · 80 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
       }
     },
     {
@@ -501,7 +501,7 @@
               "arrow": "↩",
               "text": "正在骑回主路 · 约 1.4 秒"
             },
-            "elapsed": 1.64,
+            "elapsed": 1.61,
             "speedKmh": 0,
             "s": 800,
             "total": 7773.7,
@@ -538,15 +538,15 @@
             "arrow": "↩",
             "text": "正在骑回主路 · 约 1.4 秒"
           },
-          "elapsed": 2.3,
+          "elapsed": 2.32,
           "speedKmh": 12.2,
-          "s": 1043.5378480829838,
+          "s": 1043.537848082984,
           "total": 7773.7,
-          "lateral": 7.63,
+          "lateral": 7.55,
           "offRoute": false,
           "road": "深南大道辅路",
           "x": 2730.2,
-          "z": -170.1,
+          "z": -170,
           "heading": -2.963,
           "offRouteLimit": 168,
           "stamps": [],
@@ -573,7 +573,7 @@
             "arrow": "↑",
             "text": "直行 · 距终点 6.7 km"
           },
-          "elapsed": 4.62,
+          "elapsed": 4.65,
           "speedKmh": 0,
           "s": 1043.537848082984,
           "total": 7773.7,
@@ -599,7 +599,7 @@
       }
     },
     {
-      "name": "D-19 城市兜风内容层：经过打卡点自动盖章（1/7），兜风目标显示打卡进度",
+      "name": "D-19 城市兜风内容层：经过打卡点自动盖章（1/16），兜风目标显示打卡进度",
       "ok": true,
       "detail": {
         "col": {
@@ -607,12 +607,12 @@
             "st1"
           ],
           "stops": [],
-          "stampTotal": 7,
-          "stopTotal": 3,
+          "stampTotal": 16,
+          "stopTotal": 8,
           "prompt": null,
           "returning": false
         },
-        "goal": "打卡 1/7",
+        "goal": "打卡 1/16",
         "toast": "撞到建筑 · 往路中间靠"
       }
     },
@@ -626,8 +626,8 @@
               "st1"
             ],
             "stops": [],
-            "stampTotal": 7,
-            "stopTotal": 3,
+            "stampTotal": 16,
+            "stopTotal": 8,
             "prompt": "cp1",
             "returning": false
           },
@@ -694,12 +694,12 @@
             "stops": [
               "cp1"
             ],
-            "stampTotal": 7,
-            "stopTotal": 3,
+            "stampTotal": 16,
+            "stopTotal": 8,
             "prompt": null,
             "returning": false
           },
-          "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3",
+          "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/8",
           "promptVis": false,
           "dlgVis": false,
           "inter": {
@@ -779,7 +779,7 @@
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 2052770
+            "bytes": 2052226
           },
           "inter": {
             "view": "chase",
@@ -828,8 +828,8 @@
       "detail": {
         "title": "路边修车阿伯",
         "elapsed": [
-          7.6,
-          7.6
+          7.64,
+          7.64
         ],
         "encDone": {
           "inter": {
@@ -850,7 +850,7 @@
                 "choice": "上点油"
               }
             ],
-            "encounterNext": 54.5,
+            "encounterNext": 57.3,
             "heroVisible": true
           },
           "hidden": true,
@@ -892,14 +892,14 @@
         "avg": "25.4",
         "rating": "A",
         "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳",
-        "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3 · 路遇 0 次"
+        "extra": "沿途打卡 0 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 行记累计：打卡 0/16 · 补给 0/8 · 路遇 0/16 · 已骑 1 趟"
       }
     },
     {
       "name": "D-21 两模式结算版式统一：城市结算改为左对齐收据式面板（左缘与经典同为 clamp(20px,6vw,96px) 侧留白，面板 ≤600 宽）",
       "ok": true,
       "detail": {
-        "extra": "沿途打卡 0 / 7 · 路边补给 0 / 3 · 路遇 0 次",
+        "extra": "沿途打卡 0 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 行记累计：打卡 0/16 · 补给 0/8 · 路遇 0/16 · 已骑 1 趟",
         "result": {
           "mode": "challenge",
           "km": 7.7737,
@@ -918,7 +918,14 @@
           "encounters": [],
           "hornCount": 0,
           "photoCount": 0,
-          "view": "chase"
+          "view": "chase",
+          "codex": {
+            "stamps": [],
+            "stops": [],
+            "encounters": [],
+            "runs": 1
+          },
+          "autoDegraded": false
         },
         "panelX": 86,
         "panelW": 600,
@@ -1177,11 +1184,11 @@
       "detail": {
         "fit": true,
         "scroll": [
-          285,
-          285
+          302,
+          302
         ],
         "again": {
-          "bottom": 326.578125,
+          "bottom": 335.078125,
           "h": 44
         }
       }
@@ -1196,11 +1203,11 @@
         "overflowX": 0,
         "resultBtn": {
           "x": 52.390625,
-          "y": 517.265625,
+          "y": 525.765625,
           "w": 177.296875,
           "h": 46,
           "right": 229.6875,
-          "bottom": 563.265625,
+          "bottom": 571.765625,
           "vis": true
         },
         "overlayBg": "rgba(7, 7, 6, 0.96) none"
@@ -1229,7 +1236,7 @@
       "rules": "规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行",
       "rulesVisible": true,
       "city": "真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →",
-      "meta": "800 m · 58 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
+      "meta": "800 m · 80 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车"
     },
     "classicTab": [
       {
@@ -1290,8 +1297,8 @@
     "classicShopAnchor": {
       "info": {
         "anchor": {
-          "x": 791.9586591973539,
-          "y": 170.64837728385115,
+          "x": 791.7825510755571,
+          "y": 170.65165997556434,
           "rawX": 792,
           "rawY": 171,
           "clamped": false,
@@ -1303,11 +1310,11 @@
           "clamped": "false"
         },
         "rect": {
-          "left": 627.96875,
-          "right": 955.9375,
+          "left": 627.796875,
+          "right": 955.765625,
           "top": 121.640625,
           "bottom": 158.640625,
-          "cx": 791.953125
+          "cx": 791.78125
         }
       },
       "hl": {
@@ -1316,7 +1323,7 @@
         ],
         "target": "sugar",
         "visited": [],
-        "opacity": 0.6,
+        "opacity": 0.77,
         "visibleMat": true,
         "count": 7
       },
@@ -1577,7 +1584,7 @@
           "arrow": "↺",
           "text": "已偏航 · 按 R 骑回主路"
         },
-        "elapsed": 1.64,
+        "elapsed": 1.61,
         "speedKmh": 0,
         "s": 800,
         "total": 7773.7,
@@ -1612,15 +1619,15 @@
           "arrow": "↩",
           "text": "正在骑回主路 · 约 1.4 秒"
         },
-        "elapsed": 2.3,
+        "elapsed": 2.32,
         "speedKmh": 12.2,
-        "s": 1043.5378480829838,
+        "s": 1043.537848082984,
         "total": 7773.7,
-        "lateral": 7.63,
+        "lateral": 7.55,
         "offRoute": false,
         "road": "深南大道辅路",
         "x": 2730.2,
-        "z": -170.1,
+        "z": -170,
         "heading": -2.963,
         "offRouteLimit": 168,
         "stamps": [],
@@ -1647,7 +1654,7 @@
           "arrow": "↑",
           "text": "直行 · 距终点 6.7 km"
         },
-        "elapsed": 4.62,
+        "elapsed": 4.65,
         "speedKmh": 0,
         "s": 1043.537848082984,
         "total": 7773.7,
@@ -1680,8 +1687,8 @@
             "st1"
           ],
           "stops": [],
-          "stampTotal": 7,
-          "stopTotal": 3,
+          "stampTotal": 16,
+          "stopTotal": 8,
           "prompt": "cp1",
           "returning": false
         },
@@ -1748,12 +1755,12 @@
           "stops": [
             "cp1"
           ],
-          "stampTotal": 7,
-          "stopTotal": 3,
+          "stampTotal": 16,
+          "stopTotal": 8,
           "prompt": null,
           "returning": false
         },
-        "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3",
+        "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/8",
         "promptVis": false,
         "dlgVis": false,
         "inter": {
@@ -1787,20 +1794,20 @@
       "best": "路线挑战最佳：18:20 · 评级 A · 已挑战 1 次 · 本局刷新最佳",
       "panel": {
         "x": 86.390625,
-        "y": 224.671875,
+        "y": 216.171875,
         "w": 600,
-        "h": 360.65625,
+        "h": 377.65625,
         "right": 686.390625,
-        "bottom": 585.328125,
+        "bottom": 593.828125,
         "vis": true
       },
       "btnAgain": {
         "x": 115.390625,
-        "y": 514.328125,
+        "y": 522.828125,
         "w": 318,
         "h": 46,
         "right": 433.390625,
-        "bottom": 560.328125,
+        "bottom": 568.828125,
         "vis": true
       },
       "emoji": false
@@ -2185,80 +2192,80 @@
     },
     "cityTouchResult": {
       "vh": 390,
-      "panelScroll": 285,
-      "panelClient": 285,
+      "panelScroll": 302,
+      "panelClient": 302,
       "fit": true,
       "again": {
         "x": 69.625,
-        "y": 282.578125,
+        "y": 291.078125,
         "w": 328.234375,
         "h": 44,
         "right": 397.859375,
-        "bottom": 326.578125,
+        "bottom": 335.078125,
         "vis": true
       },
       "rects": {
         "result-kicker": {
           "x": 69.625,
-          "y": 65.421875,
+          "y": 56.921875,
           "w": 562,
           "h": 14,
           "right": 631.625,
-          "bottom": 79.421875,
+          "bottom": 70.921875,
           "vis": true
         },
         "result-title": {
           "x": 69.625,
-          "y": 81.421875,
+          "y": 72.921875,
           "w": 562,
           "h": 41.921875,
           "right": 631.625,
-          "bottom": 123.34375,
+          "bottom": 114.84375,
           "vis": true
         },
         "result-sub": {
           "x": 69.625,
-          "y": 125.34375,
+          "y": 116.84375,
           "w": 562,
           "h": 21.4375,
           "right": 631.625,
-          "bottom": 146.78125,
+          "bottom": 138.28125,
           "vis": true
         },
         "result-grid": {
           "x": 69.625,
-          "y": 164.78125,
+          "y": 156.28125,
           "w": 562,
           "h": 60,
           "right": 631.625,
-          "bottom": 224.78125,
+          "bottom": 216.28125,
           "vis": true
         },
         "result-best": {
           "x": 69.625,
-          "y": 230.78125,
+          "y": 222.28125,
           "w": 562,
           "h": 16.796875,
           "right": 631.625,
-          "bottom": 247.578125,
+          "bottom": 239.078125,
           "vis": true
         },
         "btn-again": {
           "x": 69.625,
-          "y": 282.578125,
+          "y": 291.078125,
           "w": 328.234375,
           "h": 44,
           "right": 397.859375,
-          "bottom": 326.578125,
+          "bottom": 335.078125,
           "vis": true
         },
         "btn-back-start": {
           "x": 405.859375,
-          "y": 282.578125,
+          "y": 291.078125,
           "w": 121.765625,
           "h": 44,
           "right": 527.625,
-          "bottom": 326.578125,
+          "bottom": 335.078125,
           "vis": true
         }
       }

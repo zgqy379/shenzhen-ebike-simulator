@@ -239,14 +239,26 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   const PANTS = [0x23262d, 0x2b2e36, 0x363840, 0x44403a];
   const SKIN = [0xdba982, 0xc99672, 0xe2b892, 0xbd8b66];
   const HAIR = [0x1b1816, 0x2a201a, 0x392b21, 0x141414, 0x4a3a2c];
+  // 2026-12-20 生态补强（v2）：行人从「全是步行者 + 5 个橱窗浏览」扩为 5 种街坊——
+  //  walker 通勤步行 / phone 边走路边看手机（举手机、低头、步速慢）/ jog 慢跑（大步幅大摆臂）/
+  //  elder 慢走微驼 / browser 橱窗浏览（在「看橱窗」与「刷手机」之间切换）；雨天一半以上撑伞。
+  const KINDS = ['walker', 'walker', 'browser', 'phone', 'walker', 'elder', 'walker', 'phone', 'walker', 'walker', 'jog', 'browser'];
   for (let i = 0; i < count; i++) {
     const m = models[i % models.length];
     const holder = new THREE.Group();
     group.add(holder);
     const side = i % 2 ? 1 : -1;
-    const it = { holder, model: m.name, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed: 1.2, browse: i % 6 === 2, phase: rnd() * 6.28,
-      rate: 3.7 + rnd() * 0.95, legAmp: 0.42 + rnd() * 0.16, armAmp: 0.30 + rnd() * 0.15, yawJit: (rnd() - 0.5) * 0.1,
-      cloth: CLOTHES[Math.floor(rnd() * CLOTHES.length)], pants: PANTS[Math.floor(rnd() * PANTS.length)], skin: SKIN[Math.floor(rnd() * SKIN.length)], hair: HAIR[Math.floor(rnd() * HAIR.length)], hs: 0.9 + rnd() * 0.14 };
+    const kind = i % 8 === 2 ? 'browser' : i % 8 === 5 ? 'phone' : i % 10 === 3 ? 'jog' : i % 9 === 4 ? 'elder' : 'walker';
+    const browse = kind === 'browser';
+    const speed = browse ? 0 : kind === 'jog' ? 2.5 + rnd() * 0.6 : kind === 'phone' ? 0.78 + rnd() * 0.22 : kind === 'elder' ? 0.62 + rnd() * 0.24 : 1.0 + rnd() * 0.5;
+    const it = { holder, model: m.name, kind, side, dir: i % 4 < 2 ? 1 : -1, s: 0, lane: 10.0, speed, browse,
+      state: browse ? 'browse' : 'walk', stateT: 0, stateDur: 2.6 + rnd() * 3.0, umb: i % 7 !== 0, phase: rnd() * 6.28,
+      rate: kind === 'jog' ? 5.4 + rnd() * 1.0 : kind === 'elder' ? 2.9 + rnd() * 0.5 : 3.7 + rnd() * 0.95,
+      legAmp: kind === 'jog' ? 0.64 + rnd() * 0.12 : kind === 'elder' ? 0.28 + rnd() * 0.08 : kind === 'phone' ? 0.30 + rnd() * 0.1 : 0.42 + rnd() * 0.16,
+      armAmp: kind === 'jog' ? 0.52 + rnd() * 0.1 : kind === 'elder' ? 0.18 + rnd() * 0.06 : kind === 'phone' ? 0.12 + rnd() * 0.05 : 0.30 + rnd() * 0.15,
+      yawJit: (rnd() - 0.5) * 0.1,
+      cloth: CLOTHES[Math.floor(rnd() * CLOTHES.length)], pants: PANTS[Math.floor(rnd() * PANTS.length)], skin: SKIN[Math.floor(rnd() * SKIN.length)], hair: HAIR[Math.floor(rnd() * HAIR.length)],
+      hs: kind === 'elder' ? 0.86 + rnd() * 0.07 : kind === 'jog' ? 0.95 + rnd() * 0.08 : 0.9 + rnd() * 0.14 };
     place(it, 0, true);
     items.push(it);
   }
@@ -270,8 +282,16 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   // R9/R10（P2）：接地影加深并放大一圈，02 远处/暗底行人也明确“落地”
   const shadowM = new THREE.InstancedMesh(shadowGeo, new THREE.MeshBasicMaterial({ map: pedShadowTex, transparent: true, opacity: 0.95, color: 0x000000, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), N);
   shadowM.name = 'ped-contact-shadows'; shadowM.frustumCulled = false; shadowM.renderOrder = 1;
-  for (const m of [torsoM, headM, hairM, legM, armM, shadowM]) { m.frustumCulled = false; group.add(m); }
+  // 2026-12-20 新增：手机微光（1 个 draw call）+ 雨天雨伞（伞面 + 伞杆，2 个 draw call，非雨天隐藏）
+  const phoneM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.075, 0.14, 0.018), new THREE.MeshStandardMaterial({ color: 0x1a2430, emissive: 0xa8d8ff, emissiveIntensity: 0.95, roughness: 0.3 }), N);
+  phoneM.name = 'ped-phone';
+  const umbCanopyM = new THREE.InstancedMesh(new THREE.ConeGeometry(0.62, 0.24, 8, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.08, side: THREE.DoubleSide, transparent: true, opacity: 0.86 }), N);
+  const umbShaftM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.013, 0.013, 0.82, 4), new THREE.MeshStandardMaterial({ color: 0x9aa1ad, roughness: 0.4, metalness: 0.7 }), N);
+  umbCanopyM.name = 'ped-umbrella-canopy'; umbShaftM.name = 'ped-umbrella-shaft';
+  for (const m of [torsoM, headM, hairM, legM, armM, shadowM, phoneM, umbCanopyM, umbShaftM]) { m.frustumCulled = false; group.add(m); }
+  umbCanopyM.visible = false; umbShaftM.visible = false;
   torsoM.name = 'ped-torso'; headM.name = 'ped-head'; hairM.name = 'ped-hair'; legM.name = 'ped-legs'; armM.name = 'ped-arms';
+  const UMB_COLORS = [0x1c2f45, 0x202226, 0xd6a41e, 0x7f93a4, 0x7a2f2b, 0x2c4d46, 0x4d3a68];
   const cTmp = new THREE.Color();
   items.forEach((it, i) => {
     torsoM.setColorAt(i, cTmp.setHex(it.cloth));
@@ -279,17 +299,24 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     headM.setColorAt(i, cTmp.setHex(it.skin));
     hairM.setColorAt(i, cTmp.setHex(it.hair));
     legM.setColorAt(i * 2, cTmp.setHex(it.pants)); legM.setColorAt(i * 2 + 1, cTmp.setHex(it.pants).multiplyScalar(0.9));
+    umbCanopyM.setColorAt(i, cTmp.setHex(UMB_COLORS[i % UMB_COLORS.length]));
   });
-  for (const m of [torsoM, headM, hairM, legM, armM]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  for (const m of [torsoM, headM, hairM, legM, armM, umbCanopyM]) if (m.instanceColor) m.instanceColor.needsUpdate = true;
   const dummy = new THREE.Object3D(); dummy.rotation.order = 'YXZ';
   const zero = new THREE.Matrix4().makeScale(0, 0, 0);
   const Y = 0.16;
-  function update(dt, heroS, time, paused = false) {
+  let umbShown = false;
+  function update(dt, heroS, time, paused = false, rain = 0) {
+    const showUmb = rain > 0.22 && !paused;
+    if (showUmb !== umbShown) { umbShown = showUmb; umbCanopyM.visible = showUmb; umbShaftM.visible = showUmb; }
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       if (!paused) {
-        if (it.browse) { if (Math.abs(it.s - heroS) > 96) place(it, heroS, false); }
-        else {
+        it.stateT += dt;
+        if (it.browse) {
+          if (Math.abs(it.s - heroS) > 96) place(it, heroS, false);
+          if (it.stateT > it.stateDur) { it.stateT = 0; it.stateDur = 2.6 + rnd() * 3.0; it.state = it.state === 'browse' ? 'phone' : 'browse'; }
+        } else {
           const adv = it.dir * it.speed * dt;
           let ns = it.s + adv;
           if (ns < 1 || ns > city.total - 1) { it.dir *= -1; ns = Math.max(1, Math.min(city.total - 1, it.s - adv * 0.2)); }
@@ -313,44 +340,71 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
       it.holder.rotation.y = yaw;
       const vis = Math.abs(it.s - heroS) < 105;
       it.holder.visible = vis;
-      if (!vis) { torsoM.setMatrixAt(i, zero); headM.setMatrixAt(i, zero); hairM.setMatrixAt(i, zero); legM.setMatrixAt(i * 2, zero); legM.setMatrixAt(i * 2 + 1, zero); armM.setMatrixAt(i * 2, zero); armM.setMatrixAt(i * 2 + 1, zero); shadowM.setMatrixAt(i, zero); continue; }
+      if (!vis) { torsoM.setMatrixAt(i, zero); headM.setMatrixAt(i, zero); hairM.setMatrixAt(i, zero); legM.setMatrixAt(i * 2, zero); legM.setMatrixAt(i * 2 + 1, zero); armM.setMatrixAt(i * 2, zero); armM.setMatrixAt(i * 2 + 1, zero); shadowM.setMatrixAt(i, zero); phoneM.setMatrixAt(i, zero); umbCanopyM.setMatrixAt(i, zero); umbShaftM.setMatrixAt(i, zero); continue; }
       const s = it.hs;
       const ph = time * it.rate * (0.85 + 0.15 * it.speed) + it.phase;
-      const sw = (paused || it.browse) ? 0 : Math.sin(ph);
-      const bob = (paused || it.browse) ? 0 : Math.abs(Math.cos(ph)) * 0.03;
+      const walking = !paused && !it.browse;
+      const sw = walking ? Math.sin(ph) : 0;
+      const bob = walking ? Math.abs(Math.cos(ph)) * (it.kind === 'jog' ? 0.052 : it.kind === 'elder' ? 0.02 : 0.03) : (it.browse && !paused ? Math.sin(time * 1.25 + it.phase) * 0.005 : 0);
       const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      const fx = Math.sin(yaw), fz = Math.cos(yaw);
+      const isPhone = (it.kind === 'phone' && !paused) || (it.browse && it.state === 'phone' && !paused);
+      const leanX = it.browse ? (isPhone ? 0.05 : 0) : it.kind === 'jog' ? 0.17 : it.kind === 'elder' ? 0.14 : isPhone ? 0.09 : 0.065;
       // 接地影：椭圆软影贴在人行道面上（比脚底略高 0.012m，避免与铺砖 z-fighting）；R10 放大到 1.04×0.66
       dummy.position.set(x, Y + 0.012, z); dummy.rotation.set(0, yaw, 0); dummy.scale.set(1.04 * s, 1, 0.66 * s); dummy.updateMatrix(); shadowM.setMatrixAt(i, dummy.matrix);
-      // 躯干（R10：步行者随步相前倾、扭转与侧倾，远景不再像一根直立盒子）
+      // 躯干（R10：步行者随步相前倾、扭转与侧倾；慢跑更前倾，老人微驼，看手机者低头）
       dummy.position.set(x, Y + bob + 1.06 * s, z);
-      dummy.rotation.set(it.browse ? 0 : 0.065, yaw + (it.browse ? 0 : 0.07 * sw), it.browse ? Math.sin(time * 0.5 + it.phase) * 0.03 : 0.045 * sw);
+      dummy.rotation.set(leanX, yaw + (it.browse || isPhone ? 0 : 0.07 * sw), it.browse ? Math.sin(time * 0.5 + it.phase) * 0.03 : 0.045 * sw);
       dummy.scale.set(1.04 * s, s, 1.0 * s); dummy.updateMatrix(); torsoM.setMatrixAt(i, dummy.matrix);
-      // 头（成人约 0.23m 高，带下颌感的椭圆；头身比约 1:7；浏览者轻转头部，步行者略低/反向稳头）
-      dummy.position.set(x, Y + bob + 1.475 * s, z);
-      dummy.rotation.set(it.browse ? 0 : -0.035, yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : -0.035 * sw), 0);
+      // 头（成人约 0.23m 高，带下颌感的椭圆；浏览者轻转头部，看手机者低头）
+      dummy.position.set(x + fx * (isPhone ? 0.03 * s : 0), Y + bob + 1.475 * s - (isPhone ? 0.02 * s : 0), z + fz * (isPhone ? 0.03 * s : 0));
+      dummy.rotation.set(it.browse ? (isPhone ? 0.34 : 0) : (isPhone ? 0.42 : -0.035), yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : (isPhone ? 0 : -0.035 * sw)), 0);
       dummy.scale.set(0.92 * s, 1.14 * s, 0.96 * s); dummy.updateMatrix(); headM.setMatrixAt(i, dummy.matrix);
       dummy.position.set(x - Math.sin(yaw + (it.browse ? Math.sin(time * 0.45 + it.phase) * 0.28 : 0)) * 0.018, Y + bob + 1.50 * s, z - Math.cos(yaw) * 0.018); dummy.rotation.set(0, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); hairM.setMatrixAt(i, dummy.matrix);
-      // 双腿交替迈步（每人不同步频/步幅；浏览者并脚微屈）
+      // 双腿交替迈步（每人不同步频/步幅；慢跑大步幅，老人小步幅；驻足者并脚）
       for (let k = 0; k < 2; k++) {
         const sd = k ? 1 : -1, ang = sw * it.legAmp * sd;
         dummy.position.set(x + rx * sd * 0.105 * s, Y + 0.84 * s, z + rz * sd * 0.105 * s);
         dummy.rotation.set(ang, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); legM.setMatrixAt(i * 2 + k, dummy.matrix);
       }
-      // 双臂反相摆动，肘部略向外；浏览者手臂小幅自然晃动
+      // 双臂：反相摆动（慢跑大摆臂）；看手机者右臂屈肘举机到胸前；驻足者手臂小幅自然晃动
       for (let k = 0; k < 2; k++) {
         const sd = k ? 1 : -1;
-        const ang = it.browse ? Math.sin(time * 0.6 + it.phase + k * 1.7) * 0.05 : (-sw * it.armAmp * sd + 0.04 * sd);
-        dummy.position.set(x + rx * sd * 0.255 * s, Y + bob + 1.30 * s, z + rz * sd * 0.255 * s);
-        dummy.rotation.set(ang, yaw, sd * 0.07); dummy.scale.set(s, s, s); dummy.updateMatrix(); armM.setMatrixAt(i * 2 + k, dummy.matrix);
+        if (isPhone && k === 1) {
+          dummy.position.set(x + rx * 0.16 * s + fx * 0.17 * s, Y + bob + 1.29 * s, z + rz * 0.16 * s + fz * 0.17 * s);
+          dummy.rotation.set(-1.15, yaw, 0); dummy.scale.set(s, s * 0.82, s); dummy.updateMatrix(); armM.setMatrixAt(i * 2 + k, dummy.matrix);
+        } else {
+          const ang = it.browse ? Math.sin(time * 0.6 + it.phase + k * 1.7) * 0.05 : (-sw * it.armAmp * sd + 0.04 * sd);
+          dummy.position.set(x + rx * sd * 0.255 * s, Y + bob + 1.30 * s, z + rz * sd * 0.255 * s);
+          dummy.rotation.set(ang, yaw, sd * 0.07); dummy.scale.set(s, s, s); dummy.updateMatrix(); armM.setMatrixAt(i * 2 + k, dummy.matrix);
+        }
       }
+      // 手机微光（1 个 draw call，举在胸前）
+      if (isPhone) {
+        dummy.position.set(x + fx * 0.32 * s + rx * 0.08 * s, Y + bob + 1.33 * s, z + fz * 0.32 * s + rz * 0.08 * s);
+        dummy.rotation.set(-0.5, yaw, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); phoneM.setMatrixAt(i, dummy.matrix);
+      } else phoneM.setMatrixAt(i, zero);
+      // 雨天雨伞（instanced：伞面 + 伞杆；多数行人带伞，i%7===0 没带）
+      if (showUmb && it.umb && vis) {
+        const tiltX = 0.06 * Math.sin(time * 2.2 + it.phase) + 0.03 * (it.dir || 1), tiltZ = 0.07 * Math.sin(time * 1.4 + it.phase);
+        dummy.position.set(x + rx * 0.06 * s + fx * 0.05 * s, Y + 1.88 * s + bob, z + rz * 0.06 * s + fz * 0.05 * s);
+        dummy.rotation.set(tiltX, yaw, tiltZ); dummy.scale.set(s, s, s); dummy.updateMatrix(); umbCanopyM.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(x + rx * 0.06 * s + fx * 0.05 * s, Y + 1.46 * s + bob, z + rz * 0.06 * s + fz * 0.05 * s);
+        dummy.rotation.set(tiltX, yaw, tiltZ); dummy.scale.set(s, s, s); dummy.updateMatrix(); umbShaftM.setMatrixAt(i, dummy.matrix);
+      } else { umbCanopyM.setMatrixAt(i, zero); umbShaftM.setMatrixAt(i, zero); }
     }
-    torsoM.instanceMatrix.needsUpdate = true; headM.instanceMatrix.needsUpdate = true; hairM.instanceMatrix.needsUpdate = true; legM.instanceMatrix.needsUpdate = true; armM.instanceMatrix.needsUpdate = true; shadowM.instanceMatrix.needsUpdate = true;
+    torsoM.instanceMatrix.needsUpdate = true; headM.instanceMatrix.needsUpdate = true; hairM.instanceMatrix.needsUpdate = true; legM.instanceMatrix.needsUpdate = true; armM.instanceMatrix.needsUpdate = true; shadowM.instanceMatrix.needsUpdate = true; phoneM.instanceMatrix.needsUpdate = true;
+    if (umbShown) { umbCanopyM.instanceMatrix.needsUpdate = true; umbShaftM.instanceMatrix.needsUpdate = true; }
   }
   // 初始摆位（避免首帧塌在原点）
   update(0, 0, 0, true);
   return {
     group, items, update,
-    info: () => ({ models: [...new Set(items.map(i => i.model))], active: items.filter(i => i.holder.visible).length, total: items.length, clips: items[0]?.model ? models[0].clipNames : [], tris: models.map(m => [m.name, m.tris, m.skinned]) })
+    info: () => {
+      const kinds = {}, states = {};
+      for (const it of items) { kinds[it.kind] = (kinds[it.kind] || 0) + 1; const stt = it.kind === 'phone' ? 'phone' : it.browse ? it.state : it.kind === 'jog' ? 'jog' : it.kind === 'elder' ? 'elder' : 'walk'; states[stt] = (states[stt] || 0) + 1; }
+      return { models: [...new Set(items.map(i => i.model))], active: items.filter(i => i.holder.visible).length, total: items.length, kinds, states, drawCalls: 9, umbrellaVisible: umbShown, clips: items[0]?.model ? models[0].clipNames : [], tris: models.map(m => [m.name, m.tris, m.skinned]) };
+    }
   };
 }
 
@@ -394,9 +448,13 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
   const clothPal = [0xdcd7ca, 0x8ea2b8, 0xc99b4a, 0xa8483f, 0x6f8a72, 0xcfcbc0, 0x4a6fa0, 0xbdb7aa];
   const headPal = [0xe8e4dc, 0xc23c32, 0x356aa0, 0xd6b04a, 0x2e3238, 0x45a291, 0xe8e4dc, 0xb8352a];
   const items = [];
+  const stats = { pullovers: 0 };
   for (let i = 0; i < N; i++) {
     const dir = i % 2 ? 1 : -1;
-    items.push({ s: (i + 0.5) * (city.total / N), dir, lane: dir > 0 ? 4.6 : -4.6, speed: (dir > 0 ? 1 : -1) * (4.2 + rnd() * 2.8), phase: 0.08 + rnd() * 0.12 });
+    // 2026-12-20 生态补强（v2）：车流分型（外卖 delivery / 通勤 commuter）+ 临停状态机（外卖骑手每 35–95 s 路边停靠 4–7 s）
+    const kind = i % 3 === 0 ? 'delivery' : 'commuter';
+    const spd = (dir > 0 ? 1 : -1) * (4.2 + rnd() * 2.8);
+    items.push({ s: (i + 0.5) * (city.total / N), dir, kind, lane: dir > 0 ? 4.6 : -4.6, speed: spd, baseSpeed: spd, state: 'cruise', stateT: 0, stateDur: 0, nextPullIn: 30 + rnd() * 65, phase: 0.08 + rnd() * 0.12 });
     const pc = palette[Math.floor(rnd() * palette.length)];
     body.setColorAt(i, col.setHex(pc)); shield.setColorAt(i, col);
     cargo.setColorAt(i, col.setHex(cargoPal[Math.floor(rnd() * cargoPal.length)]));
@@ -412,14 +470,34 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
     tt += dt;
     for (let i = 0; i < N; i++) {
       const it = items[i];
-      it.s += it.speed * (1 + 0.07 * Math.sin(tt * 1.9 + i * 1.7)) * dt;
-      if (it.s > heroS + 150) it.s -= 300;
-      if (it.s < heroS - 150) it.s += 300;
-      it.s = Math.max(1, Math.min(city.total - 1, it.s));
+      let laneOff = 0;
+      let speedMul = 1 + 0.07 * Math.sin(tt * 1.9 + i * 1.7);
+      if (it.state === 'pullover') {
+        // 外卖临停：向路缘靠 0.75 m，4–7 s 后起步
+        it.stateT += dt;
+        laneOff = 0.75 * Math.sign(it.lane);
+        speedMul = Math.max(0, 1 - it.stateT / 0.9); // 0.9 s 内刹停
+        if (it.stateT > it.stateDur) { it.state = 'cruise'; it.stateT = 0; it.nextPullIn = 35 + rnd() * 60; it.speed = it.baseSpeed * 0.55; }
+      } else {
+        it.nextPullIn -= dt;
+        if (it.kind === 'delivery' && it.nextPullIn <= 0 && Math.abs(it.s - heroS) < 110) {
+          it.state = 'pullover'; it.stateT = 0; it.stateDur = 4 + rnd() * 3; it.nextPullIn = 9999; stats.pullovers++;
+        }
+        it.speed += (it.baseSpeed - it.speed) * Math.min(1, dt * 1.4);
+        // 巡行蛇形：外卖骑手更明显，通勤车轻微
+        laneOff = Math.sin(tt * 0.7 + i * 1.3) * (it.kind === 'delivery' ? 0.28 : 0.1);
+      }
+      it.s += it.speed * speedMul * dt;
+      // 以玩家为中心的 300 m 循环窗；窗落到路线起点/终点之外时用路线内的 [lo, hi] 兜底，
+      // 避免 s 被夹在 1 m 处来回加/减 300 卡死（2026-12-20 生态验证发现的起点附近车辆原地不动）
+      const lo = Math.max(2, heroS - 150), hi = Math.min(city.total - 2, heroS + 150);
+      if (it.s < lo) it.s += 300;
+      else if (it.s > hi) it.s -= 300;
+      it.s = Math.max(lo, Math.min(hi, it.s));
       const p = sampleRoute(city, it.s);
       const fx = it.dir * p.tx, fz = it.dir * p.tz;
       const yaw = Math.atan2(fx, fz);
-      const x = p.x + p.rx * it.lane, z = p.z + p.rz * it.lane;
+      const x = p.x + p.rx * (it.lane + laneOff), z = p.z + p.rz * (it.lane + laneOff);
       const lean = Math.sin(tt * 2.6 + it.phase * 60 + i) * 0.022; // R5 动效：轻微左右晃动，不再是刚体滑动
       Q.setFromEuler(E.set(0, yaw, lean));
       const put = (mesh, idx, d, y) => { P.set(x + fx * d, y, z + fz * d); M.compose(P, Q, S); mesh.setMatrixAt(idx, M); };
@@ -453,5 +531,10 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
     helmet.instanceMatrix.needsUpdate = true; face.instanceMatrix.needsUpdate = true; arm.instanceMatrix.needsUpdate = true;
     tail.instanceMatrix.needsUpdate = true; light.instanceMatrix.needsUpdate = true; glow.instanceMatrix.needsUpdate = true;
   }
-  return { items, update };
+  function info() {
+    const states = {}, kinds = {};
+    for (const it of items) { states[it.state] = (states[it.state] || 0) + 1; kinds[it.kind] = (kinds[it.kind] || 0) + 1; }
+    return { count: items.length, states, kinds, pullovers: stats.pullovers, drawCalls: 12, items: items.map(it => ({ s: +it.s.toFixed(1), dir: it.dir, kind: it.kind, state: it.state, speed: +it.speed.toFixed(2) })) };
+  }
+  return { items, update, info };
 }

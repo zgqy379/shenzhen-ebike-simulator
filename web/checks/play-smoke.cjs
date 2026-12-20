@@ -75,12 +75,18 @@ async function main() {
 
     const cfgInfo = await page.evaluate(() => window.__play.getConfig());
     rec.metrics.config = { sources: cfgInfo.sources.length, errors: cfgInfo.errors, events: cfgInfo.events.length, values: cfgInfo.values };
-    check('config: 读取 game/Assets/Config 成功（12 M1 + 46 扩展 = 58 事件）', cfgInfo.sources.length >= 4 && cfgInfo.events.length === 58, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
+    check('config: 读取 game/Assets/Config 成功（12 M1 + 68 扩展 = 80 事件）', cfgInfo.sources.length >= 4 && cfgInfo.events.length === 80, { sources: cfgInfo.sources.length, events: cfgInfo.events.length, errors: cfgInfo.errors });
     check('config: 参数与需求基准一致', cfgInfo.values.maxSpeedKmh === 25 && cfgInfo.values.accelTime0to20s === 4.5 && cfgInfo.values.brakeDistance20DryM === 3.2 && cfgInfo.values.minTurnRadiusM === 1.8 && cfgInfo.values.maxLeanDeg === 18 && cfgInfo.values.batteryStartPercent === 40, cfgInfo.values);
 
     const wi = await page.evaluate(() => window.__play.worldInfo());
     rec.metrics.world = { streetLength: wi.street.length, routeLength: wi.route.length, buildings: wi.buildings, signs: wi.signs, traffic: wi.traffic, pedestrians: wi.pedestrians, shops: wi.shops };
-    check('world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位', wi.route.length >= 800 && wi.street.length >= 850 && wi.buildings > 100 && wi.signs > 200 && wi.pedestrians >= 12 && wi.traffic >= 10 && wi.shops >= 6, rec.metrics.world);
+    check('world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位', wi.route.length >= 800 && wi.street.length >= 850 && wi.buildings > 100 && wi.signs > 200 && wi.pedestrians >= 30 && wi.traffic >= 10 && wi.shops >= 6, rec.metrics.world);
+    const eco0 = await page.evaluate(() => window.__play.ecologyInfo());
+    rec.metrics.ecology = eco0;
+    check('eco: 生态 v2 就位（32 名 7 类行人含驻足/摊主/看手机；12 辆 2 类车流含 2 辆逆行）',
+      eco0.pedestrians.count >= 32 && ['commuter', 'phone', 'courier', 'student', 'elder', 'browser', 'vendor'].every(k => (eco0.pedestrians.archetypes[k] || 0) >= 1) && eco0.pedestrians.drawCalls === 10 &&
+      eco0.traffic.count >= 12 && (eco0.traffic.kinds.delivery || 0) >= 1 && (eco0.traffic.kinds.commuter || 0) >= 1 && eco0.traffic.wrongWay >= 2,
+      { p: eco0.pedestrians, t: eco0.traffic });
 
     await sleep(700);
     await shot(page, '01-开始界面.png', '开始界面：800m S3 长街、经典四场景选择、操作说明、存档码导入（经典雨夜入口）');
@@ -594,7 +600,7 @@ async function main() {
     check('pwa: Service Worker 注册并控制页面，离线刷新后游戏仍可加载', false, String(e && e.message ? e.message : e));
   }
 
-  // ================= 58 事件库全量扫测 + 扩展结局「夜宵局」 =================
+  // ================= 80 事件库全量扫测 + 扩展结局「夜宵局」 =================
   try {
     const ectx = await browser.newContext({ viewport: VIEW_PWA });
     const ep = await ectx.newPage();
@@ -618,7 +624,7 @@ async function main() {
       return { total: ids.length, missing, auto: autoIds.length, choice: choiceIds.length, autoIds, badChoice, resolved: p.getState().eventsResolved };
     });
     rec.metrics.eventLibrary = sweep;
-    check('events: 58 事件库全部可触发（12 M1 + 46 扩展，含四季/天气新事件）', sweep.total === 58 && sweep.missing.length === 0 && sweep.auto + sweep.choice === 58 && !sweep.badChoice && sweep.resolved === sweep.choice, sweep);
+    check('events: 80 事件库全部可触发（12 M1 + 68 扩展，含四季/天气/人物新事件）', sweep.total === 80 && sweep.missing.length === 0 && sweep.auto + sweep.choice === 80 && !sweep.badChoice && sweep.resolved === sweep.choice, sweep);
     await ep.evaluate(() => { window.__play.restart(); window.__play.setAutoEvents(false); window.__play.setCollisions(false); window.__play.setClock(18 * 3600 + 20 * 60); });
     await sleep(500);
     await ep.evaluate(() => { window.__play.triggerEvent('P02'); });
@@ -634,7 +640,7 @@ async function main() {
     await shot(ep, '20-结局-夜宵局.png', '扩展结局：答应同事夜宵局 → 结算「夜宵局」（P02 + 见闻录）');
     await ectx.close();
   } catch (e) {
-    check('events: 58 事件库与扩展结局', false, String(e && e.message ? e.message : e));
+    check('events: 80 事件库与扩展结局', false, String(e && e.message ? e.message : e));
   }
 
   // ================= 气候系统：默认日景 + 四季 × 五时段 × 七种天气 + 事件联动 =================

@@ -146,7 +146,7 @@ async function classicDesktop(browser, base) {
   }, RECT_JS);  metrics.classicResult844 = { vh: res.vh, panelScroll: res.panelScroll, panelClient: res.panelClient, fit: res.fit, btnAgainBottom: res.rects['btn-again'] && res.rects['btn-again'].bottom, endingBottom: res.rects['result-ending'] && res.rects['result-ending'].bottom };
   check('C-07 经典 844×390 结算：标题/数据/存档码/两按钮全部在一屏内，无需内部滚动（修复前按钮被挤出）', res.fit === true && res.panelScroll <= res.panelClient + 2, metrics.classicResult844);
   const resProg = await page.evaluate(() => document.getElementById('result-chronicle').textContent);
-  check('C-16 经典结算展示事件进度 X/58 与结局解锁 X/7', /事件进度 \d+ \/ 58/.test(resProg) && /结局解锁 \d+ \/ 7/.test(resProg), { text: resProg.slice(0, 120) });
+  check('C-16 经典结算展示事件进度 X/80 与结局解锁 X/7', /事件进度 \d+ \/ 80/.test(resProg) && /结局解锁 \d+ \/ 7/.test(resProg), { text: resProg.slice(0, 120) });
   await shot(page, 'classic-result-844x390.png');
   const contrastInfo = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, faint: (() => { const el = document.querySelector('.result-stat .k'); return el ? getComputedStyle(el).color : ''; })(), sub: (() => { const el = document.getElementById('result-sub'); return getComputedStyle(el).color; })() }));
   await page.close();
@@ -246,7 +246,7 @@ async function cityDesktop(browser, base) {
   const col1 = await page.evaluate((rectSrc) => { const R = eval(rectSrc); window.__city.teleport(618, 6.9); return { st: window.__city.getState(), toast: (document.getElementById('toast') || {}).textContent || '', goal: (document.getElementById('ride-goal') || {}).textContent || '', promptVis: !document.getElementById('city-prompt').classList.contains('hidden') }; }, RECT_JS);
   await sleep(450);
   const col2 = await page.evaluate(() => ({ col: window.__city.collectibles(), toast: (document.getElementById('toast') || {}).textContent || '', goal: (document.getElementById('ride-goal') || {}).textContent || '', promptVis: !document.getElementById('city-prompt').classList.contains('hidden'), promptText: (document.getElementById('city-prompt') || {}).textContent || '' }));
-  check('D-19 城市兜风内容层：经过打卡点自动盖章（1/7），兜风目标显示打卡进度', col2.col.stamps.length === 1 && col2.col.stamps[0] === 'st1' && /打卡 1\/7/.test(col2.goal), { col: col2.col, goal: col2.goal, toast: col2.toast });
+  check('D-19 城市兜风内容层：经过打卡点自动盖章（1/16），兜风目标显示打卡进度', col2.col.stamps.length === 1 && col2.col.stamps[0] === 'st1' && /打卡 1\/16/.test(col2.goal), { col: col2.col, goal: col2.goal, toast: col2.toast });
   await page.evaluate(() => window.__city.teleport(1450, 6.9)); await sleep(450);
   const stop1 = await page.evaluate(() => ({ col: window.__city.collectibles(), vis: !document.getElementById('city-prompt').classList.contains('hidden'), text: document.getElementById('city-prompt').textContent }));
   await page.keyboard.press('e'); await sleep(300);

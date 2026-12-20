@@ -338,7 +338,14 @@ async function main() {
     await page.click('#btn-start');
     await sleep(LITE ? 400 : 700);
     const freeRun = await page.evaluate(() => ({ mode: window.__city.getState().mode, kicker: document.getElementById('route-kicker').textContent, goal: document.getElementById('ride-goal').textContent }));
-    check('mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）', freeRun.mode === 'free' && freeRun.kicker.includes('自由兜风') && /打卡 \d+\/7/.test(freeRun.goal), freeRun);
+    check('mode: 自由兜风 HUD 显示「自由兜风」定位与打卡进度目标（不限时）', freeRun.mode === 'free' && freeRun.kicker.includes('自由兜风') && /打卡 \d+\/16/.test(freeRun.goal), freeRun);
+    const ecoC = await page.evaluate(() => ({ people: window.__city.peopleInfo(), traffic: window.__city.trafficInfo(), codex: window.__city.codexInfo(), col: window.__city.collectibles() }));
+    rec.metrics.cityEcology = { people: { total: ecoC.people.total, active: ecoC.people.active, kinds: ecoC.people.kinds, drawCalls: ecoC.people.drawCalls }, traffic: { count: ecoC.traffic.count, kinds: ecoC.traffic.kinds, states: ecoC.traffic.states }, totals: ecoC.codex.totals };
+    check('eco: 城市生态 v2（40 名 5 类行人 / 10 辆 2 类车流 / 内容池 16 打卡 + 8 补给 + 16 路遇）',
+      ecoC.people.total === 40 && ['walker', 'browser', 'phone', 'jog', 'elder'].every(k => (ecoC.people.kinds[k] || 0) >= 1) && ecoC.people.drawCalls === 9 &&
+      ecoC.traffic.count === 10 && (ecoC.traffic.kinds.delivery || 0) >= 1 && (ecoC.traffic.kinds.commuter || 0) >= 1 &&
+      ecoC.col.stampTotal === 16 && ecoC.col.stopTotal === 8 && ecoC.codex.totals.encounters === 16,
+      { kinds: ecoC.people.kinds, traffic: ecoC.traffic.kinds, totals: ecoC.codex.totals });
 
     // ---------- 11b. 迭代 4：城市基础交互（店铺对话分支 / 鸣笛 / 视角 / 拍照 / 路遇） ----------
     await page.evaluate(() => window.__city.teleport(1450, 6.9));

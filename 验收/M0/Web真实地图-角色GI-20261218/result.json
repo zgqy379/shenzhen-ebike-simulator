@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-20T05:59:43.258Z",
-  "url": "http://127.0.0.1:52960/web/play/city.html?nosw=1",
+  "ranAt": "2026-12-20T08:39:32.862Z",
+  "url": "http://127.0.0.1:59997/web/play/city.html?nosw=1",
   "lite": false,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 7494,
+        "loadMs": 6622,
         "version": "0.3.0"
       }
     },
@@ -97,7 +97,7 @@
       "ok": true,
       "detail": {
         "models": 9,
-        "active": 22,
+        "active": 40,
         "clips": [
           "attack",
           "death",
@@ -113,7 +113,88 @@
       "name": "traffic: 街面车流 10 辆实例化车辆",
       "ok": true,
       "detail": {
-        "count": 10
+        "count": 10,
+        "states": {
+          "cruise": 10
+        },
+        "kinds": {
+          "delivery": 4,
+          "commuter": 6
+        },
+        "pullovers": 0,
+        "drawCalls": 12,
+        "items": [
+          {
+            "s": 388.7,
+            "dir": -1,
+            "kind": "delivery",
+            "state": "cruise",
+            "speed": -4.87
+          },
+          {
+            "s": 1166.1,
+            "dir": 1,
+            "kind": "commuter",
+            "state": "cruise",
+            "speed": 4.35
+          },
+          {
+            "s": 1943.4,
+            "dir": -1,
+            "kind": "commuter",
+            "state": "cruise",
+            "speed": -5.89
+          },
+          {
+            "s": 2720.8,
+            "dir": 1,
+            "kind": "delivery",
+            "state": "cruise",
+            "speed": 5.55
+          },
+          {
+            "s": 3498.2,
+            "dir": -1,
+            "kind": "commuter",
+            "state": "cruise",
+            "speed": -4.54
+          },
+          {
+            "s": 4275.5,
+            "dir": 1,
+            "kind": "commuter",
+            "state": "cruise",
+            "speed": 4.44
+          },
+          {
+            "s": 5052.9,
+            "dir": -1,
+            "kind": "delivery",
+            "state": "cruise",
+            "speed": -5.63
+          },
+          {
+            "s": 5830.3,
+            "dir": 1,
+            "kind": "commuter",
+            "state": "cruise",
+            "speed": 6.99
+          },
+          {
+            "s": 6607.6,
+            "dir": -1,
+            "kind": "commuter",
+            "state": "cruise",
+            "speed": -4.69
+          },
+          {
+            "s": 7385,
+            "dir": 1,
+            "kind": "delivery",
+            "state": "cruise",
+            "speed": 5.72
+          }
+        ]
       }
     },
     {
@@ -255,7 +336,7 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3848,
+        "lit": 3868,
         "routeColored": 719
       }
     },
@@ -263,9 +344,9 @@
       "name": "ride: 按住 W 沿路线前进 14 m 后速度 ≥ 20 km/h、横向偏移稳定（不冲出走廊）",
       "ok": true,
       "detail": {
-        "speedKmh": 32.6,
-        "s": 54.42595204114322,
-        "ds": 14.4,
+        "speedKmh": 32.5,
+        "s": 54.26412317717949,
+        "ds": 14.3,
         "lateral": 6.9,
         "road": "泰然三路 → 泰然五路 支路口"
       }
@@ -275,8 +356,8 @@
       "ok": true,
       "detail": {
         "headingBefore": 1.777,
-        "headingAfter": 1.917,
-        "delta": 0.14
+        "headingAfter": 1.923,
+        "delta": 0.146
       }
     },
     {
@@ -286,7 +367,7 @@
         "offLateral": 40,
         "offFlag": true,
         "midReturning": true,
-        "midLateral": 37.27,
+        "midLateral": 37.45,
         "backLateral": 6.9,
         "backOff": false
       }
@@ -353,9 +434,9 @@
       "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
       "ok": true,
       "detail": {
-        "fps": 51.1,
-        "calls": 654,
-        "tris": 1553008,
+        "fps": 60.8,
+        "calls": 658,
+        "tris": 1577356,
         "quality": "movie",
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
       }
@@ -390,41 +471,41 @@
       "detail": {
         "traffic": [
           [
-            299.276,
-            401.677,
-            336.88
+            235.663,
+            385.604,
+            376.365
           ],
           [
-            299.276,
-            401.677,
-            336.88
+            235.663,
+            385.604,
+            376.365
           ]
         ],
         "rain": [
           [
-            2991.652,
-            2.902,
-            274.5
+            2874.678,
+            15.882,
+            215.148
           ],
           [
-            2991.652,
-            2.902,
-            274.5
+            2874.678,
+            15.882,
+            215.148
           ]
         ],
         "peds": [
           [
-            2866.043,
-            2881.049
+            2864.51,
+            2888.026
           ],
           [
-            2866.043,
-            2881.049
+            2864.51,
+            2888.026
           ]
         ],
         "elapsed": [
-          19.5,
-          19.5
+          19.3,
+          19.3
         ]
       }
     },
@@ -467,11 +548,11 @@
       "ok": true,
       "detail": {
         "dist": "7.8 km",
-        "time": "0:01",
+        "time": "0:00",
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 0.98,
+        "elapsedBefore": 0.97,
         "mode": "free"
       }
     },
@@ -483,7 +564,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 1,
+          "elapsed": 0.99,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -498,7 +579,14 @@
           "encounters": [],
           "hornCount": 0,
           "photoCount": 0,
-          "view": "chase"
+          "view": "chase",
+          "codex": {
+            "stamps": [],
+            "stops": [],
+            "encounters": [],
+            "runs": 1
+          },
+          "autoDegraded": false
         }
       }
     },
@@ -508,7 +596,7 @@
       "detail": {
         "phase": "playing",
         "s": 40.00000000000016,
-        "elapsed": 0.77
+        "elapsed": 0.76
       }
     },
     {
@@ -587,7 +675,29 @@
       "detail": {
         "mode": "free",
         "kicker": "自由兜风 · 车公庙 → 白石洲",
-        "goal": "打卡 0/7"
+        "goal": "打卡 0/16"
+      }
+    },
+    {
+      "name": "eco: 城市生态 v2（40 名 5 类行人 / 10 辆 2 类车流 / 内容池 16 打卡 + 8 补给 + 16 路遇）",
+      "ok": true,
+      "detail": {
+        "kinds": {
+          "walker": 24,
+          "browser": 5,
+          "jog": 3,
+          "elder": 3,
+          "phone": 5
+        },
+        "traffic": {
+          "delivery": 4,
+          "commuter": 6
+        },
+        "totals": {
+          "stamps": 16,
+          "stops": 8,
+          "encounters": 16
+        }
       }
     },
     {
@@ -646,12 +756,12 @@
           "stops": [
             "cp1"
           ],
-          "stampTotal": 7,
-          "stopTotal": 3,
+          "stampTotal": 16,
+          "stopTotal": 8,
           "prompt": null,
           "returning": false
         },
-        "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/3"
+        "toast": "在「车公庙 24H 便利店」歇了口气 · 补给 1/8"
       }
     },
     {
@@ -711,7 +821,7 @@
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 2017438
+            "bytes": 2023206
           },
           "inter": {
             "view": "chase",
@@ -760,8 +870,8 @@
       "detail": {
         "title": "并排的外卖小哥",
         "el": [
-          4.25,
-          4.25
+          4.09,
+          4.09
         ],
         "encDone": {
           "inter": {
@@ -782,7 +892,7 @@
                 "choice": "点点头"
               }
             ],
-            "encounterNext": 38.1,
+            "encounterNext": 47.9,
             "heroVisible": true
           },
           "hidden": true,
@@ -794,11 +904,11 @@
       "name": "iter4: 结算补充「路遇 1 次」与 interactions 字段（hornCount/photoCount/encounters/view）",
       "ok": true,
       "detail": {
-        "extra": "沿途打卡 0 / 7 · 路边补给 1 / 3 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家",
+        "extra": "沿途打卡 0 / 16 · 路边补给 1 / 8 · 路遇 1 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 0/16 · 补给 1/8 · 路遇 1/16 · 已骑 6 趟",
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 4.55,
+          "elapsed": 4.39,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -820,7 +930,18 @@
           ],
           "hornCount": 1,
           "photoCount": 1,
-          "view": "chase"
+          "view": "chase",
+          "codex": {
+            "stamps": [],
+            "stops": [
+              "cp1"
+            ],
+            "encounters": [
+              "courier"
+            ],
+            "runs": 6
+          },
+          "autoDegraded": false
         }
       }
     },
@@ -891,7 +1012,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 7494,
+    "loadMs": 6622,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -946,8 +1067,24 @@
         "FoodCourier",
         "AirTraveller"
       ],
-      "active": 22,
-      "total": 22,
+      "active": 40,
+      "total": 40,
+      "kinds": {
+        "walker": 24,
+        "browser": 5,
+        "jog": 3,
+        "elder": 3,
+        "phone": 5
+      },
+      "states": {
+        "walk": 24,
+        "browse": 5,
+        "jog": 3,
+        "elder": 3,
+        "phone": 5
+      },
+      "drawCalls": 9,
+      "umbrellaVisible": false,
       "clips": [
         "attack",
         "death",
@@ -1024,22 +1161,22 @@
       "emoji": false
     },
     "drive": {
-      "speedKmh": 32.6,
-      "s": 54.42595204114322,
-      "ds": 14.4,
+      "speedKmh": 32.5,
+      "s": 54.26412317717949,
+      "ds": 14.3,
       "lateral": 6.9,
       "road": "泰然三路 → 泰然五路 支路口"
     },
     "turn": {
       "headingBefore": 1.777,
-      "headingAfter": 1.917,
-      "delta": 0.14
+      "headingAfter": 1.923,
+      "delta": 0.146
     },
     "resetRoute": {
       "offLateral": 40,
       "offFlag": true,
       "midReturning": true,
-      "midLateral": 37.27,
+      "midLateral": 37.45,
       "backLateral": 6.9,
       "backOff": false
     },
@@ -1076,57 +1213,57 @@
       "lights": 4
     },
     "perf": {
-      "fps": 51.1,
-      "calls": 654,
-      "tris": 1553008,
+      "fps": 60.8,
+      "calls": 658,
+      "tris": 1577356,
       "quality": "movie",
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     "pause": {
       "pa": {
         "trafficS": [
-          299.276,
-          401.677,
-          336.88
+          235.663,
+          385.604,
+          376.365
         ],
         "rain": [
-          2991.652,
-          2.902,
-          274.5
+          2874.678,
+          15.882,
+          215.148
         ],
         "pedsX": [
-          2866.043,
-          2881.049
+          2864.51,
+          2888.026
         ],
-        "elapsed": 19.5
+        "elapsed": 19.3
       },
       "pb": {
         "trafficS": [
-          299.276,
-          401.677,
-          336.88
+          235.663,
+          385.604,
+          376.365
         ],
         "rain": [
-          2991.652,
-          2.902,
-          274.5
+          2874.678,
+          15.882,
+          215.148
         ],
         "pedsX": [
-          2866.043,
-          2881.049
+          2864.51,
+          2888.026
         ],
-        "elapsed": 19.5
+        "elapsed": 19.3
       },
-      "elapsedA": 19.5,
-      "elapsedB": 19.5
+      "elapsedA": 19.3,
+      "elapsedB": 19.3
     },
     "result": {
       "dist": "7.8 km",
-      "time": "0:01",
+      "time": "0:00",
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 0.98,
+      "elapsedBefore": 0.97,
       "mode": "free"
     },
     "challenge": {
@@ -1156,12 +1293,41 @@
           "bestRating": "S"
         }
       }
+    },
+    "cityEcology": {
+      "people": {
+        "total": 40,
+        "active": 40,
+        "kinds": {
+          "walker": 24,
+          "browser": 5,
+          "jog": 3,
+          "elder": 3,
+          "phone": 5
+        },
+        "drawCalls": 9
+      },
+      "traffic": {
+        "count": 10,
+        "kinds": {
+          "delivery": 4,
+          "commuter": 6
+        },
+        "states": {
+          "cruise": 10
+        }
+      },
+      "totals": {
+        "stamps": 16,
+        "stops": 8,
+        "encounters": 16
+      }
     }
   },
   "fatal": null,
   "summary": {
-    "total": 55,
-    "passed": 55,
+    "total": 56,
+    "passed": 56,
     "failed": 0,
     "consoleErrors": 0,
     "pageErrors": 0,

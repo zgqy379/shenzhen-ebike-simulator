@@ -1,0 +1,620 @@
+{
+  "ranAt": "2026-12-20T08:23:39.589Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "设备矩阵·经典 1920×1080（桌面）：开始界面不溢出 · 主按钮 ≥44 · 开始后 HUD 可见且速度簇在屏内",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btn": {
+            "w": 636,
+            "h": 46
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 29,
+            "y": 908,
+            "w": 34,
+            "h": 59,
+            "right": 63,
+            "bottom": 967,
+            "vis": true,
+            "disp": "block"
+          }
+        }
+      }
+    },
+    {
+      "name": "设备矩阵·经典 1366×768（桌面）：开始界面不溢出 · 主按钮 ≥44 · 开始后 HUD 可见且速度簇在屏内",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btn": {
+            "w": 636,
+            "h": 46
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 29,
+            "y": 596,
+            "w": 34,
+            "h": 59,
+            "right": 63,
+            "bottom": 655,
+            "vis": true,
+            "disp": "block"
+          }
+        }
+      }
+    },
+    {
+      "name": "设备矩阵·经典 1280×720（桌面）：开始界面不溢出 · 主按钮 ≥44 · 开始后 HUD 可见且速度簇在屏内",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btn": {
+            "w": 636,
+            "h": 46
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 29,
+            "y": 548,
+            "w": 34,
+            "h": 59,
+            "right": 63,
+            "bottom": 607,
+            "vis": true,
+            "disp": "block"
+          }
+        }
+      }
+    },
+    {
+      "name": "设备矩阵·经典 844×390（触控横屏）：开始界面不溢出 · 主按钮 ≥44 · 开始后 HUD 可见且速度簇在屏内",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btn": {
+            "w": 636,
+            "h": 48
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 22,
+            "y": 103,
+            "w": 23,
+            "h": 40,
+            "right": 45,
+            "bottom": 143,
+            "vis": true,
+            "disp": "block"
+          }
+        }
+      }
+    },
+    {
+      "name": "设备矩阵·经典 390×844（竖屏）：显示横屏提示、无横向溢出",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 23,
+            "y": 586,
+            "w": 339,
+            "h": 48,
+            "right": 363,
+            "bottom": 634,
+            "vis": true,
+            "disp": "inline-flex"
+          },
+          "rotateDisp": "block"
+        },
+        "portraitHint": true
+      }
+    },
+    {
+      "name": "设备矩阵·城市 1920×1080：开始界面不溢出 · 主按钮 ≥44 · 开始后 HUD 可见 · 速度簇/顶部操作/小地图均在屏内",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btn": {
+            "w": 600,
+            "h": 52
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speedCluster": {
+            "x": 24,
+            "y": 943,
+            "w": 188,
+            "h": 117,
+            "right": 212,
+            "bottom": 1060,
+            "vis": true,
+            "disp": "block"
+          },
+          "tops": [
+            {
+              "k": "#btn-quality",
+              "ok": true
+            },
+            {
+              "k": "#btn-pause",
+              "ok": true
+            },
+            {
+              "k": "#btn-hud",
+              "ok": true
+            },
+            {
+              "k": "#btn-exit",
+              "ok": true
+            }
+          ],
+          "mini": {
+            "x": 1710,
+            "y": 18,
+            "w": 188,
+            "h": 209,
+            "right": 1898,
+            "bottom": 227,
+            "vis": true,
+            "disp": "block"
+          }
+        }
+      }
+    },
+    {
+      "name": "设备矩阵·城市 1366×768：开始界面不溢出 · 主按钮 ≥44 · 开始后 HUD 可见 · 速度簇/顶部操作/小地图均在屏内",
+      "ok": true,
+      "detail": {
+        "start": {
+          "overflowX": 0,
+          "btn": {
+            "w": 600,
+            "h": 52
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speedCluster": {
+            "x": 24,
+            "y": 631,
+            "w": 188,
+            "h": 117,
+            "right": 212,
+            "bottom": 748,
+            "vis": true,
+            "disp": "block"
+          },
+          "tops": [
+            {
+              "k": "#btn-quality",
+              "ok": true
+            },
+            {
+              "k": "#btn-pause",
+              "ok": true
+            },
+            {
+              "k": "#btn-hud",
+              "ok": true
+            },
+            {
+              "k": "#btn-exit",
+              "ok": true
+            }
+          ],
+          "mini": {
+            "x": 1156,
+            "y": 18,
+            "w": 188,
+            "h": 209,
+            "right": 1344,
+            "bottom": 227,
+            "vis": true,
+            "disp": "block"
+          }
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "dm-classic-1920x1080.png",
+      "label": "设备矩阵：经典线 1920×1080 骑行 HUD"
+    },
+    {
+      "file": "dm-classic-844x390.png",
+      "label": "设备矩阵：经典线 844×390 骑行 HUD"
+    },
+    {
+      "file": "dm-city-1920x1080.png",
+      "label": "设备矩阵：城市线 1920×1080 自由兜风 HUD"
+    }
+  ],
+  "metrics": {
+    "classic": {
+      "desktop-1920x1080": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 96,
+            "y": 799,
+            "w": 636,
+            "h": 46,
+            "right": 732,
+            "bottom": 845,
+            "vis": true,
+            "disp": "inline-flex"
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 29,
+            "y": 908,
+            "w": 34,
+            "h": 59,
+            "right": 63,
+            "bottom": 967,
+            "vis": true,
+            "disp": "block"
+          },
+          "state": {
+            "phase": "playing",
+            "section": "S1"
+          }
+        }
+      },
+      "laptop-1366x768": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 82,
+            "y": 672,
+            "w": 636,
+            "h": 46,
+            "right": 718,
+            "bottom": 718,
+            "vis": true,
+            "disp": "inline-flex"
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 29,
+            "y": 596,
+            "w": 34,
+            "h": 59,
+            "right": 63,
+            "bottom": 655,
+            "vis": true,
+            "disp": "block"
+          },
+          "state": {
+            "phase": "playing",
+            "section": "S1"
+          }
+        }
+      },
+      "laptop-1280x720": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 77,
+            "y": 670,
+            "w": 636,
+            "h": 46,
+            "right": 713,
+            "bottom": 716,
+            "vis": true,
+            "disp": "inline-flex"
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 29,
+            "y": 548,
+            "w": 34,
+            "h": 59,
+            "right": 63,
+            "bottom": 607,
+            "vis": true,
+            "disp": "block"
+          },
+          "state": {
+            "phase": "playing",
+            "section": "S1"
+          }
+        }
+      },
+      "phone-landscape-844x390": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 51,
+            "y": 264,
+            "w": 636,
+            "h": 48,
+            "right": 687,
+            "bottom": 312,
+            "vis": true,
+            "disp": "inline-flex"
+          }
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speed": {
+            "x": 22,
+            "y": 103,
+            "w": 23,
+            "h": 40,
+            "right": 45,
+            "bottom": 143,
+            "vis": true,
+            "disp": "block"
+          },
+          "state": {
+            "phase": "playing",
+            "section": "S1"
+          }
+        }
+      },
+      "phone-portrait-390x844": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 23,
+            "y": 586,
+            "w": 339,
+            "h": 48,
+            "right": 363,
+            "bottom": 634,
+            "vis": true,
+            "disp": "inline-flex"
+          },
+          "rotateDisp": "block"
+        },
+        "portraitHint": true
+      }
+    },
+    "city": {
+      "city-desktop-1920x1080": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 76,
+            "y": 753,
+            "w": 600,
+            "h": 52,
+            "right": 676,
+            "bottom": 805,
+            "vis": true,
+            "disp": "inline-flex"
+          },
+          "modes": [
+            "自由兜风",
+            "路线挑战 · 计时",
+            "白天 15:30",
+            "黄昏 17:40",
+            "入夜 20:00",
+            "雨夜 21:10"
+          ]
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speedCluster": {
+            "x": 24,
+            "y": 943,
+            "w": 188,
+            "h": 117,
+            "right": 212,
+            "bottom": 1060,
+            "vis": true,
+            "disp": "block"
+          },
+          "topActions": [
+            {
+              "k": "#btn-quality",
+              "x": 1634,
+              "y": 1022,
+              "w": 82,
+              "h": 36,
+              "right": 1716,
+              "bottom": 1058,
+              "vis": true,
+              "disp": "flex"
+            },
+            {
+              "k": "#btn-pause",
+              "x": 1722,
+              "y": 1022,
+              "w": 47,
+              "h": 36,
+              "right": 1769,
+              "bottom": 1058,
+              "vis": true,
+              "disp": "flex"
+            },
+            {
+              "k": "#btn-hud",
+              "x": 1775,
+              "y": 1022,
+              "w": 70,
+              "h": 36,
+              "right": 1845,
+              "bottom": 1058,
+              "vis": true,
+              "disp": "flex"
+            },
+            {
+              "k": "#btn-exit",
+              "x": 1851,
+              "y": 1022,
+              "w": 47,
+              "h": 36,
+              "right": 1898,
+              "bottom": 1058,
+              "vis": true,
+              "disp": "flex"
+            }
+          ],
+          "mini": {
+            "x": 1710,
+            "y": 18,
+            "w": 188,
+            "h": 209,
+            "right": 1898,
+            "bottom": 227,
+            "vis": true,
+            "disp": "block"
+          },
+          "state": {
+            "phase": "playing",
+            "mode": "free"
+          }
+        }
+      },
+      "city-laptop-1366x768": {
+        "start": {
+          "overflowX": 0,
+          "btnStart": {
+            "x": 68,
+            "y": 597,
+            "w": 600,
+            "h": 52,
+            "right": 668,
+            "bottom": 649,
+            "vis": true,
+            "disp": "inline-flex"
+          },
+          "modes": [
+            "自由兜风",
+            "路线挑战 · 计时",
+            "白天 15:30",
+            "黄昏 17:40",
+            "入夜 20:00",
+            "雨夜 21:10"
+          ]
+        },
+        "ride": {
+          "overflowX": 0,
+          "hudVis": true,
+          "speedCluster": {
+            "x": 24,
+            "y": 631,
+            "w": 188,
+            "h": 117,
+            "right": 212,
+            "bottom": 748,
+            "vis": true,
+            "disp": "block"
+          },
+          "topActions": [
+            {
+              "k": "#btn-quality",
+              "x": 1080,
+              "y": 710,
+              "w": 82,
+              "h": 36,
+              "right": 1162,
+              "bottom": 746,
+              "vis": true,
+              "disp": "flex"
+            },
+            {
+              "k": "#btn-pause",
+              "x": 1168,
+              "y": 710,
+              "w": 47,
+              "h": 36,
+              "right": 1215,
+              "bottom": 746,
+              "vis": true,
+              "disp": "flex"
+            },
+            {
+              "k": "#btn-hud",
+              "x": 1221,
+              "y": 710,
+              "w": 70,
+              "h": 36,
+              "right": 1291,
+              "bottom": 746,
+              "vis": true,
+              "disp": "flex"
+            },
+            {
+              "k": "#btn-exit",
+              "x": 1297,
+              "y": 710,
+              "w": 47,
+              "h": 36,
+              "right": 1344,
+              "bottom": 746,
+              "vis": true,
+              "disp": "flex"
+            }
+          ],
+          "mini": {
+            "x": 1156,
+            "y": 18,
+            "w": 188,
+            "h": 209,
+            "right": 1344,
+            "bottom": 227,
+            "vis": true,
+            "disp": "block"
+          },
+          "state": {
+            "phase": "playing",
+            "mode": "free"
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

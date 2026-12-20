@@ -56,25 +56,61 @@ const MAX_KMH = 33.1;            // 33 km/h 解限（9.2 m/s → 33.1 km/h），
 const MIN_AVG_SEC = 30;          // 有效骑行不足 30 s 视为演示/异常，均速与评级显示「—」
 const CHALLENGE_TIERS = [{ id: 'S', sec: 16 * 60 }, { id: 'A', sec: 20 * 60 }, { id: 'B', sec: 26 * 60 }];
 const BEST_KEY = 'szdq_city_best_v1';
-// 迭代 3（P&S-03 / PS-R2-04）：城市轻量内容层——7 个沿途打卡点（自动盖章）+ 3 个路边补给站（按 E 歇脚），自由兜风与路线挑战共用
+// 迭代 3（P&S-03 / PS-R2-04）：城市轻量内容层——沿途打卡点（自动盖章）+ 路边补给站（按 E 歇脚），自由兜风与路线挑战共用
+// 2026-12-20 体量补强：7 打卡 → 16 打卡、3 补给 → 8 补给、4 路遇 → 16 路遇，并新增跨局「城市行记」本地累积（szdq_city_codex_v1）
 const CITY_STAMPS = [
-  { id: 'st1', s: 620, name: '车公庙天桥' }, { id: 'st2', s: 1680, name: '深南大道花坛' },
-  { id: 'st3', s: 2780, name: '香蜜湖路牌' }, { id: 'st4', s: 3900, name: '华强北天桥' },
-  { id: 'st5', s: 5050, name: '燕南路骑楼' }, { id: 'st6', s: 6150, name: '华侨城路口' },
-  { id: 'st7', s: 7250, name: '白石洲村口牌坊' }
+  { id: 'st1', s: 620, name: '车公庙天桥' }, { id: 'st2', s: 1250, name: '天安数码城' },
+  { id: 'st3', s: 1680, name: '深南大道花坛' }, { id: 'st4', s: 2260, name: '香蜜湖天桥' },
+  { id: 'st5', s: 2780, name: '香蜜湖路牌' }, { id: 'st6', s: 3260, name: '侨城东路口' },
+  { id: 'st7', s: 3900, name: '华强北天桥' }, { id: 'st8', s: 4390, name: '锦绣路口' },
+  { id: 'st9', s: 5050, name: '燕南路骑楼' }, { id: 'st10', s: 5560, name: '沙河街天桥' },
+  { id: 'st11', s: 6150, name: '华侨城路口' }, { id: 'st12', s: 6640, name: '白石洲东口' },
+  { id: 'st13', s: 6960, name: '白石洲夜市口' }, { id: 'st14', s: 7250, name: '白石洲村口牌坊' },
+  { id: 'st15', s: 7520, name: '白石洲 B 口' }, { id: 'st16', s: 7660, name: '楼下肠粉店' }
 ];
 const CITY_STOPS = [
   { id: 'cp1', s: 1450, name: '车公庙 24H 便利店', item: '矿泉水', line: '刚下班？进来拿瓶水，坐门口吹会儿空调再走。', ask: '去白石洲怎么走？', reply: '出门靠右走非机动车道，跟着路边那条虚线路标走，别钻主路。' },
   { id: 'cp2', s: 3400, name: '华强北凉茶铺', item: '凉茶', line: '凉茶刚煲好，苦是苦点，回甘。', ask: '前面路口怎么拐？', reply: '过了华强北天桥靠右，进燕南路，骑楼底下好走。' },
-  { id: 'cp3', s: 5850, name: '白石洲糖水铺', item: '绿豆沙', line: '绿豆沙还温着，今晚最后一锅。', ask: '村口还有多远？', reply: '前面华侨城路口再一直走，看到牌坊就到家了，村口慢点。' }
+  { id: 'cp3', s: 5850, name: '白石洲糖水铺', item: '绿豆沙', line: '绿豆沙还温着，今晚最后一锅。', ask: '村口还有多远？', reply: '前面华侨城路口再一直走，看到牌坊就到家了，村口慢点。' },
+  { id: 'cp4', s: 760, name: '泰然路修车摊', item: '打气', line: '后胎有点软？来，打气不要钱，顺手给你紧一下螺丝。', ask: '这车能骑到白石洲吗？', reply: '慢点骑，一路沿着辅道走，天黑前肯定到。' },
+  { id: 'cp5', s: 2100, name: '香蜜湖报刊亭', item: '矿泉水', line: '冰的常温的都有，骑累了就歇两分钟。', ask: '这附近哪段路好骑？', reply: '前面天桥底下有树荫，靠右走非机动车道最舒服。' },
+  { id: 'cp6', s: 4300, name: '侨城东糖水车', item: '绿豆沙', line: '糖水车刚支好，三块一碗，解暑。', ask: '燕南路还有多远？', reply: '再往前骑十来分钟，看到骑楼就到了。' },
+  { id: 'cp7', s: 6650, name: '白石洲凉粉摊', item: '凉粉', line: '凉粉是自家磨的，来一碗再进村？', ask: '村口牌坊在哪？', reply: '前面不远，看到牌坊就往右拐，巷子里慢点骑。' },
+  { id: 'cp8', s: 7480, name: '白石洲炒粉档', item: '炒粉', line: '炒粉刚出锅，加蛋不加价，最后一份咯。', ask: 'B 口怎么走？', reply: '直走到底就是 B 口，楼下那家肠粉店还亮着灯。' }
 ];
 // 迭代 4（P&S-03）：轻量路遇事件——纯 Web 随机触发，不依赖引擎；自由兜风与路线挑战共用
 const ENCOUNTERS = [
   { id: 'repair', title: '路边修车阿伯', text: '阿伯敲了敲你的车架：“链条有点响，要不要上点油？不要钱。”', choices: [{ label: '上点油', reply: '阿伯两下搞定：“再骑两公里，链条还是顺的。”' }, { label: '摆摆手赶路', reply: '“赶着回家啊，慢点骑。”' }] },
   { id: 'courier', title: '并排的外卖小哥', text: '等红灯时，一个外卖小哥凑过来：“同路啊？去白石洲？”', choices: [{ label: '按两下喇叭', reply: '嘀嘀两声，他笑着比了个大拇指，先溜进前面车缝。' }, { label: '点点头', reply: '“走咯，前面路口见。”' }] },
   { id: 'rain', title: '天色压下来了', text: '远处压过来一片乌云，风里带着潮气，路灯提前亮了几盏。', choices: [{ label: '靠路边慢点骑', reply: '你收了收电门，轮胎压过井盖的声音都清楚了。' }, { label: '趁没下雨赶紧走', reply: '风从耳边过去，前面高楼的玻璃暗了一截。' }] },
-  { id: 'tea', title: '巷口凉茶摊', text: '路边一张折叠桌，阿姨摇着蒲扇：“三块一碗，下火。”', choices: [{ label: '来一碗', reply: '苦味过去之后，喉咙回了一点甘。' }, { label: '下次再喝', reply: '“后生仔，少熬夜。”' }] }
+  { id: 'tea', title: '巷口凉茶摊', text: '路边一张折叠桌，阿姨摇着蒲扇：“三块一碗，下火。”', choices: [{ label: '来一碗', reply: '苦味过去之后，喉咙回了一点甘。' }, { label: '下次再喝', reply: '“后生仔，少熬夜。”' }] },
+  { id: 'guard', title: '园区门口的保安', text: '保安大哥冲你点点头：“又加班？路上慢点，前面路口灯坏了。”', choices: [{ label: '道一声谢', reply: '他摆了摆手，转身把道闸又抬了抬。' }, { label: '按一下喇叭', reply: '“嘀”一声，他笑着回了个礼。' }] },
+  { id: 'student', title: '并排骑车的学生', text: '两个穿校服的学生并排骑车，后座的书包带子拖得老长。', choices: [{ label: '提醒一句', reply: '“带子要卷进轮子啦！”他们回头一吐舌头，赶紧把带子掖好。' }, { label: '从左边超过去', reply: '你绕过去时，他们还在为谁骑得更慢争个不停。' }] },
+  { id: 'busker', title: '天桥下的吉他手', text: '天桥下有人抱着吉他唱老歌，前面摆着打开的琴盒。', choices: [{ label: '停下来听一首', reply: '一首歌唱完，你往琴盒里放了两块钱，他冲你点头致意。' }, { label: '赶路要紧', reply: '歌声被风吹散在身后。' }] },
+  { id: 'dance', title: '广场舞阿姨', text: '小广场上音乐正响，领舞的阿姨冲你招手：“靓仔，来跳一支？”', choices: [{ label: '笑着摆摆手', reply: '阿姨们笑成一团，舞步没停。' }, { label: '停边上看一会儿', reply: '看了半支，你拧动电门重新上路。' }] },
+  { id: 'dog', title: '遛狗的阿伯', text: '阿伯牵着一条柯基在路边等红绿灯，柯基扭头盯着你的电鸡。', choices: [{ label: '夸它一句', reply: '“它叫土豆。”阿伯笑得合不拢嘴。' }, { label: '慢慢绕开', reply: '柯基的目光一直追着你拐过路口。' }] },
+  { id: 'clerk', title: '便利店夜班店员', text: '便利店夜班店员在门口伸懒腰，看见你路过：“还没收工啊？”', choices: [{ label: '回一句“快了”', reply: '“我也是。”她笑了笑，转身回了店里。' }, { label: '按一下喇叭', reply: '喇叭轻响，玻璃门上的风铃跟着晃了一下。' }] },
+  { id: 'lost', title: '问路的游客', text: '一对拖着行李箱的游客举着手机问你：“帅哥，白石洲地铁口往哪边走？”', choices: [{ label: '给他们指路', reply: '你把方向指给他们，行李箱的轮子咕噜咕噜走远了。' }, { label: '说也不太清楚', reply: '“没事没事，我们跟着导航走。”他们笑着道了谢。' }] },
+  { id: 'puddle', title: '路边的积水', text: '前面一辆轿车慢慢靠边，车轮正好压在一摊积水边上。', choices: [{ label: '提前绕开', reply: '你远远绕到水洼另一侧，裤脚干干净净。' }, { label: '加速冲过去', reply: '水花溅起来，好在没怎么沾到。' }] },
+  { id: 'drone', title: '头顶的无人机', text: '头顶的无人机悬停了一下，喇叭里传来温和的提醒：“前方非机动车道请靠右骑行。”', choices: [{ label: '往右收一收', reply: '你靠右骑好，无人机嗡嗡地飞走了。' }, { label: '抬头看看', reply: '无人机已经飞远，只剩一个小黑点。' }] },
+  { id: 'balloon', title: '卖气球的婆婆', text: '天桥边一位婆婆握着几只发光气球，冲路过的孩子摇着手腕。', choices: [{ label: '冲婆婆笑笑', reply: '婆婆也笑了，气球在风里晃成一片光。' }, { label: '继续赶路', reply: '身后的气球慢慢变小。' }] },
+  { id: 'sweetcart', title: '收摊的糖水车', text: '一辆糖水车正在收摊，老板把最后几碗装进打包袋：“最后两碗，半价。”', choices: [{ label: '带走一份', reply: '甜味顺着夜风一路陪你到下一个路口。' }, { label: '谢过继续走', reply: '老板把灯收进车里，推着车慢慢走了。' }] },
+  { id: 'cat', title: '巷口的橘猫', text: '巷口台阶上蹲着一只橘猫，见你减速，慵懒地抬了抬眼皮。', choices: [{ label: '学一声猫叫', reply: '橘猫“喵”地回了一句，又趴了回去。' }, { label: '慢慢骑过去', reply: '它目送你拐过下一个路口。' }] }
 ];
+// 城市行记（跨局累积）：把每局盖到的章、歇过的脚、路遇过的人合并进 localStorage
+const CITY_CODEX_KEY = 'szdq_city_codex_v1';
+function loadCityCodex() {
+  try { const o = JSON.parse(localStorage.getItem(CITY_CODEX_KEY) || 'null'); if (o && Array.isArray(o.stamps)) return { stamps: o.stamps, stops: Array.isArray(o.stops) ? o.stops : [], encounters: Array.isArray(o.encounters) ? o.encounters : [], runs: o.runs || 0 }; } catch (e) {}
+  return { stamps: [], stops: [], encounters: [], runs: 0 };
+}
+function mergeCityCodex() {
+  const c = loadCityCodex();
+  const merge = (a, b) => { const out = new Set([...a, ...b]); return [...out]; };
+  c.stamps = merge(c.stamps, state.stamps); c.stops = merge(c.stops, state.stops);
+  c.encounters = merge(c.encounters, state.encounters.map(e => e.id)); c.runs = (c.runs || 0) + 1;
+  try { localStorage.setItem(CITY_CODEX_KEY, JSON.stringify(c)); } catch (e) {}
+  return c;
+}
 const VIEWS = ['chase', 'first', 'far'];
 const VIEW_LABELS = { chase: '追尾', first: '第一人称', far: '远景' };
 
@@ -573,8 +609,11 @@ function finishRide() {
     bestLine = timed ? `自由兜风完成 ${best.freeRuns} 次${tail}` : `自由兜风：骑行不足 30 秒，本次不计入记录${tail}`;
   }
   $('result-best').textContent = bestLine;
-  const extra = $('result-extra'); if (extra) extra.textContent = `沿途打卡 ${state.stamps.length} / ${CITY_STAMPS.length} · 路边补给 ${state.stops.length} / ${CITY_STOPS.length} · 路遇 ${state.encounters.length} 次${state.mode === 'free' ? ' · 兜风闭环：打卡 + 歇脚 + 到家' : ''}`;
-  state.result = { mode: state.mode, km, elapsed: +t.toFixed(2), avg: avg == null ? null : +avg.toFixed(1), rating, timed, best, stamps: [...state.stamps], stops: [...state.stops], encounters: state.encounters.map(e => ({ ...e })), hornCount: state.hornCount || 0, photoCount: state.photoCount || 0, view: state.view };
+  // 2026-12-20：跨局「城市行记」累积（打卡/补给/路遇去重合并），结算额外行保留原口径并在后面追加累计
+  const codexNow = mergeCityCodex();
+  const codexLine = `行记累计：打卡 ${codexNow.stamps.length}/${CITY_STAMPS.length} · 补给 ${codexNow.stops.length}/${CITY_STOPS.length} · 路遇 ${codexNow.encounters.length}/${ENCOUNTERS.length} · 已骑 ${codexNow.runs} 趟`;
+  const extra = $('result-extra'); if (extra) extra.textContent = `沿途打卡 ${state.stamps.length} / ${CITY_STAMPS.length} · 路边补给 ${state.stops.length} / ${CITY_STOPS.length} · 路遇 ${state.encounters.length} 次${state.mode === 'free' ? ' · 兜风闭环：打卡 + 歇脚 + 到家' : ''} · ${codexLine}`;
+  state.result = { mode: state.mode, km, elapsed: +t.toFixed(2), avg: avg == null ? null : +avg.toFixed(1), rating, timed, best, stamps: [...state.stamps], stops: [...state.stops], encounters: state.encounters.map(e => ({ ...e })), hornCount: state.hornCount || 0, photoCount: state.photoCount || 0, view: state.view, codex: { stamps: [...codexNow.stamps], stops: [...codexNow.stops], encounters: [...codexNow.encounters], runs: codexNow.runs }, autoDegraded: !!state.autoDegraded };
   syncModeLabels();
   showOverlay('result-screen', true);
 }
@@ -617,6 +656,28 @@ function applyQuality(q) {
   const nm = q === 'movie' ? '电影' : q === 'balanced' ? '均衡' : '流畅';
   if (UI['btn-quality']) UI['btn-quality'].textContent = '画质：' + nm;
   if (UI['ride-quality']) UI['ride-quality'].textContent = nm + '画质';
+}
+
+// 自动降档（2026-12-20，替代真机摸底的第一道保险）：帧率持续低于阈值 → 电影 → 均衡 → 流畅 逐级下调并提示；
+// 阈值/持续时间可用 URL 参数覆盖（?autofps=40&autoqsec=2，低端设备模拟用），?autoq=0 可关闭
+const CITY_AUTO_FPS = Math.max(1, parseFloat(params.get('autofps') || '24') || 24);
+const CITY_AUTO_SEC = Math.max(1, parseFloat(params.get('autoqsec') || '6') || 6);
+let cityAutoLowT = 0;
+function checkCityAutoQuality(statDt) {
+  if (state.lite || params.get('autoq') === '0' || state.phase !== 'playing' || state.paused || state.photoOn || state.dialogue || state.encounter) { cityAutoLowT = 0; return; }
+  const order = ['movie', 'balanced', 'fast'];
+  const idx = order.indexOf(state.quality);
+  if (frames.fps > 0 && frames.fps < CITY_AUTO_FPS && idx >= 0 && idx < order.length - 1) {
+    cityAutoLowT += statDt;
+    if (cityAutoLowT >= CITY_AUTO_SEC) {
+      const from = state.quality, to = order[idx + 1];
+      applyQuality(to);
+      state.autoDegraded = true; state.autoDegradedFrom = from; state.autoDegradedTo = to;
+      state.autoDegradedAt = +state.elapsed.toFixed(1); state.autoDegradedFps = +frames.fps.toFixed(1);
+      cityAutoLowT = 0;
+      toast(`帧率偏低，画质已自动切到「${to === 'balanced' ? '均衡' : '流畅'}」`, 2600);
+    }
+  } else cityAutoLowT = 0;
 }
 
 function updatePhysics(dt) {
@@ -824,7 +885,7 @@ function updateFx(dt, t) {
   }
   if (riderFallback) riderFallback.visible = !rider;
   const frozen = worldFrozen();
-  if (peds && !frozen) peds.update(dt, hero.s, t, false);
+  if (peds && !frozen) peds.update(dt, hero.s, t, false, (LOOKS[state.time] || LOOKS.day).rain || 0);
   if (traffic && !frozen) traffic.update(dt, hero.s);
   // 雨：暂停 / 退出确认时冻结雨线（不再下落）
   if (rainLines && rainLines.visible && dt > 0 && !frozen) {
@@ -1109,7 +1170,7 @@ async function main() {
   setLoader('加载 9 位 CC0 骨骼行人…', 0.72);
   let peopleModels = [];
   try { peopleModels = await loadPeople(undefined, { onProgress: (n, total) => setLoader(`加载骨骼行人 ${n}/${total}…`, 0.72 + 0.16 * n / total) }); } catch (e) { console.warn('[city] people load failed', e); }
-  peds = createCityPedestrians(scene, city, peopleModels, { count: 22, seed: 20261218, collides: (x, z) => map.collides(x, z, 0.25) });
+  peds = createCityPedestrians(scene, city, peopleModels, { count: 40, seed: 20261218, collides: (x, z) => map.collides(x, z, 0.25) });
   traffic = createCityTraffic(scene, city, { count: 10, seed: 7 });
 
   // 雨层 1：远景细线（LineSegments，跟随相机循环；R5 加长并带风斜，等粗白竖线问题由近景层补厚度层次）
@@ -1276,11 +1337,21 @@ async function main() {
     finish() { placeHeroAt(city.total - 39, 6.9); finishRide(); },
     renderNow() { renderFrame(0.016, true); return true; },
     renderFrame: (dt = 0.016) => renderFrame(dt, true),
-    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused, mode: state.mode }; },
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused, mode: state.mode, autoDegraded: !!state.autoDegraded }; },
     getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, reducedMotion: state.reducedMotion, turn: state.turn || null, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168, stamps: [...state.stamps], stops: [...state.stops], returning: !!state.returning, prompt: state.prompt ? state.prompt.id : null, view: state.view, photoOn: state.photoOn, photoCount: state.photoCount || 0, hornCount: state.hornCount || 0, dialogue: state.dialogue ? state.dialogue.stop.id : null, encounter: state.encounter ? state.encounter.id : null, encounterCount: state.encounters.length }; },
     cityInfo() { return { ...map.info(), ssrSelects: map.ssrSelects.map(o => o.name), ssrEnabled: !!(ssrPass && ssrPass.enabled), gtaoEnabled: !!(gtaoPass && gtaoPass.enabled), ssrOpacity: ssrPass ? ssrPass.opacity : 0 }; },
     peopleInfo() { return peds.info(); },
-    trafficInfo() { return { count: traffic.items.length }; },
+    trafficInfo() { return traffic.info(); },
+    codexInfo() { const c = loadCityCodex(); return { stamps: [...c.stamps], stops: [...c.stops], encounters: [...c.encounters], runs: c.runs || 0, totals: { stamps: CITY_STAMPS.length, stops: CITY_STOPS.length, encounters: ENCOUNTERS.length } }; },
+    // 只读：内容池清单（自动化可达性验证用，不含位置之外的隐藏数据）
+    contentInfo() {
+      return {
+        stamps: CITY_STAMPS.map(s => ({ id: s.id, s: s.s, name: s.name })),
+        stops: CITY_STOPS.map(s => ({ id: s.id, s: s.s, name: s.name })),
+        encounters: ENCOUNTERS.map(e => ({ id: e.id, title: e.title, choiceCount: (e.choices || []).length }))
+      };
+    },
+    resetCodex() { try { localStorage.removeItem(CITY_CODEX_KEY); } catch (e) {} return loadCityCodex(); },
     // 暂停冻结取证：车流位置快照 / 雨线首顶点快照
     freezeSample() {
       const tv = traffic.items.slice(0, 3).map(it => +it.s.toFixed(3));
@@ -1289,7 +1360,7 @@ async function main() {
       return { trafficS: tv, rain: rp, pedsX: pd, elapsed: +state.elapsed.toFixed(2) };
     },
     riderInfo() { return rider ? { ...rider.stats, loaded: true } : { loaded: false }; },
-    trafficInfo() { return { count: traffic.items.length }; },
+    autoQualityInfo() { return { degraded: !!state.autoDegraded, from: state.autoDegradedFrom || null, to: state.autoDegradedTo || null, at: state.autoDegradedAt ?? null, fps: state.autoDegradedFps ?? null, threshold: CITY_AUTO_FPS, seconds: CITY_AUTO_SEC, current: state.quality }; },
     riderBones() { return rider ? Object.fromEntries(Object.entries(rider.bones).map(([k, b]) => [k, b ? b.name : null])) : {}; },
     setRiderOffset(k, arr) { if (rider && rider.offsets[k]) { rider.offsets[k] = arr.slice(0, 3); return true; } return false; },
     setRiderPose(o = {}) { if (!rider) return false; Object.assign(rider.offsets, o); return true; },
@@ -1313,7 +1384,11 @@ async function main() {
     else { updateFx(dt, now / 1000); updateCamera(dt); updateHud(); }
     if (raw > 0) { fpsAcc += 1 / Math.max(raw, 0.0001); fpsCnt++; }
     statAcc += raw;
-    if (statAcc > 0.5) { statAcc = 0; frames.fps = fpsCnt ? fpsAcc / fpsCnt : 0; fpsAcc = 0; fpsCnt = 0; }
+    if (statAcc > 0.5) {
+      const statDt = statAcc; statAcc = 0;
+      frames.fps = fpsCnt ? fpsAcc / fpsCnt : 0; fpsAcc = 0; fpsCnt = 0;
+      checkCityAutoQuality(statDt);
+    }
     if (window.__city) window.__city._tick = (window.__city._tick || 0) + 1;
     requestAnimationFrame(loop);
   }

@@ -1,0 +1,10 @@
+[shot] vp-01-S3-主干道骑行.png
+[shot] vp-02-S4-推行.png
+[shot] vp-03-结算.png
+[PASS] 虚拟试玩·完整一局：仅按住虚拟油门（无传送/跳关/人工输入）从起点骑到终点并进入结算  {"wallSec":251.1,"finished":true,"distance":800,"ending":"体面的一天","crashes":0}
+[PASS] 虚拟试玩·五段章节顺序 S1→S2→S3→S4→S5；S4 步行街自动切推行（观察到 pushing 且低速）  {"order":"S1→S2→S3→S4→S5","sawPush":true,"maxSpeedKmh":25,"timeline":[{"s":"S1","t":0,"push":false},{"s":"S2","t":39.7,"push":false},{"s":"S3","t":62.6,"push":false},{"s":"S4","t":106,"push":true},{"s":"S5","t":214.6,"push":false}]}
+[PASS] 虚拟试玩·物理与数值自然推进：一路拧油门最高 ≥20 km/h；电量下降但未耗尽；游戏内时钟推进 ≈ 实际骑行秒数（误差 ≤15%）  {"maxSpeedKmh":25,"battery":[40,33.4],"clock":[55835,69319],"gameMinutes":224.7,"wallSec":251.1}
+[PASS] 虚拟试玩·见闻录边骑边解锁：全程解锁 5 条路段见闻 + 3 条时令见闻（夏/白天/晴），骑行中弹出「见闻录 +」提示  {"unlocked":9,"codexToasts":["见闻录 +「写字楼园区出口」","见闻录 +「晴天骑车最舒服」","见闻录 +「三分离主干道」","见闻录 +「推着电鸡逛步行街」","见闻录 +「深巷尽头的家」"],"hasAll":true}
+[PASS] 虚拟试玩·结算结局「体面的一天」；全程无控制台错误 / 页异常 / 失败请求，无自动降档  {"ending":"体面的一天","status":72,"fines":0,"fpsAvg":52.6,"autoDegraded":false}
+--- 汇总 ---
+虚拟试玩检查 5/5 通过；控制台错误 0 / 页面异常 0 / 失败请求 0

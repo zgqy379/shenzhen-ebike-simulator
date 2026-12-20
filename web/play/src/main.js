@@ -442,7 +442,7 @@ async function main() {
   let riderModel = null;
   if (SF3D_AVAILABLE.includes('rider_scooter')) { try { riderModel = await loadGLTFModel('rider_scooter_sf3d_8k.glb', { aniso, targetHeight: 1.72 }); } catch (e) {} }
   const traffic = createTraffic(scene, { seed: seed ^ 0x9e3779b9, count: 12, model: riderModel });
-  const pedestrians = createPedestrians(scene, { seed: seed ^ 0x51ed270b, count: 14 });
+  const pedestrians = createPedestrians(scene, { seed: seed ^ 0x51ed270b, count: 32 });
   if (params.get('ao') === '0') state.features.ao = false;
 
   // ---------- 相机 ----------
@@ -906,6 +906,23 @@ async function main() {
   let acc = 0, worldTime = 0, frameNo = 0;
   let fpsAcc = 0, fpsCount = 0, statAcc = 0;
   const frames = { calls: 0, tris: 0, fps: 0 };
+  // 自动降档（2026-12-20，替代真机摸底的第一道保险）：运行中帧率持续低于阈值 → 自动关闭最贵的 AO 并提示；
+  // 阈值/持续时间可用 URL 参数覆盖（?autofps=40&autoqsec=2，低端设备模拟用），?autoq=0 可关闭
+  const AUTO_FPS = Math.max(1, parseFloat(params.get('autofps') || '22') || 22);
+  const AUTO_SEC = Math.max(0.5, parseFloat(params.get('autoqsec') || '5') || 5);
+  let autoLowT = 0;
+  function checkAutoQuality(statDt) {
+    if (state.lite || params.get('autoq') === '0') { autoLowT = 0; return; }
+    if (state.phase !== 'playing' || state.paused || state.photoMode || !state.features.ao) { autoLowT = 0; return; }
+    if (state.fps > 0 && state.fps < AUTO_FPS) {
+      autoLowT += statDt;
+      if (autoLowT >= AUTO_SEC) {
+        state.features.ao = false; gtaoPass.enabled = false; hud.setQualityUI(false);
+        state.autoDegraded = true; state.autoDegradedAt = +(worldTime || 0).toFixed(1); state.autoDegradedFps = +state.fps.toFixed(1); autoLowT = 0;
+        hud.toast('帧率偏低，已自动关闭环境光遮蔽（画质）', 'warn', 2600);
+      }
+    } else autoLowT = 0;
+  }
 
   function stepSim(dt) {
     acc += dt;
@@ -1078,9 +1095,10 @@ async function main() {
     if (rawDt > 0) { fpsAcc += 1 / Math.max(rawDt, 0.0001); fpsCount++; }
     statAcc += rawDt;
     if (statAcc > 0.5) {
-      statAcc = 0;
+      const statDt = statAcc; statAcc = 0;
       frames.fps = state.fps = fpsCount ? fpsAcc / fpsCount : 0;
       fpsAcc = 0; fpsCount = 0;
+      checkAutoQuality(statDt);
     }
     if (window.__play) window.__play._tick = (window.__play._tick || 0) + 1;
     requestAnimationFrame(loop);
@@ -1236,7 +1254,7 @@ async function main() {
       };
     },
     getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },
-    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, climate: state.climateMeta ? state.climateMeta.label : null, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, photo: state.photoMode, lite: state.lite }; },
+    stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, worldTime, renderer: glInfo, weather: state.weather, climate: state.climateMeta ? state.climateMeta.label : null, camera: state.cameraMode, phase: state.phase, ao: state.features.ao, autoDegraded: !!state.autoDegraded, autoDegradedAt: state.autoDegradedAt ?? null, autoDegradedFps: state.autoDegradedFps ?? null, photo: state.photoMode, lite: state.lite }; },
     // 自检用：同一浏览器会话内切换反射 RT 尺寸做 A/B，避免不同会话间的机器负载差异。
     debugReflectionSize(w, h) {
       const rt = world.road.reflector.getRenderTarget();
@@ -1245,6 +1263,9 @@ async function main() {
     },
     audioState() { return audio.state(); },
     pedestriansInfo() { return pedestrians.info(); },
+    trafficInfo() { return traffic.info(); },
+    ecologyInfo() { const p = pedestrians.info(), t = traffic.info(); return { pedestrians: { count: p.count, archetypes: p.archetypes, states: p.states, drawCalls: p.drawCalls }, traffic: { count: t.count, states: t.states, kinds: t.kinds, wrongWay: t.wrongWay, overtakes: t.overtakes, pullovers: t.pullovers, yields: t.yields } }; },
+    codexInfo() { return sim.codexInfo(); },
     worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; },
     shopHighlightInfo() { const visible = []; for (const [id, grp] of shopHighlights) if (grp.visible) visible.push(id); return { visible, target: sim.state.shopPrompt ? sim.state.shopPrompt.id : null, visited: [...(sim.state.shopsVisited || [])], opacity: +shopHlMat.opacity.toFixed(2), visibleMat: shopHlMat.visible, count: shopHighlights.size }; },
     shopAnchorInfo() { const el = document.getElementById('shop-prompt'); return { anchor: lastShopAnchor ? { ...lastShopAnchor } : null, dataset: el ? { rawX: el.dataset.rawX || null, rawY: el.dataset.rawY || null, clamped: el.dataset.clamped || null } : null, rect: el ? (() => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, cx: (r.left + r.right) / 2 }; })() : null }; }

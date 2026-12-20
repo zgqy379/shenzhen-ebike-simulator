@@ -525,3 +525,12 @@
 - **P11**：采用 main 工作区「载具统一入口」线；`feat/p11-polish` 分支留档不合并。快门实测 1280×720 654,726 B、1024×700 512,558 B（旧记 638,087 B 有误）。
 - **干净导入**：2026-12-20 在 `.box-agent-scratch/clean-import-test/game`（Assets+Packages+ProjectSettings 副本，无 Library）跑团结批处理：37 个包解析 97.9 s、`error CS` 0、`[MetaHeal] scanned=701; fixed=0; allHexAfterFix=True; danglingRefs=45 (19)`；副本 `verify_meta_guids.py --root` PASS。修完 guid 后清 Library 重新导入不断链、不再写 Base64。
 - **CI**：main@`ed05c2b` 推送后 `CI Verify (static)` run 50590921262 **success**、`Web Play Smoke` run 50590921238 **success**（play-smoke + city-smoke 步骤均 success）；Android/WebGL Build 仍 queued。直连 github.com 被重置，推送需走本机代理 `127.0.0.1:7890`（`git -c http.proxy=... push`）。
+
+## Web 生态与体量补强（2026-12-20，实测）
+
+- **内容**：事件 58→**80**（68 扩展 = 32 自动 + 36 选择，池 S1 10/S2 24/S3 44/S4 22/S5 38）；见闻录 23→**70**（事件见闻运行时 45 + `codex.js` 街坊见闻 25：路段 5/店铺 7/四季 4/五时段 5/天气 4，20 s 累积 `evaluateCodex`）；城市 16 打卡 / 8 补给 / 16 路遇 + 跨局行记 `localStorage szdq_city_codex_v1`，`window.__city.contentInfo()` 只读清单。
+- **生态**：经典线 32 行人 7 类（commuter 7/phone 4/courier 4/student 6/elder 3/browser 4/vendor 4，10 InstancedMesh，状态机 walk/pause/browse/phone/vendor，雨量>0.3 撑伞 27）+ 12 车 2 类（delivery 9/commuter 3，2 辆逆行，cruise/overtake/pullover/yield）；城市线 40 行人 5 类（walker 24/browser 5/phone 5/jog 3/elder 3，9 draw call，雨夜撑伞 34/40）+ 10 车 2 类（外卖 4/通勤 6，pullover 临停 + 蛇形）。
+- **自动降档**：经典 `autofps=22/autoqsec=5` 持续低帧率→关 AO + toast；城市 `24 fps/6 s` 电影→均衡→流畅逐级 + toast；`autoq=0` 关闭，lite 跳过。
+- **修掉的真实 Bug**：①「罚款单」结局不可达（两次罚款 100 > 起始 50 + 全部收入 40 = 90，钱包必负；`computeEnding` 把 `fines>=2` 提到 `battery<=0||wallet<0` 前，push-home 区分罚款欠费/纯消费）；②城市车流 wrap 在玩家起点 s=40 被夹在 s=1 卡死 → `lo=max(2,heroS-150); hi=min(total-2,heroS+150)`；③打卡 st2 从 1040 移到 1250（避开 D-15 `resetToRoute` 停在 1043.5）；城市 hero 起始 s=40 不是 0。
+- **验证（2026-12-20 修复后全部重跑）**：`play-smoke` GPU/lite 各 **70/70**；`city-smoke` GPU **56/56**（60.8 fps、658 calls、1,577,356 tris）、lite **53/53**；`iteration-review` lite **58/58**；新增 `ecology-review` **19/19**、`content-review` **19/19**（7 结局逐一可达）、`device-matrix-review` **7/7**（5 视口+城市 2 视口）、`virtual-playtest` **5/5**（不传送只拧油门 251.1 s 跑完 800 m，S1→S2→S3→S4→S5，S4 推行，电量 40→33.4%，时钟 15:30→19:15，见闻录 9 条，结局「体面的一天」，均 52.6 fps，0 错误）。证据 `验收/M0/Web生态与体量-20261220/`（含 `验收报告.md`、`shots/`）。`web/play/sw.js` v10 + `precache-manifest.json` core 77 项 6.23 MB。
+- **评分口径（自评，保守）**：生态 65→89、内容 72→88、稳定 88→91；综合 80→**86（区间 84–88）**，未到 90——声音 72 与镜头/手感 80 未动且需真人听/试；设备矩阵是视口+触控模拟不是真机；M3 的 20–35 分钟单局、三语、30 分钟长跑未做。
