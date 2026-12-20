@@ -1,5 +1,5 @@
-// 街坊见闻录 · 骑出来的城市见闻（2026-12-20 生态与体量补强）
-// 事件产出 45 条见闻 + 这里 25 条「骑过、买过、熬过」自动解锁的见闻 = 见闻录总池 70 条（对齐需求 M3「见闻录 60+」的内容体量）。
+// 街坊见闻录 · 骑出来的城市见闻（2026-12-20 生态与体量补强；2026-12-21 全程线长局专属见闻 +8）
+// 事件产出 45 条见闻 + 这里 25 条「骑过、买过、熬过」自动解锁的见闻 + 8 条全程线长局专属 = 见闻录总池 78 条（对齐需求 M3「见闻录 60+」的内容体量）。
 // 本模块只做纯规则判定，不碰 DOM / Three.js；状态累积与事件派发在 sim.js。
 export const CODEX_SECTION = [
   { id: 'sec-S1', title: '写字楼园区出口', category: '路段', hint: '骑过 S1 园区出口' },
@@ -41,8 +41,21 @@ export const CODEX_CONDITIONS = [
   { id: 'cond-humid', key: 'humid', title: '回南天·墙在流汗', category: '天时' }
 ];
 
+// 全程线（6 趟 × 800 m 长局）专属见闻：只有跑长局才会解锁，给 20–35 分钟长线一个独立收集目标
+const longLegDone = (st, n) => !!(st && st.long && (st.legsCompleted || 0) >= n);
+export const CODEX_LONG = [
+  { id: 'long-leg1', title: '全程·下班出发', category: '全程', hint: '全程线第 1 趟到站', check: (st) => longLegDone(st, 1) },
+  { id: 'long-leg2', title: '全程·云起绕路', category: '全程', hint: '全程线第 2 趟到站', check: (st) => longLegDone(st, 2) },
+  { id: 'long-leg3', title: '全程·黄昏落雨', category: '全程', hint: '全程线第 3 趟到站', check: (st) => longLegDone(st, 3) },
+  { id: 'long-leg4', title: '全程·蓝调暴雨', category: '全程', hint: '全程线第 4 趟到站', check: (st) => longLegDone(st, 4) },
+  { id: 'long-leg5', title: '全程·入夜雷暴', category: '全程', hint: '全程线第 5 趟到站', check: (st) => longLegDone(st, 5) },
+  { id: 'long-leg6', title: '全程·台风前收工', category: '全程', hint: '全程线第 6 趟到站', check: (st) => longLegDone(st, 6) },
+  { id: 'long-weather', title: '全程·六种天气走一遭', category: '全程', hint: '全程线里经历晴、多云、小雨、暴雨、雷暴、台风前', check: (st) => !!(st && st.long && new Set(st.longWeathers || []).size >= 6) },
+  { id: 'long-all', title: '全程·六趟 4.8 km 骑完', category: '全程', hint: '全程线 6 趟全部骑完到家', check: (st) => !!(st && st.long && (st.legsCompleted || 0) >= 6) }
+];
+
 export const CODEX_ENTRIES = [
-  ...CODEX_SECTION, ...CODEX_SHOPS, ...CODEX_SEASONS, ...CODEX_TIMES, ...CODEX_CONDITIONS
+  ...CODEX_SECTION, ...CODEX_SHOPS, ...CODEX_SEASONS, ...CODEX_TIMES, ...CODEX_CONDITIONS, ...CODEX_LONG
 ];
 
 // 在某个季节 / 时段 / 天气里连续骑够 20 秒才解锁（避免切换气候的瞬间刷条）
@@ -69,6 +82,9 @@ export function evaluateCodex(st, env = {}) {
   for (const e of CODEX_CONDITIONS) {
     const keys = e.keys || [e.key];
     if (keys.some((k) => dwell('condition', k)) && !have(e.title)) out.push(e);
+  }
+  for (const e of CODEX_LONG) {
+    if (typeof e.check === 'function' && e.check(st) && !have(e.title)) out.push(e);
   }
   return out;
 }

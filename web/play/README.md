@@ -1,6 +1,6 @@
 # web/play · Web 端独立成品线（方案 B · 五段章节版）
 
-深圳电鸡模拟器的 Web 成品线：复用 `web/showcase/` 的 Three.js r160 渲染底座，在 **852 m 长街 / 800 m 路线** 上按「下班回家」五段章节推进（S1 写字楼园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街 → S5 城中村深巷到家），跑完整的操控、规则、**80 个事件库**、**70 条见闻录**（45 事件见闻 + 25 街坊见闻）、**四季 × 五时段 × 七种天气气候系统**、7 个结局、7 家店铺、**32 人 7 类行人 + 12 辆行为车流**、自动降档、音频/配乐、HUD、拍照模式、PWA 离线与结算闭环。真实地图模式 `city.html` 同步补齐 **40 人 5 类行人 + 10 辆 2 类车流临停 + 16 打卡 / 8 补给 / 16 路遇 + 跨局城市行记 + 自动降档阶梯**。
+深圳电鸡模拟器的 Web 成品线：复用 `web/showcase/` 的 Three.js r160 渲染底座，在 **852 m 长街 / 800 m 路线** 上按「下班回家」五段章节推进（S1 写字楼园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街 → S5 城中村深巷到家），跑完整的操控、规则、**80 个事件库**、**78 条见闻录**（45 事件见闻 + 25 街坊见闻 + 8 全程线专属）、**四季 × 五时段 × 七种天气气候系统**、7 个结局、7 家店铺、**32 人 7 类行人 + 12 辆行为车流**、自动降档、音频/配乐、HUD、拍照模式、PWA 离线与结算闭环。**全程线长局**（6 趟 × 800 m = 4.8 km，约 20–35 分钟，6 章 6 种天气，时钟 0.2x，每趟换电 +35%/心态 +4、店铺重置可复购）与短线 800 m 并存，两档共用同一开始界面。真实地图模式 `city.html` 同步补齐 **40 人 5 类行人 + 10 辆 2 类车流临停 + 16 打卡 / 8 补给 / 16 路遇 + 跨局城市行记 + 自动降档阶梯**。
 
 ## 启动
 
@@ -13,6 +13,7 @@ node web/checks/static-server.cjs
 # 气候组合参数：season=spring|summer|autumn|winter  time=day|golden|blue|night|late
 #              weather=clear|cloudy|light-rain|storm|thunder|typhoon|humid（也可用 &condition=）
 # 经典兼容场景：weather=night-rain|dusk-wet|day-clear|dusk-to-night（旧分享链接/回归入口）
+# 长局：?mode=long 让「开始骑行」默认进全程线（6 趟 4.8 km）；也可直接点开始界面右侧「全程线 6 趟 · 4.8 km / 20–35 分钟」按钮
 # 其他参数：ao=0  dpr=1  nosw=1  touch=1  lite=1  autofps=22  autoqsec=5  autoq=0（关闭自动降档；城市线默认阈值 24 fps / 6 s）
 # lite=1：CI 无 GPU 软件渲染用，跳过逐帧 GL 绘制/后处理/反射/阴影，仅按需由 __play.renderNow() 出图；正常游玩不要加
 ```
@@ -39,15 +40,16 @@ node web/checks/static-server.cjs
 | 气候系统 | **四季**（春/夏/秋/冬：树冠染色 + 春花瓣 72+浮尘 20 / 夏浮尘 32 / 秋落叶 54 / 冬萧瑟）× **五时段**（白天 15:30 / 黄昏 17:20 / 蓝调 18:05 / 入夜 19:30 / 深夜 22:30，太阳光强 9.96→6.57→1.22→0.25→0.21）× **七种天气**（晴/阴/小雨/暴雨/雷暴/台风前/回南天：各自雨量、湿度、风、反光、刹车倍率 1.0–1.4、闪电与碎屑粒子）；开始界面与暂停面板四行 chips 即时切换；骑行中事件驱动气候变化 2.2 s 平滑过渡；`?weather=` 经典四场景（雨夜霓虹/黄昏雨后/晴日街景/黄昏→入夜）保留兼容 |
 | 气候特效 | `climate_fx.js`：InstancedMesh 程序化 CanvasTexture 粒子（春花瓣/秋落叶/台风纸屑/夏春浮尘）、雷暴/暴雨随机闪电（瞬时定向补光 85 + 全屏闪蓝白 + 雷声样本 `thunderStrike()` + 反射刷新）、20 s 彩虹弧 ShaderMaterial（事件 F06 触发）；春/秋事件视觉 `petals/leaves` 爆发 6 s |
 | 气候事件 | 事件库 46 → 58 → **80 个**（12 个 M1 配置源 + 68 个 `events46.js` 扩展：32 自动 + 36 选择）。2026-12-20 新增 22 个：T11 洒水车 / T12 巷口倒车外卖车 / T13 通勤大巴并线 / T14 短隧道 / T15 前车急刹、R09 越线停车 / R10 夜行开灯 / R11 车把挂物、W10 秋老虎 / W11 穿堂风 / W12 寒潮夜雨、P13 广场舞阿姨 / P14 村口象棋 / P15 便利店小灯牌 / P16 代驾师傅 / P17 收摊肠粉摊、A09 导航卡死 / A10 雨衣卷进后轮、F12 深圳湾晚霞 / F13 霓虹雨夜 / F14 天台灯火 / F15 桥下光柱；`EVENT_CONTEXT` 按季节/时段/天气约束，`SECTION_EVENT_POOLS` 五段池 S1 10 / S2 24 / S3 44 / S4 22 / S5 38（80 个 id 全部入池），`eventMatchesClimate()` 可经 `__play.climateEventEligible(id)` 查询 |
-| 模拟 | 60 Hz 确定性：25 km/h 上限、4.5 s 0→20、3.2 m 干地刹车、1.8 m 最小转弯半径、≤18° 倾角、电量 1%/100 m、1 现实秒=1 游戏分钟；**80 个事件**（12 个 M1 配置源 + 68 个 `events46.js` 扩展，按五段事件池 + 气候上下文调度，段间隔 S1 20–30 s / S2 12–18 / S3 8–12 / S4 12–18 / S5 10–15）；**70 条见闻录**（45 条事件见闻 + 25 条街坊见闻 `codex.js`：5 路段 + 7 店味道 + 4 季 + 5 时段 + 4 天气，时令类需连续骑行 20 s 解锁，`sim.js` 每 15 帧/结算/进店/换段强制判定）；**7 个结局**（今天不宜骑车 / 推车回家 / 罚款单 / 狼狈的一天 / 平凡的一天 / 体面的一天 / **夜宵局**：心态≥60、无罚款、19:30 前到家且见闻含「夜宵局」，7 个结局各有自动化触发用例） |
+| 模拟 | 60 Hz 确定性：25 km/h 上限、4.5 s 0→20、3.2 m 干地刹车、1.8 m 最小转弯半径、≤18° 倾角、电量 1%/100 m；短线时钟 1 现实秒=1 游戏分钟；**80 个事件**（12 个 M1 配置源 + 68 个 `events46.js` 扩展，按五段事件池 + 气候上下文调度，段间隔 S1 20–30 s / S2 12–18 / S3 8–12 / S4 12–18 / S5 10–15；长局间隔 ×1.3 且自动事件优先未见过的事件）；**78 条见闻录**（45 条事件见闻 + 25 条街坊见闻 `codex.js`：5 路段 + 7 店味道 + 4 季 + 5 时段 + 4 天气 + 8 条全程线专属 `CODEX_LONG`：6 趟到站 / 六种天气 / 六趟 4.8 km，时令类需连续骑行 20 s 解锁，`sim.js` 每 15 帧/结算/进店/换段/换趟强制判定）；**7 个结局**（今天不宜骑车 / 推车回家 / 罚款单 / 狼狈的一天 / 平凡的一天 / 体面的一天 / **夜宵局**：心态≥60、无罚款、短线 19:30 前（长局 23:00 前）到家且见闻含「夜宵局」，7 个结局各有自动化触发用例） |
+| 全程线长局 | **6 趟 × 800 m = 4800 m，约 20–35 分钟**（虚拟试玩实测 25.3 分钟）；`LONG_LEGS` 6 章：下班出发(晴) → 云起绕路(多云) → 黄昏落雨(小雨) → 蓝调暴雨(暴雨) → 入夜雷暴(雷暴) → 台风前收工(台风前)，覆盖需求 M3「6 种天气全上」；时钟 0.2x，15:30 出发自然走过白天→黄昏→蓝调→入夜（实测 ≥4 个时段）；每趟到站：换电 +35%、心态 +4、位置/违规/事件/店铺冷却清零（店铺每趟可再消费）、章节卡淡入 + 天气 2.2 s 平滑过渡；事件气候突变在长局被屏蔽以保持章节天气与连续时钟；长局专属结算「全程 6/6 趟 / 中途换电 5 次 / 4800 m」与 `longBestTime/longRuns` 独立存档（不污染短线最佳）；`window.__play` 增 `startLong()/getModeInfo()`，`getHud()` 增章节卡字段 |
 | 输入/相机 | 键鼠 / 触屏 / 手柄；追尾 / 第一人称（隐藏骑手与风挡，车把 3D 数字仪表）/ 远景；两个电影镜头 `cine-side`、`cine-front`（触发后 3 s 自动回落，T03 迎面事件自动切迎面）；速度 FOV、抖动、Q 回头 |
 | 音频（五层总线） | `web/play/audio/` 48 项 Ogg Opus（4.42 MB，清单 `manifest.json`）：**4 轨 90 BPM 分层配乐**（主线/紧张/拥挤节奏/到家释放，相位对齐同步循环，按 S1–S5/菜单/结算/事件张力/暂停/拍照做权重与 ducking；缺资产时回退 90 BPM 振荡器兜底）+ **11 路环境层**（城市底噪/远车流/空调外机/主干道/夜街/暴雨/跨线桥/远处工地 + S1 园区/S4 步行街/S5 城中村，随路段/天气/雨量加权）+ **连续电机**（电频率 `f_e=5.0841 Hz/(km/h)` 两套 PeriodicWave 交叉 + saw body + 6 阶啸叫带通 + `motor_ride.ogg` 18.0–21.965 s 循环样本随速变调 + 胎噪/风噪/链条随速度）+ 载具一次性（油门/刹车/转向/新国标喇叭）+ 事件 cue 映射（T/R/W/P/A/F 共 46 事件与结果反馈，含碰撞/摔倒/支付）+ UI 点击/确认/返回/快门；合成卷积混响 + 总压缩器；可开关静音；AI 骑手在 SF3D `rider_scooter` 可用时替换为 GLB 模型 |
 | 街景生命 | **32 个行人 / 7 类**（通勤 7·手机 4·外卖 4·学生 6·老人 3·橱窗浏览 4·摊主 4；10 个 InstancedMesh：躯干/头/双腿/双臂/包/手机/伞面/伞杆，10 draw call）：状态机 walk↔pause（玩手机驻足抬手亮屏）、browse↔phone 橱窗浏览切换、S4/S5 固定摊主、雨量 >0.3 时 27/32 人撑伞；**12 辆行为车流 / 2 类**（外卖·通勤）：2 辆逆行（x∈[-6.6,-6.1] 沿 +z 迎面）、外卖车经店门口 50% 概率靠边临停 4–7 s、同车道前车慢时借道超车 +12%、玩家在正前方 1.2–6 m 时 30% 概率减速跟车礼让，另保留玩家附近 11 m 横向避让；行道树共享 3 个 `MeshStandardMaterial` 按季节染色（`sections.treeMats` / `leafMat`）；`world.js` 店铺名去除真实品牌（沙县小吃 → 虚构「巷口云吞面」） |
 | 自动降档 | 经典线：运行中帧率持续低于 `autofps`（默认 22 fps）达 `autoqsec`（默认 5 s）→ 自动关闭 GTAO/AO 并 toast「帧率偏低，已自动关闭环境光遮蔽（画质）」，`stats().autoDegraded/autoDegradedAt/autoDegradedFps` 可查；城市线：持续低于 24 fps / 6 s → 电影 → 均衡 → 流畅 逐级下调并提示，`autoQualityInfo()` 可查；`?autoq=0` 关闭，`lite=1` 按设计不启用；用于替代真机摸底的第一道保险 |
-| 店铺互动 | 7 家沿街店铺（糖水铺/柠檬茶/牛肉丸/猪脚饭/肠粉/便利店/烧烤）：减速 ≤8.5 km/h 靠近提示，按 E 消费加心态/耗时，每店一次 |
+| 店铺互动 | 7 家沿街店铺（糖水铺/柠檬茶/牛肉丸/猪脚饭/肠粉/便利店/烧烤）：减速 ≤8.5 km/h 靠近提示，按 E 消费加心态/耗时；短线每店每局一次，长局每趟重置后可再买（6 趟最多 6 次/店） |
 | 拍照模式 | `Tab` 暂停 + 隐藏 HUD + 取景框；拖动旋转、滚轮缩放、`Enter` 导出 JPEG 下载 |
 | 存档 | 跨局 localStorage 见闻录 + 最佳记录；`SZDQ1-…` 校验存档码导出/导入（开始界面可粘贴恢复） |
-| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（缓存名 `szdq-web-play-v10`；两层预缓存：安装时缓存 `precache-manifest.json` 核心壳 **77 项 6.23 MB**（含 `src/codex.js`），激活接管后并发 6 后台预热 `precache-manifest-assets.json` 素材 **79 项 32.18 MB**，含 Draco 解码器、压缩 GLB、两枚 UI 字体、48 项音频资产/`audio/manifest.json`、`climate.js`/`climate_fx.js`/`codex.js` 与真实地图模式 `city.html`/`city_main.js`/`city_map.js`/`characters.js`/`city-route.json`/主角与 9 个行人 GLB/4 个 vendor 模块）；当前离线刷新可完整加载 |
+| PWA/离线 | `manifest.webmanifest` + `icon.svg` + `sw.js`（缓存名 `szdq-web-play-v11`；两层预缓存：安装时缓存 `precache-manifest.json` 核心壳 **77 项 6.25 MB**（含 `src/codex.js`），激活接管后并发 6 后台预热 `precache-manifest-assets.json` 素材 **79 项 32.18 MB**，含 Draco 解码器、压缩 GLB、两枚 UI 字体、48 项音频资产/`audio/manifest.json`、`climate.js`/`climate_fx.js`/`codex.js` 与真实地图模式 `city.html`/`city_main.js`/`city_map.js`/`characters.js`/`city-route.json`/主角与 9 个行人 GLB/4 个 vendor 模块）；当前离线刷新可完整加载 |
 | 图生3D | `scooter_sf3d_8k.glb` 已接入 S1/S2/S4 停放车（Draco 压缩 345 KB，`DRACOLoader` 本地解码）；`delivery_box_sf3d_8k.glb` Draco 226 KB；其余 4 件（骑手/摊车/行道树/三轮）受 SF3D 匿名 ZeroGPU 日配额限制，暂用程序化兜底并已在 `SF3D_AVAILABLE` 门控避免 404 |
 | 调试 API | `window.__play`：`start/restart/pause/resume/setWeather/setClimate/getWeather/getClimate/climateEventEligible/lightning/clearLightning/rainbow/setCamera/cinematic/setPhoto/photoOrbit/photoZoom/photoCapture/interact/triggerEvent/choose/teleport/setClock/setSpeed/setCollisions/finish/exportSaveCode/importSaveCode/getState/getEvent/getHud/getCamera/getSections/setSection/stats/audioState/worldInfo/pedestriansInfo/ecologyInfo/trafficInfo/codexInfo/getChronicle/renderNow` 等；`getWeather()/getClimate()` 返回 `{selection, meta, transition, current:{exposure,sun,hemi,rain,wind,wetness,reflect,env,condition,...}, fx:{petals,leaves,debris,motes,rainbowSec,rainbowVisible}, brakeMul, lightningPulse, foliage}`；`ecologyInfo()` 返回 `{pedestrians:{count,archetypes,states,drawCalls}, traffic:{count,states,kinds,wrongWay,overtakes,pullovers,yields}}`（行人逐个明细与 `umbrellaVisible` 在 `pedestriansInfo()`，车辆明细在 `trafficInfo()`）；`codexInfo()` 返回 `{pool, titles, accum, unlockedCount}`；`stats()` 含 `autoDegraded/autoDegradedAt/autoDegradedFps` |
 
@@ -57,11 +59,11 @@ node web/checks/static-server.cjs
 | --- | --- |
 | `index.html` | HUD / 开始 / 暂停 / 结算 / 拍照取景框 / 触屏控件 / 存档码导入与样式 |
 | `src/main.js` | 渲染管线（RenderPass → GTAO → Bloom → Grade → OutputPass）、固定步长循环、相机（追尾/第一人称/远景/2 电影/拍照轨道）、碰撞、事件/音频/HUD 绑定、3D 仪表、拍照导出、存档码、PWA 注册、`window.__play` |
-| `src/sim.js` | 确定性 60 Hz 模拟、天气规则与连续时段曲线、组合气候规则/上下文与事件上下文过滤、违规检测、五段 `SECTIONS`/推车/收窄、事件调度（合并 80 事件）、7 家店铺、7 结局判定、见闻录接入（`tickCodex` 每 15 帧 / 结算 / 进店 / 换段强制判定，season/time/condition 连续骑行 20 s 累积） |
+| `src/sim.js` | 确定性 60 Hz 模拟、天气规则与连续时段曲线、组合气候规则/上下文与事件上下文过滤、违规检测、五段 `SECTIONS`/推车/收窄、事件调度（合并 80 事件）、7 家店铺、7 结局判定、见闻录接入（`tickCodex` 每 15 帧 / 结算 / 进店 / 换段 / 换趟强制判定，season/time/condition 连续骑行 20 s 累积）、**全程线长局**（`LONG_LEGS/LONG_LAPS/LONG_TOTAL_LENGTH/LONG_CLOCK_SCALE/LONG_HOME_DEADLINE`、`reset({long})`、`startNextLeg()` 换电/心态/店铺重置、累计里程与 `legSplits`、事件气候突变在长局屏蔽） |
 | `src/climate.js` | 四季 × 五时段 × 七种天气：`SEASONS/TIMES/CONDITIONS`、`composeClimate({season,time,condition,clockSec})`（扩展 `showcase/presets.js` 的完整预设、颜色混合、条件/季节修饰、湿路反光/刹车/雨量/风/曝光/雾）、`blendPresets` 过渡、`eventMatchesClimate` 上下文约定与 `LEGACY_META/legacyPreset/selectionFromLegacy` |
 | `src/climate_fx.js` | `createClimateFx(scene)`：花瓣/落叶/纸屑/浮尘 4 组 InstancedMesh + 程序化 CanvasTexture、随机闪电定时、彩虹弧 ShaderMaterial；`update()` 返回 `{lightning, counts, rainbow, rainbowSec}`，`burst()/setRainbow()/state()` |
 | `src/events46.js` | 68 个扩展事件（T/R/W/P/A/F 各线：32 自动 + 36 选择，合计 80）、选择结果表、自动事件表、默认稳妥项、五段事件池、`EVENT_CONTEXT` 气候上下文规则 |
-| `src/codex.js` | 25 条街坊见闻录（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气）与 `evaluateCodex(state,{climate,accum})` 判定（时令类需满 20 s；已拥有不重复解锁） |
+| `src/codex.js` | 33 条街坊/长局见闻录（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气 + 8 条全程线专属 `CODEX_LONG`）与 `evaluateCodex(state,{climate,accum})` 判定（时令类需满 20 s；已拥有不重复解锁；长局条目仅 `long=true` 达成条件后解锁） |
 | `src/config.js` | 读取 `game/Assets/Config/` 18 个配置源 + 需求基准兜底 |
 | `src/input.js` | 键盘 / 触屏 / 手柄统一输入抽象与边沿事件（E/C/Tab/Enter/1-3） |
 | `src/hud.js` | DOM HUD、事件卡、暂停/结算面板、店铺提示、拍照 UI、配乐/画质按钮 |
@@ -90,9 +92,11 @@ $env:SZDQ_SMOKE_LITE='1'; $env:SZDQ_BROWSER_ARGS='--use-angle=swiftshader,--enab
 ```powershell
 cd web/checks
 node ecology-review.cjs          # 19 项：行人状态机/雨伞/车流逆行·临停·超车·礼让/经典与城市自动降档（GPU，约 4 分钟；SZDQ_SMOKE_LITE=1 跳过自动降档）
-node content-review.cjs          # 19 项：见闻录 70 条池与 25 条逐条可达、5 段+7 店实机解锁、7 个结局逐一触发、城市 16 打卡/8 补给/16 路遇全可达 + 跨局行记
+node content-review.cjs          # 19 项：见闻录 78 条池与 33 条逐条可达（含 8 条长局专属）、5 段+7 店实机解锁、7 个结局逐一触发、城市 16 打卡/8 补给/16 路遇全可达 + 跨局行记
 node device-matrix-review.cjs    # 7 项：1920×1080 / 1366×768 / 1280×720 / 844×390 触控 / 390×844 竖屏 + 城市 1920×1080·1366×768
-node virtual-playtest.cjs        # 5 项：不传送不跳关，只按油门从起点骑到结算（约 4 分钟真实时间），验证五段/推行/电量/时钟/见闻录/结局/稳定性
+node virtual-playtest.cjs        # 5 项：短线不传送不跳关，只按油门从起点骑到结算（约 4 分钟真实时间），验证五段/推行/电量/时钟/见闻录/结局/稳定性
+node long-run-review.cjs         # 17 项：全程线快速逻辑验收（GPU，约 1 分钟）——6 趟逐趟过界、换电/心态/天气/章节卡/店铺重置复购/长局 8 条见闻录/结算 4800 m 6/6 趟 换电 5 次/时钟 0.2x 实测/结束口径/?mode=long
+node virtual-playtest-long.cjs   # 6 项：全程线真实时间整局虚拟试玩（约 25 分钟，只按油门不传送），验证 20–35 分钟墙钟、6 章 6 天气、时段推进、8 条长局见闻录、结算与稳定性
 ```
 
 ## 状态与边界
@@ -102,6 +106,14 @@ node virtual-playtest.cjs        # 5 项：不传送不跳关，只按油门从�
 - 音频本轮升级为五层总线（48 项 Ogg Opus / 4.42 MB；分层配乐、环境层、连续电机、事件库、UI 音效），自动回归 55/55；**听感与配乐审美仍待用户试听验收**——无声卡无头环境只验证了资产解码、总线状态、权重调度、电机频率/增益数值与触发记录，未验证真实扬声器听感；真实移动 GPU/手机扬声器未测。离线试听样带 `验收/M0/Web音频升级-20261217/audio-demo-preview.mp3`（60 s，−16.0 LUFS / peak −1.6 dBFS）是脚本用同批资产混音的结构参考，不是浏览器实时录音。
 - 音频源在 `音频/M1五层/` 与 `音频/电机声/`；`tools/audio/build_web_audio.py` 负责转码/原创合成并重写 `web/play/audio/`、`manifest.json` 与试听样带；改源后重跑脚本并跑一遍 `play-smoke.cjs`。
 - 未做/未验证：KTX2（无 `toktx` 转码工具，仅落地 Draco）、真实移动 GPU 帧率（仅 844×390 视口模拟）、4 件 SF3D 资产（匿名 ZeroGPU 配额限制，程序化兜底）、录制编曲配乐（当前为程序化合成/分轨）。真实地图模式（下节）已落地高模骑手 + 骨骼 IK、9 个行人骨骼动画、GTAO + SSR + Bloom 后处理链与开放街区，但仍不宣称 GTA6/3A 级。
+
+## 全程线 · 20–35 分钟长局（2026-12-20）
+
+- **入口**：开始界面「开始骑行」右侧新增「全程线 6 趟 · 4.8 km 20–35 分钟」按钮（触屏与桌面同高，844×390 触屏四行气候 chips + 两个开始按钮 + 城市入口仍同屏无内部滚动）；URL `?mode=long` 时点「开始骑行」也进长局；结算页「再骑一次」与暂停页「重新开始」沿用当前模式。
+- **玩法**：6 趟 × 800 m 压缩街区（`LONG_LEGS`），每趟一个叙事章节 + 一种天气：下班出发(晴) → 云起绕路(多云) → 黄昏落雨(小雨) → 蓝调暴雨(暴雨) → 入夜雷暴(雷暴) → 台风前收工(台风前)；时钟 0.2x（1 现实秒 = 0.2 游戏分钟），15:30 出发 6 趟自然走过白天→黄昏→蓝调→入夜；每趟到站换电 +35%、心态 +4（上限 100）、位置回 S1 起点、违规/事件/店铺冷却清零（每趟可重新进店消费一次）、章节卡淡入 6.2 s + 天气 2.2 s 平滑过渡；每趟到站解锁一条「全程·」见闻录，另设「六种天气走一遭」「六趟 4.8 km 骑完」2 条，共 8 条长局专属见闻录。长局事件间隔放宽 1.3 倍并优先排未见过的事件（提高 80 事件的长线覆盖率）；事件自带的「天气突变/入夜」在长局不生效，保持章节天气与连续时钟。长局到家截止放宽至 23:00（短线保持 19:30），20:00 到家且无罚款、心态 ≥70 仍可「体面的一天」。
+- **结算与存档**：结果页 kicker 标「全程线 6 / 6 趟」，统计追加「全程趟数 6 / 6 趟」「中途换电 5 次」，本地最佳显示「长局最快到家 + 全程 N 局」；`localStorage szdq_web_best_v2` 新增 `longRuns/longBestTime/longBestTimeSec`，不改写短线 `bestTime*`。
+- **验收**：`long-run-review.cjs` **17/17**（快速逻辑：6 趟逐趟过界、换电/心态/天气/章节卡/店铺重置复购/8 条长局见闻录/结算 4800 m·6 趟·换电 5 次/时钟 0.2x 实测/?mode=long/20:00 长短线结局口径差异）；`virtual-playtest-long.cjs` **6/6**（真实时间只按虚拟油门不传送跑完 6 趟，约 25.3 分钟，验证墙钟 20–35 分钟、6 章 6 天气、时段推进、8 条见闻录、体面的一天、0 错误、不降档）。证据 `验收/M0/Web长局-20261220/`（两份 JSON、验收报告、6 张章节卡截图 + 暴雨步行街推行 + 结算截图）。
+- **边界**：长局是「6 趟 × 800 m 压缩街区」拼接，不是需求 5.6 km 连续新路线；6 趟共用同一街景，靠天气/时段/章节叙事/店铺重置/事件顺序制造差异；音频听感、镜头手感仍未改动。
 
 ## 真实地图模式（`city.html`，2026-12-18）
 

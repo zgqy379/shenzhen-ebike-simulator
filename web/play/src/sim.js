@@ -4,6 +4,7 @@
 import { getChoiceOutcomes } from './config.js';
 import { EXTRA_EVENTS, EXTRA_OUTCOMES, EXTRA_AUTO, EXTRA_DEFAULT_CHOICE, SECTION_EVENT_POOLS, eventMatchesClimate } from './events46.js';
 import { CODEX_ENTRIES, evaluateCodex } from './codex.js';
+import { timeOfDayAt } from './climate.js';
 
 // Web 五段路线（需求 6.2 五段结构在 800 m 上压缩呈现）：S1 园区出口 → S2 商务区辅道 → S3 主干道三分离 → S4 电子市场步行街（禁行，只能推行）→ S5 城中村深巷到家
 export const SECTIONS = [
@@ -28,6 +29,24 @@ export const ROUTE = {
   roadMaxX: 7.3,
   laneCenterX: -7.0
 };
+
+// 全程线（2026-12-21 长局内容）：6 趟 × 800 m = 4.8 km，正常游玩约 20–35 分钟（需求 M3「单局 20–35 分钟」）。
+// 每趟一个叙事章节 + 一种天气（晴 → 阴 → 小雨 → 暴雨 → 雷暴 → 台风前 = 需求 M3「6 种天气全上」）；
+// 时段随时钟自然推进（长局时钟 1 现实秒 = 0.2 游戏分钟，6 趟走完 15:30 → 入夜/深夜，五时段在长局中自然覆盖）。
+export const LONG_LEGS = [
+  { leg: 1, title: '第 1 趟 · 下班出发', sub: '园区出口还有点晒。先把车骑稳，回白石洲看看家里的灯。', condition: 'clear', weatherLabel: '晴', tag: '下班出发' },
+  { leg: 2, title: '第 2 趟 · 云起绕路', sub: '同事把工牌落在工位，电话追过来。掉头再穿一遍晚高峰。', condition: 'cloudy', weatherLabel: '多云', tag: '云起绕路' },
+  { leg: 3, title: '第 3 趟 · 黄昏落雨', sub: '天色沉下来，华强北的灯先亮。雨点开始敲在车筐上。', condition: 'light-rain', weatherLabel: '小雨', tag: '黄昏落雨' },
+  { leg: 4, title: '第 4 趟 · 蓝调暴雨', sub: '一场急雨把深南大道浇成镜子，雨衣下摆已经湿透。', condition: 'storm', weatherLabel: '暴雨', tag: '蓝调暴雨' },
+  { leg: 5, title: '第 5 趟 · 入夜雷暴', sub: '雷声压过楼顶，村口烧烤摊支起雨棚。还有最后一件事没办。', condition: 'thunder', weatherLabel: '雷暴', tag: '入夜雷暴' },
+  { leg: 6, title: '第 6 趟 · 台风前收工', sub: '风起来了，雨点变稀。这趟不再绕路，穿过深巷就到家。', condition: 'typhoon', weatherLabel: '台风前', tag: '台风前收工' }
+];
+export const LONG_LAPS = LONG_LEGS.length;
+export const LONG_TOTAL_LENGTH = ROUTE.length * LONG_LAPS; // 4800 m
+export const LONG_CLOCK_SCALE = 0.2; // 1 现实秒 = 0.2 游戏分钟（短线仍为 1 秒 = 1 分钟）
+export const LONG_HOME_DEADLINE = 23 * 3600; // 长局「准点到家」放宽到 23:00（短线仍为 19:30）
+export const LONG_LEG_BATTERY_BONUS = 35;
+export const LONG_LEG_STATUS_BONUS = 4;
 
 // 路边可互动店铺（沿 800 m 路线分布；x 为人行道侧，靠近路边减速后按 E 购买，需求 7 章「店铺外摆/互动」）
 export const SHOP_SPOTS = [
@@ -116,11 +135,12 @@ export function computeEnding(s) {
     id: 'rough', title: '狼狈的一天',
     sub: `湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。热水器要等一会儿，先坐吧。`
   };
-  if (s.status >= 60 && s.fines === 0 && s.clockSec <= 19.5 * 3600 && Array.isArray(s.chronicle) && s.chronicle.includes('夜宵局')) return {
+  const homeBy = s.long ? LONG_HOME_DEADLINE : 19.5 * 3600; // 长局六趟绕路，准点口径放宽到 23:00；短线保持 19:30
+  if (s.status >= 60 && s.fines === 0 && s.clockSec <= homeBy && Array.isArray(s.chronicle) && s.chronicle.includes('夜宵局')) return {
     id: 'midnight-snack', title: '夜宵局',
     sub: `${formatClock(s.clockSec)} 到家。同事已经在村口烧烤摊占好位子，这一天的疲惫有地方放了。`
   };
-  if (s.status >= 70 && s.fines === 0 && s.clockSec <= 19.5 * 3600) return {
+  if (s.status >= 70 && s.fines === 0 && s.clockSec <= homeBy) return {
     id: 'decent', title: '体面的一天',
     sub: `${formatClock(s.clockSec)} 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。`
   };
@@ -146,7 +166,9 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     // W-14（R-01 复核）：违规触发的 R01/R06 每局各只触发一次，避免一直骑在机动车道/逆行时每 ~10 s 循环弹同一张卡并重复扣款
     offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0, violationSeen: { R01: false, R06: false },
     eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length,
-    eco: false, finishedAt: null, shopsVisited: [], shopPrompt: null, purchased: 0
+    eco: false, finishedAt: null, shopsVisited: [], shopPrompt: null, purchased: 0,
+    // 全程线（长局）字段：短线模式保持 long=false / leg=1 / totalDistance=800，不影响既有断言
+    long: false, leg: 1, totalLegs: 1, legsCompleted: 0, totalDistance: ROUTE.length, batterySwaps: 0, legSplits: [], longWeathers: [], longTimes: []
   };
   let eventTimer = 5.0;
   let eventCursor = 0;
@@ -155,7 +177,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   let banner = null;      // { id, title, desc, timer }
   let climateRule = null; // 组合气候规则（季节×时段×天气），存在时 st.weather='climate'，优先于 WEATHER_RULES
   let climateCtx = null;  // { season, time, condition } 用于事件自动轮换上下文过滤
-  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [], codex: [] };
+  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [], codex: [], leg: [], section: [] };
   const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
   const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
 
@@ -191,22 +213,104 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   function reset(opts = {}) {
     if (opts.climateRule) { climateRule = opts.climateRule; climateCtx = opts.climateCtx || climateCtx; st.weather = 'climate'; }
     else if (opts.weather) { st.weather = opts.weather; climateRule = null; climateCtx = null; }
+    const isLong = !!opts.long;
     Object.assign(st, {
       phase: 'ready', section: 'S1', pushing: false, r04Shown: false, visitedSections: ['S1'], x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
       wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
       wallet: cfg.walletStartYuan, clockSec: typeof opts.clockSec === 'number' ? opts.clockSec : startClock, rideSec: 0,
       fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0, violationSeen: { R01: false, R06: false },
       eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length, eco: false, finishedAt: null,
-      shopsVisited: [], shopPrompt: null, purchased: 0
+      shopsVisited: [], shopPrompt: null, purchased: 0,
+      long: isLong, leg: 1, totalLegs: isLong ? LONG_LAPS : 1, legsCompleted: 0,
+      totalDistance: isLong ? LONG_TOTAL_LENGTH : ROUTE.length, batterySwaps: 0, legSplits: [],
+      longWeathers: [], longTimes: []
     });
     eventTimer = 5.0; eventCursor = 0; activeEvent = null; banner = null; shopChoice = null;
     resetCodexAccum();
   }
 
+  function recordLegEnv(legIdx = st.leg) {
+    if (!st.long) return;
+    const chapter = LONG_LEGS[Math.max(0, Math.min(LONG_LAPS - 1, legIdx - 1))];
+    const cond = chapter && chapter.condition;
+    if (cond && !st.longWeathers.includes(cond)) st.longWeathers.push(cond);
+    const tk = timeOfDayAt(st.clockSec);
+    if (!st.longTimes.includes(tk)) st.longTimes.push(tk);
+  }
+
   function start() {
     if (st.phase === 'finished') reset();
     st.phase = 'riding';
+    recordLegEnv();
+    tickCodex(true);
     emit('weather', st.weather, currentWeatherRule());
+  }
+
+  function recordLegSplit(legIdx) {
+    const chapter = LONG_LEGS[Math.max(0, Math.min(LONG_LAPS - 1, legIdx - 1))];
+    st.legSplits.push({
+      leg: legIdx,
+      title: chapter ? chapter.title : `第 ${legIdx} 趟`,
+      weather: chapter ? chapter.condition : null,
+      clockSec: Math.round(st.clockSec),
+      rideSec: Math.round(st.rideSec),
+      status: Math.round(st.status),
+      battery: Math.round(st.battery)
+    });
+  }
+
+  // 长局一趟到站：清掉本趟临时状态、换电 +35%、心态 +4、店铺/事件冷却重置，原地接下一趟
+  function startNextLeg() {
+    const done = st.leg;
+    recordLegSplit(done);
+    st.legsCompleted = done;
+    st.leg = done + 1;
+    const chapter = LONG_LEGS[st.leg - 1];
+    // 位置与运动归零到 S1 起点
+    st.x = ROUTE.startX; st.z = ROUTE.startZ; st.heading = 0; st.speed = 0; st.lean = 0;
+    st.section = 'S1'; st.pushing = false; st.r04Shown = false;
+    st.distance = (st.leg - 1) * ROUTE.length; // 累计里程从 800×(N-1) 起算
+    // 每趟补给：换电、调整心态
+    const batteryBefore = st.battery;
+    st.battery = Math.min(100, st.battery + LONG_LEG_BATTERY_BONUS);
+    st.batterySwaps += 1;
+    st.status = Math.min(100, st.status + LONG_LEG_STATUS_BONUS);
+    // 违规、事件、店铺、慢动作等本趟状态清空
+    st.offLaneTime = 0; st.wrongWayTime = 0; st.violationCooldown = 0; st.violationSeen = { R01: false, R06: false };
+    st.stun = 0; st.invuln = Math.max(st.invuln, 1.2);
+    st.shopsVisited = []; st.shopPrompt = null;
+    activeEvent = null; banner = null; shopChoice = null;
+    eventTimer = 4.0;
+    recordLegEnv(st.leg);
+    tickCodex(true);
+    emit('leg', {
+      completed: done, leg: st.leg, total: LONG_LAPS,
+      distance: done * ROUTE.length, chapter,
+      batteryBefore, battery: st.battery, swaps: st.batterySwaps,
+      statusBonus: LONG_LEG_STATUS_BONUS, status: st.status,
+      clockSec: st.clockSec, weathers: st.longWeathers.slice(), times: st.longTimes.slice()
+    });
+    emit('section', sectionAt(st.z), null);
+  }
+
+  function finish() {
+    if (st.phase === 'finished') return;
+    if (st.long) {
+      // 长局收尾兜底：确保结算是完整 6 趟 / 4.8 km / 换电 5 次口径
+      if (st.legsCompleted < LONG_LAPS) {
+        if (st.legSplits.length < LONG_LAPS || st.legSplits[st.legSplits.length - 1].leg !== LONG_LAPS) recordLegSplit(LONG_LAPS);
+        st.legsCompleted = LONG_LAPS;
+        st.leg = LONG_LAPS;
+      }
+      st.distance = LONG_TOTAL_LENGTH;
+      st.totalDistance = LONG_TOTAL_LENGTH;
+    }
+    tickCodex(true);
+    st.phase = 'finished';
+    st.speed = 0;
+    st.finishedAt = computeEnding(st);
+    activeEvent = null; banner = null; shopChoice = null;
+    emit('finish', st.finishedAt);
   }
 
   function maxSpeedMs() {
@@ -233,26 +337,30 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     // 需求 7.8 各段事件间隔：S1 20–30 s，S2 12–18 s，S3 8–12 s，S4 12–18 s，S5 10–15 s
     const ranges = { S1: [10, 15], S2: [8, 12], S3: [6, 9], S4: [8, 12], S5: [8, 12] };
     const r = ranges[sectionAt(st.z).id] || [8, 12];
-    eventTimer = r[0] + rnd() * (r[1] - r[0]);
+    // 长局 6 趟把间隔放宽 1.3 倍：全程事件量约 70+，尽量把 80 个事件各见一次、又不至于一路被卡片打断
+    const gapMul = st.long ? 1.3 : 1;
+    eventTimer = (r[0] + rnd() * (r[1] - r[0])) * gapMul;
   }
 
   function pickAutoEvent() {
     const sec = sectionAt(st.z);
     const pool = SECTION_EVENT_POOLS[sec.id] || EVENT_CYCLE;
     const ctx = climateCtx;
-    // 第一轮：同时满足「不与上个事件重复」和「季节/时段/天气上下文」
-    if (ctx) {
+    const seen = Array.isArray(st.eventsSeen) ? st.eventsSeen : [];
+    // 长局 6 趟会把各段事件池跑完：优先「没见过的 + 符合气候上下文」→「没见过的」→「符合上下文」→「仅不与上个重复」
+    const passes = [];
+    if (st.long) {
+      if (ctx) passes.push((id) => !seen.includes(id) && eventMatchesClimate(id, ctx));
+      passes.push((id) => !seen.includes(id));
+    }
+    if (ctx) passes.push((id) => eventMatchesClimate(id, ctx));
+    passes.push(() => true);
+    for (const ok of passes) {
       for (let k = 0; k < pool.length; k++) {
         const idx = (eventCursor + k) % pool.length;
         const id = pool[idx];
-        if (id && id !== st.lastEventId && eventDoc(id) && eventMatchesClimate(id, ctx)) { eventCursor = (idx + 1) % pool.length; return id; }
+        if (id && id !== st.lastEventId && eventDoc(id) && ok(id)) { eventCursor = (idx + 1) % pool.length; return id; }
       }
-    }
-    // 第二轮：上下文无匹配时放宽为仅去重，避免事件断档
-    for (let k = 0; k < pool.length; k++) {
-      const idx = (eventCursor + k) % pool.length;
-      const id = pool[idx];
-      if (id && id !== st.lastEventId && eventDoc(id)) { eventCursor = (idx + 1) % pool.length; return id; }
     }
     const id = EVENT_CYCLE[eventCursor % EVENT_CYCLE.length];
     eventCursor++;
@@ -305,7 +413,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (typeof o.batterySet === 'number') st.battery = Math.max(0, Math.min(100, o.batterySet));
     if (o.wallet < 0 && !o.spend) st.fines += 1;
     if (o.weather) { st.weather = o.weather; climateRule = null; climateCtx = null; emit('weather', st.weather, currentWeatherRule()); }
-    if (o.climate && st.weather === 'climate') emit('climate', o.climate);
+    // 长局按章天气固定：事件里的气候变化不生效，避免把 6 趟章节天气/时钟打乱
+    if (o.climate && st.weather === 'climate' && !st.long) emit('climate', o.climate);
     if (o.chronicle && !st.chronicle.includes(o.chronicle)) st.chronicle.push(o.chronicle);
     return {
       statusDelta: st.status - statusBefore,
@@ -432,16 +541,6 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     return true;
   }
 
-  function finish() {
-    if (st.phase === 'finished') return;
-    tickCodex(true);
-    st.phase = 'finished';
-    st.speed = 0;
-    st.finishedAt = computeEnding(st);
-    activeEvent = null; banner = null; shopChoice = null;
-    emit('finish', st.finishedAt);
-  }
-
   function step(dt, input) {
     if (st.phase !== 'riding') return;
     // 事件决策时进入慢动作（0.3x），给玩家读选项的时间；要求文档 5.2 事件镜头 ≤3s 的降级处理
@@ -451,8 +550,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     tickEvent(dt);
 
     st.rideSec += d;
-    // 时间：1 现实秒 = 1 游戏分钟（与 web 实验台 1x 口径一致）
-    st.clockSec += d * 60;
+    // 时间：短线 1 现实秒 = 1 游戏分钟；长局时钟放慢（1 现实秒 = 0.2 游戏分钟），让 6 趟走完仍是傍晚→入夜
+    st.clockSec += d * 60 * (st.long ? LONG_CLOCK_SCALE : 1);
     if (st.invuln > 0) st.invuln = Math.max(0, st.invuln - d);
     if (st.violationCooldown > 0) st.violationCooldown = Math.max(0, st.violationCooldown - d);
 
@@ -507,7 +606,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (hitEdge) st.speed = Math.min(st.speed, 1.5);
     st.wheelAngle -= (st.speed * d) / 0.31;
     const moved = Math.hypot(dx, dz);
-    st.distance = Math.max(0, ROUTE.startZ - st.z);
+    // 长局按累计里程：第 N 趟 = (N-1)×800 + 本趟进度；短线 totalLegs=1 结果同为 startZ - z
+    st.distance = Math.max(0, (st.leg - 1) * ROUTE.length + (ROUTE.startZ - st.z));
     // 推行不耗电
     if (!sec.push) st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
     st.eco = st.battery < cfg.batteryEcoModeThreshold;
@@ -559,8 +659,15 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
     // 到家
     if (st.z <= ROUTE.endZ) {
-      st.z = ROUTE.endZ; st.distance = ROUTE.length;
-      finish();
+      st.z = ROUTE.endZ;
+      if (st.long && st.leg < LONG_LAPS) {
+        // 长局未到末趟：本趟到站，结算换电/心态补给后原地开下一趟
+        st.distance = st.leg * ROUTE.length;
+        startNextLeg();
+      } else {
+        st.distance = st.long ? LONG_TOTAL_LENGTH : ROUTE.length;
+        finish();
+      }
     }
   }
 

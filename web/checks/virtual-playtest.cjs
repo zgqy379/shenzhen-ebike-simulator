@@ -29,6 +29,24 @@ async function main() {
   const browser = await chromium.launch({ channel: CHANNEL, headless: true, args: (process.env.SZDQ_BROWSER_ARGS || '').split(',').filter(Boolean) });
   const ctx = await browser.newContext({ viewport: LITE ? { width: 960, height: 540 } : { width: 1440, height: 810 } });
   const page = await ctx.newPage();
+  // 2026-12-20：同一帧里连发多条 toast（如 20 s 时夏/白天/晴三条见闻同时解锁，紧接着路段提示又覆盖 #toast）时，2 s 轮询只能看到最后一条；
+  // 用 MutationObserver 逐条记录 #toast 的文本变化，验证每条见闻解锁都真的发出了「见闻录 +」提示
+  await page.addInitScript(() => {
+    window.__toasts = [];
+    const hook = () => {
+      const el = document.getElementById('toast');
+      if (!el || el.__hooked) return;
+      el.__hooked = true;
+      let val = el.textContent || '';
+      // 直接记每一次 textContent 赋值：同一帧里连发多条 toast 时，DOM 最终只留最后一条，但每一条都算真的弹过
+      Object.defineProperty(el, 'textContent', {
+        configurable: true,
+        get() { return val; },
+        set(v) { val = String(v == null ? '' : v); if (val) window.__toasts.push(val); }
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+  });
   page.setDefaultTimeout(60000); page.setDefaultNavigationTimeout(90000);
   page.on('console', m => { if (m.type() === 'error') rec.consoleErrors.push(m.text()); });
   page.on('pageerror', e => rec.pageErrors.push(e.message));
@@ -66,7 +84,9 @@ async function main() {
     }
     const wallSec = +((Date.now() - t0) / 1000).toFixed(1);
     if (finished) { await sleep(500); await page.evaluate(() => window.__play.renderNow()); await shot('vp-03-结算.png', '虚拟试玩：自动骑完全程后的结算界面'); }
-    const fin = await page.evaluate(() => ({ st: window.__play.getState(), hud: window.__play.getHud(), app: window.__play.getAppPhase(), stats: window.__play.stats(), chron: window.__play.getChronicle() }));
+    const fin = await page.evaluate(() => ({ st: window.__play.getState(), hud: window.__play.getHud(), app: window.__play.getAppPhase(), stats: window.__play.stats(), chron: window.__play.getChronicle(), toasts: window.__toasts || [] }));
+    const normToast = (t) => (t || '').replace(/^.*见闻录/, '见闻录').trim();
+    const codexToasts = [...new Set([...toasts, ...fin.toasts.map(normToast)].filter(t => /见闻录 \+「/.test(t)))];
     const initial = samples[0] || null; const lastSample = samples[samples.length - 1] || null;
     const fpsList = samples.map(s => s.fps).filter(v => v > 0);
     const secOrder = sectionTimeline.map(x => x.section).join('→');
@@ -76,7 +96,7 @@ async function main() {
       wallSec, finished, sectionOrder: secOrder, sectionTimeline, samples: samples.length,
       initial, last: lastSample, final: { section: fin.st.section, z: fin.st.z, distance: fin.st.distance, visitedSections: fin.st.visitedSections, battery: +fin.st.battery.toFixed(1), clockSec: Math.round(fin.st.clockSec), status: fin.st.status, crashes: fin.st.crashes, fines: fin.st.fines, wallet: fin.st.wallet, pushing: fin.st.pushing },
       maxSpeedKmh: +maxSpeed.toFixed(1), sawPush, fps: { min: Math.min(...fpsList), avg: +(fpsList.reduce((a, b) => a + b, 0) / Math.max(1, fpsList.length)).toFixed(1), samples: fpsList.length },
-      codexToasts: [...toasts], chronicle: fin.st.chronicle, ending: fin.hud.resultEnding, resultVisible: fin.hud.resultVisible, chronicleAll: fin.hud.chronicleAll, autoDegraded: fin.stats.autoDegraded, lite: fin.stats.lite
+      codexToasts, chronicle: fin.st.chronicle, ending: fin.hud.resultEnding, resultVisible: fin.hud.resultVisible, chronicleAll: fin.hud.chronicleAll, autoDegraded: fin.stats.autoDegraded, lite: fin.stats.lite
     };
 
     // 1) 完整通关
@@ -95,9 +115,10 @@ async function main() {
       { maxSpeedKmh: +maxSpeed.toFixed(1), battery: [batt, +fin.st.battery.toFixed(1)], clock: [clockStart, clockEnd], gameMinutes: +gameMin.toFixed(1), wallSec });
     // 4) 见闻录边骑边解锁
     const needTitles = [...secTitles, ...seasonTitles];
-    check('虚拟试玩·见闻录边骑边解锁：全程解锁 5 条路段见闻 + 3 条时令见闻（夏/白天/晴），骑行中弹出「见闻录 +」提示',
-      needTitles.every(t => fin.st.chronicle.includes(t)) && fin.st.chronicle.length >= 8 && toasts.size >= 3,
-      { unlocked: fin.st.chronicle.length, codexToasts: [...toasts], hasAll: needTitles.every(t => fin.st.chronicle.includes(t)) });
+    const toastedTitles = codexToasts.map(t => (t.match(/「(.+?)」/) || [])[1]).filter(Boolean);
+    check('虚拟试玩·见闻录边骑边解锁：全程解锁 5 条路段见闻 + 3 条时令见闻（夏/白天/晴），每条解锁均发出「见闻录 +」提示（逐条记录 toast 变化）',
+      needTitles.every(t => fin.st.chronicle.includes(t)) && fin.st.chronicle.length >= 8 && toastedTitles.length >= 5 && needTitles.every(t => toastedTitles.includes(t)),
+      { unlocked: fin.st.chronicle.length, codexToasts, toastedTitles, hasAll: needTitles.every(t => fin.st.chronicle.includes(t)) });
     // 5) 结局与稳定性
     check('虚拟试玩·结算结局「体面的一天」；全程无控制台错误 / 页异常 / 失败请求，无自动降档',
       fin.hud.resultEnding === '体面的一天' && fin.st.fines === 0 && fin.st.status >= 70 && fin.stats.autoDegraded === false && rec.consoleErrors.length === 0 && rec.pageErrors.length === 0 && rec.failedResponses.length === 0,

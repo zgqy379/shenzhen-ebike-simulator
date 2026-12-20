@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-20T08:30:54.437Z",
+  "ranAt": "2026-12-20T10:34:17.472Z",
   "lite": false,
   "channel": "msedge",
   "checks": [
@@ -7,7 +7,7 @@
       "name": "虚拟试玩·完整一局：仅按住虚拟油门（无传送/跳关/人工输入）从起点骑到终点并进入结算",
       "ok": true,
       "detail": {
-        "wallSec": 251.1,
+        "wallSec": 242.8,
         "finished": true,
         "distance": 800,
         "ending": "体面的一天",
@@ -29,22 +29,22 @@
           },
           {
             "s": "S2",
-            "t": 39.7,
+            "t": 39.6,
             "push": false
           },
           {
             "s": "S3",
-            "t": 62.6,
+            "t": 62.4,
             "push": false
           },
           {
             "s": "S4",
-            "t": 106,
+            "t": 105.7,
             "push": true
           },
           {
             "s": "S5",
-            "t": 214.6,
+            "t": 206.2,
             "push": false
           }
         ]
@@ -60,24 +60,37 @@
           33.4
         ],
         "clock": [
-          55835,
-          69319
+          55845,
+          69330
         ],
-        "gameMinutes": 224.7,
-        "wallSec": 251.1
+        "gameMinutes": 224.8,
+        "wallSec": 242.8
       }
     },
     {
-      "name": "虚拟试玩·见闻录边骑边解锁：全程解锁 5 条路段见闻 + 3 条时令见闻（夏/白天/晴），骑行中弹出「见闻录 +」提示",
+      "name": "虚拟试玩·见闻录边骑边解锁：全程解锁 5 条路段见闻 + 3 条时令见闻（夏/白天/晴），每条解锁均发出「见闻录 +」提示（逐条记录 toast 变化）",
       "ok": true,
       "detail": {
         "unlocked": 9,
         "codexToasts": [
           "见闻录 +「写字楼园区出口」",
           "见闻录 +「晴天骑车最舒服」",
+          "见闻录 +「夏天·黏糊糊的晚风」",
+          "见闻录 +「白天·日头下的通勤」",
+          "见闻录 +「辅道上的公交站」",
           "见闻录 +「三分离主干道」",
           "见闻录 +「推着电鸡逛步行街」",
           "见闻录 +「深巷尽头的家」"
+        ],
+        "toastedTitles": [
+          "写字楼园区出口",
+          "晴天骑车最舒服",
+          "夏天·黏糊糊的晚风",
+          "白天·日头下的通勤",
+          "辅道上的公交站",
+          "三分离主干道",
+          "推着电鸡逛步行街",
+          "深巷尽头的家"
         ],
         "hasAll": true
       }
@@ -89,7 +102,7 @@
         "ending": "体面的一天",
         "status": 72,
         "fines": 0,
-        "fpsAvg": 52.6,
+        "fpsAvg": 63.9,
         "autoDegraded": false
       }
     }
@@ -112,9 +125,9 @@
     }
   ],
   "metrics": {
-    "url": "http://127.0.0.1:56788/web/play/index.html?seed=20261220&nosw=1&autoq=0",
+    "url": "http://127.0.0.1:64771/web/play/index.html?seed=20261220&nosw=1&autoq=0",
     "ride": {
-      "wallSec": 251.1,
+      "wallSec": 242.8,
       "finished": true,
       "sectionOrder": "S1→S2→S3→S4→S5",
       "sectionTimeline": [
@@ -123,35 +136,35 @@
           "t": 0,
           "z": 42,
           "pushing": false,
-          "clockSec": 55835
+          "clockSec": 55845
         },
         {
           "section": "S2",
-          "t": 39.7,
-          "z": -64.5,
+          "t": 39.6,
+          "z": -64.9,
           "pushing": false,
-          "clockSec": 58178
+          "clockSec": 58195
         },
         {
           "section": "S3",
-          "t": 62.6,
-          "z": -220.6,
+          "t": 62.4,
+          "z": -220.7,
           "pushing": false,
-          "clockSec": 59551
+          "clockSec": 59563
         },
         {
           "section": "S4",
-          "t": 106,
+          "t": 105.7,
           "z": -520.1,
           "pushing": true,
-          "clockSec": 62140
+          "clockSec": 62150
         },
         {
           "section": "S5",
-          "t": 214.6,
+          "t": 206.2,
           "z": -660.1,
           "pushing": false,
-          "clockSec": 67193
+          "clockSec": 67206
         }
       ],
       "samples": 152,
@@ -159,24 +172,24 @@
         "t": 0,
         "z": 42,
         "section": "S1",
-        "speedKmh": 0.2,
+        "speedKmh": 0.1,
         "pushing": false,
         "battery": 40,
-        "clockSec": 55835,
+        "clockSec": 55845,
         "status": 70,
-        "fps": 16.3,
+        "fps": 24.4,
         "chron": 1
       },
       "last": {
-        "t": 251.1,
+        "t": 242.8,
         "z": -758,
         "section": "S5",
         "speedKmh": 0,
         "pushing": false,
         "battery": 33.4,
-        "clockSec": 69319,
+        "clockSec": 69330,
         "status": 72,
-        "fps": 60.2,
+        "fps": 77,
         "chron": 9
       },
       "final": {
@@ -191,7 +204,7 @@
           "S5"
         ],
         "battery": 33.4,
-        "clockSec": 69319,
+        "clockSec": 69330,
         "status": 72,
         "crashes": 0,
         "fines": 0,
@@ -201,13 +214,16 @@
       "maxSpeedKmh": 25,
       "sawPush": true,
       "fps": {
-        "min": 16.3,
-        "avg": 52.6,
+        "min": 24.4,
+        "avg": 63.9,
         "samples": 152
       },
       "codexToasts": [
         "见闻录 +「写字楼园区出口」",
         "见闻录 +「晴天骑车最舒服」",
+        "见闻录 +「夏天·黏糊糊的晚风」",
+        "见闻录 +「白天·日头下的通勤」",
+        "见闻录 +「辅道上的公交站」",
         "见闻录 +「三分离主干道」",
         "见闻录 +「推着电鸡逛步行街」",
         "见闻录 +「深巷尽头的家」"

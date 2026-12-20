@@ -1,25 +1,29 @@
 {
-  "ranAt": "2026-12-20T08:28:02.863Z",
+  "ranAt": "2026-12-20T09:55:18.088Z",
   "lite": false,
   "checks": [
     {
-      "name": "经典·见闻录体量：45 条事件见闻 + 25 条街坊见闻 = 70 条，无重名（对齐 M3「见闻录 60+」）",
+      "name": "经典+全程·见闻录体量：45 条事件见闻 + 25 条街坊见闻 + 8 条全程线专属 = 78 条，无重名（对齐 M3「见闻录 60+」）",
       "ok": true,
       "detail": {
         "event": 45,
-        "codex": 25,
+        "codex": 33,
+        "long": 8,
         "overlap": 0,
-        "total": 70
+        "total": 78
       }
     },
     {
-      "name": "经典·街坊见闻可达性：25 条（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气）逐条可由对应条件解锁，未满 20 秒/已拥有不会误触发",
+      "name": "经典+全程·街坊/长局见闻可达性：33 条（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气 + 8 全程线）逐条可由对应条件解锁；未满 20 秒/已拥有/短线不误触发长局条目",
       "ok": true,
       "detail": {
-        "reached": 25,
+        "reached": 33,
         "missing": [],
         "belowDwell": 0,
-        "alreadyHave": 0
+        "alreadyHave": 0,
+        "longFull": 8,
+        "shortNoLong": 0,
+        "longLeg1Only": "long-leg1"
       }
     },
     {
@@ -58,15 +62,15 @@
       "ok": true,
       "detail": {
         "season": {
-          "summer": 7.1666666666666465,
+          "summer": 7.299999999999979,
           "spring": 1.5166666666666662
         },
         "time": {
-          "day": 7.1666666666666465,
+          "day": 7.299999999999979,
           "golden": 1.5166666666666662
         },
         "condition": {
-          "clear": 7.1666666666666465,
+          "clear": 7.299999999999979,
           "light-rain": 1.5166666666666662
         }
       }
@@ -102,7 +106,7 @@
         "wallet": 50,
         "fines": 0,
         "crashes": 0,
-        "clockSec": 66029,
+        "clockSec": 66034,
         "hasSnack": false
       }
     },
@@ -115,7 +119,7 @@
         "wallet": 50,
         "fines": 0,
         "crashes": 2,
-        "clockSec": 66057,
+        "clockSec": 66060,
         "hasSnack": false
       }
     },
@@ -141,7 +145,7 @@
         "wallet": -7,
         "fines": 0,
         "crashes": 0,
-        "clockSec": 66083,
+        "clockSec": 66085,
         "hasSnack": false
       }
     },
@@ -392,9 +396,9 @@
   "metrics": {
     "chroniclePool": {
       "event": 45,
-      "codex": 25,
+      "codex": 33,
       "overlap": [],
-      "total": 70,
+      "total": 78,
       "placeholderInConfig": 1,
       "eventTitles": [
         "机动车道上的骑手",
@@ -445,8 +449,8 @@
       ]
     },
     "codexReachable": {
-      "total": 25,
-      "reached": 25,
+      "total": 33,
+      "reached": 33,
       "missing": [],
       "shops": [
         "sugar",
@@ -456,7 +460,19 @@
         "noodle",
         "conv",
         "bbq"
-      ]
+      ],
+      "longFull": [
+        "long-leg1",
+        "long-leg2",
+        "long-leg3",
+        "long-leg4",
+        "long-leg5",
+        "long-leg6",
+        "long-weather",
+        "long-all"
+      ],
+      "shortNoLong": 0,
+      "longLeg1Only": "long-leg1"
     },
     "sectionUnlock": {
       "visitedSections": [
@@ -574,15 +590,15 @@
     },
     "climateAccum": {
       "season": {
-        "summer": 7.1666666666666465,
+        "summer": 7.299999999999979,
         "spring": 1.5166666666666662
       },
       "time": {
-        "day": 7.1666666666666465,
+        "day": 7.299999999999979,
         "golden": 1.5166666666666662
       },
       "condition": {
-        "clear": 7.1666666666666465,
+        "clear": 7.299999999999979,
         "light-rain": 1.5166666666666662
       }
     },
@@ -625,7 +641,7 @@
           "wallet": 50,
           "fines": 0,
           "crashes": 0,
-          "clockSec": 66029,
+          "clockSec": 66034,
           "hasSnack": false
         }
       },
@@ -636,7 +652,7 @@
           "wallet": 50,
           "fines": 0,
           "crashes": 2,
-          "clockSec": 66057,
+          "clockSec": 66060,
           "hasSnack": false
         }
       },
@@ -658,7 +674,7 @@
           "wallet": -7,
           "fines": 0,
           "crashes": 0,
-          "clockSec": 66083,
+          "clockSec": 66085,
           "hasSnack": false
         }
       },

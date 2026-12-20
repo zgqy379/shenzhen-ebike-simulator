@@ -1,0 +1,1037 @@
+{
+  "ranAt": "2026-12-20T09:46:05.127Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "全程线·开始页：短线「开始骑行」保留且默认目的地 800 m；新增「全程线 6 趟 · 4.8 km / 20–35 分钟」按钮且与短线按钮同高",
+      "ok": true,
+      "detail": {
+        "dest": "800 m",
+        "longText": "全程线 6 趟 · 4.8 km20–35 分钟",
+        "longRect": {
+          "w": 314,
+          "h": 46
+        },
+        "shortRect": {
+          "w": 312,
+          "h": 46
+        },
+        "mode": {
+          "long": false,
+          "legs": 1,
+          "totalDistance": 800,
+          "clockScale": 1
+        }
+      }
+    },
+    {
+      "name": "全程线·启动：进入长局第 1/6 趟，总里程 4800 m，时钟 15:30、夏·白天·晴，时钟倍率 0.2x，HUD 显示 4800 m / 第 1/6 趟 / 章节卡「第 1 趟 · 下班出发」",
+      "ok": true,
+      "detail": {
+        "mode": {
+          "long": true,
+          "leg": 1,
+          "legs": 6,
+          "legsCompleted": 0,
+          "totalDistance": 4800,
+          "distance": 0,
+          "clockScale": 0.2,
+          "homeDeadlineSec": 82800,
+          "batterySwaps": 0,
+          "legSplits": [],
+          "longWeathers": [
+            "clear"
+          ],
+          "longTimes": [
+            "day"
+          ],
+          "legBatteryBonus": 35,
+          "legStatusBonus": 4
+        },
+        "clockSec": 55808,
+        "selection": {
+          "season": "summer",
+          "time": "day",
+          "weather": "clear"
+        },
+        "hud": {
+          "routeDest": "4800 m",
+          "routeZone": "第 1/6 趟 · S1 写字楼园区出口",
+          "chapterVisible": true,
+          "chapterTitle": "第 1 趟 · 下班出发",
+          "chapterMeta": "晴 · 下班出发"
+        }
+      }
+    },
+    {
+      "name": "全程线·时钟放慢：长局 1 现实秒 ≈ 0.2 游戏分钟（实测游戏秒/现实秒 ≈ 12，误差 ≤25%）",
+      "ok": true,
+      "detail": {
+        "wallSec": 2.22,
+        "gameSecDelta": 26.8,
+        "gameSecPerRealSec": 12.05,
+        "expected": 12
+      }
+    },
+    {
+      "name": "全程线·第 1 趟到站：换电 +35%（40.0% → 74.9%，累计换电 1 次）、心态 +4（76 → 80）、第 1 趟见闻「全程·下班出发」解锁；进入第 2 趟：章节卡 + 天气切到「多云」",
+      "ok": true,
+      "detail": {
+        "leg": 1,
+        "pre": {
+          "battery": 40,
+          "status": 76,
+          "swaps": 0,
+          "clockSec": 55861
+        },
+        "aft": {
+          "leg": 2,
+          "legsCompleted": 1,
+          "battery": 74.92,
+          "status": 80,
+          "swaps": 1,
+          "distance": 800,
+          "z": 42,
+          "clockSec": 55918,
+          "weathers": [
+            "clear",
+            "cloudy"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发"
+          ]
+        },
+        "card": {
+          "leg": 2,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 2 趟 · 云起绕路"
+        }
+      }
+    },
+    {
+      "name": "全程线·第 2 趟到站：换电 +35%（74.9% → 100.0%，累计换电 2 次）、心态 +4（86 → 90）、第 2 趟见闻「全程·云起绕路」解锁；进入第 3 趟：章节卡 + 天气切到「小雨」",
+      "ok": true,
+      "detail": {
+        "leg": 2,
+        "pre": {
+          "battery": 74.92,
+          "status": 86,
+          "swaps": 1,
+          "clockSec": 55943
+        },
+        "aft": {
+          "leg": 3,
+          "legsCompleted": 2,
+          "battery": 100,
+          "status": 90,
+          "swaps": 2,
+          "distance": 1600,
+          "z": 42,
+          "clockSec": 56000,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路"
+          ]
+        },
+        "card": {
+          "leg": 3,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 3 趟 · 黄昏落雨"
+        }
+      }
+    },
+    {
+      "name": "全程线·第 3 趟到站：换电 +35%（100.0% → 100.0%，累计换电 3 次）、心态 +4（90 → 94）、第 3 趟见闻「全程·黄昏落雨」解锁；进入第 4 趟：章节卡 + 天气切到「暴雨」",
+      "ok": true,
+      "detail": {
+        "leg": 3,
+        "pre": {
+          "battery": 100,
+          "status": 90,
+          "swaps": 2,
+          "clockSec": 56012
+        },
+        "aft": {
+          "leg": 4,
+          "legsCompleted": 3,
+          "battery": 100,
+          "status": 94,
+          "swaps": 3,
+          "distance": 2400,
+          "z": 42,
+          "clockSec": 56061,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨"
+          ]
+        },
+        "card": {
+          "leg": 4,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 4 趟 · 蓝调暴雨"
+        }
+      }
+    },
+    {
+      "name": "全程线·第 4 趟到站：换电 +35%（100.0% → 100.0%，累计换电 4 次）、心态 +4（94 → 98）、第 4 趟见闻「全程·蓝调暴雨」解锁；进入第 5 趟：章节卡 + 天气切到「雷暴」",
+      "ok": true,
+      "detail": {
+        "leg": 4,
+        "pre": {
+          "battery": 100,
+          "status": 94,
+          "swaps": 3,
+          "clockSec": 56070
+        },
+        "aft": {
+          "leg": 5,
+          "legsCompleted": 4,
+          "battery": 100,
+          "status": 98,
+          "swaps": 4,
+          "distance": 3200,
+          "z": 42,
+          "clockSec": 56127,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨",
+            "全程·蓝调暴雨"
+          ]
+        },
+        "card": {
+          "leg": 5,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 5 趟 · 入夜雷暴"
+        }
+      }
+    },
+    {
+      "name": "全程线·第 5 趟到站：换电 +35%（100.0% → 100.0%，累计换电 5 次）、心态 +4（98 → 100）、第 5 趟见闻「全程·入夜雷暴」解锁；进入第 6 趟：章节卡 + 天气切到「台风前」",
+      "ok": true,
+      "detail": {
+        "leg": 5,
+        "pre": {
+          "battery": 100,
+          "status": 98,
+          "swaps": 4,
+          "clockSec": 56138
+        },
+        "aft": {
+          "leg": 6,
+          "legsCompleted": 5,
+          "battery": 100,
+          "status": 100,
+          "swaps": 5,
+          "distance": 4000,
+          "z": 42,
+          "clockSec": 56194,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder",
+            "typhoon"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨",
+            "全程·蓝调暴雨",
+            "全程·入夜雷暴",
+            "全程·六种天气走一遭"
+          ]
+        },
+        "card": {
+          "leg": 6,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 6 趟 · 台风前收工"
+        }
+      }
+    },
+    {
+      "name": "全程线·第 6 趟到站：末趟不换电直接结算（累计换电 5 次，电量 99.9%，4800 m / 6 趟）、第 6 趟见闻「全程·台风前收工」解锁；进入结算",
+      "ok": true,
+      "detail": {
+        "leg": 6,
+        "pre": {
+          "battery": 100,
+          "status": 100,
+          "swaps": 5,
+          "clockSec": 56207
+        },
+        "aft": {
+          "leg": 6,
+          "legsCompleted": 6,
+          "battery": 99.92,
+          "status": 100,
+          "swaps": 5,
+          "distance": 4800,
+          "z": -758,
+          "clockSec": 56255,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder",
+            "typhoon"
+          ],
+          "section": "S5",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨",
+            "全程·蓝调暴雨",
+            "全程·入夜雷暴",
+            "全程·六种天气走一遭",
+            "全程·台风前收工",
+            "全程·六趟 4.8 km 骑完"
+          ]
+        }
+      }
+    },
+    {
+      "name": "全程线·每趟重置：第 1 趟买过「老街糖水铺」→ 第 2 趟同一家店可再次进店消费（shopsVisited 每趟清空）；第 1 趟购买成功且第 2 趟复购成功",
+      "ok": true,
+      "detail": {
+        "shop": "sugar",
+        "buy1": {
+          "prompt": "sugar",
+          "opened": true,
+          "bought": true,
+          "shopsVisited": [
+            "sugar"
+          ],
+          "purchased": 1
+        },
+        "buy2": {
+          "prompt": "sugar",
+          "opened": true,
+          "bought": true,
+          "shopsVisited": [
+            "sugar"
+          ],
+          "purchased": 2
+        }
+      }
+    },
+    {
+      "name": "全程线·六趟结算：全程 6/6 趟、骑行里程 4800 m、中途换电 5 次、6 种天气全部经历（晴/多云/小雨/暴雨/雷暴/台风前）、结局「体面的一天」",
+      "ok": true,
+      "detail": {
+        "ending": "体面的一天",
+        "distance": 4800,
+        "legs": "6/6",
+        "swaps": 5,
+        "weathers": [
+          "clear",
+          "cloudy",
+          "light-rain",
+          "storm",
+          "thunder",
+          "typhoon"
+        ],
+        "times": [
+          "day"
+        ],
+        "clock": 56255,
+        "splits": 6
+      }
+    },
+    {
+      "name": "全程线·结算页面口径：结果页显示「第 6 趟」全程线 kicker、全程趟数 6 / 6 趟、中途换电 5 次、骑行里程 4800 m，并展示长局最佳记录",
+      "ok": true,
+      "detail": {
+        "kicker": "15:37 · 白石洲城中村 · 全程线 6 / 6 趟",
+        "stats": "到家时间15:37骑行里程4800 m全程趟数6 / 6 趟中途换电5 次剩余电量99.9%心态100钱包¥ 40被罚次数0 次化解事件0 个沿路消费2 次",
+        "chron": "本局见闻：写字楼园区出口、味道·老街糖水铺、深巷尽头的家、全程·下班出发、全程·云起绕路、夏天·黏糊糊的晚风、白天·日头下的通勤、全程·黄昏落雨、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、全程·台风前收工、全程·六趟 4.8 km 骑完　|　事件进度 0 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 15:37 · 全程 1 局"
+      }
+    },
+    {
+      "name": "全程线·专属见闻录 8 条全部解锁（6 趟 + 六种天气 + 六趟 4.8 km）并写入跨局见闻录；本局见闻录池为 78 条",
+      "ok": true,
+      "detail": {
+        "longInRun": [
+          "全程·下班出发",
+          "全程·云起绕路",
+          "全程·黄昏落雨",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ],
+        "longInCross": [
+          "全程·下班出发",
+          "全程·云起绕路",
+          "全程·黄昏落雨",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "全程线·存档口径：长局记录写入 longRuns=1 / longBestTime；不改写短线最佳 bestTimeSec（长局时钟 0.2x 与短线不可比）",
+      "ok": true,
+      "detail": {
+        "longRuns": 1,
+        "longBestTime": "15:37",
+        "longBestTimeSec": 56255,
+        "bestTime": null,
+        "bestTimeSec": null
+      }
+    },
+    {
+      "name": "全程线·结束口径：20:00 到家时长局仍是「体面的一天」（截止 23:00），短线 20:00 为「平凡的一天」（截止 19:30）；短线切回后仍是 800 m",
+      "ok": true,
+      "detail": {
+        "long": {
+          "long": true,
+          "ending": "体面的一天",
+          "clock": 72002,
+          "clockScale": 0.2,
+          "homeDeadlineSec": 82800
+        },
+        "short": {
+          "long": false,
+          "ending": "平凡的一天",
+          "clock": 72008,
+          "dest": "800 m",
+          "totalDistance": 800,
+          "clockScale": 1,
+          "homeDeadlineSec": 70200
+        }
+      }
+    },
+    {
+      "name": "全程线·重新开始沿用长局模式：长局中途重开仍是全程线第 1/6 趟、4800 m、15:30 起步",
+      "ok": true,
+      "detail": {
+        "long": true,
+        "leg": 1,
+        "totalDistance": 4800,
+        "clockScale": 0.2,
+        "clockSec": 55805,
+        "routeDest": "4800 m",
+        "chapterTitle": "第 1 趟 · 下班出发"
+      }
+    },
+    {
+      "name": "全程线·URL 参数：?mode=long 时点「开始骑行」默认进入长局（6 趟 / 4800 m / 第 1 趟章节卡）",
+      "ok": true,
+      "detail": {
+        "long": true,
+        "leg": 1,
+        "legs": 6,
+        "totalDistance": 4800,
+        "routeDest": "4800 m",
+        "chapterTitle": "第 1 趟 · 下班出发"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "lr-01-第1趟-下班出发-晴天.png",
+      "label": "全程线第 1 趟开场：章节卡「第 1 趟 · 下班出发」+ HUD 4800 m / 第 1/6 趟"
+    },
+    {
+      "file": "lr-02-第2趟-多云.png",
+      "label": "全程线第 2 趟开场：章节卡与天气切换"
+    },
+    {
+      "file": "lr-03-第3趟-小雨.png",
+      "label": "全程线第 3 趟开场：章节卡与天气切换"
+    },
+    {
+      "file": "lr-04-第4趟-暴雨.png",
+      "label": "全程线第 4 趟开场：章节卡与天气切换"
+    },
+    {
+      "file": "lr-05-第5趟-雷暴.png",
+      "label": "全程线第 5 趟开场：章节卡与天气切换"
+    },
+    {
+      "file": "lr-06-第6趟-台风前.png",
+      "label": "全程线第 6 趟开场：章节卡与天气切换"
+    },
+    {
+      "file": "lr-07-长局结算-体面的一天.png",
+      "label": "全程线六趟结算：4800 m / 全程 6/6 趟 / 中途换电 5 次 / 体面的一天"
+    }
+  ],
+  "metrics": {
+    "constants": {
+      "LONG_LEGS": 6,
+      "LONG_LAPS": 6,
+      "LONG_TOTAL_LENGTH": 4800,
+      "LONG_CLOCK_SCALE": 0.2,
+      "LONG_HOME_DEADLINE": 82800,
+      "chapters": [
+        "下班出发(clear)",
+        "云起绕路(cloudy)",
+        "黄昏落雨(light-rain)",
+        "蓝调暴雨(storm)",
+        "入夜雷暴(thunder)",
+        "台风前收工(typhoon)"
+      ]
+    },
+    "start": {
+      "longText": "全程线 6 趟 · 4.8 km20–35 分钟",
+      "longVisible": true,
+      "longRect": {
+        "w": 314,
+        "h": 46
+      },
+      "shortRect": {
+        "w": 312,
+        "h": 46
+      },
+      "dest": "800 m",
+      "phase": "menu",
+      "mode": {
+        "long": false,
+        "leg": 1,
+        "legs": 1,
+        "legsCompleted": 0,
+        "totalDistance": 800,
+        "distance": 0,
+        "clockScale": 1,
+        "homeDeadlineSec": 70200,
+        "batterySwaps": 0,
+        "legSplits": [],
+        "longWeathers": [],
+        "longTimes": [],
+        "legBatteryBonus": 35,
+        "legStatusBonus": 4
+      }
+    },
+    "startLong": {
+      "mode": {
+        "long": true,
+        "leg": 1,
+        "legs": 6,
+        "legsCompleted": 0,
+        "totalDistance": 4800,
+        "distance": 0,
+        "clockScale": 0.2,
+        "homeDeadlineSec": 82800,
+        "batterySwaps": 0,
+        "legSplits": [],
+        "longWeathers": [
+          "clear"
+        ],
+        "longTimes": [
+          "day"
+        ],
+        "legBatteryBonus": 35,
+        "legStatusBonus": 4
+      },
+      "hud": {
+        "routeDest": "4800 m",
+        "routeZone": "第 1/6 趟 · S1 写字楼园区出口",
+        "chapterVisible": true,
+        "chapterTitle": "第 1 趟 · 下班出发",
+        "chapterMeta": "晴 · 下班出发"
+      },
+      "clockSec": 55808,
+      "phase": "playing",
+      "selection": {
+        "season": "summer",
+        "time": "day",
+        "weather": "clear"
+      }
+    },
+    "clockRate": {
+      "wallSec": 2.22,
+      "gameSecDelta": 26.8,
+      "gameSecPerRealSec": 12.05,
+      "expected": 12
+    },
+    "legs": [
+      {
+        "leg": 1,
+        "pre": {
+          "battery": 40,
+          "status": 76,
+          "swaps": 0,
+          "clockSec": 55861
+        },
+        "aft": {
+          "leg": 2,
+          "legsCompleted": 1,
+          "battery": 74.92,
+          "status": 80,
+          "swaps": 1,
+          "distance": 800,
+          "z": 42,
+          "clockSec": 55918,
+          "weathers": [
+            "clear",
+            "cloudy"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发"
+          ]
+        },
+        "card": {
+          "leg": 2,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 2 趟 · 云起绕路"
+        }
+      },
+      {
+        "leg": 2,
+        "pre": {
+          "battery": 74.92,
+          "status": 86,
+          "swaps": 1,
+          "clockSec": 55943
+        },
+        "aft": {
+          "leg": 3,
+          "legsCompleted": 2,
+          "battery": 100,
+          "status": 90,
+          "swaps": 2,
+          "distance": 1600,
+          "z": 42,
+          "clockSec": 56000,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路"
+          ]
+        },
+        "card": {
+          "leg": 3,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 3 趟 · 黄昏落雨"
+        }
+      },
+      {
+        "leg": 3,
+        "pre": {
+          "battery": 100,
+          "status": 90,
+          "swaps": 2,
+          "clockSec": 56012
+        },
+        "aft": {
+          "leg": 4,
+          "legsCompleted": 3,
+          "battery": 100,
+          "status": 94,
+          "swaps": 3,
+          "distance": 2400,
+          "z": 42,
+          "clockSec": 56061,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨"
+          ]
+        },
+        "card": {
+          "leg": 4,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 4 趟 · 蓝调暴雨"
+        }
+      },
+      {
+        "leg": 4,
+        "pre": {
+          "battery": 100,
+          "status": 94,
+          "swaps": 3,
+          "clockSec": 56070
+        },
+        "aft": {
+          "leg": 5,
+          "legsCompleted": 4,
+          "battery": 100,
+          "status": 98,
+          "swaps": 4,
+          "distance": 3200,
+          "z": 42,
+          "clockSec": 56127,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨",
+            "全程·蓝调暴雨"
+          ]
+        },
+        "card": {
+          "leg": 5,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 5 趟 · 入夜雷暴"
+        }
+      },
+      {
+        "leg": 5,
+        "pre": {
+          "battery": 100,
+          "status": 98,
+          "swaps": 4,
+          "clockSec": 56138
+        },
+        "aft": {
+          "leg": 6,
+          "legsCompleted": 5,
+          "battery": 100,
+          "status": 100,
+          "swaps": 5,
+          "distance": 4000,
+          "z": 42,
+          "clockSec": 56194,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder",
+            "typhoon"
+          ],
+          "section": "S1",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨",
+            "全程·蓝调暴雨",
+            "全程·入夜雷暴",
+            "全程·六种天气走一遭"
+          ]
+        },
+        "card": {
+          "leg": 6,
+          "hidden": false,
+          "display": "block",
+          "opacity": "1",
+          "title": "第 6 趟 · 台风前收工"
+        }
+      },
+      {
+        "leg": 6,
+        "pre": {
+          "battery": 100,
+          "status": 100,
+          "swaps": 5,
+          "clockSec": 56207
+        },
+        "aft": {
+          "leg": 6,
+          "legsCompleted": 6,
+          "battery": 99.92,
+          "status": 100,
+          "swaps": 5,
+          "distance": 4800,
+          "z": -758,
+          "clockSec": 56255,
+          "weathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder",
+            "typhoon"
+          ],
+          "section": "S5",
+          "shopsVisited": [],
+          "chronicle": [
+            "全程·下班出发",
+            "全程·云起绕路",
+            "全程·黄昏落雨",
+            "全程·蓝调暴雨",
+            "全程·入夜雷暴",
+            "全程·六种天气走一遭",
+            "全程·台风前收工",
+            "全程·六趟 4.8 km 骑完"
+          ]
+        }
+      }
+    ],
+    "shopReuse": {
+      "shop": "sugar",
+      "buy1": {
+        "prompt": "sugar",
+        "opened": true,
+        "bought": true,
+        "shopsVisited": [
+          "sugar"
+        ],
+        "purchased": 1
+      },
+      "buy2": {
+        "prompt": "sugar",
+        "opened": true,
+        "bought": true,
+        "shopsVisited": [
+          "sugar"
+        ],
+        "purchased": 2
+      }
+    },
+    "finish": {
+      "ending": "体面的一天",
+      "distance": 4800,
+      "legsCompleted": 6,
+      "totalLegs": 6,
+      "swaps": 5,
+      "legSplits": [
+        {
+          "leg": 1,
+          "title": "第 1 趟 · 下班出发",
+          "weather": "clear",
+          "clockSec": 55909,
+          "rideSec": 9,
+          "status": 76,
+          "battery": 40
+        },
+        {
+          "leg": 2,
+          "title": "第 2 趟 · 云起绕路",
+          "weather": "cloudy",
+          "clockSec": 55991,
+          "rideSec": 15,
+          "status": 86,
+          "battery": 75
+        },
+        {
+          "leg": 3,
+          "title": "第 3 趟 · 黄昏落雨",
+          "weather": "light-rain",
+          "clockSec": 56060,
+          "rideSec": 21,
+          "status": 90,
+          "battery": 100
+        },
+        {
+          "leg": 4,
+          "title": "第 4 趟 · 蓝调暴雨",
+          "weather": "storm",
+          "clockSec": 56118,
+          "rideSec": 26,
+          "status": 94,
+          "battery": 100
+        },
+        {
+          "leg": 5,
+          "title": "第 5 趟 · 入夜雷暴",
+          "weather": "thunder",
+          "clockSec": 56186,
+          "rideSec": 31,
+          "status": 98,
+          "battery": 100
+        },
+        {
+          "leg": 6,
+          "title": "第 6 趟 · 台风前收工",
+          "weather": "typhoon",
+          "clockSec": 56255,
+          "rideSec": 37,
+          "status": 100,
+          "battery": 100
+        }
+      ],
+      "weathers": [
+        "clear",
+        "cloudy",
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon"
+      ],
+      "times": [
+        "day"
+      ],
+      "clockSec": 56255,
+      "chronicle": [
+        "写字楼园区出口",
+        "味道·老街糖水铺",
+        "深巷尽头的家",
+        "全程·下班出发",
+        "全程·云起绕路",
+        "夏天·黏糊糊的晚风",
+        "白天·日头下的通勤",
+        "全程·黄昏落雨",
+        "全程·蓝调暴雨",
+        "全程·入夜雷暴",
+        "全程·六种天气走一遭",
+        "全程·台风前收工",
+        "全程·六趟 4.8 km 骑完"
+      ],
+      "crossChronicle": [
+        "写字楼园区出口",
+        "味道·老街糖水铺",
+        "深巷尽头的家",
+        "全程·下班出发",
+        "全程·云起绕路",
+        "夏天·黏糊糊的晚风",
+        "白天·日头下的通勤",
+        "全程·黄昏落雨",
+        "全程·蓝调暴雨",
+        "全程·入夜雷暴",
+        "全程·六种天气走一遭",
+        "全程·台风前收工",
+        "全程·六趟 4.8 km 骑完"
+      ],
+      "kicker": "15:37 · 白石洲城中村 · 全程线 6 / 6 趟",
+      "chronText": "本局见闻：写字楼园区出口、味道·老街糖水铺、深巷尽头的家、全程·下班出发、全程·云起绕路、夏天·黏糊糊的晚风、白天·日头下的通勤、全程·黄昏落雨、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、全程·台风前收工、全程·六趟 4.8 km 骑完　|　事件进度 0 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 15:37 · 全程 1 局",
+      "best": {
+        "runs": 1,
+        "chronicle": [
+          "写字楼园区出口",
+          "味道·老街糖水铺",
+          "深巷尽头的家",
+          "全程·下班出发",
+          "全程·云起绕路",
+          "夏天·黏糊糊的晚风",
+          "白天·日头下的通勤",
+          "全程·黄昏落雨",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ],
+        "bestEnding": "体面的一天",
+        "bestTime": null,
+        "bestTimeSec": null,
+        "endings": [
+          "体面的一天"
+        ],
+        "longRuns": 1,
+        "longBestTime": "15:37",
+        "longBestTimeSec": 56254.7999999935,
+        "lastNewEnding": "体面的一天"
+      }
+    },
+    "endingDeadline": {
+      "long": {
+        "long": true,
+        "ending": "体面的一天",
+        "clock": 72002,
+        "clockScale": 0.2,
+        "homeDeadlineSec": 82800
+      },
+      "short": {
+        "long": false,
+        "ending": "平凡的一天",
+        "clock": 72008,
+        "dest": "800 m",
+        "totalDistance": 800,
+        "clockScale": 1,
+        "homeDeadlineSec": 70200
+      }
+    },
+    "restartKeepLong": {
+      "long": true,
+      "leg": 1,
+      "totalDistance": 4800,
+      "clockScale": 0.2,
+      "clockSec": 55805,
+      "routeDest": "4800 m",
+      "chapterTitle": "第 1 趟 · 下班出发"
+    },
+    "urlModeLong": {
+      "long": true,
+      "leg": 1,
+      "legs": 6,
+      "totalDistance": 4800,
+      "routeDest": "4800 m",
+      "chapterTitle": "第 1 趟 · 下班出发"
+    }
+  },
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

@@ -24,11 +24,13 @@ export function createHud(cfg) {
     btnImportCode: $('btn-import-code'), resultChronicleAll: $('result-chronicle-all'),
     clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead'),
     ruleWarn: $('rule-warn'), loaderRetry: $('loader-retry'), pauseStats: $('pause-stats'),
-    shopScreen: $('shop-screen'), shopName: $('shop-name'), shopDesc: $('shop-desc'), shopChoices: $('shop-choices'), btnShopCancel: $('btn-shop-cancel'), shopMarks: $('shop-marks')
+    shopScreen: $('shop-screen'), shopName: $('shop-name'), shopDesc: $('shop-desc'), shopChoices: $('shop-choices'), btnShopCancel: $('btn-shop-cancel'), shopMarks: $('shop-marks'),
+    chapterCard: $('chapter-card'), chapterKicker: $('chapter-kicker'), chapterTitle: $('chapter-title'), chapterSub: $('chapter-sub'), chapterMeta: $('chapter-meta'), btnStartLong: $('btn-start-long')
   };
   let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
   let flashTimer = 0;
+  let chapterTimer = 0;
   const handlers = {};
 
   function on(name, fn) { handlers[name] = fn; }
@@ -46,6 +48,7 @@ export function createHud(cfg) {
     document.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => fire('climate', { [key]: b.dataset[key] })));
   }
   $('btn-start').addEventListener('click', () => fire('start'));
+  if (el.btnStartLong) el.btnStartLong.addEventListener('click', () => fire('startLong'));
   $('btn-pause').addEventListener('click', () => fire('pause'));
   $('btn-resume').addEventListener('click', () => fire('resume'));
   $('btn-restart-pause').addEventListener('click', () => fire('restart'));
@@ -74,17 +77,44 @@ export function createHud(cfg) {
     showStart() {
       el.start.classList.remove('hidden'); el.hud.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden');
       document.body.classList.remove('keys-faded');
-      this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
+      this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn(''); this.hideChapter();
       setTimeout(() => { try { $('btn-start') && $('btn-start').focus({ preventScroll: true }); } catch (e) {} }, 60);
     },
     showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); this.setRuleWarn(''); this.hideShop(); document.body.classList.remove('keys-faded'); },
-    showPause(b, st) { el.pause.classList.toggle('hidden', !b); if (b) { this.setRuleWarn(''); this.hideShop(); if (el.pauseStats && st) el.pauseStats.textContent = `进度 ${Math.round(st.distance)} / 800 m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · 用时 ${String(Math.floor((st.rideSec || 0) / 60)).padStart(2, '0')}:${String(Math.floor((st.rideSec || 0) % 60)).padStart(2, '0')} · 已化解 ${st.eventsResolved} 个事件`; } },
+    showChapter(chapter, leg, total) {
+      if (!el.chapterCard || !chapter) return;
+      if (el.chapterKicker) el.chapterKicker.textContent = `全程线 · 第 ${leg} / ${total} 趟`;
+      if (el.chapterTitle) el.chapterTitle.textContent = chapter.title || `第 ${leg} 趟`;
+      if (el.chapterSub) el.chapterSub.textContent = chapter.sub || '';
+      if (el.chapterMeta) el.chapterMeta.textContent = `${chapter.weatherLabel || ''} · ${chapter.tag || ''}`.replace(/^ · | · $/g, '');
+      // 先收起再显示并强制回流：即使上一趟的章节卡还没自动淡出，也能重新播放淡入动画
+      el.chapterCard.classList.add('hidden');
+      void el.chapterCard.offsetWidth;
+      el.chapterCard.classList.remove('hidden');
+      clearTimeout(chapterTimer);
+      chapterTimer = setTimeout(() => this.hideChapter(), 6200);
+    },
+    hideChapter() { clearTimeout(chapterTimer); if (el.chapterCard) el.chapterCard.classList.add('hidden'); },
+    showPause(b, st) {
+      if (b) {
+        this.setRuleWarn(''); this.hideShop();
+        if (el.pauseStats && st) {
+          const t = `用时 ${String(Math.floor((st.rideSec || 0) / 60)).padStart(2, '0')}:${String(Math.floor((st.rideSec || 0) % 60)).padStart(2, '0')}`;
+          if (st.long) {
+            el.pauseStats.textContent = `第 ${st.leg} / ${st.totalLegs} 趟 · 进度 ${Math.round(st.distance)} / ${Math.round(st.totalDistance || ROUTE.length)} m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件`;
+          } else {
+            el.pauseStats.textContent = `进度 ${Math.round(st.distance)} / 800 m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件`;
+          }
+        }
+      }
+      el.pause.classList.toggle('hidden', !b);
+    },
     showResult(ending, st, best, extra = {}) {
       el.result.classList.remove('hidden');
       el.hud.classList.add('hidden');
       document.body.classList.remove('keys-faded');
-      this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn('');
-      el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村`;
+      this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn(''); this.hideChapter();
+      el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村${st.long ? ` · 全程线 ${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 趟` : ''}`;
       el.resultEnding.textContent = ending.title;
       el.resultSub.textContent = ending.sub;
       const stats = [
@@ -97,6 +127,10 @@ export function createHud(cfg) {
         ['化解事件', `${st.eventsResolved} 个`],
         ['沿路消费', `${st.purchased || 0} 次`]
       ];
+      if (st.long) {
+        stats.splice(2, 0, ['全程趟数', `${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 趟`]);
+        stats.splice(3, 0, ['中途换电', `${st.batterySwaps || 0} 次`]);
+      }
       el.resultStats.innerHTML = stats.map(([k, v]) => `<div class="result-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
       const parts = [];
       if (st.chronicle.length) parts.push(`本局见闻：${st.chronicle.join('、')}`);
@@ -104,7 +138,8 @@ export function createHud(cfg) {
       const totalEv = st.eventTotal || 58;
       const ends = (extra.endings || []);
       parts.push(`事件进度 ${seen} / ${totalEv} · 结局解锁 ${ends.length} / 7${extra.newEnding ? `（本局新解锁：${extra.newEnding}）` : ''}`);
-      if (best) parts.push(`本地最佳：${best.bestEnding || '—'} · 最快到家 ${best.bestTime || '—'} · 共 ${best.runs || 0} 局`);
+      if (best && st.long) parts.push(`本地最佳：${best.bestEnding || '—'} · 长局最快到家 ${best.longBestTime || '—'} · 全程 ${best.longRuns || 0} 局`);
+      else if (best) parts.push(`本地最佳：${best.bestEnding || '—'} · 最快到家 ${best.bestTime || '—'} · 共 ${best.runs || 0} 局`);
       el.resultChronicle.textContent = parts.join('　|　');
       const all = extra.allChronicle || [];
       if (el.resultChronicleAll) el.resultChronicleAll.textContent = `见闻录（跨局保存 ${all.length} 条）：${all.length ? all.join('、') : '尚未解锁'}`;
@@ -200,11 +235,16 @@ export function createHud(cfg) {
       el.wallet.classList.toggle('debt', st.wallet < 0);
       el.clock.textContent = formatClock(st.clockSec);
       el.eco.classList.toggle('on', !!st.eco);
-      const pct = Math.max(0, Math.min(100, (st.distance / ROUTE.length) * 100));
+      const totalDist = Math.max(1, st.totalDistance || ROUTE.length);
+      const pct = Math.max(0, Math.min(100, (st.distance / totalDist) * 100));
       el.routeFill.style.width = `${pct}%`;
       el.routePos.textContent = `${Math.round(st.distance)} m`;
+      if (el.routeDest) {
+        const destText = `${Math.round(totalDist)} m`;
+        if (el.routeDest.textContent !== destText) el.routeDest.textContent = destText;
+      }
       const sec = sectionAt(st.z);
-      if (el.routeZone) el.routeZone.textContent = `${sec.id} ${sec.name}`;
+      if (el.routeZone) el.routeZone.textContent = st.long ? `第 ${st.leg}/${st.totalLegs} 趟 · ${sec.id} ${sec.name}` : `${sec.id} ${sec.name}`;
       if (el.routeHint) el.routeHint.textContent = sec.hint || '';
       if (el.pushBadge) el.pushBadge.classList.toggle('on', !!st.pushing);
       if (weatherRule && weatherRule.combo) {

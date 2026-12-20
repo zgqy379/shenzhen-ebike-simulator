@@ -9,7 +9,7 @@ import { buildWorld, STREET } from '../../showcase/src/world.js';
 import { GRADE_SHADER } from '../../showcase/src/shaders.js';
 import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
 import { loadGameConfig, WEATHER_LABELS } from './config.js';
-import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock, sectionAt, SECTIONS } from './sim.js';
+import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
 import { createInput } from './input.js';
 import { createHud } from './hud.js';
 import { createAudio } from './audio.js';
@@ -86,7 +86,7 @@ function fail(msg) {
   } catch (e) {}
 
 // ---------- 本地存档：最佳记录 + 跨局见闻录 + 存档码 ----------
-function defaultBest() { return { runs: 0, chronicle: [], bestEnding: null, bestTime: null, bestTimeSec: null, endings: [] }; }
+function defaultBest() { return { runs: 0, chronicle: [], bestEnding: null, bestTime: null, bestTimeSec: null, endings: [], longRuns: 0, longBestTime: null, longBestTimeSec: null }; }
 function loadBest() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
@@ -103,7 +103,11 @@ function saveBest(ending, st) {
   const best = loadBest();
   best.runs = (best.runs || 0) + 1;
   if (ending.id === 'decent' || !best.bestEnding) best.bestEnding = ending.title;
-  if (!best.bestTimeSec || st.clockSec < best.bestTimeSec) { best.bestTimeSec = st.clockSec; best.bestTime = formatClock(st.clockSec); }
+  // 长局时钟口径（15:30 出发、时钟 0.2x）与短线不同，单独记 longBest*，不污染短线最佳时间
+  if (st.long) {
+    best.longRuns = (best.longRuns || 0) + 1;
+    if (!best.longBestTimeSec || st.clockSec < best.longBestTimeSec) { best.longBestTimeSec = st.clockSec; best.longBestTime = formatClock(st.clockSec); }
+  } else if (!best.bestTimeSec || st.clockSec < best.bestTimeSec) { best.bestTimeSec = st.clockSec; best.bestTime = formatClock(st.clockSec); }
   for (const c of st.chronicle || []) if (!best.chronicle.includes(c)) best.chronicle.push(c);
   if (!Array.isArray(best.endings)) best.endings = [];
   let lastNewEnding = null;
@@ -684,10 +688,26 @@ async function main() {
     if (sec.push) hud.toast(`${sec.id} ${sec.name} · 步行街禁行电动车，已自动下车推行`, 'warn', 3400);
     else hud.toast(`${sec.id} ${sec.name} · ${sec.hint}`, 'info', 2600);
   });
+  // 全程线（长局）：一趟到站 → 切章节天气（按当前时钟自动选时段）、恢复 S1、章节卡 + 提示
+  sim.on('leg', (info) => {
+    const chapter = info.chapter || LONG_LEGS[info.leg - 1];
+    const tk = timeOfDayAt(sim.state.clockSec);
+    applyClimateSelection({ season: 'summer', time: tk, weather: chapter.condition }, { immediate: false, syncClock: false, dur: 2.2 });
+    audio.setSection('S1');
+    audio.setActiveEvent(null);
+    hud.hideEvent();
+    hud.setShopPrompt(null);
+    if (hud.showChapter) hud.showChapter(chapter, info.leg, info.total);
+    if (hud.toast) hud.toast(`第 ${info.completed} 趟到站 · 换电 +${LONG_LEG_BATTERY_BONUS}% · 心态 +${LONG_LEG_STATUS_BONUS}`, 'good', 3600);
+    resetCamera();
+    bumpReflection(60);
+    if (chapter.condition === 'thunder') hud.flash('golden');
+  });
 
   let best = null;
   sim.on('finish', (ending) => {
     state.phase = 'result';
+    if (hud.hideChapter) hud.hideChapter();
     if (state.photoMode) setPhotoMode(false);
     state.cineTimer = 0;
     best = saveBest(ending, sim.state);
@@ -719,6 +739,7 @@ async function main() {
     applyClimateSelection(next, { immediate: true, syncClock: !!(partial && partial.time) });
   });
   hud.on('start', () => { audio.uiConfirm(); startRun(); });
+  hud.on('startLong', () => { audio.uiConfirm(); startRun(false, 'long'); });
   hud.on('pause', () => togglePause());
   hud.on('resume', () => togglePause(false));
   hud.on('restart', () => { audio.uiConfirm(); startRun(true); });
@@ -788,7 +809,7 @@ async function main() {
     else { state.phase = 'playing'; state.paused = false; audio.setPaused(false); hud.showPause(false); lastT = performance.now(); armKeysFade(); }
   }
 
-  function startRun(restart = false) {
+  function startRun(restart = false, mode = null) {
     audio.start().catch(() => {});
     audio.setPaused(false);
     audio.setPhotoMode(false);
@@ -799,29 +820,52 @@ async function main() {
     state.cineTimer = 0;
     state.cameraMode = 'chase';
     hud.setCamUI(CAM_LABELS.chase);
-    const isCombo = state.weather === 'climate';
-    const selForRun = state.selection || { season: 'summer', time: 'day', weather: 'clear' };
-    if (isCombo) state.selection = selForRun;
-    sim.reset({
-      weather: state.weather,
-      climateRule: isCombo ? state.climateRule : undefined,
-      climateCtx: isCombo && state.climateMeta ? climateContext(state.climateMeta) : undefined,
-      clockSec: isCombo ? TIMES[selForRun.time].clock : (state.clockStart ?? undefined)
-    });
-    state.weather = sim.state.weather;
-    if (state.weather === 'climate') {
-      applyClimateSelection(selForRun, { immediate: true, syncClock: true });
+    // 模式判定：显式 mode 优先；重开沿用当前局模式；否则 URL ?mode=long 可把默认开始按钮切成长局
+    const long = mode === 'long' ? true : mode === 'short' ? false : (restart ? !!sim.state.long : params.get('mode') === 'long');
+    if (long) {
+      // 全程线：强制夏天/白天/晴、时钟 15:30 起步（6 趟走完自然到入夜；不受开始页上次气候选择影响）
+      const selLong = { season: 'summer', time: 'day', weather: 'clear' };
+      state.weather = 'climate';
+      state.legacyKey = null;
+      state.selection = selLong;
+      applyClimateSelection(selLong, { immediate: true, syncClock: true });
+      sim.reset({
+        long: true,
+        weather: 'climate',
+        climateRule: state.climateRule,
+        climateCtx: state.climateMeta ? climateContext(state.climateMeta) : undefined,
+        clockSec: TIMES.day.clock
+      });
+      sim.start();
     } else {
-      if (state.weather === 'dusk-to-night') lastTimeBlend = -1;
-      applyPreset(state.weather);
-      hud.setWeatherUI(state.weather);
+      const isCombo = state.weather === 'climate';
+      const selForRun = state.selection || { season: 'summer', time: 'day', weather: 'clear' };
+      if (isCombo) state.selection = selForRun;
+      sim.reset({
+        long: false,
+        weather: state.weather,
+        climateRule: isCombo ? state.climateRule : undefined,
+        climateCtx: isCombo && state.climateMeta ? climateContext(state.climateMeta) : undefined,
+        clockSec: isCombo ? TIMES[selForRun.time].clock : (state.clockStart ?? undefined)
+      });
+      state.weather = sim.state.weather;
+      if (state.weather === 'climate') {
+        applyClimateSelection(selForRun, { immediate: true, syncClock: true });
+      } else {
+        if (state.weather === 'dusk-to-night') lastTimeBlend = -1;
+        applyPreset(state.weather);
+        hud.setWeatherUI(state.weather);
+      }
+      sim.start();
     }
-    sim.start();
     audio.setSection(sim.state.section);
     state.phase = 'playing'; state.paused = false;
     lastTimeBlend = -1;
     hud.hideEvent();
     hud.setShopPrompt(null);
+    if (long) {
+      if (hud.showChapter) hud.showChapter(LONG_LEGS[0], 1, LONG_LAPS);
+    } else if (hud.hideChapter) hud.hideChapter();
     hud.showPlaying();
     if (state.weather !== 'climate') hud.setWeatherUI(state.weather);
     resetCamera();
@@ -1142,8 +1186,19 @@ async function main() {
   window.__play = {
     ready: true,
     version: '0.4.0',
-    start: () => startRun(),
+    start: (mode = null) => startRun(false, mode === 'long' ? 'long' : mode === 'short' ? 'short' : null),
+    startLong: () => startRun(false, 'long'),
     restart: () => startRun(true),
+    getModeInfo() {
+      const st = sim.state;
+      return {
+        long: !!st.long, leg: st.leg, legs: st.totalLegs || (st.long ? LONG_LAPS : 1), legsCompleted: st.legsCompleted || 0,
+        totalDistance: st.totalDistance || ROUTE.length, distance: st.distance, clockScale: st.long ? LONG_CLOCK_SCALE : 1,
+        homeDeadlineSec: st.long ? LONG_HOME_DEADLINE : 19.5 * 3600,
+        batterySwaps: st.batterySwaps || 0, legSplits: (st.legSplits || []).slice(), longWeathers: (st.longWeathers || []).slice(), longTimes: (st.longTimes || []).slice(),
+        legBatteryBonus: LONG_LEG_BATTERY_BONUS, legStatusBonus: LONG_LEG_STATUS_BONUS
+      };
+    },
     pause: () => togglePause(true),
     resume: () => togglePause(false),
     setWeather(w) { if (WEATHER_RULES[w]) sim.setWeather(w); },
@@ -1250,7 +1305,11 @@ async function main() {
         chronicleAll: document.getElementById('result-chronicle-all').textContent,
         ruleWarn: document.getElementById('rule-warn') ? document.getElementById('rule-warn').textContent : '',
         hudHidden: document.getElementById('hud').classList.contains('hidden'),
-        bodyClass: document.body.className
+        bodyClass: document.body.className,
+        chapterVisible: document.getElementById('chapter-card') ? !document.getElementById('chapter-card').classList.contains('hidden') : false,
+        chapterTitle: document.getElementById('chapter-title') ? document.getElementById('chapter-title').textContent : '',
+        chapterSub: document.getElementById('chapter-sub') ? document.getElementById('chapter-sub').textContent : '',
+        chapterMeta: document.getElementById('chapter-meta') ? document.getElementById('chapter-meta').textContent : ''
       };
     },
     getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },

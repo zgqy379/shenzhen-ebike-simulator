@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-20T08:39:32.862Z",
-  "url": "http://127.0.0.1:59997/web/play/city.html?nosw=1",
+  "ranAt": "2026-12-20T10:22:36.641Z",
+  "url": "http://127.0.0.1:51058/web/play/city.html?nosw=1",
   "lite": false,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 6622,
+        "loadMs": 4003,
         "version": "0.3.0"
       }
     },
@@ -336,8 +336,8 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3868,
-        "routeColored": 719
+        "lit": 3865,
+        "routeColored": 718
       }
     },
     {
@@ -345,8 +345,8 @@
       "ok": true,
       "detail": {
         "speedKmh": 32.5,
-        "s": 54.26412317717949,
-        "ds": 14.3,
+        "s": 54.19024808257869,
+        "ds": 14.2,
         "lateral": 6.9,
         "road": "泰然三路 → 泰然五路 支路口"
       }
@@ -367,7 +367,7 @@
         "offLateral": 40,
         "offFlag": true,
         "midReturning": true,
-        "midLateral": 37.45,
+        "midLateral": 37.27,
         "backLateral": 6.9,
         "backOff": false
       }
@@ -434,7 +434,7 @@
       "name": "perf: 电影画质（SSR+GTAO+Bloom）帧率 ≥ 24 fps 且三角面 ≥ 500k",
       "ok": true,
       "detail": {
-        "fps": 60.8,
+        "fps": 56.4,
         "calls": 658,
         "tris": 1577356,
         "quality": "movie",
@@ -471,41 +471,41 @@
       "detail": {
         "traffic": [
           [
-            235.663,
-            385.604,
-            376.365
+            235.59,
+            385.719,
+            376.257
           ],
           [
-            235.663,
-            385.604,
-            376.365
+            235.59,
+            385.719,
+            376.257
           ]
         ],
         "rain": [
           [
-            2874.678,
-            15.882,
-            215.148
+            2870.791,
+            11.912,
+            219.077
           ],
           [
-            2874.678,
-            15.882,
-            215.148
+            2870.791,
+            11.912,
+            219.077
           ]
         ],
         "peds": [
           [
-            2864.51,
-            2888.026
+            2864.433,
+            2887.995
           ],
           [
-            2864.51,
-            2888.026
+            2864.433,
+            2887.995
           ]
         ],
         "elapsed": [
-          19.3,
-          19.3
+          19.33,
+          19.33
         ]
       }
     },
@@ -552,7 +552,7 @@
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 0.97,
+        "elapsedBefore": 0.94,
         "mode": "free"
       }
     },
@@ -564,7 +564,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 0.99,
+          "elapsed": 0.94,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -596,7 +596,7 @@
       "detail": {
         "phase": "playing",
         "s": 40.00000000000016,
-        "elapsed": 0.76
+        "elapsed": 0.75
       }
     },
     {
@@ -821,7 +821,7 @@
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 2023206
+            "bytes": 2020498
           },
           "inter": {
             "view": "chase",
@@ -870,8 +870,8 @@
       "detail": {
         "title": "并排的外卖小哥",
         "el": [
-          4.09,
-          4.09
+          4.21,
+          4.21
         ],
         "encDone": {
           "inter": {
@@ -892,7 +892,7 @@
                 "choice": "点点头"
               }
             ],
-            "encounterNext": 47.9,
+            "encounterNext": 53,
             "heroVisible": true
           },
           "hidden": true,
@@ -908,7 +908,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 4.39,
+          "elapsed": 4.48,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -1012,7 +1012,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 6622,
+    "loadMs": 4003,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -1162,8 +1162,8 @@
     },
     "drive": {
       "speedKmh": 32.5,
-      "s": 54.26412317717949,
-      "ds": 14.3,
+      "s": 54.19024808257869,
+      "ds": 14.2,
       "lateral": 6.9,
       "road": "泰然三路 → 泰然五路 支路口"
     },
@@ -1176,7 +1176,7 @@
       "offLateral": 40,
       "offFlag": true,
       "midReturning": true,
-      "midLateral": 37.45,
+      "midLateral": 37.27,
       "backLateral": 6.9,
       "backOff": false
     },
@@ -1213,7 +1213,7 @@
       "lights": 4
     },
     "perf": {
-      "fps": 60.8,
+      "fps": 56.4,
       "calls": 658,
       "tris": 1577356,
       "quality": "movie",
@@ -1222,40 +1222,40 @@
     "pause": {
       "pa": {
         "trafficS": [
-          235.663,
-          385.604,
-          376.365
+          235.59,
+          385.719,
+          376.257
         ],
         "rain": [
-          2874.678,
-          15.882,
-          215.148
+          2870.791,
+          11.912,
+          219.077
         ],
         "pedsX": [
-          2864.51,
-          2888.026
+          2864.433,
+          2887.995
         ],
-        "elapsed": 19.3
+        "elapsed": 19.33
       },
       "pb": {
         "trafficS": [
-          235.663,
-          385.604,
-          376.365
+          235.59,
+          385.719,
+          376.257
         ],
         "rain": [
-          2874.678,
-          15.882,
-          215.148
+          2870.791,
+          11.912,
+          219.077
         ],
         "pedsX": [
-          2864.51,
-          2888.026
+          2864.433,
+          2887.995
         ],
-        "elapsed": 19.3
+        "elapsed": 19.33
       },
-      "elapsedA": 19.3,
-      "elapsedB": 19.3
+      "elapsedA": 19.33,
+      "elapsedB": 19.33
     },
     "result": {
       "dist": "7.8 km",
@@ -1263,7 +1263,7 @@
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 0.97,
+      "elapsedBefore": 0.94,
       "mode": "free"
     },
     "challenge": {

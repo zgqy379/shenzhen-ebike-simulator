@@ -1,0 +1,592 @@
+{
+  "ranAt": "2026-12-20T09:57:18.368Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "长局虚拟试玩·完整一局：仅按住虚拟油门（无传送/跳关/人工输入）从开始跑到结算，真实耗时落在 20–35 分钟（1200–2100 s）",
+      "ok": true,
+      "detail": {
+        "wallSec": 1416.9,
+        "wallMin": 23.62,
+        "finished": true,
+        "distance": 4800,
+        "legs": "6/6",
+        "crashes": 0,
+        "ending": "体面的一天"
+      }
+    },
+    {
+      "name": "长局虚拟试玩·六趟章节与六种天气：第 1→6 趟依次推进（每趟 800 m 压缩街区），天气按 晴→多云→小雨→暴雨→雷暴→台风前 切换，每趟开场章节卡可见",
+      "ok": true,
+      "detail": {
+        "legs": [
+          {
+            "leg": 1,
+            "wall": 0,
+            "title": "第 1 趟 · 下班出发",
+            "weather": "clear",
+            "battery": 40,
+            "status": 70
+          },
+          {
+            "leg": 2,
+            "wall": 244,
+            "title": "第 2 趟 · 云起绕路",
+            "weather": "cloudy",
+            "battery": 68.4,
+            "status": 76,
+            "swaps": 1
+          },
+          {
+            "leg": 3,
+            "wall": 475.4,
+            "title": "第 3 趟 · 黄昏落雨",
+            "weather": "light-rain",
+            "battery": 96.8,
+            "status": 82,
+            "swaps": 2
+          },
+          {
+            "leg": 4,
+            "wall": 712,
+            "title": "第 4 趟 · 蓝调暴雨",
+            "weather": "storm",
+            "battery": 100,
+            "status": 88,
+            "swaps": 3
+          },
+          {
+            "leg": 5,
+            "wall": 958.8,
+            "title": "第 5 趟 · 入夜雷暴",
+            "weather": "thunder",
+            "battery": 100,
+            "status": 94,
+            "swaps": 4
+          },
+          {
+            "leg": 6,
+            "wall": 1187.9,
+            "title": "第 6 趟 · 台风前收工",
+            "weather": "typhoon",
+            "battery": 100,
+            "status": 100,
+            "swaps": 5
+          }
+        ],
+        "chapterSeen": [
+          {
+            "leg": 1,
+            "title": "第 1 趟 · 下班出发",
+            "meta": "晴 · 下班出发"
+          },
+          {
+            "leg": 2,
+            "title": "第 2 趟 · 云起绕路",
+            "meta": "多云 · 云起绕路"
+          },
+          {
+            "leg": 3,
+            "title": "第 3 趟 · 黄昏落雨",
+            "meta": "小雨 · 黄昏落雨"
+          },
+          {
+            "leg": 4,
+            "title": "第 4 趟 · 蓝调暴雨",
+            "meta": "暴雨 · 蓝调暴雨"
+          },
+          {
+            "leg": 5,
+            "title": "第 5 趟 · 入夜雷暴",
+            "meta": "雷暴 · 入夜雷暴"
+          },
+          {
+            "leg": 6,
+            "title": "第 6 趟 · 台风前收工",
+            "meta": "台风前 · 台风前收工"
+          }
+        ],
+        "weatherKeys": [
+          "clear",
+          "cloudy",
+          "light-rain",
+          "storm",
+          "thunder",
+          "typhoon"
+        ],
+        "longWeathers": [
+          "clear",
+          "cloudy",
+          "light-rain",
+          "storm",
+          "thunder",
+          "typhoon"
+        ],
+        "splits": 6
+      }
+    },
+    {
+      "name": "长局虚拟试玩·时钟与时段：15:30 起步、时钟 0.2x 放慢（每现实秒游戏分钟数 0.2±15%），一路自然走过白天→黄昏→蓝调→入夜（≥3 个时段）",
+      "ok": true,
+      "detail": {
+        "wallSec": 1416.9,
+        "startClock": 55810,
+        "finalClock": 72067,
+        "gameMinutes": 270.9,
+        "minutesPerRealSec": 0.1912,
+        "longTimes": [
+          "day",
+          "golden",
+          "blue",
+          "night"
+        ],
+        "timeKeys": [
+          {
+            "key": "day",
+            "t": 1.1,
+            "clockSec": 55823
+          },
+          {
+            "key": "golden",
+            "t": 315.7,
+            "clockSec": 59404
+          },
+          {
+            "key": "blue",
+            "t": 709.9,
+            "clockSec": 63923
+          },
+          {
+            "key": "night",
+            "t": 1060.5,
+            "clockSec": 67869
+          }
+        ]
+      }
+    },
+    {
+      "name": "长局虚拟试玩·见闻录：8 条全程线专属见闻（6 趟 + 六种天气 + 六趟 4.8 km）全部解锁并写入跨局见闻录；同时正常解锁路段/时令等常规见闻",
+      "ok": true,
+      "detail": {
+        "longUnlocked": [
+          "全程·下班出发",
+          "全程·云起绕路",
+          "全程·黄昏落雨",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ],
+        "totalRunChronicle": 22,
+        "crossLong": 8
+      }
+    },
+    {
+      "name": "长局虚拟试玩·数值与结算：中途换电 5 次后电量仍有余量、心态 ≥70、无罚款；结局「体面的一天」；结算页 4800 m / 全程 6 / 6 趟 / 中途换电 5 次 / 长局最佳记录",
+      "ok": true,
+      "detail": {
+        "ending": "体面的一天",
+        "battery": 93.4,
+        "status": 100,
+        "fines": 0,
+        "swaps": 5,
+        "kicker": "20:01 · 白石洲城中村 · 全程线 6 / 6 趟",
+        "stats": "到家时间20:01骑行里程4800 m全程趟数6 / 6 趟中途换电5 次剩余电量93.4%心态100钱包¥ 50被罚次数0 次化解事件6 个沿路消费0 次",
+        "best": {
+          "longRuns": 1,
+          "longBestTime": "20:01",
+          "bestTime": null
+        }
+      }
+    },
+    {
+      "name": "长局虚拟试玩·稳定性：全程无控制台错误 / 页异常 / 失败请求，无自动降档，帧率可玩（平均 ≥20 fps）",
+      "ok": true,
+      "detail": {
+        "fps": {
+          "min": 33,
+          "avg": 65.1,
+          "samples": 681
+        },
+        "autoDegraded": false,
+        "errors": 0,
+        "pageErrors": 0,
+        "failed": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "vpl-01-第1趟-下班出发-晴天.png",
+      "label": "长局第 1 趟开场：章节卡「第 1 趟 · 下班出发」+ 4800 m 进度条"
+    },
+    {
+      "file": "vpl-02-第2趟-cloudy.png",
+      "label": "长局第 2 趟开场章节卡（第 2 趟 · 云起绕路）"
+    },
+    {
+      "file": "vpl-03-第3趟-light-rain.png",
+      "label": "长局第 3 趟开场章节卡（第 3 趟 · 黄昏落雨）"
+    },
+    {
+      "file": "vpl-04-第4趟-storm.png",
+      "label": "长局第 4 趟开场章节卡（第 4 趟 · 蓝调暴雨）"
+    },
+    {
+      "file": "vpl-s4-第4趟-暴雨步行街推行.png",
+      "label": "长局第 4 趟（蓝调暴雨）S4 步行街自动推行"
+    },
+    {
+      "file": "vpl-05-第5趟-thunder.png",
+      "label": "长局第 5 趟开场章节卡（第 5 趟 · 入夜雷暴）"
+    },
+    {
+      "file": "vpl-06-第6趟-typhoon.png",
+      "label": "长局第 6 趟开场章节卡（第 6 趟 · 台风前收工）"
+    },
+    {
+      "file": "vpl-08-长局结算.png",
+      "label": "长局虚拟试玩结算：4800 m / 全程 6/6 趟 / 体面的一天"
+    }
+  ],
+  "metrics": {
+    "url": "http://127.0.0.1:57727/web/play/index.html?seed=20261221&nosw=1&autoq=0",
+    "ride": {
+      "wallSec": 1416.9,
+      "finished": true,
+      "startClock": 55810,
+      "finalClock": 72067,
+      "gameMinutes": 270.9,
+      "clockRatio": 0.1912,
+      "legTimeline": [
+        {
+          "leg": 1,
+          "t": 0,
+          "wall": 0,
+          "clockSec": 55810,
+          "title": "第 1 趟 · 下班出发",
+          "chapterMeta": "晴 · 下班出发",
+          "battery": 40,
+          "status": 70,
+          "weather": "clear"
+        },
+        {
+          "leg": 2,
+          "t": 244,
+          "wall": 244,
+          "clockSec": 58543,
+          "title": "第 2 趟 · 云起绕路",
+          "chapterMeta": "多云 · 云起绕路",
+          "battery": 68.4,
+          "status": 76,
+          "weather": "cloudy",
+          "swaps": 1
+        },
+        {
+          "leg": 3,
+          "t": 475.4,
+          "wall": 475.4,
+          "clockSec": 61231,
+          "title": "第 3 趟 · 黄昏落雨",
+          "chapterMeta": "小雨 · 黄昏落雨",
+          "battery": 96.8,
+          "status": 82,
+          "weather": "light-rain",
+          "swaps": 2
+        },
+        {
+          "leg": 4,
+          "t": 712,
+          "wall": 712,
+          "clockSec": 63940,
+          "title": "第 4 趟 · 蓝调暴雨",
+          "chapterMeta": "暴雨 · 蓝调暴雨",
+          "battery": 100,
+          "status": 88,
+          "weather": "storm",
+          "swaps": 3
+        },
+        {
+          "leg": 5,
+          "t": 958.8,
+          "wall": 958.8,
+          "clockSec": 66648,
+          "title": "第 5 趟 · 入夜雷暴",
+          "chapterMeta": "雷暴 · 入夜雷暴",
+          "battery": 100,
+          "status": 94,
+          "weather": "thunder",
+          "swaps": 4
+        },
+        {
+          "leg": 6,
+          "t": 1187.9,
+          "wall": 1187.9,
+          "clockSec": 69362,
+          "title": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "battery": 100,
+          "status": 100,
+          "weather": "typhoon",
+          "swaps": 5
+        }
+      ],
+      "chapterSeen": [
+        {
+          "leg": 1,
+          "title": "第 1 趟 · 下班出发",
+          "meta": "晴 · 下班出发"
+        },
+        {
+          "leg": 2,
+          "title": "第 2 趟 · 云起绕路",
+          "meta": "多云 · 云起绕路"
+        },
+        {
+          "leg": 3,
+          "title": "第 3 趟 · 黄昏落雨",
+          "meta": "小雨 · 黄昏落雨"
+        },
+        {
+          "leg": 4,
+          "title": "第 4 趟 · 蓝调暴雨",
+          "meta": "暴雨 · 蓝调暴雨"
+        },
+        {
+          "leg": 5,
+          "title": "第 5 趟 · 入夜雷暴",
+          "meta": "雷暴 · 入夜雷暴"
+        },
+        {
+          "leg": 6,
+          "title": "第 6 趟 · 台风前收工",
+          "meta": "台风前 · 台风前收工"
+        }
+      ],
+      "weatherKeys": [
+        "clear",
+        "cloudy",
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon"
+      ],
+      "timeKeys": [
+        {
+          "key": "day",
+          "t": 1.1,
+          "clockSec": 55823
+        },
+        {
+          "key": "golden",
+          "t": 315.7,
+          "clockSec": 59404
+        },
+        {
+          "key": "blue",
+          "t": 709.9,
+          "clockSec": 63923
+        },
+        {
+          "key": "night",
+          "t": 1060.5,
+          "clockSec": 67869
+        }
+      ],
+      "finalClockKey": "night",
+      "startBattery": 40,
+      "startStatus": 70,
+      "samples": 681,
+      "maxSpeedKmh": 25,
+      "sawPush": true,
+      "fps": {
+        "min": 33,
+        "avg": 65.1,
+        "samples": 681
+      },
+      "final": {
+        "leg": 6,
+        "legsCompleted": 6,
+        "totalLegs": 6,
+        "distance": 4800,
+        "battery": 93.4,
+        "status": 100,
+        "fines": 0,
+        "crashes": 0,
+        "swaps": 5,
+        "clockSec": 72067,
+        "longWeathers": [
+          "clear",
+          "cloudy",
+          "light-rain",
+          "storm",
+          "thunder",
+          "typhoon"
+        ],
+        "longTimes": [
+          "day",
+          "golden",
+          "blue",
+          "night"
+        ],
+        "legSplits": [
+          {
+            "leg": 1,
+            "title": "第 1 趟 · 下班出发",
+            "weather": "clear",
+            "clockSec": 58519,
+            "rideSec": 225,
+            "status": 72,
+            "battery": 33
+          },
+          {
+            "leg": 2,
+            "title": "第 2 趟 · 云起绕路",
+            "weather": "cloudy",
+            "clockSec": 61229,
+            "rideSec": 450,
+            "status": 78,
+            "battery": 62
+          },
+          {
+            "leg": 3,
+            "title": "第 3 趟 · 黄昏落雨",
+            "weather": "light-rain",
+            "clockSec": 63938,
+            "rideSec": 674,
+            "status": 84,
+            "battery": 90
+          },
+          {
+            "leg": 4,
+            "title": "第 4 趟 · 蓝调暴雨",
+            "weather": "storm",
+            "clockSec": 66648,
+            "rideSec": 899,
+            "status": 90,
+            "battery": 93
+          },
+          {
+            "leg": 5,
+            "title": "第 5 趟 · 入夜雷暴",
+            "weather": "thunder",
+            "clockSec": 69357,
+            "rideSec": 1124,
+            "status": 96,
+            "battery": 93
+          },
+          {
+            "leg": 6,
+            "title": "第 6 趟 · 台风前收工",
+            "weather": "typhoon",
+            "clockSec": 72067,
+            "rideSec": 1348,
+            "status": 100,
+            "battery": 93
+          }
+        ],
+        "chronicle": [
+          "写字楼园区出口",
+          "夏天·黏糊糊的晚风",
+          "白天·日头下的通勤",
+          "晴天骑车最舒服",
+          "辅道上的公交站",
+          "三分离主干道",
+          "推着电鸡逛步行街",
+          "限行区",
+          "深巷尽头的家",
+          "全程·下班出发",
+          "多云·不晒的一天",
+          "全程·云起绕路",
+          "黄昏·金色时刻",
+          "雨天骑行",
+          "全程·黄昏落雨",
+          "蓝调时刻",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "夜晚·路灯亮起",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ],
+        "chronicleLong": [
+          "全程·下班出发",
+          "全程·云起绕路",
+          "全程·黄昏落雨",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ]
+      },
+      "ending": "体面的一天",
+      "resultVisible": true,
+      "kicker": "20:01 · 白石洲城中村 · 全程线 6 / 6 趟",
+      "statsHtml": "到家时间20:01骑行里程4800 m全程趟数6 / 6 趟中途换电5 次剩余电量93.4%心态100钱包¥ 50被罚次数0 次化解事件6 个沿路消费0 次",
+      "chronText": "本局见闻：写字楼园区出口、夏天·黏糊糊的晚风、白天·日头下的通勤、晴天骑车最舒服、辅道上的公交站、三分离主干道、推着电鸡逛步行街、限行区、深巷尽头的家、全程·下班出发、多云·不晒的一天、全程·云起绕路、黄昏·金色时刻、雨天骑行、全程·黄昏落雨、蓝调时刻、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、夜晚·路灯亮起、全程·台风前收工、全程·六趟 4.8 km 骑完　|　事件进度 1 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 20:01 · 全程 1 局",
+      "crossLong": [
+        "全程·下班出发",
+        "全程·云起绕路",
+        "全程·黄昏落雨",
+        "全程·蓝调暴雨",
+        "全程·入夜雷暴",
+        "全程·六种天气走一遭",
+        "全程·台风前收工",
+        "全程·六趟 4.8 km 骑完"
+      ],
+      "best": {
+        "runs": 1,
+        "chronicle": [
+          "写字楼园区出口",
+          "夏天·黏糊糊的晚风",
+          "白天·日头下的通勤",
+          "晴天骑车最舒服",
+          "辅道上的公交站",
+          "三分离主干道",
+          "推着电鸡逛步行街",
+          "限行区",
+          "深巷尽头的家",
+          "全程·下班出发",
+          "多云·不晒的一天",
+          "全程·云起绕路",
+          "黄昏·金色时刻",
+          "雨天骑行",
+          "全程·黄昏落雨",
+          "蓝调时刻",
+          "全程·蓝调暴雨",
+          "全程·入夜雷暴",
+          "全程·六种天气走一遭",
+          "夜晚·路灯亮起",
+          "全程·台风前收工",
+          "全程·六趟 4.8 km 骑完"
+        ],
+        "bestEnding": "体面的一天",
+        "bestTime": null,
+        "bestTimeSec": null,
+        "endings": [
+          "体面的一天"
+        ],
+        "longRuns": 1,
+        "longBestTime": "20:01",
+        "longBestTimeSec": 72066.55999976145,
+        "lastNewEnding": "体面的一天"
+      },
+      "autoDegraded": false,
+      "lite": false
+    }
+  },
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

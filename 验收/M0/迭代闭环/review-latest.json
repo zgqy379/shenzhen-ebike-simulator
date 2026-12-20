@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-20T08:48:05.004Z",
+  "ranAt": "2026-12-20T09:55:07.113Z",
   "lite": true,
   "summary": {
     "total": 58,
@@ -39,6 +39,11 @@
         "uniq": 10,
         "sample": [
           {
+            "tag": "BUTTON",
+            "id": "btn-start-long",
+            "t": "全程线 6 趟 · 4."
+          },
+          {
             "tag": "A",
             "id": "btn-city",
             "t": "真实地图模式 · 自由兜"
@@ -62,11 +67,6 @@
             "tag": "BUTTON",
             "id": "",
             "t": "春"
-          },
-          {
-            "tag": "BUTTON",
-            "id": "",
-            "t": "夏"
           }
         ]
       }
@@ -91,19 +91,19 @@
       "ok": true,
       "detail": {
         "anchor": {
-          "x": 791.7825510755571,
-          "y": 170.65165997556434,
+          "x": 791.8252527612538,
+          "y": 170.6508645366442,
           "rawX": 792,
           "rawY": 171,
           "clamped": false,
           "spot": "sugar"
         },
         "rect": {
-          "left": 627.796875,
-          "right": 955.765625,
+          "left": 627.828125,
+          "right": 955.796875,
           "top": 121.640625,
           "bottom": 158.640625,
-          "cx": 791.78125
+          "cx": 791.8125
         },
         "dataset": {
           "rawX": "792",
@@ -116,7 +116,7 @@
           ],
           "target": "sugar",
           "visited": [],
-          "opacity": 0.77,
+          "opacity": 0.48,
           "visibleMat": true,
           "count": 7
         }
@@ -183,7 +183,7 @@
         "visited": [
           "sugar"
         ],
-        "opacity": 0.69,
+        "opacity": 0.73,
         "visibleMat": true,
         "count": 7
       }
@@ -294,10 +294,10 @@
       "detail": {
         "vh": 390,
         "rows": 4,
-        "btnBottom": 312,
-        "cityBottom": 360,
-        "panelScroll": 366,
-        "panelClient": 366,
+        "btnBottom": 310,
+        "cityBottom": 358,
+        "panelScroll": 362,
+        "panelClient": 362,
         "docScroll": 390,
         "docClient": 390
       }
@@ -501,7 +501,7 @@
               "arrow": "↩",
               "text": "正在骑回主路 · 约 1.4 秒"
             },
-            "elapsed": 1.61,
+            "elapsed": 1.6,
             "speedKmh": 0,
             "s": 800,
             "total": 7773.7,
@@ -538,11 +538,11 @@
             "arrow": "↩",
             "text": "正在骑回主路 · 约 1.4 秒"
           },
-          "elapsed": 2.32,
+          "elapsed": 2.34,
           "speedKmh": 12.2,
-          "s": 1043.537848082984,
+          "s": 1043.5378480829838,
           "total": 7773.7,
-          "lateral": 7.55,
+          "lateral": 7.52,
           "offRoute": false,
           "road": "深南大道辅路",
           "x": 2730.2,
@@ -573,7 +573,7 @@
             "arrow": "↑",
             "text": "直行 · 距终点 6.7 km"
           },
-          "elapsed": 4.65,
+          "elapsed": 4.66,
           "speedKmh": 0,
           "s": 1043.537848082984,
           "total": 7773.7,
@@ -779,7 +779,7 @@
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 2052226
+            "bytes": 2057954
           },
           "inter": {
             "view": "chase",
@@ -828,8 +828,8 @@
       "detail": {
         "title": "路边修车阿伯",
         "elapsed": [
-          7.64,
-          7.64
+          7.67,
+          7.67
         ],
         "encDone": {
           "inter": {
@@ -850,7 +850,7 @@
                 "choice": "上点油"
               }
             ],
-            "encounterNext": 57.3,
+            "encounterNext": 44.4,
             "heroVisible": true
           },
           "hidden": true,
@@ -1240,6 +1240,11 @@
     },
     "classicTab": [
       {
+        "tag": "BUTTON",
+        "id": "btn-start-long",
+        "t": "全程线 6 趟 · 4."
+      },
+      {
         "tag": "A",
         "id": "btn-city",
         "t": "真实地图模式 · 自由兜"
@@ -1283,11 +1288,6 @@
         "tag": "BUTTON",
         "id": "",
         "t": "白天"
-      },
-      {
-        "tag": "BUTTON",
-        "id": "",
-        "t": "黄昏"
       }
     ],
     "classicPhoto": {
@@ -1297,8 +1297,8 @@
     "classicShopAnchor": {
       "info": {
         "anchor": {
-          "x": 791.7825510755571,
-          "y": 170.65165997556434,
+          "x": 791.8252527612538,
+          "y": 170.6508645366442,
           "rawX": 792,
           "rawY": 171,
           "clamped": false,
@@ -1310,11 +1310,11 @@
           "clamped": "false"
         },
         "rect": {
-          "left": 627.796875,
-          "right": 955.765625,
+          "left": 627.828125,
+          "right": 955.796875,
           "top": 121.640625,
           "bottom": 158.640625,
-          "cx": 791.78125
+          "cx": 791.8125
         }
       },
       "hl": {
@@ -1323,7 +1323,7 @@
         ],
         "target": "sugar",
         "visited": [],
-        "opacity": 0.77,
+        "opacity": 0.48,
         "visibleMat": true,
         "count": 7
       },
@@ -1341,10 +1341,10 @@
     "classicTouchStart": {
       "vh": 390,
       "rows": 4,
-      "btnBottom": 312,
-      "cityBottom": 360,
-      "panelScroll": 366,
-      "panelClient": 366,
+      "btnBottom": 310,
+      "cityBottom": 358,
+      "panelScroll": 362,
+      "panelClient": 362,
       "docScroll": 390,
       "docClient": 390
     },
@@ -1453,8 +1453,8 @@
       ],
       "#btn-start": [
         {
-          "w": 636,
-          "h": 48,
+          "w": 313,
+          "h": 44,
           "t": "开始骑行"
         }
       ],
@@ -1584,7 +1584,7 @@
           "arrow": "↺",
           "text": "已偏航 · 按 R 骑回主路"
         },
-        "elapsed": 1.61,
+        "elapsed": 1.6,
         "speedKmh": 0,
         "s": 800,
         "total": 7773.7,
@@ -1619,11 +1619,11 @@
           "arrow": "↩",
           "text": "正在骑回主路 · 约 1.4 秒"
         },
-        "elapsed": 2.32,
+        "elapsed": 2.34,
         "speedKmh": 12.2,
-        "s": 1043.537848082984,
+        "s": 1043.5378480829838,
         "total": 7773.7,
-        "lateral": 7.55,
+        "lateral": 7.52,
         "offRoute": false,
         "road": "深南大道辅路",
         "x": 2730.2,
@@ -1654,7 +1654,7 @@
           "arrow": "↑",
           "text": "直行 · 距终点 6.7 km"
         },
-        "elapsed": 4.65,
+        "elapsed": 4.66,
         "speedKmh": 0,
         "s": 1043.537848082984,
         "total": 7773.7,

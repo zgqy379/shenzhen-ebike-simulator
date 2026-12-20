@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-20T08:19:20.093Z",
+  "ranAt": "2026-12-20T10:24:13.367Z",
   "lite": false,
   "channel": "msedge",
   "checks": [
@@ -79,13 +79,13 @@
         "wrongWay": [
           {
             "dir": 1,
-            "dz": 4.46,
-            "x": -6.39
+            "dz": 6.34,
+            "x": -6.31
           },
           {
             "dir": 1,
-            "dz": 4.93,
-            "x": -6.35
+            "dz": 4.56,
+            "x": -6.33
           }
         ]
       }
@@ -94,7 +94,7 @@
       "name": "经典·车流行为 ①：外卖车经过店门口靠边临停（26 s 内状态与计数出现）",
       "ok": true,
       "detail": {
-        "pullovers": 9,
+        "pullovers": 12,
         "statesObserved": [
           "cruise",
           "overtake",
@@ -106,10 +106,10 @@
       "name": "经典·车流行为 ②：骑行追上前车时发生借道超车（overtake）与减速跟车礼让（yield）",
       "ok": true,
       "detail": {
-        "overtakes": 30,
+        "overtakes": 31,
         "yields": 1,
-        "pullovers": 13,
-        "seconds": 19.1
+        "pullovers": 17,
+        "seconds": 29.9
       }
     },
     {
@@ -120,7 +120,7 @@
         "autoDegraded": true,
         "aoAfter": false,
         "autoDegradedAt": 1.4,
-        "autoDegradedFps": 19.6,
+        "autoDegradedFps": 32.2,
         "toast": "帧率偏低，已自动关闭环境光遮蔽（画质）"
       }
     },
@@ -130,7 +130,7 @@
       "detail": {
         "autoDegraded": false,
         "ao": true,
-        "fps": 50.6
+        "fps": 63.9
       }
     },
     {
@@ -222,7 +222,7 @@
       "name": "城市·车流临停：外卖骑手在玩家附近靠边临停 4–7 s（状态 pullover 与计数均出现）",
       "ok": true,
       "detail": {
-        "waitedSec": 22.9,
+        "waitedSec": 22.7,
         "pullovers": 1,
         "statesObserved": [
           "cruise",
@@ -252,7 +252,7 @@
             "from": "movie",
             "to": "balanced",
             "at": 1.4,
-            "fps": 54.7
+            "fps": 51.6
           },
           {
             "q": "fast",
@@ -260,7 +260,7 @@
             "from": "balanced",
             "to": "fast",
             "at": 2.9,
-            "fps": 114.5
+            "fps": 116.7
           }
         ],
         "final": {
@@ -268,7 +268,7 @@
           "from": "balanced",
           "to": "fast",
           "at": 2.9,
-          "fps": 114.5,
+          "fps": 116.7,
           "threshold": 999,
           "seconds": 1.2,
           "current": "fast"
@@ -298,7 +298,7 @@
           "seconds": 1.2,
           "current": "movie"
         },
-        "fps": 68.2,
+        "fps": 57.4,
         "ssr": true,
         "gtao": true
       }
@@ -330,7 +330,7 @@
     }
   ],
   "metrics": {
-    "classicUrl": "http://127.0.0.1:64701/web/play/index.html?seed=20261220&nosw=1&autoq=0",
+    "classicUrl": "http://127.0.0.1:58048/web/play/index.html?seed=20261220&nosw=1&autoq=0",
     "classicInitial": {
       "eco": {
         "pedestrians": {
@@ -395,22 +395,22 @@
     "classicPedDayShot": {
       "states": {
         "walk": 24,
-        "phone": 3,
-        "browse": 1,
+        "browse": 2,
+        "phone": 2,
         "vendor": 4
       },
-      "near": 11
+      "near": 10
     },
     "classicWrongWay": [
       {
         "dir": 1,
-        "dz": 4.46,
-        "x": -6.39
+        "dz": 6.34,
+        "x": -6.31
       },
       {
         "dir": 1,
-        "dz": 4.93,
-        "x": -6.35
+        "dz": 4.56,
+        "x": -6.33
       }
     ],
     "classicTrafficPhaseA": {
@@ -420,28 +420,28 @@
         "pullover"
       ],
       "stats": {
-        "overtakes": 24,
-        "pullovers": 9,
+        "overtakes": 21,
+        "pullovers": 12,
         "yields": 0
       }
     },
     "classicTrafficPhaseB": {
-      "seconds": 19.1,
+      "seconds": 29.9,
       "stats": {
-        "overtakes": 30,
-        "pullovers": 13,
+        "overtakes": 31,
+        "pullovers": 17,
         "yields": 1
       },
-      "finalZ": -225.2,
+      "finalZ": -300.8,
       "speedKmh": 24.1
     },
     "classicAutoDegrade": {
       "aoBefore": true,
       "degraded": {
-        "fps": 19.6334284982102,
-        "calls": 1799,
-        "tris": 1639523,
-        "worldTime": 1.4582000000000004,
+        "fps": 32.1992427801572,
+        "calls": 1801,
+        "tris": 1639999,
+        "worldTime": 1.5347000000000002,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "weather": "climate",
         "climate": "夏 · 白天 · 晴",
@@ -450,14 +450,14 @@
         "ao": false,
         "autoDegraded": true,
         "autoDegradedAt": 1.4,
-        "autoDegradedFps": 19.6,
+        "autoDegradedFps": 32.2,
         "photo": false,
         "lite": false
       },
       "toast": "帧率偏低，已自动关闭环境光遮蔽（画质）",
-      "waitedMs": 1061
+      "waitedMs": 1343
     },
-    "cityUrl": "http://127.0.0.1:64701/web/play/city.html?nosw=1&autoq=0",
+    "cityUrl": "http://127.0.0.1:58048/web/play/city.html?nosw=1&autoq=0",
     "cityInitial": {
       "people": {
         "total": 40,
@@ -523,7 +523,7 @@
       "rain": true
     },
     "cityTrafficPullover": {
-      "waitedSec": 22.9,
+      "waitedSec": 22.7,
       "pullovers": 1,
       "statesObserved": [
         "cruise",
@@ -549,7 +549,7 @@
           "from": "movie",
           "to": "balanced",
           "at": 1.4,
-          "fps": 54.7
+          "fps": 51.6
         },
         {
           "q": "fast",
@@ -557,7 +557,7 @@
           "from": "balanced",
           "to": "fast",
           "at": 2.9,
-          "fps": 114.5
+          "fps": 116.7
         }
       ],
       "toasts": [
@@ -569,7 +569,7 @@
         "from": "balanced",
         "to": "fast",
         "at": 2.9,
-        "fps": 114.5,
+        "fps": 116.7,
         "threshold": 999,
         "seconds": 1.2,
         "current": "fast"
