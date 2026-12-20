@@ -1,0 +1,73 @@
+{
+    "generatedBy": "M1HandfeelProbe（团结引擎 Play 模式脚本输入实测，非 web 实验台数据）",
+    "unityVersion": "2022.3.62t20",
+    "source": "RiderController.cs 实测；输入 SetAutoDrive，干湿 SetWetness",
+    "maxSpeedKmh": 25.0,
+    "zeroTo20Seconds": 4.499958038330078,
+    "brakeDryM": 3.2844419479370119,
+    "brakeLightRainM": 3.7845420837402345,
+    "brakeHeavyRainM": 4.424617767333984,
+    "brakeLightRainRatio": 1.1522634029388428,
+    "brakeHeavyRainRatio": 1.3471444845199586,
+    "minTurnRadiusM": 1.4956579208374024,
+    "maxLeanDeg": 18.0,
+    "allPass": false,
+    "metrics": [
+        {
+            "name": "最高速度 km/h",
+            "target": 25.0,
+            "measured": 25.0,
+            "tolerance": "硬门槛：不可超过",
+            "passed": true,
+            "note": "满油门 11 s 采样峰值"
+        },
+        {
+            "name": "0→20 km/h 秒",
+            "target": 4.5,
+            "measured": 4.5,
+            "tolerance": "±15% [3.825, 5.175]",
+            "passed": true,
+            "note": "满油门，SpeedKmh 越过 20 的时刻"
+        },
+        {
+            "name": "20 km/h 干地刹车 m",
+            "target": 3.200000047683716,
+            "measured": 3.28439998626709,
+            "tolerance": "±15% [2.72, 3.68]",
+            "passed": true,
+            "note": "SetWetness(1.0)"
+        },
+        {
+            "name": "小雨刹车倍数",
+            "target": 1.2000000476837159,
+            "measured": 1.1523000001907349,
+            "tolerance": "±0.10 [1.10, 1.30]",
+            "passed": true,
+            "note": "SetWetness(1.2)，同一 20 km/h 操作"
+        },
+        {
+            "name": "暴雨刹车倍数",
+            "target": 1.399999976158142,
+            "measured": 1.347100019454956,
+            "tolerance": "±0.10 [1.30, 1.50]",
+            "passed": true,
+            "note": "SetWetness(1.4)，同一 20 km/h 操作"
+        },
+        {
+            "name": "最小转弯半径 m",
+            "target": 1.7999999523162842,
+            "measured": 1.4957000017166138,
+            "tolerance": "±10% [1.62, 1.98]",
+            "passed": false,
+            "note": "低速满舵，R=轨迹弧长/航向变化"
+        },
+        {
+            "name": "车身最大倾角 deg",
+            "target": 18.0,
+            "measured": 18.0,
+            "tolerance": "±2° [16, 20]",
+            "passed": true,
+            "note": "高速满舵采样 |LeanAngleDeg| 峰值"
+        }
+    ]
+}

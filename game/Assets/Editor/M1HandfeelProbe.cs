@@ -50,6 +50,7 @@ public static class M1HandfeelProbe
         public float brakeLightRainRatio;
         public float brakeHeavyRainRatio;
         public float minTurnRadiusM;
+        public float minTurnRadiusFrameSampleM;
         public float maxLeanDeg;
         public bool allPass;
         public Metric[] metrics;
@@ -73,6 +74,8 @@ public static class M1HandfeelProbe
     private static bool _turnSampling;
     private static float _maxLean;
     private static float _turnRadiusMeasured = -1f;
+    private static float _turnRadiusStepMeasured = -1f;
+    private static M1TurnStepRecorder _recorder;
     private static bool _done;
     private static string _failReason = "";
 
@@ -144,6 +147,7 @@ public static class M1HandfeelProbe
                 return;
             }
             Time.timeScale = 1f;
+            ResetRider(1f);
             SetStage("accel-max");
             return;
         }
@@ -235,6 +239,12 @@ public static class M1HandfeelProbe
 
             case "turn-radius":
                 // 小油门维持低速满舵；0.6 s 后开始累计轨迹弧长与航向变化，R = s / Δθ。
+                if (_recorder == null)
+                {
+                    _recorder = _rider.gameObject.AddComponent<M1TurnStepRecorder>();
+                    _recorder.Begin();
+                }
+                if (now - _stageStart >= 0.6f) _recorder.Sampling = true;
                 _rider.SetAutoDrive(true, _rider.SpeedKmh < 5f ? 0.16f : 0f, 0f, 1f);
                 if (now - _stageStart < 0.6f) break;
                 Vector3 p = _rider.transform.position;
@@ -261,12 +271,18 @@ public static class M1HandfeelProbe
                 if (now - _stageStart > 7f)
                 {
                     _turnRadiusMeasured = _turnHeading > 0.05f ? _turnDistance / _turnHeading : -1f;
-                    Debug.Log(Marker + " turn raw: distance=" + _turnDistance.ToString("F3", CultureInfo.InvariantCulture)
+                    _turnRadiusStepMeasured = _recorder != null && _recorder.Heading > 0.05f
+                        ? _recorder.Distance / _recorder.Heading : -1f;
+                    Debug.Log(Marker + " turn raw(frame): distance=" + _turnDistance.ToString("F3", CultureInfo.InvariantCulture)
                               + " headingRad=" + _turnHeading.ToString("F3", CultureInfo.InvariantCulture)
-                              + " radius=" + _turnRadiusMeasured.ToString("F3", CultureInfo.InvariantCulture)
+                              + " radius=" + _turnRadiusMeasured.ToString("F3", CultureInfo.InvariantCulture));
+                    Debug.Log(Marker + " turn raw(fixed): distance=" + (_recorder == null ? -1 : _recorder.Distance).ToString("F3", CultureInfo.InvariantCulture)
+                              + " headingRad=" + (_recorder == null ? -1 : _recorder.Heading).ToString("F3", CultureInfo.InvariantCulture)
+                              + " radius=" + _turnRadiusStepMeasured.ToString("F3", CultureInfo.InvariantCulture)
                               + " speedKmh=" + _rider.SpeedKmh.ToString("F2", CultureInfo.InvariantCulture)
                               + " yawDeg=" + _rider.transform.eulerAngles.y.ToString("F1", CultureInfo.InvariantCulture)
                               + " pos=" + _rider.transform.position.ToString("F2"));
+                    if (_recorder != null) { UnityEngine.Object.Destroy(_recorder); _recorder = null; }
                     ResetRider(1f);
                     SetStage("lean-prep");
                 }
@@ -294,7 +310,10 @@ public static class M1HandfeelProbe
     {
         _rider.SetAutoDrive(true, 0f, 0f, 0f);
         _rider.SetWetness(wetness);
-        _rider.Teleport(new Vector3(0f, 0.5f, 5f), Quaternion.identity);
+        // 2026-12-18 新增 SectionDirector：z≈4..26 的 S1 会注入 10 km/h 限速。
+        // 手感六项要在无分路段限速的基线上测，因此起点放到 S2（z≈45，limit 25），并清一次注入规则。
+        _rider.SetSectionRule(0f, false, true);
+        _rider.Teleport(new Vector3(0f, 0.5f, 45f), Quaternion.identity);
         _rider.ResetTrip();
         _turnDistance = 0f;
         _turnHeading = 0f;
@@ -316,7 +335,8 @@ public static class M1HandfeelProbe
 
     private static bool WriteJson()
     {
-        float radius = _turnRadiusMeasured;
+        // 半径口径：FixedUpdate 同物理步采样的 s/Δθ 为准；editor 帧采样值仅留作对照。
+        float radius = _turnRadiusStepMeasured > 0f ? _turnRadiusStepMeasured : _turnRadiusMeasured;
         float lightRatio = _dryDistance > 0.01f ? _lightDistance / _dryDistance : -1f;
         float heavyRatio = _dryDistance > 0.01f ? _heavyDistance / _dryDistance : -1f;
 
@@ -344,7 +364,9 @@ public static class M1HandfeelProbe
             brakeLightRainRatio = lightRatio,
             brakeHeavyRainRatio = heavyRatio,
             minTurnRadiusM = radius,
+            minTurnRadiusFrameSampleM = _turnRadiusMeasured,
             maxLeanDeg = _maxLean,
+            allPass = true,
             metrics = metrics
         };
         foreach (Metric m in metrics) root.allPass &= m.passed;
@@ -365,5 +387,55 @@ public static class M1HandfeelProbe
         else Debug.Log(Marker + " done; allPass=" + SessionState.GetBool(OkKey, false));
         if (Application.isBatchMode)
             EditorApplication.delayCall += delegate { EditorApplication.Exit(ok ? 0 : 2); };
+    }
+}
+
+/// <summary>
+/// 转弯半径的固定步采样器：在 RiderController 同一个 FixedUpdate 时基上取刚体位置与航向，
+/// 避免 editor 帧采样率与物理步不一致导致 s/Δθ 偏小。仅探针运行时挂载，不进任何资产。
+/// </summary>
+public sealed class M1TurnStepRecorder : MonoBehaviour
+{
+    public bool Sampling;
+    public float Distance;
+    public float Heading;
+
+    private Rigidbody _rb;
+    private Vector3 _lastPos;
+    private float _lastYaw;
+    private bool _has;
+
+    public void Begin()
+    {
+        _rb = GetComponent<Rigidbody>();
+        Sampling = false;
+        Distance = 0f;
+        Heading = 0f;
+        _has = false;
+    }
+
+    private void FixedUpdate()
+    {
+        Vector3 p = _rb != null ? _rb.position : transform.position;
+        float yaw = Mathf.Repeat((_rb != null ? _rb.rotation : transform.rotation).eulerAngles.y * Mathf.Deg2Rad,
+                                 Mathf.PI * 2f);
+        if (!_has)
+        {
+            _lastPos = p;
+            _lastYaw = yaw;
+            _has = true;
+            return;
+        }
+        if (Sampling)
+        {
+            float dh = yaw - _lastYaw;
+            if (dh < -Mathf.PI) dh += Mathf.PI * 2f;
+            if (dh > Mathf.PI) dh -= Mathf.PI * 2f;
+            float ds = Vector2.Distance(new Vector2(p.x, p.z), new Vector2(_lastPos.x, _lastPos.z));
+            Distance += ds;
+            Heading += Mathf.Abs(dh);
+        }
+        _lastPos = p;
+        _lastYaw = yaw;
     }
 }

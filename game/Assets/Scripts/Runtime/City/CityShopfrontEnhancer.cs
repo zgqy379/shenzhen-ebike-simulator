@@ -139,7 +139,10 @@ public sealed class CityShopfrontEnhancer : MonoBehaviour
             bool mirrored = Vector3.Dot(tangent, screenRight) > 0f;
             if (mirrored) MirroredQuads++;
 
-            int bay = BayOrder[q & 15];
+            // 2026-12-19 录屏审查 X-03：旧版每 16 个开间用同一顺序 BayOrder[q & 15] → 每 16 间店名原样复读，
+            // 同屏左右两侧/前后开间频繁出现同名店（「便利店」「云吞面」左右各一家）。改为错位轮转：
+            // 步长 5 与 16 互质保证相邻开间不同名，每满 16 间再错 3 位，整条街的同名重复被推远。
+            int bay = BayOrder[(q * 5 + (q >> 4) * 3) & 15];
             bays.Add(bay);
             float oldColU = oldCol * 0.25f;
             for (int k = 0; k < 4; k++)

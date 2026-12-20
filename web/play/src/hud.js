@@ -92,7 +92,7 @@ export function createHud(cfg) {
         ['骑行里程', `${Math.round(st.distance)} m`],
         ['剩余电量', `${st.battery.toFixed(1)}%`],
         ['心态', String(Math.round(st.status))],
-        ['钱包', `¥ ${st.wallet}`],
+        ['钱包', st.wallet < 0 ? `-¥ ${-st.wallet}（欠费）` : `¥ ${st.wallet}`],
         ['被罚次数', `${st.fines} 次`],
         ['化解事件', `${st.eventsResolved} 个`],
         ['沿路消费', `${st.purchased || 0} 次`]
@@ -189,7 +189,15 @@ export function createHud(cfg) {
       const sta = Math.max(0, Math.min(100, st.status));
       el.statusBar.style.width = `${sta}%`;
       el.statusVal.textContent = String(Math.round(sta));
-      el.wallet.textContent = `¥ ${st.wallet}`;
+      // W-11：罚款可把钱包扣为负；负数时明确写成「-¥ 152 · 欠费」（警示色 + title 说明口径），不再只显示裸负号
+      if (st.wallet < 0) {
+        el.wallet.textContent = `-¥ ${-st.wallet} · 欠费`;
+        el.wallet.title = `罚款超出余额，已欠费 ¥${-st.wallet}（到终点时按「钱包见底」结算）`;
+      } else {
+        el.wallet.textContent = `¥ ${st.wallet}`;
+        if (el.wallet.title) el.wallet.removeAttribute('title');
+      }
+      el.wallet.classList.toggle('debt', st.wallet < 0);
       el.clock.textContent = formatClock(st.clockSec);
       el.eco.classList.toggle('on', !!st.eco);
       const pct = Math.max(0, Math.min(100, (st.distance / ROUTE.length) * 100));

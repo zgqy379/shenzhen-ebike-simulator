@@ -1,0 +1,369 @@
+Mono path[0] = 'E:/深圳电鸡模拟器/.build-logs/win-p81c2i/build/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'E:/深圳电鸡模拟器/.build-logs/win-p81c2i/build/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path E:/深圳电鸡模拟器/.build-logs/win-p81c2i/build/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.192 seconds
+- Finished resetting the current domain, in  0.002 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 1.211200 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 69 materials
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+[Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.4,-6.0]&[6.0,7.5])
+[Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 39 / 条目 249 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+[Quality] first-frame realtime=4.40s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=4279 skipped
+[Audio] masterGuardProcessing(frames=40960, sampleRate=48000, peakReductionDb=0.00)
+[M0-FPS] 0.0 fps
+[M1-PERF] fps=0.2 frameMs=4278.94 drawCalls=0 triangles=0 p99Ms=4278.94 low1Fps=0.2 maxMs=4278.9
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[M0-FPS] 59.9 fps
+[M1-PERF] fps=46.2 frameMs=21.65 drawCalls=778 triangles=2039043 p99Ms=54.38 low1Fps=2.9 maxMs=647.1
+[Quality] auto-benchmark fps=58.8 seconds=3.01 frames=177 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=48.2 frameMs=20.73 drawCalls=612 triangles=1535177 p99Ms=22.52 low1Fps=37.7 maxMs=30.6
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=592 triangles=1495557 p99Ms=22.45 low1Fps=44.1 maxMs=22.9
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=594 triangles=1501295 p99Ms=22.53 low1Fps=44.2 maxMs=22.8
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.9 frameMs=22.30 drawCalls=596 triangles=1507197 p99Ms=23.26 low1Fps=38.3 maxMs=28.9
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.9 frameMs=22.25 drawCalls=596 triangles=1507197 p99Ms=23.28 low1Fps=42.7 maxMs=23.6
+[Audio] master guard(ChaseCamera, frames=1008640, peakReductionDb=0.00)
+[Events] 证据写入 E:\深圳电鸡模拟器\.build-logs\win-p81c2i\build\Logs\m1-events.json
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 923 frames, [1.0 MB-2.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 1.6 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 293 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 130.2 KB
+      Overflow Count 4
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 9.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 6.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 9.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 15.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 15.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_TuanjieGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 31.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CloudJob.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 3.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 564
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.2 MB
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 923 frames, [128.0 MB-256.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 10
+      Peak Allocated memory 128.6 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 924 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 21.8 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 10
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.2 MB
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [2.0 MB-4.0 MB]: 924 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 3.7 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 924 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 29.0 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.2 MB
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 923 frames, [16.0 MB-32.0 MB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 4
+      Peak Allocated memory 24.9 MB
+      Peak Large allocation bytes 13.5 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 921 frames, [8.0 MB-16.0 MB]: 3 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 3
+      Peak Allocated memory 12.7 MB
+      Peak Large allocation bytes 5.3 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.2 MB
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 924 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 4.6 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 924 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B
+[ALLOC_RENDERING_THREAD]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0

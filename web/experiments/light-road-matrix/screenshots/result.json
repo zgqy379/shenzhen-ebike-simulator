@@ -1,53 +1,248 @@
 {
-  "ranAt": "2026-12-14T09:22:08.759Z",
-  "check": {
-    "problems": [],
-    "bloom": {
-      "strength": 0.85,
-      "radius": 0.45,
-      "threshold": 0.72
-    },
-    "sampled": 4096,
-    "nonFiniteSamples": 0,
-    "ok": true
-  },
-  "consoleErrors": [],
-  "consoleWarnings": [],
-  "externalRequests": [],
-  "failed": [],
-  "shots": [
+  "ranAt": "2026-12-16T07:57:07.663Z",
+  "note": "web 端视觉与观感实验台截图，非引擎渲染结果",
+  "combos": [
     {
-      "file": "clear-dry-street.png",
-      "label": "晴·干地·街道平视",
+      "file": "01-晴-干地.png",
       "lighting": "clear",
       "road": "dry",
       "view": "street",
-      "fps": 68,
-      "drawCalls": 108,
-      "triangles": 9549,
-      "nonFinite": 0
+      "label": "晴 × 干地：强对比、长阴影、哑光路面"
     },
     {
-      "file": "dusk-wet-street.png",
-      "label": "黄昏·雨后湿地·街道平视",
+      "file": "02-晴-雨后湿地.png",
+      "lighting": "clear",
+      "road": "wet",
+      "view": "street",
+      "label": "晴 × 雨后湿地：白天的湿润反光"
+    },
+    {
+      "file": "03-黄昏-干地.png",
+      "lighting": "dusk",
+      "road": "dry",
+      "view": "street",
+      "label": "黄昏 × 干地：低角度暖光、长影"
+    },
+    {
+      "file": "04-黄昏-雨后湿地.png",
       "lighting": "dusk",
       "road": "wet",
       "view": "street",
-      "fps": 21,
-      "drawCalls": 188,
-      "triangles": 24439,
-      "nonFinite": 0
+      "label": "黄昏 × 雨后湿地：暖光 + 霓虹初亮"
     },
     {
-      "file": "night-storm-neon.png",
-      "label": "夜·暴雨积水·霓虹仰视",
+      "file": "05-夜-干地.png",
+      "lighting": "night",
+      "road": "dry",
+      "view": "street",
+      "label": "夜 × 干地：路灯与霓虹主导，路面反光弱"
+    },
+    {
+      "file": "06-夜-雨后湿地.png",
+      "lighting": "night",
+      "road": "wet",
+      "view": "street",
+      "label": "夜 × 雨后湿地：湿地霓虹倒影"
+    },
+    {
+      "file": "07-夜-暴雨积水.png",
+      "lighting": "night",
+      "road": "storm",
+      "view": "street",
+      "label": "夜 × 暴雨积水：雨幕、积水涟漪、能见度下降"
+    },
+    {
+      "file": "08-主视觉-雨夜霓虹.png",
       "lighting": "night",
       "road": "storm",
       "view": "neon",
-      "fps": 34,
-      "drawCalls": 116,
-      "triangles": 54443,
-      "nonFinite": 0
+      "label": "主视觉：雨夜霓虹招牌 + 湿地倒影（霓虹仰视机位）"
+    },
+    {
+      "file": "09-主视觉-雨夜霓虹路口.png",
+      "lighting": "night",
+      "road": "wet",
+      "view": "cross",
+      "label": "主视觉：雨夜霓虹路口俯瞰"
+    },
+    {
+      "file": "10-黄昏-暴雨积水.png",
+      "lighting": "dusk",
+      "road": "storm",
+      "view": "cross",
+      "label": "黄昏 × 暴雨积水：雾化远景"
+    }
+  ],
+  "records": [
+    {
+      "label": "晴 × 干地：强对比、长阴影、哑光路面",
+      "out": "01-晴-干地.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "clear",
+        "road": "dry",
+        "view": "street",
+        "fps": 116,
+        "drawCalls": 108,
+        "triangles": 9549,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "晴 × 雨后湿地：白天的湿润反光",
+      "out": "02-晴-雨后湿地.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "clear",
+        "road": "wet",
+        "view": "street",
+        "fps": 66,
+        "drawCalls": 185,
+        "triangles": 24403,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "黄昏 × 干地：低角度暖光、长影",
+      "out": "03-黄昏-干地.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "dusk",
+        "road": "dry",
+        "view": "street",
+        "fps": 97,
+        "drawCalls": 111,
+        "triangles": 9585,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "黄昏 × 雨后湿地：暖光 + 霓虹初亮",
+      "out": "04-黄昏-雨后湿地.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "dusk",
+        "road": "wet",
+        "view": "street",
+        "fps": 83,
+        "drawCalls": 188,
+        "triangles": 24439,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "夜 × 干地：路灯与霓虹主导，路面反光弱",
+      "out": "05-夜-干地.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "night",
+        "road": "dry",
+        "view": "street",
+        "fps": 100,
+        "drawCalls": 90,
+        "triangles": 8217,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "夜 × 雨后湿地：湿地霓虹倒影",
+      "out": "06-夜-雨后湿地.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "night",
+        "road": "wet",
+        "view": "street",
+        "fps": 57,
+        "drawCalls": 167,
+        "triangles": 23071,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "夜 × 暴雨积水：雨幕、积水涟漪、能见度下降",
+      "out": "07-夜-暴雨积水.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "night",
+        "road": "storm",
+        "view": "street",
+        "fps": 87,
+        "drawCalls": 167,
+        "triangles": 55215,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "主视觉：雨夜霓虹招牌 + 湿地倒影（霓虹仰视机位）",
+      "out": "08-主视觉-雨夜霓虹.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "night",
+        "road": "storm",
+        "view": "neon",
+        "fps": 84,
+        "drawCalls": 116,
+        "triangles": 54443,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "主视觉：雨夜霓虹路口俯瞰",
+      "out": "09-主视觉-雨夜霓虹路口.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "night",
+        "road": "wet",
+        "view": "cross",
+        "fps": 87,
+        "drawCalls": 144,
+        "triangles": 22575,
+        "nonFiniteSamples": 0
+      }
+    },
+    {
+      "label": "黄昏 × 暴雨积水：雾化远景",
+      "out": "10-黄昏-暴雨积水.png",
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "externalRequests": [],
+      "failedResponses": [],
+      "state": {
+        "lighting": "dusk",
+        "road": "storm",
+        "view": "cross",
+        "fps": 57,
+        "drawCalls": 165,
+        "triangles": 56087,
+        "nonFiniteSamples": 0
+      }
     }
   ]
 }

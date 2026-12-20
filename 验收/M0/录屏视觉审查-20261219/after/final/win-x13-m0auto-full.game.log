@@ -1,0 +1,522 @@
+Mono path[0] = 'E:/深圳电鸡模拟器/.build-logs/win-fix-x13/build/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'E:/深圳电鸡模拟器/.build-logs/win-fix-x13/build/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path E:/深圳电鸡模拟器/.build-logs/win-fix-x13/build/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.159 seconds
+- Finished resetting the current domain, in  0.002 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.983400 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+[Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.4,-6.0]&[6.0,7.5])
+[Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 39 / 条目 249 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+[M0LoopAuto] 自动跑测就绪：1 秒后起步，日志目录 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs
+[Quality] first-frame realtime=4.11s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=4017 skipped
+[Audio] masterGuardProcessing(frames=37888, sampleRate=48000, peakReductionDb=0.00)
+[M0-FPS] 0.0 fps
+[M1-PERF] fps=0.2 frameMs=4017.43 drawCalls=0 triangles=0 p99Ms=4017.43 low1Fps=0.2 maxMs=4017.4
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-01-idle.png
+[M0LoopAuto] 进入路段 S1 写字楼园区出口，限速 10，计划截图 m0-auto-sec-S1
+[M0LoopAutoDiag] t=5.2 z=4.00 x=4.40 kmh=0.0 odo=0.0 sec=S1
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-sec-S1.png
+[M0LoopAutoDiag] t=6.2 z=4.61 x=4.40 kmh=4.4 odo=0.6 sec=S1
+[M0-FPS] 60.0 fps
+[M1-PERF] fps=47.5 frameMs=21.06 drawCalls=842 triangles=2324555 p99Ms=43.07 low1Fps=3.1 maxMs=606.7
+[M0LoopAutoDiag] t=7.2 z=6.45 x=4.40 kmh=8.9 odo=2.4 sec=S1
+[Quality] auto-benchmark fps=59.2 seconds=3.00 frames=178 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[M0LoopAutoDiag] t=8.3 z=9.20 x=4.40 kmh=10.0 odo=5.2 sec=S1
+[M0LoopAutoDiag] t=9.3 z=11.98 x=4.40 kmh=10.0 odo=8.0 sec=S1
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=48.0 frameMs=20.84 drawCalls=671 triangles=1766525 p99Ms=22.43 low1Fps=44.4 maxMs=22.6
+[M0LoopAutoDiag] t=10.3 z=14.76 x=4.40 kmh=10.0 odo=10.7 sec=S1
+[M0LoopAutoDiag] t=11.3 z=17.54 x=4.40 kmh=10.0 odo=13.5 sec=S1
+[M0LoopAutoDiag] t=12.3 z=20.31 x=4.40 kmh=10.0 odo=16.3 sec=S1
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=667 triangles=1772723 p99Ms=22.30 low1Fps=44.8 maxMs=22.3
+[M0LoopAutoDiag] t=13.3 z=23.09 x=4.40 kmh=10.0 odo=19.1 sec=S1
+[M0LoopAutoDiag] t=14.3 z=25.87 x=4.40 kmh=10.0 odo=21.8 sec=S1
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.06 entrySpeedKmh=10.0
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M0LoopAuto] 进入路段 S2 商务区辅道，限速 25，计划截图 m0-auto-sec-S2
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-sec-S2.png
+[M0LoopAutoDiag] t=15.3 z=29.19 x=4.40 kmh=14.2 odo=25.2 sec=S2
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=664 triangles=1782237 p99Ms=22.53 low1Fps=44.4 maxMs=22.5
+[M0LoopAutoDiag] t=16.3 z=33.75 x=4.40 kmh=18.6 odo=29.7 sec=S2
+[M0LoopAutoDiag] t=17.3 z=39.54 x=4.40 kmh=23.1 odo=35.5 sec=S2
+[M0LoopAutoDiag] t=18.3 z=46.37 x=4.40 kmh=25.0 odo=42.3 sec=S2
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=658 triangles=1764821 p99Ms=22.49 low1Fps=44.4 maxMs=22.5
+[M0LoopAutoDiag] t=19.3 z=53.32 x=4.40 kmh=25.0 odo=49.2 sec=S2
+[M0LoopAutoDiag] t=20.3 z=60.26 x=4.40 kmh=25.0 odo=56.2 sec=S2
+[Section] enter S3 主干道三分离 prev=S2 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=262.0..562.0 worldZ=65.97 entrySpeedKmh=25.0
+[Audio] section(id=S3, phase=playing, event=-, tension=0.000, music=[main=0.680,tension=0.100,rhythm=0.340,release=0.020], ambSum=2.67, duck=1.00)
+[M0LoopAuto] 进入路段 S3 主干道三分离，限速 25，计划截图 m0-auto-sec-S3
+[M0LoopAutoDiag] t=21.3 z=67.21 x=4.40 kmh=25.0 odo=63.1 sec=S3
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-sec-S3.png
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=655 triangles=1777033 p99Ms=22.40 low1Fps=44.6 maxMs=22.5
+[M0LoopAutoDiag] t=22.3 z=74.15 x=4.40 kmh=25.0 odo=70.1 sec=S3
+[M0LoopAutoDiag] t=23.3 z=81.11 x=4.40 kmh=25.0 odo=77.0 sec=S3
+[M0LoopAutoDiag] t=24.3 z=86.99 x=4.81 kmh=25.0 odo=83.3 sec=S3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.24 drawCalls=676 triangles=1820363 p99Ms=22.69 low1Fps=43.8 maxMs=23.0
+[M0LoopAutoDiag] t=25.3 z=90.87 x=4.78 kmh=25.0 odo=87.3 sec=S3
+[Events] 呈现 R01 无人机空中喊话（音频 ev_r01_drone_megaphone_2p6s）
+[M0Loop] 事件呈现 R01 无人机空中喊话，阶段 AwaitingChoice，选择数 2
+[M0Loop] 选择按钮 R01-C1 屏幕中心 (640,359) 屏幕 1280x720
+[M0Loop] 选择按钮 R01-C2 屏幕中心 (640,295) 屏幕 1280x720
+[M0Loop] 事件界面已呈现 R01，选择按钮 2，微应对 0
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=2)
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-02-event.png
+[M0LoopAutoDiag] t=26.3 z=91.71 x=4.78 kmh=25.0 odo=89.3 sec=S3
+[M0LoopAutoDiag] t=27.3 z=92.27 x=4.78 kmh=25.0 odo=90.8 sec=S3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.9 frameMs=22.26 drawCalls=638 triangles=1751039 p99Ms=22.57 low1Fps=40.6 maxMs=26.7
+[M0LoopAutoDiag] t=28.3 z=94.81 x=4.78 kmh=25.0 odo=95.1 sec=S3
+[M0LoopAutoDiag] t=29.3 z=98.90 x=4.78 kmh=25.0 odo=99.4 sec=S3
+[M0LoopAutoDiag] t=30.3 z=103.07 x=4.78 kmh=25.0 odo=103.6 sec=S3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=634 triangles=1749373 p99Ms=22.25 low1Fps=44.8 maxMs=22.4
+[M0LoopAutoDiag] t=31.3 z=106.98 x=4.78 kmh=25.0 odo=107.7 sec=S3
+[Events] 结算 R01 分支 timeout，钱包 0，状态 0
+[M0Loop] 事件结算 R01 分支 timeout（超时未处理），钱包 0，状态 0，超时 True
+[M0LoopAutoDiag] t=32.3 z=111.05 x=4.78 kmh=25.0 odo=111.9 sec=S3
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-03-consequence.png
+[M0LoopAutoDiag] t=33.3 z=115.24 x=4.78 kmh=25.0 odo=116.1 sec=S3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=578 triangles=1647205 p99Ms=22.25 low1Fps=44.7 maxMs=22.5
+[M0LoopAutoDiag] t=34.3 z=119.44 x=4.78 kmh=25.0 odo=120.3 sec=S3
+[M0LoopAutoDiag] t=35.3 z=123.64 x=4.78 kmh=25.0 odo=124.5 sec=S3
+[M0LoopAutoDiag] t=36.3 z=127.83 x=4.78 kmh=25.0 odo=128.7 sec=S3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=589 triangles=1680109 p99Ms=22.25 low1Fps=44.7 maxMs=22.5
+[M0LoopAutoDiag] t=37.3 z=132.03 x=4.78 kmh=25.0 odo=132.9 sec=S3
+[M0LoopAutoDiag] t=38.3 z=136.22 x=4.78 kmh=25.0 odo=137.0 sec=S3
+[M0LoopAutoDiag] t=39.3 z=140.29 x=4.78 kmh=25.0 odo=141.3 sec=S3
+[Section] enter S4 电子市场步行街 prev=S3 limitKmh=6 effectiveLimitKmh=6 push=True narrow=False routeM=562.0..702.0 worldZ=140.65 entrySpeedKmh=25.0
+[Audio] section(id=S4, phase=playing, event=-, tension=0.000, music=[main=0.580,tension=0.040,rhythm=0.550,release=0.117], ambSum=2.14, duck=1.00)
+[M0LoopAuto] 进入路段 S4 电子市场步行街，限速 6（推行），计划截图 m0-auto-sec-S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=550 triangles=1614353 p99Ms=22.42 low1Fps=44.5 maxMs=22.5
+[M0LoopAutoDiag] t=40.3 z=142.18 x=4.78 kmh=6.0 odo=143.3 sec=S4
+[M0LoopAutoDiag] t=41.3 z=143.85 x=4.78 kmh=6.0 odo=145.0 sec=S4
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-sec-S4.png
+[M0LoopAutoDiag] t=42.3 z=145.52 x=4.78 kmh=6.0 odo=146.7 sec=S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=533 triangles=1570631 p99Ms=22.42 low1Fps=44.5 maxMs=22.5
+[M0LoopAutoDiag] t=43.3 z=147.18 x=4.78 kmh=6.0 odo=148.4 sec=S4
+[M0LoopAutoDiag] t=44.3 z=148.85 x=4.78 kmh=6.0 odo=150.0 sec=S4
+[M0LoopAutoDiag] t=45.3 z=150.52 x=4.78 kmh=6.0 odo=151.7 sec=S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=457 triangles=1455499 p99Ms=22.56 low1Fps=44.2 maxMs=22.7
+[M0LoopAutoDiag] t=46.3 z=152.19 x=4.78 kmh=6.0 odo=153.4 sec=S4
+[M0LoopAutoDiag] t=47.3 z=153.86 x=4.78 kmh=6.0 odo=155.0 sec=S4
+[M0LoopAutoDiag] t=48.3 z=155.52 x=4.78 kmh=6.0 odo=156.7 sec=S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=385 triangles=1320965 p99Ms=22.48 low1Fps=44.4 maxMs=22.6
+[M0LoopAutoDiag] t=49.3 z=157.19 x=4.78 kmh=6.0 odo=158.4 sec=S4
+[M0LoopAutoDiag] t=50.3 z=158.86 x=4.78 kmh=6.0 odo=160.0 sec=S4
+[M0LoopAutoDiag] t=51.3 z=160.53 x=4.78 kmh=6.0 odo=161.7 sec=S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=310 triangles=1208621 p99Ms=22.43 low1Fps=44.6 maxMs=22.4
+[M0LoopAutoDiag] t=52.3 z=162.19 x=4.78 kmh=6.0 odo=163.4 sec=S4
+[M0LoopAutoDiag] t=53.3 z=163.86 x=4.78 kmh=6.0 odo=165.0 sec=S4
+[M0LoopAutoDiag] t=54.3 z=165.53 x=4.78 kmh=6.0 odo=166.7 sec=S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=216 triangles=1029439 p99Ms=22.23 low1Fps=45.0 maxMs=22.2
+[M0LoopAutoDiag] t=55.3 z=167.19 x=4.78 kmh=6.0 odo=168.4 sec=S4
+[M0LoopAutoDiag] t=56.3 z=168.86 x=4.78 kmh=6.0 odo=170.0 sec=S4
+[M0LoopAutoDiag] t=57.3 z=170.53 x=4.78 kmh=6.0 odo=171.7 sec=S4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=236 triangles=1082747 p99Ms=22.37 low1Fps=44.7 maxMs=22.4
+[M0LoopAutoDiag] t=58.3 z=172.20 x=4.78 kmh=6.0 odo=173.4 sec=S4
+[M0LoopAutoDiag] t=59.3 z=173.86 x=4.78 kmh=6.0 odo=175.0 sec=S4
+[Section] enter S5 城中村深巷 prev=S4 limitKmh=10 effectiveLimitKmh=10 push=False narrow=True routeM=702.0..800.0 worldZ=175.46 entrySpeedKmh=6.0
+[Audio] section(id=S5, phase=playing, event=-, tension=0.000, music=[main=0.500,tension=0.030,rhythm=0.090,release=0.600], ambSum=2.37, duck=1.00)
+[M0LoopAuto] 进入路段 S5 城中村深巷，限速 10，计划截图 m0-auto-sec-S5
+[M0LoopAutoDiag] t=60.3 z=175.53 x=4.78 kmh=6.2 odo=176.7 sec=S5
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-sec-S5.png
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=233 triangles=1073091 p99Ms=22.35 low1Fps=44.6 maxMs=22.5
+[M1-PERF60] seconds=61.0 frames=2583 avgFps=42.3 p99Ms=22.46 low1Fps=5.0 maxMs=4017.4 minFpsFromMaxFrame=0.2 dcMax=842 triMax=2324555
+[M0LoopAutoDiag] t=61.3 z=177.85 x=4.78 kmh=10.0 odo=179.0 sec=S5
+[M0LoopAutoDiag] t=62.3 z=180.63 x=4.78 kmh=10.0 odo=181.8 sec=S5
+[M0LoopAutoDiag] t=63.3 z=183.41 x=4.78 kmh=10.0 odo=184.6 sec=S5
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=227 triangles=995409 p99Ms=22.33 low1Fps=44.7 maxMs=22.4
+[M0LoopAutoDiag] t=64.3 z=186.18 x=4.78 kmh=10.0 odo=187.4 sec=S5
+[M0LoopAutoDiag] t=65.3 z=188.96 x=4.78 kmh=10.0 odo=190.1 sec=S5
+[M0LoopAutoDiag] t=66.3 z=191.74 x=4.78 kmh=10.0 odo=192.9 sec=S5
+[M0Loop] 结算卡已显示
+[M0Loop] 本轮结算 轮=1 用时=62.3s 里程=195m 最高速=25.0km/h 钱包=0 状态=0 分支=R01/timeout(超时未处理) 超时=True
+[M0Loop] 闭环证据写入 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-loop-rounds.json（1 轮）
+[Audio] phase(id=result, section=S5, music=[0.220,0.000,0.000,0.850])
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=201 triangles=691303 p99Ms=22.33 low1Fps=44.5 maxMs=22.6
+[M0LoopAutoDiag] t=67.3 z=194.52 x=4.78 kmh=10.0 odo=195.7 sec=S5
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-04-summary.png
+[M0LoopAutoDiag] t=68.3 z=197.30 x=4.78 kmh=10.0 odo=198.5 sec=S5
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 39 / 条目 249 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 第 2 轮开始：骑手已复位（里程清零、电量回满），事件模块已重建
+[M0LoopAuto] 已自动触发再来一次，等待第 2 轮
+[Events] 证据写入 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m1-events.json
+[Section] enter S1 写字楼园区出口 prev=S5 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.1
+[Audio] section(id=S1, phase=result, event=-, tension=0.000, music=[main=0.220,tension=0.000,rhythm=0.000,release=0.850], ambSum=1.68, duck=1.00)
+[Audio] phase(id=playing, section=S1, music=[0.720,0.030,0.100,0.040])
+[M0LoopAuto] 进入路段 S1 写字楼园区出口，限速 10，计划截图 m0-auto-sec-S1
+[M0LoopAutoDiag] t=69.3 z=4.00 x=4.40 kmh=0.1 odo=0.0 sec=S1
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-sec-S1.png
+[M0-FPS] 44.2 fps
+[M1-PERF] fps=44.8 frameMs=22.31 drawCalls=635 triangles=1710325 p99Ms=22.63 low1Fps=35.3 maxMs=34.0
+[M0LoopAutoDiag] t=70.3 z=4.65 x=4.40 kmh=4.5 odo=0.6 sec=S1
+[M0LoopAuto] 截图 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m0-auto-05-round2.png
+[M0LoopAutoDiag] t=71.3 z=6.54 x=4.40 kmh=9.0 odo=2.5 sec=S1
+[M0LoopAuto] 自动跑测完成，runIndex=2
+[M0LoopAutoDiag] t=72.3 z=9.29 x=4.40 kmh=10.0 odo=5.2 sec=S1
+[Events] 证据写入 E:\深圳电鸡模拟器\.build-logs\win-fix-x13\build\Logs\m1-events.json
+[Audio] master guard(ChaseCamera, frames=3328000, peakReductionDb=0.01)
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 3102 frames, [1.0 MB-2.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 1.6 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 296 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 135.8 KB
+      Overflow Count 4
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 6.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 16.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 11
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 7
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 16.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 16.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_TuanjieGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 31.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CloudJob.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 3.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 815
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.3 MB
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 3102 frames, [128.0 MB-256.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 10
+      Peak Allocated memory 128.7 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 3103 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 24.6 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 8
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.3 MB
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [2.0 MB-4.0 MB]: 3103 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 3.7 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 3103 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 30.9 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.3 MB
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 3102 frames, [16.0 MB-32.0 MB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 4
+      Peak Allocated memory 26.0 MB
+      Peak Large allocation bytes 14.6 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 3099 frames, [8.0 MB-16.0 MB]: 4 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 3
+      Peak Allocated memory 14.3 MB
+      Peak Large allocation bytes 6.5 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.3 MB
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 3102 frames, [8.0 KB-16.0 KB]: 1 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 8.0 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 3103 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B
+[ALLOC_RENDERING_THREAD]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0

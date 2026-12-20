@@ -480,6 +480,32 @@
 - **坑（重要）**：①`RuntimeInitializeOnLoadMethod` 不随 `LoadScene` 重跑，跨场景逻辑挂 `sceneLoaded`；②`sceneLoaded` 回调里现挂的 `RiderLoadoutView` 可能错过 `Start` 协程 → `Update` 按 key 幂等补 `ApplyNow`；③编辑器 batchmode `Screen.fullScreen` setter 不改变实际值 → 维护 `FullscreenDesired` 意图值；④探针静态路径/备份在停 Play 后域重载会清零 → 存 `SessionState`、路径现取 `MenuSaveStore.SavePath`；⑤菜单层 execution order 190 晚于交互层，Esc 关店铺/手机同帧会误开暂停 → `_wasModalLastFrame` 吞同帧 Esc；⑥并行 `VehicleGarage` 自动弹窗会污染 P10 取证 → `-garage-off` 且主菜单反射禁用已存在车库。
 - **未决/边界**：W-UI-04（角色面板居中遮挡骑手，已改文案缓解）、W-UI-05（主菜单背景 M0Demo 街景含 Q 版行人/车库棚）、W-UI-06（1024 暂停编号贴边/设置页留白）open·P11；W-PLAY-07 部分关闭·P11（车流 0 仍在）；W-UI-01/02/03、W-QA-18、W-ART-18 延续；全屏真实效果、鼠标真实点击、与并行 `VehicleGarage` 联合行为未验；P10 证据包构建时工作区含并行未提交的 V3 电鸡/载具车库/R12 高模/店招增强，P10 不依赖它们。
 
+## 录屏视觉审查修复（2026-12-19 夜 – 12-20 凌晨）
+
+- 审查报告 `验收/M0/录屏视觉审查-20261219/录屏视觉审查报告.md`（16 条）；修复验证 `同目录/修复验证报告.md`；精选证据 `after/final/`。确认 14 条中 13 条改码复验、W-13 误报、R-01..R-03 未处理。
+- Web 验证脚本：`scripts/capture-fix-shots.cjs --tag=<t> [--only=city|classic]`（固定机位前后对照，天气键是 `light-rain`）、`scripts/verify-hud.cjs`（HUD 欠费/对比度断言）。
+- Windows 最终包 `.build-logs/win-fix-x13/build/ShenzhenEbikeSim.exe`；`-mute` 静音、`-cityshot-dir=<dir>` 额外抓 s=192/206/212/218/452/466/474/482/492 诊断帧（ScreenCapture 不受遮挡）；10× 全程 `FINISH s=7771.7 wall=132.0s maxAbsLat=6.16 meanAbsLat=5.00 off=0/5784 bikeLane=5676/5784`，`route trees=546 skippedAtCorner=75 skippedInSideRoad=25`。
+- X-02 要点：`EnsureLanePath` 沿中心线逐段偏移 + 折点 5.05 m 圆弧（约 0.8 m 一点）；`_laneIdx` 最近点 + 弧长前视 `look=clamp(3.2+0.5v,3.8,7.0)`；曲率弯速 `vC=sqrt(1.5/κ)`、`vAllowed=min sqrt(vC²+2*0.8*d)`；y 层序 road 0.02 / bike 0.05 / 标线 0.052–0.054 / OSM foot 0.008；护栏折点 ±8.5 m 留口；高模树避让转角 9 m（`CityHighDetailEnhancer.BuildTrees`）。
+- 坑（重要）：`record-win.ps1` 会**置顶并出声**，用户明确反感 → 自动验证一律 `Start-Process` 直起 + `-mute`，要看画面用 `-cityshot-dir=` 后台抓帧；`-GameArgs` 必须单个字符串；人行道 ribbon 的圆弧扇在内侧转角与直带重叠属几何必然，只能用高度层序压住；诊断着色要改在 `CityHighDetailEnhancer.UpgradePavement`（它会把 `_BaseColor` 重置为白）。
+- 未完成/边界：R-01..R-03；Windows 1× 最终录屏待用户方便时用 x13 包补录（现有 `after/final/win-cityauto-修复后-95s-v1(路口灰砖未修).mp4` 为 x9 包，过弯正常仅灰砖瑕疵）；Web 全程录屏未重录；X-03 行人 chibi 模型未替换；Tuanjie/单实例：上一个进程未完全退出时立刻重起会不写日志，需先 `Stop-Process` + 等 2 s。
+## 补验 R-01..R-03（2026-12-20 凌晨）
+
+- R-01 修法：`sim.js` `violationSeen:{R01,R06}` 每局各一次；验证 `验收/M0/录屏视觉审查-20261219/scripts/verify-violation-once.cjs --tag=r01`（无头 + `--mute-audio`，约 90 s）。
+- R-02 验证：`Start-Process .build-logs/win-fix-x15/build/ShenzhenEbikeSim.exe -ArgumentList '-popupwindow -screen-width 1280 -screen-height 720 -mute -m0-event-autodrive -m0-event-autorestart -m0-event-autoquit -logFile "<log>"'`，约 75 s 自动退出 exit 0，截图在 `<build>\Logs\m0-auto-*.png`（01-idle / sec-S1..S5 / 02-event / 03-consequence / 04-summary / 05-round2）。
+- Tuanjie 批次构建必须用 `Start-Process -PassThru; $p.WaitForExit()` 同步等待（`&` 直接起会被工具调用结束连带终止，域重载处断掉不出包）；x14/x15 构建均成功。
+- M0Pedestrians 新站位：右 朝 +z [6.9,7.3]、朝 -z [7.45,7.85]；左镜像；骑手 9 m 内同侧净空 <3.0 m 外移（±8.0 上限）。
+- 其他 agent 进程（`.box-agent-scratch\build_p81d\...\ShenzhenEbikeSim.exe`）别误杀。
+
+
+## P11 载具统一入口 + P2 收口（2026-12-20 凌晨）
+
+- 入口：`GameMenuController` 的「角色与载具」= 4 装扮 + 10 载具卡 + 内嵌 1200×660 3D 预览（`VehicleGarage.PreviewTexture`，`SetInlinePreviewActive(true)`）；点击卡调用 `garage.ApplySelection(i,true,false)`；恢复默认调用 `ResetLoadoutAndVehicle()`（装扮 0 + 载具 standard）。
+- 互斥：`SyncGarageUi()` 按 `mainOpen || pauseOpen || panel!=None` 调 `SetUiLocked`；菜单中车库不自动弹、不响应 G、不画 OnGUI；城市无菜单时按 G 仍开全屏车库；`HideGarage` 关预览相机。
+- 车漆单一来源：`RiderLoadoutView` 只改 Topmat/Bottommat（不再克隆 EBDetail_Body）；车辆漆色/配件/参数由 `VehicleAppearance` MPB 管。`VehicleGarage.EnsureRider` 发现新骑手→`_pendingReapply`→`ReapplyIfNeeded` 用 `_appliedIndex`/存档重套（跨场景重载）。
+- P11 证据：`MenuP11Evidence.cs` 仅 `-p11-evidence=<dir>`；必须走命令行参数（`SZDQ_*` 环境变量会触发 `AnySzdqProbeEnv` 拒绝挂菜单；前缀不能匹配 `-p9`/`-probe` 等）；备份还原 PlayerPrefs + `best_p9.json`。运行：`Start-Process exe -WorkingDirectory <pkg> -ArgumentList '-screen-width 1280 -screen-height 720 -screen-fullscreen 0 -p11-evidence="<ev>" -logFile "<log>"'`。
+- 结果：`验收/Windows/P11-载具统一入口-20261220/1280x720|1024x700` 各 52/52、13 图；`.build-logs/win-p11/build4.log` Succeeded；garage 回归 `验收/M0/载具选择-10款-20261220-回归` 10/10；门禁 73/73。快门落盘（证据 JSON 实测 1280×720 654,726 B / 1024×700 512,558 B；旧记 638087 B 有误）。主菜单主视觉为代码绘制（无新资源/不动 AssetLedger）。
+- 边界：`WinP10Probe` 5 车漆旧断言已被取代，未重跑；最终 1× 视频未重录。
+
 ## 城市车流 P8.1d（2026-12-20）
 
 - **模块**：`game/Assets/Scripts/Runtime/City/CityTrafficEnhancer.cs`（+meta，未并入其它提交），自身 `[RuntimeInitializeOnLoadMethod]` 自动挂载；不改 `CityModeDirector`。`-traffic-off` / `SZDQ_TRAFFIC_OFF=1` 关闭。
@@ -488,3 +514,12 @@
 - **证据/文档**：`验收/Windows/P8.1d-城市车流-20261220/{报告.md,win-city-traffic.json,实跑/,巡览/,局部/}`；`经验沉淀/2026-12-20-城市车流P8.1d.md`；W-PLAY-07 改「部分关闭·P8.1d」。
 - **坑**：`Loft` 需 `xOff` 才不丢 `AddBox.center.x`；补丁 DLL 注入旧包不会注册 `RuntimeInitializeOnLoadMethod`；并行构建被终止后清 `Library/Bee,Artifacts,BuildPlayerData,PlayerDataCache,Temp` 再重建；统计有效样本排除 `dc=0` 且 `finished` 是字符串 `"False"`。
 - **边界**：纯视觉氛围车，无碰撞/变道/红绿灯/跟车与玩法判定；程序化简化车型；仅 balanced 与 P9 巡览复测；不宣称对标 GTA6。
+
+## 2026-12-20 对抗式审查问题修复与仓库收口（实测）
+
+- **仓库**：`git reset` 撤销了暂存区对 P8.1d 的 21 个暂存删除与 4 份文档回退；`main` 上 P9–P11/V3/Vehicles/证据/文档一次性提交并推送；`.gitignore` 忽略 `验收/M0/录屏视觉审查-20261219/**/*.mp4|*.webm|frames/`（约 3 GB 本地留档，其余入库；未跟踪文件入库 644 个约 322 MB）。
+- **GUID**：`MetaGuidHealer.Run` 2026-12-20 复跑：701 meta、修复 32（含已入库的 WinP9Probe/WinP10Probe meta）、skipped 0；`verify_meta_guids.py` PASS（非 hex32 0、悬空 0，豁免 37）。修复值与材质/预制体的 hex 引用一致（HeroPaint_Normal → 51637579829c9e94…、EB_Plate.obj → 7cc9a726feadf9f4…）；根因是团结对新导入资源偶发写 Base64 guid，导入后须复查，跑完不要 `ImportAsset`。
+- **台账**：`AssetLedger.json` 319 条；只改 3 条 `aud_motor_*` sha256 + `updated=2026-12-20`，`verify_asset_ledger.py` PASS。`tools/build_asset_ledger.py` 全量重建会回退 V3/载具 42 条元数据（builder 未同步），暂勿直接重建。
+- **Web**：`web/play/index.html` `@media(max-height:560px)` 把 `#btn-credits` 压成 18px 小字链后 844×390 触屏开始面板 scrollH=clientH=366；2026-12-20 复跑 iteration-review 58/58、play-smoke 69/69、city-smoke 55/55。
+- **授权**：`C:\ProgramData\Tuanjie\Tuanjie_lic.ulf` StopDate=2026-12-22T18:42:42，UpdateDate=2026-12-20T17:42:42（12-20 01:42 刷新）；12-20 13:48 批处理实测可用。
+- **P11**：采用 main 工作区「载具统一入口」线；`feat/p11-polish` 分支留档不合并。快门实测 1280×720 654,726 B、1024×700 512,558 B（旧记 638,087 B 有误）。

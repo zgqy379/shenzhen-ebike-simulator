@@ -1,5 +1,6 @@
 // 高细节电鸡 + 骑手 资产装配管线（编辑器，批处理可用）：
-//   读取 game/Tools/Art/generate_art_assets.py 生成的 OBJ，建立 10 个 URP/Lit 材质，
+//   读取 game/Assets/Models/EbikeDetail 下的 OBJ（电鸡本体 V2 由 generate_ebike_detail_v2.py 生成，
+//   骑手由 generate_art_assets.py 生成），建立 12 个 URP/Lit 材质（含法线/金属遮罩/牌照底色贴图），
 //   按骨骼装配成 Assets/Models/EbikeDetail/EB_电鸡精细.prefab（含 M0ScooterAnimator 骨骼引用）。
 // 批处理入口：Tuanjie.exe -batchmode -quit -projectPath <game> -executeMethod EbikeDetailPipeline.Build
 using System;
@@ -14,6 +15,7 @@ public static class EbikeDetailPipeline
 {
     private const string ModelDir = "Assets/Models/EbikeDetail";
     private const string MatDir = "Assets/Materials/EbikeDetail";
+    private const string TexDir = "Assets/Textures/EbikeDetail";
     private const string PrefabPath = ModelDir + "/EB_电鸡精细.prefab";
     private const string Marker = "[EBIKE-DETAIL]";
 
@@ -36,21 +38,35 @@ public static class EbikeDetailPipeline
         public float Smoothness;
         public Color? Emission;
         public float EmissionIntensity;
-        public MatSpec(string key, string name, Color bas, float metallic, float smoothness, Color? emission = null, float emissionIntensity = 1f)
+        public string NormalMap;
+        public string MaskMap;
+        public string BaseMap;
+        public float BumpScale;
+        public MatSpec(string key, string name, Color bas, float metallic, float smoothness, Color? emission = null, float emissionIntensity = 1f,
+            string normalMap = null, string maskMap = null, string baseMap = null, float bumpScale = 0.5f)
         {
             Key = key; Name = name; Base = bas; Metallic = metallic; Smoothness = smoothness;
             Emission = emission; EmissionIntensity = emissionIntensity;
+            NormalMap = normalMap; MaskMap = maskMap; BaseMap = baseMap; BumpScale = bumpScale;
         }
     }
 
+    // 2026-12-19 主角电鸡 V3（hero-v3-20261219）：材质参数与贴图对齐
+    // game/Tools/Ebike/generate_ebike_detail_v2.py 的 HERO_MATERIALS，贴图全部由该脚本程序化生成。
     private static readonly MatSpec[] MatSpecs =
     {
-        new MatSpec("Body", "EBDetail_Body", new Color(0.30f, 0.32f, 0.34f), 0.35f, 0.58f),
-        new MatSpec("Dark", "EBDetail_Dark", new Color(0.025f, 0.026f, 0.028f), 0.05f, 0.30f),
-        new MatSpec("Metal", "EBDetail_Metal", new Color(0.52f, 0.54f, 0.57f), 0.85f, 0.66f),
-        new MatSpec("Tire", "EBDetail_Tire", new Color(0.016f, 0.016f, 0.018f), 0.00f, 0.16f),
-        new MatSpec("LightFront", "EBDetail_LightFront", new Color(0.85f, 0.82f, 0.72f), 0.0f, 0.55f, new Color(1.00f, 0.92f, 0.74f), 3.2f),
-        new MatSpec("LightRear", "EBDetail_LightRear", new Color(0.16f, 0.01f, 0.01f), 0.0f, 0.45f, new Color(1.00f, 0.10f, 0.06f), 3.8f),
+        new MatSpec("Body", "EBDetail_Body", new Color(0.285f, 0.300f, 0.320f), 0.35f, 0.64f,
+            normalMap: "HeroPaint_Normal.png", bumpScale: 0.32f),
+        new MatSpec("Dark", "EBDetail_Dark", new Color(0.024f, 0.025f, 0.028f), 0.00f, 0.48f,
+            normalMap: "HeroDark_Normal.png", maskMap: "HeroDark_Mask.png", bumpScale: 0.55f),
+        new MatSpec("Metal", "EBDetail_Metal", new Color(0.560f, 0.575f, 0.600f), 1.00f, 0.95f,
+            normalMap: "HeroMetal_Normal.png", maskMap: "HeroMetal_Mask.png", bumpScale: 0.42f),
+        new MatSpec("Tire", "EBDetail_Tire", new Color(0.015f, 0.015f, 0.017f), 0.00f, 0.20f,
+            normalMap: "HeroRubber_Normal.png", bumpScale: 0.65f),
+        new MatSpec("LightFront", "EBDetail_LightFront", new Color(0.85f, 0.82f, 0.72f), 0.0f, 0.60f, new Color(1.00f, 0.92f, 0.74f), 2.2f),
+        new MatSpec("LightRear", "EBDetail_LightRear", new Color(0.14f, 0.008f, 0.008f), 0.0f, 0.50f, new Color(0.86f, 0.018f, 0.012f), 1.35f),
+        new MatSpec("Plate", "EBDetail_Plate", new Color(0.86f, 0.88f, 0.90f), 0.0f, 0.35f,
+            baseMap: "HeroPlate_BaseColor.png"),
         new MatSpec("Shirt", "EBDetail_Shirt", new Color(0.76f, 0.77f, 0.78f), 0.0f, 0.32f),
         new MatSpec("Pants", "EBDetail_Pants", new Color(0.085f, 0.10f, 0.135f), 0.0f, 0.28f),
         new MatSpec("Skin", "EBDetail_Skin", new Color(0.64f, 0.46f, 0.35f), 0.0f, 0.34f),
@@ -66,6 +82,7 @@ public static class EbikeDetailPipeline
         { "EB_Dark", "Dark" },
         { "EB_Metal", "Metal" },
         { "EB_LightRear", "LightRear" },
+        { "EB_Plate", "Plate" },
         { "EB_Steer_Metal", "Metal" },
         { "EB_Steer_Dark", "Dark" },
         { "EB_Steer_Body", "Body" },
@@ -182,8 +199,54 @@ public static class EbikeDetailPipeline
                     m.DisableKeyword("_EMISSION");
                     m.SetColor("_EmissionColor", Color.black);
                 }
+                // 2026-12-19 主角电鸡 V2：法线 / 金属-平滑度遮罩 / 底色贴图
+                if (!string.IsNullOrEmpty(spec.NormalMap))
+                {
+                    Texture2D nrm = ConfigureHeroTexture(spec.NormalMap, true, true, false, 1024);
+                    if (nrm != null)
+                    {
+                        m.SetTexture("_BumpMap", nrm);
+                        m.SetFloat("_BumpScale", spec.BumpScale);
+                        m.EnableKeyword("_NORMALMAP");
+                    }
+                }
+                if (!string.IsNullOrEmpty(spec.MaskMap))
+                {
+                    Texture2D msk = ConfigureHeroTexture(spec.MaskMap, false, true, false, 1024);
+                    if (msk != null)
+                    {
+                        m.SetTexture("_MetallicGlossMap", msk);
+                        m.EnableKeyword("_METALLICSPECGLOSSMAP");
+                    }
+                }
+                if (!string.IsNullOrEmpty(spec.BaseMap))
+                {
+                    Texture2D bas = ConfigureHeroTexture(spec.BaseMap, false, false, true, 2048);
+                    if (bas != null)
+                    {
+                        m.SetTexture("_BaseMap", bas);
+                        m.SetTexture("_MainTex", bas);
+                    }
+                }
                 EditorUtility.SetDirty(m);
                 mats[spec.Key] = m;
+            }
+            // 2026-12-19 主角电鸡 V2：运行时车漆变体 M0Art_Paint_*（M0SceneBuilder 实例化时会替换 EBDetail_Body）
+            // 同步挂上 HeroPaint_Normal 微法线，让实际进场景的车漆也有橘皮 + 金属闪片细节。
+            Texture2D paintNrm = ConfigureHeroTexture("HeroPaint_Normal.png", true, true, false, 1024);
+            if (paintNrm != null)
+            {
+                string[] paintVariants = { "Graphite", "Blue", "Red", "White", "Teal" };
+                foreach (string variant in paintVariants)
+                {
+                    string paintPath = "Assets/Materials/M0Art/M0Art_Paint_" + variant + ".mat";
+                    Material pm = AssetDatabase.LoadAssetAtPath<Material>(paintPath);
+                    if (pm == null) { Debug.LogWarning(Marker + " 缺少车漆材质: " + paintPath); continue; }
+                    pm.SetTexture("_BumpMap", paintNrm);
+                    pm.SetFloat("_BumpScale", 0.32f);
+                    pm.EnableKeyword("_NORMALMAP");
+                    EditorUtility.SetDirty(pm);
+                }
             }
             AssetDatabase.SaveAssets();
 
@@ -203,6 +266,8 @@ public static class EbikeDetailPipeline
             AddMeshObj(bodyBone, "EB_Body_Dark", null, mats, "Dark", bodyDark);
             AddMeshObj(bodyBone, "EB_Metal", meshes, mats, "Metal", null);
             AddMeshObj(bodyBone, "Tail", meshes, mats, "LightRear", null, "EB_LightRear");
+            // 2026-12-19 新增：后牌照正面（虚构号牌贴图；牌照框/挡泥软帘在 EB_Body_Dark 内）
+            AddMeshObj(bodyBone, "EB_Plate", meshes, mats, "Plate", null, "EB_Plate");
             AddMeshObj(deliveryBone, "Delivery_Box", meshes, mats, "DeliveryBox", null, "Delivery_Box_SF3D");
             deliveryBone.gameObject.SetActive(false);
 
@@ -267,10 +332,20 @@ public static class EbikeDetailPipeline
                              && headMf.sharedMesh.bounds.center.z > tailMf.sharedMesh.bounds.center.z + 0.8f;
             checks["prefabExists"] = loaded != null;
             checks["animatorBound"] = pa != null && pa.bodyBone != null && pa.steerBone != null && pa.wheelFront != null && pa.wheelRear != null && pa.riderBone != null && pa.headBone != null;
-            checks["rendererBudget"] = rends.Length >= 14 && rends.Length <= 20;
-            checks["triangleBudget"] = tri >= 20000 && tri <= 45000; // 2026-12-17 外卖箱图生3D（7568v/13690tri）并入：实测约 34.4k
+            checks["rendererBudget"] = rends.Length >= 14 && rends.Length <= 20; // V2 增 EB_Plate：19 个
+            checks["triangleBudget"] = tri >= 20000 && tri <= 45000; // 2026-12-19 电鸡 V2（20.0k）+ 骑手旧网格（9.0k）+ 外卖箱 SF3D（13.7k）≈ 42.7k
             checks["forwardPlusZ"] = forwardOk;
             checks["materialsApplied"] = rends.Length > 0 && AllMaterials(rends);
+            bool paintOk = true;
+            string[] pv = { "Graphite", "Blue", "Red", "White", "Teal" };
+            foreach (string variant in pv)
+            {
+                Material pm = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M0Art/M0Art_Paint_" + variant + ".mat");
+                if (pm == null || pm.GetTexture("_BumpMap") == null || !pm.IsKeywordEnabled("_NORMALMAP")) paintOk = false;
+            }
+            checks["paintVariantsNormal"] = paintOk;
+            bool plateOk = mats.ContainsKey("Plate") && mats["Plate"].GetTexture("_BaseMap") != null;
+            checks["plateMapApplied"] = plateOk;
             checks["meshesReadable"] = true;
             foreach (MeshFilter mf in filters) { if (mf.sharedMesh != null && !mf.sharedMesh.isReadable) checks["meshesReadable"] = false; }
             bool pass = true;
@@ -306,6 +381,36 @@ public static class EbikeDetailPipeline
         }
     }
 
+    // 主角电鸡 V2 贴图导入：法线图按 NormalMap 导入，遮罩图线性，底色图 sRGB + Clamp。
+    private static Texture2D ConfigureHeroTexture(string file, bool normalMap, bool linear, bool clamp, int maxSize)
+    {
+        string path = TexDir + "/" + file;
+        TextureImporter ti = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (ti == null)
+        {
+            Debug.LogWarning(Marker + " 缺少贴图（请先运行 generate_ebike_detail_v2.py）: " + path);
+            return null;
+        }
+        bool dirty = false;
+        if (normalMap)
+        {
+            if (ti.textureType != TextureImporterType.NormalMap) { ti.textureType = TextureImporterType.NormalMap; dirty = true; }
+            if (ti.sRGBTexture) { ti.sRGBTexture = false; dirty = true; }
+        }
+        else
+        {
+            if (ti.textureType != TextureImporterType.Default) { ti.textureType = TextureImporterType.Default; dirty = true; }
+            if (ti.sRGBTexture != !linear) { ti.sRGBTexture = !linear; dirty = true; }
+        }
+        TextureWrapMode wrap = clamp ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+        if (ti.wrapMode != wrap) { ti.wrapMode = wrap; dirty = true; }
+        if (ti.maxTextureSize > maxSize) { ti.maxTextureSize = maxSize; dirty = true; }
+        if (ti.anisoLevel != 4) { ti.anisoLevel = 4; dirty = true; }
+        if (ti.textureCompression != TextureImporterCompression.CompressedHQ) { ti.textureCompression = TextureImporterCompression.CompressedHQ; dirty = true; }
+        if (dirty) ti.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+    }
+
     private static bool AllMaterials(Renderer[] rends)
     {
         foreach (Renderer r in rends)
@@ -339,6 +444,7 @@ public static class EbikeDetailPipeline
         mesh.CombineMeshes(combines.ToArray(), true, false);
         mesh.RecalculateBounds();
         string path = ModelDir + "/" + assetName + ".asset";
+        if (AssetDatabase.LoadAssetAtPath<Mesh>(path) != null) AssetDatabase.DeleteAsset(path);
         AssetDatabase.CreateAsset(mesh, path);
         FixMetaGuid(path);
         return AssetDatabase.LoadAssetAtPath<Mesh>(path);

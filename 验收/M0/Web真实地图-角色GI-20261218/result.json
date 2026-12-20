@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-18T14:26:10.842Z",
-  "url": "http://127.0.0.1:52551/web/play/city.html?nosw=1",
+  "ranAt": "2026-12-20T05:59:43.258Z",
+  "url": "http://127.0.0.1:52960/web/play/city.html?nosw=1",
   "lite": false,
   "checks": [
     {
       "name": "load: 真实地图页面加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 6165,
+        "loadMs": 7494,
         "version": "0.3.0"
       }
     },
@@ -40,8 +40,8 @@
           "shelters": 9
         },
         "rhythmProps": 34,
-        "buildingMeshes": 3,
-        "drawRootChildren": 155,
+        "buildingMeshes": 4,
+        "drawRootChildren": 179,
         "bounds": {
           "minx": -3380,
           "maxx": 3084,
@@ -54,14 +54,14 @@
         ],
         "ssrEnabled": true,
         "gtaoEnabled": true,
-        "ssrOpacity": 0.32
+        "ssrOpacity": 0.3
       }
     },
     {
       "name": "map: 建筑按材质合并网格（≤ 6 个 draw mesh）+ SSR 反射体为路面与侧路",
       "ok": true,
       "detail": {
-        "buildingMeshes": 3,
+        "buildingMeshes": 4,
         "ssrSelects": [
           "road-surface",
           "side-roads"
@@ -97,7 +97,7 @@
       "ok": true,
       "detail": {
         "models": 9,
-        "active": 10,
+        "active": 22,
         "clips": [
           "attack",
           "death",
@@ -255,8 +255,8 @@
       "detail": {
         "w": 220,
         "h": 220,
-        "lit": 3871,
-        "routeColored": 720
+        "lit": 3848,
+        "routeColored": 719
       }
     },
     {
@@ -264,7 +264,7 @@
       "ok": true,
       "detail": {
         "speedKmh": 32.6,
-        "s": 54.35851104815058,
+        "s": 54.42595204114322,
         "ds": 14.4,
         "lateral": 6.9,
         "road": "泰然三路 → 泰然五路 支路口"
@@ -335,7 +335,7 @@
         "rideTime": "21:10",
         "mode": "雨夜",
         "rainVisible": true,
-        "rainOpacity": 0.52,
+        "rainOpacity": 0.3224,
         "lights": 4
       }
     },
@@ -354,8 +354,8 @@
       "ok": true,
       "detail": {
         "fps": 51.1,
-        "calls": 596,
-        "tris": 1133488,
+        "calls": 654,
+        "tris": 1553008,
         "quality": "movie",
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
       }
@@ -390,41 +390,41 @@
       "detail": {
         "traffic": [
           [
-            299.212,
-            428.383,
-            345.054
+            299.276,
+            401.677,
+            336.88
           ],
           [
-            299.212,
-            428.383,
-            345.054
+            299.276,
+            401.677,
+            336.88
           ]
         ],
         "rain": [
           [
-            3014.288,
-            3.786,
-            285.206
+            2991.652,
+            2.902,
+            274.5
           ],
           [
-            3014.288,
-            3.786,
-            285.206
+            2991.652,
+            2.902,
+            274.5
           ]
         ],
         "peds": [
           [
-            2868.673,
-            2888.527
+            2866.043,
+            2881.049
           ],
           [
-            2868.673,
-            2888.527
+            2866.043,
+            2881.049
           ]
         ],
         "elapsed": [
-          18.88,
-          18.88
+          19.5,
+          19.5
         ]
       }
     },
@@ -471,7 +471,7 @@
         "avg": "—",
         "rating": "—",
         "phase": "finished",
-        "elapsedBefore": 1,
+        "elapsedBefore": 0.98,
         "mode": "free"
       }
     },
@@ -687,7 +687,7 @@
             "photoOn": true,
             "photoCount": 0,
             "photo": {
-              "az": 2.299,
+              "az": 1.199,
               "el": 0.3,
               "dist": 8.2
             },
@@ -704,14 +704,14 @@
         },
         "ph2": {
           "o": {
-            "az": 1.969,
+            "az": 0.869,
             "el": 0.348,
             "dist": 8.2
           },
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 2160586
+            "bytes": 2017438
           },
           "inter": {
             "view": "chase",
@@ -719,7 +719,7 @@
             "photoOn": true,
             "photoCount": 1,
             "photo": {
-              "az": 1.969,
+              "az": 0.869,
               "el": 0.348,
               "dist": 7.2
             },
@@ -737,7 +737,7 @@
             "photoOn": false,
             "photoCount": 1,
             "photo": {
-              "az": 1.969,
+              "az": 0.869,
               "el": 0.348,
               "dist": 7.2
             },
@@ -760,8 +760,8 @@
       "detail": {
         "title": "并排的外卖小哥",
         "el": [
-          4.18,
-          4.18
+          4.25,
+          4.25
         ],
         "encDone": {
           "inter": {
@@ -770,7 +770,7 @@
             "photoOn": false,
             "photoCount": 1,
             "photo": {
-              "az": 1.969,
+              "az": 0.869,
               "el": 0.348,
               "dist": 7.2
             },
@@ -782,7 +782,7 @@
                 "choice": "点点头"
               }
             ],
-            "encounterNext": 38.6,
+            "encounterNext": 38.1,
             "heroVisible": true
           },
           "hidden": true,
@@ -798,7 +798,7 @@
         "result": {
           "mode": "free",
           "km": 7.7737,
-          "elapsed": 4.51,
+          "elapsed": 4.55,
           "avg": null,
           "rating": "—",
           "timed": false,
@@ -891,7 +891,7 @@
     }
   ],
   "metrics": {
-    "loadMs": 6165,
+    "loadMs": 7494,
     "city": {
       "routeM": 7773.7,
       "buildings": 368,
@@ -911,8 +911,8 @@
         "shelters": 9
       },
       "rhythmProps": 34,
-      "buildingMeshes": 3,
-      "drawRootChildren": 155,
+      "buildingMeshes": 4,
+      "drawRootChildren": 179,
       "bounds": {
         "minx": -3380,
         "maxx": 3084,
@@ -925,7 +925,7 @@
       ],
       "ssrEnabled": true,
       "gtaoEnabled": true,
-      "ssrOpacity": 0.32
+      "ssrOpacity": 0.3
     },
     "rider": {
       "tris": 35114,
@@ -946,8 +946,8 @@
         "FoodCourier",
         "AirTraveller"
       ],
-      "active": 10,
-      "total": 10,
+      "active": 22,
+      "total": 22,
       "clips": [
         "attack",
         "death",
@@ -1025,7 +1025,7 @@
     },
     "drive": {
       "speedKmh": 32.6,
-      "s": 54.35851104815058,
+      "s": 54.42595204114322,
       "ds": 14.4,
       "lateral": 6.9,
       "road": "泰然三路 → 泰然五路 支路口"
@@ -1072,53 +1072,53 @@
       "rideTime": "21:10",
       "mode": "雨夜",
       "rainVisible": true,
-      "rainOpacity": 0.52,
+      "rainOpacity": 0.3224,
       "lights": 4
     },
     "perf": {
       "fps": 51.1,
-      "calls": 596,
-      "tris": 1133488,
+      "calls": 654,
+      "tris": 1553008,
       "quality": "movie",
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     "pause": {
       "pa": {
         "trafficS": [
-          299.212,
-          428.383,
-          345.054
+          299.276,
+          401.677,
+          336.88
         ],
         "rain": [
-          3014.288,
-          3.786,
-          285.206
+          2991.652,
+          2.902,
+          274.5
         ],
         "pedsX": [
-          2868.673,
-          2888.527
+          2866.043,
+          2881.049
         ],
-        "elapsed": 18.88
+        "elapsed": 19.5
       },
       "pb": {
         "trafficS": [
-          299.212,
-          428.383,
-          345.054
+          299.276,
+          401.677,
+          336.88
         ],
         "rain": [
-          3014.288,
-          3.786,
-          285.206
+          2991.652,
+          2.902,
+          274.5
         ],
         "pedsX": [
-          2868.673,
-          2888.527
+          2866.043,
+          2881.049
         ],
-        "elapsed": 18.88
+        "elapsed": 19.5
       },
-      "elapsedA": 18.88,
-      "elapsedB": 18.88
+      "elapsedA": 19.5,
+      "elapsedB": 19.5
     },
     "result": {
       "dist": "7.8 km",
@@ -1126,7 +1126,7 @@
       "avg": "—",
       "rating": "—",
       "phase": "finished",
-      "elapsedBefore": 1,
+      "elapsedBefore": 0.98,
       "mode": "free"
     },
     "challenge": {

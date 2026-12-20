@@ -1,10 +1,10 @@
 {
-  "ranAt": "2026-12-18T17:52:13.163Z",
+  "ranAt": "2026-12-20T05:56:00.538Z",
   "lite": false,
   "summary": {
     "total": 58,
-    "passed": 57,
-    "failed": 1,
+    "passed": 58,
+    "failed": 0,
     "consoleErrors": 0
   },
   "errors": [],
@@ -91,22 +91,22 @@
       "ok": true,
       "detail": {
         "anchor": {
-          "x": 793.0223517795386,
-          "y": 170.62842730363093,
-          "rawX": 793,
+          "x": 791.9586591973539,
+          "y": 170.64837728385115,
+          "rawX": 792,
           "rawY": 171,
           "clamped": false,
           "spot": "sugar"
         },
         "rect": {
-          "left": 629.03125,
-          "right": 957,
-          "top": 121.625,
-          "bottom": 158.625,
-          "cx": 793.015625
+          "left": 627.96875,
+          "right": 955.9375,
+          "top": 121.640625,
+          "bottom": 158.640625,
+          "cx": 791.953125
         },
         "dataset": {
-          "rawX": "793",
+          "rawX": "792",
           "rawY": "171",
           "clamped": "false"
         },
@@ -116,7 +116,7 @@
           ],
           "target": "sugar",
           "visited": [],
-          "opacity": 0.88,
+          "opacity": 0.6,
           "visibleMat": true,
           "count": 7
         }
@@ -183,7 +183,7 @@
         "visited": [
           "sugar"
         ],
-        "opacity": 0.49,
+        "opacity": 0.88,
         "visibleMat": true,
         "count": 7
       }
@@ -290,14 +290,14 @@
     },
     {
       "name": "T-01 经典触屏 844×390 开始：四行气候 + 开始 + 城市入口同屏，无内部滚动",
-      "ok": false,
+      "ok": true,
       "detail": {
         "vh": 390,
         "rows": 4,
-        "btnBottom": 313,
-        "cityBottom": 363,
-        "panelScroll": 403,
-        "panelClient": 374,
+        "btnBottom": 312,
+        "cityBottom": 360,
+        "panelScroll": 366,
+        "panelClient": 366,
         "docScroll": 390,
         "docClient": 390
       }
@@ -501,7 +501,7 @@
               "arrow": "↩",
               "text": "正在骑回主路 · 约 1.4 秒"
             },
-            "elapsed": 1.36,
+            "elapsed": 1.64,
             "speedKmh": 0,
             "s": 800,
             "total": 7773.7,
@@ -538,15 +538,15 @@
             "arrow": "↩",
             "text": "正在骑回主路 · 约 1.4 秒"
           },
-          "elapsed": 1.84,
+          "elapsed": 2.3,
           "speedKmh": 12.2,
-          "s": 1043.5378480829843,
+          "s": 1043.5378480829838,
           "total": 7773.7,
-          "lateral": 7.88,
+          "lateral": 7.63,
           "offRoute": false,
           "road": "深南大道辅路",
           "x": 2730.2,
-          "z": -170.3,
+          "z": -170.1,
           "heading": -2.963,
           "offRouteLimit": 168,
           "stamps": [],
@@ -573,7 +573,7 @@
             "arrow": "↑",
             "text": "直行 · 距终点 6.7 km"
           },
-          "elapsed": 4.1,
+          "elapsed": 4.62,
           "speedKmh": 0,
           "s": 1043.537848082984,
           "total": 7773.7,
@@ -779,7 +779,7 @@
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 1447814
+            "bytes": 2052770
           },
           "inter": {
             "view": "chase",
@@ -828,8 +828,8 @@
       "detail": {
         "title": "路边修车阿伯",
         "elapsed": [
-          6.39,
-          6.39
+          7.6,
+          7.6
         ],
         "encDone": {
           "inter": {
@@ -850,7 +850,7 @@
                 "choice": "上点油"
               }
             ],
-            "encounterNext": 51.2,
+            "encounterNext": 54.5,
             "heroVisible": true
           },
           "hidden": true,
@@ -1290,24 +1290,24 @@
     "classicShopAnchor": {
       "info": {
         "anchor": {
-          "x": 793.0223517795386,
-          "y": 170.62842730363093,
-          "rawX": 793,
+          "x": 791.9586591973539,
+          "y": 170.64837728385115,
+          "rawX": 792,
           "rawY": 171,
           "clamped": false,
           "spot": "sugar"
         },
         "dataset": {
-          "rawX": "793",
+          "rawX": "792",
           "rawY": "171",
           "clamped": "false"
         },
         "rect": {
-          "left": 629.03125,
-          "right": 957,
-          "top": 121.625,
-          "bottom": 158.625,
-          "cx": 793.015625
+          "left": 627.96875,
+          "right": 955.9375,
+          "top": 121.640625,
+          "bottom": 158.640625,
+          "cx": 791.953125
         }
       },
       "hl": {
@@ -1316,7 +1316,7 @@
         ],
         "target": "sugar",
         "visited": [],
-        "opacity": 0.88,
+        "opacity": 0.6,
         "visibleMat": true,
         "count": 7
       },
@@ -1334,10 +1334,10 @@
     "classicTouchStart": {
       "vh": 390,
       "rows": 4,
-      "btnBottom": 313,
-      "cityBottom": 363,
-      "panelScroll": 403,
-      "panelClient": 374,
+      "btnBottom": 312,
+      "cityBottom": 360,
+      "panelScroll": 366,
+      "panelClient": 366,
       "docScroll": 390,
       "docClient": 390
     },
@@ -1577,7 +1577,7 @@
           "arrow": "↺",
           "text": "已偏航 · 按 R 骑回主路"
         },
-        "elapsed": 1.36,
+        "elapsed": 1.64,
         "speedKmh": 0,
         "s": 800,
         "total": 7773.7,
@@ -1612,15 +1612,15 @@
           "arrow": "↩",
           "text": "正在骑回主路 · 约 1.4 秒"
         },
-        "elapsed": 1.84,
+        "elapsed": 2.3,
         "speedKmh": 12.2,
-        "s": 1043.5378480829843,
+        "s": 1043.5378480829838,
         "total": 7773.7,
-        "lateral": 7.88,
+        "lateral": 7.63,
         "offRoute": false,
         "road": "深南大道辅路",
         "x": 2730.2,
-        "z": -170.3,
+        "z": -170.1,
         "heading": -2.963,
         "offRouteLimit": 168,
         "stamps": [],
@@ -1647,7 +1647,7 @@
           "arrow": "↑",
           "text": "直行 · 距终点 6.7 km"
         },
-        "elapsed": 4.1,
+        "elapsed": 4.62,
         "speedKmh": 0,
         "s": 1043.537848082984,
         "total": 7773.7,

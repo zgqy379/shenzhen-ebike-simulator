@@ -1,0 +1,204 @@
+{
+  "phase": "after",
+  "sampledAt": "2026-12-17T12:43:45.458Z",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "scenario": "night-rain / chase / z=-260 / W held / 12 samples x 700ms",
+  "samples": [
+    {
+      "i": 0,
+      "fps": 11.52,
+      "calls": 918,
+      "tris": 1097409,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 1,
+      "fps": 12.13,
+      "calls": 910,
+      "tris": 1097353,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 2,
+      "fps": 13.98,
+      "calls": 906,
+      "tris": 1097241,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 3,
+      "fps": 14.5,
+      "calls": 906,
+      "tris": 1097201,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 4,
+      "fps": 11.19,
+      "calls": 465,
+      "tris": 548635,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 5,
+      "fps": 12.22,
+      "calls": 853,
+      "tris": 1055545,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 6,
+      "fps": 15.7,
+      "calls": 464,
+      "tris": 548623,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 7,
+      "fps": 18.11,
+      "calls": 1292,
+      "tris": 1604087,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 8,
+      "fps": 25.25,
+      "calls": 847,
+      "tris": 1055473,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 9,
+      "fps": 12.36,
+      "calls": 848,
+      "tris": 1055475,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 10,
+      "fps": 16.92,
+      "calls": 552,
+      "tris": 559111,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    },
+    {
+      "i": 11,
+      "fps": 16.17,
+      "calls": 1036,
+      "tris": 1079009,
+      "ao": true,
+      "weather": "night-rain",
+      "camera": "chase"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "验收/M0/Web自检改进-20261217/after/perf-night-rain.png",
+      "label": "固定机位雨夜骑行（与 before/after 对照）"
+    },
+    {
+      "file": "验收/M0/Web自检改进-20261217/after/perf-dusk-wet.png",
+      "label": "固定机位黄昏湿路骑行"
+    }
+  ],
+  "errors": {
+    "console": [],
+    "page": [],
+    "failedResponses": []
+  },
+  "duskSamples": [
+    {
+      "i": 0,
+      "fps": 11.44,
+      "calls": 1622,
+      "tris": 2094213
+    },
+    {
+      "i": 1,
+      "fps": 11.66,
+      "calls": 1618,
+      "tris": 2094175
+    },
+    {
+      "i": 2,
+      "fps": 11.44,
+      "calls": 1618,
+      "tris": 2094175
+    },
+    {
+      "i": 3,
+      "fps": 11.74,
+      "calls": 1145,
+      "tris": 1575559
+    },
+    {
+      "i": 4,
+      "fps": 18.17,
+      "calls": 1082,
+      "tris": 1533753
+    },
+    {
+      "i": 5,
+      "fps": 18.11,
+      "calls": 611,
+      "tris": 1015213
+    }
+  ],
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "summary": {
+    "nightRain": {
+      "n": 12,
+      "fpsMedian": 14.5,
+      "fpsMin": 11.19,
+      "fpsMax": 25.25,
+      "callsMedian": 906,
+      "callsMin": 464,
+      "callsMax": 1292,
+      "trisMedian": 1079009,
+      "trisMin": 548623,
+      "trisMax": 1604087
+    },
+    "duskWet": {
+      "n": 6,
+      "fpsMedian": 11.74,
+      "fpsMin": 11.44,
+      "fpsMax": 18.17,
+      "callsMedian": 1618,
+      "callsMin": 611,
+      "callsMax": 1622,
+      "trisMedian": 2094175,
+      "trisMin": 1015213,
+      "trisMax": 2094213
+    }
+  },
+  "errorCounts": {
+    "console": 0,
+    "page": 0,
+    "failedResponses": 0
+  }
+}

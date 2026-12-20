@@ -941,10 +941,25 @@ async function main() {
     world.hero.userData.wheels[0].rotation.x = st.wheelAngle;
     world.hero.userData.wheels[1].rotation.x = st.wheelAngle;
     // 第一人称：隐藏烟灰风挡与骑手身体（避免穿模糊镜头），只留车把、手机仪表与前叉；其他视角恢复
+    // 2026-12-19 录屏审查 W-05：S4 步行街推行（st.pushing）时坐姿骑手隐藏，改显示站在车左侧扶把的步行者，并按轮角摆动双腿/左臂
     const u = world.hero.userData;
     const firstPerson = state.cameraMode === 'first';
+    const pushing = !!st.pushing;
     if (u.shield) u.shield.visible = !firstPerson;
-    if (u.rider) u.rider.visible = !firstPerson;
+    if (u.rider) u.rider.visible = !firstPerson && !pushing;
+    if (u.walker) {
+      const showWalk = pushing && !firstPerson;
+      u.walker.visible = showWalk;
+      if (showWalk && u.walkParts) {
+        const ph = (st.wheelAngle || 0) * 1.35;
+        const { armL, legL, legR } = u.walkParts;
+        legL.hip.rotation.x = Math.sin(ph) * 0.52; legR.hip.rotation.x = -Math.sin(ph) * 0.52;
+        legL.knee.rotation.x = -0.85 * Math.max(0, -Math.sin(ph + 0.5)); legR.knee.rotation.x = -0.85 * Math.max(0, Math.sin(ph + 0.5));
+        armL.rotation.x = -0.33 * Math.sin(ph);
+        u.walker.position.y = 0.022 * Math.abs(Math.cos(ph));
+        u.walker.rotation.x = -0.07;
+      }
+    }
     if (u.mirrors) u.mirrors.forEach(m => { m.visible = !firstPerson; });
     if (u.screen) u.screen.visible = !firstPerson;
     if (typeof dashPlane !== 'undefined') { dashPlane.visible = !firstPerson; dashHousing.visible = !firstPerson; }

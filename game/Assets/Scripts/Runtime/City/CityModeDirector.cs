@@ -91,6 +91,7 @@ public sealed class CityModeDirector : MonoBehaviour
     private bool _shotsEnabled;
     private string _shotDir;
     private int _shotIndex;
+    private int _diagShot;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -138,6 +139,8 @@ public sealed class CityModeDirector : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        // 2026-12-19：自动验证/后台运行静音开关（-mute）——不打扰用户，不影响任何玩法逻辑
+        if (HasArg("-mute")) AudioListener.volume = 0f;
     }
 
     private void OnDestroy()
@@ -445,6 +448,54 @@ public sealed class CityModeDirector : MonoBehaviour
         }
     }
 
+    // 2026-12-19 录屏审查 X-02：非机动车道中心线（含路口圆弧）的离散折线，~1 m 一点；自动巡航在其上做纯追踪。
+    // 关键：Sample(s) 在折点处 right 会瞬间跳 90°，直接取「中心线 + right·5.05」在折点会从 (5.05,0) 跳到 (0,-5.05)，
+    // 两者之间连成一条斜穿路口的直线——这就是旧版斜切路口的根因，也是第一版修法在折点打转的原因。
+    // 现在按中心线折线逐段偏移，并在每个折点以中心线顶点为圆心、半径 5.05 m 沿转向扫一段圆弧（与 AddRibbon 的圆弧接头同几何）。
+    private static Vector2 LaneRight(Vector2 dir) { float l = dir.magnitude; if (l < 0.00001f) return new Vector2(1f, 0f); return new Vector2(-dir.y / l, dir.x / l); }
+    private static Vector2 LaneRot(Vector2 v, float ang) { float c = Mathf.Cos(ang), s = Mathf.Sin(ang); return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c); }
+    private Vector2[] _lanePath;
+    private int _laneIdx;
+    private const float LanePathStep = 1.0f;
+    private Vector2[] EnsureLanePath()
+    {
+        if (_lanePath != null) return _lanePath;
+        List<Vector2> lp = new List<Vector2>(9000);
+        IList<Vector2> rp = Data.Points;
+        const float r = BikeLaneCenterLateral;
+        for (int i = 0; i + 1 < rp.Count; i++)
+        {
+            Vector2 a = rp[i], b = rp[i + 1];
+            Vector2 seg = b - a; float len = seg.magnitude;
+            if (len < 0.001f) continue;
+            Vector2 nn = LaneRight(seg);
+            int steps = Mathf.Max(1, Mathf.CeilToInt(len / LanePathStep));
+            for (int k = 0; k < steps; k++) lp.Add(a + seg * ((float)k / steps) + nn * r);
+            if (i + 2 < rp.Count)
+            {
+                Vector2 seg2 = rp[i + 2] - b;
+                if (seg2.sqrMagnitude > 0.000001f)
+                {
+                    Vector2 n2 = LaneRight(seg2);
+                    float ang = Mathf.Atan2(nn.x * n2.y - nn.y * n2.x, Vector2.Dot(nn, n2));
+                    if (Mathf.Abs(ang) > 0.02f)
+                    {
+                        int arcSteps = Mathf.Max(2, Mathf.CeilToInt(Mathf.Abs(ang) * r / 0.8f));
+                        for (int k = 1; k < arcSteps; k++) lp.Add(b + LaneRot(nn, ang * k / arcSteps) * r);
+                    }
+                }
+            }
+        }
+        {
+            Vector2 a = rp[rp.Count - 2], b = rp[rp.Count - 1];
+            Vector2 nn = LaneRight(b - a);
+            lp.Add(b + nn * r);
+        }
+        _lanePath = lp.ToArray();
+        _laneIdx = 0;
+        return _lanePath;
+    }
+
     private void AutoDrive(CityQuery q, Vector3 pos)
     {
         float total = Data.Total;
@@ -454,39 +505,78 @@ public sealed class CityModeDirector : MonoBehaviour
             return;
         }
 
-        float speedMs = _rider.SpeedKmh / 3.6f;
-        CitySample now = Data.Sample(q.s);
-        float lookBase = Mathf.Clamp(6.5f + speedMs * 0.95f, 7.5f, 19f);
-        float yawAhead = Data.Sample(Mathf.Min(total - 0.1f, q.s + lookBase + 3f)).headingDeg;
-        float curve = Mathf.Abs(Mathf.DeltaAngle(now.headingDeg, yawAhead));
-        float look = curve > 14f ? Mathf.Clamp(5.0f + speedMs * 0.6f, 6.0f, 12f) : lookBase;
+        Vector2[] path = EnsureLanePath();
+        int n = path.Length;
+        Vector2 here = new Vector2(pos.x, pos.z);
+        // 在上一帧最近点附近找本帧最近点（车道线是连续折线，不再用 q.s 直接索引）
+        int lo = Mathf.Max(0, _laneIdx - 10), hi = Mathf.Min(n - 1, _laneIdx + 40);
+        float best = float.MaxValue; int bi = _laneIdx;
+        for (int i = lo; i <= hi; i++)
+        {
+            float dd = (path[i] - here).sqrMagnitude;
+            if (dd < best) { best = dd; bi = i; }
+        }
+        _laneIdx = bi;
 
-        CitySample target = Data.Sample(Mathf.Min(total, q.s + look));
-        float laneLat = BikeLaneCenterLateral + (BikeLaneCenterLateral - q.lateral) * 0.95f;
-        laneLat = Mathf.Clamp(laneLat, 1.5f, 7.6f);
-        Vector2 aim2 = target.pos + target.right * laneLat;
-        Vector2 delta = aim2 - new Vector2(pos.x, pos.z);
+        float speedMs = _rider.SpeedKmh / 3.6f;
+        float look = Mathf.Clamp(3.2f + speedMs * 0.50f, 3.8f, 7.0f);
+        // 沿车道折线按弧长取前视点（纯追踪）——瞄准点在车道中心线上，转角处落在圆弧段上
+        Vector2 aim = path[Mathf.Min(n - 1, bi + 1)];
+        {
+            float acc = 0f; Vector2 prev = path[bi];
+            for (int i = bi + 1; i < n; i++)
+            {
+                float sg = Vector2.Distance(prev, path[i]);
+                if (acc + sg >= look)
+                {
+                    aim = Vector2.Lerp(prev, path[i], Mathf.Clamp01((look - acc) / Mathf.Max(0.0001f, sg)));
+                    break;
+                }
+                acc += sg; prev = path[i]; aim = path[i];
+            }
+        }
+        Vector2 delta = aim - here;
         float desiredYaw = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float currentYaw = _rider.transform.eulerAngles.y;
         float err = Mathf.DeltaAngle(currentYaw, desiredYaw);
 
-        float steer = Mathf.Clamp(err / 20f, -1f, 1f);
+        // 弯前限速（x5）：按车道折线局部曲率 κ = Δθ/Δs 算每个前方向量的弯道通过速度 vC = sqrt(aLat/κ)，
+        // 再按刹车距离反推当前允许速度 vAllowed = min sqrt(vC² + 2·aBrake·d)。
+        // 旧法用「与当前朝向的累计夹角」估急度，圆弧是逐点渐变的 → 夹角大时距离也大，vAllowed 最低只降到 4.4 m/s（16 km/h），
+        // 进弯太快被离心力甩出车道（实测 lat 掉到 -0.3 穿越中心线）。现在半径 5.05 m 的圆弧 vC≈2.8 m/s（10 km/h）。
+        const float aLatMax = 1.5f;   // m/s²
+        const float aBrake = 0.8f;    // m/s²：按实机刹车偏软（实测约 1.1 m/s²）留余量，提前 20 多米开始减速
+        float vAllowed = 99f;
+        int kmax = Mathf.Min(n - 2, bi + Mathf.CeilToInt(60f / 0.8f));
+        for (int j = bi + 1; j <= kmax; j++)
+        {
+            Vector2 d1 = path[j] - path[j - 1], d2 = path[j + 1] - path[j];
+            float l1 = d1.magnitude, l2 = d2.magnitude;
+            if (l1 < 0.001f || l2 < 0.001f) continue;
+            float dAng = Mathf.Abs(Mathf.DeltaAngle(Mathf.Atan2(d1.x, d1.y) * Mathf.Rad2Deg, Mathf.Atan2(d2.x, d2.y) * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
+            float kap = dAng / ((l1 + l2) * 0.5f);
+            if (kap < 0.02f) continue;
+            float vC = Mathf.Clamp(Mathf.Sqrt(aLatMax / kap), 1.4f, 6.0f);
+            float dAhead = Mathf.Max(0f, (j - bi) * 0.8f);
+            float vNow = Mathf.Sqrt(vC * vC + 2f * aBrake * dAhead);
+            if (vNow < vAllowed) vAllowed = vNow;
+        }
+
+        float steer = Mathf.Clamp(err / 12f, -1f, 1f);
         float throttle = 1f;
         float brake = 0f;
 
-        if (curve > 28f && speedMs > 3.6f)
+        if (speedMs > vAllowed)
         {
             throttle = 0f;
-            brake = 0.30f;
+            brake = speedMs > vAllowed + 0.3f ? 0.85f : 0.40f;
         }
-        else if (Mathf.Abs(err) > 50f && speedMs > 3.0f)
+        // 转弯中车头未对准前不给全油，避免转弯半径被拉大
+        if (Mathf.Abs(err) > 18f) throttle = Mathf.Min(throttle, 0.25f);
+        if (Mathf.Abs(err) > 40f && speedMs > 1.2f) { throttle = 0f; brake = Mathf.Max(brake, 0.35f); }
+        if (Mathf.Abs(q.lateral) > 7.6f)
         {
-            throttle = 0f;
-            brake = 0.35f;
-        }
-        if (Mathf.Abs(q.lateral) > 8.3f)
-        {
-            throttle = Mathf.Min(throttle, 0.25f);
+            throttle = Mathf.Min(throttle, 0.3f);
             brake = Mathf.Max(brake, 0.15f);
         }
 
@@ -536,6 +626,13 @@ public sealed class CityModeDirector : MonoBehaviour
     {
         if (_shotDir == null || _autoReachedFinish) return;
         if (CityInteractionDirector.IsP9TourActive) return; // P9 巡览自己截图，避免两套截图互相干扰
+        // 2026-12-19 X-02 排查用：仅在带 -cityshot-dir= 时触发，抓两张路口过弯的诊断帧
+        float[] diagS = { 192f, 206f, 212f, 218f, 452f, 466f, 474f, 482f, 492f };
+        while (_diagShot < diagS.Length && RouteS >= diagS[_diagShot])
+        {
+            CaptureShot("diag-s" + ((int)diagS[_diagShot]).ToString("000") + ".png");
+            _diagShot++;
+        }
         if (_shotIndex == 0 && RouteS >= 46f) { CaptureShot("city-01-开局-车公庙.png"); _shotIndex = 1; }
         else if (_shotIndex == 1 && RouteS >= 2300f) { CaptureShot("city-02-沿途-深南大道.png"); _shotIndex = 2; }
         else if (_shotIndex == 2 && RouteS >= 5200f) { CaptureShot("city-03-沿途-白石洲方向.png"); _shotIndex = 3; }
@@ -908,10 +1005,10 @@ public static class CitySceneGenerator
 
         // ---- route corridor ----
         List<Vector2> rp = data.Points;
-        AddRibbon(B("road"), rp, -5.0f, 4.0f, 0.0f, 6f);
+        AddRibbon(B("road"), rp, -5.0f, 4.0f, 0.02f, 6f); // 2026-12-19 X-02（十轮）：路面从 0 抬到 0.02，压过内侧转角的人行道扇形楔（1.2 cm），否则灰砖会盖到路口内的车行道/非机动车道（低于车道 0.05 不受影响）
         st.routeCorridorTriangles += B("road").TriCount;
         int bikeTri0 = B("bike").TriCount;
-        AddRibbon(B("bike"), rp, 4.05f, 6.05f, 0.004f, 4f);
+        AddRibbon(B("bike"), rp, 4.05f, 6.05f, 0.05f, 4f); // 2026-12-19 X-02（七轮）：抬高到 0.05 —— 旧值 0.004 会让 y=0.016 的 OSM 人行道(foot)色块在路口转角盖住非机动车道圆弧，0.022 与 0.016 仅差 6 mm 仍 z-fighting
         // 街道断面：人行道/前场铺装加宽到 12.9 m，接住沿街底商建筑；路缘石抬高收边，杜绝路侧黑色空洞。
         AddRibbon(B("walk"), rp, -16.5f, -5.02f, 0.012f, 3f);
         AddRibbon(B("walk"), rp, 6.07f, 16.5f, 0.012f, 3f);
@@ -925,14 +1022,14 @@ public static class CitySceneGenerator
         B("walk").Quad(eP0 - eR * 25f, eP0 + eR * 25f, eP0 + eR * 25f + eT * 30f, eP0 - eR * 25f + eT * 30f,
             new Vector2(0f, 0f), new Vector2(16.7f, 0f), new Vector2(16.7f, 10f), new Vector2(0f, 10f), Vector3.up);
         // edge / centre paint
-        AddRibbon(B("paintWhite"), rp, -4.98f, -4.86f, 0.006f, 3f);
-        AddRibbon(B("paintWhite"), rp, 3.82f, 3.94f, 0.006f, 3f);
-        AddRibbon(B("paintWhite"), rp, 6.02f, 6.08f, 0.008f, 3f);
-        AddRibbon(B("paintYellow"), rp, -0.35f, -0.21f, 0.006f, 3f);
-        AddRibbon(B("paintYellow"), rp, -0.11f, 0.03f, 0.006f, 3f);
+        AddRibbon(B("paintWhite"), rp, -4.98f, -4.86f, 0.052f, 3f);
+        AddRibbon(B("paintWhite"), rp, 3.82f, 3.94f, 0.052f, 3f);
+        AddRibbon(B("paintWhite"), rp, 6.02f, 6.08f, 0.054f, 3f);
+        AddRibbon(B("paintYellow"), rp, -0.35f, -0.21f, 0.052f, 3f);
+        AddRibbon(B("paintYellow"), rp, -0.11f, 0.03f, 0.052f, 3f);
         // lane dashes on motor lane at -2.4 and +2.0
-        AddDashes(B("paintWhite"), data, -2.4f, 0.11f, 3.2f, 9.0f, 0.006f);
-        AddDashes(B("paintWhite"), data, 2.0f, 0.11f, 3.2f, 9.0f, 0.006f);
+        AddDashes(B("paintWhite"), data, -2.4f, 0.11f, 3.2f, 9.0f, 0.052f);
+        AddDashes(B("paintWhite"), data, 2.0f, 0.11f, 3.2f, 9.0f, 0.052f);
         st.routeVerts = B("road").VertCount;
         st.routeCorridorTriangles += (B("bike").TriCount - bikeTri0) + B("walk").TriCount + B("paintWhite").TriCount + B("paintYellow").TriCount;
 
@@ -941,6 +1038,16 @@ public static class CitySceneGenerator
         bool hasPrev = false;
         for (float s = 8f; s <= data.Total - 8f; s += 6f)
         {
+            // 2026-12-19 X-02（七轮）：折点处 Sample(s) 的法线瞬间转向，按旧法连出的护栏梁会斜着横切
+            // 非机动车道转角圆弧（自动巡航镜头里栏杆直接穿过车头）。折点前后 8.5 m 留口不立护栏，
+            // 并断开梁的连接，路口转角让给斑马/过街开口。
+            float dVert = 999f;
+            for (int vi = 1; vi + 1 < data.Points.Count; vi++)
+            {
+                float dv = Mathf.Abs(s - data.Cum[vi]);
+                if (dv < dVert) dVert = dv;
+            }
+            if (dVert < 8.5f) { hasPrev = false; continue; }
             CitySample sm = data.Sample(s);
             Vector2 pp = sm.pos + sm.right * CityModeDirector.GuardrailLateral;
             Vector3 p = new Vector3(pp.x, 0f, pp.y);
@@ -971,7 +1078,29 @@ public static class CitySceneGenerator
                     float w = Mathf.Clamp(r.w, 2.2f, 13.2f);
                     bool foot = r.k == "foot";
                     MB target = foot ? B("walk") : B("road");
-                    AddRibbon(target, pts, -w * 0.5f, w * 0.5f, foot ? 0.016f : -0.012f, 6f);
+                    // 2026-12-19 X-02（八轮）：OSM 人行道(foot)色块在路口处会横盖在路线走廊上（y=0.016 的铺装砖把非机动车道转角圆弧压住、
+                    // 深度冲突成锯齿）。凡是与路线走廊（±6.3 m）有重叠的 foot 条带一律跳过，走廊内的人行道/转角由路线自己的 walk 圆弧带负责。
+                    if (foot)
+                    {
+                        bool overlap = false;
+                        for (int k = 0; k + 1 < pts.Count && !overlap; k++)
+                        {
+                            Vector2 fa = pts[k], fb = pts[k + 1];
+                            int sn = Mathf.Max(1, Mathf.CeilToInt((fb - fa).magnitude / 2f));
+                            for (int t2 = 0; t2 <= sn && !overlap; t2++)
+                            {
+                                Vector2 fp = Vector2.Lerp(fa, fb, (float)t2 / sn);
+                                for (int q2 = 0; q2 + 1 < data.Points.Count; q2++)
+                                {
+                                    Vector2 ra = data.Points[q2], rd = data.Points[q2 + 1] - ra;
+                                    float rt = Mathf.Clamp01(Vector2.Dot(fp - ra, rd) / Mathf.Max(0.0001f, rd.sqrMagnitude));
+                                    float ovr = 6.3f + w * 0.5f; if ((fp - (ra + rd * rt)).sqrMagnitude < ovr * ovr) { overlap = true; break; }
+                                }
+                            }
+                        }
+                        if (overlap) continue;
+                    }
+                    AddRibbon(target, pts, -w * 0.5f, w * 0.5f, foot ? 0.008f : -0.012f, 6f); // 2026-12-19 X-02（九轮）：foot 从 0.016 降到 0.008——旧值高于走廊人行道(0.012)与非机动车道，沿线 OSM 人行道条带会压进非机动车道成一截灰色砖带（转角最明显）
                     roadCount++;
                 }
             }
@@ -1129,19 +1258,62 @@ public static class CitySceneGenerator
 
         // ---- trees along route sidewalks (align Web tree count >= 500) ----
         uint seed = 20261219u;
-        float treeStep = 14f;
-        int treeIdx = 0;
+        // 2026-12-19 录屏审查 X-04：行道树避开路口——① 距路线折点（57 点折线的顶点＝路口转角）< 9 m 不种；
+        // ② 落在 OSM 支路/横街车行道范围（半宽 + 1.2 m）内不种。旧版会在路口转角正中种一棵树、树冠盖住后方建筑。
+        // 步长 14 → 12 m 补回避让掉的棵数，保持全线行道树 ≥ 500。
+        float treeStep = 12f;
+        List<Vector4> sideSegs = new List<Vector4>();
+        List<float> sideHalf = new List<float>();
+        {
+            CityModeDirector.CityRouteJson tj = _currentJson;
+            if (tj != null && tj.roads != null)
+            {
+                // 只把「与路线斜交/正交」的 OSM 路段当作横街（交叉角 > 30°）；与走廊并行的路段（主路自身、对向车道、
+                // 并行的辅路）一律不参与避让——否则会把贴着并行车道那一侧的行道树全部砍掉（实测 645 → 153/371）。
+                for (int i = 0; i < tj.roads.Length; i++)
+                {
+                    List<Vector2> sp = FlatToPoints(tj.roads[i].c);
+                    if (sp.Count < 2) continue;
+                    float hw = Mathf.Clamp(tj.roads[i].w, 2.2f, 13.2f) * 0.5f;
+                    for (int k = 0; k + 1 < sp.Count; k++)
+                    {
+                        sideSegs.Add(new Vector4(sp[k].x, sp[k].y, sp[k + 1].x, sp[k + 1].y));
+                        sideHalf.Add(hw);
+                    }
+                }
+            }
+        }
+        int treeIdx = 0, treeSeg = 0, treesSkippedCorner = 0, treesSkippedRoad = 0;
         for (float s = 12f; s <= data.Total - 12f; s += treeStep)
         {
+            while (treeSeg < data.Points.Count - 2 && data.Cum[treeSeg + 1] < s) treeSeg++;
+            float dPrevV = s - data.Cum[treeSeg], dNextV = data.Cum[treeSeg + 1] - s;
+            if (Mathf.Min(dPrevV, dNextV) < 9f) { treesSkippedCorner++; continue; }
             CitySample sm = data.Sample(s);
             float side = (treeIdx % 2 == 0) ? 1f : -1f;
             float lat = side * (7.55f + (Hash01(seed + (uint)treeIdx * 17u) * 0.35f));
             Vector2 p2 = sm.pos + sm.right * lat;
+            bool onSideRoad = false;
+            // 路线在树位处的切向（right=(rx,ry) → tan=(ry,-rx)）
+            Vector2 rTan = new Vector2(sm.right.y, -sm.right.x);
+            for (int k = 0; k < sideSegs.Count && !onSideRoad; k++)
+            {
+                Vector4 v = sideSegs[k];
+                Vector2 sa = new Vector2(v.x, v.y), sd = new Vector2(v.z, v.w) - sa;
+                float sl2 = Mathf.Max(0.0001f, sd.sqrMagnitude);
+                // 只认横街：路段方向与路线切向的夹角 > 30°（|cross|/|d| > 0.5）才算；并行路段跳过
+                if (Mathf.Abs(sd.x * rTan.y - sd.y * rTan.x) < 0.5f * Mathf.Sqrt(sl2)) continue;
+                float st2 = Mathf.Clamp01(Vector2.Dot(p2 - sa, sd) / sl2);
+                float need = sideHalf[k] + 0.15f;
+                if ((p2 - (sa + sd * st2)).sqrMagnitude < need * need) onSideRoad = true;
+            }
+            if (onSideRoad) { treesSkippedRoad++; continue; }
             float scale = 0.85f + Hash01(seed + (uint)treeIdx * 31u) * 0.35f;
             AddTree(B("trunk"), B("foliage"), new Vector3(p2.x, 0f, p2.y), scale);
             st.trees++;
             treeIdx++;
         }
+        Debug.Log("[City] route trees=" + st.trees + " skippedAtCorner=" + treesSkippedCorner + " skippedInSideRoad=" + treesSkippedRoad);
 
         // ---- street lamps every 30 m alternating sides (align Web 259) ----
         int lampIdx = 0;
@@ -1361,41 +1533,50 @@ public static class CitySceneGenerator
         return new Vector2(-dir.y / l, dir.x / l);
     }
 
+    private static Vector2 Rot2(Vector2 v, float ang)
+    {
+        float c = Mathf.Cos(ang), s = Mathf.Sin(ang);
+        return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
+    }
+
     private static void AddRibbon(MB b, IList<Vector2> pts, float offA, float offB, float y, float uvScale)
     {
         if (pts == null || pts.Count < 2) return;
         int n = pts.Count;
-        Vector2[] rightN = new Vector2[n];
-        for (int i = 0; i < n; i++)
-        {
-            Vector2 dPrev = i > 0 ? pts[i] - pts[i - 1] : pts[1] - pts[0];
-            Vector2 dNext = i < n - 1 ? pts[i + 1] - pts[i] : pts[n - 1] - pts[n - 2];
-            Vector2 n1 = RightOf(dPrev);
-            Vector2 n2 = RightOf(dNext);
-            Vector2 nn = n1 + n2;
-            if (nn.sqrMagnitude < 0.0001f) nn = n1;
-            rightN[i] = nn.normalized;
-        }
         float along = 0f;
         for (int i = 0; i < n - 1; i++)
         {
-            Vector2 a = pts[i] + rightN[i] * offA;
-            Vector2 b2 = pts[i] + rightN[i] * offB;
-            Vector2 c = pts[i + 1] + rightN[i + 1] * offA;
-            Vector2 d = pts[i + 1] + rightN[i + 1] * offB;
-            float len = Vector2.Distance(pts[i], pts[i + 1]);
-            float u0 = along / uvScale;
-            float u1 = (along + len) / uvScale;
+            Vector2 p0 = pts[i], p1 = pts[i + 1];
+            Vector2 seg = p1 - p0;
+            float len = seg.magnitude;
+            if (len < 0.0001f) continue;
+            Vector2 nn = RightOf(seg);
+            float u0 = along / uvScale, u1 = (along + len) / uvScale;
+            Vector2 a0 = p0 + nn * offA, b0 = p0 + nn * offB, a1 = p1 + nn * offA, b1 = p1 + nn * offB;
+            b.Quad(new Vector3(a0.x, y, a0.y), new Vector3(b0.x, y, b0.y), new Vector3(a1.x, y, a1.y), new Vector3(b1.x, y, b1.y),
+                new Vector2(u0, 0f), new Vector2(u0, 1f), new Vector2(u1, 0f), new Vector2(u1, 1f), Vector3.up);
+            // 2026-12-19 录屏审查 X-02：旧版在折点用前后法线平均做斜接——路线 57 点折线在路口转角处带宽被「斜切」收窄甚至翻折，
+            // 非机动车道/路缘带在转角处戛然而止、露出黑色缺口。现改为每段用自身法线，折点处沿转向角做扇形圆弧接头，
+            // 带宽恒定、转角连续，不再有斜切断头。
+            if (i + 1 < n - 1)
+            {
+                Vector2 seg2 = pts[i + 2] - p1;
+                if (seg2.sqrMagnitude < 0.00000001f) { along += len; continue; }
+                Vector2 n2 = RightOf(seg2);
+                float ang = Mathf.Atan2(nn.x * n2.y - nn.y * n2.x, Vector2.Dot(nn, n2));
+                if (Mathf.Abs(ang) > 0.008f)
+                {
+                    int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(ang) / 0.22f));
+                    for (int k = 0; k < steps; k++)
+                    {
+                        Vector2 r0 = Rot2(nn, ang * k / steps), r1 = Rot2(nn, ang * (k + 1) / steps);
+                        Vector2 qa0 = p1 + r0 * offA, qb0 = p1 + r0 * offB, qa1 = p1 + r1 * offA, qb1 = p1 + r1 * offB;
+                        b.Quad(new Vector3(qa0.x, y, qa0.y), new Vector3(qb0.x, y, qb0.y), new Vector3(qa1.x, y, qa1.y), new Vector3(qb1.x, y, qb1.y),
+                            new Vector2(u1, 0f), new Vector2(u1, 1f), new Vector2(u1, 0f), new Vector2(u1, 1f), Vector3.up);
+                    }
+                }
+            }
             along += len;
-            Vector3 va = new Vector3(a.x, y, a.y);
-            Vector3 vb = new Vector3(b2.x, y, b2.y);
-            Vector3 vc = new Vector3(c.x, y, c.y);
-            Vector3 vd = new Vector3(d.x, y, d.y);
-            Vector2 ua = new Vector2(u0, 0f);
-            Vector2 ub = new Vector2(u0, 1f);
-            Vector2 uc = new Vector2(u1, 0f);
-            Vector2 ud = new Vector2(u1, 1f);
-            b.Quad(va, vb, vc, vd, ua, ub, uc, ud, Vector3.up);
         }
     }
 

@@ -1,0 +1,155 @@
+Mono path[0] = 'E:/深圳电鸡模拟器/.build-logs/win-fix-x11/build/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'E:/深圳电鸡模拟器/.build-logs/win-fix-x11/build/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path E:/深圳电鸡模拟器/.build-logs/win-fix-x11/build/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.171 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 1.193300 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[City] autopilot on s=40.0 timescale=1
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=True timescale=1
+[MenuP10] city pause layer ready
+[City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=True finished=False off=0/1 fps=0.0 dc=0 tri=0
+[Quality] first-frame realtime=4.68s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=3996 skipped
+[Audio] masterGuardProcessing(frames=64512, sampleRate=48000, peakReductionDb=0.00)
+[M0-FPS] 0.0 fps
+[M1-PERF] fps=0.3 frameMs=3996.23 drawCalls=0 triangles=0 p99Ms=3996.23 low1Fps=0.3 maxMs=3996.2
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=65 leaves=129920 tris=407680 (foliageTris=259840 barkTris=147840)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=65 leaves=129920 treeTris=407680 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 近景立面几何：2 栋 / tris=5004 (trim=1800 frame=2916 ac=288)
+[City] prog s=41.8 rem=7731.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=7.7 auto=True finished=False off=0/106 fps=0.3 dc=0 tri=0
+[M0-FPS] 60.0 fps
+[M1-PERF] fps=35.0 frameMs=28.58 drawCalls=495 triangles=1034897 p99Ms=18.02 low1Fps=1.6 maxMs=1266.3
+[Quality] auto-benchmark fps=59.9 seconds=3.00 frames=180 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[City] screenshot requested E:\深圳电鸡模拟器\验收\M0\录屏视觉审查-20261219\after\win\shots-x11\city-01-开局-车公庙.png
+[City] prog s=53.8 rem=7719.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=21.0 auto=True finished=False off=0/260 fps=35.0 dc=495 tri=1034897
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=51.3 frameMs=19.50 drawCalls=486 triangles=829807 p99Ms=22.25 low1Fps=45.0 maxMs=22.2
+[City] prog s=74.3 rem=7699.4 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=25.0 auto=True finished=False off=0/391 fps=51.3 dc=486 tri=829807
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=43.4 frameMs=23.06 drawCalls=512 triangles=834591 p99Ms=40.37 low1Fps=18.2 maxMs=69.8
+[City] prog s=95.2 rem=7678.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=25.0 auto=True finished=False off=0/526 fps=43.4 dc=512 tri=834591
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.9 frameMs=22.28 drawCalls=508 triangles=851013 p99Ms=25.20 low1Fps=38.8 maxMs=26.3
+[City] prog s=116.1 rem=7657.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=25.0 auto=True finished=False off=0/660 fps=44.9 dc=508 tri=851013
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.6 frameMs=22.43 drawCalls=505 triangles=885987 p99Ms=28.92 low1Fps=31.1 maxMs=35.3
+[City] prog s=136.9 rem=7636.8 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=25.0 auto=True finished=False off=0/794 fps=44.6 dc=505 tri=885987
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.7 frameMs=22.39 drawCalls=496 triangles=878191 p99Ms=27.74 low1Fps=35.8 maxMs=28.1
+[City] prog s=157.8 rem=7615.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=25.0 auto=True finished=False off=0/928 fps=44.7 dc=496 tri=878191
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.6 frameMs=22.44 drawCalls=492 triangles=879621 p99Ms=28.21 low1Fps=33.1 maxMs=32.2
+[City] prog s=177.8 rem=7595.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=21.4 auto=True finished=False off=0/1062 fps=44.6 dc=492 tri=879621
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.6 frameMs=22.42 drawCalls=479 triangles=846803 p99Ms=27.81 low1Fps=35.9 maxMs=27.9
+[CityHD] 近景立面几何：28 栋 / tris=46920 (trim=17736 frame=27636 ac=1548)
+[City] screenshot requested E:\深圳电鸡模拟器\验收\M0\录屏视觉审查-20261219\after\win\shots-x11\diag-s192.png
+[City] prog s=192.7 rem=7581.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.5 auto=True finished=False off=0/1197 fps=44.6 dc=479 tri=846803
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.7 frameMs=22.35 drawCalls=464 triangles=838839 p99Ms=26.00 low1Fps=37.0 maxMs=28.1
+[City] screenshot requested E:\深圳电鸡模拟器\验收\M0\录屏视觉审查-20261219\after\win\shots-x11\diag-s206.png
+[City] prog s=209.9 rem=7563.8 road=泰然五路 lat=3.26 speed=4.3 auto=True finished=False off=0/1332 fps=44.7 dc=464 tri=838839
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.7 frameMs=22.35 drawCalls=522 triangles=966941 p99Ms=26.66 low1Fps=34.5 maxMs=31.3
+[City] screenshot requested E:\深圳电鸡模拟器\验收\M0\录屏视觉审查-20261219\after\win\shots-x11\diag-s212.png
+[City] prog s=217.5 rem=7556.2 road=泰然五路 lat=4.73 speed=15.8 auto=True finished=False off=0/1466 fps=44.7 dc=522 tri=966941
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.4 frameMs=22.54 drawCalls=490 triangles=893169 p99Ms=35.18 low1Fps=28.1 maxMs=35.9
+[City] screenshot requested E:\深圳电鸡模拟器\验收\M0\录屏视觉审查-20261219\after\win\shots-x11\diag-s218.png
+[City] prog s=235.7 rem=7538.0 road=泰然五路 lat=5.06 speed=25.0 auto=True finished=False off=0/1600 fps=44.4 dc=490 tri=893169
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.7 frameMs=22.39 drawCalls=516 triangles=919369 p99Ms=27.51 low1Fps=36.2 maxMs=27.7
+[City] prog s=256.7 rem=7517.0 road=泰然五路 lat=5.05 speed=25.0 auto=True finished=False off=0/1735 fps=44.7 dc=516 tri=919369
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.7 frameMs=22.38 drawCalls=506 triangles=883153 p99Ms=26.73 low1Fps=35.7 maxMs=29.3
+[City] prog s=277.6 rem=7496.1 road=泰然五路 lat=5.05 speed=25.0 auto=True finished=False off=0/1869 fps=44.7 dc=506 tri=883153
+[M0-FPS] 44.3 fps
+[M1-PERF] fps=44.7 frameMs=22.40 drawCalls=507 triangles=901497 p99Ms=26.46 low1Fps=36.6 maxMs=28.1
+[City] prog s=298.6 rem=7475.1 road=泰然五路 lat=5.05 speed=25.0 auto=True finished=False off=0/2003 fps=44.7 dc=507 tri=901497
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.4 frameMs=22.52 drawCalls=507 triangles=900741 p99Ms=30.70 low1Fps=31.9 maxMs=31.9
+[City] prog s=319.5 rem=7454.2 road=泰然五路 lat=5.05 speed=25.0 auto=True finished=False off=0/2137 fps=44.4 dc=507 tri=900741
+[M0-FPS] 44.0 fps
+[M1-PERF] fps=44.4 frameMs=22.50 drawCalls=507 triangles=895845 p99Ms=30.60 low1Fps=30.5 maxMs=35.1
+[City] prog s=340.3 rem=7433.4 road=泰然五路 lat=5.05 speed=25.0 auto=True finished=False off=0/2271 fps=44.4 dc=507 tri=895845
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.7 frameMs=22.39 drawCalls=505 triangles=882537 p99Ms=27.41 low1Fps=35.7 maxMs=28.6
+[CityHD] 近景立面几何：24 栋 / tris=37980 (trim=14508 frame=21876 ac=1596)
+[City] prog s=360.6 rem=7413.1 road=泰然五路 lat=5.05 speed=21.8 auto=True finished=False off=0/2406 fps=44.7 dc=505 tri=882537
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.9 frameMs=22.28 drawCalls=484 triangles=832385 p99Ms=26.73 low1Fps=37.2 maxMs=27.0
+[City] prog s=376.0 rem=7397.7 road=泰然四路 lat=5.05 speed=15.1 auto=True finished=False off=0/2540 fps=44.9 dc=484 tri=832385
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.7 frameMs=22.39 drawCalls=465 triangles=841289 p99Ms=28.70 low1Fps=34.7 maxMs=28.9
+[M1-PERF60] seconds=61.2 frames=2540 avgFps=41.5 p99Ms=28.26 low1Fps=4.3 maxMs=3996.2 minFpsFromMaxFrame=0.3 dcMax=522 triMax=1034897
+[City] prog s=382.3 rem=7391.4 road=泰然四路 lat=2.65 speed=10.7 auto=True finished=False off=0/2674 fps=44.7 dc=465 tri=841289
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.6 frameMs=22.40 drawCalls=508 triangles=884629 p99Ms=30.29 low1Fps=32.5 maxMs=31.3
+[City] prog s=392.0 rem=7381.7 road=泰然四路 lat=5.01 speed=21.4 auto=True finished=False off=0/2809 fps=44.6 dc=508 tri=884629
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.7 frameMs=22.36 drawCalls=485 triangles=844743 p99Ms=26.65 low1Fps=34.4 maxMs=31.6
+[City] prog s=412.4 rem=7361.3 road=泰然四路 lat=5.05 speed=25.0 auto=True finished=False off=0/2943 fps=44.7 dc=485 tri=844743
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.6 frameMs=22.40 drawCalls=492 triangles=878453 p99Ms=30.02 low1Fps=32.5 maxMs=31.5
+[City] prog s=432.5 rem=7341.2 road=泰然四路 lat=5.05 speed=21.3 auto=True finished=False off=0/3076 fps=44.6 dc=492 tri=878453
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.1 frameMs=22.65 drawCalls=486 triangles=876345 p99Ms=32.53 low1Fps=29.4 maxMs=35.4
+[City] prog s=447.2 rem=7326.5 road=泰然四路 lat=5.05 speed=14.5 auto=True finished=False off=0/3210 fps=44.1 dc=486 tri=876345
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.6 frameMs=22.42 drawCalls=471 triangles=868751 p99Ms=29.62 low1Fps=31.6 maxMs=33.6
+[City] screenshot requested E:\深圳电鸡模拟器\验收\M0\录屏视觉审查-20261219\after\win\shots-x11\diag-s452.png
+[City] prog s=456.1 rem=7317.6 road=泰然四路 lat=5.16 speed=7.8 auto=True finished=False off=0/3345 fps=44.6 dc=471 tri=868751
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.8 frameMs=22.31 drawCalls=459 triangles=864943 p99Ms=26.37 low1Fps=37.9 maxMs=26.4

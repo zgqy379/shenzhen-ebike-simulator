@@ -89,11 +89,13 @@ public sealed class CityStreetLife : MonoBehaviour
             Ped p = new Ped();
             p.offsetS = -82f + i * 18.2f + (Rng() - 0.5f) * 8f;
             bool left = i % 2 == 0;
-            p.lateral = left ? -(8.3f + Rng() * 1.0f) : (8.3f + Rng() * 1.0f);
+            // 2026-12-19 录屏审查 X-03：行人退到人行道里侧（原来 ±8.3..9.3 贴着路缘，几乎贴着镜头/车道，在写实街景里非常抢镜），
+            // 体型略收小，并统一降饱和 + 压暗（见下），让卡通骨骼角色退到环境里、不再像亮橙气球。
+            p.lateral = left ? -(10.1f + Rng() * 1.1f) : (10.1f + Rng() * 1.1f);
             p.dir = (i % 3 == 0) ? -1f : 1f;
             p.speed = 1.05f + Rng() * 0.55f;
             p.phase = Rng() * 6.2831853f;
-            p.height = 0.92f + Rng() * 0.16f;
+            p.height = 0.84f + Rng() * 0.10f;
             p.sway = Rng() * 0.4f;
             p.modelName = lib.pedestrianNames[mi];
 
@@ -110,7 +112,22 @@ public sealed class CityStreetLife : MonoBehaviour
             inst.transform.localPosition = new Vector3(-c.x * scale, -lib.pedestrianMinY[mi] * scale, -c.z * scale);
             inst.transform.localRotation = Quaternion.identity;
 
-            CharacterLook.Apply(inst, true);
+            // X-03：Gobkit 卡通骨骼行人的皮肤/衣服在暖色街灯与霓虹下偏亮偏橙，统一降饱和 34% 并压暗约 20%（共享材质，整城一致）
+            List<Material> used = CharacterLook.Apply(inst, true);
+            if (used != null)
+            {
+                for (int mi2 = 0; mi2 < used.Count; mi2++)
+                {
+                    Material um = used[mi2];
+                    if (um == null || !um.HasProperty("_BaseColor")) continue;
+                    Color col = um.GetColor("_BaseColor");
+                    float lum = col.r * 0.3f + col.g * 0.59f + col.b * 0.11f;
+                    um.SetColor("_BaseColor", new Color(
+                        Mathf.Lerp(col.r, lum, 0.34f) * 0.80f,
+                        Mathf.Lerp(col.g, lum, 0.34f) * 0.80f,
+                        Mathf.Lerp(col.b, lum, 0.34f) * 0.80f, col.a));
+                }
+            }
             if (inst.GetComponentInChildren<SkinnedMeshRenderer>(true) != null) SkeletalCount++;
 
             Animation anim = inst.GetComponent<Animation>();

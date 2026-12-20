@@ -178,6 +178,24 @@ public static class M0ArtWorldBuilder
         Solid("M0Art_Paint_Red", new Color(0.40f, 0.065f, 0.055f), 0.38f, 0.62f);
         Solid("M0Art_Paint_White", new Color(0.70f, 0.71f, 0.70f), 0.28f, 0.62f);
         Solid("M0Art_Paint_Teal", new Color(0.045f, 0.26f, 0.25f), 0.38f, 0.62f);
+        // 2026-12-19 主角电鸡 V2：车漆变体挂 HeroPaint_Normal 微法线（与 EBDetail_Body 同源，由 generate_ebike_detail_v2.py 生成）
+        Texture2D heroPaintNormal = ConfigureTexture("Assets/Textures/EbikeDetail/HeroPaint_Normal.png", true, true, false);
+        if (heroPaintNormal != null)
+        {
+            string[] heroPaintKeys = { "M0Art_Paint_Graphite", "M0Art_Paint_Blue", "M0Art_Paint_Red", "M0Art_Paint_White", "M0Art_Paint_Teal" };
+            foreach (string hpk in heroPaintKeys)
+            {
+                Material hpm = Mat(hpk);
+                hpm.SetTexture("_BumpMap", heroPaintNormal);
+                hpm.SetFloat("_BumpScale", 0.32f);
+                hpm.EnableKeyword("_NORMALMAP");
+                EditorUtility.SetDirty(hpm);
+            }
+        }
+        else
+        {
+            Debug.LogWarning(Marker + " HeroPaint_Normal.png 缺失：车漆变体暂无微法线，请先运行 game/Tools/Ebike/generate_ebike_detail_v2.py");
+        }
         Solid("M0Art_Cloth_White", new Color(0.70f, 0.71f, 0.72f), 0.0f, 0.30f);
         Solid("M0Art_Cloth_LightBlue", new Color(0.34f, 0.47f, 0.61f), 0.0f, 0.30f);
         Solid("M0Art_Cloth_Navy", new Color(0.075f, 0.10f, 0.17f), 0.0f, 0.30f);

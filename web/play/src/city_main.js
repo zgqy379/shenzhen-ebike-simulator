@@ -20,9 +20,10 @@ const LOOKS = {
   // 视觉迭代 R2（光影）：黄昏金橙低阳 + 蓝紫环境；入夜/雨夜抬暗部 + 饱和霓虹发光面 + 湿反射 + 双色主角色补光
   day: {
     label: '白天 15:30', time: '15:30', skyTop: 0x1a55bd, skyHor: 0xbad7ef, fog: 0xcfd3cf, fogDensity: 0.00070,
-    // R8（P2）：白天主光压低太阳高度角（[74,31,-40]）+ 降环境光占比，立面/树影/车体明暗更有体积，不再一片平灰
-    sun: 0xfff0d2, sunI: 5.65, sunPos: [74, 31, -40], hemiSky: 0x9fc6ff, hemiGround: 0xa58864, hemiI: 0.60,
-    exposure: 1.02, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 0.93, roadGlow: 0, bounceWarm: [0xffe0c0, 1.8], bounceCool: [0xb8d0ff, 1.45], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
+    // 2026-12-19 录屏审查 W-01 修复：R8 把太阳压到 31° 并把半球光降到 0.60 后，默认「白天 15:30」的背阴立面与沥青近乎全黑（观感像夜晚）。
+    // 改为太阳 44° 斜上方 + 半球天光 1.35（背阴面靠天光提亮）+ 深天蓝/暖灰地面反光 + 曝光 1.12，路面与立面回到正常白天亮度。
+    sun: 0xfff0d2, sunI: 4.6, sunPos: [66, 46, -36], hemiSky: 0xbcd6f8, hemiGround: 0xa39683, hemiI: 2.05, facade: 1.2,
+    exposure: 1.12, emissive: 0.03, glow: 0.0, lamp: 0.15, head: 14, wet: 0, rain: 0, sign: 0.92, win: 0.68, reflect: 0, roadBright: 1.06, roadGlow: 0, bounceWarm: [0xffe0c0, 1.8], bounceCool: [0xb8d0ff, 1.45], ssrOpacity: 0.3, cloud: 0.52, bloom: 0.25, brief: '白天 · 晴'
   },
   dusk: {
     label: '黄昏 17:40', time: '17:40', skyTop: 0x1f2a63, skyHor: 0xff9a58, fog: 0xd98a5e, fogDensity: 0.0013,

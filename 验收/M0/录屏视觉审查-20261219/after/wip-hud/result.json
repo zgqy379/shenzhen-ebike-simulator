@@ -1,0 +1,79 @@
+{
+  "tag": "wip-hud",
+  "errs": [],
+  "steps": [
+    {
+      "step": "hud-normal",
+      "walletText": "¥ 50",
+      "walletClass": "",
+      "wallet": {
+        "color": "rgb(246, 181, 29)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "opacity": "1",
+        "visible": true
+      },
+      "hint": {
+        "text": "W/↑ 油门 · S/↓ 刹车 · A/D 转向",
+        "faded": false,
+        "color": "rgba(248, 243, 232, 0.94)",
+        "bg": "rgba(10, 10, 9, 0.66)",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "opacity": "1",
+        "visible": true
+      },
+      "iconBtn": {
+        "color": "rgb(246, 241, 230)",
+        "bg": "rgba(10, 10, 9, 0.78)",
+        "fontSize": "13px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "visible": true
+      }
+    },
+    {
+      "step": "fine-1",
+      "ok": true,
+      "wallet": 0,
+      "fines": 1,
+      "status": 65
+    },
+    {
+      "step": "fine-2",
+      "ok": true,
+      "wallet": -50,
+      "fines": 2,
+      "status": 60
+    },
+    {
+      "step": "hud-debt",
+      "walletText": "-¥ 50 · 欠费",
+      "walletClass": "debt",
+      "color": "rgb(255, 143, 124)",
+      "fontSize": "14px",
+      "title": "罚款超出余额，已欠费 ¥50（到终点时按「钱包见底」结算）",
+      "state": {
+        "wallet": -50,
+        "fines": 2
+      }
+    },
+    {
+      "step": "result",
+      "resultHidden": null,
+      "sub": "一路罚款把钱包扣成了负数（欠 ¥50）。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。",
+      "stats": [
+        "到家时间15:34",
+        "骑行里程0 m",
+        "剩余电量40.0%",
+        "心态60",
+        "钱包-¥ 50（欠费）",
+        "被罚次数2 次",
+        "化解事件0 个",
+        "沿路消费0 次"
+      ],
+      "title": null
+    }
+  ]
+}

@@ -72,27 +72,107 @@ function makeCanvasTex(w, h, draw, aniso = 4, repeat) {
   return t;
 }
 
+// 2026-12-19 录屏审查 W-03：旧版握手楼外墙贴图是近黑底（#1b1d22）+ 平涂色块窗（#ffd58a / #0b0e14），夜里整面墙只剩黑墙和一排排彩色矩形。
+// 新版：旧马赛克瓷砖外墙（暖灰/米黄/淡青混铺 + 水渍 + 落水管 + 楼层腰线）、铝框窗套与中挺、玻璃反光渐变，
+// 亮灯窗用「暖光渐变 + 窗帘/室内剪影」而非平涂色，并返回独立的 emissiveMap 让窗光只落在窗内。
 function makeFacadeTex(cols, rows, litRatio, aniso, seed = 1) {
   let s = seed;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  return makeCanvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = '#1b1d22'; g.fillRect(0, 0, w, h);
-    const cw = w / cols, ch = h / rows;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x = c * cw + cw * 0.14, y = r * ch + ch * 0.16, ww = cw * 0.72, wh = ch * 0.56;
+  const W = 512, H = 512;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const ev = document.createElement('canvas'); ev.width = W; ev.height = H;
+  const ge = ev.getContext('2d');
+  ge.fillStyle = '#000'; ge.fillRect(0, 0, W, H);
+  // 外墙：旧瓷砖小格（暖灰/米黄/淡青灰混铺）
+  g.fillStyle = '#8e8578'; g.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 8) for (let x = 0; x < W; x += 16) {
+    const v = rnd();
+    g.fillStyle = v < 0.5 ? `rgba(168,157,140,${0.10 + rnd() * 0.12})` : v < 0.8 ? `rgba(108,101,92,${0.10 + rnd() * 0.12})` : `rgba(128,142,144,${0.08 + rnd() * 0.10})`;
+    g.fillRect(x + (Math.fround(y / 8) % 2 ? 0 : 8), y, 16, 7);
+  }
+  // 雨水污渍（自楼层线向下拖）
+  for (let i = 0; i < 30; i++) {
+    const x = rnd() * W, y0 = rnd() * H * 0.6, len = 36 + rnd() * 130;
+    const gr = g.createLinearGradient(0, y0, 0, y0 + len);
+    gr.addColorStop(0, 'rgba(44,38,32,.30)'); gr.addColorStop(1, 'rgba(44,38,32,0)');
+    g.fillStyle = gr; g.fillRect(x, y0, 2 + rnd() * 5, len);
+  }
+  // 落水管
+  for (const px of [Math.round(W * 0.065), Math.round(W * 0.56)]) { g.fillStyle = '#686d73'; g.fillRect(px, 0, 5, H); g.fillStyle = 'rgba(26,28,30,.55)'; g.fillRect(px + 4, 0, 1.5, H); }
+  const cw = W / cols, ch = H / rows;
+  for (let r = 0; r < rows; r++) {
+    g.fillStyle = 'rgba(50,44,38,.42)'; g.fillRect(0, r * ch, W, 3); // 楼层腰线
+    for (let ci = 0; ci < cols; ci++) {
+      const x = ci * cw, y = r * ch;
+      const wx = x + cw * 0.2, wy = y + ch * 0.2, ww = cw * 0.6, wh = ch * 0.5;
       const lit = rnd() < litRatio;
-      g.fillStyle = lit ? (rnd() < 0.7 ? '#ffd58a' : '#bfe4ff') : '#0b0e14';
-      g.globalAlpha = lit ? 0.78 + rnd() * 0.2 : 0.9;
-      g.fillRect(x, y, ww, wh);
-      g.globalAlpha = 1;
-      g.strokeStyle = 'rgba(120,130,145,.45)'; g.lineWidth = 2; g.strokeRect(x, y, ww, wh);
-      // 空调外机 occasionally
-      if (rnd() < 0.32) { g.fillStyle = '#c9cdd2'; g.fillRect(x + ww * 0.18, y + wh + 3, ww * 0.34, wh * 0.28); }
-      // 晾衣/防盗网 lines
-      g.strokeStyle = 'rgba(80,86,96,.55)'; g.lineWidth = 1;
-      for (let k = 1; k < 3; k++) { g.beginPath(); g.moveTo(x, y + wh * k / 3); g.lineTo(x + ww, y + wh * k / 3); g.stroke(); }
+      const tone = rnd();
+      // 窗套 + 铝框 + 中挺
+      g.fillStyle = '#2b2e33'; g.fillRect(wx - 4, wy - 4, ww + 8, wh + 8);
+      g.fillStyle = '#b3b7bb'; g.fillRect(wx - 2, wy - 2, ww + 4, 2.2); g.fillRect(wx - 2, wy - 2, 2.2, wh + 4); g.fillRect(wx + ww - 0.2, wy - 2, 2.2, wh + 4); g.fillRect(wx - 2, wy + wh - 0.2, ww + 4, 2.2);
+      g.fillStyle = '#8f9499'; g.fillRect(wx + ww * 0.5 - 1, wy, 2, wh);
+      if (lit) {
+        // 亮灯窗：暖光渐变 + 顶部窗帘 + 室内剪影（灯罩 / 电视 / 人影），不再是一块平涂黄
+        const warm = tone < 0.62;
+        const c0 = warm ? '#8a5a26' : '#3c5f7c', c1 = warm ? '#ffd28c' : '#bfe2ff';
+        const gr = g.createLinearGradient(wx, wy, wx, wy + wh);
+        gr.addColorStop(0, c0); gr.addColorStop(0.55, c1); gr.addColorStop(1, warm ? '#d99a4e' : '#8fb6d8');
+        g.fillStyle = gr; g.fillRect(wx, wy, ww, wh);
+        // 窗帘（左右两片，带褶皱明暗）
+        const curtainH = wh * (0.32 + rnd() * 0.34);
+        const cc = warm ? '#f4dcb4' : '#d9e6f2';
+        for (const side of [0, 1]) {
+          const cx0 = side ? wx + ww * 0.56 : wx, cww = ww * 0.44;
+          g.fillStyle = cc; g.fillRect(cx0, wy, cww, curtainH);
+          g.fillStyle = 'rgba(120,90,50,.22)';
+          for (let k = 0; k < 4; k++) g.fillRect(cx0 + cww * (0.12 + k * 0.24), wy, 1.6, curtainH);
+        }
+        // 室内剪影
+        if (tone < 0.3) { g.fillStyle = 'rgba(40,28,18,.72)'; g.beginPath(); g.arc(wx + ww * 0.3, wy + wh * 0.62, ww * 0.1, 0, 7); g.fill(); g.fillRect(wx + ww * 0.28, wy + wh * 0.62, ww * 0.04, wh * 0.3); } // 吊灯
+        else if (tone < 0.5) { g.fillStyle = 'rgba(26,22,18,.78)'; g.fillRect(wx + ww * 0.62, wy + wh * 0.5, ww * 0.3, wh * 0.42); g.fillStyle = 'rgba(140,200,230,.5)'; g.fillRect(wx + ww * 0.65, wy + wh * 0.54, ww * 0.24, wh * 0.3); } // 电视
+        else if (tone < 0.66) { g.fillStyle = 'rgba(34,26,20,.7)'; g.beginPath(); g.ellipse(wx + ww * 0.7, wy + wh * 0.74, ww * 0.115, wh * 0.25, 0, 0, 7); g.fill(); g.beginPath(); g.arc(wx + ww * 0.7, wy + wh * 0.46, ww * 0.085, 0, 7); g.fill(); } // 人影
+        // 玻璃高光斜条
+        g.fillStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.moveTo(wx + ww * 0.1, wy); g.lineTo(wx + ww * 0.32, wy); g.lineTo(wx + ww * 0.08, wy + wh); g.lineTo(wx - 0.0, wy + wh); g.fill();
+        // 自发光贴图：同一形状的暖光/冷光
+        const geGr = ge.createLinearGradient(wx, wy, wx, wy + wh);
+        geGr.addColorStop(0, warm ? '#5a3410' : '#1c3348'); geGr.addColorStop(0.55, warm ? '#ffc070' : '#9ccbf0'); geGr.addColorStop(1, warm ? '#a8641e' : '#4a7aa8');
+        ge.fillStyle = geGr; ge.fillRect(wx, wy, ww, wh);
+        ge.fillStyle = warm ? 'rgba(20,12,4,.42)' : 'rgba(4,10,18,.42)';
+        if (tone < 0.3) { ge.beginPath(); ge.arc(wx + ww * 0.3, wy + wh * 0.62, ww * 0.1, 0, 7); ge.fill(); ge.fillRect(wx + ww * 0.28, wy + wh * 0.62, ww * 0.04, wh * 0.3); }
+        else if (tone < 0.5) { ge.fillRect(wx + ww * 0.62, wy + wh * 0.5, ww * 0.3, wh * 0.42); }
+        else if (tone < 0.66) { ge.beginPath(); ge.ellipse(wx + ww * 0.7, wy + wh * 0.74, ww * 0.115, wh * 0.25, 0, 0, 7); ge.fill(); ge.beginPath(); ge.arc(wx + ww * 0.7, wy + wh * 0.46, ww * 0.085, 0, 7); ge.fill(); }
+      } else {
+        // 熄灯窗：冷灰蓝玻璃 + 斜向反光 + 半拉窗帘 / 百叶，远看是有层次的玻璃而不是黑洞
+        const gr = g.createLinearGradient(wx, wy, wx + ww, wy + wh);
+        const dark = tone < 0.5;
+        gr.addColorStop(0, dark ? '#1d2833' : '#27384a'); gr.addColorStop(0.5, dark ? '#35485b' : '#4b657e'); gr.addColorStop(1, dark ? '#1a222c' : '#243240');
+        g.fillStyle = gr; g.fillRect(wx, wy, ww, wh);
+        g.fillStyle = 'rgba(190,215,235,.12)'; g.beginPath(); g.moveTo(wx + ww * 0.45, wy); g.lineTo(wx + ww * 0.72, wy); g.lineTo(wx + ww * 0.42, wy + wh); g.lineTo(wx + ww * 0.15, wy + wh); g.fill();
+        if (tone > 0.55) { g.fillStyle = 'rgba(170,160,140,.42)'; g.fillRect(wx, wy, ww, wh * (0.2 + rnd() * 0.35)); } // 半拉窗帘
+        else if (tone > 0.36) { g.strokeStyle = 'rgba(160,170,180,.3)'; g.lineWidth = 1.4; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(wx, wy + wh * k / 6); g.lineTo(wx + ww, wy + wh * k / 6); g.stroke(); } } // 百叶
+      }
+      // 不锈钢防盗网（部分窗，细竖杆 + 横杆）
+      if (rnd() < 0.5) {
+        g.strokeStyle = 'rgba(196,204,210,.55)'; g.lineWidth = 1.2;
+        for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(wx + ww * k / 6, wy); g.lineTo(wx + ww * k / 6, wy + wh); g.stroke(); }
+        g.beginPath(); g.moveTo(wx, wy + wh * 0.5); g.lineTo(wx + ww, wy + wh * 0.5); g.stroke();
+      }
+      // 空调外机（画在窗下墙上，带支架与排水渍）
+      if (rnd() < 0.34) {
+        const ax = wx + ww * (rnd() < 0.5 ? 0.06 : 0.58), ay = wy + wh + 3, aw = ww * 0.36, ah = Math.max(9, wh * 0.26);
+        g.fillStyle = 'rgba(40,36,32,.35)'; g.fillRect(ax + 2, ay + ah, aw - 4, 8);
+        g.fillStyle = '#b9bec2'; g.fillRect(ax, ay, aw, ah);
+        g.fillStyle = '#8e959b'; g.fillRect(ax + 2, ay + 2, aw * 0.42, ah - 4);
+        g.strokeStyle = '#6f767c'; g.lineWidth = 1; g.beginPath(); g.arc(ax + aw * 0.23, ay + ah / 2, Math.min(aw * 0.18, ah * 0.36), 0, 7); g.stroke();
+      }
+      // 窗台下方滴水的锈渍
+      if (rnd() < 0.4) { const gr = g.createLinearGradient(0, wy + wh + 4, 0, wy + wh + 26); gr.addColorStop(0, 'rgba(70,50,30,.35)'); gr.addColorStop(1, 'rgba(70,50,30,0)'); g.fillStyle = gr; g.fillRect(wx + ww * rnd(), wy + wh + 4, 3 + rnd() * 3, 22); }
     }
-  }, aniso);
+  }
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.anisotropy = aniso;
+  const emissiveMap = new THREE.CanvasTexture(ev); emissiveMap.colorSpace = THREE.SRGBColorSpace; emissiveMap.wrapS = emissiveMap.wrapT = THREE.RepeatWrapping; emissiveMap.anisotropy = aniso;
+  return { map, emissiveMap };
 }
 
 function makeTileTex(aniso) {
@@ -252,6 +332,27 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     return t;
   }
 
+  const soilMat = new THREE.MeshStandardMaterial({ color: 0x2b2219, roughness: 0.96 });
+  // 2026-12-19 录屏审查 W-10：花箱/隔离带绿篱从「灰底座 + 一块纯色绿盒子」改为 深色土面 + 3–4 团错落灌木球 + 零星花点。
+  // 灌木沿用 treeMats 三档共享材质（不再新建材质），球体 8×6 段控制 draw call。
+  function planter(g, w, h, d, x, z, { flowers = true, seed = 1 } = {}) {
+    let s = ((Math.abs(seed) * 9301 + 49297) % 233280) || 7; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    box(g, w, h, d, mats.concreteDark, x, h / 2, z);
+    box(g, w * 0.9, 0.05, d * 0.94, soilMat, x, h + 0.02, z);
+    const n = d >= 2.6 ? 4 : 3;
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1) - 0.5;
+      const r = Math.min(w, d * 0.5) * (0.5 + rnd() * 0.16);
+      const b = sphere(g, r, treeMats[(i + Math.abs(seed)) % 3], x + (rnd() - 0.5) * w * 0.22, h + r * 0.55 + 0.02, z + t * (d - r * 1.7), 8);
+      b.scale.set(1.05, 0.72 + rnd() * 0.2, 1.15);
+      b.userData.tree = true;
+    }
+    if (flowers) for (let i = 0; i < 2; i++) {
+      const fm = i ? mats.warm : mats.pink;
+      sphere(g, 0.055 + rnd() * 0.02, fm, x + (rnd() - 0.5) * w * 0.55, h + 0.08 + rnd() * 0.06, z + (rnd() - 0.5) * (d - 0.6), 6);
+    }
+  }
+
   // ============================== S1 写字楼园区出口（46..-60） ==============================
   {
     const g = groups.S1;
@@ -272,22 +373,50 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
       const seg = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.11, 0.09), i % 2 ? mats.white : mats.red);
       seg.position.x = 0.3 + i * 0.55; arm.add(seg);
     }
-    // 保安亭（x=-11.2, z=31）
+    // 保安亭（x=-11.4, z=31）——2026-12-19 录屏审查 W-02：旧版是整块纯白 Box + 正/侧面两块大面积自发光暖黄 Basic 板，白天读成「发光白方块」。
+    // 改为：深色基座 + 蓝色腰线 + 米白墙板 + 铝合金框玻璃窗（窗内暖光压低）+ 门 + 「保安岗」灯牌 + 空调外机，正面朝 +Z（来车方向）。
     const booth = new THREE.Group(); booth.position.set(-11.4, 0, 31); g.add(booth);
-    box(booth, 2.3, 2.5, 2.3, mats.white, 0, 1.25, 0);
-    box(booth, 2.6, 0.18, 2.6, mats.steelDark, 0, 2.6, 0);
-    box(booth, 1.35, 1.0, 0.05, mats.warm, 0.1, 1.62, 1.17);
-    box(booth, 0.05, 1.0, 1.35, mats.warm, 1.17, 1.62, 0);
-    box(booth, 1.1, 0.6, 0.05, mats.steelDark, 0.1, 0.72, 1.17);
-    sphere(g, 0.09, mats.red, -11.4, 2.8, 31).material = new THREE.MeshBasicMaterial({ color: 0xff4a3a, toneMapped: false });
-    // 充电桩棚（左侧，z -2..-22）
+    const boothWall = new THREE.MeshStandardMaterial({ color: 0xb9c2c9, roughness: 0.84 });
+    const boothBlue = new THREE.MeshStandardMaterial({ color: 0x2c4d6e, roughness: 0.72 });
+    // 2026-12-19 W-02 二轮：玻璃自发光太强把深色玻璃冲成了平涂米色，像木板窗 → 降低自发光、加深玻璃色、提高金属度做成带反光的窗
+    const boothGlass = new THREE.MeshStandardMaterial({ color: 0x3a607c, roughness: 0.1, metalness: 0.7, emissive: 0x2a1c0c, emissiveIntensity: 0.22 });
+    const boothDoor = new THREE.MeshStandardMaterial({ color: 0x56626e, roughness: 0.55, metalness: 0.35 });
+    box(booth, 2.3, 0.5, 2.3, mats.concreteDark, 0, 0.25, 0);
+    box(booth, 2.26, 0.4, 2.26, boothBlue, 0, 0.7, 0);
+    box(booth, 2.24, 1.52, 2.24, boothWall, 0, 1.66, 0);
+    box(booth, 2.62, 0.16, 2.62, mats.steelDark, 0, 2.52, 0);
+    box(booth, 2.38, 0.08, 2.38, boothBlue, 0, 2.63, 0);
+    // 正面（+Z）：推拉窗（窗框 + 玻璃 + 窗台灯带）、门、门牌
+    box(booth, 1.52, 1.0, 0.05, mats.steelDark, -0.14, 1.72, 1.13);
+    box(booth, 1.4, 0.88, 0.05, boothGlass, -0.14, 1.72, 1.155);
+    box(booth, 0.05, 0.88, 0.02, mats.steelDark, -0.14, 1.72, 1.185);
+    box(booth, 1.2, 0.045, 0.05, mats.lampGlow, -0.14, 2.27, 1.16);
+    box(booth, 0.74, 1.56, 0.06, boothDoor, 0.74, 1.24, 1.14);
+    box(booth, 0.3, 0.38, 0.05, boothGlass, 0.74, 1.7, 1.175);
+    box(booth, 0.05, 0.12, 0.08, mats.steel, 0.48, 1.22, 1.19);
+    const boothSign = textTex(512, 160, '#10263c', [{ text: '保安岗', color: '#bdefff', size: 92, y: 0.52 }], aniso);
+    signPlane(booth, 1.05, 0.33, boothSign, 0, 2.4, 1.335);
+    // 侧面（+X 朝道路）：窄窗 + 空调外机
+    box(booth, 0.05, 0.98, 1.36, mats.steelDark, 1.13, 1.72, -0.05);
+    box(booth, 0.05, 0.86, 1.24, boothGlass, 1.155, 1.72, -0.05);
+    box(booth, 0.24, 0.42, 0.56, mats.white, 1.28, 0.9, -0.55);
+    box(booth, 0.02, 0.3, 0.4, mats.steelDark, 1.405, 0.9, -0.55);
+    sphere(g, 0.07, new THREE.MeshBasicMaterial({ color: 0xff4a3a, toneMapped: false }), -11.4, 2.74, 31);
+    // 充电桩棚（左侧，z -2..-22）——W-02：桩体原为纯白长方体，改为灰色机身 + 深色底座/顶盖 + 正面屏幕 + 侧面枪座与线缆
     box(g, 3.0, 0.14, 20, mats.steelDark, -11.6, 2.65, -12);
     for (let i = 0; i < 6; i++) box(g, 0.12, 2.6, 0.12, mats.steel, -10.3, 1.3, 22 - i * 4), box(g, 0.12, 2.6, 0.12, mats.steel, -12.9, 1.3, 22 - i * 4);
+    const pileBody = new THREE.MeshStandardMaterial({ color: 0x9aa5ad, roughness: 0.62, metalness: 0.2 });
+    const pileScreen = new THREE.MeshStandardMaterial({ color: 0x0d1822, roughness: 0.25, metalness: 0.2, emissive: 0x2a6a8f, emissiveIntensity: 0.55 });
     for (let i = 0; i < 5; i++) {
       const cz = 17 - i * 6.5;
-      box(g, 0.34, 1.5, 0.5, mats.white, -10.45, 0.75, cz);
-      box(g, 0.04, 0.16, 0.3, mats.cyan, -10.26, 1.3, cz);
-      box(g, 0.5, 0.05, 0.62, mats.concreteDark, -10.45, 0.03, cz);
+      box(g, 0.52, 0.1, 0.62, mats.concreteDark, -10.45, 0.05, cz);
+      box(g, 0.32, 1.28, 0.44, pileBody, -10.45, 0.74, cz);
+      box(g, 0.36, 0.1, 0.48, mats.steelDark, -10.45, 1.43, cz);
+      box(g, 0.03, 0.34, 0.26, pileScreen, -10.275, 1.12, cz);
+      box(g, 0.04, 0.045, 0.26, mats.cyan, -10.27, 0.86, cz);
+      box(g, 0.06, 0.26, 0.12, mats.steelDark, -10.27, 0.62, cz + 0.27);
+      const cable = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.022, 6, 12, Math.PI), mats.steelDark);
+      cable.position.set(-10.24, 0.66, cz + 0.27); cable.rotation.y = Math.PI / 2; cable.rotation.z = Math.PI; g.add(cable);
     }
     // 园区导视牌（x=-9.25, z=16）
     const guideTex = textTex(384, 512, '#0f2238', [
@@ -317,11 +446,7 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     ], aniso);
     signPlane(g, 2.6, 1.3, lobbyTex, -10.72, 2.2, -38, Math.PI / 2);
     // 花箱（右侧，z=8 与 -52）
-    for (const z of [8, -52]) {
-      box(g, 0.9, 0.55, 2.4, mats.concreteDark, -9.05, 0.275, z);
-      box(g, 0.78, 0.55, 2.25, mats.leaf, -9.05, 0.8, z);
-      for (let k = -2; k <= 2; k++) sphere(g, 0.07, k % 2 ? mats.pink : mats.warm, -9.05, 0.95, z + k * 0.42, 6);
-    }
+    for (const z of [8, -52]) planter(g, 0.9, 0.55, 2.4, -9.05, z, { seed: z });
     // 停放的电鸡（图生3D scooter）
     for (let i = 0; i < 3; i++) placeModel(g, mScooter, -9.55, 0, 12 - i * 1.35, Math.PI / 2 + 0.08 * i);
     // 园区路灯（暖光柱灯）
@@ -387,10 +512,7 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     }
     for (let i = 0; i < 3; i++) placeModel(g, mScooter, -9.55, 0, -136 - i * 1.25, Math.PI / 2, 0.92);
     // 绿化带花箱（x=-5.35 隔离带与右侧）
-    for (let z = -72; z > -216; z -= 12) {
-      box(g, 0.62, 0.5, 3.0, mats.concreteDark, -5.32, 0.25, z);
-      box(g, 0.52, 0.42, 2.86, mats.leaf, -5.32, 0.66, z);
-    }
+    for (let z = -72; z > -216; z -= 12) planter(g, 0.72, 0.5, 3.0, -5.32, z, { seed: z });
     // 商务楼落客雨棚（右侧 x=10.5, z=-90）
     box(g, 3.2, 0.14, 10, mats.steelDark, 10.9, 3.8, -92);
     for (let k = 0; k < 4; k++) box(g, 0.12, 3.8, 0.12, mats.steel, 9.45, 1.9, -87.5 - k * 3);
@@ -443,11 +565,7 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     const brTex = textTex(512, 128, '#123a6b', [{ text: '科苑路人行天桥', color: '#eaf4ff', size: 64, y: 0.52 }], aniso);
     signPlane(g, 3.6, 0.9, brTex, -1, 4.6, -330.2);
     // 隔离花箱护栏（x=-5.5，从 -360 到 -500 每 7 m）
-    for (let z = -360; z >= -500; z -= 7) {
-      box(g, 0.55, 0.46, 2.3, mats.concreteDark, -5.42, 0.23, z);
-      box(g, 0.45, 0.38, 2.14, mats.leaf, -5.42, 0.6, z);
-      for (let k = -1; k <= 1; k++) sphere(g, 0.06, k ? mats.warm : mats.pink, -5.42, 0.82, z + k * 0.6, 6);
-    }
+    for (let z = -360; z >= -500; z -= 7) planter(g, 0.6, 0.46, 2.3, -5.42, z, { seed: z });
     // 图生3D 行道树（左右两侧）
     for (let i = 0; i < 5; i++) placeTree(g, -9.9, 0, -248 - i * 56, i * 1.3, 0.95 + (i % 2) * 0.08);
     for (let i = 0; i < 4; i++) placeTree(g, 9.8, 0, -270 - i * 62, 0.6 + i * 0.9, 0.9 + (i % 2) * 0.1);
@@ -470,18 +588,20 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     const tileTex = makeTileTex(aniso);
     const pave = new THREE.Mesh(new THREE.PlaneGeometry(16, 140), new THREE.MeshStandardMaterial({ map: tileTex, color: 0xa9a9a9, roughness: 0.74, metalness: 0.04, envMapIntensity: 0.32 }));
     pave.rotation.x = -Math.PI / 2; pave.position.set(-0.6, 0.014, -590); pave.receiveShadow = true; g.add(pave);
-    // 步行街牌楼（z=-522）
-    for (const px of [-9.8, 8.4]) {
+    // 步行街牌楼（z=-522）——2026-12-19 录屏审查 W-09：旧立柱在 x=-9.8，紧贴非机动车道（-8.15..-5.75）与推行线，镜头经过时占去画面左侧约 1/4；
+    // 现把两柱外移到两侧建筑立面（x=-10.45 / 9.45）之间，跨径 19.9 m，净宽覆盖人行道+车道，推行不再贴柱擦边。
+    for (const px of [-10.45, 9.45]) {
       box(g, 0.95, 5.9, 0.95, mats.red, px, 2.95, -522);
       box(g, 1.25, 0.5, 1.25, mats.gold, px, 0.25, -522);
+      box(g, 1.1, 0.35, 1.1, mats.gold, px, 5.55, -522);
     }
-    box(g, 19.6, 0.9, 1.1, mats.red, -0.7, 5.95, -522);
-    box(g, 20.4, 0.28, 1.7, mats.steelDark, -0.7, 6.55, -522);
-    box(g, 21.0, 0.16, 2.0, mats.gold, -0.7, 6.75, -522);
+    box(g, 20.9, 0.9, 1.1, mats.red, -0.5, 5.95, -522);
+    box(g, 21.7, 0.28, 1.7, mats.steelDark, -0.5, 6.55, -522);
+    box(g, 22.3, 0.16, 2.0, mats.gold, -0.5, 6.75, -522);
     const archTex = textTex(1024, 160, '#1c1118', [
       { text: '华强北电子市场步行街', color: '#ff8fd0', size: 96, y: 0.52 }
     ], aniso);
-    const archSign = signPlane(g, 12.5, 1.05, archTex, -0.7, 5.92, -521.42);
+    const archSign = signPlane(g, 12.5, 1.05, archTex, -0.5, 5.92, -521.42);
     flicker.push({ mesh: archSign, base: 1.25, amp: 0.12, speed: 2.1, phase: 0.4 });
     // 限行公告牌（进入前，z=-514，右侧 x=8.6）
     const banTex = makeCanvasTex(512, 340, (c, w, h) => {
@@ -561,10 +681,7 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     const liveTex = textTex(256, 96, '#ff2d7a', [{ text: '直播中 LIVE', color: '#ffffff', size: 40, y: 0.52 }], aniso);
     signPlane(g, 0.9, 0.34, liveTex, 0, 2.55, 0.04, Math.PI / 2);
     // 花坛/垃圾桶（两侧）
-    for (const z of [-534, -598, -650]) {
-      box(g, 1.5, 0.5, 1.5, mats.concreteDark, -9.5, 0.25, z);
-      box(g, 1.3, 0.55, 1.3, mats.leaf, -9.5, 0.76, z);
-    }
+    for (const z of [-534, -598, -650]) planter(g, 1.5, 0.5, 1.5, -9.5, z, { seed: z });
     box(g, 0.55, 0.9, 0.55, mats.steelDark, 7.9, 0.45, -558);
     box(g, 0.55, 0.9, 0.55, mats.steelDark, -8.9, 0.45, -614);
     // 停放的电鸡（推到路边）
@@ -591,11 +708,16 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     signPlane(g, 5.4, 0.95, villTex, -7.1, 4.85, -662.54);
     const villTex2 = textTex(768, 96, '#1a1512', [{ text: 'BAISHIZHOU VILLAGE', color: '#c9b28a', size: 42, y: 0.54, weight: 600 }], aniso);
     signPlane(g, 4.4, 0.42, villTex2, -7.1, 4.1, -662.6);
-    // 握手楼夹墙（左墙内侧 x=-10.15，右墙内侧 x=-3.75，z -668..-758）
-    const facL = new THREE.MeshStandardMaterial({ map: makeFacadeTex(6, 9, 0.42, aniso, 11), roughness: 0.9, color: 0xc4bdb2, emissive: 0x1c1711, emissiveIntensity: 0.55 });
-    const facR = new THREE.MeshStandardMaterial({ map: makeFacadeTex(6, 9, 0.36, aniso, 29), roughness: 0.9, color: 0xb9bfc6, emissive: 0x12161c, emissiveIntensity: 0.5 });
+    // 握手楼夹墙（左墙内侧 x=-10.15，右墙内侧 x=-3.75，z -668..-758）——W-03：新贴图带独立 emissiveMap，墙面本色提亮，只有亮灯窗发光
+    const facLTex = makeFacadeTex(6, 9, 0.42, aniso, 11);
+    const facRTex = makeFacadeTex(6, 9, 0.36, aniso, 29);
+    const facL = new THREE.MeshStandardMaterial({ map: facLTex.map, emissiveMap: facLTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: 0.95, roughness: 0.9, color: 0xece6dc });
+    const facR = new THREE.MeshStandardMaterial({ map: facRTex.map, emissiveMap: facRTex.emissiveMap, emissive: 0xffffff, emissiveIntensity: 0.9, roughness: 0.9, color: 0xe2e6ea });
     // 迭代 4 / P&S-11：Box 默认整面拉伸一张贴图，92m 长墙会把窗格拉成长条亮白带；沿巷向平铺 6 次恢复成正常窗格尺寸
-    for (const m of [facL, facR]) { m.map.wrapS = THREE.RepeatWrapping; m.map.wrapT = THREE.RepeatWrapping; m.map.repeat.set(6, 1); m.map.needsUpdate = true; }
+    for (const m of [facL, facR]) {
+      for (const t of [m.map, m.emissiveMap]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 1); t.needsUpdate = true; }
+      m.emissive = new THREE.Color(1, 1, 1); m.emissiveIntensity = 0.9;
+    }
     const wallL = new THREE.Mesh(new THREE.BoxGeometry(6, 11.4, 92), facL);
     wallL.position.set(-13.15, 5.5, -713); wallL.castShadow = true; wallL.receiveShadow = true; g.add(wallL);
     const wallR = new THREE.Mesh(new THREE.BoxGeometry(6, 12.4, 92), facR);
@@ -642,8 +764,148 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
         const pin2 = box(g, 0.05, 0.06, 0.05, mats.bamboo, cx + 0.14, ry - 0.035, z + 0.035); pin2.castShadow = false;
       }
     }
-    // 巷尾暗墙：封住 S5 尽头及左右墙角的天空/星幕缝隙（迭代 4：加宽加高并压入墙体）
-    box(g, 7.4, 12.6, 0.6, mats.concreteDark, -6.95, 6.0, -759.3);
+    // 巷尾端头楼 + 37 号家门口（W-06）——旧版是一块 0x40454b 纯色「巷尾暗墙」只用来挡天空缝隙，
+// 骑到 796–800 m 时正对一整面深蓝空白墙，既看不到家门口也没有「到家」的收束。
+    // 现改为朝 +Z 的整面握手楼端头立面（带独立 emissiveMap）：一层正中 37 号铁门 + 春联/横批/福字/门牌/信箱电表箱 + 亮灯小窗，
+    // 楼上三层亮灯窗格，配 3D 雨棚、门灯（点光源）、台阶、地垫与盆栽。
+    const endDraw = (c, W, H, em) => {
+      const X = (m) => (m + 3.3) / 6.6 * W, Y = (m) => (1 - m / 11.6) * H;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      let s = 9127; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      if (!em) {
+        c.fillStyle = '#847b6f'; c.fillRect(0, 0, W, H);
+        for (let y = 0; y < H; y += 8) for (let x = 0; x < W; x += 16) { const v = rnd(); c.fillStyle = v < 0.5 ? `rgba(166,156,140,${0.08 + rnd() * 0.12})` : `rgba(100,94,86,${0.08 + rnd() * 0.12})`; c.fillRect(x + (Math.fround(y / 8) % 2 ? 0 : 8), y, 16, 7); }
+        for (const h of [3.35, 6.2, 9.0]) { c.fillStyle = 'rgba(46,40,34,.5)'; c.fillRect(0, Y(h), W, 6); }
+        for (let i = 0; i < 28; i++) { const x = rnd() * W, y0 = rnd() * H * 0.5, len = 40 + rnd() * 130; const gr = c.createLinearGradient(0, y0, 0, y0 + len); gr.addColorStop(0, 'rgba(40,34,28,.3)'); gr.addColorStop(1, 'rgba(40,34,28,0)'); c.fillStyle = gr; c.fillRect(x, y0, 2 + rnd() * 5, len); }
+        // 横穿墙面的电线
+        c.strokeStyle = 'rgba(16,16,18,.78)'; c.lineWidth = 3;
+        for (const [y0, sag] of [[10.8, 0.55], [10.3, 0.4], [7.7, 0.32]]) { c.beginPath(); c.moveTo(0, Y(y0)); c.quadraticCurveTo(W * 0.5, Y(y0 - sag), W, Y(y0 + 0.08)); c.stroke(); }
+        // 落水管
+        for (const xm of [-2.98, 2.6]) { c.fillStyle = '#5f646a'; c.fillRect(X(xm), 0, 10, H); c.fillStyle = 'rgba(24,26,28,.6)'; c.fillRect(X(xm) + 8, 0, 3, H); }
+      }
+      // —— 楼上三层窗格 ——
+      const bands = [[3.75, 2.2], [6.55, 2.2], [9.3, 2.05]];
+      let k = 0;
+      for (const [b0, bh] of bands) for (const cx of [-2.45, -0.85, 0.85, 2.45]) {
+        k++;
+        const wx = X(cx - 0.5), wy = Y(b0 + 1.35), ww = 1.0 / 6.6 * W, wh = Math.min(1.35, bh - 0.4) / 11.6 * H;
+        const lit = [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1][k - 1] === 1, warm = k % 3 !== 0;
+        if (!em) {
+          c.fillStyle = '#b0b4b8'; c.fillRect(wx - 3, wy - 3, ww + 6, wh + 6); c.fillStyle = '#2b2e33'; c.fillRect(wx, wy, ww, wh);
+          c.fillRect(wx + ww / 2 - 1.4, wy, 2.8, wh); c.fillStyle = '#26292e'; c.fillRect(wx - 3, wy - 3, ww + 6, 2.4);
+        }
+        if (lit) {
+          const c0 = warm ? '#8a5a26' : '#2f5576', c1 = warm ? '#ffd48e' : '#bfe2ff';
+          const gr = (em ? c : c).createLinearGradient(wx, wy, wx, wy + wh);
+          gr.addColorStop(0, c0); gr.addColorStop(0.55, c1); gr.addColorStop(1, warm ? '#d99a4e' : '#8fb6d8');
+          c.fillStyle = gr; c.fillRect(wx, wy, ww, wh);
+          // 窗帘 + 剪影
+          c.fillStyle = warm ? (em ? 'rgba(20,12,4,.35)' : 'rgba(244,220,180,.9)') : (em ? 'rgba(4,10,18,.35)' : 'rgba(217,230,242,.85)');
+          c.fillRect(wx, wy, ww * 0.42, wh * (k % 2 ? 0.42 : 0.3)); c.fillRect(wx + ww * 0.6, wy, ww * 0.4, wh * (k % 3 ? 0.36 : 0.5));
+          c.fillStyle = em ? 'rgba(8,5,2,.5)' : 'rgba(36,26,18,.75)';
+          if (k % 4 === 1) { c.beginPath(); c.arc(wx + ww * 0.44, wy + wh * 0.58, ww * 0.11, 0, 7); c.fill(); c.fillRect(wx + ww * 0.42, wy + wh * 0.58, ww * 0.045, wh * 0.3); }
+          else if (k % 4 === 3) { c.fillRect(wx + ww * 0.62, wy + wh * 0.52, ww * 0.26, wh * 0.36); }
+          c.fillStyle = em ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,.1)'; c.beginPath(); c.moveTo(wx + ww * 0.1, wy); c.lineTo(wx + ww * 0.3, wy); c.lineTo(wx + ww * 0.06, wy + wh); c.lineTo(wx, wy + wh); c.fill();
+        } else if (!em) {
+          const gr = c.createLinearGradient(wx, wy, wx + ww, wy + wh); gr.addColorStop(0, '#1f2c38'); gr.addColorStop(0.5, '#3f5568'); gr.addColorStop(1, '#1c2630');
+          c.fillStyle = gr; c.fillRect(wx, wy, ww, wh);
+          c.fillStyle = 'rgba(176,178,170,.4)'; c.fillRect(wx, wy, ww, wh * (k % 2 ? 0.25 : 0.4));
+          c.fillStyle = 'rgba(190,214,232,.12)'; c.beginPath(); c.moveTo(wx + ww * 0.45, wy); c.lineTo(wx + ww * 0.7, wy); c.lineTo(wx + ww * 0.4, wy + wh); c.lineTo(wx + ww * 0.15, wy + wh); c.fill();
+        }
+        if (!em) { // 防盗网
+          c.strokeStyle = 'rgba(200,208,214,.5)'; c.lineWidth = 1.4;
+          for (let q = 1; q < 7; q++) { c.beginPath(); c.moveTo(wx + ww * q / 7, wy); c.lineTo(wx + ww * q / 7, wy + wh); c.stroke(); }
+          c.beginPath(); c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2); c.stroke();
+          if (k % 5 === 2) { c.fillStyle = '#b6bbbe'; c.fillRect(wx + ww * 0.58, wy + wh + 4, ww * 0.36, wh * 0.24); c.fillStyle = '#868d92'; c.fillRect(wx + ww * 0.6, wy + wh + 7, ww * 0.15, wh * 0.17); }
+        }
+      }
+      // —— 一层：左侧亮灯小窗（带窗帘/防盗网）——
+      if (!em) {
+        c.fillStyle = '#b0b4b8'; c.fillRect(X(-2.92), Y(2.38), 1.08 / 6.6 * W, 1.22 / 11.6 * H); c.fillStyle = '#26292e'; c.fillRect(X(-2.86), Y(2.32), 0.96 / 6.6 * W, 1.1 / 11.6 * H);
+      }
+      { const wx = X(-2.84), wy = Y(2.30), ww = 0.92 / 6.6 * W, wh = 1.06 / 11.6 * H;
+        const gr = c.createLinearGradient(wx, wy, wx, wy + wh); gr.addColorStop(0, em ? '#5a3410' : '#7a5a30'); gr.addColorStop(0.5, em ? '#e0a055' : '#f2c684'); gr.addColorStop(1, em ? '#7a4a1a' : '#c08a4a');
+        c.fillStyle = gr; c.fillRect(wx, wy, ww, wh);
+        c.fillStyle = em ? 'rgba(16,10,4,.4)' : 'rgba(240,224,192,.82)'; c.fillRect(wx, wy, ww * 0.34, wh * 0.7); c.fillRect(wx + ww * 0.64, wy, ww * 0.36, wh * 0.62);
+        c.fillStyle = em ? 'rgba(10,6,2,.45)' : 'rgba(50,36,22,.7)'; c.fillRect(wx + ww * 0.42, wy + wh * 0.5, ww * 0.18, wh * 0.42); c.beginPath(); c.arc(wx + ww * 0.51, wy + wh * 0.34, ww * 0.08, 0, 7); c.fill();
+        if (!em) { c.strokeStyle = 'rgba(205,212,216,.6)'; c.lineWidth = 1.6; for (let q = 1; q < 6; q++) { c.beginPath(); c.moveTo(wx + ww * q / 6, wy); c.lineTo(wx + ww * q / 6, wy + wh); c.stroke(); } c.beginPath(); c.moveTo(wx, wy + wh * 0.5); c.lineTo(wx + ww, wy + wh * 0.5); c.stroke(); }
+      }
+      // —— 一层左侧：电表箱 / 信报箱 ——
+      if (!em) {
+        for (let q = 0; q < 2; q++) for (let p = 0; p < 3; p++) { c.fillStyle = q ? '#7d858c' : '#8e969d'; c.fillRect(X(-1.55) + q * 0.34, 0, 10, 0); }
+        c.fillStyle = '#7b838a'; c.fillRect(X(-1.95), Y(2.1), 0.78 / 6.6 * W, 0.62 / 11.6 * H);
+        for (let q = 0; q < 3; q++) for (let p = 0; p < 2; p++) { c.fillStyle = '#9aa2a8'; c.fillRect(X(-1.92 + q * 0.25), Y(2.06 - p * 0.27), 0.21 / 6.6 * W, 0.23 / 11.6 * H); c.fillStyle = '#3a3f44'; c.fillRect(X(-1.85 + q * 0.25), Y(1.99 - p * 0.27), 0.07 / 6.6 * W, 3); }
+        // 2026-12-19 W-06 二轮：字体 0.06H 时「220V」宽约 1 m，超出 0.68 m 箱体并压到左侧春联上 → 缩到 0.03H 并把颜色从荧光绿改为灯泡/显示窗的暗青灰
+        c.fillStyle = '#232a2f'; c.fillRect(X(-1.9), Y(1.44), 0.68 / 6.6 * W, 0.3 / 11.6 * H); c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(X(-1.87), Y(1.42), 0.62 / 6.6 * W, 0.26 / 11.6 * H); c.fillStyle = '#9fd8bd'; c.font = `700 ${Math.round(0.03 * H)}px monospace`; c.fillText('220V', X(-1.56), Y(1.585));
+      }
+      // —— 一层正中：37 号铁门（门框、门扇、门缝、把手、福字）+ 春联/横批 + 门牌 + 门灯 ——
+      if (!em) {
+        // 门套
+        c.fillStyle = '#3a3632'; c.fillRect(X(-0.98), Y(2.5), 1.96 / 6.6 * W, 2.5 / 11.6 * H);
+        // 门扇（深红棕铁门 + 两扇 + 压花）
+        const dgr = c.createLinearGradient(X(-0.82), 0, X(0.82), 0); dgr.addColorStop(0, '#6a2a22'); dgr.addColorStop(0.5, '#7d3328'); dgr.addColorStop(1, '#5a241e');
+        c.fillStyle = dgr; c.fillRect(X(-0.82), Y(2.36), 1.64 / 6.6 * W, 2.36 / 11.6 * H);
+        c.strokeStyle = 'rgba(28,12,10,.8)'; c.lineWidth = 4; c.beginPath(); c.moveTo(X(0), Y(2.36)); c.lineTo(X(0), Y(0)); c.stroke();
+        c.strokeStyle = 'rgba(30,30,30,.65)'; c.lineWidth = 3;
+        for (const px0 of [-0.72, 0.08]) for (const [py0, py1] of [[0.85, 2.22]]) { c.strokeRect(X(px0), Y(py1), 0.64 / 6.6 * W, (py1 - py0) / 11.6 * H); }
+        c.strokeRect(X(-0.72), Y(0.74), 0.64 / 6.6 * W, 0.66 / 11.6 * H); c.strokeRect(X(0.08), Y(0.74), 0.64 / 6.6 * W, 0.66 / 11.6 * H);
+        // 把手
+        c.fillStyle = '#c9a44a'; c.fillRect(X(0.1), Y(1.2), 0.07 / 6.6 * W, 0.04 / 11.6 * H); c.beginPath(); c.arc(X(0.135), Y(1.18), 0.035 / 6.6 * W, 0, 7); c.fill();
+        // 门槛 + 台阶阴影
+        c.fillStyle = '#4a4642'; c.fillRect(X(-0.98), Y(0.16), 1.96 / 6.6 * W, 0.16 / 11.6 * H);
+        // 春联（左右）与横批
+        c.fillStyle = '#c2271c'; c.fillRect(X(-1.34), Y(2.2), 0.3 / 6.6 * W, 1.86 / 11.6 * H); c.fillRect(X(1.04), Y(2.2), 0.3 / 6.6 * W, 1.86 / 11.6 * H);
+        c.fillRect(X(-1.05), Y(2.72), 2.1 / 6.6 * W, 0.3 / 11.6 * H);
+        c.fillStyle = '#ffd873'; c.font = `800 ${Math.round(0.23 / 11.6 * H)}px "KaiTi","STKaiti","PingFang SC","Microsoft YaHei",serif`;
+        ['出', '入', '平', '安'].forEach((ch, i) => c.fillText(ch, X(-1.19), Y(2.04 - i * 0.42)));
+        ['一', '路', '顺', '风'].forEach((ch, i) => c.fillText(ch, X(1.19), Y(2.04 - i * 0.42)));
+        c.font = `800 ${Math.round(0.2 / 11.6 * H)}px "KaiTi","STKaiti","PingFang SC","Microsoft YaHei",serif`;
+        [...'五福临门'].forEach((ch, i) => c.fillText(ch, X(-0.62 + i * 0.41), Y(2.87)));
+        // 福字（菱形）
+        c.save(); c.translate(X(0), Y(1.66)); c.rotate(Math.PI / 4);
+        const fs = 0.36 / 6.6 * W; c.fillStyle = '#d42a1c'; c.fillRect(-fs / 2, -fs / 2, fs, fs);
+        c.strokeStyle = '#ffd873'; c.lineWidth = 3; c.strokeRect(-fs / 2 + 4, -fs / 2 + 4, fs - 8, fs - 8);
+        c.rotate(-Math.PI / 4); c.fillStyle = '#ffd873'; c.font = `800 ${Math.round(fs * 0.66)}px "KaiTi","STKaiti","PingFang SC","Microsoft YaHei",serif`; c.fillText('福', 0, 2);
+        c.restore();
+        // 门牌：蓝底白字「37 号」
+        c.fillStyle = '#164a9a'; c.fillRect(X(1.44), Y(2.48), 0.62 / 6.6 * W, 0.26 / 11.6 * H);
+        c.strokeStyle = '#dbe8ff'; c.lineWidth = 3; c.strokeRect(X(1.44) + 2, Y(2.48) + 2, 0.62 / 6.6 * W - 4, 0.26 / 11.6 * H - 4);
+        c.fillStyle = '#ffffff'; c.font = `800 ${Math.round(0.17 / 11.6 * H)}px "PingFang SC","Microsoft YaHei",sans-serif`; c.fillText('37 号', X(1.75), Y(2.355));
+        // 门旁：换鞋凳/鞋架（右侧墙根）
+        c.fillStyle = '#6f4a2c'; c.fillRect(X(1.48), Y(0.52), 1.15 / 6.6 * W, 0.07 / 11.6 * H); c.fillRect(X(1.52), Y(0.1), 0.06 / 6.6 * W, 0.42 / 11.6 * H); c.fillRect(X(2.5), Y(0.1), 0.06 / 6.6 * W, 0.42 / 11.6 * H);
+        for (let q = 0; q < 3; q++) { c.fillStyle = ['#d9d2c2', '#3d4a5a', '#b04a3a'][q]; c.fillRect(X(1.62 + q * 0.32), Y(0.52), 0.22 / 6.6 * W, 0.09 / 11.6 * H); }
+      }
+      // 门灯 + 其暖光晕（两侧贴图都画：贴图里是灯体与晕，emissive 里只有亮部）
+      { const lx = X(0), ly = Y(2.62);
+        const ggr = c.createRadialGradient(lx, ly, 2, lx, ly, 0.95 / 6.6 * W);
+        ggr.addColorStop(0, em ? 'rgba(255,214,150,.95)' : 'rgba(255,226,170,.8)'); ggr.addColorStop(0.25, em ? 'rgba(255,180,100,.45)' : 'rgba(255,200,130,.32)'); ggr.addColorStop(1, 'rgba(255,180,100,0)');
+        c.fillStyle = ggr; c.fillRect(lx - 1.0 / 6.6 * W, ly - 1.0 / 6.6 * W, 2.0 / 6.6 * W, 2.0 / 6.6 * W);
+        if (!em) { c.fillStyle = '#3a3a3a'; c.fillRect(lx - 0.1 / 6.6 * W, ly - 0.02 / 11.6 * H, 0.2 / 6.6 * W, 0.05 / 11.6 * H); c.fillStyle = '#fff3d6'; c.beginPath(); c.ellipse(lx, ly + 0.04 / 11.6 * H, 0.085 / 6.6 * W, 0.06 / 6.6 * W, 0, 0, 7); c.fill(); }
+        else { c.fillStyle = '#fff0cf'; c.beginPath(); c.ellipse(lx, ly + 0.04 / 11.6 * H, 0.085 / 6.6 * W, 0.06 / 6.6 * W, 0, 0, 7); c.fill(); }
+      }
+    };
+    const endMap = makeCanvasTex(1024, 1024, (c, W, H) => endDraw(c, W, H, false), aniso);
+    const endEm = makeCanvasTex(1024, 1024, (c, W, H) => { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); endDraw(c, W, H, true); }, aniso);
+    const endMat = new THREE.MeshStandardMaterial({ map: endMap, emissiveMap: endEm, emissive: 0xffffff, emissiveIntensity: 0.86, roughness: 0.86 });
+    const endWall = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 11.6), endMat);
+    endWall.position.set(-6.95, 5.8, -759.0); g.add(endWall);
+    // 端头楼封顶与两侧收口（挡住楼后的天空/星幕）
+    box(g, 7.4, 13.2, 2.4, mats.concreteDark, -6.95, 6.6, -760.3);
+    // 3D 雨棚 + 支架 + 雨棚灯
+    box(g, 2.3, 0.07, 0.72, mats.steelDark, -6.95, 2.72, -758.62);
+    box(g, 0.05, 0.05, 0.72, mats.steel, -8.05, 2.66, -758.62); box(g, 0.05, 0.05, 0.72, mats.steel, -5.85, 2.66, -758.62);
+    sphere(g, 0.085, mats.lampGlow, -6.95, 2.62, -758.45, 10);
+    // 台阶 + 地垫 + 两侧盆栽
+    box(g, 2.0, 0.15, 0.56, mats.concrete, -6.95, 0.075, -758.72);
+    box(g, 0.95, 0.028, 0.5, new THREE.MeshStandardMaterial({ color: 0x7a2f2a, roughness: 0.95 }), -6.95, 0.165, -758.28);
+    for (const px of [-8.35, -5.55]) {
+      cyl(g, 0.24, 0.17, 0.4, new THREE.MeshStandardMaterial({ color: 0xa5583c, roughness: 0.85 }), px, 0.2, -758.45, 10);
+      sphere(g, 0.32, mats.leaf, px, 0.68, -758.45, 8).scale.set(1, 1.15, 1);
+      sphere(g, 0.22, treeMats[1], px + 0.12, 0.94, -758.4, 8);
+    }
+    for (const lx of [-8.6, -5.3]) sphere(g, 0.14, mats.lantern, lx, 3.05, -758.5, 10);
+    // 2026-12-19 W-06 二轮：点光 30 把门口照成橙色过曝、横批「五福临门」被冲白 → 收到 15，保留暖但不糊
+    const homeLight = new THREE.PointLight(0xffb066, 15, 11, 2); homeLight.position.set(-6.95, 2.45, -757.2); g.add(homeLight);
     // 巷内竖招牌（小）
     const hnsigns = [['旅馆', 0xffcf6a, -10.0, -690, 1], ['肠粉', 0xff8a7a, -10.0, -720, 1], ['士多', 0x8fe6ff, -3.95, -706, -1], ['理发', 0xff9ed8, -3.95, -736, -1]];
     for (const [text, color, x, z, side] of hnsigns) {
@@ -663,22 +925,11 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     placeCart(g, -9.15, -716, Math.PI / 2, 0.95);
     sphere(g, 0.12, mats.lampGlow, -8.75, 1.65, -715.2, 8);
     sphere(g, 0.1, mats.lampGlow, -8.75, 1.65, -716.8, 8);
-    // 家门口（左侧墙面 x=-10.1, z=-750）
-    const door = new THREE.Group(); door.position.set(-10.1, 0, -750); g.add(door);
-    box(door, 0.12, 2.1, 1.05, new THREE.MeshStandardMaterial({ color: 0x5e2a24, roughness: 0.7 }), 0, 1.05, 0);
-    box(door, 0.16, 0.12, 1.35, mats.concreteDark, 0.04, 2.24, 0);
-    box(door, 0.06, 0.15, 0.85, mats.gold, 0.08, 1.05, 0);
-    const doorTex = textTex(256, 128, '#26303a', [{ text: '37 号', color: '#ffe0a8', size: 72, y: 0.52 }], aniso);
-    signPlane(door, 0.5, 0.25, doorTex, 0.09, 2.8, 0, Math.PI / 2);
-    const lamp = sphere(door, 0.13, mats.lampGlow, 0.22, 2.52, 0.5, 10);
-    const porchLight = new THREE.PointLight(0xffb066, 22, 10, 2);
-    porchLight.position.set(-9.2, 2.4, -750); g.add(porchLight);
-    // 门口盆栽/塑料凳/地垫
-    for (const dz of [-0.9, 0.85]) {
-      cyl(g, 0.22, 0.16, 0.36, mats.terracotta || (mats.terracotta = new THREE.MeshStandardMaterial({ color: 0xa5583c, roughness: 0.85 })), -9.5, 0.18, -750 + dz, 10);
-      sphere(g, 0.3, mats.leaf, -9.5, 0.62, -750 + dz, 8);
-    }
-    box(g, 0.9, 0.03, 0.5, new THREE.MeshStandardMaterial({ color: 0x7a2f2a, roughness: 0.95 }), -9.35, 0.03, -750);
+    // 巷尾 37 号家门口统一放到端头立面（见上方 W-06），左侧墙面 z=-750 原门洞改为邻居家的小窗 + 鞋架，避免同一条巷出现两扇「37 号」门
+    box(g, 0.12, 0.9, 1.1, mats.steelDark, -10.12, 1.75, -750);
+    box(g, 0.08, 0.78, 0.98, new THREE.MeshStandardMaterial({ color: 0x4a5d6c, roughness: 0.2, metalness: 0.3, emissive: 0xffc67a, emissiveIntensity: 0.55 }), -10.06, 1.75, -750);
+    for (let k = 0; k < 5; k++) box(g, 0.03, 0.78, 0.03, mats.steelDark, -10.0, 1.75, -750.42 + k * 0.21);
+    // 墙根塑料凳
     for (const z of [-742, -745.2]) {
       cyl(g, 0.18, 0.18, 0.04, new THREE.MeshStandardMaterial({ color: 0xc93a3a, roughness: 0.7 }), -9.1, 0.42, z, 10);
       for (let k = 0; k < 3; k++) cyl(g, 0.02, 0.02, 0.42, mats.steelDark, -9.1 + Math.cos(k * 2.09) * 0.13, 0.21, z + Math.sin(k * 2.09) * 0.13, 5);
@@ -693,9 +944,10 @@ export async function buildSections(scene, { aniso = 4, street = null } = {}) {
     }
     // 巷口暖灯 + 点光源
     const gateLight = new THREE.PointLight(0xffa860, 18, 14, 2);
-    for (const [lx, ly, lz, li] of [[-7.6, 3.2, -688, 20], [-6.6, 3.0, -722, 18]]) { const pl = new THREE.PointLight(0xffb070, li, 17, 2); pl.position.set(lx, ly, lz); g.add(pl); }
+    // W-03：旧版整条深巷只有 2 盏点光，中段 35 m 一段全黑；加密为巷口—中段—巷尾 5 盏暖光 + 端头门灯，配合提亮后的瓷砖立面
+    for (const [lx, ly, lz, li] of [[-7.3, 3.5, -678, 22], [-7.4, 3.2, -690, 20], [-6.8, 3.3, -703, 20], [-6.6, 3.0, -722, 24], [-6.9, 3.4, -740, 24]]) { const pl = new THREE.PointLight(0xffb070, li, 19, 2); pl.position.set(lx, ly, lz); g.add(pl); }
     gateLight.position.set(-7.1, 4.4, -664); g.add(gateLight);
-    for (const z of [-690, -712, -734]) sphere(g, 0.1, mats.lampGlow, -9.9, 4.5, z, 8);
+    for (const z of [-690, -712, -734]) { sphere(g, 0.1, mats.lampGlow, -9.9, 4.5, z, 8); sphere(g, 0.09, mats.lampGlow, -4.0, 4.4, z - 11, 8); }
   }
 
   // ============================== 每帧更新：按玩家位置裁剪可见段、灯笼摇摆、霓虹闪烁 ==============================

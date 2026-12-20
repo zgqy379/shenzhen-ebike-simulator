@@ -123,10 +123,11 @@ function makeFacadeTex(kind, aniso) {
       const x = q * cw, y = r * ch;
       const padX = kind === 'office' ? 5 : 12, padY = kind === 'office' ? 6 : 16;
       if (kind === 'office') {
+        // 2026-12-19 W-01：玻璃幕墙底色从深海军蓝（#2c3d4d–#33485a，白天整片读成黑楼）改成反射天空的浅蓝灰，背阴面也能读出玻璃质感
         const gl = g.createLinearGradient(x, y, x + cw, y + ch);
-        gl.addColorStop(0, '#2c3d4d'); gl.addColorStop(.55, '#8fb2c6'); gl.addColorStop(1, '#33485a');
+        gl.addColorStop(0, '#5f7a94'); gl.addColorStop(.55, '#adc9df'); gl.addColorStop(1, '#6b859e');
         g.fillStyle = gl; g.fillRect(x + padX, y + padY, cw - padX * 2, ch - padY * 2);
-        g.strokeStyle = 'rgba(15,24,32,.85)'; g.lineWidth = 3; g.strokeRect(x + padX, y + padY, cw - padX * 2, ch - padY * 2);
+        g.strokeStyle = 'rgba(22,32,42,.85)'; g.lineWidth = 3; g.strokeRect(x + padX, y + padY, cw - padX * 2, ch - padY * 2);
       } else {
         g.fillStyle = '#2a2e33'; g.fillRect(x + padX, y + padY, cw - padX * 2, ch - padY * 2);
         const gl = g.createLinearGradient(x, y, x + cw, y + ch);
@@ -848,12 +849,21 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     }
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.5, 0.7); return t;
   })();
+  // 2026-12-19 录屏审查 W-07：旧贴图 4×4 大块浅米色方砖 + 极亮底色，贴近镜头时整片人行道读成「横贯画面的巨型斑马线」。
+  // 改为 8×8 细砖（错缝）+ 低对比砖色 + 深一点的砖缝，白天近景是一块正常的人行道铺装。
   const walkTex = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-    g.fillStyle = '#8b8880'; g.fillRect(0, 0, 128, 128);
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#6f6c66'; g.fillRect(0, 0, 256, 256);
     const rnd = seeded(4711);
-    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const v = 128 + rnd() * 26; g.fillStyle = `rgb(${v},${v - 3},${v - 8})`; g.fillRect(x * 32 + 1, y * 32 + 1, 30, 30); }
-    g.strokeStyle = 'rgba(50,48,44,.55)'; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, 128); g.stroke(); g.beginPath(); g.moveTo(0, i * 32); g.lineTo(128, i * 32); g.stroke(); }
+    const N = 8, S = 256 / N;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N + 1; x++) {
+      const off = (y % 2) * S * 0.5; // 错缝
+      const v = 112 + rnd() * 20;
+      g.fillStyle = `rgb(${v + 4},${v},${v - 7})`;
+      g.fillRect(x * S - off + 1, y * S + 1, S - 2, S - 2);
+    }
+    g.strokeStyle = 'rgba(44,42,38,.5)'; g.lineWidth = 1.4;
+    for (let i = 0; i <= N; i++) { g.beginPath(); g.moveTo(0, i * S); g.lineTo(256, i * S); g.stroke(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; return t;
   })();
 
@@ -1362,6 +1372,11 @@ export function buildCityMap(scene, city, { aniso = 4 } = {}) {
     sideRoadMat.emissiveIntensity = (look.roadGlow || 0) * 0.7;
     // R4 细节：干燥时把粗糙度整体拉高，避免粗糙度贴图里的“水洼暗区”在白天反射出无源蓝斑；湿时保持原来的低粗糙
     const wet = look.wet || 0;
+    // 2026-12-19 录屏审查 W-01：场景没有环境贴图，office 幕墙原先恒为 metalness 0.28 / roughness 0.46，
+    // 金属度只吃漫反射不补反射，白天背阴立面整片发黑。干燥时按普通玻璃/涂层处理（低金属度、较高粗糙度），湿夜再保留镜面感。
+    if (B.mats.office) { B.mats.office.metalness = 0.04 + wet * 0.4; B.mats.office.roughness = 0.74 - wet * 0.36; }
+    const fb = look.facade ?? 1;
+    for (const k of ['office', 'residential', 'village', 'ground']) if (B.mats[k]) B.mats[k].color.setScalar(fb);
     roadMat.roughness = 0.56 + Math.max(0, 0.06 - wet) * 6.5 - wet * 0.44;
     roadMat.metalness = 0.16 + wet * 0.36;
     walkMat.roughness = 0.86 - wet * 0.5;

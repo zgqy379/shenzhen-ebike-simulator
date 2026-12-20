@@ -1,0 +1,367 @@
+{
+  "generator": "game/Tools/Ebike/generate_ebike_detail_v2.py",
+  "generatedAt": "2026-12-19",
+  "coordinateSystem": "米；原点底部中心；+Z 车头；+X 右；+Y 上",
+  "materials": {
+    "Body": {
+      "color": [
+        0.285,
+        0.3,
+        0.32
+      ],
+      "metallic": 0.35,
+      "smoothness": 0.64,
+      "normalMap": "HeroPaint_Normal.png",
+      "bumpScale": 0.32,
+      "notes": "哑光中灰金属漆（2026-12-19 经实拍校色，与 M0Art_Paint_Graphite 同属石墨灰系）；场景按变体替换为 M0Art_Paint_*（同挂本法线）"
+    },
+    "Dark": {
+      "color": [
+        0.024,
+        0.025,
+        0.028
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.44,
+      "normalMap": "HeroDark_Normal.png",
+      "bumpScale": 0.55,
+      "maskMap": "HeroDark_Mask.png",
+      "notes": "细颗粒塑料/橡胶；遮罩 A 通道给平滑度轻微起伏"
+    },
+    "Metal": {
+      "color": [
+        0.56,
+        0.575,
+        0.6
+      ],
+      "metallic": 1.0,
+      "smoothness": 0.86,
+      "normalMap": "HeroMetal_Normal.png",
+      "bumpScale": 0.42,
+      "maskMap": "HeroMetal_Mask.png",
+      "notes": "拉丝铝/镀铬；遮罩 R=1 金属，A 通道拉丝高光变化"
+    },
+    "Tire": {
+      "color": [
+        0.015,
+        0.015,
+        0.017
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "normalMap": "HeroRubber_Normal.png",
+      "bumpScale": 0.65,
+      "notes": "硫化橡胶细颗粒"
+    },
+    "LightFront": {
+      "color": [
+        0.85,
+        0.82,
+        0.72
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "emission": [
+        1.0,
+        0.92,
+        0.74
+      ],
+      "emissionIntensity": 3.2,
+      "notes": "大灯透镜 / 日行灯眉 / 仪表屏 / 前转向灯"
+    },
+    "LightRear": {
+      "color": [
+        0.16,
+        0.01,
+        0.01
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "emission": [
+        1.0,
+        0.1,
+        0.06
+      ],
+      "emissionIntensity": 3.8,
+      "notes": "尾灯 / 后转向灯 / 后反光片"
+    },
+    "Plate": {
+      "color": [
+        0.86,
+        0.88,
+        0.9
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.35,
+      "baseMap": "HeroPlate_BaseColor.png",
+      "notes": "白底蓝字虚构号牌（深圳风格），注明游戏虚构，非官方样式"
+    }
+  },
+  "parts": {
+    "EB_Body": {
+      "material": "Body",
+      "vertices": 1314,
+      "triangles": 2084,
+      "flipped_faces_repaired": 308,
+      "bbox_min": [
+        -0.168,
+        0.237,
+        -0.812
+      ],
+      "bbox_max": [
+        0.168,
+        0.985,
+        0.5578
+      ]
+    },
+    "EB_Dark": {
+      "material": "Dark",
+      "vertices": 1954,
+      "triangles": 2668,
+      "flipped_faces_repaired": 460,
+      "bbox_min": [
+        -0.168,
+        -0.022,
+        -0.8659
+      ],
+      "bbox_max": [
+        0.168,
+        0.8671,
+        0.4439
+      ]
+    },
+    "EB_LightRear": {
+      "material": "LightRear",
+      "vertices": 196,
+      "triangles": 292,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.1273,
+        0.641,
+        -0.822
+      ],
+      "bbox_max": [
+        0.1273,
+        0.6769,
+        -0.767
+      ]
+    },
+    "EB_Metal": {
+      "material": "Metal",
+      "vertices": 2114,
+      "triangles": 2432,
+      "flipped_faces_repaired": 1002,
+      "bbox_min": [
+        -0.228,
+        0.1667,
+        -0.8156
+      ],
+      "bbox_max": [
+        0.228,
+        0.8525,
+        0.31
+      ]
+    },
+    "EB_Plate": {
+      "material": "Plate",
+      "vertices": 4,
+      "triangles": 2,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.095,
+        0.493,
+        -0.821
+      ],
+      "bbox_max": [
+        0.095,
+        0.603,
+        -0.821
+      ]
+    },
+    "EB_Rim_F": {
+      "material": "Metal",
+      "vertices": 1666,
+      "triangles": 1708,
+      "flipped_faces_repaired": 538,
+      "bbox_min": [
+        -0.09,
+        0.068,
+        0.4307
+      ],
+      "bbox_max": [
+        0.09,
+        0.408,
+        0.7693
+      ]
+    },
+    "EB_Rim_R": {
+      "material": "Metal",
+      "vertices": 1230,
+      "triangles": 1480,
+      "flipped_faces_repaired": 372,
+      "bbox_min": [
+        -0.09,
+        0.068,
+        -0.7693
+      ],
+      "bbox_max": [
+        0.09,
+        0.408,
+        -0.4307
+      ]
+    },
+    "EB_Seat": {
+      "material": "Dark",
+      "vertices": 346,
+      "triangles": 524,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.146,
+        0.733,
+        -0.49
+      ],
+      "bbox_max": [
+        0.146,
+        0.842,
+        0.105
+      ]
+    },
+    "EB_Steer_Body": {
+      "material": "Body",
+      "vertices": 266,
+      "triangles": 496,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.059,
+        -0.0044,
+        0.6848
+      ],
+      "bbox_max": [
+        0.059,
+        0.4804,
+        0.858
+      ]
+    },
+    "EB_Steer_Dark": {
+      "material": "Dark",
+      "vertices": 1296,
+      "triangles": 2072,
+      "flipped_faces_repaired": 432,
+      "bbox_min": [
+        -0.3064,
+        0.2677,
+        0.3878
+      ],
+      "bbox_max": [
+        0.3064,
+        1.2203,
+        0.6346
+      ]
+    },
+    "EB_Steer_Light": {
+      "material": "LightFront",
+      "vertices": 450,
+      "triangles": 704,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.168,
+        0.792,
+        0.4361
+      ],
+      "bbox_max": [
+        0.168,
+        1.0444,
+        0.5637
+      ]
+    },
+    "EB_Steer_Metal": {
+      "material": "Metal",
+      "vertices": 1456,
+      "triangles": 1708,
+      "flipped_faces_repaired": 592,
+      "bbox_min": [
+        -0.3184,
+        0.144,
+        0.3838
+      ],
+      "bbox_max": [
+        0.3184,
+        1.2095,
+        0.8283
+      ]
+    },
+    "EB_Tire_F": {
+      "material": "Tire",
+      "vertices": 1288,
+      "triangles": 1568,
+      "flipped_faces_repaired": 616,
+      "bbox_min": [
+        -0.034,
+        0.0,
+        0.3601
+      ],
+      "bbox_max": [
+        0.034,
+        0.476,
+        0.8399
+      ]
+    },
+    "EB_Tire_R": {
+      "material": "Tire",
+      "vertices": 1288,
+      "triangles": 1568,
+      "flipped_faces_repaired": 616,
+      "bbox_min": [
+        -0.034,
+        0.0,
+        -0.8399
+      ],
+      "bbox_max": [
+        0.034,
+        0.476,
+        -0.3601
+      ]
+    }
+  },
+  "total_vertices": 14868,
+  "total_triangles": 19306,
+  "afterMerge": {
+    "heroScooterTriangles": 19306,
+    "riderAndLegacyTriangles": 9088,
+    "estimatedPrefabTriangles": 28394
+  },
+  "textures": {
+    "HeroPaint_Normal.png": {
+      "bytes": 813890,
+      "kind": "RGB"
+    },
+    "HeroMetal_Normal.png": {
+      "bytes": 1014124,
+      "kind": "RGB"
+    },
+    "HeroMetal_Mask.png": {
+      "bytes": 199744,
+      "kind": "RGBA"
+    },
+    "HeroRubber_Normal.png": {
+      "bytes": 1968731,
+      "kind": "RGB"
+    },
+    "HeroDark_Normal.png": {
+      "bytes": 1492362,
+      "kind": "RGB"
+    },
+    "HeroDark_Mask.png": {
+      "bytes": 615589,
+      "kind": "RGBA"
+    },
+    "HeroPlate_BaseColor.png": {
+      "bytes": 171439,
+      "kind": "RGB",
+      "size": [
+        1024,
+        576
+      ]
+    }
+  }
+}

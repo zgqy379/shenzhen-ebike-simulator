@@ -1,246 +1,108 @@
 {
   "asset": "EB_电鸡精细",
   "kind": "vehicle_scooter_with_rider",
-  "source": "自制程序化几何（本项目自有代码）",
-  "license": "本仓库自有授权，可商用；无第三方素材、无 AI 生成素材、无附加限制",
-  "generator": "game/Tools/Art/generate_art_assets.py",
+  "source": "电鸡本体=自制程序化几何 V3（generate_ebike_detail_v2.py，2026-12-19 参照真实新国标电鸡重做方正板件）；骑手/外卖箱沿用 generate_art_assets.py 与 SF3D 资产",
+  "license": "本仓库自有授权，可商用；无外部模型、无 AI 生成素材；外卖箱按 Stability AI Community License",
+  "generator": "game/Tools/Ebike/generate_ebike_detail_v2.py（电鸡 V3）+ game/Tools/Art/generate_art_assets.py（骑手）",
   "units": "meter",
-  "forward": "+Z（M0 骑行前进方向）",
+  "forward": "+Z（M0 前进方向）",
   "origin": "底部中心（y=0）",
   "materials": {
-    "Body": "哑光车漆（场景按变体替换颜色）",
-    "Dark": "黑色橡胶/塑料/碳纤质感",
-    "Metal": "铝合金车架/轮辋/货架",
-    "Tire": "橡胶轮胎",
-    "LightFront": "前灯/仪表/转向灯（暖白自发光）",
-    "LightRear": "尾灯（红色自发光）",
-    "Shirt": "骑手/外卖员上衣（场景按变体替换颜色）",
-    "Pants": "骑手裤子",
-    "Skin": "皮肤",
-    "Helmet": "头盔外壳（场景按变体替换颜色）"
+    "Body": {
+      "color": [
+        0.285,
+        0.3,
+        0.32
+      ],
+      "metallic": 0.35,
+      "smoothness": 0.64,
+      "normalMap": "HeroPaint_Normal.png",
+      "bumpScale": 0.32,
+      "notes": "哑光中灰金属漆（2026-12-19 经实拍校色，与 M0Art_Paint_Graphite 同属石墨灰系）；场景按变体替换为 M0Art_Paint_*（同挂本法线）"
+    },
+    "Dark": {
+      "color": [
+        0.024,
+        0.025,
+        0.028
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.44,
+      "normalMap": "HeroDark_Normal.png",
+      "bumpScale": 0.55,
+      "maskMap": "HeroDark_Mask.png",
+      "notes": "细颗粒塑料/橡胶；遮罩 A 通道给平滑度轻微起伏"
+    },
+    "Metal": {
+      "color": [
+        0.56,
+        0.575,
+        0.6
+      ],
+      "metallic": 1.0,
+      "smoothness": 0.86,
+      "normalMap": "HeroMetal_Normal.png",
+      "bumpScale": 0.42,
+      "maskMap": "HeroMetal_Mask.png",
+      "notes": "拉丝铝/镀铬；遮罩 R=1 金属，A 通道拉丝高光变化"
+    },
+    "Tire": {
+      "color": [
+        0.015,
+        0.015,
+        0.017
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "normalMap": "HeroRubber_Normal.png",
+      "bumpScale": 0.65,
+      "notes": "硫化橡胶细颗粒"
+    },
+    "LightFront": {
+      "color": [
+        0.85,
+        0.82,
+        0.72
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "emission": [
+        1.0,
+        0.92,
+        0.74
+      ],
+      "emissionIntensity": 3.2,
+      "notes": "大灯透镜 / 日行灯眉 / 仪表屏 / 前转向灯"
+    },
+    "LightRear": {
+      "color": [
+        0.16,
+        0.01,
+        0.01
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "emission": [
+        1.0,
+        0.1,
+        0.06
+      ],
+      "emissionIntensity": 3.8,
+      "notes": "尾灯 / 后转向灯 / 后反光片"
+    },
+    "Plate": {
+      "color": [
+        0.86,
+        0.88,
+        0.9
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.35,
+      "baseMap": "HeroPlate_BaseColor.png",
+      "notes": "白底蓝字虚构号牌（深圳风格），注明游戏虚构，非官方样式"
+    }
   },
   "parts": {
-    "EB_Body": {
-      "material": "Body",
-      "vertices": 758,
-      "faces": 774,
-      "triangles": 1428,
-      "flipped_faces_repaired": 216,
-      "bbox_min": [
-        -0.145,
-        0.0774,
-        -0.8797
-      ],
-      "bbox_max": [
-        0.145,
-        0.965,
-        0.5793
-      ]
-    },
-    "EB_Seat": {
-      "material": "Dark",
-      "vertices": 72,
-      "faces": 84,
-      "triangles": 140,
-      "flipped_faces_repaired": 0,
-      "bbox_min": [
-        -0.148,
-        0.7319,
-        -0.42
-      ],
-      "bbox_max": [
-        0.148,
-        0.8626,
-        0.12
-      ]
-    },
-    "EB_Dark": {
-      "material": "Dark",
-      "vertices": 506,
-      "faces": 180,
-      "triangles": 316,
-      "flipped_faces_repaired": 0,
-      "bbox_min": [
-        -0.143,
-        0.1975,
-        -0.794
-      ],
-      "bbox_max": [
-        0.143,
-        0.819,
-        0.4285
-      ]
-    },
-    "EB_Metal": {
-      "material": "Metal",
-      "vertices": 1662,
-      "faces": 1698,
-      "triangles": 3068,
-      "flipped_faces_repaired": 0,
-      "bbox_min": [
-        -0.225,
-        0.1825,
-        -0.8207
-      ],
-      "bbox_max": [
-        0.225,
-        0.852,
-        0.38
-      ]
-    },
-    "EB_LightRear": {
-      "material": "LightRear",
-      "vertices": 24,
-      "faces": 6,
-      "triangles": 12,
-      "flipped_faces_repaired": 0,
-      "bbox_min": [
-        -0.0475,
-        0.627,
-        -0.786
-      ],
-      "bbox_max": [
-        0.0475,
-        0.669,
-        -0.77
-      ]
-    },
-    "EB_Steer_Metal": {
-      "material": "Metal",
-      "vertices": 316,
-      "faces": 402,
-      "triangles": 540,
-      "flipped_faces_repaired": 0,
-      "bbox_min": [
-        -0.2883,
-        0.2142,
-        0.4134
-      ],
-      "bbox_max": [
-        0.2883,
-        1.1682,
-        0.625
-      ]
-    },
-    "EB_Steer_Dark": {
-      "material": "Dark",
-      "vertices": 936,
-      "faces": 994,
-      "triangles": 1792,
-      "flipped_faces_repaired": 508,
-      "bbox_min": [
-        -0.3111,
-        0.7034,
-        0.3927
-      ],
-      "bbox_max": [
-        0.3111,
-        1.236,
-        0.581
-      ]
-    },
-    "EB_Steer_Body": {
-      "material": "Body",
-      "vertices": 218,
-      "faces": 224,
-      "triangles": 432,
-      "flipped_faces_repaired": 216,
-      "bbox_min": [
-        -0.022,
-        0.0022,
-        0.6952
-      ],
-      "bbox_max": [
-        0.022,
-        0.492,
-        0.878
-      ]
-    },
-    "EB_Steer_Light": {
-      "material": "LightFront",
-      "vertices": 172,
-      "faces": 130,
-      "triangles": 232,
-      "flipped_faces_repaired": 0,
-      "bbox_min": [
-        -0.164,
-        0.809,
-        0.5012
-      ],
-      "bbox_max": [
-        0.164,
-        1.0758,
-        0.5855
-      ]
-    },
-    "EB_Tire_F": {
-      "material": "Tire",
-      "vertices": 648,
-      "faces": 648,
-      "triangles": 1296,
-      "flipped_faces_repaired": 648,
-      "bbox_min": [
-        -0.034,
-        -0.006,
-        0.356
-      ],
-      "bbox_max": [
-        0.034,
-        0.482,
-        0.844
-      ]
-    },
-    "EB_Rim_F": {
-      "material": "Metal",
-      "vertices": 380,
-      "faces": 372,
-      "triangles": 680,
-      "flipped_faces_repaired": 240,
-      "bbox_min": [
-        -0.04,
-        0.054,
-        0.417
-      ],
-      "bbox_max": [
-        0.04,
-        0.422,
-        0.783
-      ]
-    },
-    "EB_Tire_R": {
-      "material": "Tire",
-      "vertices": 648,
-      "faces": 648,
-      "triangles": 1296,
-      "flipped_faces_repaired": 648,
-      "bbox_min": [
-        -0.034,
-        -0.006,
-        -0.844
-      ],
-      "bbox_max": [
-        0.034,
-        0.482,
-        -0.356
-      ]
-    },
-    "EB_Rim_R": {
-      "material": "Metal",
-      "vertices": 380,
-      "faces": 372,
-      "triangles": 680,
-      "flipped_faces_repaired": 240,
-      "bbox_min": [
-        -0.04,
-        0.054,
-        -0.783
-      ],
-      "bbox_max": [
-        0.04,
-        0.422,
-        -0.417
-      ]
-    },
     "Rider_Shirt": {
       "material": "Shirt",
       "vertices": 1148,
@@ -359,9 +221,465 @@
         1.3225,
         -0.4275
       ]
+    },
+    "EB_Body": {
+      "material": "Body",
+      "vertices": 1314,
+      "triangles": 2084,
+      "flipped_faces_repaired": 308,
+      "bbox_min": [
+        -0.168,
+        0.237,
+        -0.812
+      ],
+      "bbox_max": [
+        0.168,
+        0.985,
+        0.5578
+      ]
+    },
+    "EB_Dark": {
+      "material": "Dark",
+      "vertices": 1954,
+      "triangles": 2668,
+      "flipped_faces_repaired": 460,
+      "bbox_min": [
+        -0.168,
+        -0.022,
+        -0.8659
+      ],
+      "bbox_max": [
+        0.168,
+        0.8671,
+        0.4439
+      ]
+    },
+    "EB_LightRear": {
+      "material": "LightRear",
+      "vertices": 196,
+      "triangles": 292,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.1273,
+        0.641,
+        -0.822
+      ],
+      "bbox_max": [
+        0.1273,
+        0.6769,
+        -0.767
+      ]
+    },
+    "EB_Metal": {
+      "material": "Metal",
+      "vertices": 2114,
+      "triangles": 2432,
+      "flipped_faces_repaired": 1002,
+      "bbox_min": [
+        -0.228,
+        0.1667,
+        -0.8156
+      ],
+      "bbox_max": [
+        0.228,
+        0.8525,
+        0.31
+      ]
+    },
+    "EB_Plate": {
+      "material": "Plate",
+      "vertices": 4,
+      "triangles": 2,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.095,
+        0.493,
+        -0.821
+      ],
+      "bbox_max": [
+        0.095,
+        0.603,
+        -0.821
+      ]
+    },
+    "EB_Rim_F": {
+      "material": "Metal",
+      "vertices": 1666,
+      "triangles": 1708,
+      "flipped_faces_repaired": 538,
+      "bbox_min": [
+        -0.09,
+        0.068,
+        0.4307
+      ],
+      "bbox_max": [
+        0.09,
+        0.408,
+        0.7693
+      ]
+    },
+    "EB_Rim_R": {
+      "material": "Metal",
+      "vertices": 1230,
+      "triangles": 1480,
+      "flipped_faces_repaired": 372,
+      "bbox_min": [
+        -0.09,
+        0.068,
+        -0.7693
+      ],
+      "bbox_max": [
+        0.09,
+        0.408,
+        -0.4307
+      ]
+    },
+    "EB_Seat": {
+      "material": "Dark",
+      "vertices": 346,
+      "triangles": 524,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.146,
+        0.733,
+        -0.49
+      ],
+      "bbox_max": [
+        0.146,
+        0.842,
+        0.105
+      ]
+    },
+    "EB_Steer_Body": {
+      "material": "Body",
+      "vertices": 266,
+      "triangles": 496,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.059,
+        -0.0044,
+        0.6848
+      ],
+      "bbox_max": [
+        0.059,
+        0.4804,
+        0.858
+      ]
+    },
+    "EB_Steer_Dark": {
+      "material": "Dark",
+      "vertices": 1296,
+      "triangles": 2072,
+      "flipped_faces_repaired": 432,
+      "bbox_min": [
+        -0.3064,
+        0.2677,
+        0.3878
+      ],
+      "bbox_max": [
+        0.3064,
+        1.2203,
+        0.6346
+      ]
+    },
+    "EB_Steer_Light": {
+      "material": "LightFront",
+      "vertices": 450,
+      "triangles": 704,
+      "flipped_faces_repaired": 0,
+      "bbox_min": [
+        -0.168,
+        0.792,
+        0.4361
+      ],
+      "bbox_max": [
+        0.168,
+        1.0444,
+        0.5637
+      ]
+    },
+    "EB_Steer_Metal": {
+      "material": "Metal",
+      "vertices": 1456,
+      "triangles": 1708,
+      "flipped_faces_repaired": 592,
+      "bbox_min": [
+        -0.3184,
+        0.144,
+        0.3838
+      ],
+      "bbox_max": [
+        0.3184,
+        1.2095,
+        0.8283
+      ]
+    },
+    "EB_Tire_F": {
+      "material": "Tire",
+      "vertices": 1288,
+      "triangles": 1568,
+      "flipped_faces_repaired": 616,
+      "bbox_min": [
+        -0.034,
+        0.0,
+        0.3601
+      ],
+      "bbox_max": [
+        0.034,
+        0.476,
+        0.8399
+      ]
+    },
+    "EB_Tire_R": {
+      "material": "Tire",
+      "vertices": 1288,
+      "triangles": 1568,
+      "flipped_faces_repaired": 616,
+      "bbox_min": [
+        -0.034,
+        0.0,
+        -0.8399
+      ],
+      "bbox_max": [
+        0.034,
+        0.476,
+        -0.3601
+      ]
     }
   },
-  "total_triangles": 21000,
-  "total_faces": 11640,
-  "rider_meshes_centered_for_bones": false
+  "total_triangles": 28394,
+  "total_faces": 5108,
+  "rider_meshes_centered_for_bones": false,
+  "topologyVersion": "hero-v3-20261219",
+  "heroV2": {
+    "generatedAt": "2026-12-19",
+    "parts": {
+      "EB_Body": {
+        "material": "Body",
+        "vertices": 1314,
+        "triangles": 2084,
+        "flipped_faces_repaired": 308,
+        "bbox_min": [
+          -0.168,
+          0.237,
+          -0.812
+        ],
+        "bbox_max": [
+          0.168,
+          0.985,
+          0.5578
+        ]
+      },
+      "EB_Dark": {
+        "material": "Dark",
+        "vertices": 1954,
+        "triangles": 2668,
+        "flipped_faces_repaired": 460,
+        "bbox_min": [
+          -0.168,
+          -0.022,
+          -0.8659
+        ],
+        "bbox_max": [
+          0.168,
+          0.8671,
+          0.4439
+        ]
+      },
+      "EB_LightRear": {
+        "material": "LightRear",
+        "vertices": 196,
+        "triangles": 292,
+        "flipped_faces_repaired": 0,
+        "bbox_min": [
+          -0.1273,
+          0.641,
+          -0.822
+        ],
+        "bbox_max": [
+          0.1273,
+          0.6769,
+          -0.767
+        ]
+      },
+      "EB_Metal": {
+        "material": "Metal",
+        "vertices": 2114,
+        "triangles": 2432,
+        "flipped_faces_repaired": 1002,
+        "bbox_min": [
+          -0.228,
+          0.1667,
+          -0.8156
+        ],
+        "bbox_max": [
+          0.228,
+          0.8525,
+          0.31
+        ]
+      },
+      "EB_Plate": {
+        "material": "Plate",
+        "vertices": 4,
+        "triangles": 2,
+        "flipped_faces_repaired": 0,
+        "bbox_min": [
+          -0.095,
+          0.493,
+          -0.821
+        ],
+        "bbox_max": [
+          0.095,
+          0.603,
+          -0.821
+        ]
+      },
+      "EB_Rim_F": {
+        "material": "Metal",
+        "vertices": 1666,
+        "triangles": 1708,
+        "flipped_faces_repaired": 538,
+        "bbox_min": [
+          -0.09,
+          0.068,
+          0.4307
+        ],
+        "bbox_max": [
+          0.09,
+          0.408,
+          0.7693
+        ]
+      },
+      "EB_Rim_R": {
+        "material": "Metal",
+        "vertices": 1230,
+        "triangles": 1480,
+        "flipped_faces_repaired": 372,
+        "bbox_min": [
+          -0.09,
+          0.068,
+          -0.7693
+        ],
+        "bbox_max": [
+          0.09,
+          0.408,
+          -0.4307
+        ]
+      },
+      "EB_Seat": {
+        "material": "Dark",
+        "vertices": 346,
+        "triangles": 524,
+        "flipped_faces_repaired": 0,
+        "bbox_min": [
+          -0.146,
+          0.733,
+          -0.49
+        ],
+        "bbox_max": [
+          0.146,
+          0.842,
+          0.105
+        ]
+      },
+      "EB_Steer_Body": {
+        "material": "Body",
+        "vertices": 266,
+        "triangles": 496,
+        "flipped_faces_repaired": 0,
+        "bbox_min": [
+          -0.059,
+          -0.0044,
+          0.6848
+        ],
+        "bbox_max": [
+          0.059,
+          0.4804,
+          0.858
+        ]
+      },
+      "EB_Steer_Dark": {
+        "material": "Dark",
+        "vertices": 1296,
+        "triangles": 2072,
+        "flipped_faces_repaired": 432,
+        "bbox_min": [
+          -0.3064,
+          0.2677,
+          0.3878
+        ],
+        "bbox_max": [
+          0.3064,
+          1.2203,
+          0.6346
+        ]
+      },
+      "EB_Steer_Light": {
+        "material": "LightFront",
+        "vertices": 450,
+        "triangles": 704,
+        "flipped_faces_repaired": 0,
+        "bbox_min": [
+          -0.168,
+          0.792,
+          0.4361
+        ],
+        "bbox_max": [
+          0.168,
+          1.0444,
+          0.5637
+        ]
+      },
+      "EB_Steer_Metal": {
+        "material": "Metal",
+        "vertices": 1456,
+        "triangles": 1708,
+        "flipped_faces_repaired": 592,
+        "bbox_min": [
+          -0.3184,
+          0.144,
+          0.3838
+        ],
+        "bbox_max": [
+          0.3184,
+          1.2095,
+          0.8283
+        ]
+      },
+      "EB_Tire_F": {
+        "material": "Tire",
+        "vertices": 1288,
+        "triangles": 1568,
+        "flipped_faces_repaired": 616,
+        "bbox_min": [
+          -0.034,
+          0.0,
+          0.3601
+        ],
+        "bbox_max": [
+          0.034,
+          0.476,
+          0.8399
+        ]
+      },
+      "EB_Tire_R": {
+        "material": "Tire",
+        "vertices": 1288,
+        "triangles": 1568,
+        "flipped_faces_repaired": 616,
+        "bbox_min": [
+          -0.034,
+          0.0,
+          -0.8399
+        ],
+        "bbox_max": [
+          0.034,
+          0.476,
+          -0.3601
+        ]
+      }
+    },
+    "total_vertices": 14868,
+    "total_triangles": 19306
+  }
 }

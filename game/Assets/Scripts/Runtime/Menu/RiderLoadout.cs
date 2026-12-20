@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// P10 角色与载具选择（主菜单 / 暂停菜单共用）：
+/// 角色与载具选择（主菜单 / 暂停菜单共用）：
 ///   - 角色：4 套下班装，改骑手 Antony 的 Topmat / Bottommat（颜色相乘，保留原贴图）；
-///   - 载具：5 套车漆，改电鸡 EBDetail_Body 的 _BaseColor / _Smoothness（保留 V3 漆面法线贴图）；
-///   - 选择写入 PlayerPrefs，进入城市模式或重载场景后自动套用；选择面板点击即实时预览。
-/// 不依赖 Vehicles/ 车载车库（并行会话产物），独立可用。
+///   - 载具：10 款电鸡统一由 VehicleGarage + vehicle_catalog.json 管理（漆色、配件、参数、存档），
+///     本类不再改电鸡车身材质，避免与 VehicleAppearance 的 MaterialPropertyBlock 互相覆盖。
+///   - 角色选择写入 PlayerPrefs，进入城市模式或重载场景后自动套用。
+/// 说明：PaintDef / SetPaint 等旧 API 仅为兼容 P10 探针源文件保留，UI 与实车不再使用。
 /// </summary>
 public static class RiderLoadout
 {
@@ -169,6 +170,7 @@ public sealed class RiderLoadoutView : MonoBehaviour
     private RiderController _rider;
     private string _lastAppliedKey = "";
     public string LastStatus { get; private set; } = "not-applied";
+    // 旧 P10 探针字段（兼容编译）；电鸡漆色已统一由 VehicleGarage 管理，这里恒为 0/false。
     public int PaintSlots { get; private set; }
     public int TopSlots { get; private set; }
     public int BottomSlots { get; private set; }
@@ -188,8 +190,8 @@ public sealed class RiderLoadoutView : MonoBehaviour
     private void Update()
     {
         // 场景重载后组件是在 sceneLoaded 回调里现场挂上的，Start 协程可能错过首帧；
-        // 这里做幂等兜底：未套用或选项变化时补一次 ApplyNow。
-        string key = RiderLoadout.OutfitIndex + ":" + RiderLoadout.PaintIndex;
+        // 这里做幂等兜底：未套用或装扮变化时补一次 ApplyNow（车漆由 VehicleGarage 负责）。
+        string key = RiderLoadout.OutfitIndex.ToString();
         if (_lastAppliedKey == key && LastStatus != "not-applied") return;
         ApplyNow();
     }
@@ -206,9 +208,8 @@ public sealed class RiderLoadoutView : MonoBehaviour
         }
 
         int oi = RiderLoadout.OutfitIndex;
-        int pi = RiderLoadout.PaintIndex;
         RiderLoadout.OutfitDef outfit = RiderLoadout.GetOutfit(oi);
-        RiderLoadout.PaintDef paint = RiderLoadout.GetPaint(pi);
+        RiderLoadout.PaintDef legacyPaint = RiderLoadout.GetPaint(RiderLoadout.PaintIndex);
 
         int changed = 0;
         for (int i = 0; i < _slots.Count; i++)
@@ -221,12 +222,7 @@ public sealed class RiderLoadoutView : MonoBehaviour
                 slot.work.hideFlags = HideFlags.DontSave;
                 slot.work.name = slot.original.name + "_Loadout";
             }
-            if (slot.kind == 0)
-            {
-                SetColor(slot.work, paint.color);
-                if (slot.work.HasProperty("_Smoothness")) slot.work.SetFloat("_Smoothness", paint.smoothness);
-            }
-            else if (slot.kind == 1)
+            if (slot.kind == 1)
             {
                 SetColor(slot.work, outfit.top);
             }
@@ -239,27 +235,24 @@ public sealed class RiderLoadoutView : MonoBehaviour
                 slot.renderer.sharedMaterial = slot.work;
                 changed++;
             }
-            else
-            {
-                // 同一 material 实例换了颜色，无需重挂
-            }
         }
 
-        HasPaint = PaintSlots > 0;
+        PaintSlots = 0;
+        HasPaint = false;
         HasTop = TopSlots > 0;
         HasBottom = BottomSlots > 0;
-        AppliedPaintColor = paint.color;
+        AppliedPaintColor = legacyPaint.color;
         AppliedTopColor = outfit.top;
         AppliedBottomColor = outfit.bottom;
-        _lastAppliedKey = oi + ":" + pi;
-        LastStatus = "outfit=" + outfit.name + " (top=" + TopSlots + ") paint=" + paint.name
-            + " (body=" + PaintSlots + ") bottom=" + BottomSlots + " changed=" + changed;
+        _lastAppliedKey = oi.ToString();
+        LastStatus = "outfit=" + outfit.name + " (top=" + TopSlots + ") bottom=" + BottomSlots + " changed=" + changed;
     }
 
     private void Collect()
     {
         _slots.Clear();
-        PaintSlots = TopSlots = BottomSlots = 0;
+        PaintSlots = 0;
+        TopSlots = BottomSlots = 0;
         if (_rider == null) _rider = GetComponent<RiderController>();
         Transform root = _rider != null ? _rider.visualRoot : null;
         if (root == null && _rider != null) root = _rider.transform;
@@ -277,20 +270,16 @@ public sealed class RiderLoadoutView : MonoBehaviour
                 if (mat == null) continue;
                 string mn = mat.name ?? "";
                 int kind = -1;
-                if (mn == "EBDetail_Body" || mn.StartsWith("M0Art_Paint_", StringComparison.OrdinalIgnoreCase))
-                    kind = 0;
-                else if (mn.IndexOf("Topmat", StringComparison.OrdinalIgnoreCase) >= 0)
+                // 只接管骑手上衣/裤子；电鸡车身（EBDetail_Body / M0Art_Paint_*）留给 VehicleAppearance，
+                // 不能在这里克隆材质改名（会让 VehicleAppearance.IsBodyMaterial 识别不到车身）。
+                if (mn.IndexOf("Topmat", StringComparison.OrdinalIgnoreCase) >= 0)
                     kind = 1;
                 else if (mn.IndexOf("Bottommat", StringComparison.OrdinalIgnoreCase) >= 0)
                     kind = 2;
                 if (kind < 0) continue;
-                // 已是我们克隆的材质（第二次进入同一物体）时从它恢复原始引用不可行，直接跳过并复用现有 material。
                 if (mn.EndsWith("_Loadout", StringComparison.Ordinal))
                 {
                     MatSlot existing = new MatSlot { renderer = r, original = mat, work = mat, kind = kind };
-                    // 用现有材质作为基底继续调色（不重复克隆）。
-                    existing.original = mat;
-                    existing.work = mat;
                     _slots.Add(existing);
                     CountKind(kind);
                     continue;

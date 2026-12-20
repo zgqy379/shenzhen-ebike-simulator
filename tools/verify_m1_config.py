@@ -71,8 +71,11 @@ WEB_KEYS = {
     'heavy_rain.brakeDistanceMultiplier': 'stormBrakeMul',
 }
 
+# C10 只校验产品工程里的 .meta。临时导入/并行工作树副本会携带同一批 guid，
+# 把它们算进来会产生成百上千条「重复 guid」假警报（2026-12-18 实测 658 条）。
 SKIP_DIRS = {'.git', 'Library', 'Temp', 'Obj', 'Logs', 'Build', 'Builds', 'UserSettings',
-             'MemoryCaptures', 'obj', 'node_modules', '.worktrees', '__pycache__', '.box-agent'}
+             'MemoryCaptures', 'obj', 'node_modules', '.worktrees', '__pycache__', '.box-agent',
+             '.box-agent-scratch', '.autoclaw-scratch', '.temp'}
 
 failures = []
 notes = []

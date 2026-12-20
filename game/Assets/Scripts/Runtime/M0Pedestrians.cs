@@ -37,6 +37,8 @@ public sealed class M0Pedestrians : MonoBehaviour
     private sealed class Ped
     {
         public float x, z, dir, speed, phase, height, sway;
+        // R-03 复核（2026-12-20）：baseX 为原本的人行道站位，dx 为给追尾镜头/骑手让路时的外移量（靠商铺一侧避让，回位平滑）
+        public float baseX, dx;
         public bool umbrella;
         public Transform holder, model, umb;
         public Animation anim;
@@ -138,11 +140,16 @@ public sealed class M0Pedestrians : MonoBehaviour
         {
             Ped p = new Ped();
             bool left = i % 2 == 0; // Web: side = i%2===0 ? -1 : 1
-            float x = left ? -7.4f + Rng() * 1.4f : 6.0f + Rng() * 1.5f;
+            p.dir = Rng() < 0.5f ? 1f : -1f;
+            // R-03 复核（2026-12-20）：原站位 [-7.4,-6.0] / [6.0,7.5] 离追尾镜头横向仅 ~1.6 m，Q 版大脑袋会糊在画面右下角；
+            // 收窄到人行道靠商铺一侧（人行道 x∈[5.3,8.3]），并按行走方向分内/外两条线（同侧对向行人不再面对面重叠穿模）：
+            //   右：朝 +z 走内线 [6.9,7.3]，朝 -z 走外线 [7.45,7.85]；左：朝 +z 走外线 [-7.85,-7.45]，朝 -z 走内线 [-7.3,-6.9]
+            float x;
+            if (left) x = p.dir > 0f ? -7.85f + Rng() * 0.4f : -7.3f + Rng() * 0.4f;
+            else x = p.dir > 0f ? 6.9f + Rng() * 0.4f : 7.45f + Rng() * 0.4f;
             float z = 10f + (i / 2) * 27f + Rng() * 14f;
             if (z > 192f) z = 192f;
-            p.x = x; p.z = z;
-            p.dir = Rng() < 0.5f ? 1f : -1f;
+            p.x = x; p.baseX = x; p.dx = 0f; p.z = z;
             p.speed = 1.05f + Rng() * 0.55f;
             p.phase = Rng() * MathHelperTwoPi;
             p.height = 0.92f + Rng() * 0.16f;
@@ -212,7 +219,7 @@ public sealed class M0Pedestrians : MonoBehaviour
         SharedMaterials = sharedSet.Count;
         Visible = true;
         LastStatus = string.Format(CultureInfo.InvariantCulture,
-            "peds(count={0}, umbrellaCarriers={1}, parts={2}, sharedMaterials={3}, skeletal={4}, walkAnims={5}, shader={6}, sidewalkX=[-7.4,-6.0]&[6.0,7.5])",
+            "peds(count={0}, umbrellaCarriers={1}, parts={2}, sharedMaterials={3}, skeletal={4}, walkAnims={5}, shader={6}, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)",
             _peds.Count, UmbrellaCarriers, BodyParts, SharedMaterials, SkeletalCount, WalkAnimCount, lit.name);
         Debug.Log("[Pedestrians] " + LastStatus);
     }
@@ -343,19 +350,19 @@ public sealed class M0Pedestrians : MonoBehaviour
         bool showUmb = _umbrellaOverride && RainValue > 0.3f;
         UmbrellaVisible = showUmb;
 
-        float playerZ = 40f;
+        float playerZ = 40f, playerX = 4.4f;
         if (_rider == null) _rider = FindObjectOfType<RiderController>();
-        if (_rider != null) playerZ = _rider.transform.position.z;
+        if (_rider != null) { playerZ = _rider.transform.position.z; playerX = _rider.transform.position.x; }
         else
         {
             if (_camCache == null) _camCache = Camera.main;
-            if (_camCache != null) playerZ = _camCache.transform.position.z;
+            if (_camCache != null) { playerZ = _camCache.transform.position.z; playerX = _camCache.transform.position.x; }
         }
 
-        for (int i = 0; i < _peds.Count; i++) UpdatePed(_peds[i], dt, showUmb, playerZ);
+        for (int i = 0; i < _peds.Count; i++) UpdatePed(_peds[i], dt, showUmb, playerZ, playerX);
     }
 
-    private void UpdatePed(Ped p, float dt, bool showUmb, float playerZ)
+    private void UpdatePed(Ped p, float dt, bool showUmb, float playerZ, float playerX = 4.4f)
     {
         if (dt > 0f)
         {
@@ -366,11 +373,26 @@ public sealed class M0Pedestrians : MonoBehaviour
                 p.z = p.dir > 0f ? playerZ - 58f - Rng() * 26f : playerZ + 46f + Rng() * 20f;
                 p.z = Mathf.Clamp(p.z, 6f, 194f);
             }
+            // R-03 复核：骑手/追尾镜头 9 m 内有行人时，让他靠商铺一侧让出 3.0 m 横向净空；离开后平滑回到原站位
+            float side = p.baseX >= playerX ? 1f : -1f; // 同侧：行人在骑手右/左侧
+            bool sameSide = (p.baseX >= 0f) == (playerX >= 0f);
+            float targetDx = 0f;
+            if (sameSide && Mathf.Abs(p.z - playerZ) < 9f)
+            {
+                float lateral = Mathf.Abs(p.baseX - playerX);
+                if (lateral < 3.0f) targetDx = side * (3.0f - lateral);
+                float limit = side > 0f ? 8.0f : -8.0f; // 不贴进商铺立面
+                float nx = p.baseX + targetDx;
+                if (side > 0f) nx = Mathf.Min(nx, limit); else nx = Mathf.Max(nx, limit);
+                targetDx = nx - p.baseX;
+            }
+            p.dx = Mathf.MoveTowards(p.dx, targetDx, dt * (targetDx != 0f ? 2.2f : 0.9f));
         }
 
         float stride = Mathf.Sin(_t * p.speed * 4.2f + p.phase);
         float bob = Mathf.Abs(Mathf.Cos(_t * p.speed * 4.2f + p.phase)) * 0.012f;
         float ry = p.dir > 0f ? 0f : 180f;
+        float px = p.baseX + p.dx;
 
         bool bodyOn = Visible && (_partMask & 7) != 0;
         SetGoActive(p.holder.gameObject, bodyOn);
@@ -380,14 +402,14 @@ public sealed class M0Pedestrians : MonoBehaviour
         if (bodyOn)
         {
             float swayDeg = p.sway * 2.2f * Mathf.Sin(_t * 1.1f + p.phase);
-            p.holder.position = new Vector3(p.x, YBase + bob, p.z);
+            p.holder.position = new Vector3(px, YBase + bob, p.z);
             p.holder.rotation = Quaternion.Euler(0f, ry, swayDeg);
         }
         if (umbOn)
         {
             float tiltX = 0.07f * Mathf.Sin(_t * 2.2f + p.phase) + p.dir * 0.04f;
             float tiltZ = p.sway * 0.08f * Mathf.Sin(_t * 1.4f + p.phase);
-            p.umb.position = new Vector3(p.x + 0.1f, YBase + 1.78f * p.height + bob - 0.10f, p.z + 0.06f * p.dir);
+            p.umb.position = new Vector3(px + 0.1f, YBase + 1.78f * p.height + bob - 0.10f, p.z + 0.06f * p.dir);
             p.umb.rotation = Quaternion.Euler(tiltX * Mathf.Rad2Deg, ry, tiltZ * Mathf.Rad2Deg);
         }
     }

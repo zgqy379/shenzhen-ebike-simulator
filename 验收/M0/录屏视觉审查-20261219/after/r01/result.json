@@ -1,0 +1,222 @@
+{
+  "tag": "r01",
+  "errs": [],
+  "runs": [
+    {
+      "name": "r01-motorlane",
+      "expectId": "R01",
+      "seconds": 40,
+      "events": [
+        {
+          "id": "R01",
+          "atSec": 2.7,
+          "walletBefore": 50,
+          "resolvedAt": 3.6,
+          "walletAfter": 0,
+          "fines": 1
+        },
+        {
+          "id": "R04",
+          "atSec": 33.3,
+          "walletBefore": 0,
+          "resolvedAt": 34.1,
+          "walletAfter": 0,
+          "fines": 1
+        }
+      ],
+      "shots": [
+        "r01-motorlane-card.jpg"
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "x": 2,
+          "z": -300.2,
+          "speed": 4.18,
+          "wallet": 50
+        },
+        {
+          "t": 6.3,
+          "x": 2,
+          "z": -335.5,
+          "speed": 6.94,
+          "wallet": 0
+        },
+        {
+          "t": 11.8,
+          "x": 2,
+          "z": -373.4,
+          "speed": 6.94,
+          "wallet": 0
+        },
+        {
+          "t": 17.1,
+          "x": 2,
+          "z": -410.7,
+          "speed": 6.94,
+          "wallet": 0
+        },
+        {
+          "t": 22.5,
+          "x": 2,
+          "z": -448.2,
+          "speed": 6.94,
+          "wallet": 0
+        },
+        {
+          "t": 27.9,
+          "x": 2,
+          "z": -485.6,
+          "speed": 6.94,
+          "wallet": 0
+        },
+        {
+          "t": 34.3,
+          "x": 2,
+          "z": -521,
+          "speed": 1.67,
+          "wallet": 0
+        },
+        {
+          "t": 39.7,
+          "x": 2,
+          "z": -530,
+          "speed": 1.67,
+          "wallet": 0
+        }
+      ],
+      "end": {
+        "wallet": 0,
+        "fines": 1,
+        "status": 68,
+        "seen": {
+          "R01": true,
+          "R06": false
+        },
+        "eventsResolved": 2
+      }
+    },
+    {
+      "name": "r06-wrongway",
+      "expectId": "R06",
+      "seconds": 40,
+      "events": [
+        {
+          "id": "R06",
+          "kind": "auto",
+          "atSec": 2.2,
+          "walletAfter": -50,
+          "fines": 2,
+          "resolvedAt": 2.2
+        }
+      ],
+      "shots": [],
+      "samples": [
+        {
+          "t": 0,
+          "x": -7,
+          "z": -249.8,
+          "speed": 4.2,
+          "wallet": 0
+        },
+        {
+          "t": 5.4,
+          "x": -7,
+          "z": -215.4,
+          "speed": 6.94,
+          "wallet": -50
+        },
+        {
+          "t": 10.8,
+          "x": -7,
+          "z": -177.8,
+          "speed": 6.94,
+          "wallet": -50
+        },
+        {
+          "t": 16.2,
+          "x": -7,
+          "z": -140.5,
+          "speed": 6.94,
+          "wallet": -50
+        },
+        {
+          "t": 21.6,
+          "x": -7,
+          "z": -102.7,
+          "speed": 6.94,
+          "wallet": -50
+        },
+        {
+          "t": 27,
+          "x": -7,
+          "z": -65.4,
+          "speed": 6.94,
+          "wallet": -50
+        },
+        {
+          "t": 32.4,
+          "x": -7,
+          "z": -47.3,
+          "speed": 2.78,
+          "wallet": -50
+        },
+        {
+          "t": 37.7,
+          "x": -7,
+          "z": -32.5,
+          "speed": 2.78,
+          "wallet": -50
+        }
+      ],
+      "end": {
+        "wallet": -50,
+        "fines": 2,
+        "status": 63,
+        "seen": {
+          "R01": true,
+          "R06": true
+        },
+        "eventsResolved": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "R01 只触发一次（40 s 持续在机动车道）",
+      "pass": true,
+      "got": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "check": "R01 后钱包只扣一次 50",
+      "pass": true,
+      "got": {
+        "before": 50,
+        "after": 0,
+        "end": 0,
+        "fines": 1
+      }
+    },
+    {
+      "check": "R06 只触发一次（40 s 持续逆行）",
+      "pass": true,
+      "got": [
+        "R06"
+      ]
+    },
+    {
+      "check": "R06 全程只扣一次 50",
+      "pass": true,
+      "got": {
+        "walletBefore": 0,
+        "walletEnd": -50,
+        "finesBefore": 1,
+        "finesEnd": 2
+      }
+    }
+  ],
+  "pass": true
+}

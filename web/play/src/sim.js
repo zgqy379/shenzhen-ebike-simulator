@@ -101,7 +101,8 @@ export function computeEnding(s) {
   };
   if (s.battery <= 0 || s.wallet < 0) return {
     id: 'push-home', title: '推车回家',
-    sub: `电量和钱包都见底了。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。`
+    // W-11：钱包为负时明确说明是「罚款欠费」，而不是含糊的「钱包见底」
+    sub: `${s.wallet < 0 ? `一路罚款把钱包扣成了负数（欠 ¥${-s.wallet}）` : '电量见底'}${s.battery <= 0 && s.wallet < 0 ? '，电量也耗尽了' : ''}。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。`
   };
   if (s.fines >= 2) return {
     id: 'fines', title: '罚款单',
@@ -138,7 +139,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
     wallet: cfg.walletStartYuan, clockSec: startClock, rideSec: 0,
     fines: 0, crashes: 0, stun: 0, invuln: 0,
-    offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
+    // W-14（R-01 复核）：违规触发的 R01/R06 每局各只触发一次，避免一直骑在机动车道/逆行时每 ~10 s 循环弹同一张卡并重复扣款
+    offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0, violationSeen: { R01: false, R06: false },
     eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length,
     eco: false, finishedAt: null, shopsVisited: [], shopPrompt: null, purchased: 0
   };
@@ -174,7 +176,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       phase: 'ready', section: 'S1', pushing: false, r04Shown: false, visitedSections: ['S1'], x: ROUTE.startX, z: ROUTE.startZ, heading: 0, speed: 0, lean: 0,
       wheelAngle: 0, distance: 0, battery: cfg.batteryStartPercent, status: cfg.statusStart,
       wallet: cfg.walletStartYuan, clockSec: typeof opts.clockSec === 'number' ? opts.clockSec : startClock, rideSec: 0,
-      fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0,
+      fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0, violationSeen: { R01: false, R06: false },
       eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length, eco: false, finishedAt: null,
       shopsVisited: [], shopPrompt: null, purchased: 0
     });
@@ -327,6 +329,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     }
     if (banner) return;
     if (!autoEvents) return;
+    // 2026-12-19 录屏审查 W-06：最后 20 m（家门口前）不再弹新的自动事件，避免骑着「房东催租」这类卡片到达终点、把到家画面和结算挡住
+    if (st.z <= ROUTE.endZ + 20) return;
     eventTimer -= dt;
     if (eventTimer <= 0) {
       openEvent(pickAutoEvent());
@@ -510,12 +514,13 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     const wrongWay = Math.abs(normHeading) > Math.PI * 0.55 && st.speed > 1.5;
     st.wrongWayTime = wrongWay ? st.wrongWayTime + d : Math.max(0, st.wrongWayTime - d * 2);
     if (st.violationCooldown <= 0 && !activeEvent && !banner) {
+      // W-14（R-01 复核）：每局每种违规只自动执法一次；之后再犯只保留 HUD 规则预警条（驶入机动车道/逆行提示），不再循环弹卡扣款
       if (st.wrongWayTime > 2.0) {
-        st.wrongWayTime = 0; st.violationCooldown = 8;
-        triggerEvent('R06');
+        st.wrongWayTime = 0;
+        if (!st.violationSeen.R06) { st.violationSeen.R06 = true; st.violationCooldown = 8; triggerEvent('R06'); }
       } else if (st.offLaneTime > 2.5) {
-        st.offLaneTime = 0; st.violationCooldown = 8;
-        triggerEvent('R01');
+        st.offLaneTime = 0;
+        if (!st.violationSeen.R01) { st.violationSeen.R01 = true; st.violationCooldown = 8; triggerEvent('R01'); }
       }
     }
 

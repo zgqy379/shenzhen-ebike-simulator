@@ -32,7 +32,9 @@ function makeTexture(canvas, srgb, renderer) {
   return t;
 }
 
-/* ---------- 立面贴图：瓷砖墙 + 窗格 + 空调机位 + 水渍 ---------- */
+/* ---------- 立面贴图：瓷砖墙 + 窗格 + 空调机位 + 水渍 ----------
+ * 一张贴图代表一个「开间模数」（6 m × 9 m 的墙面单元），
+ * 贴到建筑上时按建筑尺寸设 repeat，保证窗格尺寸符合真实尺度。 */
 function makeFacade(rnd, opts, renderer) {
   const W = 256, H = 512;
   const [c, g] = canvas2d(W, H);
@@ -48,59 +50,64 @@ function makeFacade(rnd, opts, renderer) {
   for (let y = 0; y < H; y += tile) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
   for (let x = 0; x < W; x += tile) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
 
-  // 窗格
+  // 窗格：4 列 × 8 行，每格约 1.5 m × 1.1 m
   const cols = 4, rows = 8;
-  const lit = new Set();
   for (let r = 0; r < rows; r++) {
     for (let col = 0; col < cols; col++) {
-      const x = 12 + col * 60, y = 18 + r * 62;
-      const w = 42, h = 34;
-      g.fillStyle = 'rgba(20,24,30,0.92)'; g.fillRect(x, y, w, h);
-      g.strokeStyle = 'rgba(255,255,255,0.10)'; g.strokeRect(x + .5, y + .5, w - 1, h - 1);
-      // 窗内：随机亮灯（自发光贴图）
-      if (rnd() < 0.55) {
-        lit.add(r + ':' + col);
-        const warm = rnd() < 0.7;
-        const c1 = warm ? [255, 196, 120] : [150, 200, 255];
-        const a = 0.55 + rnd() * 0.45;
+      const cw = W / cols, ch = H / rows;
+      const x = col * cw + cw * 0.22, y = r * ch + ch * 0.16;
+      const w = cw * 0.56, h = ch * 0.52;
+      g.fillStyle = 'rgba(16,20,26,0.95)'; g.fillRect(x, y, w, h);
+      g.strokeStyle = 'rgba(255,255,255,0.14)'; g.strokeRect(x + .5, y + .5, w - 1, h - 1);
+      // 窗内：随机亮灯（进自发光贴图）
+      if (rnd() < 0.5) {
+        const warm = rnd() < 0.72;
+        const c1 = warm ? [255, 198, 128] : [156, 202, 255];
+        const a = 0.5 + rnd() * 0.5;
         eg.fillStyle = `rgba(${c1[0]},${c1[1]},${c1[2]},${a})`;
-        eg.fillRect(x + 3, y + 3, w - 6, h - 6);
-        g.fillStyle = `rgba(${c1[0]},${c1[1]},${c1[2]},0.22)`;
-        g.fillRect(x + 3, y + 3, w - 6, h - 6);
+        eg.fillRect(x + 2, y + 2, w - 4, h - 4);
+        g.fillStyle = `rgba(${c1[0]},${c1[1]},${c1[2]},0.20)`;
+        g.fillRect(x + 2, y + 2, w - 4, h - 4);
       }
       // 窗框分隔
-      g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x + w / 2 - 1, y, 2, h);
+      g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(x + w / 2 - 1, y, 2, h);
       // 防盗栏（城中村特征）
-      if (rnd() < 0.4) {
-        g.strokeStyle = 'rgba(30,34,40,0.7)'; g.lineWidth = 1;
+      if (rnd() < 0.35) {
+        g.strokeStyle = 'rgba(28,32,38,0.75)'; g.lineWidth = 1;
         for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(x + i * w / 5, y); g.lineTo(x + i * w / 5, y + h); g.stroke(); }
       }
+      // 窗台
+      g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x - 2, y + h, w + 4, 3);
     }
   }
 
   // 空调外机位：墙上浅色方块 + 阴影
-  for (let i = 0; i < 14; i++) {
-    const x = 6 + Math.floor(rnd() * 4) * 60 + rnd() * 8;
-    const y = 24 + Math.floor(rnd() * 8) * 62 + rnd() * 10;
-    g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(x + 3, y + 3, 26, 20);
-    g.fillStyle = 'rgba(206,210,214,0.92)'; g.fillRect(x, y, 26, 20);
-    g.strokeStyle = 'rgba(90,95,100,0.9)'; g.lineWidth = 1;
-    g.beginPath(); g.arc(x + 13, y + 10, 7, 0, TAU); g.stroke();
+  for (let i = 0; i < 10; i++) {
+    const cw = W / cols, ch = H / rows;
+    const x = Math.floor(rnd() * cols) * cw + cw * 0.5;
+    const y = Math.floor(rnd() * rows) * ch + ch * 0.6;
+    g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(x + 3, y + 3, 24, 18);
+    g.fillStyle = 'rgba(198,202,206,0.9)'; g.fillRect(x, y, 24, 18);
+    g.strokeStyle = 'rgba(88,93,98,0.9)'; g.lineWidth = 1;
+    g.beginPath(); g.arc(x + 12, y + 9, 6, 0, TAU); g.stroke();
   }
 
   // 水渍 / 泛潮
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 22; i++) {
     const x = rnd() * W, y = rnd() * H, r = 8 + rnd() * 40;
     const rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, 'rgba(30,34,36,0.16)'); rg.addColorStop(1, 'rgba(30,34,36,0)');
+    rg.addColorStop(0, 'rgba(34,38,40,0.14)'); rg.addColorStop(1, 'rgba(34,38,40,0)');
     g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
   }
   // 底部返潮（回南天口径）
-  const wet = g.createLinearGradient(0, H, 0, H - 120);
-  wet.addColorStop(0, 'rgba(40,48,52,0.45)'); wet.addColorStop(1, 'rgba(40,48,52,0)');
-  g.fillStyle = wet; g.fillRect(0, H - 120, W, 120);
+  const wet = g.createLinearGradient(0, H, 0, H - 90);
+  wet.addColorStop(0, 'rgba(42,50,54,0.4)'); wet.addColorStop(1, 'rgba(42,50,54,0)');
+  g.fillStyle = wet; g.fillRect(0, H - 90, W, 90);
 
-  return { map: makeTexture(c, true, renderer), emissive: makeTexture(e, true, renderer) };
+  const map = makeTexture(c, true, renderer);
+  const emissive = makeTexture(e, true, renderer);
+  map.wrapS = map.wrapT = emissive.wrapS = emissive.wrapT = THREE.RepeatWrapping;
+  return { map, emissive };
 }
 
 /* ---------- 霓虹招牌贴图 ---------- */

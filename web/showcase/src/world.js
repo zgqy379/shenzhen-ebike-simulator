@@ -950,7 +950,9 @@ function buildLamps(scene, glowTex) {
 function buildStreetDressing(scene) {
   const grp = new THREE.Group();
   const rnd = makeRng(5150);
-  const barkMat = new THREE.MeshStandardMaterial({ color: 0x1d1610, roughness: 0.95, envMapIntensity: 0.2 });
+  // 2026-12-19 录屏审查 W-08：树皮原为 0x1d1610（近乎纯黑），在阴影/夜景立面衬托下完全看不见，只剩树冠像一团绿色悬在半空。
+  // 改为可辨认的暖棕树皮 + 加粗树干/分枝，树冠中心与主干顶端拉近，任何光线下都能读出「树干—分枝—树冠」的连接。
+  const barkMat = new THREE.MeshStandardMaterial({ color: 0x5e4835, roughness: 0.92, envMapIntensity: 0.15 });
   const leafMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.25 });
 
   const EXT = STREET.length > 300;
@@ -967,13 +969,14 @@ function buildStreetDressing(scene) {
   for (const [tx, tz] of treePos) {
     const h = 3.75 + rnd() * 0.65;
     const lean = (rnd() - 0.5) * 0.2;
-    trunkGeos.push(xf(new THREE.CylinderGeometry(0.085, 0.185, h, 9), tx, 0.142 + h / 2, tz, 0, 0, lean));
+    // 树干：底径 0.24 / 顶径 0.12（旧 0.185/0.085 在 30 m 外不足 2 px，读不出树干）
+    trunkGeos.push(xf(new THREE.CylinderGeometry(0.12, 0.24, h, 10), tx, 0.142 + h / 2, tz, 0, 0, lean));
     for (let b = 0; b < 4; b++) {
       const ang = rnd() * PI * 2;
       const bx = tx + Math.cos(ang) * 0.85, bz = tz + Math.sin(ang) * 0.85;
-      trunkGeos.push(cylBetweenG([tx + lean * 0.5, 0.142 + h * 0.8, tz], [bx, 0.142 + h + 1.15, bz], 0.05, 6));
+      trunkGeos.push(cylBetweenG([tx + lean * 0.5, 0.142 + h * 0.78, tz], [bx, 0.142 + h + 1.2, bz], 0.075, 6));
     }
-    const cy = 0.142 + h + 1.25;
+    const cy = 0.142 + h + 1.12; // 树冠中心下移 0.13 m，让主冠底缘包住主干顶端
     const blobs = 15;
     for (let i = 0; i < blobs; i++) {
       // 中心大团 + 周围卫星团，形成连贯不规则树冠
@@ -1367,12 +1370,47 @@ function buildScooter(aniso) {
   chinVent.position.set(0, 1.41, -0.172); radd(chinVent);
   group.add(rider);
 
+  // —— 推车步行者（2026-12-19 录屏审查 W-05）——
+  // S4 电子市场步行街「禁行电动车，只能推车」时旧版仍显示坐姿骑手，规则与画面矛盾。
+  // 新增站在车左侧扶把推行的步行者（同款外套/反光条/全盔；髋-膝两段关节 + 摆臂，随轮角摆动），推行时与坐姿骑手互斥显示。
+  const walker = new THREE.Group();
+  walker.position.set(-0.46, 0, 0.02); walker.visible = false; group.add(walker);
+  const wadd = (m, parent = walker) => { m.castShadow = true; parent.add(m); return m; };
+  wadd(capsuleBetween([0, 0.94, 0.02], [0, 1.34, -0.04], 0.16, mats.jacket, 12));
+  const wCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.09, 12), mats.jacketDark); wCollar.position.set(0, 1.42, -0.04); wadd(wCollar);
+  for (const yy of [1.02, 1.14]) { const strip = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.022), mats.reflect); strip.position.set(0, yy, 0.185); strip.rotation.x = 0.1; wadd(strip); }
+  wadd(new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.07, 0.1, 10), mats.plastic)).position.set(0, 1.44, -0.04);
+  const wHelmet = new THREE.Mesh(new THREE.SphereGeometry(0.168, 26, 18), mats.helmet); wHelmet.scale.set(1.0, 1.0, 1.07); wHelmet.position.set(0, 1.57, -0.05); wadd(wHelmet);
+  const wHStripe = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.022, 0.27), mats.paintAccent); wHStripe.position.set(0, 1.732, -0.05); wadd(wHStripe);
+  const wVisor = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 14), mats.visor); wVisor.scale.set(0.128, 0.062, 0.08); wVisor.position.set(0, 1.58, -0.175); wadd(wVisor);
+  const wChin = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.135, 4, 10), mats.helmet); wChin.rotation.z = PI / 2; wChin.position.set(0, 1.472, -0.138); wadd(wChin);
+  // 右手扶住左车把（车把在 group 坐标 (-0.28, 1.055, -0.37) → walker 局部 (+0.18, 1.055, -0.39)）
+  wadd(capsuleBetween([0.17, 1.32, -0.02], [0.25, 1.14, -0.13], 0.06, mats.jacket));
+  wadd(capsuleBetween([0.25, 1.14, -0.13], [0.18, 1.06, -0.37], 0.054, mats.jacket));
+  wadd(capsuleBetween([0.235, 1.15, -0.12], [0.25, 1.1, -0.2], 0.062, mats.jacketDark));
+  const wGloveR = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.05, 4, 10), mats.jacketDark); wGloveR.rotation.z = PI / 2; wGloveR.position.set(0.18, 1.06, -0.385); wadd(wGloveR);
+  // 左臂：以肩为轴自然摆动
+  const armL = new THREE.Group(); armL.position.set(-0.18, 1.32, -0.02); walker.add(armL);
+  wadd(capsuleBetween([0, 0, 0], [-0.06, -0.2, -0.05], 0.06, mats.jacket), armL);
+  wadd(capsuleBetween([-0.06, -0.2, -0.05], [-0.05, -0.36, -0.18], 0.054, mats.jacket), armL);
+  const wGloveL = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.055, 4, 10), mats.jacketDark); wGloveL.rotation.x = 0.9; wGloveL.position.set(-0.05, -0.39, -0.21); wadd(wGloveL, armL);
+  // 双腿：髋-膝两段关节
+  function wLeg(sx) {
+    const hip = new THREE.Group(); hip.position.set(sx * 0.095, 0.92, 0.0); walker.add(hip);
+    wadd(capsuleBetween([0, 0, 0], [0, -0.42, 0], 0.085, mats.pants), hip);
+    const knee = new THREE.Group(); knee.position.set(0, -0.42, 0); hip.add(knee);
+    wadd(capsuleBetween([0, 0, 0], [0, -0.4, 0], 0.072, mats.pants), knee);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.105, 0.27), mats.plastic); boot.position.set(0, -0.44, -0.05); wadd(boot, knee);
+    return { hip, knee };
+  }
+  const legL = wLeg(-1), legR = wLeg(1);
+
   // 外卖箱挂点
   const boxAnchor = new THREE.Group();
   boxAnchor.position.set(0, 0.765, 0.7);
   group.add(boxAnchor);
 
-  group.userData = { wheels: [wf, wr], boxAnchor, mats, shield, screen, rider, mirrors };
+  group.userData = { wheels: [wf, wr], boxAnchor, mats, shield, screen, rider, walker, walkParts: { armL, legL, legR }, mirrors };
   return group;
 }
 

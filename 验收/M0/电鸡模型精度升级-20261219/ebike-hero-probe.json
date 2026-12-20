@@ -1,0 +1,45 @@
+{
+  "generatedBy": "EbikeHeroProbe（团结引擎编辑器批处理，Camera.Render 直出，非 Play 模式）",
+  "date": "2026-12-19",
+  "asset": "EB_电鸡精细（hero-v3-20261219）",
+  "prefab": "Assets/Models/EbikeDetail/EB_电鸡精细.prefab",
+  "scene": "临时空场景 + 四灯影棚（右前上暖主光/左前冷补光/左后上冷轮廓光/正面柔光）+ 实时反射探针 + ACES/Bloom/Vignette/ColorAdjustments 后期；地面深灰纯漫反射影棚地胶（关闭高光与环境反射）；首帧前预热两次渲染",
+  "hiddenLegacyNodes": 6,
+  "note": "仅拍电鸡本体：隐藏旧骑手 5 网格（运行时由 RiderAntony 替换）与外卖箱（配送变体才激活）；不影响 prefab 本身",
+  "resolution": [1600, 1000],
+  "materials": {
+    "bodyNormal": true,
+    "darkNormalAndMask": true,
+    "metalNormalAndMask": true,
+    "tireNormal": true,
+    "plateBaseMap": true,
+    "plateRendererActive": true,
+    "paintVariantsNormalCount": 5,
+    "activeRenderersScooterOnly": 13,
+    "missingMaterialCount": 0,
+    "gatesPass": true
+  },
+  "mesh": {
+    "totalVertices": 31635,
+    "totalTriangles": 41784,
+    "ebBodyVertexCount": 1380,
+    "ebBodyTriangles": 2084,
+    "ebBodyBoundsZ": 1.37,
+    "ebBodyNormalsMatch": true,
+    "scooterShellOk": true,
+    "gatesPass": true
+  },
+  "paintVariantSwapped": true,
+  "allShotsRendered": true,
+  "shots": [
+    {"file": "01-前四分之三.png", "rendered": true, "bytes": 605539, "eye": [1.55, 1.12, 2.75], "target": [0, 0.62, 0.02], "fov": 28, "meanLum": 19.7, "p95": 119, "darkRatio": 0.596, "edgeDensity": 4.9},
+    {"file": "02-后四分之三.png", "rendered": true, "bytes": 628043, "eye": [-1.55, 1.16, -2.7], "target": [0, 0.62, -0.02], "fov": 28, "meanLum": 16.2, "p95": 67, "darkRatio": 0.601, "edgeDensity": 4.9},
+    {"file": "03-正侧视.png", "rendered": true, "bytes": 699052, "eye": [3.35, 0.86, 0], "target": [0, 0.6, 0], "fov": 25, "meanLum": 14.3, "p95": 80, "darkRatio": 0.681, "edgeDensity": 4.3},
+    {"file": "04-大灯仪表近景.png", "rendered": true, "bytes": 1174518, "eye": [0.62, 1.22, 1.42], "target": [0, 0.94, 0.5], "fov": 27, "meanLum": 38.0, "p95": 164, "darkRatio": 0.412, "edgeDensity": 9.1},
+    {"file": "05-牌照尾灯近景.png", "rendered": true, "bytes": 1270179, "eye": [-0.52, 0.8, -1.52], "target": [0, 0.6, -0.74], "fov": 30, "meanLum": 36.6, "p95": 164, "darkRatio": 0.414, "edgeDensity": 7.8},
+    {"file": "06-前轮前叉近景.png", "rendered": true, "bytes": 1175601, "eye": [0.95, 0.3, 1.18], "target": [0, 0.26, 0.6], "fov": 28, "meanLum": 25.7, "p95": 119, "darkRatio": 0.600, "edgeDensity": 7.7},
+    {"file": "07-轮毂电机与减震近景.png", "rendered": true, "bytes": 1456704, "eye": [-0.95, 0.42, -1.05], "target": [-0.02, 0.3, -0.56], "fov": 30, "meanLum": 21.3, "p95": 93, "darkRatio": 0.548, "edgeDensity": 9.7},
+    {"file": "08-车漆变体-蓝.png", "rendered": true, "bytes": 705415, "eye": [2.15, 1.08, 1.7], "target": [0, 0.62, 0.02], "fov": 30, "meanLum": 13.2, "p95": 46, "darkRatio": 0.640, "edgeDensity": 4.4}
+  ],
+  "pass": true
+}

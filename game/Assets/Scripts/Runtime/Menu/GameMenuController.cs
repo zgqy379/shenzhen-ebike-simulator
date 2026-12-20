@@ -70,8 +70,17 @@ public sealed class GameMenuController : MonoBehaviour
             switch (_panel)
             {
                 case PanelKind.Loadout:
-                    return "角色与载具 | 骑手装扮 | 电鸡车漆 | " + RiderLoadout.GetOutfit(RiderLoadout.OutfitIndex).name
-                        + " | " + RiderLoadout.GetPaint(RiderLoadout.PaintIndex).name;
+                    {
+                        string veh = "未启用";
+                        if (!VehicleGarage.FlagDisabled)
+                        {
+                            VehicleGarage g = VehicleGarage.EnsureInstance();
+                            VehicleEntry e = g != null ? g.EntryAt(g.AppliedIndex) : null;
+                            veh = e != null ? e.name : "未选择";
+                        }
+                        return "角色与载具 | 骑手装扮 | 10 款载具 | " + RiderLoadout.GetOutfit(RiderLoadout.OutfitIndex).name
+                            + " | " + veh;
+                    }
                 case PanelKind.Settings:
                     return "设置 | 画质 " + QualityNames[CurrentQualityChoice()] + " | 声音 " + (M0Sfx.Muted ? "静音" : "开启")
                         + " | 显示 " + (FullscreenDesired ? "全屏" : "窗口");
@@ -110,6 +119,7 @@ public sealed class GameMenuController : MonoBehaviour
     private float _styleScale = -1f;
     private Texture2D _whiteTex;
     private Texture2D _roundTex;
+    private Texture2D _menuBgTex;
     private Font _display;
     private Font _digits;
 
@@ -117,7 +127,7 @@ public sealed class GameMenuController : MonoBehaviour
     private GUIStyle _itemTitle, _itemTitleOn, _itemDesc, _itemDescOn, _itemIndex, _itemIndexOn;
     private GUIStyle _panelTitle, _panelSub, _rowTitle, _rowDesc, _rowTag, _button, _buttonPrimary;
     private GUIStyle _codeStyle, _inputStyle, _statValue, _statLabel, _centerTitle, _centerMuted, _centerAccent, _noticeStyle;
-    private GUIStyle _tabOn, _tabOff;
+    private GUIStyle _tabOn, _tabOff, _miniLabel, _miniValue, _wrapSmall;
 
     private P9BestFile _saveData;
     private string _codeText = "";
@@ -182,6 +192,7 @@ public sealed class GameMenuController : MonoBehaviour
         if (Instance == this) Instance = null;
         if (_whiteTex != null) Destroy(_whiteTex);
         if (_roundTex != null) Destroy(_roundTex);
+        if (_menuBgTex != null) Destroy(_menuBgTex);
         if (_timeFrozen)
         {
             Time.timeScale = _prevTimeScale > 0.001f ? _prevTimeScale : 1f;
@@ -240,6 +251,7 @@ public sealed class GameMenuController : MonoBehaviour
             M0Input.InputLocked = false;
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
+            SyncGarageUi();
             Debug.Log("[MenuP10] city layer reloaded");
             if (_menuTourStage == 2)
             {
@@ -279,22 +291,32 @@ public sealed class GameMenuController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         M0Hud legacy = FindObjectOfType<M0Hud>();
         if (legacy != null) legacy.enabled = false;
-        // 并行会话的车载车库若存在，主菜单阶段先收起（不引用其类型，反射式调用无副作用）。
-        try
+        // 统一入口：主菜单阶段锁住独立车库（不自动弹、不响应 G、不画全屏界面），由「角色与载具」内嵌 10 款载具。
+        SyncGarageUi();
+    }
+
+    /// <summary>把「10 款载具」统一挂到菜单面板：菜单/暂停/子面板期间锁住独立车库；角色与载具面板打开时启用内嵌 3D 预览。</summary>
+    private void SyncGarageUi()
+    {
+        if (VehicleGarage.FlagDisabled) return;
+        VehicleGarage g = VehicleGarage.EnsureInstance();
+        if (g == null) return;
+        bool menuOwns = _mainOpen || _pauseOpen || _panel != PanelKind.None;
+        g.SetUiLocked(menuOwns);
+        g.SetInlinePreviewActive(menuOwns && _panel == PanelKind.Loadout);
+    }
+
+    /// <summary>面板内「恢复默认」：骑手回白衬衫 + 载具回石墨灰标准版并写存档。</summary>
+    public void ResetLoadoutAndVehicle()
+    {
+        RiderLoadout.ResetDefaults();
+        VehicleGarage g = VehicleGarage.FlagDisabled ? null : VehicleGarage.EnsureInstance();
+        if (g != null)
         {
-            MonoBehaviour[] all = FindObjectsOfType<MonoBehaviour>();
-            for (int i = 0; i < all.Length; i++)
-            {
-                MonoBehaviour mb = all[i];
-                if (mb != null && mb.GetType().Name == "VehicleGarage")
-                {
-                    System.Reflection.MethodInfo hide = mb.GetType().GetMethod("HideGarage");
-                    if (hide != null) hide.Invoke(mb, null);
-                    mb.enabled = false;
-                }
-            }
+            g.ApplySelection(0, true, false);
+            g.PreviewSelect(0);
         }
-        catch { /* ignore */ }
+        Debug.Log("[MenuP11] reset defaults outfit=0 vehicle=standard");
     }
 
     private void FreezeTime()
@@ -337,7 +359,25 @@ public sealed class GameMenuController : MonoBehaviour
     {
         _panel = PanelKind.Loadout;
         _importOpen = false;
-        Debug.Log("[MenuP10] panel=Loadout outfit=" + RiderLoadout.OutfitIndex + " paint=" + RiderLoadout.PaintIndex);
+        if (!VehicleGarage.FlagDisabled)
+        {
+            VehicleGarage g = VehicleGarage.EnsureInstance();
+            if (g != null)
+            {
+                g.SetUiLocked(true);
+                g.PreviewSelect(g.AppliedIndex);
+                g.SetInlinePreviewActive(true);
+            }
+        }
+        Debug.Log("[MenuP11] panel=Loadout outfit=" + RiderLoadout.OutfitIndex + " vehicle=" + CurrentVehicleLabel());
+    }
+
+    private string CurrentVehicleLabel()
+    {
+        if (VehicleGarage.FlagDisabled) return "disabled";
+        VehicleGarage g = VehicleGarage.EnsureInstance();
+        VehicleEntry e = g != null ? g.EntryAt(g.AppliedIndex) : null;
+        return e != null ? e.id : "none";
     }
 
     public void OpenSettingsPanel()
@@ -360,6 +400,7 @@ public sealed class GameMenuController : MonoBehaviour
     {
         _panel = PanelKind.None;
         _importOpen = false;
+        SyncGarageUi();
     }
 
     public void OpenPause()
@@ -374,6 +415,7 @@ public sealed class GameMenuController : MonoBehaviour
         M0Input.InputLocked = true;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+        SyncGarageUi();
         Debug.Log("[MenuP10] pause open s=" + (city.RouteS).ToString("0.0", CultureInfo.InvariantCulture));
     }
 
@@ -384,6 +426,7 @@ public sealed class GameMenuController : MonoBehaviour
         _panel = PanelKind.None;
         UnfreezeTime();
         M0Input.InputLocked = false;
+        SyncGarageUi();
         Debug.Log("[MenuP10] pause close");
     }
 
@@ -393,7 +436,13 @@ public sealed class GameMenuController : MonoBehaviour
         CityModeDirector.LaunchOverride = 1;
         Time.timeScale = 1f;
         _timeFrozen = false;
+        _panel = PanelKind.None;
         M0Input.InputLocked = false;
+        if (!VehicleGarage.FlagDisabled)
+        {
+            VehicleGarage g = VehicleGarage.EnsureInstance();
+            if (g != null) g.SetInlinePreviewActive(false);
+        }
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -567,6 +616,7 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void Update()
     {
+        SyncGarageUi();
         if (_mainOpen)
         {
             if (_panel != PanelKind.None)
@@ -698,6 +748,10 @@ public sealed class GameMenuController : MonoBehaviour
         _noticeStyle = MakeStyle(_display, 14f * d, Ink, TextAnchor.MiddleCenter, true);
         _tabOn = MakeStyle(_display, 13f * d, TealDeep, TextAnchor.MiddleCenter, true);
         _tabOff = MakeStyle(_display, 13f * d, Ink, TextAnchor.MiddleCenter, true);
+        _miniLabel = MakeStyle(_display, 11f * d, Muted, TextAnchor.MiddleLeft);
+        _miniValue = MakeStyle(_digits, 12f * n, Ink, TextAnchor.MiddleRight);
+        _wrapSmall = MakeStyle(_display, 12f * d, Muted, TextAnchor.UpperLeft);
+        _wrapSmall.wordWrap = true;
         _stylesReady = true;
     }
 
@@ -848,6 +902,72 @@ public sealed class GameMenuController : MonoBehaviour
         DrawRounded(r, new Color(0.065f, 0.078f, 0.09f, 0.97f), new Color(1f, 1f, 1f, 0.18f), radius);
     }
 
+    private Texture2D MakeMenuBgTex()
+    {
+        const int hgt = 256;
+        Texture2D t = new Texture2D(2, hgt, TextureFormat.RGBA32, false);
+        t.name = "MenuKeyVisualBg";
+        t.filterMode = FilterMode.Bilinear;
+        t.wrapMode = TextureWrapMode.Clamp;
+        Color top = new Color(0.016f, 0.032f, 0.045f, 1f);
+        Color mid = new Color(0.040f, 0.105f, 0.108f, 1f);
+        Color bot = new Color(0.012f, 0.016f, 0.022f, 1f);
+        for (int y = 0; y < hgt; y++)
+        {
+            float t01 = 1f - (y / (float)(hgt - 1)); // y=0 顶部
+            Color c = t01 < 0.58f ? Color.Lerp(top, mid, t01 / 0.58f) : Color.Lerp(mid, bot, (t01 - 0.58f) / 0.42f);
+            t.SetPixel(0, y, c);
+            t.SetPixel(1, y, c);
+        }
+        t.Apply(false, false);
+        t.hideFlags = HideFlags.HideAndDontSave;
+        return t;
+    }
+
+    /// <summary>主菜单专用主视觉：黄昏天光渐变 + 深圳天际线剪影 + 下班路线示意（不透出 M0Demo 场景里的 Q 版行人/棚子）。</summary>
+    private void DrawMenuKeyVisual()
+    {
+        float w = Screen.width, h = Screen.height, s = _scale;
+        if (_menuBgTex == null) _menuBgTex = MakeMenuBgTex();
+        GUI.DrawTexture(new Rect(0f, 0f, w, h), _menuBgTex, ScaleMode.StretchToFill, false);
+
+        float horizon = h * 0.665f;
+        DrawRect(new Rect(0f, horizon - 150f * s, w, 150f * s), new Color(0.10f, 0.42f, 0.40f, 0.10f));
+        DrawRect(new Rect(0f, horizon - 72f * s, w, 72f * s), new Color(0.16f, 0.54f, 0.48f, 0.10f));
+        DrawRect(new Rect(0f, horizon - 36f * s, w, 36f * s), new Color(1.00f, 0.62f, 0.30f, 0.08f));
+        DrawRect(new Rect(0f, horizon - 2f * s, w, 2f * s), new Color(0.30f, 0.86f, 0.76f, 0.30f));
+
+        // 天际线剪影（确定性公式，不引入随机数）
+        int n = 38;
+        float bw = w / n;
+        for (int i = 0; i < n; i++)
+        {
+            float hn = 0.050f + 0.080f * Mathf.Abs(Mathf.Sin(i * 1.73f)) + 0.032f * Mathf.Abs(Mathf.Sin(i * 0.41f + 1.2f));
+            float bh = hn * h;
+            Color c = (i % 3 == 0) ? new Color(0.016f, 0.030f, 0.038f, 0.97f) : new Color(0.025f, 0.045f, 0.052f, 0.93f);
+            DrawRect(new Rect(i * bw + 1f, h - bh, bw - 2f, bh), c);
+            if (i % 4 == 1)
+                DrawRect(new Rect(i * bw + 5f * s, h - bh + 8f * s, Mathf.Max(2f, 3f * s), Mathf.Max(4f, bh * 0.38f)), new Color(1.00f, 0.72f, 0.34f, 0.10f));
+        }
+        DrawRect(new Rect(0f, h - 2f * s, w, 2f * s), new Color(0.18f, 0.77f, 0.71f, 0.35f));
+
+        // 下班路线：车公庙 → 深南大道 → 白石洲
+        float ry = h * 0.715f;
+        float x0 = w * 0.055f, x1 = w * 0.52f;
+        DrawRect(new Rect(x0, ry, x1 - x0, 2f * s), new Color(0.18f, 0.77f, 0.71f, 0.35f));
+        DrawRect(new Rect(x0, ry, (x1 - x0) * 0.86f, 2f * s), new Color(1.00f, 0.69f, 0.13f, 0.85f));
+        float[] xs = { 0.055f, 0.265f, 0.435f };
+        string[] names = { "车公庙", "深南大道", "白石洲" };
+        for (int i = 0; i < xs.Length; i++)
+        {
+            float dx = w * xs[i];
+            Color dot = i == 0 ? Teal : (i == 1 ? new Color(0.18f, 0.77f, 0.71f, 0.9f) : Amber);
+            DrawRounded(new Rect(dx - 5f * s, ry - 4f * s, 10f * s, 10f * s), dot, new Color(0f, 0f, 0f, 0.4f), 5f * s);
+            Label(new Rect(dx - 18f * s, ry + 14f * s, 150f * s, 20f * s), names[i], _smallMuted);
+        }
+        DrawRect(new Rect(0f, 0f, w, 44f * s), new Color(0f, 0f, 0f, 0.22f));
+    }
+
     // ------------------------------------------------------------
     // 主菜单
     // ------------------------------------------------------------
@@ -855,10 +975,10 @@ public sealed class GameMenuController : MonoBehaviour
     private void DrawMainMenu()
     {
         float w = Screen.width, h = Screen.height, s = _scale;
-        DrawScrim(0.62f);
+        DrawMenuKeyVisual();
         // 左侧品牌区深色渐变块（近似实色 + 细线分隔）
         Rect left = new Rect(0f, 0f, Mathf.Min(w * 0.56f, 760f * s), h);
-        DrawRect(left, new Color(0.028f, 0.036f, 0.044f, 0.88f));
+        DrawRect(left, new Color(0.018f, 0.028f, 0.034f, 0.58f));
         DrawRect(new Rect(left.xMax - Mathf.Max(1f, s), 0f, Mathf.Max(1f, s), h), new Color(1f, 1f, 1f, 0.08f));
 
         float lx = 68f * s;
@@ -868,7 +988,7 @@ public sealed class GameMenuController : MonoBehaviour
         Label(new Rect(lx + 4f * s, top + 112f * s, 560f * s, 22f * s), "SHENZHEN E-BIKE SIMULATOR", _subtitle);
         DrawRect(new Rect(lx, top + 146f * s, 64f * s, 4f * s), Teal);
         Label(new Rect(lx, top + 168f * s, 560f * s, 34f * s), "从车公庙骑回白石洲，7.8 公里下班路。", _tagline);
-        Label(new Rect(lx, top + 214f * s, 560f * s, 24f * s), "7 家街边小店 · 7 个结局 · 1 辆电鸡 · 0 元预算", _bodyMuted);
+        Label(new Rect(lx, top + 214f * s, 560f * s, 24f * s), "7 家街边小店 · 7 个结局 · 10 款电鸡可选 · 0 元预算", _bodyMuted);
 
         // 左下角：存档摘要 + 操作提示
         P9BestFile save = SaveData;
@@ -930,8 +1050,8 @@ public sealed class GameMenuController : MonoBehaviour
     {
         float w = Screen.width, h = Screen.height, s = _scale;
         DrawScrim(0.72f);
-        float pw = 520f * s;
-        float ph = 552f * s;
+        float pw = 560f * s;
+        float ph = 548f * s;
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawGlassPanel(panel, 20f * s);
         LabelColored(new Rect(panel.x + 26f * s, panel.y + 20f * s, 240f * s, 20f * s), "PAUSED · 收工途中", _smallMuted, Amber);
@@ -957,7 +1077,7 @@ public sealed class GameMenuController : MonoBehaviour
         float bx = panel.x + 24f * s, bw = pw - 48f * s;
         DrawPauseItem(new Rect(bx, iy, bw, ih), "01", "继续骑行", "回到路上（Esc）", true, ClosePause);
         iy += ih + gap;
-        DrawPauseItem(new Rect(bx, iy, bw, ih), "02", "角色与载具", "换装 / 换车漆（实时生效）", false, OpenLoadoutPanel);
+        DrawPauseItem(new Rect(bx, iy, bw, ih), "02", "角色与载具", "4 套装扮 + 10 款载具（内嵌 3D 预览）", false, OpenLoadoutPanel);
         iy += ih + gap;
         DrawPauseItem(new Rect(bx, iy, bw, ih), "03", "设置", "画质 / 声音 / 全屏", false, OpenSettingsPanel);
         iy += ih + gap;
@@ -977,19 +1097,20 @@ public sealed class GameMenuController : MonoBehaviour
     {
         bool hover = r.Contains(Event.current.mousePosition);
         float s = _scale;
+        float textW = r.width - 86f * s;
         if (primary)
         {
             DrawRounded(r, hover ? new Color(0.26f, 0.86f, 0.80f, 1f) : Teal, new Color(1f, 1f, 1f, 0.18f), 12f * s);
-            Label(new Rect(r.x + 16f * s, r.y + 8f * s, r.width - 60f * s, 26f * s), title, MakeStyleOn(_itemTitleOn, TealDeep, 20f));
-            Label(new Rect(r.x + 16f * s, r.y + 33f * s, r.width - 60f * s, 18f * s), desc, _itemDescOn);
-            LabelColored(new Rect(r.xMax - 48f * s, r.y + 16f * s, 32f * s, 20f * s), index, _itemIndexOn, TealDeep);
+            Label(new Rect(r.x + 16f * s, r.y + 8f * s, textW, 26f * s), title, MakeStyleOn(_itemTitleOn, TealDeep, 20f));
+            Label(new Rect(r.x + 16f * s, r.y + 33f * s, textW, 18f * s), FitText(_itemDescOn, desc, textW), _itemDescOn);
+            LabelColored(new Rect(r.xMax - 66f * s, r.y + 16f * s, 46f * s, 20f * s), index, _itemIndexOn, TealDeep);
         }
         else
         {
             DrawRounded(r, hover ? new Color(1f, 1f, 1f, 0.13f) : new Color(1f, 1f, 1f, 0.055f), new Color(1f, 1f, 1f, 0.12f), 12f * s);
-            Label(new Rect(r.x + 16f * s, r.y + 8f * s, r.width - 60f * s, 26f * s), title, _itemTitle);
-            Label(new Rect(r.x + 16f * s, r.y + 33f * s, r.width - 60f * s, 18f * s), desc, _itemDesc);
-            Label(new Rect(r.xMax - 48f * s, r.y + 16f * s, 32f * s, 20f * s), index, _itemIndex);
+            Label(new Rect(r.x + 16f * s, r.y + 8f * s, textW, 26f * s), FitText(_itemTitle, title, textW), _itemTitle);
+            Label(new Rect(r.x + 16f * s, r.y + 33f * s, textW, 18f * s), FitText(_itemDesc, desc, textW), _itemDesc);
+            LabelColored(new Rect(r.xMax - 66f * s, r.y + 16f * s, 46f * s, 20f * s), index, _itemIndex, Muted);
         }
         if (HitButton(r) && onClick != null) onClick();
     }
@@ -1026,76 +1147,167 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void DrawLoadoutPanel(float w, float h, float s)
     {
-        float pw = Mathf.Min(w - 48f * s, 920f * s);
-        float ph = Mathf.Min(h - 44f * s, 600f * s);
+        float pw = Mathf.Min(w - 36f * s, 1060f * s);
+        float ph = Mathf.Min(h - 24f * s, 672f * s);
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawPanelFrame(panel, "CHARACTER & RIDE · 角色与载具", "下班换装，挑一辆电鸡",
-            "点击即换装并记住选择 · 收起面板即可看到骑手与车漆 · Esc 返回", s);
+            "骑手 4 套装扮 + 10 款合规载具（全部 ≤25 km/h）· 点击即应用并记住 · 内嵌 3D 预览 · Esc 返回", s);
+
+        VehicleGarage garage = VehicleGarage.FlagDisabled ? null : VehicleGarage.EnsureInstance();
+        VehicleEntry selE = garage != null ? garage.EntryAt(garage.SelectedIndex) : null;
+        int selIdx = garage != null ? garage.SelectedIndex : 0;
 
         float top = panel.y + 112f * s;
-        float bottom = panel.yMax - 62f * s;
-        float colW = (pw - 84f * s) * 0.5f;
-        Rect left = new Rect(panel.x + 28f * s, top, colW, bottom - top);
-        Rect right = new Rect(panel.x + 28f * s + colW + 28f * s, top, colW, bottom - top);
-        DrawRounded(left, new Color(1f, 1f, 1f, 0.04f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
-        DrawRounded(right, new Color(1f, 1f, 1f, 0.04f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
+        float bottom = panel.yMax - 58f * s;
+        float colH = bottom - top;
+        float leftW = 278f * s;
+        float midW = 352f * s;
+        float rightW = pw - 48f * s - leftW - midW - 32f * s;
+        Rect left = new Rect(panel.x + 24f * s, top, leftW, colH);
+        Rect mid = new Rect(left.xMax + 16f * s, top, midW, colH);
+        Rect right = new Rect(mid.xMax + 16f * s, top, rightW, colH);
+        DrawRounded(left, new Color(1f, 1f, 1f, 0.035f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
+        DrawRounded(mid, new Color(1f, 1f, 1f, 0.035f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
+        DrawRounded(right, new Color(1f, 1f, 1f, 0.035f), new Color(1f, 1f, 1f, 0.09f), 12f * s);
 
-        LabelColored(new Rect(left.x + 14f * s, left.y + 12f * s, colW - 28f * s, 20f * s), "骑手装扮 · " + RiderLoadout.OutfitCount + " 套", _smallMuted, Teal);
+        // -------- 左列：骑手装扮 4 套 --------
+        LabelColored(new Rect(left.x + 12f * s, left.y + 10f * s, leftW - 24f * s, 20f * s),
+            "骑手装扮 · " + RiderLoadout.OutfitCount + " 套", _smallMuted, Teal);
         int oi = RiderLoadout.OutfitIndex;
-        float rowH = Mathf.Min(84f * s, (left.height - 48f * s - 12f * s * (RiderLoadout.OutfitCount - 1)) / RiderLoadout.OutfitCount);
-        float ry = left.y + 38f * s;
+        float oGap = 8f * s;
+        float rowH = Mathf.Min(94f * s, (left.height - 42f * s - oGap * (RiderLoadout.OutfitCount - 1)) / RiderLoadout.OutfitCount);
+        float ry = left.y + 34f * s;
         for (int i = 0; i < RiderLoadout.OutfitCount; i++)
         {
             RiderLoadout.OutfitDef def = RiderLoadout.GetOutfit(i);
-            Rect r = new Rect(left.x + 12f * s, ry, left.width - 24f * s, rowH);
+            Rect r = new Rect(left.x + 10f * s, ry, left.width - 20f * s, rowH);
             bool sel = i == oi;
             bool hover = r.Contains(Event.current.mousePosition);
             DrawRounded(r, sel ? new Color(0.10f, 0.28f, 0.27f, 0.96f) : (hover ? new Color(1f, 1f, 1f, 0.10f) : new Color(1f, 1f, 1f, 0.035f)),
                 sel ? Teal : new Color(1f, 1f, 1f, 0.10f), 10f * s);
-            // 衣服色块（上衣 + 裤子）
-            DrawRounded(new Rect(r.x + 12f * s, r.y + 12f * s, 34f * s, 34f * s), def.top, new Color(1f, 1f, 1f, 0.24f), 8f * s);
-            DrawRounded(new Rect(r.x + 36f * s, r.y + 36f * s, 22f * s, 20f * s), def.bottom, new Color(1f, 1f, 1f, 0.20f), 6f * s);
-            float tx = r.x + 70f * s;
-            Label(new Rect(tx, r.y + 8f * s, r.width - 130f * s, 24f * s), def.name, _rowTitle);
-            LabelColored(new Rect(r.xMax - 64f * s, r.y + 10f * s, 50f * s, 18f * s), sel ? "已选" : def.tag, _rowTag, sel ? Teal : Muted);
-            Label(new Rect(tx, r.y + 34f * s, r.width - 84f * s, 40f * s), def.desc, _rowDesc);
+            DrawRounded(new Rect(r.x + 10f * s, r.y + 10f * s, 30f * s, 30f * s), def.top, new Color(1f, 1f, 1f, 0.24f), 7f * s);
+            DrawRounded(new Rect(r.x + 30f * s, r.y + 30f * s, 19f * s, 17f * s), def.bottom, new Color(1f, 1f, 1f, 0.20f), 5f * s);
+            float tx = r.x + 58f * s;
+            Label(new Rect(tx, r.y + 6f * s, r.width - 112f * s, 22f * s), FitText(_rowTitle, def.name, r.width - 112f * s), _rowTitle);
+            LabelColored(new Rect(r.xMax - 54f * s, r.y + 8f * s, 44f * s, 18f * s), sel ? "已选" : def.tag, _rowTag, sel ? Teal : Muted);
+            Label(new Rect(tx, r.y + 30f * s, r.width - 68f * s, 38f * s), def.desc, _rowDesc);
             if (HitButton(r)) RiderLoadout.SetOutfit(i);
-            ry += rowH + 12f * s;
+            ry += rowH + oGap;
         }
 
-        LabelColored(new Rect(right.x + 14f * s, right.y + 12f * s, colW - 28f * s, 20f * s), "电鸡车漆 · " + RiderLoadout.PaintCount + " 款", _smallMuted, Teal);
-        int pi = RiderLoadout.PaintIndex;
-        float pRowH = Mathf.Min(72f * s, (right.height - 48f * s - 10f * s * (RiderLoadout.PaintCount - 1)) / RiderLoadout.PaintCount);
-        float py = right.y + 38f * s;
-        for (int i = 0; i < RiderLoadout.PaintCount; i++)
+        // -------- 中列：10 款载具（统一数据源 vehicle_catalog.json） --------
+        int count = garage != null ? garage.CatalogCount : 0;
+        LabelColored(new Rect(mid.x + 12f * s, mid.y + 10f * s, midW - 24f * s, 20f * s),
+            garage == null ? "电鸡载具 · 车库未启用（-garage-off）" : ("电鸡载具 · " + count + " 款（统一车库）"), _smallMuted, Teal);
+        if (garage != null && count > 0)
         {
-            RiderLoadout.PaintDef def = RiderLoadout.GetPaint(i);
-            Rect r = new Rect(right.x + 12f * s, py, right.width - 24f * s, pRowH);
-            bool sel = i == pi;
-            bool hover = r.Contains(Event.current.mousePosition);
-            DrawRounded(r, sel ? new Color(0.10f, 0.28f, 0.27f, 0.96f) : (hover ? new Color(1f, 1f, 1f, 0.10f) : new Color(1f, 1f, 1f, 0.035f)),
-                sel ? Teal : new Color(1f, 1f, 1f, 0.10f), 10f * s);
-            DrawRounded(new Rect(r.x + 12f * s, r.y + pRowH * 0.5f - 15f * s, 44f * s, 30f * s), def.color, new Color(1f, 1f, 1f, 0.22f), 7f * s);
-            float tx = r.x + 68f * s;
-            Label(new Rect(tx, r.y + 6f * s, r.width - 130f * s, 24f * s), def.name, _rowTitle);
-            LabelColored(new Rect(r.xMax - 64f * s, r.y + 8f * s, 50f * s, 18f * s), sel ? "已选" : def.tag, _rowTag, sel ? Teal : Muted);
-            Label(new Rect(tx, r.y + 30f * s, r.width - 82f * s, 34f * s), def.desc, _rowDesc);
-            if (HitButton(r)) RiderLoadout.SetPaint(i);
-            py += pRowH + 10f * s;
+            float mPad = 10f * s;
+            float mGapX = 8f * s, mGapY = 7f * s;
+            float cardW = (midW - mPad * 2f - mGapX) * 0.5f;
+            float cardTop = mid.y + 34f * s;
+            float cardH = Mathf.Min(84f * s, (mid.height - 42f * s - mGapY * 4f) / 5f);
+            for (int i = 0; i < count && i < 10; i++)
+            {
+                VehicleEntry e = garage.EntryAt(i);
+                if (e == null) continue;
+                int col = i % 2;
+                int row = i / 2;
+                Rect r = new Rect(mid.x + mPad + col * (cardW + mGapX), cardTop + row * (cardH + mGapY), cardW, cardH);
+                bool sel = i == selIdx;
+                bool hover = r.Contains(Event.current.mousePosition);
+                DrawRounded(r, sel ? new Color(0.075f, 0.215f, 0.205f, 0.98f) : (hover ? new Color(1f, 1f, 1f, 0.10f) : new Color(1f, 1f, 1f, 0.04f)),
+                    sel ? Teal : new Color(1f, 1f, 1f, 0.10f), 9f * s);
+                DrawRounded(new Rect(r.x + 8f * s, r.y + 8f * s, 6f * s, cardH - 16f * s), e.PaintColor, new Color(1f, 1f, 1f, 0.24f), 3f * s);
+                LabelColored(new Rect(r.x + 19f * s, r.y + 4f * s, 28f * s, 20f * s), (i + 1).ToString("00"), _rowTag, sel ? Teal : Muted);
+                Label(new Rect(r.x + 46f * s, r.y + 4f * s, cardW - 52f * s, 24f * s), FitText(_rowTitle, e.shortName, cardW - 52f * s), _rowTitle);
+                Label(new Rect(r.x + 19f * s, r.y + 29f * s, cardW - 26f * s, 18f * s), FitText(_rowTag, e.tag, cardW - 26f * s), _rowTag);
+                Label(new Rect(r.x + 19f * s, r.y + 49f * s, cardW - 26f * s, 18f * s),
+                    string.Format(CultureInfo.InvariantCulture, "{0:0} km/h · {1:0} kg", e.maxSpeedKmh, e.massKg), _smallMuted);
+                if (HitButton(r))
+                {
+                    if (garage.ApplySelection(i, true, false))
+                        Debug.Log("[MenuP11] select vehicle id=" + e.id + " outfit=" + RiderLoadout.OutfitIndex);
+                }
+            }
+        }
+        else
+        {
+            Label(new Rect(mid.x + 14f * s, mid.y + 46f * s, midW - 28f * s, 60f * s),
+                "当前命令行关闭了载具车库。", _bodyMuted);
         }
 
-        string applied = RiderLoadout.DescribeScene();
-        Label(new Rect(panel.x + 158f * s, panel.yMax - 48f * s, pw - 316f * s, 34f * s),
-            FitText(_smallMuted, "当前：" + RiderLoadout.GetOutfit(RiderLoadout.OutfitIndex).name + " · " + RiderLoadout.GetPaint(RiderLoadout.PaintIndex).name
-            + (applied.StartsWith("outfit=") ? " · 已实时套用" : " · 进入骑行后套用"), pw - 316f * s), _smallMuted);
-        if (ActionButton(new Rect(panel.x + 28f * s, panel.yMax - 48f * s, 116f * s, 34f * s), "恢复默认", false))
+        // -------- 右列：内嵌 3D 预览 + 名称/描述 + 六项参数 --------
+        float rx = right.x + 12f * s;
+        float rw = right.width - 24f * s;
+        float py0 = right.y + 10f * s;
+        float previewH = rw * (660f / 1200f);
+        Rect pv = new Rect(rx, py0, rw, previewH);
+        DrawRounded(pv, new Color(0.015f, 0.022f, 0.032f, 1f), new Color(1f, 1f, 1f, 0.12f), 8f * s);
+        RenderTexture rt = garage != null ? garage.PreviewTexture : null;
+        if (rt != null)
+            GUI.DrawTexture(new Rect(pv.x + 2f * s, pv.y + 2f * s, pv.width - 4f * s, pv.height - 4f * s), rt, ScaleMode.ScaleToFit, false);
+        else
+            Label(new Rect(pv.x, pv.y, pv.width, pv.height), garage == null ? "载具车库未启用" : "正在准备 3D 预览…", _centerMuted);
+
+        float ty = pv.yMax + 6f * s;
+        if (selE != null)
         {
-            RiderLoadout.ResetDefaults();
+            Label(new Rect(rx, ty, rw, 26f * s), FitText(_rowTitle, selE.name, rw), _rowTitle);
+            ty += 25f * s;
+            LabelColored(new Rect(rx, ty, rw, 18f * s), FitText(_rowTag, selE.category + " · " + selE.tag, rw), _rowTag, Teal);
+            ty += 19f * s;
+            Label(new Rect(rx, ty, rw, 34f * s), selE.description, _wrapSmall);
+            ty += 36f * s;
+
+            float cw = (rw - 10f * s) * 0.5f;
+            float ch = 33f * s;
+            DrawMiniStat(new Rect(rx, ty, cw, ch), "极速", string.Format(CultureInfo.InvariantCulture, "{0:0} km/h", selE.maxSpeedKmh),
+                selE.maxSpeedKmh / 25f, AccentColor());
+            DrawMiniStat(new Rect(rx + cw + 10f * s, ty, cw, ch), "0–20 加速", string.Format(CultureInfo.InvariantCulture, "{0:0.00} s", selE.zeroTo20Seconds),
+                (5.8f - selE.zeroTo20Seconds) / 2.0f, AccentColor());
+            ty += ch;
+            DrawMiniStat(new Rect(rx, ty, cw, ch), "满电续航", string.Format(CultureInfo.InvariantCulture, "{0:0} km", selE.RangeKm),
+                selE.RangeKm / 30f, Amber);
+            DrawMiniStat(new Rect(rx + cw + 10f * s, ty, cw, ch), "整车质量", string.Format(CultureInfo.InvariantCulture, "{0:0} kg", selE.massKg),
+                selE.massKg / 130f, new Color(0.55f, 0.72f, 0.95f, 1f));
+            ty += ch;
+            DrawMiniStat(new Rect(rx, ty, cw, ch), "干地制动", string.Format(CultureInfo.InvariantCulture, "{0:0.00} m", selE.brakeDistance20DryM),
+                (5.0f - selE.brakeDistance20DryM) / 2.0f, AccentColor());
+            DrawMiniStat(new Rect(rx + cw + 10f * s, ty, cw, ch), "雨天适应", string.Format(CultureInfo.InvariantCulture, "{0:0}%", 100f / Mathf.Max(0.5f, selE.wetnessFactor)),
+                (1.35f - selE.wetnessFactor) / 0.55f, new Color(0.55f, 0.85f, 0.98f, 1f));
         }
-        if (ActionButton(new Rect(panel.xMax - 138f * s, panel.yMax - 48f * s, 110f * s, 34f * s), "完成", true))
+        else
         {
+            Label(new Rect(rx, ty, rw, 24f * s), "载具数据未载入", _bodyMuted);
+        }
+        float tipY = right.yMax - 44f * s;
+        DrawRect(new Rect(rx, tipY, rw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.08f));
+        Label(new Rect(rx, tipY + 8f * s, rw, 18f * s), "全部合规不改限速 · 骑行中按 G 打开完整车库", _smallMuted);
+        Label(new Rect(rx, tipY + 24f * s, rw, 18f * s), "预览与实车同步 · 选择写入本机存档", _smallMuted);
+
+        // -------- 底栏 --------
+        float by = panel.yMax - 46f * s;
+        if (ActionButton(new Rect(panel.x + 24f * s, by, 118f * s, 32f * s), "恢复默认", false))
+            ResetLoadoutAndVehicle();
+        if (ActionButton(new Rect(panel.xMax - 122f * s, by, 98f * s, 32f * s), "完成", true))
             ClosePanel();
-        }
+        string applied = RiderLoadout.DescribeScene();
+        string status = "当前：" + RiderLoadout.GetOutfit(RiderLoadout.OutfitIndex).name + " · "
+            + (selE != null ? selE.name : "未启用载具")
+            + (applied.StartsWith("outfit=") ? " · 已实时套用" : " · 进入骑行后套用");
+        float sx = panel.x + 156f * s, sw = pw - 156f * s - 134f * s;
+        Label(new Rect(sx, by, sw, 32f * s), FitText(_smallMuted, status, sw), _smallMuted);
+    }
+
+    private static Color AccentColor() { return new Color(0.28f, 0.86f, 0.76f, 1f); }
+
+    private void DrawMiniStat(Rect r, string label, string value, float fill01, Color barColor)
+    {
+        float s = _scale;
+        Label(new Rect(r.x, r.y, r.width * 0.46f, 16f * s), label, _miniLabel);
+        Label(new Rect(r.x + r.width * 0.40f, r.y, r.width * 0.60f, 16f * s), value, _miniValue);
+        DrawRect(new Rect(r.x, r.y + 20f * s, r.width, 4f * s), new Color(0.15f, 0.18f, 0.23f, 1f));
+        DrawRect(new Rect(r.x, r.y + 20f * s, r.width * Mathf.Clamp01(fill01), 4f * s), barColor);
     }
 
     private void DrawSettingsPanel(float w, float h, float s)
@@ -1147,8 +1359,14 @@ public sealed class GameMenuController : MonoBehaviour
         y += rowH;
 
         DrawRect(new Rect(lx, y, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
-        y += 16f * s;
-        Label(new Rect(lx, y, lw, 20f * s), "提示：画质、静音与显示设置会保存在本机，下次启动自动沿用；自动化取证仍可用命令行参数覆盖。", _smallMuted);
+        y += 14f * s;
+        Label(new Rect(lx, y, 180f * s, 22f * s), "本机存档与版本", _body);
+        Label(new Rect(lx + 120f * s, y, lw - 120f * s, 22f * s), FitText(_smallMuted, "Windows 原型 0.1.0 · 装扮 / 载具 / 画质 / 显示偏好下次启动沿用", lw - 120f * s), _smallMuted);
+        y += 28f * s;
+        Label(new Rect(lx, y, 120f * s, 20f * s), "存档文件", _smallMuted);
+        Label(new Rect(lx + 120f * s, y, lw - 120f * s, 20f * s), FitText(_smallMuted, MenuSaveStore.SavePath, lw - 120f * s), _smallMuted);
+        y += 24f * s;
+        Label(new Rect(lx, y, lw, 20f * s), FitText(_smallMuted, "提示：自动化取证可用命令行参数临时覆盖画质与声音；手动画质/静音/全屏设置立即生效并落盘。", lw), _smallMuted);
 
         if (ActionButton(new Rect(panel.xMax - 138f * s, panel.yMax - 48f * s, 110f * s, 34f * s), "返回", true))
             ClosePanel();

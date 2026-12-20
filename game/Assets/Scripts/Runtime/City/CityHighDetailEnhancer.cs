@@ -298,6 +298,23 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
         int leafCount = 0;
         for (float s = 12f; s <= data.Total - 12f; s += 14f)
         {
+            // 2026-12-19 X-04（录屏审查后补）：折点（转角）前后 9 m 不栽高模行道树——旧版只按 14 m 等距撒，
+            // 会把树种在路口转角的人行道扇形里，追尾镜头过弯时树干正挡在镜头前（s≈206 处实测）。
+            {
+                int nv = 1; float dVert = 999f;
+                for (int vi = 1; vi + 1 < data.Points.Count; vi++)
+                {
+                    float dv = Mathf.Abs(s - data.Cum[vi]);
+                    if (dv < dVert) { dVert = dv; nv = vi; }
+                }
+                float turn = 0f;
+                if (nv >= 1 && nv + 1 < data.Points.Count)
+                {
+                    Vector2 ta = data.Points[nv] - data.Points[nv - 1], tb = data.Points[nv + 1] - data.Points[nv];
+                    turn = Mathf.Abs(Mathf.DeltaAngle(Mathf.Atan2(ta.x, ta.y) * Mathf.Rad2Deg, Mathf.Atan2(tb.x, tb.y) * Mathf.Rad2Deg));
+                }
+                if (dVert < 9f && turn > 15f) { treeIdx++; continue; }
+            }
             CitySample sm = data.Sample(s);
             float side = (treeIdx % 2 == 0) ? 1f : -1f;
             float lat = side * (7.55f + Hash01(seed + (uint)treeIdx * 17u) * 0.35f);

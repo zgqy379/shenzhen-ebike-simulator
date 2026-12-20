@@ -1,0 +1,566 @@
+{
+ "tag": "web-city",
+ "mode": "city",
+ "url": "http://127.0.0.1:56893/web/play/city.html?seed=20261217&nosw=1",
+ "startedAt": "2026-12-19T14:28:00.411Z",
+ "seconds": 100,
+ "video": "E:\\深圳电鸡模拟器\\验收\\M0\\录屏视觉审查-20261219\\raw\\web-city.webm",
+ "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "timeline": [
+  {
+   "t": 7.44,
+   "kind": "ready",
+   "stats": {
+    "fps": 0,
+    "calls": 675,
+    "tris": 1553648,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "software": false,
+    "lite": false,
+    "quality": "movie",
+    "time": "day",
+    "phase": "ready",
+    "paused": false,
+    "mode": "free"
+   },
+   "hud": {
+    "speed": "0",
+    "road": "泰然三路 → 泰然五路 支路口",
+    "left": "7.7 km",
+    "progress": "1%",
+    "pct": "1%",
+    "quality": "电影画质",
+    "kicker": "自由兜风 · 车公庙 → 白石洲",
+    "timer": "用时 00:00",
+    "rating": "",
+    "avg": "",
+    "dist": "",
+    "rtime": "",
+    "best": "",
+    "mode": "free",
+    "modeDesc": "自由兜风：不赶时间，沿路线看风景，也可以拐进任意支路；到白石洲 B口即完成。",
+    "startBtn": "开始兜风 · 7.8 km",
+    "modeChip": "白天 · 晴",
+    "resultVisible": false,
+    "startVisible": true,
+    "pauseVisible": false,
+    "confirmVisible": false,
+    "hudHidden": true,
+    "restoreVisible": false
+   }
+  },
+  {
+   "t": 0.61,
+   "kind": "start"
+  },
+  {
+   "t": 2.03,
+   "kind": "sample",
+   "speed": "18",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "44/7774",
+   "fps": 53.5,
+   "calls": 662,
+   "warn": ""
+  },
+  {
+   "t": 4.08,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "59/7774",
+   "fps": 53,
+   "calls": 704,
+   "warn": ""
+  },
+  {
+   "t": 6.14,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "78/7774",
+   "fps": 53.7,
+   "calls": 662,
+   "warn": ""
+  },
+  {
+   "t": 8.16,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "97/7774",
+   "fps": 53,
+   "calls": 662,
+   "warn": ""
+  },
+  {
+   "t": 10.19,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "115/7774",
+   "fps": 52.3,
+   "calls": 654,
+   "warn": ""
+  },
+  {
+   "t": 12.22,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "134/7774",
+   "fps": 55.9,
+   "calls": 651,
+   "warn": ""
+  },
+  {
+   "t": 14.23,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "153/7774",
+   "fps": 56.3,
+   "calls": 648,
+   "warn": ""
+  },
+  {
+   "t": 16.3,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "172/7774",
+   "fps": 57.1,
+   "calls": 648,
+   "warn": ""
+  },
+  {
+   "t": 18.48,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然三路 → 泰然五路 支路口",
+   "sec": "192/7774",
+   "fps": 56.4,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 20.68,
+   "kind": "sample",
+   "speed": "33",
+   "zone": "泰然五路",
+   "sec": "210/7774",
+   "fps": 54.7,
+   "calls": 627,
+   "warn": ""
+  },
+  {
+   "t": 21.71,
+   "kind": "resetToRoute"
+  },
+  {
+   "t": 22.85,
+   "kind": "sample",
+   "speed": "12",
+   "zone": "泰然五路",
+   "sec": "210/7774",
+   "fps": 56.9,
+   "calls": 539,
+   "warn": ""
+  },
+  {
+   "t": 24.88,
+   "kind": "sample",
+   "speed": "8",
+   "zone": "泰然五路",
+   "sec": "211/7774",
+   "fps": 46.9,
+   "calls": 661,
+   "warn": ""
+  },
+  {
+   "t": 26.68,
+   "kind": "encounter",
+   "id": "repair",
+   "title": null
+  },
+  {
+   "t": 26.68,
+   "kind": "eventChoiceShow",
+   "id": "repair",
+   "title": "repair",
+   "choices": []
+  },
+  {
+   "t": 28.75,
+   "kind": "eventChoose",
+   "id": "repair",
+   "pick": 1
+  },
+  {
+   "t": 28.77,
+   "kind": "sample",
+   "speed": "28",
+   "zone": "泰然五路",
+   "sec": "221/7774",
+   "fps": 51.1,
+   "calls": 664,
+   "warn": ""
+  },
+  {
+   "t": 30.95,
+   "kind": "sample",
+   "speed": "19",
+   "zone": "泰然五路",
+   "sec": "235/7774",
+   "fps": 53,
+   "calls": 664,
+   "warn": ""
+  },
+  {
+   "t": 32.96,
+   "kind": "sample",
+   "speed": "14",
+   "zone": "泰然五路",
+   "sec": "244/7774",
+   "fps": 53,
+   "calls": 656,
+   "warn": ""
+  },
+  {
+   "t": 34.97,
+   "kind": "sample",
+   "speed": "10",
+   "zone": "泰然五路",
+   "sec": "250/7774",
+   "fps": 55.1,
+   "calls": 656,
+   "warn": ""
+  },
+  {
+   "t": 37.02,
+   "kind": "sample",
+   "speed": "7",
+   "zone": "泰然五路",
+   "sec": "255/7774",
+   "fps": 51.9,
+   "calls": 640,
+   "warn": ""
+  },
+  {
+   "t": 39.02,
+   "kind": "sample",
+   "speed": "6",
+   "zone": "泰然五路",
+   "sec": "259/7774",
+   "fps": 53.1,
+   "calls": 640,
+   "warn": ""
+  },
+  {
+   "t": 41.07,
+   "kind": "sample",
+   "speed": "4",
+   "zone": "泰然五路",
+   "sec": "261/7774",
+   "fps": 51.9,
+   "calls": 640,
+   "warn": ""
+  },
+  {
+   "t": 43.09,
+   "kind": "sample",
+   "speed": "3",
+   "zone": "泰然五路",
+   "sec": "263/7774",
+   "fps": 52.2,
+   "calls": 640,
+   "warn": ""
+  },
+  {
+   "t": 45.16,
+   "kind": "sample",
+   "speed": "3",
+   "zone": "泰然五路",
+   "sec": "265/7774",
+   "fps": 53,
+   "calls": 640,
+   "warn": ""
+  },
+  {
+   "t": 47.23,
+   "kind": "sample",
+   "speed": "2",
+   "zone": "泰然五路",
+   "sec": "266/7774",
+   "fps": 53,
+   "calls": 640,
+   "warn": ""
+  },
+  {
+   "t": 49.26,
+   "kind": "sample",
+   "speed": "2",
+   "zone": "泰然五路",
+   "sec": "267/7774",
+   "fps": 51.1,
+   "calls": 636,
+   "warn": ""
+  },
+  {
+   "t": 51.33,
+   "kind": "sample",
+   "speed": "1",
+   "zone": "泰然五路",
+   "sec": "268/7774",
+   "fps": 53.7,
+   "calls": 636,
+   "warn": ""
+  },
+  {
+   "t": 53.37,
+   "kind": "sample",
+   "speed": "1",
+   "zone": "泰然五路",
+   "sec": "269/7774",
+   "fps": 53.1,
+   "calls": 632,
+   "warn": ""
+  },
+  {
+   "t": 55.37,
+   "kind": "sample",
+   "speed": "1",
+   "zone": "泰然五路",
+   "sec": "269/7774",
+   "fps": 53.8,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 57.58,
+   "kind": "sample",
+   "speed": "1",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 55.5,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 59.74,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 53,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 61.92,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 54.6,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 63.77,
+   "kind": "encounter",
+   "id": "courier",
+   "title": null
+  },
+  {
+   "t": 63.77,
+   "kind": "eventChoiceShow",
+   "id": "courier",
+   "title": "courier",
+   "choices": []
+  },
+  {
+   "t": 65.81,
+   "kind": "eventChoose",
+   "id": "courier",
+   "pick": 1
+  },
+  {
+   "t": 65.82,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 52.2,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 67.86,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 51.9,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 69.9,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 50.3,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 71.91,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "270/7774",
+   "fps": 53.9,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 73.95,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 56.2,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 76.16,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 52.3,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 78.23,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 54.7,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 80.31,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 54.5,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 82.48,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 56.9,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 84.5,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 53,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 86.55,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 52.2,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 88.6,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 51.9,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 90.64,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 57.1,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 92.64,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 54.2,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 94.71,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 53.4,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 96.74,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 51.1,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 98.78,
+   "kind": "sample",
+   "speed": "0",
+   "zone": "泰然五路",
+   "sec": "271/7774",
+   "fps": 53.7,
+   "calls": 624,
+   "warn": ""
+  },
+  {
+   "t": 100.64,
+   "kind": "stop",
+   "ended": false,
+   "endT": null
+  }
+ ]
+}
