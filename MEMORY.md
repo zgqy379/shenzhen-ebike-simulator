@@ -545,3 +545,4 @@
 - **回归（全部重跑）**：`play-smoke` GPU 70/70、lite 70/70；`iteration-review` lite 58/58（面板 362=362）；`content-review` 19/19（78 条池 / 33 条 / 长局 8 条可达）；`city-smoke` GPU 56/56、lite 53/53；`ecology-review` 19/19；`device-matrix-review` 7/7；`virtual-playtest`（短线）**5/5**（242.8 s、体面的一天、63.9 fps、0 错误）——首跑 4/5 因 2 s 轮询抓不到同帧多条的 `见闻录 +` toast（20 s 时夏/白天/晴三条同帧解锁且被路段提示覆盖 `#toast`），已把脚本改为在 `#toast` 上拦截每次 `textContent` 赋值逐条记录（捕获 8 条：5 路段 + 3 时令），只改测试脚本未改产品代码。
 - **证据**：`验收/M0/Web长局-20261220/`（`验收报告.md`、`long-run-review.json`、`virtual-playtest-long.json`、`shots/lr-01…07`、`shots/vpl-*.png`）。
 - **自评（保守）**：单局 20–35 分钟从缺口变实测达标，综合 86→**88（区间 86–90）**；仍未到 90：长局是同一 800 m 街区 6 趟拼接而非 5.6 km 连续新路线、整局 autopilot 关了自动事件/碰撞并给无敌（墙钟是纯骑行下界）、声音 72/镜头手感 80 需真人听/试、设备矩阵是视口+触控模拟不是实体机。
+- **提交与 CI**：`4d08ad7` 推送 `main`；GitHub Actions `Web Play Smoke` run `50614641823` **success**（play-smoke + city-smoke 步骤均 success）；Android/WebGL Build 仍 queued。
