@@ -82,15 +82,19 @@ async function main() {
     await cPage.waitForFunction(() => window.__play && window.__play.ready === true, null, { timeout: 180000 });
     const c0 = await cPage.evaluate(() => ({ eco: window.__play.ecologyInfo(), peds: window.__play.pedestriansInfo(), traf: window.__play.trafficInfo(), stats: window.__play.stats() }));
     rec.metrics.classicInitial = { eco: c0.eco, umbrellaVisible: c0.peds.umbrellaVisible, umbrellaOwners: c0.peds.items.filter(i => i.umbrella).length };
-    check('经典·就位：32 名行人 / 7 类（通勤·手机·外卖·学生·老人·橱窗·摊主）/ 10 个 draw call',
-      c0.eco.pedestrians.count === 32 && ['commuter', 'phone', 'courier', 'student', 'elder', 'browser', 'vendor'].every(k => (c0.eco.pedestrians.archetypes[k] || 0) >= 1) && c0.eco.pedestrians.drawCalls === 10,
+    check('经典·就位：40 名行人 / 10 类（通勤·手机·外卖·学生·老人·校服 kid·环卫 sanitation·遛狗 dogWalker·橱窗·摊主）/ 20 个 draw call',
+      c0.eco.pedestrians.count === 40 && ['commuter', 'phone', 'courier', 'student', 'elder', 'kid', 'sanitation', 'dogWalker', 'browser', 'vendor'].every(k => (c0.eco.pedestrians.archetypes[k] || 0) >= 1) && Object.keys(c0.eco.pedestrians.archetypes).length === 10 && c0.eco.pedestrians.drawCalls === 20,
       { count: c0.eco.pedestrians.count, archetypes: c0.eco.pedestrians.archetypes, drawCalls: c0.eco.pedestrians.drawCalls });
+    rec.metrics.classicPedParts = c0.eco.pedestrians.parts || null;
+    check('经典·角色细节：头发 40 / 帽子头盔 ≥12 / 反光背心 ≥7 / 红领巾 ≥4 / 鞋子 80 / 宠物狗 ≥3 / 扫帚 ≥3',
+      !!c0.eco.pedestrians.parts && c0.eco.pedestrians.parts.hair === true && c0.eco.pedestrians.parts.hat >= 12 && c0.eco.pedestrians.parts.vest >= 7 && c0.eco.pedestrians.parts.scarf >= 4 && c0.eco.pedestrians.parts.shoes === 80 && c0.eco.pedestrians.parts.dogs >= 3 && c0.eco.pedestrians.parts.brooms >= 3,
+      c0.eco.pedestrians.parts);
     const st0 = c0.eco.traffic.states || {}; const st0Total = Object.values(st0).reduce((a, b) => a + b, 0);
     check('经典·就位：12 辆车流 / 2 类（外卖·通勤）/ 2 辆逆行 / 12 辆状态齐全（开始界面期间车流已在跑，允许已有超车/临停/礼让状态）',
       c0.eco.traffic.count === 12 && (c0.eco.traffic.kinds.delivery || 0) >= 4 && (c0.eco.traffic.kinds.commuter || 0) >= 3 && (c0.eco.traffic.kinds.delivery || 0) + (c0.eco.traffic.kinds.commuter || 0) === 12 && c0.eco.traffic.wrongWay === 2 && st0Total === 12 && (st0.cruise || 0) >= 6 && Object.keys(st0).every(k => ['cruise', 'overtake', 'yield', 'pullover'].includes(k)),
       { count: c0.eco.traffic.count, kinds: c0.eco.traffic.kinds, wrongWay: c0.eco.traffic.wrongWay, states: st0 });
-    check('经典·就位：白天默认不显示雨伞（27/32 人带伞）',
-      c0.peds.umbrellaVisible === false && c0.peds.items.filter(i => i.umbrella).length === 27 && c0.stats.autoDegraded === false,
+    check('经典·就位：白天默认不显示雨伞（34/40 人带伞）',
+      c0.peds.umbrellaVisible === false && c0.peds.items.filter(i => i.umbrella).length === 34 && c0.stats.autoDegraded === false,
       { umbrellaVisible: c0.peds.umbrellaVisible, owners: c0.peds.items.filter(i => i.umbrella).length });
 
     await cPage.click('#btn-start', { timeout: 60000 });

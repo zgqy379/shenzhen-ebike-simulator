@@ -1,0 +1,5783 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/audio/analyze_web_audio.py",
+  "round": "Web声音补强-20261220",
+  "prd": "PRD 10.5（2026-12-19 听感返工）：连续骑行整体 −24 LUFS ±2，事件峰值 ≤ −1 dBFS",
+  "note": "离线干声模型：按 audio.js 常量/权重/压缩器/软限幅复现；不含卷积混响湿声与电机合成振荡器（电机仅含样本质感层），真实浏览器值以 web/checks/audio-review.cjs 运行态为准；未做人耳试听",
+  "runtimeConstants": {
+    "MASTER": 0.91,
+    "MUS_BUS": 0.82,
+    "AMB_BUS": 0.9,
+    "LAYER_X": 0.92,
+    "VEH_BUS": 0.92,
+    "SFX_BUS": 0.95,
+    "UI_BUS": 0.9,
+    "RAIN_NOISE_GAIN": 0.1,
+    "HEAVY_RAIN_WEIGHT": 0.65,
+    "GUARD_THRESHOLD": -6.0,
+    "GUARD_KNEE": 6.0,
+    "GUARD_RATIO": 2.5,
+    "GUARD_ATTACK_MS": 8.0,
+    "GUARD_RELEASE_MS": 220.0,
+    "GUARD_K": 0.7,
+    "GUARD_C": 0.9,
+    "THUNDER_CUE_GAIN": 0.35,
+    "VOICE_CAPS": {
+      "ui": 2,
+      "sfx": 4,
+      "veh": 2
+    }
+  },
+  "summary": {
+    "assets": 82,
+    "events": 100,
+    "mapped": 100,
+    "checks": 650,
+    "failed": 0,
+    "blind_proxy_accuracy": 1.0
+  },
+  "checks": [
+    {
+      "name": "asset.exists:musicRhythm",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\music_rhythm_stem.ogg"
+    },
+    {
+      "name": "loop.seam<=3:musicRhythm",
+      "ok": true,
+      "detail": "seam=0.16"
+    },
+    {
+      "name": "loop.seam_recorded:musicRhythm",
+      "ok": true,
+      "detail": "manifest=0.08"
+    },
+    {
+      "name": "asset.decodable_nonzero:musicRhythm",
+      "ok": true,
+      "detail": "n=1536000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:musicRhythm",
+      "ok": true,
+      "detail": "peak=-6.68 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:musicRhythm",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:musicRhythm",
+      "ok": true,
+      "detail": "tpk=-6.7"
+    },
+    {
+      "name": "asset.lufs_target:musicRhythm",
+      "ok": true,
+      "detail": "out=-26.5 target=-21.5 binding=True gain=-4.7"
+    },
+    {
+      "name": "asset.tpk_cap:musicRhythm",
+      "ok": true,
+      "detail": "tpk=-6.7 cap=-6.0"
+    },
+    {
+      "name": "asset.exists:musicRelease",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\music_release_stem.ogg"
+    },
+    {
+      "name": "loop.seam<=3:musicRelease",
+      "ok": true,
+      "detail": "seam=0.04"
+    },
+    {
+      "name": "loop.seam_recorded:musicRelease",
+      "ok": true,
+      "detail": "manifest=0.15"
+    },
+    {
+      "name": "asset.decodable_nonzero:musicRelease",
+      "ok": true,
+      "detail": "n=1536000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:musicRelease",
+      "ok": true,
+      "detail": "peak=-10.76 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:musicRelease",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:musicRelease",
+      "ok": true,
+      "detail": "tpk=-10.8"
+    },
+    {
+      "name": "asset.lufs_target:musicRelease",
+      "ok": true,
+      "detail": "out=-21.4 target=-21.5 binding=False gain=-0.5"
+    },
+    {
+      "name": "asset.tpk_cap:musicRelease",
+      "ok": true,
+      "detail": "tpk=-10.8 cap=-6.0"
+    },
+    {
+      "name": "asset.exists:musicLead",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\music_lead_stem.ogg"
+    },
+    {
+      "name": "loop.seam<=3:musicLead",
+      "ok": true,
+      "detail": "seam=0.01"
+    },
+    {
+      "name": "loop.seam_recorded:musicLead",
+      "ok": true,
+      "detail": "manifest=0.09"
+    },
+    {
+      "name": "asset.decodable_nonzero:musicLead",
+      "ok": true,
+      "detail": "n=1536000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:musicLead",
+      "ok": true,
+      "detail": "peak=-14.90 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:musicLead",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:musicLead",
+      "ok": true,
+      "detail": "tpk=-14.9"
+    },
+    {
+      "name": "asset.lufs_target:musicLead",
+      "ok": true,
+      "detail": "out=-22.0 target=-21.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:musicLead",
+      "ok": true,
+      "detail": "tpk=-14.9 cap=-6.0"
+    },
+    {
+      "name": "asset.exists:ambOffice",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_office_park.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambOffice",
+      "ok": true,
+      "detail": "seam=0.09"
+    },
+    {
+      "name": "loop.seam_recorded:ambOffice",
+      "ok": true,
+      "detail": "manifest=0.36"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambOffice",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambOffice",
+      "ok": true,
+      "detail": "peak=-15.71 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambOffice",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambOffice",
+      "ok": true,
+      "detail": "tpk=-15.7"
+    },
+    {
+      "name": "asset.lufs_target:ambOffice",
+      "ok": true,
+      "detail": "out=-27.3 target=-27.5 binding=False gain=-0.6"
+    },
+    {
+      "name": "asset.tpk_cap:ambOffice",
+      "ok": true,
+      "detail": "tpk=-15.7 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:ambMarket",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_market_street.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambMarket",
+      "ok": true,
+      "detail": "seam=0.35"
+    },
+    {
+      "name": "loop.seam_recorded:ambMarket",
+      "ok": true,
+      "detail": "manifest=0.07"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambMarket",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambMarket",
+      "ok": true,
+      "detail": "peak=-15.10 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambMarket",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambMarket",
+      "ok": true,
+      "detail": "tpk=-15.1"
+    },
+    {
+      "name": "asset.lufs_target:ambMarket",
+      "ok": true,
+      "detail": "out=-27.5 target=-27.5 binding=False gain=-1.5"
+    },
+    {
+      "name": "asset.tpk_cap:ambMarket",
+      "ok": true,
+      "detail": "tpk=-15.1 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:ambVillage",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_village_alley.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambVillage",
+      "ok": true,
+      "detail": "seam=0.17"
+    },
+    {
+      "name": "loop.seam_recorded:ambVillage",
+      "ok": true,
+      "detail": "manifest=0.02"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambVillage",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambVillage",
+      "ok": true,
+      "detail": "peak=-14.78 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambVillage",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambVillage",
+      "ok": true,
+      "detail": "tpk=-14.7"
+    },
+    {
+      "name": "asset.lufs_target:ambVillage",
+      "ok": true,
+      "detail": "out=-27.5 target=-27.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:ambVillage",
+      "ok": true,
+      "detail": "tpk=-14.7 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:thunder1",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\thunder_1.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:thunder1",
+      "ok": true,
+      "detail": "n=216000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:thunder1",
+      "ok": true,
+      "detail": "peak=-1.78 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:thunder1",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:thunder1",
+      "ok": true,
+      "detail": "tpk=-1.8"
+    },
+    {
+      "name": "asset.lufs_target:thunder1",
+      "ok": true,
+      "detail": "out=-13.0 target=-13.0 binding=False gain=-4.0"
+    },
+    {
+      "name": "asset.tpk_cap:thunder1",
+      "ok": true,
+      "detail": "tpk=-1.8 cap=-1.5"
+    },
+    {
+      "name": "asset.exists:thunder2",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\thunder_2.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:thunder2",
+      "ok": true,
+      "detail": "n=249600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:thunder2",
+      "ok": true,
+      "detail": "peak=-1.61 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:thunder2",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:thunder2",
+      "ok": true,
+      "detail": "tpk=-1.6"
+    },
+    {
+      "name": "asset.lufs_target:thunder2",
+      "ok": true,
+      "detail": "out=-13.3 target=-13.0 binding=False gain=-4.0"
+    },
+    {
+      "name": "asset.tpk_cap:thunder2",
+      "ok": true,
+      "detail": "tpk=-1.6 cap=-1.5"
+    },
+    {
+      "name": "asset.exists:uiClick",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ui_click.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:uiClick",
+      "ok": true,
+      "detail": "n=4081 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:uiClick",
+      "ok": true,
+      "detail": "peak=-10.43 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:uiClick",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:uiClick",
+      "ok": true,
+      "detail": "tpk=-10.1"
+    },
+    {
+      "name": "asset.tpk_cap:uiClick",
+      "ok": true,
+      "detail": "tpk=-10.1 cap=-10.0"
+    },
+    {
+      "name": "asset.exists:uiConfirm",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ui_confirm.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:uiConfirm",
+      "ok": true,
+      "detail": "n=28800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:uiConfirm",
+      "ok": true,
+      "detail": "peak=-11.92 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:uiConfirm",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:uiConfirm",
+      "ok": true,
+      "detail": "tpk=-11.9"
+    },
+    {
+      "name": "asset.lufs_target:uiConfirm",
+      "ok": true,
+      "detail": "out=-20.5 target=-20.5 binding=False gain=-0.5"
+    },
+    {
+      "name": "asset.tpk_cap:uiConfirm",
+      "ok": true,
+      "detail": "tpk=-11.9 cap=-7.0"
+    },
+    {
+      "name": "asset.exists:uiBack",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ui_back.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:uiBack",
+      "ok": true,
+      "detail": "n=16320 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:uiBack",
+      "ok": true,
+      "detail": "peak=-13.04 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:uiBack",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:uiBack",
+      "ok": true,
+      "detail": "tpk=-13.0"
+    },
+    {
+      "name": "asset.tpk_cap:uiBack",
+      "ok": true,
+      "detail": "tpk=-13.0 cap=-10.0"
+    },
+    {
+      "name": "asset.exists:photoShutter",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\photo_shutter.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:photoShutter",
+      "ok": true,
+      "detail": "n=20160 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:photoShutter",
+      "ok": true,
+      "detail": "peak=-8.53 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:photoShutter",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:photoShutter",
+      "ok": true,
+      "detail": "tpk=-8.5"
+    },
+    {
+      "name": "asset.tpk_cap:photoShutter",
+      "ok": true,
+      "detail": "tpk=-8.5 cap=-8.0"
+    },
+    {
+      "name": "asset.exists:evW04HumidFog",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w04_humid_fog.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW04HumidFog",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW04HumidFog",
+      "ok": true,
+      "detail": "peak=-11.11 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW04HumidFog",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW04HumidFog",
+      "ok": true,
+      "detail": "tpk=-11.1"
+    },
+    {
+      "name": "asset.lufs_target:evW04HumidFog",
+      "ok": true,
+      "detail": "out=-22.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW04HumidFog",
+      "ok": true,
+      "detail": "tpk=-11.1 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW05HeatHaze",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w05_heat_haze.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW05HeatHaze",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW05HeatHaze",
+      "ok": true,
+      "detail": "peak=-11.66 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW05HeatHaze",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW05HeatHaze",
+      "ok": true,
+      "detail": "tpk=-11.5"
+    },
+    {
+      "name": "asset.lufs_target:evW05HeatHaze",
+      "ok": true,
+      "detail": "out=-20.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW05HeatHaze",
+      "ok": true,
+      "detail": "tpk=-11.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w08_typhoon_alert.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "n=86400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "peak=-6.48 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "tpk=-6.5"
+    },
+    {
+      "name": "asset.lufs_target:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "out=-18.9 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW08TyphoonAlert",
+      "ok": true,
+      "detail": "tpk=-6.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW09ColdWind",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w09_cold_wind.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW09ColdWind",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW09ColdWind",
+      "ok": true,
+      "detail": "peak=-9.48 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW09ColdWind",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW09ColdWind",
+      "ok": true,
+      "detail": "tpk=-9.4"
+    },
+    {
+      "name": "asset.lufs_target:evW09ColdWind",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW09ColdWind",
+      "ok": true,
+      "detail": "tpk=-9.4 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evA07SkidLine",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_a07_skid_line.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evA07SkidLine",
+      "ok": true,
+      "detail": "n=48000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evA07SkidLine",
+      "ok": true,
+      "detail": "peak=-6.66 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evA07SkidLine",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evA07SkidLine",
+      "ok": true,
+      "detail": "tpk=-6.6"
+    },
+    {
+      "name": "asset.lufs_target:evA07SkidLine",
+      "ok": true,
+      "detail": "out=-18.3 target=-18.5 binding=False gain=-1.1"
+    },
+    {
+      "name": "asset.tpk_cap:evA07SkidLine",
+      "ok": true,
+      "detail": "tpk=-6.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evA08SoftBrake",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_a08_soft_brake.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evA08SoftBrake",
+      "ok": true,
+      "detail": "n=43200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evA08SoftBrake",
+      "ok": true,
+      "detail": "peak=-6.78 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evA08SoftBrake",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evA08SoftBrake",
+      "ok": true,
+      "detail": "tpk=-6.8"
+    },
+    {
+      "name": "asset.lufs_target:evA08SoftBrake",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evA08SoftBrake",
+      "ok": true,
+      "detail": "tpk=-6.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evP11Umbrella",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_p11_umbrella.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evP11Umbrella",
+      "ok": true,
+      "detail": "n=38400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evP11Umbrella",
+      "ok": true,
+      "detail": "peak=-3.44 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evP11Umbrella",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evP11Umbrella",
+      "ok": true,
+      "detail": "tpk=-3.4"
+    },
+    {
+      "name": "asset.lufs_target:evP11Umbrella",
+      "ok": true,
+      "detail": "out=-19.8 target=-18.5 binding=True gain=-1.8"
+    },
+    {
+      "name": "asset.tpk_cap:evP11Umbrella",
+      "ok": true,
+      "detail": "tpk=-3.4 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evP12Chestnut",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_p12_chestnut.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evP12Chestnut",
+      "ok": true,
+      "detail": "n=57600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evP12Chestnut",
+      "ok": true,
+      "detail": "peak=-4.84 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evP12Chestnut",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evP12Chestnut",
+      "ok": true,
+      "detail": "tpk=-4.7"
+    },
+    {
+      "name": "asset.lufs_target:evP12Chestnut",
+      "ok": true,
+      "detail": "out=-19.9 target=-18.5 binding=True gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evP12Chestnut",
+      "ok": true,
+      "detail": "tpk=-4.7 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF08Cicada",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f08_cicada.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF08Cicada",
+      "ok": true,
+      "detail": "n=96000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evF08Cicada",
+      "ok": true,
+      "detail": "peak=-11.20 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF08Cicada",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF08Cicada",
+      "ok": true,
+      "detail": "tpk=-11.2"
+    },
+    {
+      "name": "asset.lufs_target:evF08Cicada",
+      "ok": true,
+      "detail": "out=-20.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evF08Cicada",
+      "ok": true,
+      "detail": "tpk=-11.2 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF11Hotpot",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f11_hotpot.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF11Hotpot",
+      "ok": true,
+      "detail": "n=86400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evF11Hotpot",
+      "ok": true,
+      "detail": "peak=-12.03 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF11Hotpot",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF11Hotpot",
+      "ok": true,
+      "detail": "tpk=-12.0"
+    },
+    {
+      "name": "asset.lufs_target:evF11Hotpot",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evF11Hotpot",
+      "ok": true,
+      "detail": "tpk=-12.0 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT11WaterMist",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t11_water_mist.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT11WaterMist",
+      "ok": true,
+      "detail": "n=43200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evT11WaterMist",
+      "ok": true,
+      "detail": "peak=-10.13 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT11WaterMist",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT11WaterMist",
+      "ok": true,
+      "detail": "tpk=-10.0"
+    },
+    {
+      "name": "asset.lufs_target:evT11WaterMist",
+      "ok": true,
+      "detail": "out=-19.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evT11WaterMist",
+      "ok": true,
+      "detail": "tpk=-10.0 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT12ReverseBeep",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t12_reverse_beep.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT12ReverseBeep",
+      "ok": true,
+      "detail": "n=38400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evT12ReverseBeep",
+      "ok": true,
+      "detail": "peak=-13.56 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT12ReverseBeep",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT12ReverseBeep",
+      "ok": true,
+      "detail": "tpk=-13.5"
+    },
+    {
+      "name": "asset.lufs_target:evT12ReverseBeep",
+      "ok": true,
+      "detail": "out=-18.4 target=-18.5 binding=False gain=-0.5"
+    },
+    {
+      "name": "asset.tpk_cap:evT12ReverseBeep",
+      "ok": true,
+      "detail": "tpk=-13.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT13BusPass",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t13_bus_pass.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT13BusPass",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evT13BusPass",
+      "ok": true,
+      "detail": "peak=-6.90 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT13BusPass",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT13BusPass",
+      "ok": true,
+      "detail": "tpk=-6.9"
+    },
+    {
+      "name": "asset.lufs_target:evT13BusPass",
+      "ok": true,
+      "detail": "out=-18.7 target=-18.5 binding=False gain=-1.0"
+    },
+    {
+      "name": "asset.tpk_cap:evT13BusPass",
+      "ok": true,
+      "detail": "tpk=-6.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT14TunnelEcho",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t14_tunnel_echo.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT14TunnelEcho",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evT14TunnelEcho",
+      "ok": true,
+      "detail": "peak=-3.46 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT14TunnelEcho",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT14TunnelEcho",
+      "ok": true,
+      "detail": "tpk=-3.4"
+    },
+    {
+      "name": "asset.lufs_target:evT14TunnelEcho",
+      "ok": true,
+      "detail": "out=-21.2 target=-18.5 binding=True gain=-1.3"
+    },
+    {
+      "name": "asset.tpk_cap:evT14TunnelEcho",
+      "ok": true,
+      "detail": "tpk=-3.4 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT15HardBrake",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t15_hard_brake.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT15HardBrake",
+      "ok": true,
+      "detail": "n=57600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evT15HardBrake",
+      "ok": true,
+      "detail": "peak=-3.49 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT15HardBrake",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT15HardBrake",
+      "ok": true,
+      "detail": "tpk=-3.5"
+    },
+    {
+      "name": "asset.lufs_target:evT15HardBrake",
+      "ok": true,
+      "detail": "out=-20.7 target=-18.5 binding=True gain=-2.5"
+    },
+    {
+      "name": "asset.tpk_cap:evT15HardBrake",
+      "ok": true,
+      "detail": "tpk=-3.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR09FlagKnock",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r09_flag_knock.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR09FlagKnock",
+      "ok": true,
+      "detail": "n=33600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evR09FlagKnock",
+      "ok": true,
+      "detail": "peak=-3.93 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR09FlagKnock",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR09FlagKnock",
+      "ok": true,
+      "detail": "tpk=-3.8"
+    },
+    {
+      "name": "asset.lufs_target:evR09FlagKnock",
+      "ok": true,
+      "detail": "out=-22.4 target=-18.5 binding=True gain=-2.3"
+    },
+    {
+      "name": "asset.tpk_cap:evR09FlagKnock",
+      "ok": true,
+      "detail": "tpk=-3.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR10HeadlightOn",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r10_headlight_on.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR10HeadlightOn",
+      "ok": true,
+      "detail": "n=28800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evR10HeadlightOn",
+      "ok": true,
+      "detail": "peak=-3.95 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR10HeadlightOn",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR10HeadlightOn",
+      "ok": true,
+      "detail": "tpk=-3.9"
+    },
+    {
+      "name": "asset.lufs_target:evR10HeadlightOn",
+      "ok": true,
+      "detail": "out=-23.4 target=-18.5 binding=True gain=-3.2"
+    },
+    {
+      "name": "asset.tpk_cap:evR10HeadlightOn",
+      "ok": true,
+      "detail": "tpk=-3.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR11BagJiggle",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r11_bag_jiggle.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR11BagJiggle",
+      "ok": true,
+      "detail": "n=43200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evR11BagJiggle",
+      "ok": true,
+      "detail": "peak=-10.15 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR11BagJiggle",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR11BagJiggle",
+      "ok": true,
+      "detail": "tpk=-10.1"
+    },
+    {
+      "name": "asset.lufs_target:evR11BagJiggle",
+      "ok": true,
+      "detail": "out=-20.9 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evR11BagJiggle",
+      "ok": true,
+      "detail": "tpk=-10.1 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW10Heatwave",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w10_heatwave.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW10Heatwave",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW10Heatwave",
+      "ok": true,
+      "detail": "peak=-10.74 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW10Heatwave",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW10Heatwave",
+      "ok": true,
+      "detail": "tpk=-10.7"
+    },
+    {
+      "name": "asset.lufs_target:evW10Heatwave",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW10Heatwave",
+      "ok": true,
+      "detail": "tpk=-10.7 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW11Crosswind",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w11_crosswind.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW11Crosswind",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW11Crosswind",
+      "ok": true,
+      "detail": "peak=-5.79 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW11Crosswind",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW11Crosswind",
+      "ok": true,
+      "detail": "tpk=-5.8"
+    },
+    {
+      "name": "asset.lufs_target:evW11Crosswind",
+      "ok": true,
+      "detail": "out=-18.9 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW11Crosswind",
+      "ok": true,
+      "detail": "tpk=-5.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW12ColdRain",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w12_cold_rain.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW12ColdRain",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evW12ColdRain",
+      "ok": true,
+      "detail": "peak=-8.44 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW12ColdRain",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW12ColdRain",
+      "ok": true,
+      "detail": "tpk=-8.0"
+    },
+    {
+      "name": "asset.lufs_target:evW12ColdRain",
+      "ok": true,
+      "detail": "out=-21.9 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evW12ColdRain",
+      "ok": true,
+      "detail": "tpk=-8.0 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evP13SquareDance",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_p13_square_dance.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evP13SquareDance",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evP13SquareDance",
+      "ok": true,
+      "detail": "peak=-9.91 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evP13SquareDance",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evP13SquareDance",
+      "ok": true,
+      "detail": "tpk=-9.9"
+    },
+    {
+      "name": "asset.lufs_target:evP13SquareDance",
+      "ok": true,
+      "detail": "out=-23.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evP13SquareDance",
+      "ok": true,
+      "detail": "tpk=-9.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evP14Chess",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_p14_chess.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evP14Chess",
+      "ok": true,
+      "detail": "n=48000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evP14Chess",
+      "ok": true,
+      "detail": "peak=-3.75 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evP14Chess",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evP14Chess",
+      "ok": true,
+      "detail": "tpk=-3.7"
+    },
+    {
+      "name": "asset.lufs_target:evP14Chess",
+      "ok": true,
+      "detail": "out=-24.4 target=-18.5 binding=True gain=-3.35"
+    },
+    {
+      "name": "asset.tpk_cap:evP14Chess",
+      "ok": true,
+      "detail": "tpk=-3.7 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evP15SignLamp",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_p15_sign_lamp.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evP15SignLamp",
+      "ok": true,
+      "detail": "n=43200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evP15SignLamp",
+      "ok": true,
+      "detail": "peak=-7.80 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evP15SignLamp",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evP15SignLamp",
+      "ok": true,
+      "detail": "tpk=-7.7"
+    },
+    {
+      "name": "asset.lufs_target:evP15SignLamp",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evP15SignLamp",
+      "ok": true,
+      "detail": "tpk=-7.7 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evP17RollerShutter",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_p17_roller_shutter.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evP17RollerShutter",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evP17RollerShutter",
+      "ok": true,
+      "detail": "peak=-4.54 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evP17RollerShutter",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evP17RollerShutter",
+      "ok": true,
+      "detail": "tpk=-4.5"
+    },
+    {
+      "name": "asset.lufs_target:evP17RollerShutter",
+      "ok": true,
+      "detail": "out=-18.9 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evP17RollerShutter",
+      "ok": true,
+      "detail": "tpk=-4.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evA09NavFreeze",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_a09_nav_freeze.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evA09NavFreeze",
+      "ok": true,
+      "detail": "n=57600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evA09NavFreeze",
+      "ok": true,
+      "detail": "peak=-3.86 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evA09NavFreeze",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evA09NavFreeze",
+      "ok": true,
+      "detail": "tpk=-3.6"
+    },
+    {
+      "name": "asset.lufs_target:evA09NavFreeze",
+      "ok": true,
+      "detail": "out=-22.7 target=-18.5 binding=True gain=-1.7"
+    },
+    {
+      "name": "asset.tpk_cap:evA09NavFreeze",
+      "ok": true,
+      "detail": "tpk=-3.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_a10_raincoat_jammed.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "n=57600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "peak=-6.51 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "tpk=-6.5"
+    },
+    {
+      "name": "asset.lufs_target:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "out=-19.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evA10RaincoatJammed",
+      "ok": true,
+      "detail": "tpk=-6.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF13NeonRain",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f13_neon_rain.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF13NeonRain",
+      "ok": true,
+      "detail": "n=86400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evF13NeonRain",
+      "ok": true,
+      "detail": "peak=-10.53 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF13NeonRain",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF13NeonRain",
+      "ok": true,
+      "detail": "tpk=-10.5"
+    },
+    {
+      "name": "asset.lufs_target:evF13NeonRain",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evF13NeonRain",
+      "ok": true,
+      "detail": "tpk=-10.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF14Rooftop",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f14_rooftop.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF14Rooftop",
+      "ok": true,
+      "detail": "n=86400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evF14Rooftop",
+      "ok": true,
+      "detail": "peak=-11.73 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF14Rooftop",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF14Rooftop",
+      "ok": true,
+      "detail": "tpk=-11.7"
+    },
+    {
+      "name": "asset.lufs_target:evF14Rooftop",
+      "ok": true,
+      "detail": "out=-22.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evF14Rooftop",
+      "ok": true,
+      "detail": "tpk=-11.7 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF15BeamPole",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f15_beam_pole.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF15BeamPole",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evF15BeamPole",
+      "ok": true,
+      "detail": "peak=-10.63 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF15BeamPole",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF15BeamPole",
+      "ok": true,
+      "detail": "tpk=-10.6"
+    },
+    {
+      "name": "asset.lufs_target:evF15BeamPole",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evF15BeamPole",
+      "ok": true,
+      "detail": "tpk=-10.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evCityStamp",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_city_stamp.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evCityStamp",
+      "ok": true,
+      "detail": "n=38400 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evCityStamp",
+      "ok": true,
+      "detail": "peak=-3.88 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evCityStamp",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evCityStamp",
+      "ok": true,
+      "detail": "tpk=-3.9"
+    },
+    {
+      "name": "asset.lufs_target:evCityStamp",
+      "ok": true,
+      "detail": "out=-23.0 target=-18.5 binding=True gain=-2.85"
+    },
+    {
+      "name": "asset.tpk_cap:evCityStamp",
+      "ok": true,
+      "detail": "tpk=-3.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evCityRest",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_city_rest.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evCityRest",
+      "ok": true,
+      "detail": "n=57600 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evCityRest",
+      "ok": true,
+      "detail": "peak=-6.84 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evCityRest",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evCityRest",
+      "ok": true,
+      "detail": "tpk=-6.8"
+    },
+    {
+      "name": "asset.lufs_target:evCityRest",
+      "ok": true,
+      "detail": "out=-21.0 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evCityRest",
+      "ok": true,
+      "detail": "tpk=-6.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evStingS",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_sting_s.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evStingS",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:evStingS",
+      "ok": true,
+      "detail": "peak=-10.58 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evStingS",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evStingS",
+      "ok": true,
+      "detail": "tpk=-10.6"
+    },
+    {
+      "name": "asset.lufs_target:evStingS",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-0.5"
+    },
+    {
+      "name": "asset.tpk_cap:evStingS",
+      "ok": true,
+      "detail": "tpk=-10.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:bedCity",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\bed_city_low.ogg"
+    },
+    {
+      "name": "loop.seam<=3:bedCity",
+      "ok": true,
+      "detail": "seam=0.37"
+    },
+    {
+      "name": "loop.seam_recorded:bedCity",
+      "ok": true,
+      "detail": "manifest=1.04"
+    },
+    {
+      "name": "asset.decodable_nonzero:bedCity",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:bedCity",
+      "ok": true,
+      "detail": "peak=-22.62 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:bedCity",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:bedCity",
+      "ok": true,
+      "detail": "tpk=-22.5"
+    },
+    {
+      "name": "asset.lufs_target:bedCity",
+      "ok": true,
+      "detail": "out=-34.9 target=-35.0 binding=False gain=-0.5"
+    },
+    {
+      "name": "asset.tpk_cap:bedCity",
+      "ok": true,
+      "detail": "tpk=-22.5 cap=-16.0"
+    },
+    {
+      "name": "asset.exists:bedTraffic",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\bed_distant_traffic.ogg"
+    },
+    {
+      "name": "loop.seam<=3:bedTraffic",
+      "ok": true,
+      "detail": "seam=0.45"
+    },
+    {
+      "name": "loop.seam_recorded:bedTraffic",
+      "ok": true,
+      "detail": "manifest=1.92"
+    },
+    {
+      "name": "asset.decodable_nonzero:bedTraffic",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:bedTraffic",
+      "ok": true,
+      "detail": "peak=-23.88 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:bedTraffic",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:bedTraffic",
+      "ok": true,
+      "detail": "tpk=-23.9"
+    },
+    {
+      "name": "asset.lufs_target:bedTraffic",
+      "ok": true,
+      "detail": "out=-35.1 target=-35.0 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:bedTraffic",
+      "ok": true,
+      "detail": "tpk=-23.9 cap=-16.0"
+    },
+    {
+      "name": "asset.exists:bedAc",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\bed_ac_units.ogg"
+    },
+    {
+      "name": "loop.seam<=3:bedAc",
+      "ok": true,
+      "detail": "seam=0.23"
+    },
+    {
+      "name": "loop.seam_recorded:bedAc",
+      "ok": true,
+      "detail": "manifest=2.1"
+    },
+    {
+      "name": "asset.decodable_nonzero:bedAc",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:bedAc",
+      "ok": true,
+      "detail": "peak=-22.28 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:bedAc",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:bedAc",
+      "ok": true,
+      "detail": "tpk=-22.3"
+    },
+    {
+      "name": "asset.lufs_target:bedAc",
+      "ok": true,
+      "detail": "out=-35.0 target=-35.0 binding=False gain=-0.8"
+    },
+    {
+      "name": "asset.tpk_cap:bedAc",
+      "ok": true,
+      "detail": "tpk=-22.3 cap=-16.0"
+    },
+    {
+      "name": "asset.exists:ambMainRoad",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_main_road.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambMainRoad",
+      "ok": true,
+      "detail": "seam=1.12"
+    },
+    {
+      "name": "loop.seam_recorded:ambMainRoad",
+      "ok": true,
+      "detail": "manifest=2.02"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambMainRoad",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambMainRoad",
+      "ok": true,
+      "detail": "peak=-16.34 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambMainRoad",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambMainRoad",
+      "ok": true,
+      "detail": "tpk=-16.3"
+    },
+    {
+      "name": "asset.lufs_target:ambMainRoad",
+      "ok": true,
+      "detail": "out=-27.6 target=-27.5 binding=False gain=-0.6"
+    },
+    {
+      "name": "asset.tpk_cap:ambMainRoad",
+      "ok": true,
+      "detail": "tpk=-16.3 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:ambNightStreet",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_night_street.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambNightStreet",
+      "ok": true,
+      "detail": "seam=1.03"
+    },
+    {
+      "name": "loop.seam_recorded:ambNightStreet",
+      "ok": true,
+      "detail": "manifest=0.92"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambNightStreet",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambNightStreet",
+      "ok": true,
+      "detail": "peak=-17.73 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambNightStreet",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambNightStreet",
+      "ok": true,
+      "detail": "tpk=-17.6"
+    },
+    {
+      "name": "asset.lufs_target:ambNightStreet",
+      "ok": true,
+      "detail": "out=-28.5 target=-27.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:ambNightStreet",
+      "ok": true,
+      "detail": "tpk=-17.6 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:ambHeavyRain",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_heavy_rain.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambHeavyRain",
+      "ok": true,
+      "detail": "seam=0.56"
+    },
+    {
+      "name": "loop.seam_recorded:ambHeavyRain",
+      "ok": true,
+      "detail": "manifest=0.84"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambHeavyRain",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambHeavyRain",
+      "ok": true,
+      "detail": "peak=-20.12 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambHeavyRain",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambHeavyRain",
+      "ok": true,
+      "detail": "tpk=-20.1"
+    },
+    {
+      "name": "asset.lufs_target:ambHeavyRain",
+      "ok": true,
+      "detail": "out=-29.2 target=-27.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:ambHeavyRain",
+      "ok": true,
+      "detail": "tpk=-20.1 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:ambBridge",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_bridge.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambBridge",
+      "ok": true,
+      "detail": "seam=0.82"
+    },
+    {
+      "name": "loop.seam_recorded:ambBridge",
+      "ok": true,
+      "detail": "manifest=1.03"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambBridge",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambBridge",
+      "ok": true,
+      "detail": "peak=-16.52 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambBridge",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambBridge",
+      "ok": true,
+      "detail": "tpk=-16.5"
+    },
+    {
+      "name": "asset.lufs_target:ambBridge",
+      "ok": true,
+      "detail": "out=-28.8 target=-27.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:ambBridge",
+      "ok": true,
+      "detail": "tpk=-16.5 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:ambConstruction",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\amb_distant_construction.ogg"
+    },
+    {
+      "name": "loop.seam<=3:ambConstruction",
+      "ok": true,
+      "detail": "seam=1.27"
+    },
+    {
+      "name": "loop.seam_recorded:ambConstruction",
+      "ok": true,
+      "detail": "manifest=24.2"
+    },
+    {
+      "name": "asset.decodable_nonzero:ambConstruction",
+      "ok": true,
+      "detail": "n=1440000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:ambConstruction",
+      "ok": true,
+      "detail": "peak=-13.25 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:ambConstruction",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:ambConstruction",
+      "ok": true,
+      "detail": "tpk=-12.6"
+    },
+    {
+      "name": "asset.lufs_target:ambConstruction",
+      "ok": true,
+      "detail": "out=-28.2 target=-27.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:ambConstruction",
+      "ok": true,
+      "detail": "tpk=-12.6 cap=-9.0"
+    },
+    {
+      "name": "asset.exists:musicMain",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\music_main_loop.ogg"
+    },
+    {
+      "name": "loop.seam<=3:musicMain",
+      "ok": true,
+      "detail": "seam=0.00"
+    },
+    {
+      "name": "loop.seam_recorded:musicMain",
+      "ok": true,
+      "detail": "manifest=0.0"
+    },
+    {
+      "name": "asset.decodable_nonzero:musicMain",
+      "ok": true,
+      "detail": "n=1536000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:musicMain",
+      "ok": true,
+      "detail": "peak=-11.39 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:musicMain",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:musicMain",
+      "ok": true,
+      "detail": "tpk=-11.3"
+    },
+    {
+      "name": "asset.lufs_target:musicMain",
+      "ok": true,
+      "detail": "out=-21.6 target=-21.5 binding=False gain=-0.5"
+    },
+    {
+      "name": "asset.tpk_cap:musicMain",
+      "ok": true,
+      "detail": "tpk=-11.3 cap=-6.0"
+    },
+    {
+      "name": "asset.exists:musicTension",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\music_tension_loop.ogg"
+    },
+    {
+      "name": "loop.seam<=3:musicTension",
+      "ok": true,
+      "detail": "seam=0.00"
+    },
+    {
+      "name": "loop.seam_recorded:musicTension",
+      "ok": true,
+      "detail": "manifest=0.0"
+    },
+    {
+      "name": "asset.decodable_nonzero:musicTension",
+      "ok": true,
+      "detail": "n=1536000 sr=48000 ch=2"
+    },
+    {
+      "name": "asset.no_clipping:musicTension",
+      "ok": true,
+      "detail": "peak=-14.26 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:musicTension",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:musicTension",
+      "ok": true,
+      "detail": "tpk=-14.3"
+    },
+    {
+      "name": "asset.lufs_target:musicTension",
+      "ok": true,
+      "detail": "out=-24.4 target=-21.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:musicTension",
+      "ok": true,
+      "detail": "tpk=-14.3 cap=-6.0"
+    },
+    {
+      "name": "asset.exists:vehAccel",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\veh_accel.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:vehAccel",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:vehAccel",
+      "ok": true,
+      "detail": "peak=-10.39 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:vehAccel",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:vehAccel",
+      "ok": true,
+      "detail": "tpk=-10.4"
+    },
+    {
+      "name": "asset.lufs_target:vehAccel",
+      "ok": true,
+      "detail": "out=-21.5 target=-21.5 binding=False gain=-1.5"
+    },
+    {
+      "name": "asset.tpk_cap:vehAccel",
+      "ok": true,
+      "detail": "tpk=-10.4 cap=-5.0"
+    },
+    {
+      "name": "asset.exists:vehBrake",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\veh_brake.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:vehBrake",
+      "ok": true,
+      "detail": "n=72000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:vehBrake",
+      "ok": true,
+      "detail": "peak=-5.18 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:vehBrake",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:vehBrake",
+      "ok": true,
+      "detail": "tpk=-5.2"
+    },
+    {
+      "name": "asset.lufs_target:vehBrake",
+      "ok": true,
+      "detail": "out=-22.1 target=-21.5 binding=True gain=-2.2"
+    },
+    {
+      "name": "asset.tpk_cap:vehBrake",
+      "ok": true,
+      "detail": "tpk=-5.2 cap=-5.0"
+    },
+    {
+      "name": "asset.exists:vehChain",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\veh_chain.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:vehChain",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:vehChain",
+      "ok": true,
+      "detail": "peak=-8.74 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:vehChain",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:vehChain",
+      "ok": true,
+      "detail": "tpk=-8.7"
+    },
+    {
+      "name": "asset.lufs_target:vehChain",
+      "ok": true,
+      "detail": "out=-24.3 target=-21.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:vehChain",
+      "ok": true,
+      "detail": "tpk=-8.7 cap=-5.0"
+    },
+    {
+      "name": "asset.exists:vehHorn",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\veh_horn.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:vehHorn",
+      "ok": true,
+      "detail": "n=31200 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:vehHorn",
+      "ok": true,
+      "detail": "peak=-18.27 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:vehHorn",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:vehHorn",
+      "ok": true,
+      "detail": "tpk=-18.1"
+    },
+    {
+      "name": "asset.lufs_target:vehHorn",
+      "ok": true,
+      "detail": "out=-21.5 target=-21.5 binding=False gain=-1.4"
+    },
+    {
+      "name": "asset.tpk_cap:vehHorn",
+      "ok": true,
+      "detail": "tpk=-18.1 cap=-10.0"
+    },
+    {
+      "name": "asset.exists:vehTurn",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\veh_turn.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:vehTurn",
+      "ok": true,
+      "detail": "n=33600 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:vehTurn",
+      "ok": true,
+      "detail": "peak=-10.48 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:vehTurn",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:vehTurn",
+      "ok": true,
+      "detail": "tpk=-10.5"
+    },
+    {
+      "name": "asset.lufs_target:vehTurn",
+      "ok": true,
+      "detail": "out=-21.5 target=-21.5 binding=False gain=-1.5"
+    },
+    {
+      "name": "asset.tpk_cap:vehTurn",
+      "ok": true,
+      "detail": "tpk=-10.5 cap=-5.0"
+    },
+    {
+      "name": "asset.exists:evT01RiderPass",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t01_rider_pass.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT01RiderPass",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evT01RiderPass",
+      "ok": true,
+      "detail": "peak=-6.87 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT01RiderPass",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT01RiderPass",
+      "ok": true,
+      "detail": "tpk=-6.9"
+    },
+    {
+      "name": "asset.lufs_target:evT01RiderPass",
+      "ok": true,
+      "detail": "out=-18.8 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evT01RiderPass",
+      "ok": true,
+      "detail": "tpk=-6.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT02GroupStart",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t02_group_start.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT02GroupStart",
+      "ok": true,
+      "detail": "n=124800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evT02GroupStart",
+      "ok": true,
+      "detail": "peak=-7.65 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT02GroupStart",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT02GroupStart",
+      "ok": true,
+      "detail": "tpk=-7.6"
+    },
+    {
+      "name": "asset.lufs_target:evT02GroupStart",
+      "ok": true,
+      "detail": "out=-18.4 target=-18.5 binding=False gain=-1.6"
+    },
+    {
+      "name": "asset.tpk_cap:evT02GroupStart",
+      "ok": true,
+      "detail": "tpk=-7.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT03Headon",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t03_headon.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT03Headon",
+      "ok": true,
+      "detail": "n=86400 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evT03Headon",
+      "ok": true,
+      "detail": "peak=-10.53 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT03Headon",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT03Headon",
+      "ok": true,
+      "detail": "tpk=-10.5"
+    },
+    {
+      "name": "asset.lufs_target:evT03Headon",
+      "ok": true,
+      "detail": "out=-19.7 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evT03Headon",
+      "ok": true,
+      "detail": "tpk=-10.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evT04ParkedBlock",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_t04_parked_block.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evT04ParkedBlock",
+      "ok": true,
+      "detail": "n=115200 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evT04ParkedBlock",
+      "ok": true,
+      "detail": "peak=-3.61 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evT04ParkedBlock",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evT04ParkedBlock",
+      "ok": true,
+      "detail": "tpk=-3.6"
+    },
+    {
+      "name": "asset.lufs_target:evT04ParkedBlock",
+      "ok": true,
+      "detail": "out=-20.3 target=-18.5 binding=True gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evT04ParkedBlock",
+      "ok": true,
+      "detail": "tpk=-3.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR01Drone",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r01_drone.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR01Drone",
+      "ok": true,
+      "detail": "n=124800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evR01Drone",
+      "ok": true,
+      "detail": "peak=-3.57 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR01Drone",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR01Drone",
+      "ok": true,
+      "detail": "tpk=-3.6"
+    },
+    {
+      "name": "asset.lufs_target:evR01Drone",
+      "ok": true,
+      "detail": "out=-19.4 target=-18.5 binding=False gain=-2.85"
+    },
+    {
+      "name": "asset.tpk_cap:evR01Drone",
+      "ok": true,
+      "detail": "tpk=-3.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evMegaphone",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_megaphone_announce.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evMegaphone",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evMegaphone",
+      "ok": true,
+      "detail": "peak=-7.89 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evMegaphone",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evMegaphone",
+      "ok": true,
+      "detail": "tpk=-7.9"
+    },
+    {
+      "name": "asset.lufs_target:evMegaphone",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-1.8"
+    },
+    {
+      "name": "asset.tpk_cap:evMegaphone",
+      "ok": true,
+      "detail": "tpk=-7.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR02Police",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r02_police_stop.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR02Police",
+      "ok": true,
+      "detail": "n=124800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evR02Police",
+      "ok": true,
+      "detail": "peak=-8.98 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR02Police",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR02Police",
+      "ok": true,
+      "detail": "tpk=-8.6"
+    },
+    {
+      "name": "asset.lufs_target:evR02Police",
+      "ok": true,
+      "detail": "out=-18.7 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evR02Police",
+      "ok": true,
+      "detail": "tpk=-8.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR05WrongLane",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r05_wrong_lane.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR05WrongLane",
+      "ok": true,
+      "detail": "n=48000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evR05WrongLane",
+      "ok": true,
+      "detail": "peak=-14.16 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR05WrongLane",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR05WrongLane",
+      "ok": true,
+      "detail": "tpk=-14.2"
+    },
+    {
+      "name": "asset.lufs_target:evR05WrongLane",
+      "ok": true,
+      "detail": "out=-18.4 target=-18.5 binding=False gain=-1.7"
+    },
+    {
+      "name": "asset.tpk_cap:evR05WrongLane",
+      "ok": true,
+      "detail": "tpk=-14.2 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evR06Fine",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_r06_fine.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evR06Fine",
+      "ok": true,
+      "detail": "n=72000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evR06Fine",
+      "ok": true,
+      "detail": "peak=-4.90 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evR06Fine",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evR06Fine",
+      "ok": true,
+      "detail": "tpk=-4.9"
+    },
+    {
+      "name": "asset.lufs_target:evR06Fine",
+      "ok": true,
+      "detail": "out=-18.9 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evR06Fine",
+      "ok": true,
+      "detail": "tpk=-4.9 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evW01RainSurge",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_w01_rain_surge.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evW01RainSurge",
+      "ok": true,
+      "detail": "n=192000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evW01RainSurge",
+      "ok": true,
+      "detail": "peak=-7.70 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evW01RainSurge",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evW01RainSurge",
+      "ok": true,
+      "detail": "tpk=-7.5"
+    },
+    {
+      "name": "asset.lufs_target:evW01RainSurge",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-1.4"
+    },
+    {
+      "name": "asset.tpk_cap:evW01RainSurge",
+      "ok": true,
+      "detail": "tpk=-7.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evA05Splash",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_a05_splash.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evA05Splash",
+      "ok": true,
+      "detail": "n=48000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evA05Splash",
+      "ok": true,
+      "detail": "peak=-3.50 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evA05Splash",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evA05Splash",
+      "ok": true,
+      "detail": "tpk=-3.5"
+    },
+    {
+      "name": "asset.lufs_target:evA05Splash",
+      "ok": true,
+      "detail": "out=-20.3 target=-18.5 binding=True gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evA05Splash",
+      "ok": true,
+      "detail": "tpk=-3.5 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF01Sunset",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f01_sunset.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF01Sunset",
+      "ok": true,
+      "detail": "n=192000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evF01Sunset",
+      "ok": true,
+      "detail": "peak=-7.59 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF01Sunset",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF01Sunset",
+      "ok": true,
+      "detail": "tpk=-7.6"
+    },
+    {
+      "name": "asset.lufs_target:evF01Sunset",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-0.9"
+    },
+    {
+      "name": "asset.tpk_cap:evF01Sunset",
+      "ok": true,
+      "detail": "tpk=-7.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evF02LightsShow",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_f02_lights_show.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evF02LightsShow",
+      "ok": true,
+      "detail": "n=153600 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evF02LightsShow",
+      "ok": true,
+      "detail": "peak=-5.83 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evF02LightsShow",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evF02LightsShow",
+      "ok": true,
+      "detail": "tpk=-5.8"
+    },
+    {
+      "name": "asset.lufs_target:evF02LightsShow",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-0.2"
+    },
+    {
+      "name": "asset.tpk_cap:evF02LightsShow",
+      "ok": true,
+      "detail": "tpk=-5.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evCollision",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_collision.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evCollision",
+      "ok": true,
+      "detail": "n=67200 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evCollision",
+      "ok": true,
+      "detail": "peak=-3.87 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evCollision",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evCollision",
+      "ok": true,
+      "detail": "tpk=-3.6"
+    },
+    {
+      "name": "asset.lufs_target:evCollision",
+      "ok": true,
+      "detail": "out=-21.8 target=-18.5 binding=True gain=-0.4"
+    },
+    {
+      "name": "asset.tpk_cap:evCollision",
+      "ok": true,
+      "detail": "tpk=-3.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evFall",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_fall.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evFall",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evFall",
+      "ok": true,
+      "detail": "peak=-3.63 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evFall",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evFall",
+      "ok": true,
+      "detail": "tpk=-3.6"
+    },
+    {
+      "name": "asset.lufs_target:evFall",
+      "ok": true,
+      "detail": "out=-25.9 target=-18.5 binding=True gain=-2.7"
+    },
+    {
+      "name": "asset.tpk_cap:evFall",
+      "ok": true,
+      "detail": "tpk=-3.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evPayment",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_payment_success.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evPayment",
+      "ok": true,
+      "detail": "n=43200 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evPayment",
+      "ok": true,
+      "detail": "peak=-8.65 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evPayment",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evPayment",
+      "ok": true,
+      "detail": "tpk=-8.6"
+    },
+    {
+      "name": "asset.lufs_target:evPayment",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-0.4"
+    },
+    {
+      "name": "asset.tpk_cap:evPayment",
+      "ok": true,
+      "detail": "tpk=-8.6 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evBatterySwap",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_battery_swap.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evBatterySwap",
+      "ok": true,
+      "detail": "n=115200 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evBatterySwap",
+      "ok": true,
+      "detail": "peak=-3.84 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evBatterySwap",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evBatterySwap",
+      "ok": true,
+      "detail": "tpk=-3.8"
+    },
+    {
+      "name": "asset.lufs_target:evBatterySwap",
+      "ok": true,
+      "detail": "out=-20.0 target=-18.5 binding=True gain=-2.05"
+    },
+    {
+      "name": "asset.tpk_cap:evBatterySwap",
+      "ok": true,
+      "detail": "tpk=-3.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evLostNavigation",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_lost_navigation.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evLostNavigation",
+      "ok": true,
+      "detail": "n=76800 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evLostNavigation",
+      "ok": true,
+      "detail": "peak=-4.76 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evLostNavigation",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evLostNavigation",
+      "ok": true,
+      "detail": "tpk=-4.8"
+    },
+    {
+      "name": "asset.lufs_target:evLostNavigation",
+      "ok": true,
+      "detail": "out=-18.5 target=-18.5 binding=False gain=-2.1"
+    },
+    {
+      "name": "asset.tpk_cap:evLostNavigation",
+      "ok": true,
+      "detail": "tpk=-4.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evMisidentified",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_misidentified.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evMisidentified",
+      "ok": true,
+      "detail": "n=105600 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evMisidentified",
+      "ok": true,
+      "detail": "peak=-5.42 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evMisidentified",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evMisidentified",
+      "ok": true,
+      "detail": "tpk=-5.4"
+    },
+    {
+      "name": "asset.lufs_target:evMisidentified",
+      "ok": true,
+      "detail": "out=-19.4 target=-18.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:evMisidentified",
+      "ok": true,
+      "detail": "tpk=-5.4 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evGuardrail",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_guardrail_impact.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evGuardrail",
+      "ok": true,
+      "detail": "n=57600 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evGuardrail",
+      "ok": true,
+      "detail": "peak=-3.97 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evGuardrail",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evGuardrail",
+      "ok": true,
+      "detail": "tpk=-4.0"
+    },
+    {
+      "name": "asset.lufs_target:evGuardrail",
+      "ok": true,
+      "detail": "out=-21.4 target=-18.5 binding=True gain=-2.55"
+    },
+    {
+      "name": "asset.tpk_cap:evGuardrail",
+      "ok": true,
+      "detail": "tpk=-4.0 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:evHighBeamHorn",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\ev_high_beam_horn.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:evHighBeamHorn",
+      "ok": true,
+      "detail": "n=43200 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:evHighBeamHorn",
+      "ok": true,
+      "detail": "peak=-3.77 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:evHighBeamHorn",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:evHighBeamHorn",
+      "ok": true,
+      "detail": "tpk=-3.8"
+    },
+    {
+      "name": "asset.lufs_target:evHighBeamHorn",
+      "ok": true,
+      "detail": "out=-21.6 target=-18.5 binding=True gain=-1.95"
+    },
+    {
+      "name": "asset.tpk_cap:evHighBeamHorn",
+      "ok": true,
+      "detail": "tpk=-3.8 cap=-3.5"
+    },
+    {
+      "name": "asset.exists:motor",
+      "ok": true,
+      "detail": "E:\\深圳电鸡模拟器\\web\\play\\audio\\motor_ride.ogg"
+    },
+    {
+      "name": "asset.decodable_nonzero:motor",
+      "ok": true,
+      "detail": "n=1920000 sr=48000 ch=1"
+    },
+    {
+      "name": "asset.no_clipping:motor",
+      "ok": true,
+      "detail": "peak=-12.88 dBFS clipped=0"
+    },
+    {
+      "name": "asset.comfort_mastered:motor",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "asset.tpk<=-1:motor",
+      "ok": true,
+      "detail": "tpk=-12.9"
+    },
+    {
+      "name": "asset.lufs_target:motor",
+      "ok": true,
+      "detail": "out=-25.5 target=-25.5 binding=False gain=0.0"
+    },
+    {
+      "name": "asset.tpk_cap:motor",
+      "ok": true,
+      "detail": "tpk=-12.9 cap=-10.0"
+    },
+    {
+      "name": "manifest.comfort_master=P5.1",
+      "ok": true,
+      "detail": "P5.1"
+    },
+    {
+      "name": "events.total>=80",
+      "ok": true,
+      "detail": "total=100 extra_ids=88"
+    },
+    {
+      "name": "events.all_mapped",
+      "ok": true,
+      "detail": "missing="
+    },
+    {
+      "name": "events.no_orphan_cue",
+      "ok": true,
+      "detail": "orphan="
+    },
+    {
+      "name": "cues.assets_all_exist",
+      "ok": true,
+      "detail": "unknown="
+    },
+    {
+      "name": "events.dedicated_asset>=30",
+      "ok": true,
+      "detail": "dedicated assets=49"
+    },
+    {
+      "name": "city.asset:evCityStamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "city.asset:evCityRest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "city.asset:evStingS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S1-晴",
+      "ok": true,
+      "detail": "I=-25.5"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S1-暴雨",
+      "ok": true,
+      "detail": "I=-22.9"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S2-晴",
+      "ok": true,
+      "detail": "I=-25.6"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S2-暴雨",
+      "ok": true,
+      "detail": "I=-23.0"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S3-晴",
+      "ok": true,
+      "detail": "I=-25.6"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S3-暴雨",
+      "ok": true,
+      "detail": "I=-22.9"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S4-晴",
+      "ok": true,
+      "detail": "I=-25.2"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S4-暴雨",
+      "ok": true,
+      "detail": "I=-22.7"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S5-晴",
+      "ok": true,
+      "detail": "I=-24.4"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:S5-暴雨",
+      "ok": true,
+      "detail": "I=-22.1"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:事件张力-S3",
+      "ok": true,
+      "detail": "I=-24.8"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:结算-result",
+      "ok": true,
+      "detail": "I=-24.7"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:极端叠加",
+      "ok": true,
+      "detail": "I=-23.7"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:city-day-S1",
+      "ok": true,
+      "detail": "I=-25.4"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:city-dusk-S2",
+      "ok": true,
+      "detail": "I=-25.2"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:city-night-S5",
+      "ok": true,
+      "detail": "I=-24.6"
+    },
+    {
+      "name": "mix.lufs[-26,-22]:city-rain-S4",
+      "ok": true,
+      "detail": "I=-22.9"
+    },
+    {
+      "name": "mix.tpk<=-1:S1-晴",
+      "ok": true,
+      "detail": "TPK=-14.1"
+    },
+    {
+      "name": "mix.tpk<=-1:S1-暴雨",
+      "ok": true,
+      "detail": "TPK=-12.8"
+    },
+    {
+      "name": "mix.tpk<=-1:S2-晴",
+      "ok": true,
+      "detail": "TPK=-13.7"
+    },
+    {
+      "name": "mix.tpk<=-1:S2-暴雨",
+      "ok": true,
+      "detail": "TPK=-13.3"
+    },
+    {
+      "name": "mix.tpk<=-1:S3-晴",
+      "ok": true,
+      "detail": "TPK=-13.9"
+    },
+    {
+      "name": "mix.tpk<=-1:S3-暴雨",
+      "ok": true,
+      "detail": "TPK=-12.9"
+    },
+    {
+      "name": "mix.tpk<=-1:S4-晴",
+      "ok": true,
+      "detail": "TPK=-11.6"
+    },
+    {
+      "name": "mix.tpk<=-1:S4-暴雨",
+      "ok": true,
+      "detail": "TPK=-10.8"
+    },
+    {
+      "name": "mix.tpk<=-1:S5-晴",
+      "ok": true,
+      "detail": "TPK=-13.3"
+    },
+    {
+      "name": "mix.tpk<=-1:S5-暴雨",
+      "ok": true,
+      "detail": "TPK=-11.7"
+    },
+    {
+      "name": "mix.tpk<=-1:事件张力-S3",
+      "ok": true,
+      "detail": "TPK=-8.7"
+    },
+    {
+      "name": "mix.tpk<=-1:菜单-menu",
+      "ok": true,
+      "detail": "TPK=-16.1"
+    },
+    {
+      "name": "mix.tpk<=-1:结算-result",
+      "ok": true,
+      "detail": "TPK=-13.8"
+    },
+    {
+      "name": "mix.tpk<=-1:暂停-paused",
+      "ok": true,
+      "detail": "TPK=-25.0"
+    },
+    {
+      "name": "mix.tpk<=-1:拍照-photo",
+      "ok": true,
+      "detail": "TPK=-13.6"
+    },
+    {
+      "name": "mix.tpk<=-1:极端叠加",
+      "ok": true,
+      "detail": "TPK=-6.2"
+    },
+    {
+      "name": "mix.tpk<=-1:city-day-S1",
+      "ok": true,
+      "detail": "TPK=-13.1"
+    },
+    {
+      "name": "mix.tpk<=-1:city-dusk-S2",
+      "ok": true,
+      "detail": "TPK=-13.5"
+    },
+    {
+      "name": "mix.tpk<=-1:city-night-S5",
+      "ok": true,
+      "detail": "TPK=-13.0"
+    },
+    {
+      "name": "mix.tpk<=-1:city-rain-S4",
+      "ok": true,
+      "detail": "TPK=-12.2"
+    },
+    {
+      "name": "blind.machine_proxy_acc>=0.60",
+      "ok": true,
+      "detail": "acc=1.00 (20/20) pairs=[('S1', 'S1'), ('S1', 'S1'), ('S2', 'S2'), ('S2', 'S2'), ('S3', 'S3'), ('S3', 'S3'), ('S4', 'S4'), ('S4', 'S4'), ('S5', 'S5'), ('S5', 'S5'), ('S1', 'S1'), ('S1', 'S1'), ('S2', 'S2'), ('S2', 'S2'), ('S3', 'S3'), ('S3', 'S3'), ('S4', 'S4'), ('S4', 'S4'), ('S5', 'S5'), ('S5', 'S5')]"
+    }
+  ],
+  "assets": [
+    {
+      "key": "musicRhythm",
+      "file": "music_rhythm_stem.ogg",
+      "layer": "music",
+      "loop": true,
+      "duration_s": 32.007,
+      "bytes": 338120,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.68,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.7,
+      "lufs_i": -26.5,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -6.0,
+      "category": "music",
+      "seam_ratio": 0.16,
+      "centroid_hz": 834.5,
+      "hi4k_ratio": 0.06,
+      "applied_gain_db": -4.7,
+      "applied_eq": [
+        "highshelf@5000Hz:-3.0dB",
+        "lowshelf@95Hz:-3.5dB"
+      ]
+    },
+    {
+      "key": "musicRelease",
+      "file": "music_release_stem.ogg",
+      "layer": "music",
+      "loop": true,
+      "duration_s": 32.007,
+      "bytes": 384605,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.76,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.8,
+      "lufs_i": -21.4,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -6.0,
+      "category": "music",
+      "seam_ratio": 0.04,
+      "centroid_hz": 273.5,
+      "hi4k_ratio": 0.001,
+      "applied_gain_db": -0.5,
+      "applied_eq": []
+    },
+    {
+      "key": "musicLead",
+      "file": "music_lead_stem.ogg",
+      "layer": "music",
+      "loop": true,
+      "duration_s": 32.007,
+      "bytes": 541315,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -14.9,
+      "clipped_samples": 0,
+      "tpk_dbfs": -14.9,
+      "lufs_i": -22.0,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -6.0,
+      "category": "music",
+      "seam_ratio": 0.01,
+      "centroid_hz": 544.9,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@6000Hz:-1.0dB"
+      ]
+    },
+    {
+      "key": "ambOffice",
+      "file": "amb_office_park.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 220327,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -15.71,
+      "clipped_samples": 0,
+      "tpk_dbfs": -15.7,
+      "lufs_i": -27.3,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 0.09,
+      "centroid_hz": 455.5,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -0.6,
+      "applied_eq": [
+        "highshelf@4500Hz:-1.5dB"
+      ]
+    },
+    {
+      "key": "ambMarket",
+      "file": "amb_market_street.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 192128,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -15.1,
+      "clipped_samples": 0,
+      "tpk_dbfs": -15.1,
+      "lufs_i": -27.5,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 0.35,
+      "centroid_hz": 612.1,
+      "hi4k_ratio": 0.012,
+      "applied_gain_db": -1.5,
+      "applied_eq": [
+        "highshelf@4500Hz:-3.0dB"
+      ]
+    },
+    {
+      "key": "ambVillage",
+      "file": "amb_village_alley.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 198482,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -14.78,
+      "clipped_samples": 0,
+      "tpk_dbfs": -14.7,
+      "lufs_i": -27.5,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 0.17,
+      "centroid_hz": 275.6,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@4500Hz:-1.5dB"
+      ]
+    },
+    {
+      "key": "thunder1",
+      "file": "thunder_1.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 4.506,
+      "bytes": 28145,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -1.78,
+      "clipped_samples": 0,
+      "tpk_dbfs": -1.8,
+      "lufs_i": -13.0,
+      "target_lufs": -13.0,
+      "peak_cap_dbfs": -1.5,
+      "category": "thunder",
+      "seam_ratio": null,
+      "centroid_hz": 179.0,
+      "hi4k_ratio": 0.004,
+      "applied_gain_db": -4.0,
+      "applied_eq": [
+        "highshelf@3000Hz:-2.0dB"
+      ]
+    },
+    {
+      "key": "thunder2",
+      "file": "thunder_2.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 5.207,
+      "bytes": 32121,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -1.61,
+      "clipped_samples": 0,
+      "tpk_dbfs": -1.6,
+      "lufs_i": -13.3,
+      "target_lufs": -13.0,
+      "peak_cap_dbfs": -1.5,
+      "category": "thunder",
+      "seam_ratio": null,
+      "centroid_hz": 184.2,
+      "hi4k_ratio": 0.005,
+      "applied_gain_db": -4.0,
+      "applied_eq": [
+        "highshelf@3000Hz:-2.0dB"
+      ]
+    },
+    {
+      "key": "uiClick",
+      "file": "ui_click.ogg",
+      "layer": "ui",
+      "loop": false,
+      "duration_s": 0.092,
+      "bytes": 1176,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -10.43,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.1,
+      "lufs_i": -70.0,
+      "target_lufs": null,
+      "peak_cap_dbfs": -10.0,
+      "category": "ui_short",
+      "seam_ratio": null,
+      "centroid_hz": 650.8,
+      "hi4k_ratio": 0.003,
+      "applied_gain_db": -6.1,
+      "applied_eq": []
+    },
+    {
+      "key": "uiConfirm",
+      "file": "ui_confirm.ogg",
+      "layer": "ui",
+      "loop": false,
+      "duration_s": 0.607,
+      "bytes": 9402,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -11.92,
+      "clipped_samples": 0,
+      "tpk_dbfs": -11.9,
+      "lufs_i": -20.5,
+      "target_lufs": -20.5,
+      "peak_cap_dbfs": -7.0,
+      "category": "ui",
+      "seam_ratio": null,
+      "centroid_hz": 1359.3,
+      "hi4k_ratio": 0.001,
+      "applied_gain_db": -0.5,
+      "applied_eq": []
+    },
+    {
+      "key": "uiBack",
+      "file": "ui_back.ogg",
+      "layer": "ui",
+      "loop": false,
+      "duration_s": 0.346,
+      "bytes": 3605,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -13.04,
+      "clipped_samples": 0,
+      "tpk_dbfs": -13.0,
+      "lufs_i": -70.0,
+      "target_lufs": null,
+      "peak_cap_dbfs": -10.0,
+      "category": "ui_short",
+      "seam_ratio": null,
+      "centroid_hz": 489.2,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "photoShutter",
+      "file": "photo_shutter.ogg",
+      "layer": "ui",
+      "loop": false,
+      "duration_s": 0.426,
+      "bytes": 4593,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -8.53,
+      "clipped_samples": 0,
+      "tpk_dbfs": -8.5,
+      "lufs_i": -28.3,
+      "target_lufs": null,
+      "peak_cap_dbfs": -8.0,
+      "category": "photo",
+      "seam_ratio": null,
+      "centroid_hz": 2394.9,
+      "hi4k_ratio": 0.196,
+      "applied_gain_db": -7.15,
+      "applied_eq": []
+    },
+    {
+      "key": "evW04HumidFog",
+      "file": "ev_w04_humid_fog.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 10956,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -11.11,
+      "clipped_samples": 0,
+      "tpk_dbfs": -11.1,
+      "lufs_i": -22.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 365.4,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW05HeatHaze",
+      "file": "ev_w05_heat_haze.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 22264,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -11.66,
+      "clipped_samples": 0,
+      "tpk_dbfs": -11.5,
+      "lufs_i": -20.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1419.6,
+      "hi4k_ratio": 0.254,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW08TyphoonAlert",
+      "file": "ev_w08_typhoon_alert.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.806,
+      "bytes": 10302,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.48,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.5,
+      "lufs_i": -18.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 924.7,
+      "hi4k_ratio": 0.015,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW09ColdWind",
+      "file": "ev_w09_cold_wind.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 8878,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -9.48,
+      "clipped_samples": 0,
+      "tpk_dbfs": -9.4,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 632.5,
+      "hi4k_ratio": 0.019,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evA07SkidLine",
+      "file": "ev_a07_skid_line.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.006,
+      "bytes": 6985,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.66,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.6,
+      "lufs_i": -18.3,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1017.9,
+      "hi4k_ratio": 0.009,
+      "applied_gain_db": -1.1,
+      "applied_eq": []
+    },
+    {
+      "key": "evA08SoftBrake",
+      "file": "ev_a08_soft_brake.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.906,
+      "bytes": 5807,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.78,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.8,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 4376.0,
+      "hi4k_ratio": 0.456,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evP11Umbrella",
+      "file": "ev_p11_umbrella.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.806,
+      "bytes": 8984,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.44,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.4,
+      "lufs_i": -19.8,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 899.5,
+      "hi4k_ratio": 0.009,
+      "applied_gain_db": -1.8,
+      "applied_eq": []
+    },
+    {
+      "key": "evP12Chestnut",
+      "file": "ev_p12_chestnut.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.206,
+      "bytes": 7914,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -4.84,
+      "clipped_samples": 0,
+      "tpk_dbfs": -4.7,
+      "lufs_i": -19.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 5311.3,
+      "hi4k_ratio": 0.547,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evF08Cicada",
+      "file": "ev_f08_cicada.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.006,
+      "bytes": 28156,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -11.2,
+      "clipped_samples": 0,
+      "tpk_dbfs": -11.2,
+      "lufs_i": -20.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 5654.1,
+      "hi4k_ratio": 1.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evF11Hotpot",
+      "file": "ev_f11_hotpot.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.806,
+      "bytes": 12078,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -12.03,
+      "clipped_samples": 0,
+      "tpk_dbfs": -12.0,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 7036.9,
+      "hi4k_ratio": 0.754,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evT11WaterMist",
+      "file": "ev_t11_water_mist.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.906,
+      "bytes": 6304,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.13,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.0,
+      "lufs_i": -19.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 5960.1,
+      "hi4k_ratio": 0.668,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evT12ReverseBeep",
+      "file": "ev_t12_reverse_beep.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.806,
+      "bytes": 9804,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -13.56,
+      "clipped_samples": 0,
+      "tpk_dbfs": -13.5,
+      "lufs_i": -18.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 2027.4,
+      "hi4k_ratio": 0.1,
+      "applied_gain_db": -0.5,
+      "applied_eq": []
+    },
+    {
+      "key": "evT13BusPass",
+      "file": "ev_t13_bus_pass.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 11638,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.9,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.9,
+      "lufs_i": -18.7,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 155.7,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -1.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evT14TunnelEcho",
+      "file": "ev_t14_tunnel_echo.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 7275,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.46,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.4,
+      "lufs_i": -21.2,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 506.6,
+      "hi4k_ratio": 0.006,
+      "applied_gain_db": -1.3,
+      "applied_eq": []
+    },
+    {
+      "key": "evT15HardBrake",
+      "file": "ev_t15_hard_brake.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.206,
+      "bytes": 10771,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.49,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.5,
+      "lufs_i": -20.7,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 470.3,
+      "hi4k_ratio": 0.018,
+      "applied_gain_db": -2.5,
+      "applied_eq": []
+    },
+    {
+      "key": "evR09FlagKnock",
+      "file": "ev_r09_flag_knock.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.707,
+      "bytes": 7018,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.93,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.8,
+      "lufs_i": -22.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 365.0,
+      "hi4k_ratio": 0.016,
+      "applied_gain_db": -2.3,
+      "applied_eq": []
+    },
+    {
+      "key": "evR10HeadlightOn",
+      "file": "ev_r10_headlight_on.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.607,
+      "bytes": 5199,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.95,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.9,
+      "lufs_i": -23.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 216.6,
+      "hi4k_ratio": 0.01,
+      "applied_gain_db": -3.2,
+      "applied_eq": []
+    },
+    {
+      "key": "evR11BagJiggle",
+      "file": "ev_r11_bag_jiggle.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.906,
+      "bytes": 5306,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.15,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.1,
+      "lufs_i": -20.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 506.2,
+      "hi4k_ratio": 0.003,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW10Heatwave",
+      "file": "ev_w10_heatwave.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 15279,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.74,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.7,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 452.1,
+      "hi4k_ratio": 0.035,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW11Crosswind",
+      "file": "ev_w11_crosswind.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 10352,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -5.79,
+      "clipped_samples": 0,
+      "tpk_dbfs": -5.8,
+      "lufs_i": -18.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 967.6,
+      "hi4k_ratio": 0.014,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW12ColdRain",
+      "file": "ev_w12_cold_rain.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 9026,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -8.44,
+      "clipped_samples": 0,
+      "tpk_dbfs": -8.0,
+      "lufs_i": -21.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 3285.9,
+      "hi4k_ratio": 0.341,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evP13SquareDance",
+      "file": "ev_p13_square_dance.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 9442,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -9.91,
+      "clipped_samples": 0,
+      "tpk_dbfs": -9.9,
+      "lufs_i": -23.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 748.5,
+      "hi4k_ratio": 0.009,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evP14Chess",
+      "file": "ev_p14_chess.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.006,
+      "bytes": 6893,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.75,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.7,
+      "lufs_i": -24.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 895.0,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -3.35,
+      "applied_eq": []
+    },
+    {
+      "key": "evP15SignLamp",
+      "file": "ev_p15_sign_lamp.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.906,
+      "bytes": 9303,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -7.8,
+      "clipped_samples": 0,
+      "tpk_dbfs": -7.7,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 170.1,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evP17RollerShutter",
+      "file": "ev_p17_roller_shutter.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 12884,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -4.54,
+      "clipped_samples": 0,
+      "tpk_dbfs": -4.5,
+      "lufs_i": -18.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 2969.4,
+      "hi4k_ratio": 0.225,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evA09NavFreeze",
+      "file": "ev_a09_nav_freeze.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.206,
+      "bytes": 13689,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.86,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.6,
+      "lufs_i": -22.7,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1360.2,
+      "hi4k_ratio": 0.07,
+      "applied_gain_db": -1.7,
+      "applied_eq": []
+    },
+    {
+      "key": "evA10RaincoatJammed",
+      "file": "ev_a10_raincoat_jammed.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.206,
+      "bytes": 7757,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.51,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.5,
+      "lufs_i": -19.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1817.5,
+      "hi4k_ratio": 0.073,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evF13NeonRain",
+      "file": "ev_f13_neon_rain.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.806,
+      "bytes": 20688,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.53,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.5,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 762.1,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evF14Rooftop",
+      "file": "ev_f14_rooftop.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.806,
+      "bytes": 11014,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -11.73,
+      "clipped_samples": 0,
+      "tpk_dbfs": -11.7,
+      "lufs_i": -22.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 633.6,
+      "hi4k_ratio": 0.001,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evF15BeamPole",
+      "file": "ev_f15_beam_pole.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 8600,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.63,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.6,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 411.3,
+      "hi4k_ratio": 0.001,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evCityStamp",
+      "file": "ev_city_stamp.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.806,
+      "bytes": 7781,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -3.88,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.9,
+      "lufs_i": -23.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 394.8,
+      "hi4k_ratio": 0.013,
+      "applied_gain_db": -2.85,
+      "applied_eq": []
+    },
+    {
+      "key": "evCityRest",
+      "file": "ev_city_rest.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.206,
+      "bytes": 10973,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -6.84,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.8,
+      "lufs_i": -21.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 2139.9,
+      "hi4k_ratio": 0.058,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evStingS",
+      "file": "ev_sting_s.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 17643,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -10.58,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.6,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1055.6,
+      "hi4k_ratio": 0.001,
+      "applied_gain_db": -0.5,
+      "applied_eq": []
+    },
+    {
+      "key": "bedCity",
+      "file": "bed_city_low.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 220556,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -22.62,
+      "clipped_samples": 0,
+      "tpk_dbfs": -22.5,
+      "lufs_i": -34.9,
+      "target_lufs": -35.0,
+      "peak_cap_dbfs": -16.0,
+      "category": "bed",
+      "seam_ratio": 0.37,
+      "centroid_hz": 1015.8,
+      "hi4k_ratio": 0.087,
+      "applied_gain_db": -0.5,
+      "applied_eq": []
+    },
+    {
+      "key": "bedTraffic",
+      "file": "bed_distant_traffic.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 218389,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -23.88,
+      "clipped_samples": 0,
+      "tpk_dbfs": -23.9,
+      "lufs_i": -35.1,
+      "target_lufs": -35.0,
+      "peak_cap_dbfs": -16.0,
+      "category": "bed",
+      "seam_ratio": 0.45,
+      "centroid_hz": 3141.4,
+      "hi4k_ratio": 0.277,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "bedAc",
+      "file": "bed_ac_units.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 255766,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -22.28,
+      "clipped_samples": 0,
+      "tpk_dbfs": -22.3,
+      "lufs_i": -35.0,
+      "target_lufs": -35.0,
+      "peak_cap_dbfs": -16.0,
+      "category": "bed",
+      "seam_ratio": 0.23,
+      "centroid_hz": 290.7,
+      "hi4k_ratio": 0.021,
+      "applied_gain_db": -0.8,
+      "applied_eq": []
+    },
+    {
+      "key": "ambMainRoad",
+      "file": "amb_main_road.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 221022,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -16.34,
+      "clipped_samples": 0,
+      "tpk_dbfs": -16.3,
+      "lufs_i": -27.6,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 1.12,
+      "centroid_hz": 1064.5,
+      "hi4k_ratio": 0.037,
+      "applied_gain_db": -0.6,
+      "applied_eq": [
+        "highshelf@4500Hz:-2.5dB"
+      ]
+    },
+    {
+      "key": "ambNightStreet",
+      "file": "amb_night_street.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 223018,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -17.73,
+      "clipped_samples": 0,
+      "tpk_dbfs": -17.6,
+      "lufs_i": -28.5,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 1.03,
+      "centroid_hz": 1241.4,
+      "hi4k_ratio": 0.096,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@4500Hz:-1.5dB"
+      ]
+    },
+    {
+      "key": "ambHeavyRain",
+      "file": "amb_heavy_rain.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 213109,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -20.12,
+      "clipped_samples": 0,
+      "tpk_dbfs": -20.1,
+      "lufs_i": -29.2,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 0.56,
+      "centroid_hz": 4196.7,
+      "hi4k_ratio": 0.406,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@4500Hz:-4.0dB",
+        "highshelf@6500Hz:-2.0dB"
+      ]
+    },
+    {
+      "key": "ambBridge",
+      "file": "amb_bridge.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 203761,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -16.52,
+      "clipped_samples": 0,
+      "tpk_dbfs": -16.5,
+      "lufs_i": -28.8,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 0.82,
+      "centroid_hz": 1112.2,
+      "hi4k_ratio": 0.088,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@4500Hz:-1.5dB"
+      ]
+    },
+    {
+      "key": "ambConstruction",
+      "file": "amb_distant_construction.ogg",
+      "layer": "ambience",
+      "loop": true,
+      "duration_s": 30.006,
+      "bytes": 191006,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -13.25,
+      "clipped_samples": 0,
+      "tpk_dbfs": -12.6,
+      "lufs_i": -28.2,
+      "target_lufs": -27.5,
+      "peak_cap_dbfs": -9.0,
+      "category": "amb",
+      "seam_ratio": 1.27,
+      "centroid_hz": 360.0,
+      "hi4k_ratio": 0.011,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@4500Hz:-2.5dB"
+      ]
+    },
+    {
+      "key": "musicMain",
+      "file": "music_main_loop.ogg",
+      "layer": "music",
+      "loop": true,
+      "duration_s": 32.007,
+      "bytes": 360821,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -11.39,
+      "clipped_samples": 0,
+      "tpk_dbfs": -11.3,
+      "lufs_i": -21.6,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -6.0,
+      "category": "music",
+      "seam_ratio": 0.0,
+      "centroid_hz": 337.8,
+      "hi4k_ratio": 0.007,
+      "applied_gain_db": -0.5,
+      "applied_eq": [
+        "highshelf@5000Hz:-2.0dB"
+      ]
+    },
+    {
+      "key": "musicTension",
+      "file": "music_tension_loop.ogg",
+      "layer": "music",
+      "loop": true,
+      "duration_s": 32.007,
+      "bytes": 320022,
+      "sr": 48000,
+      "channels": 2,
+      "sample_peak_dbfs": -14.26,
+      "clipped_samples": 0,
+      "tpk_dbfs": -14.3,
+      "lufs_i": -24.4,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -6.0,
+      "category": "music",
+      "seam_ratio": 0.0,
+      "centroid_hz": 275.4,
+      "hi4k_ratio": 0.013,
+      "applied_gain_db": 0.0,
+      "applied_eq": [
+        "highshelf@5000Hz:-3.5dB",
+        "lowshelf@95Hz:-4.0dB"
+      ]
+    },
+    {
+      "key": "vehAccel",
+      "file": "veh_accel.ogg",
+      "layer": "vehicle",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 12980,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -10.39,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.4,
+      "lufs_i": -21.5,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -5.0,
+      "category": "vehicle",
+      "seam_ratio": null,
+      "centroid_hz": 444.0,
+      "hi4k_ratio": 0.003,
+      "applied_gain_db": -1.5,
+      "applied_eq": []
+    },
+    {
+      "key": "vehBrake",
+      "file": "veh_brake.ogg",
+      "layer": "vehicle",
+      "loop": false,
+      "duration_s": 1.506,
+      "bytes": 11963,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -5.18,
+      "clipped_samples": 0,
+      "tpk_dbfs": -5.2,
+      "lufs_i": -22.1,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -5.0,
+      "category": "vehicle",
+      "seam_ratio": null,
+      "centroid_hz": 1685.3,
+      "hi4k_ratio": 0.172,
+      "applied_gain_db": -2.2,
+      "applied_eq": []
+    },
+    {
+      "key": "vehChain",
+      "file": "veh_chain.ogg",
+      "layer": "vehicle",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 12577,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -8.74,
+      "clipped_samples": 0,
+      "tpk_dbfs": -8.7,
+      "lufs_i": -24.3,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -5.0,
+      "category": "vehicle",
+      "seam_ratio": null,
+      "centroid_hz": 1963.6,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "vehHorn",
+      "file": "veh_horn.ogg",
+      "layer": "vehicle",
+      "loop": false,
+      "duration_s": 0.656,
+      "bytes": 7104,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -18.27,
+      "clipped_samples": 0,
+      "tpk_dbfs": -18.1,
+      "lufs_i": -21.5,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -10.0,
+      "category": "horn",
+      "seam_ratio": null,
+      "centroid_hz": 2169.3,
+      "hi4k_ratio": 0.102,
+      "applied_gain_db": -1.4,
+      "applied_eq": []
+    },
+    {
+      "key": "vehTurn",
+      "file": "veh_turn.ogg",
+      "layer": "vehicle",
+      "loop": false,
+      "duration_s": 0.707,
+      "bytes": 8609,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -10.48,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.5,
+      "lufs_i": -21.5,
+      "target_lufs": -21.5,
+      "peak_cap_dbfs": -5.0,
+      "category": "vehicle",
+      "seam_ratio": null,
+      "centroid_hz": 1692.5,
+      "hi4k_ratio": 0.003,
+      "applied_gain_db": -1.5,
+      "applied_eq": []
+    },
+    {
+      "key": "evT01RiderPass",
+      "file": "ev_t01_rider_pass.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 12622,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -6.87,
+      "clipped_samples": 0,
+      "tpk_dbfs": -6.9,
+      "lufs_i": -18.8,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 563.3,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evT02GroupStart",
+      "file": "ev_t02_group_start.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.607,
+      "bytes": 21375,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -7.65,
+      "clipped_samples": 0,
+      "tpk_dbfs": -7.6,
+      "lufs_i": -18.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 489.1,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -1.6,
+      "applied_eq": []
+    },
+    {
+      "key": "evT03Headon",
+      "file": "ev_t03_headon.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.806,
+      "bytes": 16114,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -10.53,
+      "clipped_samples": 0,
+      "tpk_dbfs": -10.5,
+      "lufs_i": -19.7,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1135.6,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evT04ParkedBlock",
+      "file": "ev_t04_parked_block.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.406,
+      "bytes": 17032,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.61,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.6,
+      "lufs_i": -20.3,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 383.8,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evR01Drone",
+      "file": "ev_r01_drone.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.607,
+      "bytes": 34069,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.57,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.6,
+      "lufs_i": -19.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 136.5,
+      "hi4k_ratio": 0.002,
+      "applied_gain_db": -2.85,
+      "applied_eq": []
+    },
+    {
+      "key": "evMegaphone",
+      "file": "ev_megaphone_announce.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 18283,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -7.89,
+      "clipped_samples": 0,
+      "tpk_dbfs": -7.9,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 947.6,
+      "hi4k_ratio": 0.003,
+      "applied_gain_db": -1.8,
+      "applied_eq": []
+    },
+    {
+      "key": "evR02Police",
+      "file": "ev_r02_police_stop.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.607,
+      "bytes": 29363,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -8.98,
+      "clipped_samples": 0,
+      "tpk_dbfs": -8.6,
+      "lufs_i": -18.7,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1692.4,
+      "hi4k_ratio": 0.086,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evR05WrongLane",
+      "file": "ev_r05_wrong_lane.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.006,
+      "bytes": 12188,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -14.16,
+      "clipped_samples": 0,
+      "tpk_dbfs": -14.2,
+      "lufs_i": -18.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1388.8,
+      "hi4k_ratio": 0.069,
+      "applied_gain_db": -1.7,
+      "applied_eq": []
+    },
+    {
+      "key": "evR06Fine",
+      "file": "ev_r06_fine.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.506,
+      "bytes": 11880,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -4.9,
+      "clipped_samples": 0,
+      "tpk_dbfs": -4.9,
+      "lufs_i": -18.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1351.4,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evW01RainSurge",
+      "file": "ev_w01_rain_surge.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 4.006,
+      "bytes": 38578,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -7.7,
+      "clipped_samples": 0,
+      "tpk_dbfs": -7.5,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 5401.2,
+      "hi4k_ratio": 0.642,
+      "applied_gain_db": -1.4,
+      "applied_eq": []
+    },
+    {
+      "key": "evA05Splash",
+      "file": "ev_a05_splash.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.006,
+      "bytes": 7490,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.5,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.5,
+      "lufs_i": -20.3,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 3750.3,
+      "hi4k_ratio": 0.382,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evF01Sunset",
+      "file": "ev_f01_sunset.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 4.006,
+      "bytes": 30429,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -7.59,
+      "clipped_samples": 0,
+      "tpk_dbfs": -7.6,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 258.6,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -0.9,
+      "applied_eq": []
+    },
+    {
+      "key": "evF02LightsShow",
+      "file": "ev_f02_lights_show.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 3.207,
+      "bytes": 35833,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -5.83,
+      "clipped_samples": 0,
+      "tpk_dbfs": -5.8,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1585.5,
+      "hi4k_ratio": 0.072,
+      "applied_gain_db": -0.2,
+      "applied_eq": []
+    },
+    {
+      "key": "evCollision",
+      "file": "ev_collision.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.407,
+      "bytes": 16570,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.87,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.6,
+      "lufs_i": -21.8,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1637.3,
+      "hi4k_ratio": 0.004,
+      "applied_gain_db": -0.4,
+      "applied_eq": []
+    },
+    {
+      "key": "evFall",
+      "file": "ev_fall.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 11361,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.63,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.6,
+      "lufs_i": -25.9,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 997.6,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -2.7,
+      "applied_eq": []
+    },
+    {
+      "key": "evPayment",
+      "file": "ev_payment_success.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.906,
+      "bytes": 8540,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -8.65,
+      "clipped_samples": 0,
+      "tpk_dbfs": -8.6,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 1547.6,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -0.4,
+      "applied_eq": []
+    },
+    {
+      "key": "evBatterySwap",
+      "file": "ev_battery_swap.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.406,
+      "bytes": 21261,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.84,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.8,
+      "lufs_i": -20.0,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 338.3,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -2.05,
+      "applied_eq": []
+    },
+    {
+      "key": "evLostNavigation",
+      "file": "ev_lost_navigation.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.607,
+      "bytes": 14988,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -4.76,
+      "clipped_samples": 0,
+      "tpk_dbfs": -4.8,
+      "lufs_i": -18.5,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 740.1,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": -2.1,
+      "applied_eq": []
+    },
+    {
+      "key": "evMisidentified",
+      "file": "ev_misidentified.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 2.207,
+      "bytes": 18525,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -5.42,
+      "clipped_samples": 0,
+      "tpk_dbfs": -5.4,
+      "lufs_i": -19.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 682.5,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    },
+    {
+      "key": "evGuardrail",
+      "file": "ev_guardrail_impact.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 1.206,
+      "bytes": 12926,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.97,
+      "clipped_samples": 0,
+      "tpk_dbfs": -4.0,
+      "lufs_i": -21.4,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 952.5,
+      "hi4k_ratio": 0.005,
+      "applied_gain_db": -2.55,
+      "applied_eq": []
+    },
+    {
+      "key": "evHighBeamHorn",
+      "file": "ev_high_beam_horn.ogg",
+      "layer": "event",
+      "loop": false,
+      "duration_s": 0.906,
+      "bytes": 8801,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -3.77,
+      "clipped_samples": 0,
+      "tpk_dbfs": -3.8,
+      "lufs_i": -21.6,
+      "target_lufs": -18.5,
+      "peak_cap_dbfs": -3.5,
+      "category": "event",
+      "seam_ratio": null,
+      "centroid_hz": 846.9,
+      "hi4k_ratio": 0.031,
+      "applied_gain_db": -1.95,
+      "applied_eq": []
+    },
+    {
+      "key": "motor",
+      "file": "motor_ride.ogg",
+      "layer": "vehicle",
+      "loop": false,
+      "duration_s": 40.007,
+      "bytes": 364139,
+      "sr": 48000,
+      "channels": 1,
+      "sample_peak_dbfs": -12.88,
+      "clipped_samples": 0,
+      "tpk_dbfs": -12.9,
+      "lufs_i": -25.5,
+      "target_lufs": -25.5,
+      "peak_cap_dbfs": -10.0,
+      "category": "motor",
+      "seam_ratio": null,
+      "centroid_hz": 284.7,
+      "hi4k_ratio": 0.0,
+      "applied_gain_db": 0.0,
+      "applied_eq": []
+    }
+  ],
+  "events": {
+    "total_events": 100,
+    "mapped_events": 100,
+    "missing": [],
+    "orphan": [],
+    "cue_asset_refs": 57,
+    "dedicated_event_assets": [
+      "evA05Splash",
+      "evA07SkidLine",
+      "evA08SoftBrake",
+      "evA09NavFreeze",
+      "evA10RaincoatJammed",
+      "evBatterySwap",
+      "evCityRest",
+      "evCollision",
+      "evF01Sunset",
+      "evF02LightsShow",
+      "evF08Cicada",
+      "evF11Hotpot",
+      "evF13NeonRain",
+      "evF14Rooftop",
+      "evF15BeamPole",
+      "evGuardrail",
+      "evHighBeamHorn",
+      "evLostNavigation",
+      "evMegaphone",
+      "evP11Umbrella",
+      "evP12Chestnut",
+      "evP13SquareDance",
+      "evP14Chess",
+      "evP15SignLamp",
+      "evP17RollerShutter",
+      "evR01Drone",
+      "evR02Police",
+      "evR05WrongLane",
+      "evR06Fine",
+      "evR09FlagKnock",
+      "evR10HeadlightOn",
+      "evR11BagJiggle",
+      "evT01RiderPass",
+      "evT02GroupStart",
+      "evT03Headon",
+      "evT04ParkedBlock",
+      "evT11WaterMist",
+      "evT12ReverseBeep",
+      "evT13BusPass",
+      "evT14TunnelEcho",
+      "evT15HardBrake",
+      "evW01RainSurge",
+      "evW04HumidFog",
+      "evW05HeatHaze",
+      "evW08TyphoonAlert",
+      "evW09ColdWind",
+      "evW10Heatwave",
+      "evW11Crosswind",
+      "evW12ColdRain"
+    ],
+    "unknown_assets": []
+  },
+  "mixes": [
+    {
+      "lufs_i": -25.5,
+      "lra": 0.6,
+      "tpk_dbfs": -14.1,
+      "lufs_m_max": -23.6,
+      "scenario": "S1-晴",
+      "note": "S1 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -14.14,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.9,
+        "peak": -13.6
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.4,
+      "delta_peak_vs_p51": -0.5
+    },
+    {
+      "lufs_i": -22.9,
+      "lra": 0.4,
+      "tpk_dbfs": -12.8,
+      "lufs_m_max": -21.7,
+      "scenario": "S1-暴雨",
+      "note": "S1 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.13,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.9,
+        "peak": -13.6
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 3.0,
+      "delta_peak_vs_p51": 0.8
+    },
+    {
+      "lufs_i": -25.6,
+      "lra": 0.7,
+      "tpk_dbfs": -13.7,
+      "lufs_m_max": -23.4,
+      "scenario": "S2-晴",
+      "note": "S2 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.77,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.8,
+        "peak": -13.4
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.2,
+      "delta_peak_vs_p51": -0.3
+    },
+    {
+      "lufs_i": -23.0,
+      "lra": 0.3,
+      "tpk_dbfs": -13.3,
+      "lufs_m_max": -21.7,
+      "scenario": "S2-暴雨",
+      "note": "S2 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.28,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.8,
+        "peak": -13.4
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 2.8,
+      "delta_peak_vs_p51": 0.1
+    },
+    {
+      "lufs_i": -25.6,
+      "lra": 0.6,
+      "tpk_dbfs": -13.9,
+      "lufs_m_max": -23.4,
+      "scenario": "S3-晴",
+      "note": "S3 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.97,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.7,
+        "peak": -13.5
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.1,
+      "delta_peak_vs_p51": -0.4
+    },
+    {
+      "lufs_i": -22.9,
+      "lra": 0.3,
+      "tpk_dbfs": -12.9,
+      "lufs_m_max": -21.7,
+      "scenario": "S3-暴雨",
+      "note": "S3 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -12.89,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.7,
+        "peak": -13.5
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 2.8,
+      "delta_peak_vs_p51": 0.6
+    },
+    {
+      "lufs_i": -25.2,
+      "lra": 0.5,
+      "tpk_dbfs": -11.6,
+      "lufs_m_max": -23.5,
+      "scenario": "S4-晴",
+      "note": "S4 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -11.58,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.4,
+        "peak": -11.8
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.2,
+      "delta_peak_vs_p51": 0.2
+    },
+    {
+      "lufs_i": -22.7,
+      "lra": 0.3,
+      "tpk_dbfs": -10.8,
+      "lufs_m_max": -21.7,
+      "scenario": "S4-暴雨",
+      "note": "S4 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -10.77,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.4,
+        "peak": -11.8
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 2.7,
+      "delta_peak_vs_p51": 1.0
+    },
+    {
+      "lufs_i": -24.4,
+      "lra": 1.1,
+      "tpk_dbfs": -13.3,
+      "lufs_m_max": -21.9,
+      "scenario": "S5-晴",
+      "note": "S5 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.32,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -24.9,
+        "peak": -12.7
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.5,
+      "delta_peak_vs_p51": -0.6
+    },
+    {
+      "lufs_i": -22.1,
+      "lra": 0.6,
+      "tpk_dbfs": -11.7,
+      "lufs_m_max": -20.5,
+      "scenario": "S5-暴雨",
+      "note": "S5 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -11.78,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -24.9,
+        "peak": -12.7
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 2.8,
+      "delta_peak_vs_p51": 1.0
+    },
+    {
+      "lufs_i": -24.8,
+      "lra": 3.9,
+      "tpk_dbfs": -8.7,
+      "lufs_m_max": -19.5,
+      "scenario": "事件张力-S3",
+      "note": "S3 触发事件：紧张层抬升 + R01 无人机/喊话叠加",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -8.82,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -25.7,
+        "peak": -13.5
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.9,
+      "delta_peak_vs_p51": 4.8
+    },
+    {
+      "lufs_i": -28.0,
+      "lra": 0.7,
+      "tpk_dbfs": -16.1,
+      "lufs_m_max": -25.6,
+      "scenario": "菜单-menu",
+      "note": "主菜单背景（与 Windows P5.1 无对应项，仅观测）",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -16.11,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": false,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -24.7,
+      "lra": 1.2,
+      "tpk_dbfs": -13.8,
+      "lufs_m_max": -22.0,
+      "scenario": "结算-result",
+      "note": "结算页：release 层主导，环境菜单组，电机关",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.84,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": true,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -36.6,
+      "lra": 0.7,
+      "tpk_dbfs": -25.0,
+      "lufs_m_max": -34.5,
+      "scenario": "暂停-paused",
+      "note": "暂停：音乐 ×0.28，环境 ×0.30，电机门控关闭",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -25.09,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": false,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -31.4,
+      "lra": 0.7,
+      "tpk_dbfs": -13.6,
+      "lufs_m_max": -29.4,
+      "scenario": "拍照-photo",
+      "note": "拍照模式：音乐 ×0.50，环境 ×0.55，快门",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -13.62,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": false,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -23.7,
+      "lra": 6.7,
+      "tpk_dbfs": -6.2,
+      "lufs_m_max": -14.6,
+      "scenario": "极端叠加",
+      "note": "S3 骑行 + 无人机/喊话 + 雷击(0.35) + 碰撞/摔倒，验总线余量",
+      "estimate": false,
+      "dry_sample_peak_dbfs": -6.22,
+      "guard_engaged": false,
+      "p51": {
+        "lufs": -24.0,
+        "peak": -5.6
+      },
+      "compliance_lufs": true,
+      "compliance_peak": true,
+      "delta_lufs_vs_p51": 0.3,
+      "delta_peak_vs_p51": -0.6
+    },
+    {
+      "lufs_i": -25.4,
+      "lra": 0.6,
+      "tpk_dbfs": -13.1,
+      "lufs_m_max": -23.5,
+      "scenario": "city-day-S1",
+      "note": "城市线 白天 · S1 园区段稳态（离线按 city_main.js 映射复现，mood=day 权重）",
+      "estimate": true,
+      "dry_sample_peak_dbfs": -13.07,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": true,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -25.2,
+      "lra": 0.7,
+      "tpk_dbfs": -13.5,
+      "lufs_m_max": -23.1,
+      "scenario": "city-dusk-S2",
+      "note": "城市线 黄昏 · S2 主干道段（路遇弹出→张力，mood=dusk 权重）",
+      "estimate": true,
+      "dry_sample_peak_dbfs": -13.55,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": true,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -24.6,
+      "lra": 1.0,
+      "tpk_dbfs": -13.0,
+      "lufs_m_max": -22.2,
+      "scenario": "city-night-S5",
+      "note": "城市线 入夜 · S5 村口段（mood=night 权重：抬 release 降节奏）",
+      "estimate": true,
+      "dry_sample_peak_dbfs": -13.02,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": true,
+      "compliance_peak": true
+    },
+    {
+      "lufs_i": -22.9,
+      "lra": 0.4,
+      "tpk_dbfs": -12.2,
+      "lufs_m_max": -21.4,
+      "scenario": "city-rain-S4",
+      "note": "城市线 雨夜 · S4 骑楼段（mood=rain 权重 + rain 0.95 暴雨组×0.62 + 雨噪）",
+      "estimate": true,
+      "dry_sample_peak_dbfs": -12.25,
+      "guard_engaged": false,
+      "p51": null,
+      "compliance_lufs": true,
+      "compliance_peak": true
+    }
+  ],
+  "blindListeningProxy": {
+    "method": "机器代理（非人耳试听）：8 s 窗 18 频带能量 + 频谱质心均值/标准差 + 包络标准差/调制占比；两折交叉（训练窗 0/10 s ↔ 测试窗 5/15 s），最近质心余弦分类；随机基线 20%",
+    "sections": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "accuracy": 1.0,
+    "tests": 20,
+    "correct": 20,
+    "confusion_pairs": [
+      {
+        "true": "S1",
+        "pred": "S1"
+      },
+      {
+        "true": "S1",
+        "pred": "S1"
+      },
+      {
+        "true": "S2",
+        "pred": "S2"
+      },
+      {
+        "true": "S2",
+        "pred": "S2"
+      },
+      {
+        "true": "S3",
+        "pred": "S3"
+      },
+      {
+        "true": "S3",
+        "pred": "S3"
+      },
+      {
+        "true": "S4",
+        "pred": "S4"
+      },
+      {
+        "true": "S4",
+        "pred": "S4"
+      },
+      {
+        "true": "S5",
+        "pred": "S5"
+      },
+      {
+        "true": "S5",
+        "pred": "S5"
+      },
+      {
+        "true": "S1",
+        "pred": "S1"
+      },
+      {
+        "true": "S1",
+        "pred": "S1"
+      },
+      {
+        "true": "S2",
+        "pred": "S2"
+      },
+      {
+        "true": "S2",
+        "pred": "S2"
+      },
+      {
+        "true": "S3",
+        "pred": "S3"
+      },
+      {
+        "true": "S3",
+        "pred": "S3"
+      },
+      {
+        "true": "S4",
+        "pred": "S4"
+      },
+      {
+        "true": "S4",
+        "pred": "S4"
+      },
+      {
+        "true": "S5",
+        "pred": "S5"
+      },
+      {
+        "true": "S5",
+        "pred": "S5"
+      }
+    ],
+    "band_mean_abs_diff_db": {
+      "S1-S2": 2.41,
+      "S1-S3": 3.13,
+      "S1-S4": 3.21,
+      "S1-S5": 1.77,
+      "S2-S3": 1.35,
+      "S2-S4": 2.22,
+      "S2-S5": 3.41,
+      "S3-S4": 1.66,
+      "S3-S5": 3.76,
+      "S4-S5": 3.36
+    },
+    "fingerprints": [
+      {
+        "section": "S1",
+        "lufs_i": -25.5,
+        "tpk_dbfs": -14.1,
+        "band_db": [
+          -13.6,
+          -19.49,
+          -13.39,
+          -14.5,
+          -9.59,
+          -4.26,
+          -8.64,
+          -13.08,
+          -11.02,
+          -11.76,
+          -17.06,
+          -20.47,
+          -23.7,
+          -28.61,
+          -32.9,
+          -33.14,
+          -31.72,
+          -26.08
+        ],
+        "centroid_mean_hz": 456.8,
+        "centroid_std_hz": 114.5,
+        "env_std_db": 2.16,
+        "mod_ratio_0p5_8hz": 0.953
+      },
+      {
+        "section": "S2",
+        "lufs_i": -25.6,
+        "tpk_dbfs": -13.7,
+        "band_db": [
+          -19.03,
+          -17.68,
+          -14.97,
+          -15.04,
+          -9.74,
+          -4.06,
+          -8.46,
+          -13.95,
+          -11.76,
+          -11.42,
+          -15.14,
+          -19.09,
+          -17.96,
+          -26.37,
+          -26.94,
+          -28.26,
+          -28.36,
+          -20.01
+        ],
+        "centroid_mean_hz": 617.0,
+        "centroid_std_hz": 219.6,
+        "env_std_db": 2.29,
+        "mod_ratio_0p5_8hz": 0.99
+      },
+      {
+        "section": "S3",
+        "lufs_i": -25.6,
+        "tpk_dbfs": -13.9,
+        "band_db": [
+          -16.33,
+          -14.83,
+          -13.38,
+          -14.01,
+          -9.82,
+          -4.39,
+          -8.75,
+          -14.39,
+          -12.74,
+          -11.59,
+          -15.01,
+          -18.81,
+          -17.61,
+          -24.81,
+          -26.15,
+          -22.95,
+          -23.29,
+          -20.35
+        ],
+        "centroid_mean_hz": 640.8,
+        "centroid_std_hz": 213.3,
+        "env_std_db": 2.01,
+        "mod_ratio_0p5_8hz": 0.99
+      },
+      {
+        "section": "S4",
+        "lufs_i": -25.2,
+        "tpk_dbfs": -11.6,
+        "band_db": [
+          -15.37,
+          -12.53,
+          -12.44,
+          -13.06,
+          -9.79,
+          -5.57,
+          -9.46,
+          -11.54,
+          -10.78,
+          -12.49,
+          -14.67,
+          -16.09,
+          -18.73,
+          -22.36,
+          -24.58,
+          -25.41,
+          -26.12,
+          -23.9
+        ],
+        "centroid_mean_hz": 541.8,
+        "centroid_std_hz": 133.3,
+        "env_std_db": 1.56,
+        "mod_ratio_0p5_8hz": 0.924
+      },
+      {
+        "section": "S5",
+        "lufs_i": -24.4,
+        "tpk_dbfs": -13.3,
+        "band_db": [
+          -16.86,
+          -13.72,
+          -12.31,
+          -10.51,
+          -8.56,
+          -5.06,
+          -9.05,
+          -11.39,
+          -11.96,
+          -13.85,
+          -20.05,
+          -22.41,
+          -25.59,
+          -28.88,
+          -32.72,
+          -32.15,
+          -32.0,
+          -28.4
+        ],
+        "centroid_mean_hz": 343.1,
+        "centroid_std_hz": 54.8,
+        "env_std_db": 1.87,
+        "mod_ratio_0p5_8hz": 0.958
+      }
+    ]
+  }
+}

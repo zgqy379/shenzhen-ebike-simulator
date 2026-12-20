@@ -1,4 +1,4 @@
-import { formatClock, ROUTE, sectionAt } from './sim.js';
+import { formatClock, ROUTE, sectionAt, LONG_LEGS } from './sim.js';
 import { WEATHER_LABELS } from './config.js';
 import { LEGACY_META } from './climate.js';
 
@@ -25,7 +25,7 @@ export function createHud(cfg) {
     clockDay: $('clock-day'), startKicker: $('start-kicker'), startLead: $('start-lead'),
     ruleWarn: $('rule-warn'), loaderRetry: $('loader-retry'), pauseStats: $('pause-stats'),
     shopScreen: $('shop-screen'), shopName: $('shop-name'), shopDesc: $('shop-desc'), shopChoices: $('shop-choices'), btnShopCancel: $('btn-shop-cancel'), shopMarks: $('shop-marks'),
-    chapterCard: $('chapter-card'), chapterKicker: $('chapter-kicker'), chapterTitle: $('chapter-title'), chapterSub: $('chapter-sub'), chapterMeta: $('chapter-meta'), btnStartLong: $('btn-start-long')
+    chapterCard: $('chapter-card'), chapterKicker: $('chapter-kicker'), chapterTitle: $('chapter-title'), chapterSub: $('chapter-sub'), chapterMeta: $('chapter-meta'), chapterWish: $('chapter-wish'), btnStartLong: $('btn-start-long')
   };
   let cfgRef = cfg || { events: {} };
   let toastTimer = 0;
@@ -87,6 +87,8 @@ export function createHud(cfg) {
       if (el.chapterTitle) el.chapterTitle.textContent = chapter.title || `第 ${leg} 趟`;
       if (el.chapterSub) el.chapterSub.textContent = chapter.sub || '';
       if (el.chapterMeta) el.chapterMeta.textContent = `${chapter.weatherLabel || ''} · ${chapter.tag || ''}`.replace(/^ · | · $/g, '');
+      // 归人六愿：每趟章节卡带上本趟顺路心愿（可选，不做也能到站）
+      if (el.chapterWish) el.chapterWish.textContent = chapter.wish ? `本趟心愿 · ${chapter.wish.title}｜${chapter.wish.hint}` : '';
       // 先收起再显示并强制回流：即使上一趟的章节卡还没自动淡出，也能重新播放淡入动画
       el.chapterCard.classList.add('hidden');
       void el.chapterCard.offsetWidth;
@@ -101,7 +103,9 @@ export function createHud(cfg) {
         if (el.pauseStats && st) {
           const t = `用时 ${String(Math.floor((st.rideSec || 0) / 60)).padStart(2, '0')}:${String(Math.floor((st.rideSec || 0) % 60)).padStart(2, '0')}`;
           if (st.long) {
-            el.pauseStats.textContent = `第 ${st.leg} / ${st.totalLegs} 趟 · 进度 ${Math.round(st.distance)} / ${Math.round(st.totalDistance || ROUTE.length)} m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件`;
+            const wish = LONG_LEGS[Math.max(0, Math.min(LONG_LEGS.length - 1, (st.leg || 1) - 1))].wish;
+            const doneN = (st.wishesDone || []).length;
+            el.pauseStats.textContent = `第 ${st.leg} / ${st.totalLegs} 趟 · 进度 ${Math.round(st.distance)} / ${Math.round(st.totalDistance || ROUTE.length)} m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件 · 本趟心愿：${wish.title}（${wish.hint}） · 已达成 ${doneN} / ${LONG_LEGS.length}`;
           } else {
             el.pauseStats.textContent = `进度 ${Math.round(st.distance)} / 800 m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件`;
           }
@@ -130,10 +134,19 @@ export function createHud(cfg) {
       if (st.long) {
         stats.splice(2, 0, ['全程趟数', `${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 趟`]);
         stats.splice(3, 0, ['中途换电', `${st.batterySwaps || 0} 次`]);
+        stats.splice(4, 0, ['顺路心愿', `${(st.wishesDone || []).length} / ${LONG_LEGS.length}`]);
+        // 归人六愿 · 剧情收尾（按达成数给一句收束，接在结局副文案后）
+        const wn = (st.wishesDone || []).length;
+        const tail = wn >= LONG_LEGS.length ? '六件小事都有了着落。推开门，屋里的灯还亮着。' : wn >= 3 ? '几件小事有了着落，剩下的留给下一趟夜路。' : '这趟路只顾着赶，下次不妨在街边停一停。';
+        if (el.resultSub) el.resultSub.textContent = `${ending.sub} ${tail}`;
       }
       el.resultStats.innerHTML = stats.map(([k, v]) => `<div class="result-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
       const parts = [];
       if (st.chronicle.length) parts.push(`本局见闻：${st.chronicle.join('、')}`);
+      if (st.long) {
+        const wl = (st.legWishes || []).map(w => `${w.title}${w.done ? '✓' : '·未成'}`);
+        if (wl.length) parts.push(`归人六愿 ${(st.wishesDone || []).length} / ${LONG_LEGS.length}：${wl.join('、')}`);
+      }
       const seen = Array.isArray(st.eventsSeen) ? st.eventsSeen.length : (st.eventsResolved || 0);
       const totalEv = st.eventTotal || 58;
       const ends = (extra.endings || []);

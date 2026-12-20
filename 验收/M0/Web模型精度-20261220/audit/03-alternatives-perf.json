@@ -1,0 +1,238 @@
+{
+  "arm": "03-alternatives-perf",
+  "budget": {
+    "baseline": {
+      "calls": "desktop 934–951 (ride runStats/live); mobile 2,624 (844×390 dpr2); ecology auto-degrade snapshot 2,654",
+      "tris": "desktop 614,979–1,083,385; mobile 1,910,565; ecology auto-degrade snapshot 2,326,981",
+      "fps": "desktop 41.4–46.2; mobile 21.3; ecology auto-degrade snapshot 22.25 (autoDegradedAt 1.4s); renderer AMD Radeon D3D11/ANGLE",
+      "sources": [
+        "验收/M0/Web成品线-五段章节-20261217/result.json (runStats 1857-1860, live 1888-1890, mobile 1904-1908)",
+        "验收/M0/Web生态与体量-20261220/ecology-review.json (483-485)",
+        "验收/M0/Web模型精度-20261220/baseline-ecology-review.log",
+        "验收/M0/Web模型精度-20261220/baseline-content-visual-review.log"
+      ],
+      "note": "calls/tris are recorded in rec.metrics.runStats but have no hard upper bound; only fps has a hard threshold."
+    },
+    "limits": {
+      "desktopMinFps": 20,
+      "mobileMinFps": 12,
+      "desktopObservationFps": 24,
+      "liteDesktopMinFps": 8,
+      "liteMobileMinFps": 8,
+      "callsDeltaCap": "+15% vs desktop baseline",
+      "trisDeltaCap": "+30% vs desktop baseline"
+    }
+  },
+  "options": [
+    {
+      "id": "O1",
+      "name": "经典线主角骑手换 Antony（hero 单例复用城市线 loadRider）",
+      "approach": "reuse-glb",
+      "delta": { "tris": "+35114", "drawCalls": "+7", "kb": "+0", "skinnedBones": 68, "anim": "0 built-in clips; pose driven procedurally" },
+      "benefit": 5,
+      "effort": "M",
+      "risk": "med",
+      "assertRisk": [
+        "0 console error / 0 failed response must stay (GLB already cached in precache-manifest-assets.json; no new download)",
+        "helmet/poncho/reflective-strip/contact-shadow anchors must be re-attached to the new holder",
+        "mobile 68-bone skinned transform + shadow draw needs实测 against 12 fps threshold"
+      ],
+      "recommend": true
+    },
+    {
+      "id": "O2a",
+      "name": "40 名行人全换 9 个 Gobkit GLB",
+      "approach": "reuse-glb",
+      "delta": { "tris": "+84000–188000 (mean ~+120000)", "drawCalls": "+40", "kb": "+0", "skinnedBones": 520, "anim": "40 AnimationMixer instances" },
+      "benefit": 4,
+      "effort": "L",
+      "risk": "high",
+      "assertRisk": [
+        "ecology/content-visual lock pedestrians.drawCalls===20 and parts (shoes===80, dogs>=3, brooms>=3, hat>=12, vest>=7, scarf>=4) — full GLB swap removes the instanced part meshes and breaks these",
+        "40 Mixer per-frame update plus 520 bones risks mobile 12 fps threshold",
+        "archetype 10 keys each >=1 must still be reported"
+      ],
+      "recommend": false
+    },
+    {
+      "id": "O2b",
+      "name": "行人周界 LOD：近景 8–12 GLB + 远景程序化实例",
+      "approach": "lod",
+      "delta": { "tris": "+17000–56000 (mean ~+30000)", "drawCalls": "+8–12", "kb": "+0", "skinnedBones": "104–156", "anim": "near Mixer only; far Mixer paused" },
+      "benefit": 4,
+      "effort": "M",
+      "risk": "med",
+      "assertRisk": [
+        "keep procedural InstancedMesh layer for shoes/dogs/brooms/umbrella and the drawCalls===20 reporting",
+        "distance tier must not change pedestrians.info() count/archetypes/parts keys"
+      ],
+      "recommend": false
+    },
+    {
+      "id": "O2c",
+      "name": "行人仅替换近景 4–6 人（保守混装）",
+      "approach": "reuse-glb",
+      "delta": { "tris": "+8000–28000 (mean ~+15000)", "drawCalls": "+4–6", "kb": "+0", "skinnedBones": "52–78", "anim": "4–6 Mixer" },
+      "benefit": 3,
+      "effort": "M",
+      "risk": "low",
+      "assertRisk": [
+        "procedural instance layer retained for all locked parts and umbrella visibility",
+        "0 failed response; GLBs already in precache-manifest-assets.json"
+      ],
+      "recommend": true
+    },
+    {
+      "id": "O3a",
+      "name": "12 辆车流全换 scooter_sf3d_8k.glb",
+      "approach": "reuse-glb",
+      "delta": { "tris": "+165432", "drawCalls": "+12", "kb": "+0", "skinnedBones": 0, "anim": "static closed mesh; no wheel rotation/skeleton" },
+      "benefit": 2,
+      "effort": "M",
+      "risk": "med",
+      "assertRisk": [
+        "traffic count===12, delivery>=4, commuter>=3, wrongWay===2, states {cruise,overtake,yield,pullover}, cruise>=6 must stay",
+        "SF3D mesh cannot split wheels or bind bones (README known boundary); wheel animation must be faked"
+      ],
+      "recommend": false
+    },
+    {
+      "id": "O3b",
+      "name": "车流近景 4–6 辆换 scooter GLB",
+      "approach": "reuse-glb",
+      "delta": { "tris": "+55000–83000 (mean ~+69000)", "drawCalls": "+4–6", "kb": "+0", "skinnedBones": 0, "anim": "static mesh" },
+      "benefit": 3,
+      "effort": "M",
+      "risk": "med",
+      "assertRisk": [
+        "traffic state machine and wrongWay counts unchanged",
+        "parked-model targetHeight 1.08 needs scale/pose adjustment for moving e-bike"
+      ],
+      "recommend": true
+    },
+    {
+      "id": "O4",
+      "name": "离线程序化细化（精细 GLB / JSON 几何参数生成脚本）",
+      "approach": "procedural-refine",
+      "delta": { "tris": "small, controlled subdivision", "drawCalls": "~0", "kb": "+0", "skinnedBones": 0 },
+      "benefit": 2,
+      "effort": "L",
+      "risk": "high",
+      "assertRisk": [
+        "no global gltf-transform/draco installed; no Python glTF writer evidence in repo",
+        "zero budget / no new asset channel; defer to future LOD tooling"
+      ],
+      "recommend": false
+    },
+    {
+      "id": "O5",
+      "name": "材质贴图替代（CanvasTexture 法线/粗糙度/缝线/反光条/水渍；clearcoat；envMapIntensity）",
+      "approach": "material-texture-lighting",
+      "delta": { "tris": "0", "drawCalls": "0", "kb": "+0", "skinnedBones": 0 },
+      "benefit": 3,
+      "effort": "S",
+      "risk": "low",
+      "assertRisk": [
+        "no draw-call or count assertion touched",
+        "existing helmet material already uses clearcoat 0.9 / envMapIntensity 1.8 as reference"
+      ],
+      "recommend": true
+    },
+    {
+      "id": "O6",
+      "name": "光照/相机替代（追尾补光、轮廓光、接触阴影弥补几何短板）",
+      "approach": "lighting-camera",
+      "delta": { "tris": "0", "drawCalls": "0", "kb": "+0", "skinnedBones": 0 },
+      "benefit": 2,
+      "effort": "S",
+      "risk": "low",
+      "assertRisk": [
+        "world.js already has heroSpot + heroRim + heroShadow; only improves silhouette readability, not capsule geometry"
+      ],
+      "recommend": false
+    },
+    {
+      "id": "O7",
+      "name": "实例化与合批（InstancedMesh 加细节不增 draw call 的边界）",
+      "approach": "other",
+      "delta": { "tris": "per-instance", "drawCalls": "0 for shared geo+material", "kb": "+0", "skinnedBones": 0 },
+      "benefit": 2,
+      "effort": "M",
+      "risk": "low",
+      "assertRisk": [
+        "skinned GLB characters cannot be instanced (per-body skeleton/animation); batching only applies to shared-geometry shared-material static parts",
+        "pedestrians/dressing already use InstancedMesh"
+      ],
+      "recommend": false
+    }
+  ],
+  "assertLocks": [
+    "play-smoke: desktop fps>=20, mobile fps>=12; 0 consoleErrors / 0 pageErrors / 0 failedResponses",
+    "play-smoke traffic: count===12, delivery>=4, commuter>=3, sum===12, wrongWay===2, states sum===12, states in {cruise,overtake,yield,pullover}, cruise>=6",
+    "play-smoke sections: models.scooter===true, rootVisible, rootParent==='Scene', counts keys 5, visible booleans",
+    "ecology/classic pedestrians: count===40, archetypes 10 keys each >=1, drawCalls===20, parts hair===true/hat>=12/vest>=7/scarf>=4/shoes===80/dogs>=3/brooms>=3",
+    "ecology/classic umbrella: owners===34, invisible by day",
+    "ecology/city people: total===40, 5 kinds each >=1, drawCalls===9; traffic count===10, delivery===4, commuter===6, cruise===10",
+    "content-visual dressing: bins21/hydrants9/bikes36/bollards28/planters16/aSigns14/benches9/cones15, totalInstances===427, nightMarket.visible===false, typhoonPrep.visible===false",
+    "content-visual leg5: leg===5, market stalls===6/bulbs===18/lights all>0/steamPoints===30, typhoon hidden, HUD 第 5/6 趟",
+    "content-visual leg6: leg===6, sandbags===34/tarps===6/fallenBikes===7/barriers===8, market hidden, HUD 第 6/6 趟",
+    "city-smoke rider: loaded===true, tris>=30000, skinned>=1, bones>=18",
+    "city-smoke people: models.length===9, active>=8, clips include walk/idle, each tris 1500–6000",
+    "city-smoke perf: movie fps>=24 and tris>=500000; lite calls>=50 and tris>=100000",
+    "long-run: 6/6 legs, 4800m, 5 swaps, codex pool 100, bestTimeSec untouched; dressing 427 (>=200 at final leg), market 6/18/30, typhoon sandbags>=30/tarps6/fallenBikes7/barriers8, no market-typhoon overlap",
+    "audio: 82 Opus assets decode with 0 failures; five-layer anchor/weight/duck assertions",
+    "iteration: UI/focus/touch-hotkey/pause/result/off-route assertions; no model count lock but 0 errors retained"
+  ],
+  "recommended": [
+    { "id": "O5", "why": "零新 GLB、零断言风险、工作量 S；CanvasTexture 法线/缝线/反光条/水渍 + clearcoat/envMapIntensity 与轮廓光先打底，提升近景与雨夜观感" },
+    { "id": "O1", "why": "收益最高：Antony 已在包内、已预缓存、CC BY 4.0 署名已双录；复用城市线 loadRider/pose/胶囊兜底；桌面预算内，移动档由新检查实测；需重挂头盔/雨披/阴影锚点" },
+    { "id": "O2c", "why": "近景 4–6 人保守混装 + LOD 思路，保留程序化实例层承担部件/雨伞与 20 calls 断言；骨骼与 Mixer 增量小，两档预算内" },
+    { "id": "O3b", "why": "可选收尾：近景 4–6 辆 scooter GLB，接受静态网格无轮转动画；比例姿态调通后再扩，优先级最低" }
+  ],
+  "newCheck": {
+    "name": "model-precision-review.cjs",
+    "target": "web/checks/model-precision-review.cjs",
+    "viewport": "1440×810 chase camera; also capture 844×390 mobile dpr2",
+    "dataHooks": [
+      "window.__play.stats() existing fps/calls/tris/renderer/autoDegraded",
+      "new window.__play.modelInfo() returning rider {loaded,tris,skinned,bones,clips}, people {models,active,clips,tris}, traffic {count,models}",
+      "anchor probes for helmet/poncho/contact-shadow/rack (mirror city riderBones()/debugPose())"
+    ],
+    "checks": [
+      "0 console error / 0 page error / 0 failed response; every enabled GLB loaded===true with no 404",
+      "rider skinned mesh in place: skinned>=1, bones match ledger (Antony 68), pose probe follows hero",
+      "helmet/poncho/reflective-strip/contact-shadow anchors exist and follow hero",
+      "desktop fps>=20 (observation line >=24); calls delta <=15% and tris delta <=30% vs desktop baseline",
+      "mobile viewport fps>=12; record autoDegraded timestamp if triggered",
+      "read-only snapshot of locked ecology counts (pedestrians 40/10/20 calls/parts, traffic 12/2 kinds/2 wrongWay, dressing 427) without re-asserting",
+      "screenshots written to 验收/M0/Web模型精度-20261220/shots/ (mp-01-hero-rider.png, mp-02-near-pedestrians.png)"
+    ],
+    "regressionOrder": [
+      "node web/checks/build-precache.cjs (only if new module/asset added; bump sw cache v12->v13)",
+      "node web/checks/play-smoke.cjs (~1–2 min)",
+      "node web/checks/ecology-review.cjs (~3–4 min)",
+      "node web/checks/content-visual-review.cjs (~5–6 min)",
+      "node web/checks/city-smoke.cjs (~4–5 min)",
+      "node web/checks/model-precision-review.cjs (~1–2 min, new)",
+      "node web/checks/long-run-review.cjs (~10–15 min)",
+      "node web/checks/audio-review.cjs (~3–4 min)"
+    ],
+    "toolchain": {
+      "node": "v22.23.2",
+      "npx": "10.9.8",
+      "python": "3.13.16",
+      "globalNpm": "corepack 0.34.6 + npm 10.9.8; no global gltf-transform/draco",
+      "localDep": "playwright-core ^1.55.0 (web/checks)",
+      "offlineScripts": [
+        "web/checks/build-precache.cjs — regenerate precache-manifest.json from precache-manifest-assets.json",
+        "game/Tools/Ebike/generate_ebike_detail_v2.py — procedural e-bike OBJ + textures (--no-textures)",
+        "game/Tools/Art/generate_art_assets.py — procedural PIL/numpy art assets",
+        "game/Tools/City/generate_city_hd_textures.py / generate_city_shopfronts.py — facade/shopfront textures",
+        "资产/图生3D/convert_sf3d_to_unity.py — GLB scale/center/align for Unity",
+        "tools/export_win_characters.py — GLB to Windows FBX/prefab; --check validates license fields and GLB structure",
+        "web/tools/fetch-city-route.py — OSRM route fetch (unrelated to model precision)"
+      ],
+      "licenseNote": "Antony CC BY 4.0 dual-signed in web/play/assets/CREDITS.md and game/Assets/Models/Characters/CREDITS.md; Gobkit CC0 no attribution; SF3D assets Stability AI Community License with THIRD_PARTY_NOTICES.md attribution. Reusing Antony in classic line adds no new asset file or attribution duty, but author/source/license/modification notices must be retained."
+    }
+  }
+}

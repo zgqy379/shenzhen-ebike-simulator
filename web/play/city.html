@@ -141,7 +141,8 @@
     .start-foot a { padding:10px 4px; }
   }
   body.touch #speed-cluster { bottom:auto; top:calc(158px + var(--safe-t)); left:calc(14px + var(--safe-l)); transform:scale(.78); transform-origin:top left; }
-  body.touch #top-actions { left:50%; right:auto; bottom:calc(20px + var(--safe-b)); transform:translateX(-50%); gap:8px; }
+  body.touch #top-actions { left:50%; right:auto; bottom:calc(20px + var(--safe-b)); transform:translateX(-50%); gap:8px; width:max-content; max-width:none; }
+  body.touch #top-actions .mini-btn { flex-shrink:0; }
   @media (max-width: 720px) {
     #start-screen { background:rgba(7,7,6,.86); }
     #start-screen .panel { width:90vw; margin-left:0; }
@@ -268,11 +269,13 @@ body.photo-mode #touch-actions { display: none; }
     <div id="ride-meta"><b id="ride-mode">白天 · 晴</b> · <span id="ride-time">15:30</span> · <span id="ride-quality">电影画质</span></div>
     <div id="ride-extra"><span id="ride-timer">用时 00:00</span><span id="ride-goal">自由兜风</span></div>
   </div>
-  <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>E</b> 进店 · <b>F</b> 鸣笛 · <b>V</b> 视角 · <b>T</b> 拍照 · <b>R</b> 回路线 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
+  <div id="hint-bar"><b>W/S</b> 油门刹车 · <b>A/D</b> 转向 · <b>E</b> 进店 · <b>F</b> 鸣笛 · <b>V</b> 视角 · <b>T</b> 拍照 · <b>R</b> 回路线 · <b>M</b> 静音 · <b>Esc</b> 暂停 · <b>H</b> 隐藏界面</div>
   <div id="top-actions">
     <button class="mini-btn touch-only" id="btn-route" aria-label="回到最近路线">回路线</button>
     <button class="mini-btn touch-only" id="btn-interact" aria-label="路边歇脚补给" style="min-width:44px;min-height:44px;display:none">歇脚</button>
     <button class="mini-btn" id="btn-quality" aria-label="切换画质">画质：电影</button>
+    <button class="mini-btn" id="btn-mute" aria-label="切换全部声音">声音：开</button>
+    <button class="mini-btn" id="btn-music" aria-label="切换配乐">配乐：开</button>
     <button class="mini-btn" id="btn-pause" aria-label="暂停骑行">暂停</button>
     <button class="mini-btn" id="btn-hud" aria-label="隐藏界面">隐藏界面</button>
     <button class="mini-btn" id="btn-exit" aria-label="退出本次骑行">退出</button>
@@ -363,7 +366,7 @@ body.photo-mode #touch-actions { display: none; }
     </div>
     <button class="btn-primary" id="btn-start">开始兜风 · 7.8 km</button>
     <div class="start-foot">
-      <span>真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 城市模式含合成鸣笛音，其余音频见五段章节</span>
+      <span>真实地图数据 © OpenStreetMap contributors · 角色 CC BY / CC0 · 城市线五层音频（电机/环境/配乐/事件/UI）随开始解锁，M 静音；五段章节音频见 index.html</span>
       <a href="./index.html">← 返回五段章节</a>
     </div>
   </div>

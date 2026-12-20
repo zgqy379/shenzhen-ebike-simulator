@@ -1,0 +1,13 @@
+[shot] exp-01-追尾镜头.png
+[shot] exp-02-第一人称.png
+[shot] exp-03-电影侧移.png
+[PASS] 手感·加速：确定性步进下能达到 ≥20 km/h（S3 限速 25），加速过程可复现  {"hit":{"f":337,"t":5.617,"kmh":25,"distance":321.65,"z":-279.65},"lastKmh":25}
+[PASS] 手感·刹车：满刹能在 0.2 km/h 内停住，刹车距离按 20 km/h 干地 3.2 m 锚点量级（雨天倍率另计）  {"stopped":{"f":85,"t":1.417,"distance":4.94}}
+[PASS] 手感·转向：左右打满转向角速度有界（≤2.5 rad/s），不出现瞬时跳变  {"steer":{"peakLeftRadS":1.202,"peakRightRadS":0.966,"samples":[{"f":0,"heading":0.002,"rate":0.134},{"f":1,"heading":0.006,"rate":0.253},{"f":2,"heading":0.012,"rate":0.359},{"f":3,"heading":0.02,"rate":0.453},{"f":4,"heading":0.029,"rate":0.537},{"f":5,"heading":0.039,"rate":0.612},{"f":6,"heading":0.05,"rate":0.679},{"f":7,"heading":0.063,"rate":0.739},{"f":8,"heading":0.076,"rate":0.791},{"f":9,"heading":0.09,"rate":0.839}]}}
+[PASS] 镜头·追尾跟随：帧间位置抖动均值 < 0.06 m、位置加速度 RMS < 0.08 m（低晕动代理指标）  {"camera":{"frames":120,"jitterMeanM":0.009,"jitterPeakM":0.0702,"posAccelRmsM":0.0016,"posAccelPeakM":0.008,"lastPos":[-6.11933788800958,2.04496041685461,-304.21160891192716]}}
+[PASS] 输入·首帧响应：给油后第一帧即产生可测位移/速度，无输入冻结帧  {"firstFrame":{"dz":0,"ddistance":0,"speedKmh":0.07}}
+[PASS] 低端节流：lite / 低 DPR 档位平均帧率 ≥15 fps，无自动降档  {"samples":[103.5,103.5,103.5,102.3,102.3,102.3,114,114,114,114,115.6,115.6,115.6,116.7,116.7,116.7,116.7,115.5,115.5,115.5,118.8,118.8,118.8,118.8,117.8,117.8,117.8,118.8,118.8,118.8],"avg":114,"min":102.3,"lite":true,"autoDegraded":false}
+[PASS] 路线·六趟可区分：街段名 / 地标 / 店铺 / 事件焦点集合两两不重复，总长与分段长度写入证据  {"segName":6,"landmark":6,"shop":5,"focusPool":12}
+[PASS] 稳定性：全程无控制台错误 / 页异常 / 失败请求  {"consoleErrors":[],"pageErrors":[],"failedResponses":[]}
+--- 汇总 ---
+体验代理检查 8/8 通过；控制台错误 0 / 页面异常 0 / 失败请求 0

@@ -1,0 +1,22 @@
+[PASS] 经典+全程·见闻录体量：65 条事件见闻 + 25 条街坊见闻 + 10 条全程线专属 = 100 条，无重名（对齐 M3「见闻录 60+」）  {"event":65,"codex":35,"long":10,"overlap":0,"total":100}
+[PASS] 经典+全程·街坊/长局见闻可达性：35 条（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气 + 10 全程线）逐条可由对应条件解锁；未满 20 秒/已拥有/短线不误触发长局条目  {"reached":35,"missing":[],"belowDwell":0,"alreadyHave":0,"longFull":10,"shortNoLong":0,"longLeg1Only":"long-leg1","wishEdge":"long-wish3"}
+[PASS] 全程·归人六愿：6 趟各 1 个顺路心愿（4 趟买店 + 1 趟平安 + 1 趟好心情到家），id 唯一、标题/提示非空  ["1:wish-sugar:buy:sugar","2:wish-tea:buy:tea","3:wish-ball:buy:ball","4:wish-safe:safe","5:wish-conv:buy:conv","6:wish-home:home"]
+[PASS] 经典·实机：依次进入 S1–S5 五段，5 条路段见闻写入本局见闻录（含 toast 提示来源）  {"visitedSections":["S1","S2","S3","S4","S5"],"hasAll":true}
+[PASS] 经典·实机：7 家店逐一进店买一份（选最便宜档，合计 ≤50 元）→ 7 条味道见闻写入见闻录  {"shops":["sugar:ok¥5","tea:ok¥6","ball:ok¥10","rice:ok¥3","noodle:ok¥3","conv:ok¥3","bbq:ok¥4"],"walletLeft":16,"shopTitlesAll":true}
+[PASS] 经典·见闻录累积器：切到 春·黄昏·小雨 骑行 1.5 s → season/time/condition 三维时长同步累加（≥1.0 s）  {"season":{"summer":7.916666666666644,"spring":1.4999999999999996},"time":{"day":7.916666666666644,"golden":1.4999999999999996},"condition":{"clear":7.916666666666644,"light-rain":1.4999999999999996}}
+[PASS] 经典·结算：12 条新见闻（5 路段 + 7 味道）进入跨局见闻录并显示在结算页  {"ending":"体面的一天","has12":12,"crossRun":12}
+[PASS] 经典·结局「体面的一天」：流程可达且结算标题一致  {"ending":"体面的一天","status":70,"wallet":50,"fines":0,"crashes":0,"clockSec":66014,"hasSnack":false}
+[PASS] 经典·结局「平凡的一天」：流程可达且结算标题一致  {"ending":"平凡的一天","status":68,"wallet":50,"fines":0,"crashes":0,"clockSec":66028,"hasSnack":false}
+[PASS] 经典·结局「狼狈的一天」：流程可达且结算标题一致  {"ending":"狼狈的一天","status":25,"wallet":50,"fines":0,"crashes":2,"clockSec":66054,"hasSnack":false}
+[PASS] 经典·结局「罚款单」：流程可达且结算标题一致  {"ending":"罚款单","status":65,"wallet":-50,"fines":2,"crashes":0,"clockSec":66059,"hasSnack":false}
+[PASS] 经典·结局「推车回家」：流程可达且结算标题一致  {"ending":"推车回家","status":40,"wallet":-7,"fines":0,"crashes":0,"clockSec":66085,"hasSnack":false}
+[PASS] 经典·结局「今天不宜骑车」：流程可达且结算标题一致  {"ending":"今天不宜骑车","status":25,"wallet":50,"fines":0,"crashes":3,"clockSec":66054,"hasSnack":false}
+[PASS] 经典·结局「夜宵局」：流程可达且结算标题一致  {"ending":"夜宵局","status":74,"wallet":50,"fines":0,"crashes":0,"clockSec":66037,"hasSnack":true}
+[PASS] 城市·内容池：16 个打卡点 / 8 个补给点 / 16 个路遇事件（每个路遇含标题与 ≥2 选项）  {"stamps":16,"stops":8,"encounters":16,"encounterTitles":["路边修车阿伯","并排的外卖小哥","天色压下来了","巷口凉茶摊","园区门口的保安","并排骑车的学生","天桥下的吉他手","广场舞阿姨","遛狗的阿伯","便利店夜班店员","问路的游客","路边的积水","头顶的无人机","卖气球的婆婆","收摊的糖水车","巷口的橘猫"]}
+[PASS] 城市·打卡可达性：逐个经过 16 个打卡点 → 16/16 自动盖章且不重复  {"count":16,"ids":["st1","st2","st3","st4","st5","st6","st7","st8","st9","st10","st11","st12","st13","st14","st15","st16"]}
+[PASS] 城市·补给可达性：逐个靠近 8 个补给点 → 提示「按 E 进店」→ 对话选补给 → 8/8 记录  {"count":8,"log":["cp1:ok","cp2:ok","cp3:ok","cp4:ok","cp5:ok","cp6:ok","cp7:ok","cp8:ok"]}
+[PASS] 城市·路遇可达性：逐个触发 16 个路遇事件并选择 → 16/16 弹出、选择后记录且计数递增  {"count":16,"log":["repair:ok","courier:ok","rain:ok","tea:ok","guard:ok","student:ok","busker:ok","dance:ok","dog:ok","clerk:ok","lost:ok","puddle:ok","drone:ok","balloon:ok","sweetcart:ok","cat:ok"]}
+[PASS] 城市·结算口径：沿途打卡 16/16 · 路边补给 8/8 · 路遇 16 次；行记累计 16/8/16 · 已骑 1 趟  {"extra":"沿途打卡 16 / 16 · 路边补给 8 / 8 · 路遇 16 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 16/16 · 补给 8/8 · 路遇 16/16 · 已骑 1 趟","codex":{"stamps":["st1","st2","st3","st4","st5","st6","st7","st8","st9","st10","st11","st12","st13","st14","st15","st16"],"stops":["cp1","cp2","cp3","cp4","cp5","cp6","cp7","cp8"],"encounters":["repair","courier","rain","tea","guard","student","busker","dance","dog","clerk","lost","puddle","drone","balloon","sweetcart","cat"],"runs":1,"totals":{"stamps":16,"stops":8,"encounters":16}}}
+[PASS] 城市·跨局行记：第 2 趟只打卡 1 个点 → 本局 1 个，累计仍 16（去重合并），已骑 2 趟  {"runStamps":["st1"],"codex":{"stamps":["st1","st2","st3","st4","st5","st6","st7","st8","st9","st10","st11","st12","st13","st14","st15","st16"],"stops":["cp1","cp2","cp3","cp4","cp5","cp6","cp7","cp8"],"encounters":["repair","courier","rain","tea","guard","student","busker","dance","dog","clerk","lost","puddle","drone","balloon","sweetcart","cat"],"runs":2},"extra":"沿途打卡 1 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 16/16 · 补给 8/8 · 路遇 16/16 · 已骑 2 趟"}
+--- 汇总 ---
+检查 20/20 通过；控制台错误 0 / 页面异常 0 / 失败请求 0

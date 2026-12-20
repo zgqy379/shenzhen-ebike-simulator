@@ -1,21 +1,21 @@
 {
-  "ranAt": "2026-12-20T09:50:59.077Z",
-  "url": "http://127.0.0.1:50463/web/play/index.html",
-  "lite": true,
+  "ranAt": "2026-12-20T17:09:12.922Z",
+  "url": "http://127.0.0.1:53552/web/play/index.html",
+  "lite": false,
   "checks": [
     {
       "name": "load: 场景与配置加载完成",
       "ok": true,
       "detail": {
-        "loadMs": 7280
+        "loadMs": 9606
       }
     },
     {
-      "name": "config: 读取 game/Assets/Config 成功（12 M1 + 68 扩展 = 80 事件）",
+      "name": "config: 读取 game/Assets/Config 成功（12 M1 + 88 扩展 = 100 事件）",
       "ok": true,
       "detail": {
         "sources": 18,
-        "events": 80,
+        "events": 100,
         "errors": []
       }
     },
@@ -38,34 +38,46 @@
       "detail": {
         "streetLength": 852,
         "routeLength": 800,
-        "buildings": 122,
-        "signs": 281,
+        "buildings": 139,
+        "signs": 306,
         "traffic": 12,
-        "pedestrians": 32,
+        "pedestrians": 40,
         "shops": 7
       }
     },
     {
-      "name": "eco: 生态 v2 就位（32 名 7 类行人含驻足/摊主/看手机；12 辆 2 类车流含 2 辆逆行）",
+      "name": "eco: 生态 v3 就位（40 名 10 类行人含校服/环卫/遛狗人/摊主/看手机；12 辆 2 类车流含 2 辆逆行）",
       "ok": true,
       "detail": {
         "p": {
-          "count": 32,
+          "count": 40,
           "archetypes": {
-            "commuter": 7,
+            "commuter": 4,
+            "student": 4,
             "phone": 4,
             "courier": 4,
-            "student": 6,
-            "elder": 3,
-            "browser": 4,
-            "vendor": 4
+            "elder": 4,
+            "kid": 4,
+            "sanitation": 3,
+            "dogWalker": 3,
+            "browser": 5,
+            "vendor": 5
           },
           "states": {
-            "walk": 24,
-            "browser": 4,
-            "vendor": 4
+            "walk": 30,
+            "browser": 5,
+            "vendor": 5
           },
-          "drawCalls": 10
+          "drawCalls": 20,
+          "parts": {
+            "hair": true,
+            "hat": 14,
+            "vest": 10,
+            "scarf": 4,
+            "shoes": 80,
+            "dogs": 3,
+            "brooms": 3
+          }
         },
         "t": {
           "count": 12,
@@ -132,23 +144,23 @@
       "name": "ride: 刹车减速（雨夜 ×1.4 制动距离）",
       "ok": true,
       "detail": {
-        "speedKmh": 6.4
+        "speedKmh": 5.93
       }
     },
     {
       "name": "ride: A 左转改变航向/横移",
       "ok": true,
       "detail": {
-        "dx": -0.46,
-        "headingDeg": 32.6,
-        "leanDeg": 7
+        "dx": -0.33,
+        "headingDeg": 27.1,
+        "leanDeg": 6.4
       }
     },
     {
       "name": "ride: 倾角 ≤ 18°",
       "ok": true,
       "detail": {
-        "leanDeg": 7
+        "leanDeg": 6.4
       }
     },
     {
@@ -159,9 +171,9 @@
         "cam2": "far",
         "cam3": "chase",
         "firstPos": [
-          -7,
+          -7.31,
           1.34,
-          -43.88
+          -44.34
         ]
       }
     },
@@ -197,7 +209,7 @@
       "ok": true,
       "detail": {
         "section": "S4",
-        "z": -520.3,
+        "z": -520.4,
         "event": "R04"
       }
     },
@@ -221,8 +233,8 @@
       "ok": true,
       "detail": {
         "speedKmh": 6,
-        "batteryBefore": 39.50091402520572,
-        "batteryAfter": 39.50091402520572
+        "batteryBefore": 39.462401398931966,
+        "batteryAfter": 39.462401398931966
       }
     },
     {
@@ -231,7 +243,7 @@
       "detail": {
         "section": "S5",
         "x": -5.65,
-        "speedKmh": 10,
+        "speedKmh": 9.96,
         "routeHint": "深巷 · 家就在前面"
       }
     },
@@ -242,21 +254,22 @@
         "ready": true,
         "context": "running",
         "musicOn": true,
-        "musicStep0": 56,
-        "musicStep1": 57,
-        "buffers": 48,
+        "musicStep0": 72,
+        "musicStep1": 73,
+        "buffers": 82,
         "fallbackMusic": false,
         "assets": {
-          "total": 48,
-          "loaded": 48,
+          "total": 82,
+          "loaded": 82,
           "failed": 0,
           "ready": true,
-          "buffers": 48,
+          "buffers": 82,
           "layerSources": [
             "musicRhythm",
+            "musicLead",
             "musicRelease",
-            "musicMain",
-            "musicTension"
+            "musicTension",
+            "musicMain"
           ],
           "fallbackMusic": false
         },
@@ -265,25 +278,29 @@
             "main": 0.72,
             "tension": 0.03,
             "rhythm": 0.1,
-            "release": 0.04
+            "release": 0.04,
+            "lead": 0.24
           },
           "S3": {
             "main": 0.68,
             "tension": 0.1,
             "rhythm": 0.34,
-            "release": 0.02
+            "release": 0.02,
+            "lead": 0.14
           },
           "S4": {
             "main": 0.58,
             "tension": 0.04,
             "rhythm": 0.55,
-            "release": 0.117
+            "release": 0.117,
+            "lead": 0.2
           },
           "S5": {
             "main": 0.5,
             "tension": 0.03,
             "rhythm": 0.09,
-            "release": 0.6
+            "release": 0.6,
+            "lead": 0.24
           }
         },
         "amb": {
@@ -295,7 +312,7 @@
               "bedAc": 0.42,
               "ambMainRoad": 0.129,
               "ambNightStreet": 0.22,
-              "ambHeavyRain": 0.644,
+              "ambHeavyRain": 0.44,
               "ambBridge": 0,
               "ambConstruction": 0,
               "ambOffice": 0.72,
@@ -311,7 +328,7 @@
               "bedAc": 0.12,
               "ambMainRoad": 0,
               "ambNightStreet": 0.3,
-              "ambHeavyRain": 0.512,
+              "ambHeavyRain": 0.35,
               "ambBridge": 0,
               "ambConstruction": 0.1,
               "ambOffice": 0,
@@ -327,7 +344,7 @@
               "bedAc": 0.52,
               "ambMainRoad": 0,
               "ambNightStreet": 0.22,
-              "ambHeavyRain": 0.825,
+              "ambHeavyRain": 0.565,
               "ambBridge": 0,
               "ambConstruction": 0.08,
               "ambOffice": 0,
@@ -351,49 +368,50 @@
             "mode": "idle"
           },
           "m1": {
-            "hz": 48.828,
-            "whineHz": 292.97,
-            "f_e": 48.828,
-            "gain": 0.1663,
-            "sampleGain": 0.1746,
-            "tireGain": 0.0303,
-            "windGain": 0.0066,
+            "hz": 49.011,
+            "whineHz": 294.07,
+            "f_e": 49.011,
+            "gain": 0.1665,
+            "sampleGain": 0.1747,
+            "tireGain": 0.0305,
+            "windGain": 0.0067,
             "chainGain": 0.0108,
             "load": 0.35,
             "active": true,
             "mode": "synth+sample"
           },
           "m2": {
-            "hz": 99.852,
-            "whineHz": 599.11,
-            "f_e": 99.852,
-            "gain": 0.2079,
-            "sampleGain": 0.2182,
-            "tireGain": 0.0769,
-            "windGain": 0.0278,
-            "chainGain": 0.022,
+            "hz": 99.578,
+            "whineHz": 597.47,
+            "f_e": 99.578,
+            "gain": 0.2077,
+            "sampleGain": 0.218,
+            "tireGain": 0.0766,
+            "windGain": 0.0276,
+            "chainGain": 0.0219,
             "load": 0.35,
             "active": true,
             "mode": "synth+sample"
           },
-          "hzRatio": 2.045
+          "hzRatio": 2.032
         }
       }
     },
     {
-      "name": "audio: 48 项 Ogg Opus 资产全部解码（M1五层 + Web 分轨/环境/UI）",
+      "name": "audio: 全部 Ogg Opus 资产解码（2026-12-20 起含 33 项新事件音效 + musicLead 动机轨，读取 manifest 计数）",
       "ok": true,
       "detail": {
-        "total": 48,
-        "loaded": 48,
+        "total": 82,
+        "loaded": 82,
         "failed": 0,
         "ready": true,
-        "buffers": 48,
+        "buffers": 82,
         "layerSources": [
           "musicRhythm",
+          "musicLead",
           "musicRelease",
-          "musicMain",
-          "musicTension"
+          "musicTension",
+          "musicMain"
         ],
         "fallbackMusic": false
       }
@@ -406,30 +424,34 @@
           "main": 0.72,
           "tension": 0.03,
           "rhythm": 0.1,
-          "release": 0.04
+          "release": 0.04,
+          "lead": 0.24
         },
         "S3": {
           "main": 0.68,
           "tension": 0.1,
           "rhythm": 0.34,
-          "release": 0.02
+          "release": 0.02,
+          "lead": 0.14
         },
         "S4": {
           "main": 0.58,
           "tension": 0.04,
           "rhythm": 0.55,
-          "release": 0.117
+          "release": 0.117,
+          "lead": 0.2
         },
         "S5": {
           "main": 0.5,
           "tension": 0.03,
           "rhythm": 0.09,
-          "release": 0.6
+          "release": 0.6,
+          "lead": 0.24
         }
       }
     },
     {
-      "name": "audio: 五段环境层 + 暴雨层随场景/天气响应",
+      "name": "audio: 五段环境层 + 暴雨层随场景/天气响应（舒适化母带后 HEAVY_RAIN_WEIGHT=0.65，S1 园区遮挡 ×0.78）",
       "ok": true,
       "detail": {
         "S1": {
@@ -438,7 +460,7 @@
           "bedAc": 0.42,
           "ambMainRoad": 0.129,
           "ambNightStreet": 0.22,
-          "ambHeavyRain": 0.644,
+          "ambHeavyRain": 0.44,
           "ambBridge": 0,
           "ambConstruction": 0,
           "ambOffice": 0.72,
@@ -451,7 +473,7 @@
           "bedAc": 0.12,
           "ambMainRoad": 0,
           "ambNightStreet": 0.3,
-          "ambHeavyRain": 0.512,
+          "ambHeavyRain": 0.35,
           "ambBridge": 0,
           "ambConstruction": 0.1,
           "ambOffice": 0,
@@ -464,7 +486,7 @@
           "bedAc": 0.52,
           "ambMainRoad": 0,
           "ambNightStreet": 0.22,
-          "ambHeavyRain": 0.825,
+          "ambHeavyRain": 0.565,
           "ambBridge": 0,
           "ambConstruction": 0.08,
           "ambOffice": 0,
@@ -491,32 +513,32 @@
           "mode": "idle"
         },
         "m1": {
-          "hz": 48.828,
-          "whineHz": 292.97,
-          "f_e": 48.828,
-          "gain": 0.1663,
-          "sampleGain": 0.1746,
-          "tireGain": 0.0303,
-          "windGain": 0.0066,
+          "hz": 49.011,
+          "whineHz": 294.07,
+          "f_e": 49.011,
+          "gain": 0.1665,
+          "sampleGain": 0.1747,
+          "tireGain": 0.0305,
+          "windGain": 0.0067,
           "chainGain": 0.0108,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
         "m2": {
-          "hz": 99.852,
-          "whineHz": 599.11,
-          "f_e": 99.852,
-          "gain": 0.2079,
-          "sampleGain": 0.2182,
-          "tireGain": 0.0769,
-          "windGain": 0.0278,
-          "chainGain": 0.022,
+          "hz": 99.578,
+          "whineHz": 597.47,
+          "f_e": 99.578,
+          "gain": 0.2077,
+          "sampleGain": 0.218,
+          "tireGain": 0.0766,
+          "windGain": 0.0276,
+          "chainGain": 0.0219,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
-        "hzRatio": 2.045
+        "hzRatio": 2.032
       }
     },
     {
@@ -673,16 +695,16 @@
       "name": "pause: 暂停时事件倒计时冻结",
       "ok": true,
       "detail": {
-        "beforePause": 5.68,
-        "pausedA": 5.68,
-        "pausedB": 5.68
+        "beforePause": 5.7,
+        "pausedA": 5.65,
+        "pausedB": 5.65
       }
     },
     {
       "name": "pause: 继续后事件倒计时恢复且面板关闭",
       "ok": true,
       "detail": {
-        "resumedTimer": 5.23
+        "resumedTimer": 5.2
       }
     },
     {
@@ -699,11 +721,11 @@
       "ok": true,
       "detail": {
         "side": "cine-side",
-        "sideTimer": 2.39,
+        "sideTimer": 2.33,
         "fellBack": true,
         "after": "chase",
         "front": "cine-front",
-        "frontTimer": 2.44
+        "frontTimer": 2.43
       }
     },
     {
@@ -725,7 +747,7 @@
         },
         "capture": {
           "count": 1,
-          "length": 47851,
+          "length": 278651,
           "prefix": "data:image/jpeg;base64,"
         }
       }
@@ -741,12 +763,11 @@
       "name": "perf: 桌面运行态帧率",
       "ok": true,
       "detail": {
-        "fps": 119.8,
-        "calls": 545,
-        "tris": 571064,
+        "fps": 50.6,
+        "calls": 1681,
+        "tris": 1611211,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "lite": true,
-        "note": "lite 模式跳过逐帧 GL 绘制，仅验证主循环与统计可读，不代表真实渲染帧率"
+        "lite": false
       }
     },
     {
@@ -755,7 +776,7 @@
       "detail": {
         "ending": "推车回家",
         "state": {
-          "clock": "19:19",
+          "clock": "19:20",
           "wallet": -5,
           "status": 64,
           "distance": 800,
@@ -770,7 +791,7 @@
       "name": "save: 结算展示校验存档码与跨局见闻录",
       "ok": true,
       "detail": {
-        "codeLen": 321,
+        "codeLen": 322,
         "chronicle": [
           "写字楼园区出口",
           "三分离主干道",
@@ -836,20 +857,19 @@
       "name": "mobile: 按住油门踏板电鸡加速",
       "ok": true,
       "detail": {
-        "speedKmh": 10,
-        "fps": 119.8,
-        "calls": 554,
-        "tris": 537764
+        "speedKmh": 9.93,
+        "fps": 63.2,
+        "calls": 2171,
+        "tris": 2489675
       }
     },
     {
       "name": "mobile: 模拟移动视口帧率可测",
       "ok": true,
       "detail": {
-        "fps": 119.8,
-        "calls": 554,
-        "lite": true,
-        "note": "lite 模式帧率仅代表主循环，不代表真实渲染帧率"
+        "fps": 63.2,
+        "calls": 2171,
+        "lite": false
       }
     },
     {
@@ -859,26 +879,26 @@
         "sw": {
           "manifest": true,
           "supported": true,
-          "scope": "http://127.0.0.1:50463/web/play/",
+          "scope": "http://127.0.0.1:53552/web/play/",
           "controller": true
         },
         "cache": {
           "caches": [
-            "szdq-web-play-v11"
+            "szdq-web-play-v13"
           ],
-          "entries": 158
+          "entries": 203
         },
         "offlineSources": 18
       }
     },
     {
-      "name": "events: 80 事件库全部可触发（12 M1 + 68 扩展，含四季/天气/人物新事件）",
+      "name": "events: 100 事件库全部可触发（12 M1 + 88 扩展，含四季/天气/人物新事件）",
       "ok": true,
       "detail": {
-        "total": 80,
+        "total": 100,
         "missing": [],
-        "auto": 37,
-        "choice": 43,
+        "auto": 41,
+        "choice": 59,
         "autoIds": [
           "T01",
           "R06",
@@ -916,10 +936,14 @@
           "F12",
           "F13",
           "F14",
-          "F15"
+          "F15",
+          "W15",
+          "F16",
+          "F17",
+          "F18"
         ],
         "badChoice": null,
-        "resolved": 43
+        "resolved": 59
       }
     },
     {
@@ -933,7 +957,7 @@
         ],
         "status": 74,
         "fines": 0,
-        "clockSec": 66067.80000000005,
+        "clockSec": 66068.00000000006,
         "ending": "夜宵局"
       }
     },
@@ -992,7 +1016,7 @@
       "name": "climate: 骑行 HUD 时钟/天气与 combo 状态一致（15:3x · 夏 · 白天 · 晴）",
       "ok": true,
       "detail": {
-        "clock": "15:33",
+        "clock": "15:32",
         "weatherHud": "夏 · 白天 · 晴",
         "stWeather": "climate",
         "statsWeather": "climate",
@@ -1381,7 +1405,7 @@
           "condition": "clear",
           "trans": true,
           "rainbowVisible": true,
-          "rainbowSec": 19.19
+          "rainbowSec": 19.17
         },
         "done": {
           "trans": false,
@@ -1401,7 +1425,7 @@
             "combo": true
           },
           "rainbowVisible": true,
-          "rainbowSec": 17.29,
+          "rainbowSec": 17.26,
           "env": "day-clear",
           "rain": 0,
           "hud": "夏 · 白天 · 晴",
@@ -1425,9 +1449,9 @@
           "petals": 56,
           "label": "春 · 白天 · 晴",
           "chron": [
-            "三分离主干道",
             "推着电鸡逛步行街",
             "雨后彩虹",
+            "白天·日头下的通勤",
             "木棉花开"
           ]
         }
@@ -1574,11 +1598,11 @@
     }
   ],
   "metrics": {
-    "loadMs": 7280,
+    "loadMs": 9606,
     "config": {
       "sources": 18,
       "errors": [],
-      "events": 80,
+      "events": 100,
       "values": {
         "maxSpeedKmh": 25,
         "accelTime0to20s": 4.5,
@@ -1592,30 +1616,42 @@
     "world": {
       "streetLength": 852,
       "routeLength": 800,
-      "buildings": 122,
-      "signs": 281,
+      "buildings": 139,
+      "signs": 306,
       "traffic": 12,
-      "pedestrians": 32,
+      "pedestrians": 40,
       "shops": 7
     },
     "ecology": {
       "pedestrians": {
-        "count": 32,
+        "count": 40,
         "archetypes": {
-          "commuter": 7,
+          "commuter": 4,
+          "student": 4,
           "phone": 4,
           "courier": 4,
-          "student": 6,
-          "elder": 3,
-          "browser": 4,
-          "vendor": 4
+          "elder": 4,
+          "kid": 4,
+          "sanitation": 3,
+          "dogWalker": 3,
+          "browser": 5,
+          "vendor": 5
         },
         "states": {
-          "walk": 24,
-          "browser": 4,
-          "vendor": 4
+          "walk": 30,
+          "browser": 5,
+          "vendor": 5
         },
-        "drawCalls": 10
+        "drawCalls": 20,
+        "parts": {
+          "hair": true,
+          "hat": 14,
+          "vest": 10,
+          "scarf": 4,
+          "shoes": 80,
+          "dogs": 3,
+          "brooms": 3
+        }
       },
       "traffic": {
         "count": 12,
@@ -1640,13 +1676,13 @@
     "s1LimitKmh": 10,
     "topSpeedKmh": 25,
     "afterBrake": {
-      "speedKmh": 6.4,
-      "dz": -6.5
+      "speedKmh": 5.93,
+      "dz": -6.95
     },
     "turn": {
-      "dx": -0.46,
-      "headingDeg": 32.6,
-      "leanDeg": 7
+      "dx": -0.33,
+      "headingDeg": 27.1,
+      "leanDeg": 6.4
     },
     "sections": {
       "models": {
@@ -1676,21 +1712,22 @@
       "ready": true,
       "context": "running",
       "musicOn": true,
-      "musicStep0": 56,
-      "musicStep1": 57,
-      "buffers": 48,
+      "musicStep0": 72,
+      "musicStep1": 73,
+      "buffers": 82,
       "fallbackMusic": false,
       "assets": {
-        "total": 48,
-        "loaded": 48,
+        "total": 82,
+        "loaded": 82,
         "failed": 0,
         "ready": true,
-        "buffers": 48,
+        "buffers": 82,
         "layerSources": [
           "musicRhythm",
+          "musicLead",
           "musicRelease",
-          "musicMain",
-          "musicTension"
+          "musicTension",
+          "musicMain"
         ],
         "fallbackMusic": false
       },
@@ -1699,25 +1736,29 @@
           "main": 0.72,
           "tension": 0.03,
           "rhythm": 0.1,
-          "release": 0.04
+          "release": 0.04,
+          "lead": 0.24
         },
         "S3": {
           "main": 0.68,
           "tension": 0.1,
           "rhythm": 0.34,
-          "release": 0.02
+          "release": 0.02,
+          "lead": 0.14
         },
         "S4": {
           "main": 0.58,
           "tension": 0.04,
           "rhythm": 0.55,
-          "release": 0.117
+          "release": 0.117,
+          "lead": 0.2
         },
         "S5": {
           "main": 0.5,
           "tension": 0.03,
           "rhythm": 0.09,
-          "release": 0.6
+          "release": 0.6,
+          "lead": 0.24
         }
       },
       "amb": {
@@ -1729,7 +1770,7 @@
             "bedAc": 0.42,
             "ambMainRoad": 0.129,
             "ambNightStreet": 0.22,
-            "ambHeavyRain": 0.644,
+            "ambHeavyRain": 0.44,
             "ambBridge": 0,
             "ambConstruction": 0,
             "ambOffice": 0.72,
@@ -1745,7 +1786,7 @@
             "bedAc": 0.12,
             "ambMainRoad": 0,
             "ambNightStreet": 0.3,
-            "ambHeavyRain": 0.512,
+            "ambHeavyRain": 0.35,
             "ambBridge": 0,
             "ambConstruction": 0.1,
             "ambOffice": 0,
@@ -1761,7 +1802,7 @@
             "bedAc": 0.52,
             "ambMainRoad": 0,
             "ambNightStreet": 0.22,
-            "ambHeavyRain": 0.825,
+            "ambHeavyRain": 0.565,
             "ambBridge": 0,
             "ambConstruction": 0.08,
             "ambOffice": 0,
@@ -1785,55 +1826,55 @@
           "mode": "idle"
         },
         "m1": {
-          "hz": 48.828,
-          "whineHz": 292.97,
-          "f_e": 48.828,
-          "gain": 0.1663,
-          "sampleGain": 0.1746,
-          "tireGain": 0.0303,
-          "windGain": 0.0066,
+          "hz": 49.011,
+          "whineHz": 294.07,
+          "f_e": 49.011,
+          "gain": 0.1665,
+          "sampleGain": 0.1747,
+          "tireGain": 0.0305,
+          "windGain": 0.0067,
           "chainGain": 0.0108,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
         "m2": {
-          "hz": 99.852,
-          "whineHz": 599.11,
-          "f_e": 99.852,
-          "gain": 0.2079,
-          "sampleGain": 0.2182,
-          "tireGain": 0.0769,
-          "windGain": 0.0278,
-          "chainGain": 0.022,
+          "hz": 99.578,
+          "whineHz": 597.47,
+          "f_e": 99.578,
+          "gain": 0.2077,
+          "sampleGain": 0.218,
+          "tireGain": 0.0766,
+          "windGain": 0.0276,
+          "chainGain": 0.0219,
           "load": 0.35,
           "active": true,
           "mode": "synth+sample"
         },
-        "hzRatio": 2.045
+        "hzRatio": 2.032
       }
     },
     "runStats": {
-      "fps": 119.8410503392273,
-      "calls": 545,
-      "tris": 571064,
-      "worldTime": 54.2627000000011,
+      "fps": 50.61339133055296,
+      "calls": 1681,
+      "tris": 1611211,
+      "worldTime": 61.88879999999986,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "night-rain",
       "climate": "雨夜霓虹",
       "camera": "chase",
       "phase": "playing",
-      "ao": false,
+      "ao": true,
       "autoDegraded": false,
       "autoDegradedAt": null,
       "autoDegradedFps": null,
       "photo": false,
-      "lite": true
+      "lite": false
     },
     "result": {
       "ending": "推车回家",
       "state": {
-        "clock": "19:19",
+        "clock": "19:20",
         "wallet": -5,
         "status": 64,
         "distance": 800,
@@ -1844,33 +1885,33 @@
       "saveCodePrefix": "SZDQ1-eyJ2Ij"
     },
     "live": {
-      "fps": 119.86555911423098,
-      "calls": 816,
-      "tris": 579798,
-      "worldTime": 62.033400000002025,
+      "fps": 45.7740730498697,
+      "calls": 823,
+      "tris": 1361413,
+      "worldTime": 71.59450000000037,
       "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "weather": "dusk-wet",
       "climate": "黄昏雨后",
       "camera": "chase",
       "phase": "playing",
-      "ao": false,
+      "ao": true,
       "autoDegraded": false,
       "autoDegradedAt": null,
       "autoDegradedFps": null,
       "photo": false,
-      "lite": true
+      "lite": false
     },
     "mobile": {
-      "speedKmh": 10,
-      "fps": 119.8,
-      "calls": 554,
-      "tris": 537764
+      "speedKmh": 9.93,
+      "fps": 63.2,
+      "calls": 2171,
+      "tris": 2489675
     },
     "eventLibrary": {
-      "total": 80,
+      "total": 100,
       "missing": [],
-      "auto": 37,
-      "choice": 43,
+      "auto": 41,
+      "choice": 59,
       "autoIds": [
         "T01",
         "R06",
@@ -1908,10 +1949,14 @@
         "F12",
         "F13",
         "F14",
-        "F15"
+        "F15",
+        "W15",
+        "F16",
+        "F17",
+        "F18"
       ],
       "badChoice": null,
-      "resolved": 43
+      "resolved": 59
     },
     "climateDefault": {
       "selection": {

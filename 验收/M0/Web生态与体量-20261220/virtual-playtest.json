@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-20T10:34:17.472Z",
+  "ranAt": "2026-12-20T17:02:03.804Z",
   "lite": false,
   "channel": "msedge",
   "checks": [
@@ -7,7 +7,7 @@
       "name": "虚拟试玩·完整一局：仅按住虚拟油门（无传送/跳关/人工输入）从起点骑到终点并进入结算",
       "ok": true,
       "detail": {
-        "wallSec": 242.8,
+        "wallSec": 246.1,
         "finished": true,
         "distance": 800,
         "ending": "体面的一天",
@@ -29,22 +29,22 @@
           },
           {
             "s": "S2",
-            "t": 39.6,
+            "t": 38.2,
             "push": false
           },
           {
             "s": "S3",
-            "t": 62.4,
+            "t": 62.6,
             "push": false
           },
           {
             "s": "S4",
-            "t": 105.7,
+            "t": 105.9,
             "push": true
           },
           {
             "s": "S5",
-            "t": 206.2,
+            "t": 209.4,
             "push": false
           }
         ]
@@ -60,11 +60,11 @@
           33.4
         ],
         "clock": [
-          55845,
-          69330
+          55840,
+          69326
         ],
         "gameMinutes": 224.8,
-        "wallSec": 242.8
+        "wallSec": 246.1
       }
     },
     {
@@ -102,7 +102,7 @@
         "ending": "体面的一天",
         "status": 72,
         "fines": 0,
-        "fpsAvg": 63.9,
+        "fpsAvg": 55.3,
         "autoDegraded": false
       }
     }
@@ -125,9 +125,9 @@
     }
   ],
   "metrics": {
-    "url": "http://127.0.0.1:64771/web/play/index.html?seed=20261220&nosw=1&autoq=0",
+    "url": "http://127.0.0.1:50372/web/play/index.html?seed=20261220&nosw=1&autoq=0",
     "ride": {
-      "wallSec": 242.8,
+      "wallSec": 246.1,
       "finished": true,
       "sectionOrder": "S1→S2→S3→S4→S5",
       "sectionTimeline": [
@@ -136,35 +136,35 @@
           "t": 0,
           "z": 42,
           "pushing": false,
-          "clockSec": 55845
+          "clockSec": 55840
         },
         {
           "section": "S2",
-          "t": 39.6,
-          "z": -64.9,
+          "t": 38.2,
+          "z": -60.1,
           "pushing": false,
-          "clockSec": 58195
+          "clockSec": 58112
         },
         {
           "section": "S3",
-          "t": 62.4,
-          "z": -220.7,
+          "t": 62.6,
+          "z": -222.6,
           "pushing": false,
-          "clockSec": 59563
+          "clockSec": 59575
         },
         {
           "section": "S4",
-          "t": 105.7,
-          "z": -520.1,
+          "t": 105.9,
+          "z": -520.2,
           "pushing": true,
-          "clockSec": 62150
+          "clockSec": 62151
         },
         {
           "section": "S5",
-          "t": 206.2,
-          "z": -660.1,
+          "t": 209.4,
+          "z": -660,
           "pushing": false,
-          "clockSec": 67206
+          "clockSec": 67199
         }
       ],
       "samples": 152,
@@ -175,21 +175,21 @@
         "speedKmh": 0.1,
         "pushing": false,
         "battery": 40,
-        "clockSec": 55845,
+        "clockSec": 55840,
         "status": 70,
-        "fps": 24.4,
+        "fps": 31.2,
         "chron": 1
       },
       "last": {
-        "t": 242.8,
+        "t": 246.1,
         "z": -758,
         "section": "S5",
         "speedKmh": 0,
         "pushing": false,
         "battery": 33.4,
-        "clockSec": 69330,
+        "clockSec": 69326,
         "status": 72,
-        "fps": 77,
+        "fps": 64,
         "chron": 9
       },
       "final": {
@@ -204,7 +204,7 @@
           "S5"
         ],
         "battery": 33.4,
-        "clockSec": 69330,
+        "clockSec": 69326,
         "status": 72,
         "crashes": 0,
         "fines": 0,
@@ -214,8 +214,8 @@
       "maxSpeedKmh": 25,
       "sawPush": true,
       "fps": {
-        "min": 24.4,
-        "avg": 63.9,
+        "min": 30.8,
+        "avg": 55.3,
         "samples": 152
       },
       "codexToasts": [

@@ -1,0 +1,27 @@
+[PASS] 经典·就位：40 名行人 / 10 类（通勤·手机·外卖·学生·老人·校服 kid·环卫 sanitation·遛狗 dogWalker·橱窗·摊主）/ 20 个 draw call  {"count":40,"archetypes":{"commuter":4,"student":4,"phone":4,"courier":4,"elder":4,"kid":4,"sanitation":3,"dogWalker":3,"browser":5,"vendor":5},"drawCalls":20}
+[PASS] 经典·角色细节：头发 40 / 帽子头盔 ≥12 / 反光背心 ≥7 / 红领巾 ≥4 / 鞋子 80 / 宠物狗 ≥3 / 扫帚 ≥3  {"hair":true,"hat":15,"vest":7,"scarf":4,"shoes":80,"dogs":3,"brooms":3}
+[PASS] 经典·就位：12 辆车流 / 2 类（外卖·通勤）/ 2 辆逆行 / 12 辆状态齐全（开始界面期间车流已在跑，允许已有超车/临停/礼让状态）  {"count":12,"kinds":{"delivery":9,"commuter":3},"wrongWay":2,"states":{"cruise":10,"overtake":2}}
+[PASS] 经典·就位：白天默认不显示雨伞（34/40 人带伞）  {"umbrellaVisible":false,"owners":34}
+[PASS] 经典·行人状态机：12 s 内实际出现 walk / pause / browse / phone / vendor 五种状态（看手机驻足与橱窗浏览切换）  {"observed":["walk","pause","browse","browser","vendor","phone"]}
+[PASS] 经典·雨夜撑伞：切到雨夜后行人雨伞可见  {"umbrellaVisible":true}
+[shot] 01-classic-rain-umbrellas.png
+[PASS] 经典·放晴收伞：切回晴天雨伞隐藏  {"umbrellaVisible":false}
+[shot] 02-classic-day-walkstreet.png
+[PASS] 经典·逆行：2 辆逆行车沿 +z 朝玩家方向行驶（顺行沿 -z）  {"wrongWay":[{"dir":1,"dz":6.48,"x":-6.31},{"dir":1,"dz":4.67,"x":-6.33}]}
+[PASS] 经典·车流行为 ①：外卖车经过店门口靠边临停（26 s 内状态与计数出现）  {"pullovers":8,"statesObserved":["cruise","overtake","pullover"]}
+[PASS] 经典·车流行为 ②：骑行追上前车时发生借道超车（overtake）与减速跟车礼让（yield）  {"overtakes":26,"yields":1,"pullovers":11,"seconds":21.8}
+[shot] 03-classic-night-rain-ride.png
+[PASS] 经典·自动降档：持续低帧率（阈值 999 fps / 1.2 s）→ 自动关闭 AO 并提示「帧率偏低」  {"aoBefore":true,"autoDegraded":true,"aoAfter":false,"autoDegradedAt":1.4,"autoDegradedFps":21.2,"toast":"帧率偏低，已自动关闭环境光遮蔽（画质）"}
+[PASS] 经典·自动降档负对照：?autoq=0 时同样低帧率也不会降档（AO 保持开启）  {"autoDegraded":false,"ao":true,"fps":20}
+[PASS] 城市·就位：40 名行人 / 5 类（walk·browse·phone·jog·elder）/ 9 个 draw call / 白天无雨伞  {"total":40,"kinds":{"walker":24,"browser":5,"jog":3,"elder":3,"phone":5},"states":{"walk":24,"browse":5,"jog":3,"elder":3,"phone":5},"drawCalls":9,"umbrellaVisible":false,"models":["OfficeLady","ItEngineer","SecurityGuard","DeliveryRider","OfficeWorker","Student","GrandmaShopper","FoodCourier","AirTraveller"],"active":40}
+[PASS] 城市·就位：10 辆车流 / 2 类（外卖·通勤）/ 初始全部 cruise / 白天无自动降档  {"count":10,"kinds":{"delivery":4,"commuter":6},"states":{"cruise":10},"pullovers":0,"drawCalls":13}
+[PASS] 城市·行人状态：7.8 s 内实际出现 walk / jog / elder / browse / phone（橱窗浏览者在看橱窗与刷手机间切换）  {"observed":["walk","browse","jog","elder","phone"],"kinds":{"walker":24,"browser":5,"jog":3,"elder":3,"phone":5}}
+[PASS] 城市·雨夜撑伞：切到「雨夜」后行人雨伞可见  {"umbrellaVisible":true}
+[shot] 04-city-rain-umbrellas.png
+[PASS] 城市·白天收伞：切回白天后雨伞隐藏  {"umbrellaVisible":false}
+[PASS] 城市·车流临停：外卖骑手在玩家附近靠边临停 4–7 s（状态 pullover 与计数均出现）  {"waitedSec":23.4,"pullovers":1,"statesObserved":["cruise","pullover"],"autoEncountersAnswered":["repair"]}
+[shot] 05-city-day-crowd.png
+[PASS] 城市·自动降档阶梯：持续低帧率（阈值 999 fps / 1.2 s）→ 电影 → 均衡 → 流畅 逐级下调并提示  {"sequence":[{"q":"movie","degraded":false,"from":null,"to":null,"at":null,"fps":null},{"q":"balanced","degraded":true,"from":"movie","to":"balanced","at":1.4,"fps":43.7},{"q":"fast","degraded":true,"from":"balanced","to":"fast","at":2.9,"fps":105.3}],"final":{"degraded":true,"from":"balanced","to":"fast","at":2.9,"fps":105.3,"threshold":999,"seconds":1.2,"current":"fast"},"degradedInfo":{"quality":"fast","ssr":false,"gtao":false},"toasts":["帧率偏低，画质已自动切到「均衡」","帧率偏低，画质已自动切到「流畅」"]}
+[PASS] 城市·自动降档负对照：?autoq=0 时同样低帧率也不降档（保持电影档 + SSR/GTAO 开）  {"aq":{"degraded":false,"from":null,"to":null,"at":null,"fps":null,"threshold":999,"seconds":1.2,"current":"movie"},"fps":52.3,"ssr":true,"gtao":true}
+--- 汇总 ---
+检查 20/20 通过（跳过 0）；控制台错误 0 / 页面异常 0 / 失败请求 0

@@ -9,15 +9,19 @@ import { buildWorld, STREET } from '../../showcase/src/world.js';
 import { GRADE_SHADER } from '../../showcase/src/shaders.js';
 import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
 import { loadGameConfig, WEATHER_LABELS } from './config.js';
-import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
+import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_LEG_LENGTH, LONG_EXT_M, LONG_EXT_Z_END, LONG_ROUTE_SEGMENTS, routeSegmentForLeg, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
+import { playVoice, voiceClips, shopVoice } from './voice.js';
 import { createInput } from './input.js';
 import { createHud } from './hud.js';
 import { createAudio } from './audio.js';
 import { createTraffic } from './traffic.js';
 import { createPedestrians } from './pedestrians.js';
+import { loadRider } from './characters.js';
 import { buildSections, loadGLTFModel, SF3D_AVAILABLE } from '../../showcase/src/sections.js';
 import { SEASONS, TIMES, CONDITIONS, composeClimate, legacyPreset, legacyMeta, selectionFromLegacy, canonicalClockForLegacy, timeOfDayAt, climateContext } from './climate.js';
 import { createClimateFx } from './climate_fx.js';
+import { createStreetDressing } from './street_dressing.js';
+import { createHeroFx } from './hero_fx.js';
 import { eventMatchesClimate } from './events46.js';
 
 const params = new URLSearchParams(location.search);
@@ -68,6 +72,7 @@ const state = {
 };
 
 const hud = createHud({ events: {} });
+let heroFx = null; // 主角动态细节（雨披/水雾/闪电/刹车灯），main() 里 world 就绪后创建
 const audio = createAudio();
 const input = createInput({ onAnyGesture: () => { audio.start().catch(() => {}); }, canPhotoTab: () => state.phase === 'playing' && (state.photoMode || !state.paused) });
 if (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || params.get('touch') === '1')) document.body.classList.add('touch');
@@ -158,6 +163,59 @@ function importSaveCode(code) {
     writeBest(b);
     return { ok: true, chronicle: b.chronicle, runs: b.runs };
   } catch (e) { return { ok: false, error: '存档码解析失败' }; }
+}
+
+// ---------- 2026-12-20 模型精度：经典线坐姿骑手接入 Antony 蒙皮 GLB（CC BY 4.0，与城市线同源） ----------
+// 车把/踏板 IK 目标按 classic 电鸡实测坐标：车把 (±0.30, 1.07, -0.39)、踏板面 y≈0.4075 → 踝目标 y=0.445
+const HERO_RIDER_OPTS = {
+  holderOffset: { x: 0, y: 0.02, z: 0.07 },
+  rootShift: { y: -0.085, z: -0.02 },
+  // 通勤下坡前倾更明显，肩部落到车把可达范围内（IK 实测见 heroModelInfo().ikError）
+  offsets: { hips: [0.14, 0, 0], spine: [0.18, 0, 0], spine1: [0.20, 0, 0], spine2: [0.12, 0, 0], neck: [-0.16, 0, 0], head: [-0.20, 0, 0] },
+  ikTargets: { lArm: [-0.30, 1.07, -0.39], rArm: [0.30, 1.07, -0.39], lUpLeg: [-0.20, 0.445, -0.04], rUpLeg: [0.20, 0.445, -0.04] }
+};
+async function attachHeroRider(hero) {
+  const u = hero.userData || {};
+  const riderGroup = u.rider;
+  if (!riderGroup) return null;
+  let rd;
+  try { rd = await loadRider(undefined, HERO_RIDER_OPTS); } catch (e) { console.warn('[hero] GLB rider load failed, keep procedural rider', e); return null; }
+  const holder = rd.holder;
+  // 同城市线 R3：深色衣物略提亮，避免雨夜逆光只剩纯黑剪影；贴图各向异性对齐全局设置
+  const lift = new THREE.Color(0x8b93a2);
+  holder.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of ms) { if (m && m.color) { m.color.lerp(lift, 0.16); m.needsUpdate = true; } if (m && m.map) { m.map.anisotropy = 4; } }
+  });
+  holder.position.set(rd.holderOffset.x, rd.holderOffset.y, rd.holderOffset.z);
+  holder.rotation.order = 'YXZ';
+  holder.rotation.y = Math.PI; // 模型面向 +Z，电鸡车头朝 -Z
+  // 替换程序化坐姿躯干，保留 helmetRig 与 hero_fx 的雨披挂点（riderGroup 本身保留）
+  const helm = u.helmetRig;
+  for (let i = riderGroup.children.length - 1; i >= 0; i--) { const ch = riderGroup.children[i]; if (ch !== helm) riderGroup.remove(ch); }
+  riderGroup.add(holder);
+  // 全盔挂到头骨（mixamorig_Head_0）：一次求头骨局部矩阵，使头盔世界朝向 = 车体朝向
+  try {
+    if (helm && rd.bones && rd.bones.head) {
+      const head = rd.bones.head;
+      hero.updateMatrixWorld(true);
+      rd.pose(0, 0, 0, 0);
+      holder.updateWorldMatrix(true, true);
+      const headW = new THREE.Vector3(); head.getWorldPosition(headW);
+      const heroQ = new THREE.Quaternion(); hero.getWorldQuaternion(heroQ);
+      const hOff = new THREE.Vector3(0, 0.055, 0.0); // 头骨在颅底，盔心略上移
+      const want = new THREE.Matrix4().compose(headW.clone().add(hOff), heroQ, new THREE.Vector3(0.94, 0.94, 0.94));
+      head.updateWorldMatrix(true, false);
+      const inv = new THREE.Matrix4().copy(head.matrixWorld).invert();
+      const local = inv.multiply(want);
+      head.add(helm);
+      local.decompose(helm.position, helm.quaternion, helm.scale);
+    }
+  } catch (e) { console.warn('[hero] helmet attach failed', e); }
+  rd.pose(0, 0, 0, 0);
+  u.heroRider = rd;
+  return rd;
 }
 
 async function main() {
@@ -341,6 +399,7 @@ async function main() {
     state.lightningPulse = 0.42;
     state.lightningHold = holdLevel;
     lightningLight.intensity = 85 * (holdLevel || 1);
+    if (heroFx) heroFx.strikeBolt(sim ? sim.state.z : 0);
     hud.flash('lightning');
     audio.thunderStrike();
     bumpReflection(18);
@@ -446,7 +505,13 @@ async function main() {
   let riderModel = null;
   if (SF3D_AVAILABLE.includes('rider_scooter')) { try { riderModel = await loadGLTFModel('rider_scooter_sf3d_8k.glb', { aniso, targetHeight: 1.72 }); } catch (e) {} }
   const traffic = createTraffic(scene, { seed: seed ^ 0x9e3779b9, count: 12, model: riderModel });
-  const pedestrians = createPedestrians(scene, { seed: seed ^ 0x51ed270b, count: 32 });
+  const pedestrians = createPedestrians(scene, { seed: seed ^ 0x51ed270b, count: 40 });
+  // 街景道具层（常驻街道家具 + 长局夜市摊/台风备防变体）与主角动态细节（雨披/水雾/闪电/刹车灯/车灯）
+  const streetDressing = createStreetDressing(scene);
+  // 2026-12-20 模型精度：经典线坐姿骑手优先用 Antony 蒙皮 GLB（与城市线同源，CC BY 4.0，已随包预缓存）；
+  // 加载失败保留 world.js 程序化骑手兜底。需在 createHeroFx 之前完成（雨披挂到 userData.rider 组）。
+  await attachHeroRider(world.hero);
+  heroFx = createHeroFx(scene, world.hero);
   if (params.get('ao') === '0') state.features.ao = false;
 
   // ---------- 相机 ----------
@@ -547,9 +612,9 @@ async function main() {
       const side = mode === 'far' ? 0.3 : 0.55;
       const bob = Math.sin(sim.state.wheelAngle * 0.07) * 0.012 * norm;
       _v.set(st.x - fx * dist + rx * side, height + bob, st.z - fz * dist + rz * side);
-      cam.pos.lerp(_v, 1 - Math.exp(-dt * 5.2));
+      cam.pos.lerp(_v, 1 - Math.exp(-dt * 6.2));
       _look.set(st.x + fx * 6 + rx * 0.15, 1.15 + bob * 0.5, st.z + fz * 6 + rz * 0.15);
-      cam.look.lerp(_look, 1 - Math.exp(-dt * 7));
+      cam.look.lerp(_look, 1 - Math.exp(-dt * 8.5));
     }
     if (cam.shake > 0) {
       cam.shake = Math.max(0, cam.shake - dt * 1.8);
@@ -659,7 +724,7 @@ async function main() {
     audio.setActiveEvent(null);
     handleResultFeedback(ev.result, ev.id);
   });
-  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); });
+  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); const v = shopVoice(choice && choice.id); if (v) playVoice(v); });
   sim.on('shopClose', () => { hud.hideShop(); });
   sim.on('toast', (t) => {
     hud.toast(t.text, t.kind || 'info', 3000);
@@ -698,7 +763,12 @@ async function main() {
     hud.hideEvent();
     hud.setShopPrompt(null);
     if (hud.showChapter) hud.showChapter(chapter, info.leg, info.total);
-    if (hud.toast) hud.toast(`第 ${info.completed} 趟到站 · 换电 +${LONG_LEG_BATTERY_BONUS}% · 心态 +${LONG_LEG_STATUS_BONUS}`, 'good', 3600);
+    playVoice('leg' + info.leg);
+    if (hud.toast) {
+      const w = info.wish;
+      const wTxt = w ? (w.done ? ` · 心愿达成「${w.title}」心态 +${w.reward}` : ` · 心愿未成「${w.title}」`) : '';
+      hud.toast(`第 ${info.completed} 趟到站 · 换电 +${LONG_LEG_BATTERY_BONUS}% · 心态 +${LONG_LEG_STATUS_BONUS}${wTxt}`, w && !w.done ? 'warn' : 'good', w ? 4400 : 3600);
+    }
     resetCamera();
     bumpReflection(60);
     if (chapter.condition === 'thunder') hud.flash('golden');
@@ -1001,6 +1071,10 @@ async function main() {
     world.hero.rotation.set(0, st.heading, st.lean);
     world.hero.userData.wheels[0].rotation.x = st.wheelAngle;
     world.hero.userData.wheels[1].rotation.x = st.wheelAngle;
+    // Antony 蒙皮骑手：每帧解析 IK（手→车把、脚→踏板）+ 躯干呼吸/转向微动
+    if (world.hero.userData.heroRider) {
+      world.hero.userData.heroRider.pose(worldTime, Math.min(1, (st.speed || 0) / 9.2), st.lean || 0, (input.state && input.state.steer) || 0);
+    }
     // 第一人称：隐藏烟灰风挡与骑手身体（避免穿模糊镜头），只留车把、手机仪表与前叉；其他视角恢复
     // 2026-12-19 录屏审查 W-05：S4 步行街推行（st.pushing）时坐姿骑手隐藏，改显示站在车左侧扶把的步行者，并按轮角摆动双腿/左臂
     const u = world.hero.userData;
@@ -1060,6 +1134,24 @@ async function main() {
     } else lightningLight.intensity = 0;
     if (state.phase !== 'paused') traffic.update(vdt, sim.state);
     if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime, sim.currentWeatherRule().rainAmount || 0);
+    // 街景道具变体（全程线第 4 趟起夜市摊、第 6 趟台风备防；短线/菜单只有常驻家具）
+    streetDressing.update(vdt, worldTime, {
+      long: !!sim.state.long, leg: sim.state.leg,
+      condition: (state.climateMeta && state.climateMeta.weather) || (state.weather !== 'climate' ? state.weather : 'clear'),
+      clockSec: sim.state.clockSec
+    });
+    // 主角动态细节：雨披 / 车轮水雾 / 刹车灯 / 暗天车灯（可见闪电由 triggerLightning → strikeBolt 驱动）
+    {
+      const pcur = state.currentPreset || {};
+      const condNow = state.climateMeta ? state.climateMeta.weather : (WEATHER_RULES[sim.state.weather] ? sim.state.weather : 'clear');
+      const tkNow = state.climateMeta ? state.climateMeta.time : null;
+      const darkNow = tkNow === 'night' || tkNow === 'late' || tkNow === 'blue' || state.legacyKey === 'night-rain' || condNow === 'storm' || condNow === 'thunder' || condNow === 'typhoon';
+      heroFx.update(vdt, worldTime, {
+        rain: sim.currentWeatherRule().rainAmount || pcur.rain || 0, wetness: pcur.wetness || 0, speed: sim.state.speed,
+        braking: !!(input.state && input.state.brake > 0.05), pushing: !!sim.state.pushing, firstPerson: state.cameraMode === 'first',
+        dark: darkNow, reducedMotion: state.reducedMotion, hold: state.lightningHold
+      });
+    }
     if (simRunning) checkCollisions();
 
     const st = sim.state;
@@ -1195,8 +1287,13 @@ async function main() {
         long: !!st.long, leg: st.leg, legs: st.totalLegs || (st.long ? LONG_LAPS : 1), legsCompleted: st.legsCompleted || 0,
         totalDistance: st.totalDistance || ROUTE.length, distance: st.distance, clockScale: st.long ? LONG_CLOCK_SCALE : 1,
         homeDeadlineSec: st.long ? LONG_HOME_DEADLINE : 19.5 * 3600,
+        legLengthM: LONG_LEG_LENGTH, extLengthM: LONG_EXT_M, extTotalM: LONG_TOTAL_LENGTH - ROUTE.length * LONG_LAPS, extZEnd: LONG_EXT_Z_END,
+        ext: !!st.ext, extM: Math.round(st.extM || 0),
+        segment: routeSegmentForLeg(st.leg), segments: LONG_ROUTE_SEGMENTS,
         batterySwaps: st.batterySwaps || 0, legSplits: (st.legSplits || []).slice(), longWeathers: (st.longWeathers || []).slice(), longTimes: (st.longTimes || []).slice(),
-        legBatteryBonus: LONG_LEG_BATTERY_BONUS, legStatusBonus: LONG_LEG_STATUS_BONUS
+        legBatteryBonus: LONG_LEG_BATTERY_BONUS, legStatusBonus: LONG_LEG_STATUS_BONUS,
+        wishes: LONG_LEGS.map(l => ({ leg: l.leg, id: l.wish.id, title: l.wish.title, hint: l.wish.hint, kind: l.wish.kind })),
+        wishesDone: (st.wishesDone || []).slice(), legWishes: (st.legWishes || []).map(w => ({ ...w }))
       };
     },
     pause: () => togglePause(true),
@@ -1251,6 +1348,8 @@ async function main() {
     interact() { return sim.interact(); },
     chooseShop(i) { return sim.chooseShop(i); },
     cancelShop() { return sim.cancelShop(); },
+    voiceClips() { return voiceClips(); },
+    playVoice(n) { return playVoice(n); },
     shopChoice() { return sim.shopChoice; },
     showHints() { try { localStorage.removeItem('szdq_onboard_v2'); } catch (e) {} queueOnboarding(); return true; },
     getFirstPerson() { const u = world.hero.userData; return { cameraMode: state.cameraMode, mirrorsVisible: !!(u.mirrors && u.mirrors.some(m => m.visible)), dashVisible: !!(dashPlane && dashPlane.visible), screenVisible: !!(u.screen && u.screen.visible), shieldVisible: !!(u.shield && u.shield.visible) }; },
@@ -1264,6 +1363,8 @@ async function main() {
     photoZoom(d) { return photoZoom(d); },
     photoCapture() { return photoCapture(); },
     renderNow() { renderFrame(0.016, true); return true; },
+    // 体验代理专用确定性步进：按固定 1/60 s 推进一步物理（先采样虚拟输入）+ 镜头/出图，供自动化量化手感与镜头指标
+    driveFrame() { const inp = input.sample(); sim.step(FIXED_DT, { throttle: inp.throttle, brake: inp.brake, steer: inp.steer }); renderFrame(FIXED_DT, true); return JSON.parse(JSON.stringify(sim.state)); },
     photoState() { return { on: state.photoMode, ...state.photo, lastDataUrl: state.photo.lastDataUrl ? state.photo.lastDataUrl.length : 0 }; },
     musicToggle() { const on = audio.toggleMusic(); hud.setMusicUI(on); return on; },
     exportSaveCode: () => exportSaveCode(),
@@ -1309,7 +1410,8 @@ async function main() {
         chapterVisible: document.getElementById('chapter-card') ? !document.getElementById('chapter-card').classList.contains('hidden') : false,
         chapterTitle: document.getElementById('chapter-title') ? document.getElementById('chapter-title').textContent : '',
         chapterSub: document.getElementById('chapter-sub') ? document.getElementById('chapter-sub').textContent : '',
-        chapterMeta: document.getElementById('chapter-meta') ? document.getElementById('chapter-meta').textContent : ''
+        chapterMeta: document.getElementById('chapter-meta') ? document.getElementById('chapter-meta').textContent : '',
+        chapterWish: document.getElementById('chapter-wish') ? document.getElementById('chapter-wish').textContent : ''
       };
     },
     getCamera() { return { pos: camera.position.toArray(), fov: camera.fov, mode: state.cameraMode, cineTimer: state.cineTimer }; },
@@ -1322,8 +1424,37 @@ async function main() {
     },
     audioState() { return audio.state(); },
     pedestriansInfo() { return pedestrians.info(); },
+    streetDressingInfo() { return streetDressing.info(); },
+    heroFxInfo() { return heroFx.info(); },
+    heroModelInfo() {
+      const u = world.hero.userData;
+      const rd = u.heroRider;
+      const out = { glb: !!rd, fallbackProcedural: !rd, tris: 0, skinned: 0, bones: 0, helmetAttached: false, helmetParent: u.helmetRig && u.helmetRig.parent ? (u.helmetRig.parent.name || u.helmetRig.parent.type) : null, ikError: null, joints: null };
+      if (rd) {
+        out.tris = rd.stats.tris; out.skinned = rd.stats.skinned; out.bones = rd.stats.bones;
+        out.joints = rd.debugJoints();
+        out.helmetAttached = !!(u.helmetRig && rd.bones && u.helmetRig.parent === rd.bones.head);
+        const off = rd.holderOffset;
+        // debugJoints 为 holder 局部坐标；换算回车体局部：x = -jx, y = jy + off.y, z = -jz + off.z
+        const d = (j, t) => j ? +Math.hypot(-j[0] - t[0], j[1] + off.y - t[1], -j[2] + off.z - t[2]).toFixed(3) : null;
+        out.ikError = { lHand: d(out.joints.lHand, [-0.30, 1.07, -0.39]), rHand: d(out.joints.rHand, [0.30, 1.07, -0.39]), lFoot: d(out.joints.lFoot, [-0.20, 0.445, -0.04]), rFoot: d(out.joints.rFoot, [0.20, 0.445, -0.04]) };
+        out.holderOffset = { ...off };
+      }
+      let meshes = 0, tris = 0;
+      world.hero.traverse(o => {
+        if (!o.isMesh) return; meshes++;
+        const idx = o.geometry && o.geometry.index;
+        tris += idx ? idx.count / 3 : ((o.geometry && o.geometry.attributes && o.geometry.attributes.position) ? o.geometry.attributes.position.count / 3 : 0);
+      });
+      out.heroMeshes = meshes; out.heroTrisApprox = Math.round(tris);
+      out.wheelMotor = !!(u.wheels && u.wheels[1] && u.wheels[1].children.length > 6);
+      out.riderVisible = !!(u.rider && u.rider.visible);
+      return out;
+    },
     trafficInfo() { return traffic.info(); },
-    ecologyInfo() { const p = pedestrians.info(), t = traffic.info(); return { pedestrians: { count: p.count, archetypes: p.archetypes, states: p.states, drawCalls: p.drawCalls }, traffic: { count: t.count, states: t.states, kinds: t.kinds, wrongWay: t.wrongWay, overtakes: t.overtakes, pullovers: t.pullovers, yields: t.yields } }; },
+    // 2026-12-20 模型精度验收用：AI 车流实时位置（截图机位取景用，不改既有 traffic.info 结构）
+    trafficSpots() { return traffic.items.map(a => ({ x: +a.x.toFixed(2), z: +a.z.toFixed(2), kind: a.kind, state: a.state, dir: a.dir })); },
+    ecologyInfo() { const p = pedestrians.info(), t = traffic.info(); return { pedestrians: { count: p.count, archetypes: p.archetypes, states: p.states, drawCalls: p.drawCalls, parts: p.parts }, traffic: { count: t.count, states: t.states, kinds: t.kinds, wrongWay: t.wrongWay, overtakes: t.overtakes, pullovers: t.pullovers, yields: t.yields } }; },
     codexInfo() { return sim.codexInfo(); },
     worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; },
     shopHighlightInfo() { const visible = []; for (const [id, grp] of shopHighlights) if (grp.visible) visible.push(id); return { visible, target: sim.state.shopPrompt ? sim.state.shopPrompt.id : null, visited: [...(sim.state.shopsVisited || [])], opacity: +shopHlMat.opacity.toFixed(2), visibleMat: shopHlMat.visible, count: shopHighlights.size }; },

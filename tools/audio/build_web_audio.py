@@ -6,11 +6,12 @@
 并补充 Web 端独有的自适应配乐分轨、五段环境层与 UI 音效（全部程序化合成，原创可商用）。
 
 输出：
-  web/play/audio/*.ogg          Web 运行时加载的压缩音频
-  web/play/audio/manifest.json  资产清单（时长/声道/码率/LUFS/峰值/循环/来源）
-验收证据：
-  验收/M0/Web音频升级-20261217/audio-manifest.json
-  验收/M0/Web音频升级-20261217/audio-demo-preview.mp3   60s 离线混音试听样带
+  web/play/audio/*.ogg          Web 运行时加载的压缩音频（2026-12-20 起：P5.1 舒适化母带）
+  web/play/audio/manifest.json  资产清单（时长/声道/码率/LUFS/峰值/循环/来源/母带记录）
+验收证据（2026-12-20 声音补强起写入本轮目录，旧目录 Web音频升级-20261217 保留历史）：
+  验收/M0/Web声音补强-20261220/audio-manifest.json
+  验收/M0/Web声音补强-20261220/audio-demo-preview.mp3   60s 经典线离线混音样带（−24 LUFS 口径）
+  验收/M0/Web声音补强-20261220/city-demo-preview.mp3    36s 城市线离线混音样带（day→dusk→night→rain）
 
 用法：
   python tools/audio/build_web_audio.py
@@ -31,17 +32,20 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import synth_m1_audio as m1  # 只复用纯函数；主流程有 __main__ 保护
+import comfort_master as cm  # P5.1 舒适化母带（W-AUDIO-04 同步，与 Windows 端同源目标）
 
 SR = 44100
 TWO_PI = 2.0 * math.pi
 OUT = os.path.join(ROOT, 'web', 'play', 'audio')
-EVID = os.path.join(ROOT, '验收', 'M0', 'Web音频升级-20261217')
+EVID = os.path.join(ROOT, '验收', 'M0', 'Web声音补强-20261220')
 M1_ROOT = os.path.join(ROOT, '音频', 'M1五层')
 TMP = os.path.join(ROOT, '.box-agent-scratch', 'web-audio-build')
+RAW = os.path.join(TMP, 'raw')
 
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(EVID, exist_ok=True)
 os.makedirs(TMP, exist_ok=True)
+os.makedirs(RAW, exist_ok=True)
 
 
 # ---------------------------------------------------------------- 基础信号工具
@@ -300,6 +304,77 @@ def chatter_layer(dur, lo, hi, seed, amp=0.08):
 
 # ---------------------------------------------------------------- 新 Web 分轨
 
+def lead_note(freq, dur, amp=0.2):
+    """主旋律音色：三角波为主 + 0.22 软方波润色 + 5.2 Hz 轻颤音；attack 12 ms / release 0.25 s。"""
+    t = np.arange(n_samples(dur)) / SR
+    ph = TWO_PI * freq * t + 0.006 * np.sin(TWO_PI * 5.2 * t)
+    tri = 2.0 / np.pi * np.arcsin(np.sin(ph))
+    sq = np.tanh(2.4 * np.sin(ph))
+    y = (0.74 * tri + 0.20 * sq) * amp
+    env = np.minimum(1.0, t / 0.012) * np.minimum(1.0, np.maximum(0.0, (dur - t) / 0.25)) ** 1.3
+    return y * env
+
+
+def build_music_lead_stem():
+    """主旋律动机轨（2026-12-20 配乐 P0-1 补强）：90 BPM / A 小调五声 / Am7–Fmaj7–Cmaj7–G / 12 小节 32.0 s。
+    第 1–4 小节呼（A5→E5→C5→D5），5–8 小节应（G5→E5→C5→A4），9–12 小节呼句抬八度收束回 A5；
+    只写中高音线条（440–880 Hz 基频 + 泛音），让安静段/释放段有可辨识的记忆点，不抢低频与节奏层。"""
+    bpm = 90.0
+    beat = 60.0 / bpm
+    bar = beat * 4
+    dur = bar * 12
+    gen = dur + 1.0
+    n = n_samples(gen)
+    buf = np.zeros((n, 2))
+    A4, C5, D5, E5, G5, A5 = 440.0, 523.25, 587.33, 659.25, 783.99, 880.0
+    # (小节 0 起, 拍位, 频率, 时值拍, 音量, 声像)
+    motif = [
+        # 呼 1–4（Am7 Fmaj7 Cmaj7 G）
+        (0, 0.00, A5, 1.40, 0.26, 0.10), (0, 1.50, E5, 0.50, 0.20, -0.08), (0, 2.00, C5, 0.95, 0.22, 0.06), (0, 3.00, D5, 0.90, 0.21, -0.04),
+        (1, 0.00, E5, 1.20, 0.25, 0.08), (1, 1.50, C5, 0.50, 0.19, -0.06), (1, 2.00, A4, 1.55, 0.23, 0.04),
+        (2, 0.00, D5, 0.75, 0.21, 0.06), (2, 0.75, E5, 0.75, 0.22, -0.06), (2, 1.50, G5, 1.00, 0.25, 0.10), (2, 2.50, E5, 1.30, 0.22, -0.02),
+        (3, 0.00, C5, 0.95, 0.22, -0.06), (3, 1.00, D5, 0.50, 0.20, 0.04), (3, 1.50, E5, 0.50, 0.20, 0.08), (3, 2.00, D5, 1.45, 0.21, -0.04),
+        # 应 5–8
+        (4, 0.00, G5, 1.25, 0.25, 0.10), (4, 1.25, E5, 0.50, 0.20, -0.06), (4, 1.75, D5, 0.60, 0.20, 0.04), (4, 2.50, C5, 1.30, 0.22, -0.08),
+        (5, 0.00, E5, 1.00, 0.24, 0.08), (5, 1.00, C5, 0.50, 0.19, -0.06), (5, 1.50, A4, 1.75, 0.23, 0.04),
+        (6, 0.00, A4, 0.75, 0.21, -0.06), (6, 0.75, C5, 0.75, 0.22, 0.04), (6, 1.50, D5, 0.50, 0.20, 0.08), (6, 2.00, E5, 1.40, 0.23, -0.04),
+        (7, 0.00, G5, 1.00, 0.24, 0.10), (7, 1.00, E5, 0.75, 0.21, -0.06), (7, 1.75, D5, 0.75, 0.20, 0.04), (7, 2.50, C5, 1.20, 0.21, -0.06),
+        # 呼句抬音区收束 9–12
+        (8, 0.00, A5, 1.50, 0.27, 0.10), (8, 1.50, G5, 0.50, 0.21, 0.04), (8, 2.00, E5, 0.50, 0.20, -0.06), (8, 2.50, C5, 0.90, 0.22, 0.02),
+        (9, 0.00, D5, 0.50, 0.21, 0.04), (9, 0.50, E5, 0.50, 0.21, 0.08), (9, 1.00, G5, 0.50, 0.22, 0.10), (9, 1.50, A5, 1.50, 0.27, 0.06), (9, 3.00, G5, 0.75, 0.22, -0.04),
+        (10, 0.00, E5, 0.75, 0.22, -0.06), (10, 0.75, G5, 0.75, 0.23, 0.06), (10, 1.50, A5, 0.75, 0.26, 0.10), (10, 2.25, G5, 0.50, 0.21, 0.0), (10, 2.75, E5, 1.10, 0.21, -0.06),
+        (11, 0.00, A5, 2.65, 0.28, 0.06), (11, 2.75, E5, 0.50, 0.19, -0.04), (11, 3.25, D5, 0.65, 0.18, 0.0),
+    ]
+    for bar_i, pos, freq, beats, amp, pan in motif:
+        y = lead_note(freq, beats * beat + 0.12, amp)
+        add(buf, y, bar_i * bar + pos * beat, 1.0, pan)
+        # 轻微低八度衬底（呼句更厚，不喧宾夺主）
+        if bar_i in (0, 4, 8, 11) and pos == 0.0:
+            add(buf, lead_note(freq * 0.5, beats * beat * 0.85, amp * 0.30), bar_i * bar + pos * beat + 0.02, 1.0, -pan)
+    # 附点八分延迟回声（0.5 s）营造街区空间感
+    d = int(0.5 * SR)
+    echo = np.zeros_like(buf)
+    echo[d:] = buf[:-d] * 0.20
+    buf = buf + echo
+    buf = reverb(buf, mix=0.16, dur=1.6, decay=3.0, seed=911)
+    return fade_loop(buf, 1.0)
+
+
+def seamless_loop_array(x, fade_s=0.22):
+    """循环端点零化（保持 32.0 s 长度与 90 BPM 对齐）：两端各做 fade_s 余弦渐变到 0，
+    消除源 wav 在 32 s 截断处的波形跳变（main 11.7 / tension 56.4 接缝比）。
+    注：不能用「尾叠头」缩短长度，否则该层与其余 4 层每循环漂移 fade_s，破坏同锚点同步。"""
+    k = int(fade_s * SR)
+    n = x.shape[0]
+    y = x.copy()
+    ramp = 0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, k, dtype=np.float64)))
+    if y.ndim == 2:
+        ramp = ramp[:, None]
+    y[:k] *= ramp
+    y[n - k:] *= ramp[::-1]
+    return y
+
+
 def build_music_rhythm_stem():
     """拥挤路段节奏层：90 BPM / 12 小节 / Am–F–C–G，与主循环、紧张层同速同调。
     只放主循环没有的：snare/rim（2、4 拍）、16 分 shaker、带切分的短促 bass、黑胶底噪。"""
@@ -553,6 +628,441 @@ def build_photo_shutter():
     return buf
 
 
+# ---------------------------------------------------------------- 2026-12-20 声音补强：80 事件缺口 + 城市线交互音效
+# 设计依据：验收/M0/Web声音补强-20261220/专家/04-交互音效-覆盖审查与cue表.md 第 5、6 节。
+# 全部为项目自有程序化合成（numpy，无第三方采样）；单个构建器返回 mono 或 stereo 浮点数组。
+
+def _sweep(f0, f1, dur, curve=1.0):
+    t = np.arange(n_samples(dur)) / SR
+    return f0 * (f1 / max(f0, 1e-6)) ** (np.clip(t / max(dur, 1e-6), 0, 1) ** curve)
+
+
+def _wood_knock(freq=200.0, dur=0.22, amp=1.0, seed=1):
+    t = np.arange(n_samples(dur)) / SR
+    n = t.size
+    y = (np.sin(TWO_PI * freq * t) * np.exp(-t / 0.045) + 0.5 * np.sin(TWO_PI * freq * 2.07 * t) * np.exp(-t / 0.028)
+         + 0.25 * np.sin(TWO_PI * freq * 3.4 * t) * np.exp(-t / 0.016))
+    y += noise(dur, 900, 5200, 0.2, seed)[:n] * np.exp(-t / 0.006) * 0.55
+    a = min(int(0.002 * SR), n)
+    y[:a] *= np.linspace(0, 1, a)
+    return amp * y
+
+
+def _clack(dur=0.1, lo=1200, hi=6000, decay=0.012, amp=1.0, seed=1):
+    n = n_samples(dur); t = np.arange(n) / SR
+    y = noise(dur, lo, hi, 0.0, seed)[:n] * np.exp(-t / decay)
+    a = min(int(0.0015 * SR), n)
+    y[:a] *= np.linspace(0, 1, a)
+    return amp * y
+
+
+def _stereo_or_mono(buf, width=0.35, seed=1):
+    return to_stereo(buf, width, seed) if buf.ndim == 1 else buf
+
+
+def build_ev_w04_humid_fog():
+    dur = 1.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    hum = 0.10 * np.sin(TWO_PI * 120.0 * t) * (0.55 + 0.45 * np.sin(TWO_PI * t / 1.6)) * env_ar(n, 0.25, 0.45)
+    add(buf, hum, 0.0, 1.0, 0.0)
+    add(buf, stereo_noise(dur, 90, 600, -2.5, 4101, 0.5) * 0.05 * env_ar(n, 0.3, 0.5)[:, None], 0.0, 1.0, 0.0)
+    for i, (tt, pan) in enumerate(((0.18, -0.4), (0.46, 0.35), (0.74, -0.1), (1.02, 0.45), (1.28, -0.3))):
+        t0 = np.arange(n_samples(0.14)) / SR
+        drop = np.sin(TWO_PI * np.cumsum(_sweep(2100.0, 2500.0, 0.14)) / SR) * np.exp(-t0 / 0.03) * 0.12
+        add(buf, drop, tt, 1.0, pan)
+    return buf
+
+
+def build_ev_w05_heat_haze():
+    dur = 1.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    hum = 0.09 * np.sin(TWO_PI * 90.0 * t) * (0.7 + 0.3 * np.sin(TWO_PI * t / 0.8)) * env_ar(n, 0.3, 0.5)
+    add(buf, hum, 0.0, 1.0, 0.0)
+    for i, (fq, pan) in enumerate(((5200.0, -0.35), (5450.0, 0.3))):
+        trem = 0.5 + 0.5 * np.sin(TWO_PI * (36.0 + 4 * i) * t)
+        y = np.sin(TWO_PI * fq * t) * trem * env_ar(n, 0.35, 0.55) * 0.045
+        add(buf, y, 0.0, 1.0, pan)
+    return buf
+
+
+def build_ev_w08_typhoon_alert():
+    dur = 1.8; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    k = np.clip(t / dur, 0, 1)
+    lo_band = noise(dur, 220, 450, -1.0, 4111)[:n]
+    hi_band = noise(dur, 420, 950, -1.2, 4112)[:n]
+    wind = (lo_band * (1 - k) + hi_band * k) * (0.55 + 0.45 * np.sin(TWO_PI * t * 0.9 + 0.3)) * env_ar(n, 0.3, 0.6)
+    add(buf, wind * 0.16, 0.0, 1.0, -0.15)
+    for tt, pan, seed in ((0.34, 0.4, 4113), (0.62, -0.35, 4114), (0.98, 0.25, 4115), (1.3, -0.2, 4116)):
+        flap = noise(0.16, 350, 2600, -0.6, seed)[:n_samples(0.16)] * env_exp(n_samples(0.16), 0.012, 0.05)
+        add(buf, flap, tt, 0.12, pan)
+    return buf
+
+
+def build_ev_w09_cold_wind():
+    dur = 1.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    gust = noise(dur, 150, 320, -1.2, 4121)[:n] * (0.45 + 0.55 * np.sin(TWO_PI * t / 1.1 + 0.4) ** 2) * env_ar(n, 0.3, 0.5)
+    add(buf, gust * 0.16, 0.0, 1.0, 0.0)
+    wh = noise(dur, 1500, 2200, 0.6, 4122)[:n] * (0.4 + 0.6 * np.sin(TWO_PI * t * 1.7) ** 2) * env_ar(n, 0.45, 0.6)
+    add(buf, wh * 0.07, 0.0, 1.0, 0.3)
+    return buf
+
+
+def build_ev_a07_skid_line():
+    dur = 1.0; n = n_samples(dur); t = np.arange(n) / SR
+    k = np.clip(t / dur, 0, 1)
+    skid = (noise(dur, 300, 900, -0.6, 4131)[:n] * (1 - k) + noise(dur, 700, 1400, -0.4, 4132)[:n] * k)
+    skid *= (0.7 + 0.3 * np.sin(TWO_PI * 28.0 * t)) * env_ar(n, 0.02, 0.25)
+    buf = np.zeros((n, 2))
+    add(buf, skid * 0.17, 0.0, 1.0, -0.1)
+    for tt in (0.08, 0.42):
+        th = np.sin(TWO_PI * 82.0 * t[:n_samples(0.26)]) * env_exp(n_samples(0.26), 0.006, 0.07) * 0.14
+        add(buf, th, tt, 1.0, 0.05)
+    return buf
+
+
+def build_ev_a08_soft_brake():
+    dur = 0.9; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    fric = noise(dur, 1800, 5200, 0.3, 4141)[:n] * (0.25 + 0.75 * np.sin(np.pi * np.clip(t / 0.55, 0, 1)) ** 2) * env_ar(n, 0.03, 0.3)
+    add(buf, fric * 0.09, 0.0, 1.0, 0.0)
+    add(buf, _clack(0.12, 600, 2400, 0.02, 0.2, 4142), 0.58, 1.0, 0.15)
+    return buf
+
+
+def build_ev_p11_umbrella():
+    dur = 0.8; n = n_samples(dur)
+    buf = np.zeros((n, 2))
+    shake = noise(0.25, 2400, 7500, 0.5, 4151)[:n_samples(0.25)] * env_exp(n_samples(0.25), 0.01, 0.07) * (0.6 + 0.4 * np.sign(np.sin(TWO_PI * 42.0 * np.arange(n_samples(0.25)) / SR)))
+    add(buf, shake * 0.2, 0.02, 1.0, 0.0)
+    add(buf, bell(659.25, 0.22, 0.12, 0.12), 0.34, 1.0, -0.1)
+    add(buf, bell(880.0, 0.3, 0.10, 0.16), 0.46, 1.0, 0.1)
+    return buf
+
+
+def build_ev_p12_chestnut():
+    dur = 1.2; n = n_samples(dur)
+    buf = np.zeros((n, 2))
+    for tt, pan, seed in ((0.04, -0.2, 4161), (0.16, 0.25, 4162), (0.32, -0.1, 4163), (0.46, 0.15, 4164), (0.66, 0.0, 4165)):
+        g = noise(0.07, 1400, 4200, -0.4, seed)[:n_samples(0.07)] * env_exp(n_samples(0.07), 0.003, 0.018)
+        add(buf, g * 0.28, tt, 1.0, pan)
+    bag = noise(dur, 3200, 7800, 0.6, 4166)[:n] * (0.5 + 0.5 * np.sin(TWO_PI * 5.5 * np.arange(n) / SR) ** 2) * env_ar(n, 0.15, 0.35)
+    add(buf, bag * 0.06, 0.0, 1.0, 0.1)
+    return buf
+
+
+def build_ev_f08_cicada():
+    dur = 2.0; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    e = env_ar(n, 0.25, 0.7)
+    for fq, rate, pan, amp in ((5000.0, 118.0, -0.3, 0.07), (5320.0, 122.0, 0.25, 0.055), (5620.0, 114.0, 0.05, 0.045)):
+        trem = (0.5 + 0.5 * np.sin(TWO_PI * rate * t)) ** 2
+        y = (np.sin(TWO_PI * fq * t) + 0.3 * np.sin(TWO_PI * fq * 2.0 * t)) * trem * e * amp
+        add(buf, y, 0.0, 1.0, pan)
+    return buf
+
+
+def build_ev_f11_hotpot():
+    dur = 1.8; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    add(buf, metal_clink(0.25, 1700.0, 0.14, 4171), 0.03, 1.0, -0.25)
+    add(buf, metal_clink(0.25, 2050.0, 0.12, 4172), 0.24, 1.0, 0.25)
+    steam = noise(dur, 2800, 9000, 0.5, 4173)[:n] * env_ar(n, 0.2, 0.55) * (0.6 + 0.4 * np.sin(TWO_PI * 3.2 * t) ** 2)
+    add(buf, steam * 0.10, 0.2, 1.0, 0.0)
+    add(buf, chatter_layer(dur, 180, 1500, 4174, 0.045), 0.0, 1.0, 0.0)
+    return buf
+
+
+def build_ev_t11_water_mist():
+    dur = 0.9; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    k = np.clip(t / dur, 0, 1)
+    mist = noise(dur, 1800, 5200, 0.2, 4181)[:n] * (1 - k) + noise(dur, 3200, 7800, 0.5, 4182)[:n] * k
+    mist *= np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.4
+    add(buf, mist * 0.16, 0.0, 1.0, -0.3)
+    for j, fq in enumerate((659.25, 880.0)):
+        n2 = n_samples(0.2); t2 = np.arange(n2) / SR
+        sq = np.sign(np.sin(TWO_PI * fq * t2)) * env_exp(n2, 0.01, 0.07) * 0.05
+        add(buf, sq, 0.12 + j * 0.24, 1.0, 0.35)
+    return buf
+
+
+def build_ev_t12_reverse_beep():
+    dur = 0.8; n = n_samples(dur)
+    buf = np.zeros((n, 2))
+    for j, tt in enumerate((0.02, 0.28, 0.54)):
+        n2 = n_samples(0.16); t2 = np.arange(n2) / SR
+        fq = 880.0 if j % 2 == 0 else 1040.0
+        sq = np.sign(np.sin(TWO_PI * fq * t2)) * env_ar(n2, 0.008, 0.03) * 0.085
+        add(buf, sq, tt, 1.0, 0.12)
+    return buf
+
+
+def build_ev_t13_bus_pass():
+    dur = 1.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    e = np.exp(-0.5 * ((t - 0.72) / 0.34) ** 2)
+    low = noise(dur, 55, 130, -1.0, 4191)[:n] * e * 0.34
+    mid = noise(dur, 140, 520, -1.4, 4192)[:n] * e * 0.14
+    pan = np.clip((t - 0.72) / 0.6, -1, 1) * 0.55
+    ang = (pan + 1.0) * np.pi / 4.0
+    sig = low + mid
+    buf[:, 0] += sig * np.cos(ang)
+    buf[:, 1] += sig * np.sin(ang)
+    return buf
+
+
+def build_ev_t14_tunnel_echo():
+    dur = 1.4; n = n_samples(dur); t = np.arange(n) / SR
+    mono = np.zeros(n)
+    f = _sweep(420.0, 240.0, 0.45, 0.8)
+    src = np.sin(TWO_PI * np.cumsum(f) / SR) * env_exp(n_samples(0.45), 0.02, 0.16) * 0.16
+    mono[:src.size] += src
+    mono[:n_samples(0.3)] += noise(0.3, 600, 2600, -0.5, 4201)[:n_samples(0.3)] * env_exp(n_samples(0.3), 0.01, 0.05) * 0.09
+    wet = reverb(mono, mix=0.55, dur=1.2, decay=2.6, seed=4202)
+    return np.stack([wet, wet], axis=1) if wet.ndim == 1 else wet
+
+
+def build_ev_t15_hard_brake():
+    dur = 1.2; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    f = _sweep(2350.0, 1750.0, 0.65, 0.7)
+    sq = (np.sin(TWO_PI * np.cumsum(f) / SR) * 0.6 + 0.25 * np.sign(np.sin(TWO_PI * np.cumsum(f) / SR))) * env_exp(n_samples(0.65), 0.015, 0.28) * 0.10
+    add(buf, sq, 0.0, 1.0, 0.0)
+    add(buf, _wood_knock(150.0, 0.3, 0.22, 4211), 0.62, 1.0, -0.25)
+    add(buf, _wood_knock(120.0, 0.3, 0.18, 4212), 0.8, 1.0, 0.25)
+    return buf
+
+
+def build_ev_r09_flag_knock():
+    dur = 0.7; buf = np.zeros((n_samples(dur), 2))
+    add(buf, _wood_knock(205.0, 0.24, 0.30, 4221), 0.02, 1.0, -0.15)
+    add(buf, _wood_knock(190.0, 0.24, 0.24, 4222), 0.2, 1.0, 0.15)
+    return buf
+
+
+def build_ev_r10_headlight_on():
+    dur = 0.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    add(buf, _clack(0.06, 1500, 6500, 0.008, 0.45, 4231), 0.02, 1.0, 0.0)
+    add(buf, _clack(0.05, 1100, 4800, 0.007, 0.30, 4232), 0.085, 1.0, 0.0)
+    hum = np.sin(TWO_PI * 120.0 * t) * env_ar(n, 0.04, 0.25) * 0.065
+    add(buf, hum, 0.1, 1.0, 0.0)
+    return buf
+
+
+def build_ev_r11_bag_jiggle():
+    dur = 0.9; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    rub = noise(dur, 180, 760, -1.5, 4241)[:n] * (0.5 + 0.5 * np.sin(TWO_PI * 5.0 * t) ** 2) * env_ar(n, 0.08, 0.3)
+    add(buf, rub * 0.14, 0.0, 1.0, 0.0)
+    for tt in (0.06, 0.3, 0.56):
+        add(buf, _wood_knock(112.0, 0.16, 0.14, 4242), tt, 1.0, 0.1)
+    return buf
+
+
+def build_ev_w10_heatwave():
+    dur = 1.4; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    hum = (0.07 * np.sin(TWO_PI * 84.0 * t) + 0.04 * np.sin(TWO_PI * 168.0 * t)) * env_ar(n, 0.3, 0.45)
+    add(buf, hum, 0.0, 1.0, 0.0)
+    add(buf, stereo_noise(dur, 120, 700, -2.0, 4251, 0.5) * 0.04 * env_ar(n, 0.3, 0.45)[:, None], 0.0, 1.0, 0.0)
+    for fq, rate, pan in ((5200.0, 120.0, -0.3), (5480.0, 126.0, 0.3)):
+        y = np.sin(TWO_PI * fq * t) * (0.5 + 0.5 * np.sin(TWO_PI * rate * t)) ** 2 * env_ar(n, 0.4, 0.55) * 0.032
+        add(buf, y, 0.0, 1.0, pan)
+    return buf
+
+
+def build_ev_w11_crosswind():
+    dur = 1.4; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    e = np.exp(-0.5 * ((t - 0.32) / 0.16) ** 2)
+    gust = noise(dur, 240, 1500, -1.0, 4261)[:n] * e
+    add(buf, gust * 0.19, 0.0, 1.0, 0.15)
+    add(buf, _wood_knock(170.0, 0.3, 0.22, 4262), 0.66, 1.0, -0.3)
+    add(buf, metal_clink(0.2, 1900.0, 0.06, 4263), 0.74, 1.0, -0.3)
+    return buf
+
+
+def build_ev_w12_cold_rain():
+    dur = 1.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    r = rng(4271); imp = (r.random(n) > 0.9975).astype(float) * r.uniform(0.3, 1.0, n)
+    imp = np.convolve(imp, np.exp(-np.arange(48) / 10.0), mode='same')
+    rain = noise(dur, 2600, 8200, 0.5, 4272)[:n] * (0.35 + 2.2 * imp) * env_ar(n, 0.2, 0.45)
+    add(buf, rain * 0.13, 0.0, 1.0, 0.0)
+    wind = noise(dur, 140, 420, -1.4, 4273)[:n] * (0.4 + 0.6 * np.sin(TWO_PI * t / 1.2) ** 2) * env_ar(n, 0.3, 0.5)
+    add(buf, wind * 0.09, 0.0, 1.0, -0.2)
+    return buf
+
+
+def build_ev_p13_square_dance():
+    dur = 1.6; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    for tt in (0.06, 0.5, 0.94, 1.38):
+        k = kick_soft(0.17, seed=int(tt * 100) + 4281)
+        add(buf, k, tt, 0.75, -0.25)
+    add(buf, chatter_layer(dur, 200, 1500, 4282, 0.055), 0.0, 0.8, -0.2)
+    dance = noise(dur, 250, 2200, -1.2, 4283)[:n] * (0.6 + 0.4 * np.sin(TWO_PI * 4.3 * t) ** 2) * env_ar(n, 0.25, 0.45)
+    add(buf, dance * 0.045, 0.0, 0.7, -0.2)
+    return reverb(buf, mix=0.14, dur=0.9, decay=3.2, seed=4284) * 0.85
+
+
+def build_ev_p14_chess():
+    dur = 1.0; n = n_samples(dur)
+    buf = np.zeros((n, 2))
+    add(buf, _wood_knock(260.0, 0.18, 0.34, 4291), 0.03, 1.0, -0.1)
+    add(buf, chatter_layer(dur, 180, 1800, 4292, 0.035), 0.0, 1.0, 0.0)
+    return buf
+
+
+def build_ev_p15_sign_lamp():
+    dur = 0.9; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    add(buf, metal_clink(0.16, 3100.0, 0.12, 4301), 0.02, 1.0, 0.2)
+    hum = (np.sin(TWO_PI * 150.0 * t) + 0.3 * np.sin(TWO_PI * 300.0 * t)) * env_ar(n, 0.08, 0.35) * 0.07
+    add(buf, hum, 0.12, 1.0, 0.0)
+    return buf
+
+
+def build_ev_p17_roller_shutter():
+    dur = 1.4; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    n1 = n_samples(0.62); t1 = np.arange(n1) / SR
+    rattle = noise(0.62, 500, 4200, 0.0, 4311)[:n1] * (0.55 + 0.45 * np.sign(np.sin(TWO_PI * 16.0 * t1))) * env_ar(n1, 0.04, 0.12)
+    add(buf, rattle * 0.2, 0.04, 1.0, 0.0)
+    add(buf, _clack(0.14, 450, 3000, 0.02, 0.5, 4312), 0.78, 1.0, 0.0)
+    add(buf, metal_clink(0.26, 2400.0, 0.10, 4313), 0.8, 1.0, 0.1)
+    return buf
+
+
+def build_ev_a09_nav_freeze():
+    dur = 1.2; buf = np.zeros((n_samples(dur), 2))
+    for j, tt in enumerate((0.04, 0.30, 0.62)):
+        n2 = n_samples(0.11); t2 = np.arange(n2) / SR
+        y = np.sign(np.sin(TWO_PI * (760.0 if j != 2 else 520.0) * t2)) * env_ar(n2, 0.006, 0.025) * 0.075
+        add(buf, y, tt, 1.0, 0.0)
+    add(buf, _clack(0.08, 900, 3600, 0.012, 0.26, 4321), 0.92, 1.0, 0.0)
+    return buf
+
+
+def build_ev_a10_raincoat_jammed():
+    dur = 1.2; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    k = np.clip(t / 0.62, 0, 1)
+    fab = noise(dur, 700, 2600, -0.4, 4331)[:n] * (0.15 + 0.85 * k ** 1.5) * (0.65 + 0.35 * np.sin(TWO_PI * 23.0 * t)) * env_ar(n, 0.05, 0.25)
+    add(buf, fab * 0.16, 0.0, 1.0, 0.0)
+    add(buf, _wood_knock(135.0, 0.26, 0.30, 4332), 0.66, 1.0, 0.0)
+    return buf
+
+
+def build_ev_f13_neon_rain():
+    dur = 1.8; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    r = rng(4341)
+    for i in range(16):
+        tt = 0.04 + i * 0.105 + r.uniform(-0.03, 0.03)
+        if tt > dur - 0.12:
+            break
+        n2 = n_samples(0.1); t2 = np.arange(n2) / SR
+        fq = r.uniform(1500, 2800)
+        y = np.sin(TWO_PI * np.cumsum(_sweep(fq, fq * 1.5, 0.1)) / SR) * env_exp(n2, 0.002, 0.018) * r.uniform(0.06, 0.13)
+        add(buf, y, max(0, tt), 1.0, r.uniform(-0.5, 0.5))
+    hum = (np.sin(TWO_PI * 180.0 * t) * (0.7 + 0.3 * np.sin(TWO_PI * 47.0 * t)) + 0.25 * np.sin(TWO_PI * 360.0 * t)) * env_ar(n, 0.2, 0.4) * 0.055
+    add(buf, hum, 0.0, 1.0, 0.2)
+    return buf
+
+
+def build_ev_f14_rooftop():
+    dur = 1.8; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    wind = stereo_noise(dur, 160, 900, -1.4, 4351, 0.5) * 0.075 * env_ar(n, 0.35, 0.5)[:, None]
+    buf += wind
+    add(buf, chatter_layer(dur, 260, 1500, 4352, 0.045), 0.1, 1.0, 0.3)
+    for tt, pan in ((0.3, -0.4), (1.08, -0.35)):
+        n2 = n_samples(0.12); t2 = np.arange(n2) / SR
+        y = np.sin(TWO_PI * np.cumsum(_sweep(1500.0, 2050.0, 0.12)) / SR) * np.exp(-t2 / 0.025) * 0.11
+        add(buf, y, tt, 1.0, pan)
+    return buf
+
+
+def build_ev_f15_beam_pole():
+    dur = 1.4; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    hum = (np.sin(TWO_PI * 100.0 * t) + 0.4 * np.sin(TWO_PI * 200.0 * t) + 0.15 * np.sin(TWO_PI * 300.0 * t)) * env_ar(n, 0.3, 0.45) * 0.075
+    add(buf, hum, 0.0, 1.0, 0.0)
+    buf += stereo_noise(dur, 90, 900, -1.6, 4361, 0.5) * 0.06 * env_ar(n, 0.25, 0.45)[:, None]
+    return buf
+
+
+def build_ev_city_stamp():
+    dur = 0.8; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    thump = (np.sin(TWO_PI * np.cumsum(_sweep(150.0, 68.0, 0.14)) / SR) * env_exp(n_samples(0.14), 0.003, 0.045) * 0.4)
+    add(buf, thump, 0.02, 1.0, 0.0)
+    add(buf, _clack(0.09, 380, 3200, 0.012, 0.42, 4371), 0.02, 1.0, 0.0)
+    add(buf, _wood_knock(240.0, 0.16, 0.1, 4372), 0.2, 1.0, 0.1)
+    return buf
+
+
+def build_ev_city_rest():
+    dur = 1.2; n = n_samples(dur); t = np.arange(n) / SR
+    buf = np.zeros((n, 2))
+    creak = noise(0.3, 140, 700, -1.6, 4381)[:n_samples(0.3)] * env_ar(n_samples(0.3), 0.08, 0.16) * 0.12
+    add(buf, creak, 0.02, 1.0, -0.1)
+    add(buf, metal_clink(0.2, 2350.0, 0.11, 4382), 0.36, 1.0, 0.25)
+    add(buf, metal_clink(0.18, 2700.0, 0.08, 4383), 0.52, 1.0, 0.15)
+    add(buf, pad_note(261.63, 0.6, amp=0.05, attack=0.12, release=0.3, seed=4384).mean(axis=1), 0.4, 1.0, 0.0)
+    return buf
+
+
+def build_ev_sting_s():
+    dur = 1.4; buf = np.zeros((n_samples(dur), 2))
+    for j, (fq, tt) in enumerate(((523.25, 0.0), (659.25, 0.14), (783.99, 0.28), (1046.5, 0.44))):
+        y = bell(fq, 0.85 if j == 3 else 0.6, 0.16 if j == 3 else 0.12, 0.34 if j == 3 else 0.24,
+                 partials=((1.0, 1.0), (2.0, 0.3), (3.0, 0.12), (4.0, 0.05)))
+        add(buf, y, tt, 1.0, (-0.25, 0.2, -0.1, 0.0)[j])
+    return reverb(buf, mix=0.18, dur=1.0, decay=3.0, seed=4391)
+
+
+NEW_EVENT_JOBS = [
+    ('evW04HumidFog', 'ev_w04_humid_fog.ogg', build_ev_w04_humid_fog, -22.0, '56k', 2, 'W04 回南天雨雾：低鸣 + 滴水'),
+    ('evW05HeatHaze', 'ev_w05_heat_haze.ogg', build_ev_w05_heat_haze, -20.0, '56k', 2, 'W05 热浪蒸腾：稀疏蝉鸣 + 热气低鸣'),
+    ('evW08TyphoonAlert', 'ev_w08_typhoon_alert.ogg', build_ev_w08_typhoon_alert, -19.0, '56k', 2, 'W08 台风预警：阵风 + 棚布抖动'),
+    ('evW09ColdWind', 'ev_w09_cold_wind.ogg', build_ev_w09_cold_wind, -21.0, '56k', 2, 'W09 冷风钻隙'),
+    ('evA07SkidLine', 'ev_a07_skid_line.ogg', build_ev_a07_skid_line, -18.0, '64k', 2, 'A07 白线打滑：胎擦滑音 + 车身晃'),
+    ('evA08SoftBrake', 'ev_a08_soft_brake.ogg', build_ev_a08_soft_brake, -21.0, '56k', 2, 'A08 刹车发软：空行程摩擦 + 回弹'),
+    ('evP11Umbrella', 'ev_p11_umbrella.ogg', build_ev_p11_umbrella, -18.0, '56k', 2, 'P11 买伞：伞面撑开 + 支付两音'),
+    ('evP12Chestnut', 'ev_p12_chestnut.ogg', build_ev_p12_chestnut, -20.0, '56k', 2, 'P12 买糖炒栗子：翻炒颗粒 + 纸袋'),
+    ('evF08Cicada', 'ev_f08_cicada.ogg', build_ev_f08_cicada, -20.0, '56k', 2, 'F08 夏夜蝉鸣'),
+    ('evF11Hotpot', 'ev_f11_hotpot.ogg', build_ev_f11_hotpot, -21.0, '56k', 2, 'F11 打边炉：锅勺 + 蒸汽 + 暖人声底'),
+    ('evT11WaterMist', 'ev_t11_water_mist.ogg', build_ev_t11_water_mist, -19.0, '56k', 2, 'T11 洒水车水雾 + 提示两音'),
+    ('evT12ReverseBeep', 'ev_t12_reverse_beep.ogg', build_ev_t12_reverse_beep, -18.0, '56k', 2, 'T12 倒车提示三短音'),
+    ('evT13BusPass', 'ev_t13_bus_pass.ogg', build_ev_t13_bus_pass, -18.0, '64k', 2, 'T13 公交贴身掠过（低频声像扫过）'),
+    ('evT14TunnelEcho', 'ev_t14_tunnel_echo.ogg', build_ev_t14_tunnel_echo, -20.0, '56k', 2, 'T14 隧道回声'),
+    ('evT15HardBrake', 'ev_t15_hard_brake.ogg', build_ev_t15_hard_brake, -18.0, '64k', 2, 'T15 急刹尖叫 + 货箱晃撞'),
+    ('evR09FlagKnock', 'ev_r09_flag_knock.ogg', build_ev_r09_flag_knock, -20.0, '56k', 2, 'R09 小红旗轻敲车把两响'),
+    ('evR10HeadlightOn', 'ev_r10_headlight_on.ogg', build_ev_r10_headlight_on, -20.0, '56k', 2, 'R10 车灯开关 + 通电'),
+    ('evR11BagJiggle', 'ev_r11_bag_jiggle.ogg', build_ev_r11_bag_jiggle, -21.0, '56k', 2, 'R11 挂袋晃动三短响'),
+    ('evW10Heatwave', 'ev_w10_heatwave.ogg', build_ev_w10_heatwave, -21.0, '56k', 2, 'W10 高温蒸腾'),
+    ('evW11Crosswind', 'ev_w11_crosswind.ogg', build_ev_w11_crosswind, -19.0, '56k', 2, 'W11 穿堂横风 + 单车倒地'),
+    ('evW12ColdRain', 'ev_w12_cold_rain.ogg', build_ev_w12_cold_rain, -22.0, '56k', 2, 'W12 冷雨细粒 + 夜风'),
+    ('evP13SquareDance', 'ev_p13_square_dance.ogg', build_ev_p13_square_dance, -23.0, '56k', 2, 'P13 远景广场舞'),
+    ('evP14Chess', 'ev_p14_chess.ogg', build_ev_p14_chess, -21.0, '56k', 2, 'P14 拍棋子 + 围观轻语'),
+    ('evP15SignLamp', 'ev_p15_sign_lamp.ogg', build_ev_p15_sign_lamp, -21.0, '56k', 2, 'P15 灯牌通电暖嗡'),
+    ('evP17RollerShutter', 'ev_p17_roller_shutter.ogg', build_ev_p17_roller_shutter, -19.0, '56k', 2, 'P17 卷闸门哗啦 + 落锁'),
+    ('evA09NavFreeze', 'ev_a09_nav_freeze.ogg', build_ev_a09_nav_freeze, -21.0, '56k', 2, 'A09 导航卡死嘀嗒 + 点按无效'),
+    ('evA10RaincoatJammed', 'ev_a10_raincoat_jammed.ogg', build_ev_a10_raincoat_jammed, -19.0, '56k', 2, 'A10 雨衣绞紧 + 后轮咯噔'),
+    ('evF13NeonRain', 'ev_f13_neon_rain.ogg', build_ev_f13_neon_rain, -21.0, '56k', 2, 'F13 霓虹雨：水滴脉冲 + 电流轻哼'),
+    ('evF14Rooftop', 'ev_f14_rooftop.ogg', build_ev_f14_rooftop, -22.0, '56k', 2, 'F14 天台：夜风 + 远电视 + 空调滴水'),
+    ('evF15BeamPole', 'ev_f15_beam_pole.ogg', build_ev_f15_beam_pole, -21.0, '56k', 2, 'F15 路灯低鸣 + 湿路低噪'),
+    ('evCityStamp', 'ev_city_stamp.ogg', build_ev_city_stamp, -20.0, '56k', 2, '城市线打卡盖章（橡皮戳砸纸 + 回弹）'),
+    ('evCityRest', 'ev_city_rest.ogg', build_ev_city_rest, -21.0, '56k', 2, '城市线补给站歇脚（落座 + 餐具轻碰）'),
+    ('evStingS', 'ev_sting_s.ogg', build_ev_sting_s, -18.0, '56k', 2, '城市线路线挑战 S 级评级上行四音'),
+]
+
+
 # ---------------------------------------------------------------- 构建/转码/验证
 
 def write_tmp_and_normalize(name, x, target_lufs, peak_ceiling=-1.0, metric='i'):
@@ -571,8 +1081,8 @@ def peak_normalize(path, ceiling_dbfs=-1.0):
         m1.write_wav(path, x * (target / peak))
 
 
-def encode_ogg(wav_path, ogg_name, bitrate='96k', channels=None):
-    out_path = os.path.join(OUT, ogg_name)
+def encode_ogg(wav_path, ogg_name, bitrate='96k', channels=None, out_dir=None):
+    out_path = os.path.join(out_dir or OUT, ogg_name)
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', wav_path,
            '-c:a', 'libopus', '-b:a', bitrate, '-vbr', 'on', '-application', 'audio', '-compression_level', '8']
     if channels:
@@ -617,10 +1127,34 @@ def seam_ratio_wav(path):
     return d_wrap / d_rms if d_rms > 0 else 0.0
 
 
+def _finalize_asset(manifest, key, fname, layer, loop, note, source, raw_path, bit, ch, seam=None):
+    """把原始 Ogg 经 P5.1 舒适化母带写到 web/play/audio/fname 并登记到 manifest。"""
+    out_path = os.path.join(OUT, fname)
+    plan = cm.master(raw_path, out_path, fname, layer, fmt='opus', channels=ch, sample_rate=SR, bitrate=bit)
+    info = measure_file(out_path)
+    pr = probe_ogg(out_path)
+    manifest['files'][key] = {
+        'file': fname, 'layer': layer, 'loop': loop, 'note': note, 'source': source,
+        **pr,
+        'lufs_i': None if info.get('lufs_i') is None else round(info['lufs_i'], 2),
+        'lufs_m_max': None if info.get('lufs_m_max') is None else round(info['lufs_m_max'], 2),
+        'peak_dbfs': None if info.get('peak_dbfs_ebur128') is None else round(info['peak_dbfs_ebur128'], 2),
+        'loop_seam_ratio': round(seam, 2) if (loop and seam is not None) else None,
+        **plan,
+    }
+    e = manifest['files'][key]
+    print('[master] %-18s -> %-28s %6.2fs %6d B  I %6.1f LUFS  TPK %5.1f dBFS  gain %+5.1f dB  seam %s' % (
+        key, fname, pr['duration_s'], pr['bytes'], e['out_lufs_i'], e['out_peak_dbfs'], e['applied_gain_db'], e['loop_seam_ratio']))
+    return e
+
+
 def build_all():
     manifest = {
         'generator': 'tools/audio/build_web_audio.py',
-        'description': 'Web 成品线压缩音频资产；M1五层 自制素材转码 + Web 独有分轨/环境/UI 原创程序化合成',
+        'description': 'Web 成品线压缩音频资产；M1五层 自制素材转码 + Web 独有分轨/环境/UI 原创程序化合成 + 2026-12-20 声音补强（80 事件缺口 / 城市线交互音效）',
+        'comfort_master': 'P5.1',
+        'comfort_master_note': 'W-AUDIO-04 同步：与 Windows tools/audio/master_win_audio.py 同源 TARGETS/HIGH_SHELF，经 tools/audio/comfort_master.py 母带（先压峰值再追响度，只衰减不放大）',
+        'prd_loudness_target': 'PRD 10.5（2026-12-19 听感返工）：连续骑行整体 −24 LUFS ±2，事件真峰值 ≤ −1 dBFS',
         'sample_rate_source': SR,
         'codec': 'Ogg Opus (libopus, VBR)',
         'license': '全部自制/原创程序化合成（M1五层 亦为项目自制），可商用；无第三方素材',
@@ -628,10 +1162,11 @@ def build_all():
     }
     tmp_files = []
 
-    # 1) 新合成素材
+    # 1) 新合成素材（原有 Web 独有分轨/环境/UI + 2026-12-20 新增 33 项：30 事件缺口 + 3 城市线交互）
     synth_jobs = [
         ('musicRhythm', 'music_rhythm_stem.ogg', build_music_rhythm_stem(), -20.0, '96k', 2, True, '拥挤路段节奏层（90 BPM / 12 小节 / Am-F-C-G，与主循环/紧张层同速同调）'),
         ('musicRelease', 'music_release_stem.ogg', build_music_release_stem(), -21.0, '96k', 2, True, '释放/到家层（无鼓暖 pad + 五声铃音）'),
+        ('musicLead', 'music_lead_stem.ogg', build_music_lead_stem(), -22.0, '80k', 2, True, '主旋律动机层（2026-12-20 新增：90 BPM / A 小调五声 / Am7-Fmaj7-Cmaj7-G / 12 小节；呼-应-抬八度收束）'),
         ('ambOffice', 'amb_office_park.ogg', build_amb_office_park(), -27.0, '64k', 2, True, 'S1 写字楼园区环境层：通风低鸣、门禁滴声、电梯提示音'),
         ('ambMarket', 'amb_market_street.ogg', build_amb_market_street(), -26.0, '64k', 2, True, 'S4 电子市场步行街环境层：人群嘈杂、炒锅、金属碰撞'),
         ('ambVillage', 'amb_village_alley.ogg', build_amb_village_alley(), -27.5, '64k', 2, True, 'S5 白石洲深巷环境层：空调外机、麻将牌、远处电视、炒菜'),
@@ -642,25 +1177,17 @@ def build_all():
         ('uiBack', 'ui_back.ogg', build_ui_back(), None, '56k', 2, False, 'UI 取消 / 警示下行双音'),
         ('photoShutter', 'photo_shutter.ogg', build_photo_shutter(), None, '56k', 1, False, '拍照模式机械快门'),
     ]
+    synth_jobs += [(key, fname, fn(), target, bit, ch, False, note)
+                   for (key, fname, fn, target, bit, ch, note) in NEW_EVENT_JOBS]
     for key, fname, x, target, bit, ch, loop, note in synth_jobs:
         wav_path = write_tmp_and_normalize(key, x, target, peak_ceiling=-1.5)
         if target is None:
             peak_normalize(wav_path, -2.0 if key.startswith(('thunder', 'photo')) else -4.0)
         tmp_files.append(wav_path)
-        ogg_path = encode_ogg(wav_path, fname, bit, ch)
-        info = measure_file(ogg_path)
-        pr = probe_ogg(ogg_path)
-        manifest['files'][key] = {
-            'file': fname, 'layer': 'music' if key.startswith('music') else ('ambience' if key.startswith('amb') else ('event' if key.startswith('thunder') else 'ui')),
-            'loop': loop, 'note': note, 'source': 'web-synth',
-            **pr,
-            'lufs_i': None if info.get('lufs_i') is None else round(info['lufs_i'], 2),
-            'lufs_m_max': None if info.get('lufs_m_max') is None else round(info['lufs_m_max'], 2),
-            'peak_dbfs': None if info.get('peak_dbfs_ebur128') is None else round(info['peak_dbfs_ebur128'], 2),
-            'loop_seam_ratio': round(seam_ratio_wav(wav_path), 2) if loop else None,
-        }
-        print('[synth] %-18s -> %-28s %6.2fs %6d B  LUFS %s  seam %s' % (
-            key, fname, pr['duration_s'], pr['bytes'], manifest['files'][key]['lufs_i'], manifest['files'][key]['loop_seam_ratio']))
+        layer = 'music' if key.startswith('music') else ('ambience' if key.startswith('amb') else ('event' if key.startswith(('thunder', 'ev')) else 'ui'))
+        raw_path = encode_ogg(wav_path, fname, bit, ch, out_dir=RAW)
+        seam = seam_ratio_wav(wav_path) if loop else None
+        _finalize_asset(manifest, key, fname, layer, loop, note, 'web-synth', raw_path, bit, ch, seam)
 
     # 2) M1五层 转码（自制素材）
     m1_src = {
@@ -705,35 +1232,25 @@ def build_all():
         src = os.path.join(M1_ROOT, rel.replace('/', os.sep))
         if not os.path.exists(src):
             raise FileNotFoundError(src)
-        ogg_path = encode_ogg(src, fname, bit, ch)
-        info = measure_file(ogg_path)
-        pr = probe_ogg(ogg_path)
-        manifest['files'][key] = {
-            'file': fname, 'layer': ('music' if key.startswith('music') else 'ambience' if key.startswith('amb') or key.startswith('bed') else 'vehicle' if key.startswith('veh') else 'event'),
-            'loop': loop, 'note': note, 'source': '音频/M1五层/' + rel,
-            **pr,
-            'lufs_i': None if info.get('lufs_i') is None else round(info['lufs_i'], 2),
-            'lufs_m_max': None if info.get('lufs_m_max') is None else round(info['lufs_m_max'], 2),
-            'peak_dbfs': None if info.get('peak_dbfs_ebur128') is None else round(info['peak_dbfs_ebur128'], 2),
-            'loop_seam_ratio': None,
-        }
-        print('[m1]    %-18s -> %-28s %6.2fs %6d B  LUFS %s' % (
-            key, fname, pr['duration_s'], pr['bytes'], manifest['files'][key]['lufs_i']))
+        layer = ('music' if key.startswith('music') else 'ambience' if key.startswith('amb') or key.startswith('bed') else 'vehicle' if key.startswith('veh') else 'event')
+        enc_src = src
+        if loop and key in ('musicMain', 'musicTension'):
+            # 2026-12-20 配乐专家 P0-2：源 wav 端点跳变（main 11.7 / tension 56.4 接缝比）→ 两端 0.22 s 余弦零化修复（保持 32.0 s 长度）
+            lx, lsr, lch, _ = m1.read_wav(src)
+            fixed = os.path.join(TMP, 'loopfix_' + fname + '.wav')
+            m1.write_wav(fixed, seamless_loop_array(lx, 0.22))
+            enc_src = fixed
+            print('[loopfix] %s 接缝修复（两端余弦渐变到 0，0.22 s，保持 32.0 s）' % key)
+        raw_path = encode_ogg(enc_src, fname, bit, ch, out_dir=RAW)
+        seam = seam_ratio_wav(enc_src) if loop else None
+        _finalize_asset(manifest, key, fname, layer, loop, note, '音频/M1五层/' + rel, raw_path, bit, ch, seam)
 
     # 3) 电机样本（40s 循环段）压缩
     motor_src = os.path.join(ROOT, '音频', '电机声', 'ride_40s.wav')
-    ogg_path = encode_ogg(motor_src, 'motor_ride.ogg', '80k', 1)
-    info = measure_file(ogg_path)
-    pr = probe_ogg(ogg_path)
-    manifest['files']['motor'] = {
-        'file': 'motor_ride.ogg', 'layer': 'vehicle', 'loop': False,
-        'note': '电机声物理模型素材（连续合成之外的质感层；Web 端循环 18.0–21.965s 恒速段）',
-        'source': '音频/电机声/ride_40s.wav', **pr,
-        'lufs_i': None if info.get('lufs_i') is None else round(info['lufs_i'], 2),
-        'peak_dbfs': None if info.get('peak_dbfs_ebur128') is None else round(info['peak_dbfs_ebur128'], 2),
-    }
-    print('[motor] motor              -> motor_ride.ogg               %6.2fs %6d B  LUFS %s' % (
-        pr['duration_s'], pr['bytes'], manifest['files']['motor']['lufs_i']))
+    raw_path = encode_ogg(motor_src, 'motor_ride.ogg', '80k', 1, out_dir=RAW)
+    _finalize_asset(manifest, 'motor', 'motor_ride.ogg', 'vehicle', False,
+                    '电机声物理模型素材（连续合成之外的质感层；Web 端循环 18.0–21.965s 恒速段）',
+                    '音频/电机声/ride_40s.wav', raw_path, '80k', 1, None)
 
     # 清理旧的未引用 ogg（仅限本脚本输出目录）
     expected = {v['file'] for v in manifest['files'].values()}
@@ -826,6 +1343,7 @@ def build_preview(manifest):
     automation('musicTension', [(0, 0.0), (16, 0), (18, 0.55), (36, 0.28), (48, 0.05), (60, 0.0)])
     automation('musicRhythm', [(0, 0.0), (8, 0.2), (18, 0.3), (36, 0.58), (48, 0.08), (60, 0.0)])
     automation('musicRelease', [(0, 0.0), (48, 0.1), (50, 0.85), (60, 0.85)])
+    automation('musicLead', [(0, 0.0), (8, 0.22), (18, 0.14), (36, 0.20), (48, 0.30), (60, 0.0)])
 
     # 连续电机（用与 Web/引擎同一物理模型）：0–6 18km/h，6–18 24km/h，18–30 25km/h，30–36 12km/h，36–48 6km/h 推车，48–60 停
     def speed_fn(t):
@@ -865,11 +1383,11 @@ def build_preview(manifest):
     sfx('evF01Sunset', 52.0, 0.6, 0.0)
     sfx('uiConfirm', 57.6, 0.55, 0.0)
 
-    # 软限幅 + 归一化 -16 LUFS（需求 10.5 整体响度），峰值 ≤ -1 dBFS
+    # 软限幅 + 归一化 -24 LUFS（PRD 10.5，2026-12-19 听感返工口径），峰值 ≤ -1 dBFS
     mix = soft_clip(mix, 0.94)
     wav_out = os.path.join(TMP, 'web_audio_demo_preview.wav')
     m1.write_wav(wav_out, np.clip(mix, -1.0, 1.0))
-    info, _ = m1.normalize_to_lufs(wav_out, -16.0, max_iter=6, peak_ceiling_dbfs=-1.0, metric='i')
+    info, _ = m1.normalize_to_lufs(wav_out, -24.0, max_iter=6, peak_ceiling_dbfs=-1.0, metric='i')
     mp3_out = os.path.join(EVID, 'audio-demo-preview.mp3')
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', wav_out,
            '-c:a', 'libmp3lame', '-b:a', '192k', mp3_out]
@@ -877,13 +1395,12 @@ def build_preview(manifest):
     if r.returncode != 0:
         # 没有 libmp3lame 时退回 Ogg
         mp3_out = os.path.join(EVID, 'audio-demo-preview.ogg')
-        encode_ogg(wav_out, os.path.basename(mp3_out), '160k', 2)
-        shutil.copyfile(os.path.join(OUT, os.path.basename(mp3_out)), mp3_out)
-        os.remove(os.path.join(OUT, os.path.basename(mp3_out)))
+        encode_ogg(wav_out, os.path.basename(mp3_out), '160k', 2, out_dir=EVID)
     preview = {
         'file': os.path.basename(mp3_out), 'duration_s': dur,
         'lufs_i': info.get('lufs_i'), 'lufs_m_max': info.get('lufs_m_max'), 'peak_dbfs': info.get('peak_dbfs_ebur128'),
-        'note': '60s 离线混音试听样带（脚本用同一批资产混音，并非浏览器实时录音）；段落：0-18 雨夜 S1/S2 → 18-36 S3 紧张+事件 → 36-48 S4 拥挤 → 48-60 到家释放',
+        'target_lufs': -24.0, 'peak_ceiling_dbfs': -1.0,
+        'note': '60s 经典线离线混音试听样带（脚本用同一批资产混音，并非浏览器实时录音）；段落：0-18 雨夜 S1/S2 → 18-36 S3 紧张+事件 → 36-48 S4 拥挤 → 48-60 到家释放；-24 LUFS 口径',
     }
     with open(os.path.join(EVID, 'preview.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(preview, f, ensure_ascii=False, indent=2)
@@ -891,9 +1408,109 @@ def build_preview(manifest):
     return preview
 
 
+def build_city_preview(manifest):
+    """36s 城市线离线混音样带：day(S1 园区) → dusk(S2 主干道) → night(S5 村口) → rain(S4 骑楼暴雨)。
+    依 city_main.js 的接入映射（见 验收/M0/Web声音补强-20261220/验收报告.md）复现；含打卡/歇脚/鸣笛/路遇/快门/S 级结算音。"""
+    try:
+        import motor_synth as ms
+    except Exception:
+        ms = None
+    dur = 36.0
+    n = n_samples(dur)
+    mix = np.zeros((n, 2))
+
+    def load(key):
+        p = os.path.join(OUT, manifest['files'][key]['file'])
+        tmp = os.path.join(TMP, 'dec_city_' + key + '.wav')
+        subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', p, tmp], check=True)
+        x, sr, ch, sw = m1.read_wav(tmp)
+        return x
+
+    def autoplay(key, points):
+        x = load(key)
+        if x.ndim == 1:
+            x = np.stack([x, x], axis=1)
+        out = np.zeros((n, 2))
+        tt = 0.0
+        while tt < dur:
+            idx = int(round(tt * SR)); m = min(x.shape[0], n - idx)
+            out[idx:idx + m] += x[:m]
+            tt += x.shape[0] / SR
+        t = np.arange(n) / SR
+        g = np.interp(t, [p[0] for p in points], [p[1] for p in points])
+        mix[:] += out * g[:, None]
+
+    MASTER, MUS, AMB, LAY = 0.85, 0.82, 0.90, 0.92
+    # day 0–9（S1）→ dusk 9–18（S2）→ night 18–27（S5）→ rain 27–36（S4）
+    autoplay('bedCity', [(0, 0.46), (9, 0.46), (18, 0.44), (27, 0.44), (36, 0.44)])
+    autoplay('bedTraffic', [(0, 0.20), (9, 0.34), (18, 0.16), (27, 0.18), (36, 0.18)])
+    autoplay('bedAc', [(0, 0.42), (9, 0.10), (18, 0.52), (27, 0.12), (36, 0.12)])
+    autoplay('ambOffice', [(0, 0.72), (9, 0.12), (27, 0.0), (36, 0.0)])
+    autoplay('ambMainRoad', [(0, 0.16), (9, 0.70), (18, 0.0), (27, 0.2), (36, 0.2)])
+    autoplay('ambNightStreet', [(0, 0.22), (9, 0.36), (18, 0.22), (27, 0.30), (36, 0.30)])
+    autoplay('ambVillage', [(0, 0.0), (17, 0.0), (18, 0.95), (27, 0.2), (36, 0.2)])
+    autoplay('ambMarket', [(0, 0.0), (26, 0.0), (27, 0.62), (36, 0.62)])
+    autoplay('ambHeavyRain', [(0, 0.0), (26, 0.0), (27, 0.70 * 0.62), (36, 0.70 * 0.62)])
+    autoplay('musicMain', [(0, 0.72), (9, 0.72), (18, 0.50), (27, 0.58), (36, 0.58)])
+    autoplay('musicTension', [(0, 0.03), (9, 0.06), (18, 0.03), (27, 0.04), (36, 0.04)])
+    autoplay('musicRhythm', [(0, 0.10), (9, 0.22), (18, 0.09), (27, 0.55), (36, 0.55)])
+    autoplay('musicRelease', [(0, 0.04), (9, 0.02), (18, 0.58), (27, 0.08), (36, 0.08)])
+    autoplay('musicLead', [(0, 0.24), (9, 0.16), (18, 0.22), (27, 0.14), (36, 0.14)])
+    # 把每层再乘总线/主控增益（与 build_preview 不同：这里 autoplay 没乘增益，所以整体缩放）
+    mix *= MASTER
+    # 简化：环境与配乐按总线系数分别缩放（近似：环境 ×AMB、配乐 ×MUS×LAY；对样带演示足够）
+    mix *= 0.93
+
+    if ms is not None:
+        mv = np.asarray(ms.synthesize(lambda t: (25.0 if t < 27 else 14.0, 0.55 if t < 27 else 0.4), dur, 20261220), dtype=np.float64)
+        add(mix, mv * 0.30, 0.0, 1.0, 0.0)
+
+    def sfx(key, t, gain=0.8, pan=0.0, rate=1.0):
+        x = load(key)
+        if x.ndim == 1 and rate != 1.0:
+            idx = np.clip((np.arange(int(x.size / rate)) * rate).astype(int), 0, x.size - 1)
+            x = x[idx]
+        add(mix, x, t, gain, pan)
+
+    sfx('uiConfirm', 0.15, 0.6)
+    sfx('evCityStamp', 3.2, 0.55, 0.15)
+    sfx('vehHorn', 5.4, 0.55, 0.1)
+    sfx('evCityRest', 10.2, 0.5, -0.2)
+    sfx('evT14TunnelEcho', 13.3, 0.5)
+    sfx('evCityStamp', 20.4, 0.55, 0.1)
+    sfx('photoShutter', 22.3, 0.7)
+    sfx('evW01RainSurge', 27.2, 0.55)
+    sfx('evA07SkidLine', 30.2, 0.5)
+    sfx('thunder1', 31.0, 0.35, -0.2)
+    sfx('evStingS', 34.0, 0.6)
+
+    mix = soft_clip(mix, 0.94)
+    wav_out = os.path.join(TMP, 'city_audio_demo_preview.wav')
+    m1.write_wav(wav_out, np.clip(mix, -1.0, 1.0))
+    info, _ = m1.normalize_to_lufs(wav_out, -24.0, max_iter=6, peak_ceiling_dbfs=-1.0, metric='i')
+    mp3_out = os.path.join(EVID, 'city-demo-preview.mp3')
+    cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', wav_out,
+           '-c:a', 'libmp3lame', '-b:a', '192k', mp3_out]
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode != 0:
+        mp3_out = os.path.join(EVID, 'city-demo-preview.ogg')
+        encode_ogg(wav_out, os.path.basename(mp3_out), '160k', 2, out_dir=EVID)
+    preview = {
+        'file': os.path.basename(mp3_out), 'duration_s': dur,
+        'lufs_i': info.get('lufs_i'), 'lufs_m_max': info.get('lufs_m_max'), 'peak_dbfs': info.get('peak_dbfs_ebur128'),
+        'target_lufs': -24.0, 'peak_ceiling_dbfs': -1.0,
+        'note': '36s 城市线离线混音试听样带（非浏览器实时录音）：0-9 day S1 园区 → 9-18 dusk S2 主干道 → 18-27 night S5 村口 → 27-36 rain S4 骑楼暴雨；含打卡/歇脚/鸣笛/快门/打滑/雷/S 级结算音',
+    }
+    with open(os.path.join(EVID, 'city-preview.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(preview, f, ensure_ascii=False, indent=2)
+    print('[city-preview] %s  LUFS %s  peak %s' % (mp3_out, preview['lufs_i'], preview['peak_dbfs']))
+    return preview
+
+
 def main():
     manifest = build_all()
     build_preview(manifest)
+    build_city_preview(manifest)
 
 
 if __name__ == '__main__':

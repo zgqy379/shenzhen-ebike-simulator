@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-12-20T09:55:07.113Z",
-  "lite": true,
+  "ranAt": "2026-12-20T16:22:39.308Z",
+  "lite": false,
   "summary": {
     "total": 58,
     "passed": 58,
@@ -41,7 +41,7 @@
           {
             "tag": "BUTTON",
             "id": "btn-start-long",
-            "t": "全程线 6 趟 · 4."
+            "t": "全程线 6 趟 · 5."
           },
           {
             "tag": "A",
@@ -91,19 +91,19 @@
       "ok": true,
       "detail": {
         "anchor": {
-          "x": 791.8252527612538,
-          "y": 170.6508645366442,
+          "x": 791.6559707304264,
+          "y": 170.65401589930127,
           "rawX": 792,
           "rawY": 171,
           "clamped": false,
           "spot": "sugar"
         },
         "rect": {
-          "left": 627.828125,
-          "right": 955.796875,
+          "left": 627.65625,
+          "right": 955.625,
           "top": 121.640625,
           "bottom": 158.640625,
-          "cx": 791.8125
+          "cx": 791.640625
         },
         "dataset": {
           "rawX": "792",
@@ -183,7 +183,7 @@
         "visited": [
           "sugar"
         ],
-        "opacity": 0.73,
+        "opacity": 0.82,
         "visibleMat": true,
         "count": 7
       }
@@ -282,10 +282,10 @@
       }
     },
     {
-      "name": "C-16 经典结算展示事件进度 X/80 与结局解锁 X/7",
+      "name": "C-16 经典结算展示事件进度 X/100 与结局解锁 X/7",
       "ok": true,
       "detail": {
-        "text": "本局见闻：写字楼园区出口、味道·老街糖水铺、帮骑手送餐　|　事件进度 1 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 最快到家 15:35 · 共 1 局"
+        "text": "本局见闻：写字楼园区出口、味道·老街糖水铺、帮骑手送餐　|　事件进度 1 / 100 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 最快到家 15:36 · 共 1 局"
       }
     },
     {
@@ -501,7 +501,7 @@
               "arrow": "↩",
               "text": "正在骑回主路 · 约 1.4 秒"
             },
-            "elapsed": 1.6,
+            "elapsed": 1.59,
             "speedKmh": 0,
             "s": 800,
             "total": 7773.7,
@@ -522,7 +522,9 @@
             "hornCount": 0,
             "dialogue": null,
             "encounter": null,
-            "encounterCount": 0
+            "encounterCount": 0,
+            "section": "S1",
+            "audioOn": true
           },
           "text": "正在骑回主路 · 约 1.4 秒"
         },
@@ -538,11 +540,11 @@
             "arrow": "↩",
             "text": "正在骑回主路 · 约 1.4 秒"
           },
-          "elapsed": 2.34,
+          "elapsed": 2.31,
           "speedKmh": 12.2,
-          "s": 1043.5378480829838,
+          "s": 1043.5378480829843,
           "total": 7773.7,
-          "lateral": 7.52,
+          "lateral": 7.54,
           "offRoute": false,
           "road": "深南大道辅路",
           "x": 2730.2,
@@ -559,7 +561,9 @@
           "hornCount": 0,
           "dialogue": null,
           "encounter": null,
-          "encounterCount": 0
+          "encounterCount": 0,
+          "section": "S1",
+          "audioOn": true
         },
         "end": {
           "phase": "playing",
@@ -573,7 +577,7 @@
             "arrow": "↑",
             "text": "直行 · 距终点 6.7 km"
           },
-          "elapsed": 4.66,
+          "elapsed": 4.65,
           "speedKmh": 0,
           "s": 1043.537848082984,
           "total": 7773.7,
@@ -594,7 +598,9 @@
           "hornCount": 0,
           "dialogue": null,
           "encounter": null,
-          "encounterCount": 0
+          "encounterCount": 0,
+          "section": "S1",
+          "audioOn": true
         }
       }
     },
@@ -779,7 +785,7 @@
           "z": 7.2,
           "c": {
             "count": 1,
-            "bytes": 2057954
+            "bytes": 2064490
           },
           "inter": {
             "view": "chase",
@@ -850,7 +856,7 @@
                 "choice": "上点油"
               }
             ],
-            "encounterNext": 44.4,
+            "encounterNext": 52,
             "heroVisible": true
           },
           "hidden": true,
@@ -1009,11 +1015,11 @@
       "ok": true,
       "detail": {
         "routeBtn": {
-          "x": 244.3828125,
+          "x": 162.0703125,
           "y": 326,
           "w": 62.234375,
           "h": 44,
-          "right": 306.6171875,
+          "right": 224.3046875,
           "bottom": 370,
           "vis": true
         },
@@ -1242,7 +1248,7 @@
       {
         "tag": "BUTTON",
         "id": "btn-start-long",
-        "t": "全程线 6 趟 · 4."
+        "t": "全程线 6 趟 · 5."
       },
       {
         "tag": "A",
@@ -1297,8 +1303,8 @@
     "classicShopAnchor": {
       "info": {
         "anchor": {
-          "x": 791.8252527612538,
-          "y": 170.6508645366442,
+          "x": 791.6559707304264,
+          "y": 170.65401589930127,
           "rawX": 792,
           "rawY": 171,
           "clamped": false,
@@ -1310,11 +1316,11 @@
           "clamped": "false"
         },
         "rect": {
-          "left": 627.828125,
-          "right": 955.796875,
+          "left": 627.65625,
+          "right": 955.625,
           "top": 121.640625,
           "bottom": 158.640625,
-          "cx": 791.8125
+          "cx": 791.640625
         }
       },
       "hl": {
@@ -1584,7 +1590,7 @@
           "arrow": "↺",
           "text": "已偏航 · 按 R 骑回主路"
         },
-        "elapsed": 1.6,
+        "elapsed": 1.59,
         "speedKmh": 0,
         "s": 800,
         "total": 7773.7,
@@ -1605,7 +1611,9 @@
         "hornCount": 0,
         "dialogue": null,
         "encounter": null,
-        "encounterCount": 0
+        "encounterCount": 0,
+        "section": "S1",
+        "audioOn": true
       },
       "mid": {
         "phase": "playing",
@@ -1619,11 +1627,11 @@
           "arrow": "↩",
           "text": "正在骑回主路 · 约 1.4 秒"
         },
-        "elapsed": 2.34,
+        "elapsed": 2.31,
         "speedKmh": 12.2,
-        "s": 1043.5378480829838,
+        "s": 1043.5378480829843,
         "total": 7773.7,
-        "lateral": 7.52,
+        "lateral": 7.54,
         "offRoute": false,
         "road": "深南大道辅路",
         "x": 2730.2,
@@ -1640,7 +1648,9 @@
         "hornCount": 0,
         "dialogue": null,
         "encounter": null,
-        "encounterCount": 0
+        "encounterCount": 0,
+        "section": "S1",
+        "audioOn": true
       },
       "end": {
         "phase": "playing",
@@ -1654,7 +1664,7 @@
           "arrow": "↑",
           "text": "直行 · 距终点 6.7 km"
         },
-        "elapsed": 4.66,
+        "elapsed": 4.65,
         "speedKmh": 0,
         "s": 1043.537848082984,
         "total": 7773.7,
@@ -1675,7 +1685,9 @@
         "hornCount": 0,
         "dialogue": null,
         "encounter": null,
-        "encounterCount": 0
+        "encounterCount": 0,
+        "section": "S1",
+        "audioOn": true
       },
       "midText": "正在骑回主路 · 约 1.4 秒",
       "endText": "直行 · 距终点 6.7 km"
@@ -1907,11 +1919,11 @@
         "vis": true
       },
       "#top-actions": {
-        "x": 244.3828125,
+        "x": 162.0703125,
         "y": 326,
-        "w": 355.234375,
+        "w": 519.859375,
         "h": 44,
-        "right": 599.6171875,
+        "right": 681.9296875,
         "bottom": 370,
         "vis": true
       },
@@ -1943,38 +1955,38 @@
         "vis": true
       },
       "#btn-quality": {
-        "x": 314.6171875,
+        "x": 232.3046875,
         "y": 326,
         "w": 86.375,
         "h": 44,
-        "right": 400.9921875,
+        "right": 318.6796875,
         "bottom": 370,
         "vis": true
       },
       "#btn-pause": {
-        "x": 408.9921875,
+        "x": 491.3046875,
         "y": 326,
         "w": 50.15625,
-        "h": 44,
-        "right": 459.1484375,
-        "bottom": 370,
-        "vis": true
-      },
-      "#btn-hud": {
-        "x": 467.1484375,
-        "y": 326,
-        "w": 74.3125,
         "h": 44,
         "right": 541.4609375,
         "bottom": 370,
         "vis": true
       },
-      "#btn-exit": {
+      "#btn-hud": {
         "x": 549.4609375,
+        "y": 326,
+        "w": 74.3125,
+        "h": 44,
+        "right": 623.7734375,
+        "bottom": 370,
+        "vis": true
+      },
+      "#btn-exit": {
+        "x": 631.7734375,
         "y": 326,
         "w": 50.15625,
         "h": 44,
-        "right": 599.6171875,
+        "right": 681.9296875,
         "bottom": 370,
         "vis": true
       }
@@ -2069,11 +2081,11 @@
           "vis": true
         },
         "#top-actions": {
-          "x": 244.3828125,
+          "x": 162.0703125,
           "y": 326,
-          "w": 355.234375,
+          "w": 519.859375,
           "h": 44,
-          "right": 599.6171875,
+          "right": 681.9296875,
           "bottom": 370,
           "vis": true
         },
@@ -2122,11 +2134,11 @@
       },
       "stop": {
         "b": {
-          "x": 285.5390625,
+          "x": 203.2265625,
           "y": 326,
           "w": 50.15625,
           "h": 44,
-          "right": 335.6953125,
+          "right": 253.3828125,
           "bottom": 370,
           "vis": true
         },

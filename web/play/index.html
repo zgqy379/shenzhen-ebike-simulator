@@ -78,6 +78,8 @@
   #chapter-title { font-family: var(--display); font-size: 24px; line-height: 1.15; margin-top: 4px; }
   #chapter-sub { font-size: 12.5px; line-height: 1.55; color: #d8d1c4; margin-top: 5px; }
   #chapter-meta { font-family: var(--digit); font-size: 10.5px; letter-spacing: .06em; color: var(--dim, #a8a195); margin-top: 6px; }
+  #chapter-wish { font-size: 12px; line-height: 1.5; color: var(--amber, #f6b51d); margin-top: 6px; }
+  #chapter-wish:empty { display: none; }
   @keyframes chapterIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
   #start-screen .panel { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); max-height: calc(100vh - 28px); }
   #start-screen h1.brand { font-size: clamp(40px, 5.2vw, 68px); margin: 8px 0 4px; }
@@ -598,7 +600,7 @@
     </div>
     <div class="start-actions">
       <button class="btn-primary" id="btn-start">开始骑行</button>
-      <button class="btn-primary btn-long" id="btn-start-long" aria-label="全程线：6 趟共 4.8 公里，约 20 到 35 分钟">全程线 6 趟 · 4.8 km<small>20–35 分钟</small></button>
+      <button class="btn-primary btn-long" id="btn-start-long" aria-label="全程线：6 趟共 5.6 公里，约 20 到 35 分钟">全程线 6 趟 · 5.6 km<small>20–35 分钟</small></button>
     </div>
     <a class="city-entry" id="btn-city" href="./city.html">真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →</a>
     <a class="city-entry" id="btn-credits" href="./assets/CREDITS.md" target="_blank" rel="noopener">制作与致谢 · 第三方素材署名与许可 →</a>
@@ -611,6 +613,7 @@
   <div id="chapter-title">第 1 趟 · 下班出发</div>
   <div id="chapter-sub"></div>
   <div id="chapter-meta"></div>
+  <div id="chapter-wish"></div>
 </div>
 
 <!-- 暂停界面 -->

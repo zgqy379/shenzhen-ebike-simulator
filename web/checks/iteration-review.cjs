@@ -146,7 +146,7 @@ async function classicDesktop(browser, base) {
   }, RECT_JS);  metrics.classicResult844 = { vh: res.vh, panelScroll: res.panelScroll, panelClient: res.panelClient, fit: res.fit, btnAgainBottom: res.rects['btn-again'] && res.rects['btn-again'].bottom, endingBottom: res.rects['result-ending'] && res.rects['result-ending'].bottom };
   check('C-07 经典 844×390 结算：标题/数据/存档码/两按钮全部在一屏内，无需内部滚动（修复前按钮被挤出）', res.fit === true && res.panelScroll <= res.panelClient + 2, metrics.classicResult844);
   const resProg = await page.evaluate(() => document.getElementById('result-chronicle').textContent);
-  check('C-16 经典结算展示事件进度 X/80 与结局解锁 X/7', /事件进度 \d+ \/ 80/.test(resProg) && /结局解锁 \d+ \/ 7/.test(resProg), { text: resProg.slice(0, 120) });
+  check('C-16 经典结算展示事件进度 X/100 与结局解锁 X/7', /事件进度 \d+ \/ 100/.test(resProg) && /结局解锁 \d+ \/ 7/.test(resProg), { text: resProg.slice(0, 120) });
   await shot(page, 'classic-result-844x390.png');
   const contrastInfo = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, faint: (() => { const el = document.querySelector('.result-stat .k'); return el ? getComputedStyle(el).color : ''; })(), sub: (() => { const el = document.getElementById('result-sub'); return getComputedStyle(el).color; })() }));
   await page.close();

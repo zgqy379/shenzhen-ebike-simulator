@@ -2,8 +2,8 @@
 //
 //   cd web/checks && node virtual-playtest-long.cjs        （约 25 分钟，真实时间）
 //
-// 做法：不借助任何传送/跳关/人工输入，点「全程线 6 趟 · 4.8 km」按钮后只按住虚拟油门（throttle=1、steer=0），
-//       让模拟器自己的物理/路段/推行/换电/章节/天气/时钟/见闻录系统连续跑完 6 趟 4800 m 直到结算，
+// 做法：不借助任何传送/跳关/人工输入，点「全程线 6 趟 · 5.6 km」按钮后只按住虚拟油门（throttle=1、steer=0），
+//       让模拟器自己的物理/路段/推行/换电/章节/天气/时钟/见闻录系统连续跑完 6 趟 5622 m 直到结算，
 //       每 2 s 采样一次，记录每趟用时、章节卡标题、天气切换、时钟推进、电量与心态、见闻录、帧率与错误。
 // 产物：验收/M0/Web长局-20261220/virtual-playtest-long.json + shots/vpl-*.png
 const { chromium } = require('playwright-core');
@@ -55,11 +55,12 @@ async function main() {
     let lastLeg = 1; let lastClockKey = null; let maxSpeed = 0; let sawPush = false; let finished = false;
     const shotsTaken = new Set(); let shotS4Rain = false;
     let init = await page.evaluate(() => ({ st: window.__play.getState(), hud: window.__play.getHud(), mode: window.__play.getModeInfo(), weather: window.__play.getWeather() }));
+    const TOTAL = init.mode.totalDistance; // 与 sim.js LONG_TOTAL_LENGTH 同步（5622 m ≈ 5.6 km）
     const startClock = init.st.clockSec; const startBattery = init.st.battery; const startStatus = init.st.status;
     legTimeline.push({ leg: 1, t: 0, wall: 0, clockSec: Math.round(init.st.clockSec), title: init.hud.chapterTitle, chapterMeta: init.hud.chapterMeta, battery: +init.st.battery.toFixed(1), status: init.st.status, weather: init.weather.selection && init.weather.selection.weather });
     chapterSeen.push({ leg: 1, title: init.hud.chapterTitle, meta: init.hud.chapterMeta });
     await sleep(400);
-    await shot('vpl-01-第1趟-下班出发-晴天.png', '长局第 1 趟开场：章节卡「第 1 趟 · 下班出发」+ 4800 m 进度条');
+    await shot('vpl-01-第1趟-下班出发-晴天.png', '长局第 1 趟开场：章节卡「第 1 趟 · 下班出发」+ 5622 m 进度条');
     shotsTaken.add(1);
 
     while (Date.now() - t0 < 2200000) {
@@ -84,7 +85,7 @@ async function main() {
       await sleep(2000);
     }
     const wallSec = +((Date.now() - t0) / 1000).toFixed(1);
-    if (finished) { await sleep(900); await shot('vpl-08-长局结算.png', '长局虚拟试玩结算：4800 m / 全程 6/6 趟 / 体面的一天'); }
+    if (finished) { await sleep(900); await shot('vpl-08-长局结算.png', '长局虚拟试玩结算：5622 m / 全程 6/6 趟 / 体面的一天'); }
     const fin = await page.evaluate(() => ({ st: window.__play.getState(), hud: window.__play.getHud(), app: window.__play.getAppPhase(), stats: window.__play.stats(), mode: window.__play.getModeInfo(), chron: window.__play.getChronicle(), best: JSON.parse(localStorage.getItem('szdq_web_best_v2') || 'null'), statsHtml: document.getElementById('result-stats') ? document.getElementById('result-stats').textContent : '', chronText: document.getElementById('result-chronicle') ? document.getElementById('result-chronicle').textContent : '', kicker: document.getElementById('result-kicker') ? document.getElementById('result-kicker').textContent : '' }));
     const fpsList = samples.map(s => s.fps).filter(v => v > 0);
     const finalClockKey = timeKeyOf(fin.st.clockSec);
@@ -99,12 +100,12 @@ async function main() {
     const F = rec.metrics.ride.final;
 
     check('长局虚拟试玩·完整一局：仅按住虚拟油门（无传送/跳关/人工输入）从开始跑到结算，真实耗时落在 20–35 分钟（1200–2100 s）',
-      finished === true && fin.hud.resultVisible === true && wallSec >= 1200 && wallSec <= 2100 && F.distance === 4800 && F.legsCompleted === 6 && F.totalLegs === 6 && F.leg === 6 && (F.crashes || 0) === 0,
+      finished === true && fin.hud.resultVisible === true && wallSec >= 1200 && wallSec <= 2100 && F.distance === TOTAL && F.legsCompleted === 6 && F.totalLegs === 6 && F.leg === 6 && (F.crashes || 0) === 0,
       { wallSec, wallMin: +(wallSec / 60).toFixed(2), finished, distance: F.distance, legs: `${F.legsCompleted}/${F.totalLegs}`, crashes: F.crashes, ending: rec.metrics.ride.ending });
 
     const legsOk = legTimeline.length === 6 && legTimeline.every((l, i) => l.leg === i + 1 && /^第 \d+ 趟 · /.test(l.title || '')) && chapterSeen.length === 6;
     const weatherSeq = ['clear', 'cloudy', 'light-rain', 'storm', 'thunder', 'typhoon'];
-    check('长局虚拟试玩·六趟章节与六种天气：第 1→6 趟依次推进（每趟 800 m 压缩街区），天气按 晴→多云→小雨→暴雨→雷暴→台风前 切换，每趟开场章节卡可见',
+    check('长局虚拟试玩·六趟章节与六种天气：第 1→6 趟依次推进（每趟 937 m＝800 m 主线 +137 m 延伸段），天气按 晴→多云→小雨→暴雨→雷暴→台风前 切换，每趟开场章节卡可见',
       legsOk && weatherSeq.every((w, i) => legTimeline[i] && legTimeline[i].weather === w) && weatherSeq.every(w => fin.st.longWeathers.includes(w)) && F.longWeathers.length === 6 && F.legSplits.length === 6 && rec.metrics.ride.chapterSeen.every(c => c.title && c.meta),
       { legs: legTimeline.map(l => ({ leg: l.leg, wall: l.wall, title: l.title, weather: l.weather, battery: l.battery, status: l.status, swaps: l.swaps })), chapterSeen, weatherKeys, longWeathers: F.longWeathers, splits: F.legSplits.length });
 
@@ -114,13 +115,13 @@ async function main() {
       Math.abs(ratio - 0.2) / 0.2 <= 0.15 && fin.st.longTimes.length >= 3 && fin.st.longTimes.includes('day') && fin.st.longTimes.includes('night') && gameMin > 240 && gameMin < 420,
       { wallSec, startClock: Math.round(startClock), finalClock: Math.round(fin.st.clockSec), gameMinutes: +gameMin.toFixed(1), minutesPerRealSec: +ratio.toFixed(4), longTimes: fin.st.longTimes, timeKeys: rec.metrics.ride.timeKeys });
 
-    const longAll = ['全程·下班出发', '全程·云起绕路', '全程·黄昏落雨', '全程·蓝调暴雨', '全程·入夜雷暴', '全程·台风前收工', '全程·六种天气走一遭', '全程·六趟 4.8 km 骑完'];
-    check('长局虚拟试玩·见闻录：8 条全程线专属见闻（6 趟 + 六种天气 + 六趟 4.8 km）全部解锁并写入跨局见闻录；同时正常解锁路段/时令等常规见闻',
+    const longAll = ['全程·下班出发', '全程·云起绕路', '全程·黄昏落雨', '全程·蓝调暴雨', '全程·入夜雷暴', '全程·台风前收工', '全程·六种天气走一遭', '全程·六趟 5.6 km 骑完'];
+    check('长局虚拟试玩·见闻录：8 条全程线专属见闻（6 趟 + 六种天气 + 六趟 5.6 km）全部解锁并写入跨局见闻录；同时正常解锁路段/时令等常规见闻',
       longAll.every(t => F.chronicle.includes(t) && rec.metrics.ride.crossLong.includes(t)) && F.chronicleLong.length === 8 && F.chronicle.length >= 16,
       { longUnlocked: F.chronicleLong, totalRunChronicle: F.chronicle.length, crossLong: rec.metrics.ride.crossLong.length });
 
-    check('长局虚拟试玩·数值与结算：中途换电 5 次后电量仍有余量、心态 ≥70、无罚款；结局「体面的一天」；结算页 4800 m / 全程 6 / 6 趟 / 中途换电 5 次 / 长局最佳记录',
-      fin.hud.resultEnding === '体面的一天' && F.fines === 0 && F.status >= 70 && F.battery > 0 && F.swaps === 5 && /全程线 6 \/ 6 趟/.test(rec.metrics.ride.kicker) && /4800 m/.test(rec.metrics.ride.statsHtml) && /6 \/ 6 趟/.test(rec.metrics.ride.statsHtml) && /5 次/.test(rec.metrics.ride.statsHtml) && /长局最快到家/.test(rec.metrics.ride.chronText) && rec.metrics.ride.best && rec.metrics.ride.best.longRuns === 1,
+    check('长局虚拟试玩·数值与结算：中途换电 5 次后电量仍有余量、心态 ≥70、无罚款；结局「体面的一天」；结算页 5622 m / 全程 6 / 6 趟 / 中途换电 5 次 / 长局最佳记录',
+      fin.hud.resultEnding === '体面的一天' && F.fines === 0 && F.status >= 70 && F.battery > 0 && F.swaps === 5 && /全程线 6 \/ 6 趟/.test(rec.metrics.ride.kicker) && new RegExp(`${TOTAL} m`).test(rec.metrics.ride.statsHtml) && /6 \/ 6 趟/.test(rec.metrics.ride.statsHtml) && /5 次/.test(rec.metrics.ride.statsHtml) && /长局最快到家/.test(rec.metrics.ride.chronText) && rec.metrics.ride.best && rec.metrics.ride.best.longRuns === 1,
       { ending: fin.hud.resultEnding, battery: F.battery, status: F.status, fines: F.fines, swaps: F.swaps, kicker: rec.metrics.ride.kicker, stats: rec.metrics.ride.statsHtml, best: rec.metrics.ride.best && { longRuns: rec.metrics.ride.best.longRuns, longBestTime: rec.metrics.ride.best.longBestTime, bestTime: rec.metrics.ride.best.bestTime } });
 
     check('长局虚拟试玩·稳定性：全程无控制台错误 / 页异常 / 失败请求，无自动降档，帧率可玩（平均 ≥20 fps）',

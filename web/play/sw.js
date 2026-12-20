@@ -2,7 +2,7 @@
 // 首包瘦身（2026-12-18）：安装阶段只预缓存「核心壳」（HTML / JS / JSON / 字体 / wasm，约 6 MB），
 // 激活并接管页面后在后台分批预热大体积素材（贴图 jpg / 模型 glb / 音频 ogg，precache-manifest-assets.json）。
 // 策略：缓存优先、运行时同源 GET 回填；导航请求离线回退 index.html；Range 请求走网络。
-const CACHE = 'szdq-web-play-v11';
+const CACHE = 'szdq-web-play-v13';
 const CORE = [
   './',
   './index.html',
@@ -12,12 +12,15 @@ const CORE = [
   './precache-manifest-assets.json',
   './src/main.js',
   './src/sim.js',
+  './src/street_dressing.js',
+  './src/hero_fx.js',
   './src/events46.js',
   './src/codex.js',
   './src/config.js',
   './src/input.js',
   './src/hud.js',
   './src/audio.js',
+  './src/voice.js',
   './src/climate.js',
   './src/climate_fx.js',
   './src/traffic.js',

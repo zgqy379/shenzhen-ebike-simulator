@@ -1,0 +1,24 @@
+[PASS] 主角骑手·Antony 蒙皮 GLB 已接入经典线（非程序化兜底）：35,114 三角面 / 7 个蒙皮 primitive / ≥19 根映射骨骼  {"glb":true,"fallbackProcedural":false,"tris":35114,"skinned":7,"bones":20}
+[PASS] 主角骑手·全盔随头骨联动（helmetRig 挂到 mixamorig_Head_* 骨骼，不再悬浮或丢盔）  {"helmetAttached":true,"helmetParent":"mixamorig_Head_06","headJoint":[0.002,1.439,0.199]}
+[PASS] 主角骑手·IK 贴合：双手到车把握点误差 ≤ 3 cm、双脚到踏板踝点误差 ≤ 1 cm  {"lHand":0.018,"rHand":0.005,"lFoot":0,"rFoot":0}
+[PASS] 主角电鸡·程序化精度细化在位：后轮毂电机鼓包 + 车削轮辋/胎纹贴图（wheelMotor / 三角面与网格预算）  {"wheelMotor":true,"heroTrisApprox":69356,"heroMeshes":124}
+[PASS] 行人 v3.1：40 人 10 类 / 20 个 InstancedMesh / 部件口径不变（帽盔≥12、反光背心≥7、红领巾≥4、鞋 80、狗≥3、扫帚≥3），四肢改圆角胶囊不改计数  {"count":40,"drawCalls":20,"detail":{"version":"v3.1","limbs":"capsule","torso":[6,14],"head":[16,12],"leg":[4,12],"arm":[4,10]},"parts":{"hair":true,"hat":15,"vest":7,"scarf":4,"shoes":80,"dogs":3,"brooms":3}}
+[PASS] AI 车流口径不变：12 辆 / delivery 与 commuter 两类均在 / 2 辆逆行 / 巡航状态机  {"count":12,"kinds":{"delivery":9,"commuter":3},"wrongWay":2,"states":{"cruise":10,"overtake":2}}
+[PASS] 常驻街景道具 427 件计数口径不变（共享单车轮胎提分段不改实例数）  {"total":427,"bikes":36}
+[shot] mp-01-主角骑手-白天追尾.png
+[PASS] 视角互斥·追尾：GLB 坐姿骑手可见  {"riderVisible":true,"cam":"chase"}
+[PASS] 视角互斥·第一人称：骑手（含头盔/蒙皮网格）与风挡隐藏，不穿镜头  {"riderVisible":false,"shieldVisible":false,"cam":"first"}
+[shot] mp-02-第一人称-骑手隐藏.png
+[PASS] 视角互斥·切回追尾：骑手恢复可见  {"riderVisible":true}
+[shot] mp-03-主角骑手-侧视近景.png
+[shot] mp-04-主角-前34近景.png
+[shot] mp-05-电鸡后轮-轮辋电机近景.png
+[PASS] 雨夜联动·雨披与车灯：poncho=true / ponchoMesh=true（挂在新的 rider 组上不丢）+ GLB 骑手可见 + 车灯光束/地面光斑亮起  {"weather":"night-rain","poncho":true,"ponchoMesh":true,"spray":true,"lamp":true,"beam":true,"pool":true,"glb":true,"riderVisible":true}
+[shot] mp-06-雨夜骑行-雨披骑手.png
+[shot] mp-07-雨夜骑行-侧视近景.png
+[shot] mp-08-行人v31-近景.png
+[shot] mp-09-AI车流-雨夜近景.png
+[PASS] 性能预算（桌面·白天晴·均值 12 采样）：fps 均值 ≥ 20 / draw calls 均值 ≤ 2300 / 三角面均值 ≤ 2.4M / 未触发自动降档  {"fpsAvg":23.42,"fpsMin":16.1,"callsAvg":2163,"callsMax":3124,"trisAvg":2198290,"trisMax":2879499,"autoDegraded":false,"samples":["16.2|3124|2879499","16.1|2149|2108897","16.1|3124|2879499","19.6|2106|2089087","19.6|1958|2065173","27.6|1917|2045403","27.6|1035|1296617","28.4|2842|2813983","28.4|1917|2045403","28.2|1915|2045379","26.6|1959|2065185","26.6|1913|2045355"]}
+[shot] mp-10-运行态-性能采样帧.png
+--- 汇总 ---
+模型精度验收 12/12 通过；截图 10 张；控制台错误 0 / 页面异常 0 / 失败请求 0

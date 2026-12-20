@@ -1,30 +1,43 @@
 {
-  "ranAt": "2026-12-20T09:55:18.088Z",
+  "ranAt": "2026-12-20T15:14:40.801Z",
   "lite": false,
   "checks": [
     {
-      "name": "经典+全程·见闻录体量：45 条事件见闻 + 25 条街坊见闻 + 8 条全程线专属 = 78 条，无重名（对齐 M3「见闻录 60+」）",
+      "name": "经典+全程·见闻录体量：65 条事件见闻 + 25 条街坊见闻 + 10 条全程线专属 = 100 条，无重名（对齐 M3「见闻录 60+」）",
       "ok": true,
       "detail": {
-        "event": 45,
-        "codex": 33,
-        "long": 8,
+        "event": 65,
+        "codex": 35,
+        "long": 10,
         "overlap": 0,
-        "total": 78
+        "total": 100
       }
     },
     {
-      "name": "经典+全程·街坊/长局见闻可达性：33 条（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气 + 8 全程线）逐条可由对应条件解锁；未满 20 秒/已拥有/短线不误触发长局条目",
+      "name": "经典+全程·街坊/长局见闻可达性：35 条（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气 + 10 全程线）逐条可由对应条件解锁；未满 20 秒/已拥有/短线不误触发长局条目",
       "ok": true,
       "detail": {
-        "reached": 33,
+        "reached": 35,
         "missing": [],
         "belowDwell": 0,
         "alreadyHave": 0,
-        "longFull": 8,
+        "longFull": 10,
         "shortNoLong": 0,
-        "longLeg1Only": "long-leg1"
+        "longLeg1Only": "long-leg1",
+        "wishEdge": "long-wish3"
       }
+    },
+    {
+      "name": "全程·归人六愿：6 趟各 1 个顺路心愿（4 趟买店 + 1 趟平安 + 1 趟好心情到家），id 唯一、标题/提示非空",
+      "ok": true,
+      "detail": [
+        "1:wish-sugar:buy:sugar",
+        "2:wish-tea:buy:tea",
+        "3:wish-ball:buy:ball",
+        "4:wish-safe:safe",
+        "5:wish-conv:buy:conv",
+        "6:wish-home:home"
+      ]
     },
     {
       "name": "经典·实机：依次进入 S1–S5 五段，5 条路段见闻写入本局见闻录（含 toast 提示来源）",
@@ -62,16 +75,16 @@
       "ok": true,
       "detail": {
         "season": {
-          "summer": 7.299999999999979,
-          "spring": 1.5166666666666662
+          "summer": 7.916666666666644,
+          "spring": 1.4999999999999996
         },
         "time": {
-          "day": 7.299999999999979,
-          "golden": 1.5166666666666662
+          "day": 7.916666666666644,
+          "golden": 1.4999999999999996
         },
         "condition": {
-          "clear": 7.299999999999979,
-          "light-rain": 1.5166666666666662
+          "clear": 7.916666666666644,
+          "light-rain": 1.4999999999999996
         }
       }
     },
@@ -106,7 +119,7 @@
         "wallet": 50,
         "fines": 0,
         "crashes": 0,
-        "clockSec": 66034,
+        "clockSec": 66028,
         "hasSnack": false
       }
     },
@@ -119,7 +132,7 @@
         "wallet": 50,
         "fines": 0,
         "crashes": 2,
-        "clockSec": 66060,
+        "clockSec": 66054,
         "hasSnack": false
       }
     },
@@ -132,7 +145,7 @@
         "wallet": -50,
         "fines": 2,
         "crashes": 0,
-        "clockSec": 66058,
+        "clockSec": 66059,
         "hasSnack": false
       }
     },
@@ -171,7 +184,7 @@
         "wallet": 50,
         "fines": 0,
         "crashes": 0,
-        "clockSec": 66040,
+        "clockSec": 66037,
         "hasSnack": true
       }
     },
@@ -395,10 +408,10 @@
   "failedResponses": [],
   "metrics": {
     "chroniclePool": {
-      "event": 45,
-      "codex": 33,
+      "event": 65,
+      "codex": 35,
       "overlap": [],
-      "total": 78,
+      "total": 100,
       "placeholderInConfig": 1,
       "eventTitles": [
         "机动车道上的骑手",
@@ -433,6 +446,22 @@
         "收摊肠粉",
         "认路",
         "雨衣",
+        "校门口让行",
+        "桥下预判",
+        "喊停快递车",
+        "婚车队伍",
+        "戴好头盔",
+        "听指挥绕行",
+        "帮店主收棚",
+        "绕开反涌",
+        "借出雨衣",
+        "村口荔枝",
+        "修车摊打气",
+        "帮环卫阿姨照亮",
+        "让小哥先放",
+        "裁缝铺穿针",
+        "停车捡手机",
+        "擦干后视镜",
         "木棉花开",
         "凤凰花开",
         "秋日晴空",
@@ -445,12 +474,16 @@
         "深圳湾晚霞",
         "霓虹雨夜",
         "天台灯火",
-        "桥下光柱"
+        "桥下光柱",
+        "雨后倒影",
+        "灯光长廊",
+        "榕树下的粤剧",
+        "雨后的晚风"
       ]
     },
     "codexReachable": {
-      "total": 33,
-      "reached": 33,
+      "total": 35,
+      "reached": 35,
       "missing": [],
       "shops": [
         "sugar",
@@ -469,10 +502,13 @@
         "long-leg5",
         "long-leg6",
         "long-weather",
-        "long-all"
+        "long-all",
+        "long-wish3",
+        "long-wish6"
       ],
       "shortNoLong": 0,
-      "longLeg1Only": "long-leg1"
+      "longLeg1Only": "long-leg1",
+      "wishEdge": "long-wish3"
     },
     "sectionUnlock": {
       "visitedSections": [
@@ -590,16 +626,16 @@
     },
     "climateAccum": {
       "season": {
-        "summer": 7.299999999999979,
-        "spring": 1.5166666666666662
+        "summer": 7.916666666666644,
+        "spring": 1.4999999999999996
       },
       "time": {
-        "day": 7.299999999999979,
-        "golden": 1.5166666666666662
+        "day": 7.916666666666644,
+        "golden": 1.4999999999999996
       },
       "condition": {
-        "clear": 7.299999999999979,
-        "light-rain": 1.5166666666666662
+        "clear": 7.916666666666644,
+        "light-rain": 1.4999999999999996
       }
     },
     "classicResult": {
@@ -641,7 +677,7 @@
           "wallet": 50,
           "fines": 0,
           "crashes": 0,
-          "clockSec": 66034,
+          "clockSec": 66028,
           "hasSnack": false
         }
       },
@@ -652,7 +688,7 @@
           "wallet": 50,
           "fines": 0,
           "crashes": 2,
-          "clockSec": 66060,
+          "clockSec": 66054,
           "hasSnack": false
         }
       },
@@ -663,7 +699,7 @@
           "wallet": -50,
           "fines": 2,
           "crashes": 0,
-          "clockSec": 66058,
+          "clockSec": 66059,
           "hasSnack": false
         }
       },
@@ -696,7 +732,7 @@
           "wallet": 50,
           "fines": 0,
           "crashes": 0,
-          "clockSec": 66040,
+          "clockSec": 66037,
           "hasSnack": true
         }
       }
@@ -1050,8 +1086,8 @@
     }
   },
   "summary": {
-    "total": 19,
-    "passed": 19,
+    "total": 20,
+    "passed": 20,
     "failed": 0,
     "consoleErrors": 0,
     "pageErrors": 0,

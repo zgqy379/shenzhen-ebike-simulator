@@ -1,0 +1,21 @@
+scenario,lufs_i,lufs_m_max,tpk_dbfs,lra,dry_sample_peak_dbfs,guard_engaged,compliance_lufs,compliance_peak,delta_lufs_vs_p51,estimate,note
+S1-晴,-25.5,-23.6,-14.1,0.6,-14.14,False,True,True,0.4,False,S1 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）
+S1-暴雨,-22.9,-21.7,-12.8,0.4,-13.13,False,True,True,3.0,False,S1 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）
+S2-晴,-25.6,-23.4,-13.7,0.7,-13.77,False,True,True,0.2,False,S2 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）
+S2-暴雨,-23.0,-21.7,-13.3,0.3,-13.28,False,True,True,2.8,False,S2 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）
+S3-晴,-25.6,-23.4,-13.9,0.6,-13.97,False,True,True,0.1,False,S3 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）
+S3-暴雨,-22.9,-21.7,-12.9,0.3,-12.89,False,True,True,2.8,False,S3 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）
+S4-晴,-25.2,-23.5,-11.6,0.5,-11.58,False,True,True,0.2,False,S4 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）
+S4-暴雨,-22.7,-21.7,-10.8,0.3,-10.77,False,True,True,2.7,False,S4 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）
+S5-晴,-24.4,-21.9,-13.3,1.1,-13.32,False,True,True,0.5,False,S5 晴稳态骑行：配乐组 + 环境组 + 25km/h 电机质感层（离线干声）
+S5-暴雨,-22.1,-20.5,-11.7,0.6,-11.78,False,True,True,2.8,False,S5 暴雨：重雨环境层（母带后）×0.70 + 雨噪 0.10·rain^1.25 + 电机（离线）
+事件张力-S3,-24.8,-19.5,-8.7,3.9,-8.82,False,True,True,0.9,False,S3 触发事件：紧张层抬升 + R01 无人机/喊话叠加
+菜单-menu,-28.0,-25.6,-16.1,0.7,-16.11,False,False,True,,False,主菜单背景（与 Windows P5.1 无对应项，仅观测）
+结算-result,-24.7,-22.0,-13.8,1.2,-13.84,False,True,True,,False,结算页：release 层主导，环境菜单组，电机关
+暂停-paused,-36.6,-34.5,-25.0,0.7,-25.09,False,False,True,,False,暂停：音乐 ×0.28，环境 ×0.30，电机门控关闭
+拍照-photo,-31.4,-29.4,-13.6,0.7,-13.62,False,False,True,,False,拍照模式：音乐 ×0.50，环境 ×0.55，快门
+极端叠加,-23.7,-14.6,-6.2,6.7,-6.22,False,True,True,0.3,False,S3 骑行 + 无人机/喊话 + 雷击(0.35) + 碰撞/摔倒，验总线余量
+city-day-S1,-25.4,-23.5,-13.1,0.6,-13.07,False,True,True,,True,城市线 白天 · S1 园区段稳态（离线按 city_main.js 映射复现，mood=day 权重）
+city-dusk-S2,-25.2,-23.1,-13.5,0.7,-13.55,False,True,True,,True,城市线 黄昏 · S2 主干道段（路遇弹出→张力，mood=dusk 权重）
+city-night-S5,-24.6,-22.2,-13.0,1.0,-13.02,False,True,True,,True,城市线 入夜 · S5 村口段（mood=night 权重：抬 release 降节奏）
+city-rain-S4,-22.9,-21.4,-12.2,0.4,-12.25,False,True,True,,True,城市线 雨夜 · S4 骑楼段（mood=rain 权重 + rain 0.95 暴雨组×0.62 + 雨噪）

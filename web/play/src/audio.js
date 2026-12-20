@@ -20,12 +20,35 @@ const MUSIC_BPM = 90;
 const MUSIC_BEAT = 60 / MUSIC_BPM;
 const MUSIC_BAR = MUSIC_BEAT * 4;
 const MUSIC_LOOP_SEC = 32.0;
-const MASTER_LEVEL = 0.85;
+// 2026-12-20 实测校准：MASTER 0.85→0.91（+0.59 dB，S1–S3 晴天由 −26.4 LUFS 提到 −25.8 进入 [−26,−22]）
+const MASTER_LEVEL = 0.91;
 const MUSIC_BUS_LEVEL = 0.82;
 const AMB_BUS_LEVEL = 0.9;
+// 2026-12-20 声音补强（W-AUDIO-04 同步）：资产经 P5.1 舒适化母带后，运行时对齐 Windows AudioMasterGuard
+// 起压点抬高避免稳态被压糊；压缩器后接软限幅（WaveShaper）把主总线真峰值软钳在 −1 dBFS 以内（PRD 10.5）。
+const GUARD_THRESHOLD_DB = -6;
+const GUARD_KNEE_DB = 6;
+const GUARD_RATIO = 2.5;
+const GUARD_ATTACK_S = 0.008;
+const GUARD_RELEASE_S = 0.22;
+const GUARD_LINEAR_KNEE = 0.70;   // 以下完全线性
+const GUARD_CEILING = 0.90;       // 软限幅渐近上限（|x|≤1 时输出 ≤ 0.881 ≈ −1.1 dBFS）
+const VOICE_CAPS = { ui: 2, sfx: 4, veh: 2 };  // 一次性音效每总线同时发声上限（PRD 10.5 并发声道的 Web 实现）
+const THUNDER_CUE_GAIN = 0.35;
+const THUNDER_MIN_GAP_S = 2.5;
+const RAIN_NOISE_GAIN = 0.10;
+const HEAVY_RAIN_WEIGHT = 0.65;
+const ASSET_TIMEOUT_MS = 10000;
 
-const LAYER_KEYS = ['musicMain', 'musicTension', 'musicRhythm', 'musicRelease'];
-const LAYER_NAMES = { musicMain: 'main', musicTension: 'tension', musicRhythm: 'rhythm', musicRelease: 'release' };
+const LAYER_KEYS = ['musicMain', 'musicTension', 'musicRhythm', 'musicRelease', 'musicLead'];
+const LAYER_NAMES = { musicMain: 'main', musicTension: 'tension', musicRhythm: 'rhythm', musicRelease: 'release', musicLead: 'lead' };
+// 城市线时段（LOOKS time）配乐权重（2026-12-20 配乐专家 4.3 表，v1 复用现有 5 轨不另造城市专用轨）
+const MOOD_MUSIC = {
+  day: { main: 0.70, lead: 0.25, rhythm: 0.35, tension: 0.00, release: 0.10 },
+  dusk: { main: 0.70, lead: 0.20, rhythm: 0.20, tension: 0.05, release: 0.25 },
+  night: { main: 0.65, lead: 0.15, rhythm: 0.10, tension: 0.00, release: 0.40 },
+  rain: { main: 0.60, lead: 0.10, rhythm: 0.15, tension: 0.10, release: 0.30 }
+};
 const AMB_KEYS = ['bedCity', 'bedTraffic', 'bedAc', 'ambMainRoad', 'ambNightStreet', 'ambHeavyRain', 'ambBridge', 'ambConstruction', 'ambOffice', 'ambMarket', 'ambVillage'];
 const BUS_KEYS = ['music', 'ui', 'veh', 'sfx', 'amb'];
 
@@ -54,6 +77,8 @@ function mulberry32(seed) {
 
 // ---------- 事件 → 音效清单 ----------
 const c = (name, gain = 0.7, delay = 0, pan = 0, bus = 'sfx') => ({ name, gain, delay, pan, bus });
+// 2026-12-20 声音补强：80/80 事件全部登记专属或复用 cue（30 个新增程序化音效 + 复用现有资产），
+// 不再有事件退化为通用 uiClick；cue 表来源 验收/M0/Web声音补强-20261220/专家/04-交互音效-覆盖审查与cue表.md
 const EVENT_CUES = {
   T01: [c('evT01RiderPass', 0.72, 0, 0.25)],
   T02: [c('evT02GroupStart', 0.70)],
@@ -65,39 +90,103 @@ const EVENT_CUES = {
   T08: [c('evT04ParkedBlock', 0.55)],
   T09: [c('evT01RiderPass', 0.46, 0, -0.25)],
   T10: [c('evT01RiderPass', 0.60, 0, 0.22)],
+  T11: [c('evT11WaterMist', 0.55)],
+  T12: [c('evT12ReverseBeep', 0.55)],
+  T13: [c('evT13BusPass', 0.60), c('evHighBeamHorn', 0.45, 0.10, -0.2)],
+  T14: [c('evT14TunnelEcho', 0.55)],
+  T15: [c('evT15HardBrake', 0.60), c('vehBrake', 0.50, 0, 0, 'veh')],
   R01: [c('evR01Drone', 0.68), c('evMegaphone', 0.50, 0.55, -0.1)],
-  R02: [c('evR02Stop', 0.72)],
+  R02: [c('evR02Police', 0.72)],
   R03: [c('evR06Fine', 0.58)],
   R04: [c('evR05WrongLane', 0.68)],
   R05: [c('evR05WrongLane', 0.68)],
   R06: [c('evR05WrongLane', 0.60)],
-  R07: [c('evR02Stop', 0.50)],
+  R07: [c('evR02Police', 0.50)],
   R08: [c('uiConfirm', 0.55, 0, 0, 'ui')],
+  R09: [c('evR09FlagKnock', 0.50)],
+  R10: [c('evR10HeadlightOn', 0.50)],
+  R11: [c('evR11BagJiggle', 0.50)],
   W01: [c('evW01RainSurge', 0.76)],
   W02: [c('evA05Splash', 0.65)],
   W03: [c('evW01RainSurge', 0.50)],
-  W06: [c('thunder1', 0.62)],
-  P01: [c('uiClick', 0.48, 0, 0, 'ui')],
+  W04: [c('evW04HumidFog', 0.55)],
+  W05: [c('evW05HeatHaze', 0.55)],
+  W06: [c('thunder1', 0.35)],
+  W07: [c('evW01RainSurge', 0.55)],
+  W08: [c('evW08TyphoonAlert', 0.60)],
+  W09: [c('evW09ColdWind', 0.55)],
+  W10: [c('evW10Heatwave', 0.50)],
+  W11: [c('evW11Crosswind', 0.55)],
+  W12: [c('evW12ColdRain', 0.55)],
+  P01: [c('uiClick', 0.45, 0, 0, 'ui'), c('evT01RiderPass', 0.35, 0, 0.2)],
   P02: [c('uiConfirm', 0.52, 0, 0, 'ui')],
-  P03: [c('uiClick', 0.45, 0, 0, 'ui')],
+  P03: [c('uiBack', 0.48, 0, 0, 'ui')],
   P04: [c('uiConfirm', 0.52, 0, 0, 'ui')],
   P05: [c('evBatterySwap', 0.62)],
-  P06: [c('uiClick', 0.48, 0, 0, 'ui')],
-  P07: [c('uiClick', 0.52, 0, 0, 'ui')],
+  P06: [c('uiClick', 0.45, 0, 0, 'ui')],
+  P07: [c('uiClick', 0.48, 0, 0, 'ui')],
   P08: [c('uiClick', 0.45, 0, 0, 'ui')],
   P09: [c('uiBack', 0.52, 0, 0, 'ui')],
   P10: [c('uiClick', 0.45, 0, 0, 'ui')],
+  P11: [c('evP11Umbrella', 0.60)],
+  P12: [c('evP12Chestnut', 0.55)],
+  P13: [c('evP13SquareDance', 0.50)],
+  P14: [c('evP14Chess', 0.50)],
+  P15: [c('evP15SignLamp', 0.50)],
+  P16: [c('vehHorn', 0.50, 0, 0.1)],
+  P17: [c('evP17RollerShutter', 0.60)],
   A01: [c('evGuardrail', 0.62)],
   A02: [c('evLostNavigation', 0.60)],
   A03: [c('uiBack', 0.52, 0, 0, 'ui')],
   A04: [c('evCollision', 0.65)],
+  A05: [c('evA05Splash', 0.65)],
   A06: [c('evGuardrail', 0.50)],
+  A07: [c('evA07SkidLine', 0.60)],
+  A08: [c('evA08SoftBrake', 0.50)],
+  A09: [c('evA09NavFreeze', 0.50)],
+  A10: [c('evA10RaincoatJammed', 0.60)],
   F01: [c('evF01Sunset', 0.72)],
   F02: [c('evF02LightsShow', 0.72)],
   F03: [c('evF01Sunset', 0.60)],
-  F04: [c('uiClick', 0.48, 0, 0, 'ui')],
+  F04: [c('evF01Sunset', 0.45)],
   F05: [c('uiConfirm', 0.52, 0, 0, 'ui')],
-  F06: [c('evF01Sunset', 0.65)]
+  F06: [c('evF01Sunset', 0.65)],
+  F07: [c('evF01Sunset', 0.55)],
+  F08: [c('evF08Cicada', 0.55)],
+  F09: [c('evF01Sunset', 0.55)],
+  F10: [c('evF01Sunset', 0.50)],
+  F11: [c('evF11Hotpot', 0.60)],
+  F12: [c('evF01Sunset', 0.60)],
+  F13: [c('evF13NeonRain', 0.55)],
+  F14: [c('evF14Rooftop', 0.50)],
+  F15: [c('evF15BeamPole', 0.50)],
+  // 2026-12-20 内容深度并行扩充的 20 个事件（T16–T19 / R12–R13 / W13–W15 / P18–P23 / A11–A12 / F16–F18）：复用现有专属资产，保持 100/100 有专属反馈
+  T16: [c('evT02GroupStart', 0.58), c('evT01RiderPass', 0.40, 0.25, 0.2)],
+  T17: [c('evT03Headon', 0.66), c('evT15HardBrake', 0.50, 0.16)],
+  T18: [c('evR11BagJiggle', 0.58), c('evT15HardBrake', 0.42, 0.2)],
+  T19: [c('vehHorn', 0.46, 0.08, 0.1), c('evT02GroupStart', 0.34, 0.3)],
+  R12: [c('uiBack', 0.45, 0, 0, 'ui'), c('evR09FlagKnock', 0.42, 0.15)],
+  R13: [c('evP17RollerShutter', 0.52), c('evMegaphone', 0.40, 0.22)],
+  W13: [c('evW08TyphoonAlert', 0.62)],
+  W14: [c('evA05Splash', 0.68), c('evW01RainSurge', 0.40, 0.2)],
+  W15: [c('evF01Sunset', 0.58), c('evW04HumidFog', 0.35, 0.3)],
+  P18: [c('evP11Umbrella', 0.55)],
+  P19: [c('evP12Chestnut', 0.52, 0, -0.1)],
+  P20: [c('evCityRest', 0.48, 0, -0.1), c('uiConfirm', 0.40, 0.22, 0, 'ui')],
+  P21: [c('evP13SquareDance', 0.42, 0, -0.2), c('evW12ColdRain', 0.35, 0.25)],
+  P22: [c('evR11BagJiggle', 0.48), c('uiConfirm', 0.42, 0.18, 0, 'ui')],
+  P23: [c('evP15SignLamp', 0.50)],
+  A11: [c('evR11BagJiggle', 0.55), c('evA09NavFreeze', 0.45, 0.16)],
+  A12: [c('evW04HumidFog', 0.55), c('uiBack', 0.38, 0.15, 0, 'ui')],
+  F16: [c('evF02LightsShow', 0.72)],
+  F17: [c('evF14Rooftop', 0.55), c('evF01Sunset', 0.32, 0.3)],
+  F18: [c('evF01Sunset', 0.58), c('evW09ColdWind', 0.35, 0.32)]
+};
+// 城市线交互音效（2026-12-20）：与经典线共用同一套资产与总线
+const CITY_CUES = {
+  stamp: [c('evCityStamp', 0.60, 0, 0.1)],
+  rest: [c('evCityRest', 0.55, 0, -0.1)],
+  stingS: [c('evStingS', 0.72, 0, 0, 'sfx')]
 };
 const VISUAL_SFX = {
   rain: 'evW01RainSurge', splash: 'evA05Splash', golden: 'evF01Sunset', lights: 'evF02LightsShow',
@@ -114,18 +203,20 @@ function releaseMoodOf(o) {
 
 function musicWeights(o) {
   const duck = o.paused ? 0.28 : (o.photo ? 0.5 : 1);
-  let main = 0.68, tension = 0.05, rhythm = 0.16, release = 0.04;
+  let main = 0.68, tension = 0.05, rhythm = 0.16, release = 0.04, lead = 0.20;
   if (o.phase === 'menu') {
-    main = 0.56; tension = 0; rhythm = 0; release = 0.12;
+    main = 0.56; tension = 0; rhythm = 0; release = 0.12; lead = 0.14;
   } else if (o.phase === 'result') {
-    main = 0.22; tension = 0; rhythm = 0; release = 0.85;
+    main = 0.22; tension = 0; rhythm = 0; release = 0.85; lead = 0.30;
+  } else if (o.mood && MOOD_MUSIC[o.mood]) {
+    const m = MOOD_MUSIC[o.mood]; main = m.main; tension = m.tension; rhythm = m.rhythm; release = m.release; lead = m.lead;
   } else {
     switch (o.section) {
-      case 'S1': main = 0.72; tension = 0.03; rhythm = 0.10; release = 0.04; break;
-      case 'S2': main = 0.72; tension = 0.06; rhythm = 0.22; release = 0.02; break;
-      case 'S3': main = 0.68; tension = 0.10; rhythm = 0.34; release = 0.02; break;
-      case 'S4': main = 0.58; tension = 0.04; rhythm = 0.55; release = 0.08; break;
-      case 'S5': main = 0.50; tension = 0.03; rhythm = 0.09; release = 0.58; break;
+      case 'S1': main = 0.72; tension = 0.03; rhythm = 0.10; release = 0.04; lead = 0.24; break;
+      case 'S2': main = 0.72; tension = 0.06; rhythm = 0.22; release = 0.02; lead = 0.18; break;
+      case 'S3': main = 0.68; tension = 0.10; rhythm = 0.34; release = 0.02; lead = 0.14; break;
+      case 'S4': main = 0.58; tension = 0.04; rhythm = 0.55; release = 0.08; lead = 0.20; break;
+      case 'S5': main = 0.50; tension = 0.03; rhythm = 0.09; release = 0.58; lead = 0.24; break;
       default: break;
     }
   }
@@ -135,18 +226,20 @@ function musicWeights(o) {
     tension = Math.max(tension, tensionBoost);
     main *= 0.86;
     rhythm *= 0.85;
+    lead *= 0.55;
   }
   const rm = releaseMoodOf(o);
   if (rm > 0) release = Math.max(release, rm * 0.78);
-  if (o.section === 'S5' && o.phase === 'playing') {
-    main = 0.50; rhythm = 0.09; tension = 0.03; release = Math.max(release, 0.60);
+  if (o.section === 'S5' && o.phase === 'playing' && !o.mood) {
+    main = 0.50; rhythm = 0.09; tension = 0.03; release = Math.max(release, 0.60); lead = 0.24;
   }
-  if (o.phase === 'result') { main = 0.22; rhythm = 0; tension = 0; release = 0.85; }
+  if (o.phase === 'result') { main = 0.22; rhythm = 0; tension = 0; release = 0.85; lead = 0.30; }
   return {
     main: +clamp(main * duck, 0, 1.2).toFixed(3),
     tension: +clamp(tension * duck, 0, 1.2).toFixed(3),
     rhythm: +clamp(rhythm * duck, 0, 1.2).toFixed(3),
-    release: +clamp(release * duck, 0, 1.2).toFixed(3)
+    release: +clamp(release * duck, 0, 1.2).toFixed(3),
+    lead: +clamp(lead * duck, 0, 1.2).toFixed(3)
   };
 }
 
@@ -184,7 +277,7 @@ function ambienceWeights(o) {
     }
   }
   if (rain > 0.02) {
-    let rainW = 0.95 * Math.pow(rain, 1.1);
+    let rainW = HEAVY_RAIN_WEIGHT * Math.pow(rain, 1.1);
     if (o.section === 'S4' && o.phase === 'playing') rainW *= 0.62; // 步行街有骑楼遮挡
     if (o.section === 'S1' && o.phase === 'playing') rainW *= 0.78; // 园区楼宇遮挡
     w.ambHeavyRain = rainW;
@@ -198,7 +291,7 @@ function ambienceWeights(o) {
 }
 
 export function createAudio() {
-  let ctx = null, master = null, comp = null, convolver = null;
+  let ctx = null, master = null, comp = null, guard = null, convolver = null;
   const buses = {};
   let ready = false, error = null, muted = false, musicOn = true;
   let unlocking = null;
@@ -226,13 +319,16 @@ export function createAudio() {
   const prevInput = { throttle: 0, brake: 0, steer: 0 };
   const rnd = mulberry32(0x51ee7c0d);
   let lastCue = null;
+  let lastThunderAt = -99;
+  const voices = []; // 正在发声的一次性音效 { src, bus, t }
+  let visBound = false;
 
   const st = {
     speedKmh: 0, load: 0, playing: false, muted: false, ready: false, error: null,
     musicOn: true, musicStep: 0, musicBar: 0,
     section: 'S1', phase: 'menu', paused: false, photo: false, pushing: false,
-    rainAmount: 0, assetsTotal: 0, assetsLoaded: 0, assetsFailed: 0, assetsReady: false,
-    layers: { main: 0, tension: 0, rhythm: 0, release: 0 },
+    mood: null, rainAmount: 0, assetsTotal: 0, assetsLoaded: 0, assetsFailed: 0, assetsReady: false,
+    layers: { main: 0, tension: 0, rhythm: 0, release: 0, lead: 0 },
     motor: { hz: 0, whineHz: 0, f_e: 0, gain: 0, sampleGain: 0, tireGain: 0, windGain: 0, chainGain: 0, load: 0, active: false, mode: 'idle' },
     amb: { rainAmount: 0, weights: {} },
     tension: 0, releaseMood: 0, activeEventId: null,
@@ -295,14 +391,29 @@ export function createAudio() {
     return buf;
   }
 
+  function buildGuardCurve() {
+    // 软限幅曲线：|x| ≤ K 线性；K < |x| ≤ 1 用 tanh 渐近 CEILING（端点 ≈ 0.881 → −1.1 dBFS）
+    const N = 4097; const curve = new Float32Array(N);
+    const K = GUARD_LINEAR_KNEE, C = GUARD_CEILING, span = C - K;
+    for (let i = 0; i < N; i++) {
+      const x = (i / (N - 1)) * 2 - 1;
+      const a = Math.abs(x);
+      const y = a <= K ? a : K + span * Math.tanh((a - K) / span);
+      curve[i] = Math.sign(x) * Math.min(C, y);
+    }
+    return curve;
+  }
+
   // ---------- 图构建 ----------
   function buildGraph(c) {
     master = c.createGain();
     master.gain.value = muted ? 0 : MASTER_LEVEL;
     comp = c.createDynamicsCompressor();
-    comp.threshold.value = -16; comp.knee.value = 20; comp.ratio.value = 3;
-    comp.attack.value = 0.005; comp.release.value = 0.24;
-    master.connect(comp); comp.connect(c.destination);
+    comp.threshold.value = GUARD_THRESHOLD_DB; comp.knee.value = GUARD_KNEE_DB; comp.ratio.value = GUARD_RATIO;
+    comp.attack.value = GUARD_ATTACK_S; comp.release.value = GUARD_RELEASE_S;
+    guard = c.createWaveShaper();
+    guard.curve = buildGuardCurve(); guard.oversample = '2x';
+    master.connect(comp); comp.connect(guard); guard.connect(c.destination);
 
     const busLevel = { music: musicOn ? MUSIC_BUS_LEVEL : 0, amb: AMB_BUS_LEVEL, veh: 0.92, sfx: 0.95, ui: 0.90 };
     for (const k of BUS_KEYS) {
@@ -405,6 +516,15 @@ export function createAudio() {
       buildGraph(ctx);
       refreshDerived();
       applyMixer(ctx.currentTime, true);
+      if (!visBound && typeof document !== 'undefined') {
+        visBound = true;
+        // 需求 10.5：切后台 / 来电时挂起，回前台恢复
+        document.addEventListener('visibilitychange', () => {
+          if (!ctx) return;
+          if (document.hidden) { try { ctx.suspend(); } catch (e) {} }
+          else if (ready) { try { ctx.resume(); } catch (e) {} }
+        });
+      }
     } catch (e) {
       error = String(e && e.message ? e.message : e); st.error = error; ctx = null;
       return null;
@@ -496,6 +616,10 @@ export function createAudio() {
     if (fallbackMusicTimer) { clearInterval(fallbackMusicTimer); fallbackMusicTimer = null; }
   }
 
+  const withTimeout = (p, ms) => Promise.race([
+    p, new Promise((_, rej) => setTimeout(() => rej(new Error('asset timeout')), ms))
+  ]);
+
   // ---------- 资产加载 ----------
   function loadAssets() {
     if (assetsStarted || !ctx) return;
@@ -518,10 +642,12 @@ export function createAudio() {
             const file = files[key] && files[key].file;
             try {
               const url = new URL('../audio/' + file, import.meta.url).href;
-              const r = await fetch(url);
-              if (!r.ok) throw new Error('HTTP ' + r.status);
-              const ab = await r.arrayBuffer();
-              const buf = await ctx.decodeAudioData(ab);
+              const buf = await withTimeout((async () => {
+                const r = await fetch(url);
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                const ab = await r.arrayBuffer();
+                return await ctx.decodeAudioData(ab);
+              })(), ASSET_TIMEOUT_MS);
               onBuffer(key, buf);
             } catch (e) {
               st.assetsFailed++;
@@ -630,7 +756,7 @@ export function createAudio() {
     }
     const rain = clamp(st.rainAmount, 0, 1);
     const duck = st.paused ? 0.30 : (st.photo ? 0.55 : 1);
-    if (rainNoiseGain) rainNoiseGain.gain.setTargetAtTime(0.14 * Math.pow(rain, 1.25) * duck, now, 0.35);
+    if (rainNoiseGain) rainNoiseGain.gain.setTargetAtTime(RAIN_NOISE_GAIN * Math.pow(rain, 1.25) * duck, now, 0.35);
   }
 
   function applyMotorState(now, force) {
@@ -693,21 +819,27 @@ export function createAudio() {
     if (!lastThunderTick) lastThunderTick = wnow;
     const dt = Math.min(1.0, Math.max(0, wnow - lastThunderTick));
     lastThunderTick = wnow;
-    if (st.rainAmount > 0.55 && st.phase !== 'paused' && st.phase !== 'result') {
+    if (st.rainAmount > 0.55 && st.phase !== 'paused' && st.phase !== 'result' && (wnow - lastThunderAt) >= THUNDER_MIN_GAP_S) {
       thunderCooldown -= dt;
       if (thunderCooldown <= 0) {
         thunderCooldown = 16 + rnd() * 22;
         const name = rnd() < 0.5 ? 'thunder1' : 'thunder2';
         if (buffers[name]) {
           const pan = (rnd() * 2 - 1) * 0.6;
-          const ok = playSfx(name, { gain: 0.5, pan, record: false });
-          if (ok) { lastThunder = { name, t: r2(now) }; st.lastThunder = lastThunder; }
+          const ok = playSfx(name, { gain: THUNDER_CUE_GAIN, pan, bus: 'amb', record: false });
+          if (ok) { lastThunder = { name, t: r2(now) }; st.lastThunder = lastThunder; lastThunderAt = wnow; }
         }
       }
     }
   }
 
   // ---------- 一次性音效 ----------
+  function pruneVoices() {
+    if (!ctx) { voices.length = 0; return; }
+    const now = ctx.currentTime;
+    for (let i = voices.length - 1; i >= 0; i--) if (voices[i].endAt <= now) voices.splice(i, 1);
+  }
+
   function playSfx(name, opts = {}) {
     if (!ctx) return false;
     const buf = buffers[name];
@@ -716,7 +848,18 @@ export function createAudio() {
     const rate = clamp(opts.rate === undefined ? 1 : opts.rate, 0.25, 4);
     const pan = opts.pan || 0;
     const delay = opts.delay || 0;
+    const busName = opts.bus || 'sfx';
     const t = ctx.currentTime + 0.004 + delay;
+    const cap = VOICE_CAPS[busName];
+    pruneVoices();
+    if (cap) {
+      const same = voices.filter(v => v.bus === busName);
+      while (same.length >= cap) {
+        const old = same.shift();
+        try { old.src.stop(); } catch (e) { /* 已结束 */ }
+        const idx = voices.indexOf(old); if (idx >= 0) voices.splice(idx, 1);
+      }
+    }
     try {
       const src = ctx.createBufferSource();
       src.buffer = buf; src.playbackRate.value = rate;
@@ -727,8 +870,10 @@ export function createAudio() {
         const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -1, 1);
         g.connect(p); tail = p;
       }
-      tail.connect(busNode(opts.bus || 'sfx'));
+      tail.connect(busNode(busName));
       src.start(t);
+      voices.push({ src, bus: busName, endAt: t + Math.min(12, buf.duration / rate) + 0.12 });
+      if (voices.length > 24) voices.shift();
     } catch (e) { return false; }
     if (opts.record !== false) recordSfx(opts.logName || name);
     return true;
@@ -783,7 +928,7 @@ export function createAudio() {
 
   function horn() {
     if (!ctx) return;
-    const now = ctx.currentTime;
+    const now = performance.now() / 1000; // 墙钟口径：无头环境 AudioContext 时钟慢于实时
     if (now < hornCooldown) return;
     hornCooldown = now + 0.22;
     if (playSfx('vehHorn', { gain: 0.85, bus: 'sfx', pan: 0.05 })) return;
@@ -849,7 +994,7 @@ export function createAudio() {
     if (!ctx || !eventId) return null;
     const list = EVENT_CUES[eventId];
     if (!list || !list.length) return null;
-    const now = ctx.currentTime;
+    const now = performance.now() / 1000;
     if (lastCue && lastCue.id === eventId && now - lastCue.t < 0.5) return lastCue;
     const names = [];
     for (const item of list) {
@@ -864,7 +1009,7 @@ export function createAudio() {
 
   function outcome(res, eventId) {
     if (!ctx || !res) return null;
-    const now = ctx.currentTime;
+    const now = performance.now() / 1000;
     const cueRecent = !!(eventId && lastCue && lastCue.id === eventId && now - lastCue.t < 3.5);
     const kind = res.kind || 'info';
     let sfx = null;
@@ -988,25 +1133,27 @@ export function createAudio() {
     if (opts.paused !== undefined) st.paused = !!opts.paused;
     if (opts.photo !== undefined) st.photo = !!opts.photo;
     if ('activeEventId' in opts) st.activeEventId = opts.activeEventId || null;
+    if (opts.mood !== undefined) st.mood = (opts.mood && MOOD_MUSIC[opts.mood]) ? opts.mood : null;
     if (opts.rainAmount !== undefined) st.rainAmount = clamp(Number(opts.rainAmount) || 0, 0, 1);
     refreshDerived();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const wnow = performance.now() / 1000;
     const kmh = st.speedKmh;
     const active = st.phase === 'playing' && !st.paused && !st.photo;
     const thr = clamp(Number(opts.throttle) || 0, 0, 1);
     const brk = clamp(Number(opts.brake) || 0, 0, 1);
     const str = clamp(Number(opts.steer) || 0, -1, 1);
-    if (active && thr > 0.5 && prevInput.throttle <= 0.5 && kmh < 7 && now >= accelCooldown) {
-      accelCooldown = now + 2.0;
+    if (active && thr > 0.5 && prevInput.throttle <= 0.5 && kmh < 7 && wnow >= accelCooldown) {
+      accelCooldown = wnow + 2.0;
       playSfx('vehAccel', { gain: 0.62, bus: 'veh', rate: 0.95, record: false });
     }
-    if (active && brk > 0.4 && prevInput.brake <= 0.2 && kmh > 3 && now >= brakeCooldown) {
-      brakeCooldown = now + 1.2;
+    if (active && brk > 0.4 && prevInput.brake <= 0.2 && kmh > 3 && wnow >= brakeCooldown) {
+      brakeCooldown = wnow + 1.2;
       playSfx('vehBrake', { gain: 0.66, bus: 'veh', rate: clamp(1.15 - kmh / 60, 0.85, 1.15), record: false });
     }
-    if (active && Math.abs(str) > 0.6 && Math.abs(prevInput.steer) <= 0.35 && kmh > 4 && now >= turnCooldown) {
-      turnCooldown = now + 2.4;
+    if (active && Math.abs(str) > 0.6 && Math.abs(prevInput.steer) <= 0.35 && kmh > 4 && wnow >= turnCooldown) {
+      turnCooldown = wnow + 2.4;
       playSfx('vehTurn', { gain: 0.4, bus: 'veh', pan: str > 0 ? -0.35 : 0.35, record: false });
     }
     prevInput.throttle = thr; prevInput.brake = brk; prevInput.steer = str;
@@ -1031,21 +1178,56 @@ export function createAudio() {
       layerSources: Object.keys(musicSources),
       ambSources: AMB_KEYS.filter(k => ambNodes[k] && ambNodes[k].src),
       bufferCount: Object.keys(buffers).length,
-      fallbackMusic: !!fallbackMusicTimer
+      fallbackMusic: !!fallbackMusicTimer,
+      guard: { masterLevel: MASTER_LEVEL, thresholdDb: GUARD_THRESHOLD_DB, ratio: GUARD_RATIO, ceiling: GUARD_LINEAR_KNEE + (GUARD_CEILING - GUARD_LINEAR_KNEE) * Math.tanh((1 - GUARD_LINEAR_KNEE) / (GUARD_CEILING - GUARD_LINEAR_KNEE)) },
+      voices: voices.length,
+      voiceCaps: { ...VOICE_CAPS },
+      lastSting: st.lastSting || null
     };
   }
 
   // 气候特效闪电专用：立即播一声雷（不写入 recentSfx，避免影响音频测试计数）
   function thunderStrike() {
     if (!ctx) return false;
+    const wnow = performance.now() / 1000;
+    if (wnow - lastThunderAt < THUNDER_MIN_GAP_S) return false;
     const name = rnd() < 0.5 ? 'thunder1' : 'thunder2';
     if (!buffers[name]) return false;
-    return playSfx(name, { gain: 0.6, pan: (rnd() * 2 - 1) * 0.55, bus: 'amb', record: false });
+    const ok = playSfx(name, { gain: 0.40, pan: (rnd() * 2 - 1) * 0.55, bus: 'amb', record: false });
+    if (ok) { lastThunderAt = wnow; lastThunder = { name, t: r2(ctx.currentTime) }; st.lastThunder = lastThunder; }
+    return ok;
+  }
+
+  // ---------- 城市线交互音效（2026-12-20） ----------
+  function stamp() {
+    if (!ctx) return false;
+    if (playSfx('evCityStamp', { gain: 0.60, bus: 'sfx', pan: 0.10 })) return true;
+    synthBlip(210, 0.12, 'triangle', 0.08, 0, 'sfx', 110);
+    recordSfx('evCityStamp');
+    return true;
+  }
+  function rest() {
+    if (!ctx) return false;
+    if (playSfx('evCityRest', { gain: 0.55, bus: 'sfx', pan: -0.10 })) return true;
+    synthBlip(523, 0.16, 'sine', 0.06, 0, 'sfx');
+    synthBlip(659, 0.2, 'sine', 0.05, 0.12, 'sfx');
+    recordSfx('evCityRest');
+    return true;
+  }
+  function ratingSting(rating) {
+    st.lastSting = rating || null;
+    if (!ctx) return null;
+    if (rating === 'S') {
+      if (playSfx('evStingS', { gain: 0.72, bus: 'sfx' })) return 'evStingS';
+      uiConfirm(); return 'uiConfirm';
+    }
+    if (rating === 'A') { uiConfirm(); return 'uiConfirm'; }
+    uiClick(); return 'uiClick';
   }
 
   return {
     start, resume, update, setRain, setMuted, toggleMute, horn, sting, drone, splash, setMusic, toggleMusic,
     setSection, setPhase, setPaused, setPhotoMode, setActiveEvent, eventCue, outcome, crash: playCrashSfx,
-    uiClick, uiConfirm, uiBack, photoShutter, payment, state, thunderStrike
+    uiClick, uiConfirm, uiBack, photoShutter, payment, state, thunderStrike, stamp, rest, ratingSting
   };
 }

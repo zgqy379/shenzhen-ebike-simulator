@@ -1,0 +1,15 @@
+[PASS] 内容深度·事件体量：事件总数 100（80 基础 + 20 新增）；见闻录规则池 35 条（事件见闻 65 + 规则 35 = 总池 100）  {"eventTotal":100,"codexPool":35}
+[PASS] 角色与画面·经典线行人 v3：40 名 10 类 / 20 个 InstancedMesh / 部件齐备（帽盔 15 / 反光背心 7 / 红领巾 4 / 鞋 80 / 宠物狗 3 / 扫帚 3）  {"count":40,"archetypes":{"commuter":4,"student":4,"phone":4,"courier":4,"elder":4,"kid":4,"sanitation":3,"dogWalker":3,"browser":5,"vendor":5},"drawCalls":20,"parts":{"hair":true,"hat":15,"vest":7,"scarf":4,"shoes":80,"dogs":3,"brooms":3}}
+[PASS] 画面·常驻街景道具层：短线圈（菜单）即就位 427 件街道家具（垃圾桶 21 / 消防栓 9 / 共享单车 36 / 护柱 28 / 花箱 16 / A 字立牌 14 / 长椅 9 / 雪糕筒 15），夜市摊与台风备防均隐藏  {"baseProps":{"bins":21,"hydrants":9,"bikes":36,"bollards":28,"planters":16,"aSigns":14,"benches":9,"cones":15},"total":427,"market":false,"typhoon":false}
+[PASS] 内容深度·20 个新事件逐条可触发可结算：T16–T19 / R12–R13 / W13–W15 / P18–P23 / A11–A12 / F16–F18 全部弹出、选择（或自动）后各写入 1 条独立事件见闻，无缺漏  {"ok":20,"bad":[],"titles":["T16:校门口让行","T17:桥下预判","T18:喊停快递车","T19:婚车队伍","R12:戴好头盔","R13:听指挥绕行","W13:帮店主收棚","W14:绕开反涌","W15:雨后倒影","P18:借出雨衣","P19:村口荔枝","P20:修车摊打气","P21:帮环卫阿姨照亮","P22:让小哥先放","P23:裁缝铺穿针","A11:停车捡手机","A12:擦干后视镜","F16:灯光长廊","F17:榕树下的粤剧","F18:雨后的晚风"]}
+[shot] cv-01-行人角色升级-步行街白天.png
+[PASS] 角色与画面·雨夜骑行细节：雨披披上（poncho=true）+ 车轮水雾粒子可见（spray=true, level>0）+ 车灯亮起（lamp=true, beam/pool 可见）+ 行人撑伞  {"fx":{"poncho":true,"spray":true,"brake":false,"lamp":true,"bolt":{"visible":false,"x":0,"z":0},"sprayLevel":0.472,"glow":0,"beamVisible":true,"poolVisible":true,"ponchoMesh":true,"ponchoOpacity":0.66},"speed":4.51,"umbrella":true}
+[shot] cv-02-雨夜骑行-雨披水雾车灯.png
+[PASS] 角色与画面·刹车灯：捏刹车时 brake=true、红色光晕 glow≥0.8；松开后 brake=false、glow=0  {"on":{"brake":true,"glow":0.85},"off":{"brake":false,"glow":0}}
+[PASS] 角色与画面·雷暴可见闪电：lightning(0.3) 后街道上空走廊（x∈±7.5, 玩家前方 34–60 m）出现分叉闪电 bolt.visible=true，不再只有全屏闪白  {"bolt":{"visible":true,"x":-3.3,"z":-299.8},"climate":"夏 · 入夜 · 雷暴","lamp":true}
+[PASS] 体量与重复度·长局第 5 趟入夜雷暴：夜市摊变体亮起（6 摊 / 18 只暖灯 / 2 盏暖光 intensity>0 / 30 个蒸汽粒子），台风备防未出现，章节为第 5/6 趟  {"leg":5,"hud":"第 5/6 趟 · S4 电子市场步行街","condition":"thunder","market":{"visible":true,"lit":true,"stalls":6,"bulbs":18,"steamPoints":30,"lights":[22,22]},"typhoon":false}
+[shot] cv-05-第5趟-夜市摊亮灯.png
+[PASS] 体量与重复度·长局第 6 趟台风前：切到台风备防变体（沙袋 34 / 雨布 6 / 倒伏共享单车 7 / 警示围挡 8），夜市摊切走不重叠，章节为第 6/6 趟  {"leg":6,"hud":"第 6/6 趟 · S2 商务区辅道","condition":"typhoon","typhoon":{"visible":true,"sandbags":34,"tarps":6,"fallenBikes":7,"barriers":8},"market":false}
+[shot] cv-06-第6趟-台风备防.png
+--- 汇总 ---
+内容视觉验收 9/9 通过；控制台错误 0 / 页面异常 0 / 失败请求 0

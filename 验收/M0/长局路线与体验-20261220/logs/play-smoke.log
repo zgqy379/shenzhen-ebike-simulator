@@ -1,0 +1,24 @@
+[PASS] load: 场景与配置加载完成  {"loadMs":16799}
+[PASS] config: 读取 game/Assets/Config 成功（12 M1 + 88 扩展 = 100 事件）  {"sources":18,"events":100,"errors":[]}
+[PASS] config: 参数与需求基准一致  {"maxSpeedKmh":25,"accelTime0to20s":4.5,"brakeDistance20DryM":3.2,"minTurnRadiusM":1.8,"maxLeanDeg":18,"batteryStartPercent":40,"clockStart":"18:00"}
+[PASS] world: S3 长街 800m 路线 + 建筑/招牌/行人/店铺/车流就位  {"streetLength":852,"routeLength":800,"buildings":122,"signs":281,"traffic":12,"pedestrians":40,"shops":7}
+[PASS] eco: 生态 v3 就位（40 名 10 类行人含校服/环卫/遛狗人/摊主/看手机；12 辆 2 类车流含 2 辆逆行）  {"p":{"count":40,"archetypes":{"commuter":4,"student":4,"phone":4,"courier":4,"elder":4,"kid":4,"sanitation":3,"dogWalker":3,"browser":5,"vendor":5},"states":{"walk":30,"browser":5,"vendor":5},"drawCalls":20,"parts":{"hair":true,"hat":14,"vest":10,"scarf":4,"shoes":80,"dogs":3,"brooms":3}},"t":{"count":12,"states":{"cruise":12},"kinds":{"delivery":8,"commuter":4},"wrongWay":2,"overtakes":0,"pullovers":0,"yields":0}}
+[shot] 01-开始界面.png
+[PASS] ui: 加载后显示开始界面
+[PASS] start: 点击开始后进入骑行 HUD  {"routeDest":"800 m","weather":"雨夜霓虹 · 暴雨"}
+[PASS] ride: 按住 W 前进且 HUD 速度一致  {"speedKmh":5.5,"hud":"6","z":41}
+[PASS] ride: 0→20 km/h 加速迟滞（1.6s 内未超过 20）  {"speedKmh":5.5}
+[shot] 02-骑行-雨夜.png
+[PASS] section: S1 园区出口限速 10 km/h（按住 W 到底也不超）  {"speedKmh":10,"section":"S1"}
+[PASS] ride: S3 最高速度硬上限 ≤ 25 km/h  {"speedKmh":25,"section":"S3"}
+[PASS] ride: 刹车减速（雨夜 ×1.4 制动距离）  {"speedKmh":6.52}
+[PASS] ride: A 左转改变航向/横移  {"dx":-0.37,"headingDeg":28.4,"leanDeg":6.8}
+[PASS] ride: 倾角 ≤ 18°  {"leanDeg":6.8}
+[shot] 11-第一人称-仪表盘.png
+[PASS] camera: V 在追尾/第一人称/远景间切换  {"cam1":"first","cam2":"far","cam3":"chase","firstPos":[-7.28,1.34,-43.66]}
+[PASS] sections: 五段场景装配 + SF3D 电鸡（Draco）解码加载成功  {"models":{"scooter":true,"rider_scooter":false,"food_cart":false,"street_tree":false,"delivery_trike":false},"counts":{"S1":88,"S2":173,"S3":169,"S4":71,"S5":202},"visible":{"S1":true,"S2":true,"S3":false,"S4":false,"S5":false}}
+[PASS] section: 超速驶入 S4 步行街触发 R04「误入一级限行区」  {"section":"S4","z":-520.1,"event":"R04"}
+[shot] 15-S4-误入步行街-R04.png
+[PASS] section: 选择推行 → 进入推车模式（限速 6 km/h、HUD 推行徽标、解锁「限行区」）  {"pushing":true,"speedKmh":6,"pushOn":true,"chronicle":["写字楼园区出口","三分离主干道","推着电鸡逛步行街","限行区"]}
+[PASS] section: S4 步行街电门无效（推行 ≤ 6 km/h、不耗电）  {"speedKmh":6,"batteryBefore":39.48571438038893,"batteryAfter":39.48571438038893}
+[shot] 16-S4-步行街-灯笼与地砖.png

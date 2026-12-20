@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-20T09:46:05.127Z",
+  "ranAt": "2026-12-20T16:55:57.050Z",
   "lite": false,
   "channel": "msedge",
   "checks": [
     {
-      "name": "全程线·开始页：短线「开始骑行」保留且默认目的地 800 m；新增「全程线 6 趟 · 4.8 km / 20–35 分钟」按钮且与短线按钮同高",
+      "name": "全程线·开始页：短线「开始骑行」保留且默认目的地 800 m；新增「全程线 6 趟 · 5.6 km / 20–35 分钟」按钮且与短线按钮同高",
       "ok": true,
       "detail": {
         "dest": "800 m",
-        "longText": "全程线 6 趟 · 4.8 km20–35 分钟",
+        "longText": "全程线 6 趟 · 5.6 km20–35 分钟",
         "longRect": {
           "w": 314,
           "h": 46
@@ -26,7 +26,7 @@
       }
     },
     {
-      "name": "全程线·启动：进入长局第 1/6 趟，总里程 4800 m，时钟 15:30、夏·白天·晴，时钟倍率 0.2x，HUD 显示 4800 m / 第 1/6 趟 / 章节卡「第 1 趟 · 下班出发」",
+      "name": "全程线·启动：进入长局第 1/6 趟，总里程 5622 m，时钟 15:30、夏·白天·晴，时钟倍率 0.2x，HUD 显示 5622 m / 第 1/6 趟 / 章节卡「第 1 趟 · 下班出发」+ 本趟心愿「给阿婆捧个场」",
       "ok": true,
       "detail": {
         "mode": {
@@ -34,10 +34,117 @@
           "leg": 1,
           "legs": 6,
           "legsCompleted": 0,
-          "totalDistance": 4800,
+          "totalDistance": 5622,
           "distance": 0,
           "clockScale": 0.2,
           "homeDeadlineSec": 82800,
+          "legLengthM": 937,
+          "extLengthM": 137,
+          "extTotalM": 822,
+          "extZEnd": -895,
+          "ext": false,
+          "extM": 0,
+          "segment": {
+            "leg": 1,
+            "segName": "深南辅道·车公庙段",
+            "landmark": "彩田立交底环岛",
+            "detour": "绕立交底环岛半周",
+            "shop": "sugar",
+            "focus": [
+              "T01",
+              "F01",
+              "F02"
+            ],
+            "lengthM": 137,
+            "note": "晴日傍晚，沿辅道穿立交回流"
+          },
+          "segments": [
+            {
+              "leg": 1,
+              "segName": "深南辅道·车公庙段",
+              "landmark": "彩田立交底环岛",
+              "detour": "绕立交底环岛半周",
+              "shop": "sugar",
+              "focus": [
+                "T01",
+                "F01",
+                "F02"
+              ],
+              "lengthM": 137,
+              "note": "晴日傍晚，沿辅道穿立交回流"
+            },
+            {
+              "leg": 2,
+              "segName": "农林路·晚高峰回路",
+              "landmark": "山姆路口人行天桥",
+              "detour": "掉头穿天桥下辅道",
+              "shop": "tea",
+              "focus": [
+                "T02",
+                "T04",
+                "R05"
+              ],
+              "lengthM": 137,
+              "note": "多云晚高峰，掉头再挤一遍车流"
+            },
+            {
+              "leg": 3,
+              "segName": "华强北街·黄昏落雨",
+              "landmark": "电子市场牌坊",
+              "detour": "沿牌坊雨棚绕行",
+              "shop": "ball",
+              "focus": [
+                "W01",
+                "A05",
+                "T03"
+              ],
+              "lengthM": 137,
+              "note": "小雨敲棚，牌坊下喝碗热汤"
+            },
+            {
+              "leg": 4,
+              "segName": "侨城东大道·蓝调暴雨",
+              "landmark": "积水涵洞高基",
+              "detour": "涵洞旁高基带绕行",
+              "shop": null,
+              "focus": [
+                "W01",
+                "R01",
+                "R05"
+              ],
+              "lengthM": 137,
+              "safe": true,
+              "note": "暴雨积水，走高基带稳稳穿过"
+            },
+            {
+              "leg": 5,
+              "segName": "沙尾路·入夜雷暴夜市",
+              "landmark": "夜市烧烤排档",
+              "detour": "夜市棚区穿插",
+              "shop": "conv",
+              "focus": [
+                "R02",
+                "R06",
+                "T03"
+              ],
+              "lengthM": 137,
+              "note": "雷暴入夜，夜市棚区补点热的"
+            },
+            {
+              "leg": 6,
+              "segName": "白石洲深巷·台风前",
+              "landmark": "村口大榕树",
+              "detour": "深巷直插到楼下",
+              "shop": null,
+              "focus": [
+                "F02",
+                "F01"
+              ],
+              "lengthM": 137,
+              "home": true,
+              "note": "风起雨稀，穿过深巷就到家"
+            }
+          ],
           "batterySwaps": 0,
           "legSplits": [],
           "longWeathers": [
@@ -47,35 +154,83 @@
             "day"
           ],
           "legBatteryBonus": 35,
-          "legStatusBonus": 4
+          "legStatusBonus": 4,
+          "wishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "kind": "buy"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "kind": "buy"
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "kind": "buy"
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "kind": "safe"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「24H 便利店」买点热的",
+              "kind": "buy"
+            },
+            {
+              "leg": 6,
+              "id": "wish-home",
+              "title": "带着好心情收工",
+              "hint": "23:00 前到家，心态不低于 80",
+              "kind": "home"
+            }
+          ],
+          "wishesDone": [],
+          "legWishes": []
         },
-        "clockSec": 55808,
+        "clockSec": 55809,
         "selection": {
           "season": "summer",
           "time": "day",
           "weather": "clear"
         },
         "hud": {
-          "routeDest": "4800 m",
+          "routeDest": "5622 m",
           "routeZone": "第 1/6 趟 · S1 写字楼园区出口",
           "chapterVisible": true,
           "chapterTitle": "第 1 趟 · 下班出发",
-          "chapterMeta": "晴 · 下班出发"
-        }
+          "chapterMeta": "晴 · 下班出发",
+          "chapterWish": "本趟心愿 · 给阿婆捧个场｜在「老街糖水铺」买一份"
+        },
+        "wishes": 6
       }
     },
     {
       "name": "全程线·时钟放慢：长局 1 现实秒 ≈ 0.2 游戏分钟（实测游戏秒/现实秒 ≈ 12，误差 ≤25%）",
       "ok": true,
       "detail": {
-        "wallSec": 2.22,
+        "wallSec": 2.23,
         "gameSecDelta": 26.8,
-        "gameSecPerRealSec": 12.05,
+        "gameSecPerRealSec": 12.02,
         "expected": 12
       }
     },
     {
-      "name": "全程线·第 1 趟到站：换电 +35%（40.0% → 74.9%，累计换电 1 次）、心态 +4（76 → 80）、第 1 趟见闻「全程·下班出发」解锁；进入第 2 趟：章节卡 + 天气切到「多云」",
+      "name": "全程线·第 1 趟到站：换电 +35%（40.0% → 74.9%，累计换电 1 次）、心态 +7（76 → 83，含本趟心愿达成 +3）、第 1 趟见闻「全程·下班出发」解锁；进入第 2 趟：章节卡 + 天气切到「多云」",
       "ok": true,
       "detail": {
         "leg": 1,
@@ -83,56 +238,89 @@
           "battery": 40,
           "status": 76,
           "swaps": 0,
-          "clockSec": 55861
+          "clockSec": 55863
         },
         "aft": {
           "leg": 2,
           "legsCompleted": 1,
-          "battery": 74.92,
-          "status": 80,
+          "battery": 74.95,
+          "status": 83,
           "swaps": 1,
-          "distance": 800,
+          "distance": 937,
           "z": 42,
-          "clockSec": 55918,
+          "clockSec": 55908,
           "weathers": [
             "clear",
             "cloudy"
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            }
+          ],
           "chronicle": [
             "全程·下班出发"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 2 趟 · 云起绕路",
+          "chapterMeta": "多云 · 云起绕路",
+          "chapterWish": "本趟心愿 · 帮小林带杯柠檬茶｜在「手打柠檬茶」买一杯",
+          "routeDest": "5622 m"
+        },
+        "sel": "cloudy",
         "card": {
           "leg": 2,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 2 趟 · 云起绕路"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 2 趟 · 云起绕路",
+          "chapterMeta": "多云 · 云起绕路",
+          "chapterWish": "本趟心愿 · 帮小林带杯柠檬茶｜在「手打柠檬茶」买一杯"
+        },
+        "wish": {
+          "expect": "wish-sugar",
+          "got": "wish-sugar:done",
+          "doneCount": 1
         }
       }
     },
     {
-      "name": "全程线·第 2 趟到站：换电 +35%（74.9% → 100.0%，累计换电 2 次）、心态 +4（86 → 90）、第 2 趟见闻「全程·云起绕路」解锁；进入第 3 趟：章节卡 + 天气切到「小雨」",
+      "name": "全程线·第 2 趟到站：换电 +35%（74.9% → 100.0%，累计换电 2 次）、心态 +4（89 → 93，含本趟心愿未成）、第 2 趟见闻「全程·云起绕路」解锁；进入第 3 趟：章节卡 + 天气切到「小雨」",
       "ok": true,
       "detail": {
         "leg": 2,
         "pre": {
-          "battery": 74.92,
-          "status": 86,
+          "battery": 74.95,
+          "status": 89,
           "swaps": 1,
-          "clockSec": 55943
+          "clockSec": 55936
         },
         "aft": {
           "leg": 3,
           "legsCompleted": 2,
           "battery": 100,
-          "status": 90,
+          "status": 93,
           "swaps": 2,
-          "distance": 1600,
+          "distance": 1874,
           "z": 42,
-          "clockSec": 56000,
+          "clockSec": 55980,
           "weathers": [
             "clear",
             "cloudy",
@@ -140,40 +328,82 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 3 趟 · 黄昏落雨",
+          "chapterMeta": "小雨 · 黄昏落雨",
+          "chapterWish": "本趟心愿 · 落雨天吃口热的｜在「潮汕牛肉丸」买一碗热汤",
+          "routeDest": "5622 m"
+        },
+        "sel": "light-rain",
         "card": {
           "leg": 3,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 3 趟 · 黄昏落雨"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 3 趟 · 黄昏落雨",
+          "chapterMeta": "小雨 · 黄昏落雨",
+          "chapterWish": "本趟心愿 · 落雨天吃口热的｜在「潮汕牛肉丸」买一碗热汤"
+        },
+        "wish": {
+          "expect": null,
+          "got": "wish-tea:miss",
+          "doneCount": 1
         }
       }
     },
     {
-      "name": "全程线·第 3 趟到站：换电 +35%（100.0% → 100.0%，累计换电 3 次）、心态 +4（90 → 94）、第 3 趟见闻「全程·黄昏落雨」解锁；进入第 4 趟：章节卡 + 天气切到「暴雨」",
+      "name": "全程线·第 3 趟到站：换电 +35%（100.0% → 100.0%，累计换电 3 次）、心态 +4（93 → 97，含本趟心愿未成）、第 3 趟见闻「全程·黄昏落雨」解锁；进入第 4 趟：章节卡 + 天气切到「暴雨」",
       "ok": true,
       "detail": {
         "leg": 3,
         "pre": {
           "battery": 100,
-          "status": 90,
+          "status": 93,
           "swaps": 2,
-          "clockSec": 56012
+          "clockSec": 55989
         },
         "aft": {
           "leg": 4,
           "legsCompleted": 3,
           "battery": 100,
-          "status": 94,
+          "status": 97,
           "swaps": 3,
-          "distance": 2400,
-          "z": 42,
-          "clockSec": 56061,
+          "distance": 2811,
+          "z": 41.9,
+          "clockSec": 56034,
           "weathers": [
             "clear",
             "cloudy",
@@ -182,41 +412,92 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
             "全程·黄昏落雨"
           ]
         },
+        "hud": {
+          "chapterVisible": false,
+          "chapterTitle": "第 4 趟 · 蓝调暴雨",
+          "chapterMeta": "暴雨 · 蓝调暴雨",
+          "chapterWish": "本趟心愿 · 暴雨里稳稳穿过｜这一趟不摔车、不被罚",
+          "routeDest": "5622 m"
+        },
+        "sel": "storm",
         "card": {
           "leg": 4,
-          "hidden": false,
-          "display": "block",
+          "hidden": true,
+          "display": "none",
           "opacity": "1",
           "title": "第 4 趟 · 蓝调暴雨"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 4 趟 · 蓝调暴雨",
+          "chapterMeta": "暴雨 · 蓝调暴雨",
+          "chapterWish": "本趟心愿 · 暴雨里稳稳穿过｜这一趟不摔车、不被罚"
+        },
+        "wish": {
+          "expect": null,
+          "got": "wish-ball:miss",
+          "doneCount": 1
         }
       }
     },
     {
-      "name": "全程线·第 4 趟到站：换电 +35%（100.0% → 100.0%，累计换电 4 次）、心态 +4（94 → 98）、第 4 趟见闻「全程·蓝调暴雨」解锁；进入第 5 趟：章节卡 + 天气切到「雷暴」",
+      "name": "全程线·第 4 趟到站：换电 +35%（100.0% → 100.0%，累计换电 4 次）、心态 +7（97 → 100，含本趟心愿达成 +3）、第 4 趟见闻「全程·蓝调暴雨」解锁；进入第 5 趟：章节卡 + 天气切到「雷暴」",
       "ok": true,
       "detail": {
         "leg": 4,
         "pre": {
           "battery": 100,
-          "status": 94,
+          "status": 97,
           "swaps": 3,
-          "clockSec": 56070
+          "clockSec": 56047
         },
         "aft": {
           "leg": 5,
           "legsCompleted": 4,
           "battery": 100,
-          "status": 98,
+          "status": 100,
           "swaps": 4,
-          "distance": 3200,
+          "distance": 3748,
           "z": 42,
-          "clockSec": 56127,
+          "clockSec": 56091,
           "weathers": [
             "clear",
             "cloudy",
@@ -226,6 +507,48 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar",
+            "wish-safe"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
@@ -233,25 +556,44 @@
             "全程·蓝调暴雨"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 5 趟 · 入夜雷暴",
+          "chapterMeta": "雷暴 · 入夜雷暴",
+          "chapterWish": "本趟心愿 · 入夜去便利店补给｜在「24H 便利店」买点热的",
+          "routeDest": "5622 m"
+        },
+        "sel": "thunder",
         "card": {
           "leg": 5,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 5 趟 · 入夜雷暴"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 5 趟 · 入夜雷暴",
+          "chapterMeta": "雷暴 · 入夜雷暴",
+          "chapterWish": "本趟心愿 · 入夜去便利店补给｜在「24H 便利店」买点热的"
+        },
+        "wish": {
+          "expect": "wish-safe",
+          "got": "wish-safe:done",
+          "doneCount": 2
         }
       }
     },
     {
-      "name": "全程线·第 5 趟到站：换电 +35%（100.0% → 100.0%，累计换电 5 次）、心态 +4（98 → 100）、第 5 趟见闻「全程·入夜雷暴」解锁；进入第 6 趟：章节卡 + 天气切到「台风前」",
+      "name": "全程线·第 5 趟到站：换电 +35%（100.0% → 100.0%，累计换电 5 次）、心态 +4（100 → 100，含本趟心愿未成）、第 5 趟见闻「全程·入夜雷暴」解锁；进入第 6 趟：章节卡 + 天气切到「台风前」",
       "ok": true,
       "detail": {
         "leg": 5,
         "pre": {
           "battery": 100,
-          "status": 98,
+          "status": 100,
           "swaps": 4,
-          "clockSec": 56138
+          "clockSec": 56104
         },
         "aft": {
           "leg": 6,
@@ -259,9 +601,9 @@
           "battery": 100,
           "status": 100,
           "swaps": 5,
-          "distance": 4000,
-          "z": 42,
-          "clockSec": 56194,
+          "distance": 4685,
+          "z": 41.9,
+          "clockSec": 56149,
           "weathers": [
             "clear",
             "cloudy",
@@ -272,6 +614,57 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar",
+            "wish-safe"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「24H 便利店」买点热的",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
@@ -281,17 +674,36 @@
             "全程·六种天气走一遭"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "chapterWish": "本趟心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80",
+          "routeDest": "5622 m"
+        },
+        "sel": "typhoon",
         "card": {
           "leg": 6,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 6 趟 · 台风前收工"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "chapterWish": "本趟心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80"
+        },
+        "wish": {
+          "expect": null,
+          "got": "wish-conv:miss",
+          "doneCount": 2
         }
       }
     },
     {
-      "name": "全程线·第 6 趟到站：末趟不换电直接结算（累计换电 5 次，电量 99.9%，4800 m / 6 趟）、第 6 趟见闻「全程·台风前收工」解锁；进入结算",
+      "name": "全程线·第 6 趟到站：末趟不换电直接结算（累计换电 5 次，电量 99.9%，5622 m / 6 趟）、第 6 趟见闻「全程·台风前收工」解锁；进入结算",
       "ok": true,
       "detail": {
         "leg": 6,
@@ -299,17 +711,17 @@
           "battery": 100,
           "status": 100,
           "swaps": 5,
-          "clockSec": 56207
+          "clockSec": 56161
         },
         "aft": {
           "leg": 6,
           "legsCompleted": 6,
-          "battery": 99.92,
+          "battery": 99.95,
           "status": 100,
           "swaps": 5,
-          "distance": 4800,
-          "z": -758,
-          "clockSec": 56255,
+          "distance": 5622,
+          "z": -895,
+          "clockSec": 56196,
           "weathers": [
             "clear",
             "cloudy",
@@ -320,6 +732,67 @@
           ],
           "section": "S5",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar",
+            "wish-safe",
+            "wish-home"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「24H 便利店」买点热的",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 6,
+              "id": "wish-home",
+              "title": "带着好心情收工",
+              "hint": "23:00 前到家，心态不低于 80",
+              "done": true,
+              "reward": 3,
+              "text": "推开门的那一刻，屋里的灯还亮着。"
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
@@ -328,8 +801,23 @@
             "全程·入夜雷暴",
             "全程·六种天气走一遭",
             "全程·台风前收工",
-            "全程·六趟 4.8 km 骑完"
+            "全程·六趟 5.6 km 骑完",
+            "全程·三愿得偿"
           ]
+        },
+        "hud": {
+          "chapterVisible": false,
+          "chapterTitle": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "chapterWish": "本趟心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80",
+          "routeDest": "5622 m"
+        },
+        "sel": "typhoon",
+        "hudSnap": null,
+        "wish": {
+          "expect": "wish-home",
+          "got": "wish-home:done",
+          "doneCount": 3
         }
       }
     },
@@ -359,11 +847,11 @@
       }
     },
     {
-      "name": "全程线·六趟结算：全程 6/6 趟、骑行里程 4800 m、中途换电 5 次、6 种天气全部经历（晴/多云/小雨/暴雨/雷暴/台风前）、结局「体面的一天」",
+      "name": "全程线·六趟结算：全程 6/6 趟、骑行里程 5622 m、中途换电 5 次、6 种天气全部经历（晴/多云/小雨/暴雨/雷暴/台风前）、结局「体面的一天」",
       "ok": true,
       "detail": {
         "ending": "体面的一天",
-        "distance": 4800,
+        "distance": 5622,
         "legs": "6/6",
         "swaps": 5,
         "weathers": [
@@ -377,21 +865,41 @@
         "times": [
           "day"
         ],
-        "clock": 56255,
+        "clock": 56196,
         "splits": 6
       }
     },
     {
-      "name": "全程线·结算页面口径：结果页显示「第 6 趟」全程线 kicker、全程趟数 6 / 6 趟、中途换电 5 次、骑行里程 4800 m，并展示长局最佳记录",
+      "name": "全程线·结算页面口径：结果页显示「第 6 趟」全程线 kicker、全程趟数 6 / 6 趟、中途换电 5 次、骑行里程 5622 m、顺路心愿 3 / 6 与归人六愿清单，并展示长局最佳记录",
       "ok": true,
       "detail": {
-        "kicker": "15:37 · 白石洲城中村 · 全程线 6 / 6 趟",
-        "stats": "到家时间15:37骑行里程4800 m全程趟数6 / 6 趟中途换电5 次剩余电量99.9%心态100钱包¥ 40被罚次数0 次化解事件0 个沿路消费2 次",
-        "chron": "本局见闻：写字楼园区出口、味道·老街糖水铺、深巷尽头的家、全程·下班出发、全程·云起绕路、夏天·黏糊糊的晚风、白天·日头下的通勤、全程·黄昏落雨、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、全程·台风前收工、全程·六趟 4.8 km 骑完　|　事件进度 0 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 15:37 · 全程 1 局"
+        "kicker": "15:36 · 白石洲城中村 · 全程线 6 / 6 趟",
+        "stats": "到家时间15:36骑行里程5622 m全程趟数6 / 6 趟中途换电5 次顺路心愿3 / 6剩余电量99.9%心态100钱包¥ 40被罚次数0 次化解事件0 个沿路消费2 次",
+        "chron": "本局见闻：写字楼园区出口、味道·老街糖水铺、深巷尽头的家、全程·下班出发、全程·云起绕路、全程·黄昏落雨、夏天·黏糊糊的晚风、白天·日头下的通勤、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、全程·台风前收工、全程·六趟 5.6 km 骑完、全程·三愿得偿　|　归人六愿 3 / 6：给阿婆捧个场✓、帮小林带杯柠檬茶·未成、落雨天吃口热的·未成、暴雨里稳稳穿过✓、入夜去便利店补给·未成、带着好心情收工✓　|　事件进度 0 / 100 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 15:36 · 全程 1 局"
       }
     },
     {
-      "name": "全程线·专属见闻录 8 条全部解锁（6 趟 + 六种天气 + 六趟 4.8 km）并写入跨局见闻录；本局见闻录池为 78 条",
+      "name": "全程线·归人六愿（脚本路线）：第 1 趟糖水铺 / 第 4 趟暴雨平安 / 第 6 趟好心情到家达成（3/6）；第 2 趟柠檬茶 / 第 3 趟牛肉丸 / 第 5 趟便利店未买 → 未成；剧情收尾副文案按达成数收束",
+      "ok": true,
+      "detail": {
+        "wishesDone": [
+          "wish-sugar",
+          "wish-safe",
+          "wish-home"
+        ],
+        "legWishes": [
+          "1:done",
+          "2:miss",
+          "3:miss",
+          "4:done",
+          "5:miss",
+          "6:done"
+        ],
+        "sub": "15:36 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。 几件小事有了着落，剩下的留给下一趟夜路。"
+      }
+    },
+    {
+      "name": "全程线·专属见闻录 9 条解锁（6 趟 + 六种天气 + 六趟 5.6 km + 三愿得偿）并写入跨局见闻录；六愿皆成未误解锁；见闻录总池 100 条",
       "ok": true,
       "detail": {
         "longInRun": [
@@ -402,7 +910,8 @@
           "全程·入夜雷暴",
           "全程·六种天气走一遭",
           "全程·台风前收工",
-          "全程·六趟 4.8 km 骑完"
+          "全程·六趟 5.6 km 骑完",
+          "全程·三愿得偿"
         ],
         "longInCross": [
           "全程·下班出发",
@@ -412,7 +921,8 @@
           "全程·入夜雷暴",
           "全程·六种天气走一遭",
           "全程·台风前收工",
-          "全程·六趟 4.8 km 骑完"
+          "全程·六趟 5.6 km 骑完",
+          "全程·三愿得偿"
         ],
         "missing": []
       }
@@ -422,8 +932,8 @@
       "ok": true,
       "detail": {
         "longRuns": 1,
-        "longBestTime": "15:37",
-        "longBestTimeSec": 56255,
+        "longBestTime": "15:36",
+        "longBestTimeSec": 56196,
         "bestTime": null,
         "bestTimeSec": null
       }
@@ -442,7 +952,7 @@
         "short": {
           "long": false,
           "ending": "平凡的一天",
-          "clock": 72008,
+          "clock": 72009,
           "dest": "800 m",
           "totalDistance": 800,
           "clockScale": 1,
@@ -451,27 +961,119 @@
       }
     },
     {
-      "name": "全程线·重新开始沿用长局模式：长局中途重开仍是全程线第 1/6 趟、4800 m、15:30 起步",
+      "name": "全程线·重新开始沿用长局模式：长局中途重开仍是全程线第 1/6 趟、5622 m、15:30 起步",
       "ok": true,
       "detail": {
         "long": true,
         "leg": 1,
-        "totalDistance": 4800,
+        "totalDistance": 5622,
         "clockScale": 0.2,
         "clockSec": 55805,
-        "routeDest": "4800 m",
+        "routeDest": "5622 m",
         "chapterTitle": "第 1 趟 · 下班出发"
       }
     },
     {
-      "name": "全程线·URL 参数：?mode=long 时点「开始骑行」默认进入长局（6 趟 / 4800 m / 第 1 趟章节卡）",
+      "name": "全程线·场景变体（第 1 趟 vs 第 5 趟）：第 1 趟白天晴只有常驻街道家具（427 件 / 夜市摊与台风备防均隐藏）；第 5 趟入夜雷暴 → 夜市摊 6 摊 / 18 只暖灯亮起 / 2 盏暖光 intensity>0 / 30 个蒸汽粒子，台风备防未出现",
+      "ok": true,
+      "detail": {
+        "leg1": {
+          "total": 427,
+          "market": false,
+          "typhoon": false
+        },
+        "leg5": {
+          "market": true,
+          "lit": true,
+          "stalls": 6,
+          "bulbs": 18,
+          "lights": [
+            22,
+            22
+          ],
+          "steam": 30,
+          "typhoon": false
+        }
+      }
+    },
+    {
+      "name": "全程线·归人六愿（六愿皆成路线）：4 趟买对应店铺 + 第 4 趟平安 + 第 6 趟好心情到家 → 6/6 心愿达成、每趟 +3 心态、解锁「全程·六愿皆成」与「全程·三愿得偿」、结算显示 6 / 6 且剧情收尾为「六件小事都有了着落」",
+      "ok": true,
+      "detail": {
+        "wishesDone": [
+          "wish-sugar",
+          "wish-tea",
+          "wish-ball",
+          "wish-safe",
+          "wish-conv",
+          "wish-home"
+        ],
+        "legWishes": [
+          "1:wish-sugar:done",
+          "2:wish-tea:done",
+          "3:wish-ball:done",
+          "4:wish-safe:done",
+          "5:wish-conv:done",
+          "6:wish-home:done"
+        ],
+        "status": 100,
+        "ending": "体面的一天",
+        "sub": "15:35 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。 六件小事都有了着落。推开门，屋里的灯还亮着。",
+        "hasWish6": true,
+        "stats": "顺路心愿6 / 6"
+      }
+    },
+    {
+      "name": "全程线·场景变体（结束后=第 6 趟台风前）：台风备防可见（沙袋 ≥ 30 / 雨布 6 / 倒伏单车 7 / 围挡 8），夜市摊切走不重叠；常驻街道家具 ≥ 200 件；主角细节模块就绪",
+      "ok": true,
+      "detail": {
+        "name": "street-dressing",
+        "baseProps": {
+          "bins": 21,
+          "hydrants": 9,
+          "bikes": 36,
+          "bollards": 28,
+          "planters": 16,
+          "aSigns": 14,
+          "benches": 9,
+          "cones": 15
+        },
+        "totalInstances": 427,
+        "nightMarket": {
+          "visible": false,
+          "lit": false,
+          "stalls": 6,
+          "bulbs": 18,
+          "steamPoints": 30,
+          "lights": [
+            0,
+            0
+          ]
+        },
+        "typhoonPrep": {
+          "visible": true,
+          "sandbags": 34,
+          "tarps": 6,
+          "fallenBikes": 7,
+          "barriers": 8
+        },
+        "variant": {
+          "long": true,
+          "leg": 6,
+          "condition": "typhoon",
+          "clockSec": 56076.799999996205
+        }
+      }
+    },
+    {
+      "name": "全程线·URL 参数：?mode=long 时点「开始骑行」默认进入长局（6 趟 / 5622 m / 第 1 趟章节卡）",
       "ok": true,
       "detail": {
         "long": true,
         "leg": 1,
         "legs": 6,
-        "totalDistance": 4800,
-        "routeDest": "4800 m",
+        "totalDistance": 5622,
+        "routeDest": "5622 m",
         "chapterTitle": "第 1 趟 · 下班出发"
       }
     }
@@ -482,7 +1084,7 @@
   "screenshots": [
     {
       "file": "lr-01-第1趟-下班出发-晴天.png",
-      "label": "全程线第 1 趟开场：章节卡「第 1 趟 · 下班出发」+ HUD 4800 m / 第 1/6 趟"
+      "label": "全程线第 1 趟开场：章节卡「第 1 趟 · 下班出发」+ HUD 5622 m / 第 1/6 趟"
     },
     {
       "file": "lr-02-第2趟-多云.png",
@@ -506,14 +1108,16 @@
     },
     {
       "file": "lr-07-长局结算-体面的一天.png",
-      "label": "全程线六趟结算：4800 m / 全程 6/6 趟 / 中途换电 5 次 / 体面的一天"
+      "label": "全程线六趟结算：5622 m / 全程 6/6 趟 / 中途换电 5 次 / 体面的一天"
     }
   ],
   "metrics": {
     "constants": {
       "LONG_LEGS": 6,
       "LONG_LAPS": 6,
-      "LONG_TOTAL_LENGTH": 4800,
+      "LONG_TOTAL_LENGTH": 5622,
+      "LONG_LEG_LENGTH": 937,
+      "LONG_EXT_Z_END": -895,
       "LONG_CLOCK_SCALE": 0.2,
       "LONG_HOME_DEADLINE": 82800,
       "chapters": [
@@ -526,7 +1130,7 @@
       ]
     },
     "start": {
-      "longText": "全程线 6 趟 · 4.8 km20–35 分钟",
+      "longText": "全程线 6 趟 · 5.6 km20–35 分钟",
       "longVisible": true,
       "longRect": {
         "w": 314,
@@ -547,12 +1151,165 @@
         "distance": 0,
         "clockScale": 1,
         "homeDeadlineSec": 70200,
+        "legLengthM": 937,
+        "extLengthM": 137,
+        "extTotalM": 822,
+        "extZEnd": -895,
+        "ext": false,
+        "extM": 0,
+        "segment": {
+          "leg": 1,
+          "segName": "深南辅道·车公庙段",
+          "landmark": "彩田立交底环岛",
+          "detour": "绕立交底环岛半周",
+          "shop": "sugar",
+          "focus": [
+            "T01",
+            "F01",
+            "F02"
+          ],
+          "lengthM": 137,
+          "note": "晴日傍晚，沿辅道穿立交回流"
+        },
+        "segments": [
+          {
+            "leg": 1,
+            "segName": "深南辅道·车公庙段",
+            "landmark": "彩田立交底环岛",
+            "detour": "绕立交底环岛半周",
+            "shop": "sugar",
+            "focus": [
+              "T01",
+              "F01",
+              "F02"
+            ],
+            "lengthM": 137,
+            "note": "晴日傍晚，沿辅道穿立交回流"
+          },
+          {
+            "leg": 2,
+            "segName": "农林路·晚高峰回路",
+            "landmark": "山姆路口人行天桥",
+            "detour": "掉头穿天桥下辅道",
+            "shop": "tea",
+            "focus": [
+              "T02",
+              "T04",
+              "R05"
+            ],
+            "lengthM": 137,
+            "note": "多云晚高峰，掉头再挤一遍车流"
+          },
+          {
+            "leg": 3,
+            "segName": "华强北街·黄昏落雨",
+            "landmark": "电子市场牌坊",
+            "detour": "沿牌坊雨棚绕行",
+            "shop": "ball",
+            "focus": [
+              "W01",
+              "A05",
+              "T03"
+            ],
+            "lengthM": 137,
+            "note": "小雨敲棚，牌坊下喝碗热汤"
+          },
+          {
+            "leg": 4,
+            "segName": "侨城东大道·蓝调暴雨",
+            "landmark": "积水涵洞高基",
+            "detour": "涵洞旁高基带绕行",
+            "shop": null,
+            "focus": [
+              "W01",
+              "R01",
+              "R05"
+            ],
+            "lengthM": 137,
+            "safe": true,
+            "note": "暴雨积水，走高基带稳稳穿过"
+          },
+          {
+            "leg": 5,
+            "segName": "沙尾路·入夜雷暴夜市",
+            "landmark": "夜市烧烤排档",
+            "detour": "夜市棚区穿插",
+            "shop": "conv",
+            "focus": [
+              "R02",
+              "R06",
+              "T03"
+            ],
+            "lengthM": 137,
+            "note": "雷暴入夜，夜市棚区补点热的"
+          },
+          {
+            "leg": 6,
+            "segName": "白石洲深巷·台风前",
+            "landmark": "村口大榕树",
+            "detour": "深巷直插到楼下",
+            "shop": null,
+            "focus": [
+              "F02",
+              "F01"
+            ],
+            "lengthM": 137,
+            "home": true,
+            "note": "风起雨稀，穿过深巷就到家"
+          }
+        ],
         "batterySwaps": 0,
         "legSplits": [],
         "longWeathers": [],
         "longTimes": [],
         "legBatteryBonus": 35,
-        "legStatusBonus": 4
+        "legStatusBonus": 4,
+        "wishes": [
+          {
+            "leg": 1,
+            "id": "wish-sugar",
+            "title": "给阿婆捧个场",
+            "hint": "在「老街糖水铺」买一份",
+            "kind": "buy"
+          },
+          {
+            "leg": 2,
+            "id": "wish-tea",
+            "title": "帮小林带杯柠檬茶",
+            "hint": "在「手打柠檬茶」买一杯",
+            "kind": "buy"
+          },
+          {
+            "leg": 3,
+            "id": "wish-ball",
+            "title": "落雨天吃口热的",
+            "hint": "在「潮汕牛肉丸」买一碗热汤",
+            "kind": "buy"
+          },
+          {
+            "leg": 4,
+            "id": "wish-safe",
+            "title": "暴雨里稳稳穿过",
+            "hint": "这一趟不摔车、不被罚",
+            "kind": "safe"
+          },
+          {
+            "leg": 5,
+            "id": "wish-conv",
+            "title": "入夜去便利店补给",
+            "hint": "在「24H 便利店」买点热的",
+            "kind": "buy"
+          },
+          {
+            "leg": 6,
+            "id": "wish-home",
+            "title": "带着好心情收工",
+            "hint": "23:00 前到家，心态不低于 80",
+            "kind": "home"
+          }
+        ],
+        "wishesDone": [],
+        "legWishes": []
       }
     },
     "startLong": {
@@ -561,10 +1318,117 @@
         "leg": 1,
         "legs": 6,
         "legsCompleted": 0,
-        "totalDistance": 4800,
+        "totalDistance": 5622,
         "distance": 0,
         "clockScale": 0.2,
         "homeDeadlineSec": 82800,
+        "legLengthM": 937,
+        "extLengthM": 137,
+        "extTotalM": 822,
+        "extZEnd": -895,
+        "ext": false,
+        "extM": 0,
+        "segment": {
+          "leg": 1,
+          "segName": "深南辅道·车公庙段",
+          "landmark": "彩田立交底环岛",
+          "detour": "绕立交底环岛半周",
+          "shop": "sugar",
+          "focus": [
+            "T01",
+            "F01",
+            "F02"
+          ],
+          "lengthM": 137,
+          "note": "晴日傍晚，沿辅道穿立交回流"
+        },
+        "segments": [
+          {
+            "leg": 1,
+            "segName": "深南辅道·车公庙段",
+            "landmark": "彩田立交底环岛",
+            "detour": "绕立交底环岛半周",
+            "shop": "sugar",
+            "focus": [
+              "T01",
+              "F01",
+              "F02"
+            ],
+            "lengthM": 137,
+            "note": "晴日傍晚，沿辅道穿立交回流"
+          },
+          {
+            "leg": 2,
+            "segName": "农林路·晚高峰回路",
+            "landmark": "山姆路口人行天桥",
+            "detour": "掉头穿天桥下辅道",
+            "shop": "tea",
+            "focus": [
+              "T02",
+              "T04",
+              "R05"
+            ],
+            "lengthM": 137,
+            "note": "多云晚高峰，掉头再挤一遍车流"
+          },
+          {
+            "leg": 3,
+            "segName": "华强北街·黄昏落雨",
+            "landmark": "电子市场牌坊",
+            "detour": "沿牌坊雨棚绕行",
+            "shop": "ball",
+            "focus": [
+              "W01",
+              "A05",
+              "T03"
+            ],
+            "lengthM": 137,
+            "note": "小雨敲棚，牌坊下喝碗热汤"
+          },
+          {
+            "leg": 4,
+            "segName": "侨城东大道·蓝调暴雨",
+            "landmark": "积水涵洞高基",
+            "detour": "涵洞旁高基带绕行",
+            "shop": null,
+            "focus": [
+              "W01",
+              "R01",
+              "R05"
+            ],
+            "lengthM": 137,
+            "safe": true,
+            "note": "暴雨积水，走高基带稳稳穿过"
+          },
+          {
+            "leg": 5,
+            "segName": "沙尾路·入夜雷暴夜市",
+            "landmark": "夜市烧烤排档",
+            "detour": "夜市棚区穿插",
+            "shop": "conv",
+            "focus": [
+              "R02",
+              "R06",
+              "T03"
+            ],
+            "lengthM": 137,
+            "note": "雷暴入夜，夜市棚区补点热的"
+          },
+          {
+            "leg": 6,
+            "segName": "白石洲深巷·台风前",
+            "landmark": "村口大榕树",
+            "detour": "深巷直插到楼下",
+            "shop": null,
+            "focus": [
+              "F02",
+              "F01"
+            ],
+            "lengthM": 137,
+            "home": true,
+            "note": "风起雨稀，穿过深巷就到家"
+          }
+        ],
         "batterySwaps": 0,
         "legSplits": [],
         "longWeathers": [
@@ -574,16 +1438,62 @@
           "day"
         ],
         "legBatteryBonus": 35,
-        "legStatusBonus": 4
+        "legStatusBonus": 4,
+        "wishes": [
+          {
+            "leg": 1,
+            "id": "wish-sugar",
+            "title": "给阿婆捧个场",
+            "hint": "在「老街糖水铺」买一份",
+            "kind": "buy"
+          },
+          {
+            "leg": 2,
+            "id": "wish-tea",
+            "title": "帮小林带杯柠檬茶",
+            "hint": "在「手打柠檬茶」买一杯",
+            "kind": "buy"
+          },
+          {
+            "leg": 3,
+            "id": "wish-ball",
+            "title": "落雨天吃口热的",
+            "hint": "在「潮汕牛肉丸」买一碗热汤",
+            "kind": "buy"
+          },
+          {
+            "leg": 4,
+            "id": "wish-safe",
+            "title": "暴雨里稳稳穿过",
+            "hint": "这一趟不摔车、不被罚",
+            "kind": "safe"
+          },
+          {
+            "leg": 5,
+            "id": "wish-conv",
+            "title": "入夜去便利店补给",
+            "hint": "在「24H 便利店」买点热的",
+            "kind": "buy"
+          },
+          {
+            "leg": 6,
+            "id": "wish-home",
+            "title": "带着好心情收工",
+            "hint": "23:00 前到家，心态不低于 80",
+            "kind": "home"
+          }
+        ],
+        "wishesDone": [],
+        "legWishes": []
       },
       "hud": {
-        "routeDest": "4800 m",
+        "routeDest": "5622 m",
         "routeZone": "第 1/6 趟 · S1 写字楼园区出口",
         "chapterVisible": true,
         "chapterTitle": "第 1 趟 · 下班出发",
         "chapterMeta": "晴 · 下班出发"
       },
-      "clockSec": 55808,
+      "clockSec": 55809,
       "phase": "playing",
       "selection": {
         "season": "summer",
@@ -592,9 +1502,9 @@
       }
     },
     "clockRate": {
-      "wallSec": 2.22,
+      "wallSec": 2.23,
       "gameSecDelta": 26.8,
-      "gameSecPerRealSec": 12.05,
+      "gameSecPerRealSec": 12.02,
       "expected": 12
     },
     "legs": [
@@ -604,52 +1514,85 @@
           "battery": 40,
           "status": 76,
           "swaps": 0,
-          "clockSec": 55861
+          "clockSec": 55863
         },
         "aft": {
           "leg": 2,
           "legsCompleted": 1,
-          "battery": 74.92,
-          "status": 80,
+          "battery": 74.95,
+          "status": 83,
           "swaps": 1,
-          "distance": 800,
+          "distance": 937,
           "z": 42,
-          "clockSec": 55918,
+          "clockSec": 55908,
           "weathers": [
             "clear",
             "cloudy"
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            }
+          ],
           "chronicle": [
             "全程·下班出发"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 2 趟 · 云起绕路",
+          "chapterMeta": "多云 · 云起绕路",
+          "chapterWish": "本趟心愿 · 帮小林带杯柠檬茶｜在「手打柠檬茶」买一杯",
+          "routeDest": "5622 m"
+        },
+        "sel": "cloudy",
         "card": {
           "leg": 2,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 2 趟 · 云起绕路"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 2 趟 · 云起绕路",
+          "chapterMeta": "多云 · 云起绕路",
+          "chapterWish": "本趟心愿 · 帮小林带杯柠檬茶｜在「手打柠檬茶」买一杯"
+        },
+        "wish": {
+          "expect": "wish-sugar",
+          "got": "wish-sugar:done",
+          "doneCount": 1
         }
       },
       {
         "leg": 2,
         "pre": {
-          "battery": 74.92,
-          "status": 86,
+          "battery": 74.95,
+          "status": 89,
           "swaps": 1,
-          "clockSec": 55943
+          "clockSec": 55936
         },
         "aft": {
           "leg": 3,
           "legsCompleted": 2,
           "battery": 100,
-          "status": 90,
+          "status": 93,
           "swaps": 2,
-          "distance": 1600,
+          "distance": 1874,
           "z": 42,
-          "clockSec": 56000,
+          "clockSec": 55980,
           "weathers": [
             "clear",
             "cloudy",
@@ -657,36 +1600,78 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 3 趟 · 黄昏落雨",
+          "chapterMeta": "小雨 · 黄昏落雨",
+          "chapterWish": "本趟心愿 · 落雨天吃口热的｜在「潮汕牛肉丸」买一碗热汤",
+          "routeDest": "5622 m"
+        },
+        "sel": "light-rain",
         "card": {
           "leg": 3,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 3 趟 · 黄昏落雨"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 3 趟 · 黄昏落雨",
+          "chapterMeta": "小雨 · 黄昏落雨",
+          "chapterWish": "本趟心愿 · 落雨天吃口热的｜在「潮汕牛肉丸」买一碗热汤"
+        },
+        "wish": {
+          "expect": null,
+          "got": "wish-tea:miss",
+          "doneCount": 1
         }
       },
       {
         "leg": 3,
         "pre": {
           "battery": 100,
-          "status": 90,
+          "status": 93,
           "swaps": 2,
-          "clockSec": 56012
+          "clockSec": 55989
         },
         "aft": {
           "leg": 4,
           "legsCompleted": 3,
           "battery": 100,
-          "status": 94,
+          "status": 97,
           "swaps": 3,
-          "distance": 2400,
-          "z": 42,
-          "clockSec": 56061,
+          "distance": 2811,
+          "z": 41.9,
+          "clockSec": 56034,
           "weathers": [
             "clear",
             "cloudy",
@@ -695,37 +1680,88 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
             "全程·黄昏落雨"
           ]
         },
+        "hud": {
+          "chapterVisible": false,
+          "chapterTitle": "第 4 趟 · 蓝调暴雨",
+          "chapterMeta": "暴雨 · 蓝调暴雨",
+          "chapterWish": "本趟心愿 · 暴雨里稳稳穿过｜这一趟不摔车、不被罚",
+          "routeDest": "5622 m"
+        },
+        "sel": "storm",
         "card": {
           "leg": 4,
-          "hidden": false,
-          "display": "block",
+          "hidden": true,
+          "display": "none",
           "opacity": "1",
           "title": "第 4 趟 · 蓝调暴雨"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 4 趟 · 蓝调暴雨",
+          "chapterMeta": "暴雨 · 蓝调暴雨",
+          "chapterWish": "本趟心愿 · 暴雨里稳稳穿过｜这一趟不摔车、不被罚"
+        },
+        "wish": {
+          "expect": null,
+          "got": "wish-ball:miss",
+          "doneCount": 1
         }
       },
       {
         "leg": 4,
         "pre": {
           "battery": 100,
-          "status": 94,
+          "status": 97,
           "swaps": 3,
-          "clockSec": 56070
+          "clockSec": 56047
         },
         "aft": {
           "leg": 5,
           "legsCompleted": 4,
           "battery": 100,
-          "status": 98,
+          "status": 100,
           "swaps": 4,
-          "distance": 3200,
+          "distance": 3748,
           "z": 42,
-          "clockSec": 56127,
+          "clockSec": 56091,
           "weathers": [
             "clear",
             "cloudy",
@@ -735,6 +1771,48 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar",
+            "wish-safe"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
@@ -742,21 +1820,40 @@
             "全程·蓝调暴雨"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 5 趟 · 入夜雷暴",
+          "chapterMeta": "雷暴 · 入夜雷暴",
+          "chapterWish": "本趟心愿 · 入夜去便利店补给｜在「24H 便利店」买点热的",
+          "routeDest": "5622 m"
+        },
+        "sel": "thunder",
         "card": {
           "leg": 5,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 5 趟 · 入夜雷暴"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 5 趟 · 入夜雷暴",
+          "chapterMeta": "雷暴 · 入夜雷暴",
+          "chapterWish": "本趟心愿 · 入夜去便利店补给｜在「24H 便利店」买点热的"
+        },
+        "wish": {
+          "expect": "wish-safe",
+          "got": "wish-safe:done",
+          "doneCount": 2
         }
       },
       {
         "leg": 5,
         "pre": {
           "battery": 100,
-          "status": 98,
+          "status": 100,
           "swaps": 4,
-          "clockSec": 56138
+          "clockSec": 56104
         },
         "aft": {
           "leg": 6,
@@ -764,9 +1861,9 @@
           "battery": 100,
           "status": 100,
           "swaps": 5,
-          "distance": 4000,
-          "z": 42,
-          "clockSec": 56194,
+          "distance": 4685,
+          "z": 41.9,
+          "clockSec": 56149,
           "weathers": [
             "clear",
             "cloudy",
@@ -777,6 +1874,57 @@
           ],
           "section": "S1",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar",
+            "wish-safe"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「24H 便利店」买点热的",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
@@ -786,12 +1934,31 @@
             "全程·六种天气走一遭"
           ]
         },
+        "hud": {
+          "chapterVisible": true,
+          "chapterTitle": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "chapterWish": "本趟心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80",
+          "routeDest": "5622 m"
+        },
+        "sel": "typhoon",
         "card": {
           "leg": 6,
           "hidden": false,
           "display": "block",
           "opacity": "1",
           "title": "第 6 趟 · 台风前收工"
+        },
+        "hudSnap": {
+          "chapterVisible": true,
+          "chapterTitle": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "chapterWish": "本趟心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80"
+        },
+        "wish": {
+          "expect": null,
+          "got": "wish-conv:miss",
+          "doneCount": 2
         }
       },
       {
@@ -800,17 +1967,17 @@
           "battery": 100,
           "status": 100,
           "swaps": 5,
-          "clockSec": 56207
+          "clockSec": 56161
         },
         "aft": {
           "leg": 6,
           "legsCompleted": 6,
-          "battery": 99.92,
+          "battery": 99.95,
           "status": 100,
           "swaps": 5,
-          "distance": 4800,
-          "z": -758,
-          "clockSec": 56255,
+          "distance": 5622,
+          "z": -895,
+          "clockSec": 56196,
           "weathers": [
             "clear",
             "cloudy",
@@ -821,6 +1988,67 @@
           ],
           "section": "S5",
           "shopsVisited": [],
+          "wishesDone": [
+            "wish-sugar",
+            "wish-safe",
+            "wish-home"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一趟不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「24H 便利店」买点热的",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 6,
+              "id": "wish-home",
+              "title": "带着好心情收工",
+              "hint": "23:00 前到家，心态不低于 80",
+              "done": true,
+              "reward": 3,
+              "text": "推开门的那一刻，屋里的灯还亮着。"
+            }
+          ],
           "chronicle": [
             "全程·下班出发",
             "全程·云起绕路",
@@ -829,8 +2057,23 @@
             "全程·入夜雷暴",
             "全程·六种天气走一遭",
             "全程·台风前收工",
-            "全程·六趟 4.8 km 骑完"
+            "全程·六趟 5.6 km 骑完",
+            "全程·三愿得偿"
           ]
+        },
+        "hud": {
+          "chapterVisible": false,
+          "chapterTitle": "第 6 趟 · 台风前收工",
+          "chapterMeta": "台风前 · 台风前收工",
+          "chapterWish": "本趟心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80",
+          "routeDest": "5622 m"
+        },
+        "sel": "typhoon",
+        "hudSnap": null,
+        "wish": {
+          "expect": "wish-home",
+          "got": "wish-home:done",
+          "doneCount": 3
         }
       }
     ],
@@ -857,7 +2100,7 @@
     },
     "finish": {
       "ending": "体面的一天",
-      "distance": 4800,
+      "distance": 5622,
       "legsCompleted": 6,
       "totalLegs": 6,
       "swaps": 5,
@@ -866,55 +2109,144 @@
           "leg": 1,
           "title": "第 1 趟 · 下班出发",
           "weather": "clear",
-          "clockSec": 55909,
-          "rideSec": 9,
-          "status": 76,
-          "battery": 40
+          "clockSec": 55898,
+          "rideSec": 8,
+          "status": 79,
+          "battery": 40,
+          "wish": "wish-sugar",
+          "wishDone": true,
+          "segment": {
+            "segName": "深南辅道·车公庙段",
+            "landmark": "彩田立交底环岛",
+            "detour": "绕立交底环岛半周",
+            "shop": "sugar",
+            "focus": [
+              "T01",
+              "F01",
+              "F02"
+            ],
+            "lengthM": 137,
+            "legLengthM": 937
+          }
         },
         {
           "leg": 2,
           "title": "第 2 趟 · 云起绕路",
           "weather": "cloudy",
-          "clockSec": 55991,
-          "rideSec": 15,
-          "status": 86,
-          "battery": 75
+          "clockSec": 55971,
+          "rideSec": 14,
+          "status": 89,
+          "battery": 75,
+          "wish": "wish-tea",
+          "wishDone": false,
+          "segment": {
+            "segName": "农林路·晚高峰回路",
+            "landmark": "山姆路口人行天桥",
+            "detour": "掉头穿天桥下辅道",
+            "shop": "tea",
+            "focus": [
+              "T02",
+              "T04",
+              "R05"
+            ],
+            "lengthM": 137,
+            "legLengthM": 937
+          }
         },
         {
           "leg": 3,
           "title": "第 3 趟 · 黄昏落雨",
           "weather": "light-rain",
-          "clockSec": 56060,
-          "rideSec": 21,
-          "status": 90,
-          "battery": 100
+          "clockSec": 56024,
+          "rideSec": 18,
+          "status": 93,
+          "battery": 100,
+          "wish": "wish-ball",
+          "wishDone": false,
+          "segment": {
+            "segName": "华强北街·黄昏落雨",
+            "landmark": "电子市场牌坊",
+            "detour": "沿牌坊雨棚绕行",
+            "shop": "ball",
+            "focus": [
+              "W01",
+              "A05",
+              "T03"
+            ],
+            "lengthM": 137,
+            "legLengthM": 937
+          }
         },
         {
           "leg": 4,
           "title": "第 4 趟 · 蓝调暴雨",
           "weather": "storm",
-          "clockSec": 56118,
-          "rideSec": 26,
-          "status": 94,
-          "battery": 100
+          "clockSec": 56082,
+          "rideSec": 23,
+          "status": 100,
+          "battery": 100,
+          "wish": "wish-safe",
+          "wishDone": true,
+          "segment": {
+            "segName": "侨城东大道·蓝调暴雨",
+            "landmark": "积水涵洞高基",
+            "detour": "涵洞旁高基带绕行",
+            "shop": null,
+            "focus": [
+              "W01",
+              "R01",
+              "R05"
+            ],
+            "lengthM": 137,
+            "legLengthM": 937
+          }
         },
         {
           "leg": 5,
           "title": "第 5 趟 · 入夜雷暴",
           "weather": "thunder",
-          "clockSec": 56186,
-          "rideSec": 31,
-          "status": 98,
-          "battery": 100
+          "clockSec": 56139,
+          "rideSec": 28,
+          "status": 100,
+          "battery": 100,
+          "wish": "wish-conv",
+          "wishDone": false,
+          "segment": {
+            "segName": "沙尾路·入夜雷暴夜市",
+            "landmark": "夜市烧烤排档",
+            "detour": "夜市棚区穿插",
+            "shop": "conv",
+            "focus": [
+              "R02",
+              "R06",
+              "T03"
+            ],
+            "lengthM": 137,
+            "legLengthM": 937
+          }
         },
         {
           "leg": 6,
           "title": "第 6 趟 · 台风前收工",
           "weather": "typhoon",
-          "clockSec": 56255,
-          "rideSec": 37,
+          "clockSec": 56196,
+          "rideSec": 32,
           "status": 100,
-          "battery": 100
+          "battery": 100,
+          "wish": "wish-home",
+          "wishDone": true,
+          "segment": {
+            "segName": "白石洲深巷·台风前",
+            "landmark": "村口大榕树",
+            "detour": "深巷直插到楼下",
+            "shop": null,
+            "focus": [
+              "F02",
+              "F01"
+            ],
+            "lengthM": 137,
+            "legLengthM": 937
+          }
         }
       ],
       "weathers": [
@@ -928,21 +2260,22 @@
       "times": [
         "day"
       ],
-      "clockSec": 56255,
+      "clockSec": 56196,
       "chronicle": [
         "写字楼园区出口",
         "味道·老街糖水铺",
         "深巷尽头的家",
         "全程·下班出发",
         "全程·云起绕路",
+        "全程·黄昏落雨",
         "夏天·黏糊糊的晚风",
         "白天·日头下的通勤",
-        "全程·黄昏落雨",
         "全程·蓝调暴雨",
         "全程·入夜雷暴",
         "全程·六种天气走一遭",
         "全程·台风前收工",
-        "全程·六趟 4.8 km 骑完"
+        "全程·六趟 5.6 km 骑完",
+        "全程·三愿得偿"
       ],
       "crossChronicle": [
         "写字楼园区出口",
@@ -950,17 +2283,18 @@
         "深巷尽头的家",
         "全程·下班出发",
         "全程·云起绕路",
+        "全程·黄昏落雨",
         "夏天·黏糊糊的晚风",
         "白天·日头下的通勤",
-        "全程·黄昏落雨",
         "全程·蓝调暴雨",
         "全程·入夜雷暴",
         "全程·六种天气走一遭",
         "全程·台风前收工",
-        "全程·六趟 4.8 km 骑完"
+        "全程·六趟 5.6 km 骑完",
+        "全程·三愿得偿"
       ],
-      "kicker": "15:37 · 白石洲城中村 · 全程线 6 / 6 趟",
-      "chronText": "本局见闻：写字楼园区出口、味道·老街糖水铺、深巷尽头的家、全程·下班出发、全程·云起绕路、夏天·黏糊糊的晚风、白天·日头下的通勤、全程·黄昏落雨、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、全程·台风前收工、全程·六趟 4.8 km 骑完　|　事件进度 0 / 80 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 15:37 · 全程 1 局",
+      "kicker": "15:36 · 白石洲城中村 · 全程线 6 / 6 趟",
+      "chronText": "本局见闻：写字楼园区出口、味道·老街糖水铺、深巷尽头的家、全程·下班出发、全程·云起绕路、全程·黄昏落雨、夏天·黏糊糊的晚风、白天·日头下的通勤、全程·蓝调暴雨、全程·入夜雷暴、全程·六种天气走一遭、全程·台风前收工、全程·六趟 5.6 km 骑完、全程·三愿得偿　|　归人六愿 3 / 6：给阿婆捧个场✓、帮小林带杯柠檬茶·未成、落雨天吃口热的·未成、暴雨里稳稳穿过✓、入夜去便利店补给·未成、带着好心情收工✓　|　事件进度 0 / 100 · 结局解锁 1 / 7（本局新解锁：体面的一天）　|　本地最佳：体面的一天 · 长局最快到家 15:36 · 全程 1 局",
       "best": {
         "runs": 1,
         "chronicle": [
@@ -969,14 +2303,15 @@
           "深巷尽头的家",
           "全程·下班出发",
           "全程·云起绕路",
+          "全程·黄昏落雨",
           "夏天·黏糊糊的晚风",
           "白天·日头下的通勤",
-          "全程·黄昏落雨",
           "全程·蓝调暴雨",
           "全程·入夜雷暴",
           "全程·六种天气走一遭",
           "全程·台风前收工",
-          "全程·六趟 4.8 km 骑完"
+          "全程·六趟 5.6 km 骑完",
+          "全程·三愿得偿"
         ],
         "bestEnding": "体面的一天",
         "bestTime": null,
@@ -985,10 +2320,26 @@
           "体面的一天"
         ],
         "longRuns": 1,
-        "longBestTime": "15:37",
-        "longBestTimeSec": 56254.7999999935,
+        "longBestTime": "15:36",
+        "longBestTimeSec": 56196.39999999435,
         "lastNewEnding": "体面的一天"
       }
+    },
+    "wishesA": {
+      "wishesDone": [
+        "wish-sugar",
+        "wish-safe",
+        "wish-home"
+      ],
+      "legWishes": [
+        "1:done",
+        "2:miss",
+        "3:miss",
+        "4:done",
+        "5:miss",
+        "6:done"
+      ],
+      "sub": "15:36 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。 几件小事有了着落，剩下的留给下一趟夜路。"
     },
     "endingDeadline": {
       "long": {
@@ -1001,7 +2352,7 @@
       "short": {
         "long": false,
         "ending": "平凡的一天",
-        "clock": 72008,
+        "clock": 72009,
         "dest": "800 m",
         "totalDistance": 800,
         "clockScale": 1,
@@ -1011,24 +2362,286 @@
     "restartKeepLong": {
       "long": true,
       "leg": 1,
-      "totalDistance": 4800,
+      "totalDistance": 5622,
       "clockScale": 0.2,
       "clockSec": 55805,
-      "routeDest": "4800 m",
+      "routeDest": "5622 m",
       "chapterTitle": "第 1 趟 · 下班出发"
+    },
+    "dressingLegs": {
+      "leg1": {
+        "name": "street-dressing",
+        "baseProps": {
+          "bins": 21,
+          "hydrants": 9,
+          "bikes": 36,
+          "bollards": 28,
+          "planters": 16,
+          "aSigns": 14,
+          "benches": 9,
+          "cones": 15
+        },
+        "totalInstances": 427,
+        "nightMarket": {
+          "visible": false,
+          "lit": false,
+          "stalls": 6,
+          "bulbs": 18,
+          "steamPoints": 30,
+          "lights": [
+            0,
+            0
+          ]
+        },
+        "typhoonPrep": {
+          "visible": false,
+          "sandbags": 34,
+          "tarps": 6,
+          "fallenBikes": 7,
+          "barriers": 8
+        },
+        "variant": {
+          "long": true,
+          "leg": 2,
+          "condition": "cloudy",
+          "clockSec": 55860.599999999176
+        }
+      },
+      "leg5": {
+        "name": "street-dressing",
+        "baseProps": {
+          "bins": 21,
+          "hydrants": 9,
+          "bikes": 36,
+          "bollards": 28,
+          "planters": 16,
+          "aSigns": 14,
+          "benches": 9,
+          "cones": 15
+        },
+        "totalInstances": 427,
+        "nightMarket": {
+          "visible": true,
+          "lit": true,
+          "stalls": 6,
+          "bulbs": 18,
+          "steamPoints": 30,
+          "lights": [
+            22,
+            22
+          ]
+        },
+        "typhoonPrep": {
+          "visible": false,
+          "sandbags": 34,
+          "tarps": 6,
+          "fallenBikes": 7,
+          "barriers": 8
+        },
+        "variant": {
+          "long": true,
+          "leg": 5,
+          "condition": "thunder",
+          "clockSec": 56019.799999997005
+        }
+      }
+    },
+    "wishesAll": {
+      "log": [
+        {
+          "leg": 1,
+          "shop": "sugar",
+          "bought": {
+            "bought": true,
+            "shopsVisited": [
+              "sugar"
+            ],
+            "status": 76
+          },
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "status": 83
+        },
+        {
+          "leg": 2,
+          "shop": "tea",
+          "bought": {
+            "bought": true,
+            "shopsVisited": [
+              "tea"
+            ],
+            "status": 89
+          },
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea"
+          ],
+          "status": 96
+        },
+        {
+          "leg": 3,
+          "shop": "ball",
+          "bought": {
+            "bought": true,
+            "shopsVisited": [
+              "ball"
+            ],
+            "status": 100
+          },
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball"
+          ],
+          "status": 100
+        },
+        {
+          "leg": 4,
+          "shop": null,
+          "bought": null,
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball",
+            "wish-safe"
+          ],
+          "status": 100
+        },
+        {
+          "leg": 5,
+          "shop": "conv",
+          "bought": {
+            "bought": true,
+            "shopsVisited": [
+              "conv"
+            ],
+            "status": 100
+          },
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball",
+            "wish-safe",
+            "wish-conv"
+          ],
+          "status": 100
+        },
+        {
+          "leg": 6,
+          "shop": null,
+          "bought": null,
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball",
+            "wish-safe",
+            "wish-conv",
+            "wish-home"
+          ],
+          "status": 100
+        }
+      ],
+      "wishesDone": [
+        "wish-sugar",
+        "wish-tea",
+        "wish-ball",
+        "wish-safe",
+        "wish-conv",
+        "wish-home"
+      ],
+      "legWishes": [
+        {
+          "leg": 1,
+          "id": "wish-sugar",
+          "done": true,
+          "reward": 3
+        },
+        {
+          "leg": 2,
+          "id": "wish-tea",
+          "done": true,
+          "reward": 3
+        },
+        {
+          "leg": 3,
+          "id": "wish-ball",
+          "done": true,
+          "reward": 3
+        },
+        {
+          "leg": 4,
+          "id": "wish-safe",
+          "done": true,
+          "reward": 3
+        },
+        {
+          "leg": 5,
+          "id": "wish-conv",
+          "done": true,
+          "reward": 3
+        },
+        {
+          "leg": 6,
+          "id": "wish-home",
+          "done": true,
+          "reward": 3
+        }
+      ],
+      "ending": "体面的一天",
+      "status": 100,
+      "sub": "15:35 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。 六件小事都有了着落。推开门，屋里的灯还亮着。"
+    },
+    "dressingEnd": {
+      "name": "street-dressing",
+      "baseProps": {
+        "bins": 21,
+        "hydrants": 9,
+        "bikes": 36,
+        "bollards": 28,
+        "planters": 16,
+        "aSigns": 14,
+        "benches": 9,
+        "cones": 15
+      },
+      "totalInstances": 427,
+      "nightMarket": {
+        "visible": false,
+        "lit": false,
+        "stalls": 6,
+        "bulbs": 18,
+        "steamPoints": 30,
+        "lights": [
+          0,
+          0
+        ]
+      },
+      "typhoonPrep": {
+        "visible": true,
+        "sandbags": 34,
+        "tarps": 6,
+        "fallenBikes": 7,
+        "barriers": 8
+      },
+      "variant": {
+        "long": true,
+        "leg": 6,
+        "condition": "typhoon",
+        "clockSec": 56076.799999996205
+      }
     },
     "urlModeLong": {
       "long": true,
       "leg": 1,
       "legs": 6,
-      "totalDistance": 4800,
-      "routeDest": "4800 m",
+      "totalDistance": 5622,
+      "routeDest": "5622 m",
       "chapterTitle": "第 1 趟 · 下班出发"
     }
   },
   "summary": {
-    "total": 17,
-    "passed": 17,
+    "total": 21,
+    "passed": 21,
     "failed": 0,
     "consoleErrors": 0,
     "pageErrors": 0,

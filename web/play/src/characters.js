@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { sampleRoute } from './city_map.js';
+import { RoundedBoxGeometry } from '../../showcase/vendor/jsm/geometries/RoundedBoxGeometry.js';
 
 export const RIDER_URL = './assets/antony-lod-man-character-5d85c1.glb';
 export const PEOPLE = [
@@ -17,15 +18,22 @@ function findBone(root, key) {
   return found;
 }
 
-/** 加载写实高模骑手（Antony, CC BY 4.0, meshopt GLB），返回带骨骼姿态函数的对象 */
-export async function loadRider(url = RIDER_URL) {
+/** 加载写实高模骑手（Antony, CC BY 4.0, meshopt GLB），返回带骨骼姿态函数的对象
+ *  opts（2026-12-20 模型精度）：经典线复用时的姿态参数覆盖，城市线不传 = 原默认值不变
+ *   - holderOffset {x,y,z}：骑手容器在车体局部坐标的偏移
+ *   - rootShift {y,z}：根骨相对容器偏移（坐垫高低的贴合）
+ *   - height：归一化身高（默认 1.78）
+ *   - ikTargets：{ lArm:[x,y,z], rArm, lUpLeg, rUpLeg } 车体局部坐标（车把/踏板位置）
+ *   - offsets：躯干前倾角覆盖
+ */
+export async function loadRider(url = RIDER_URL, opts = {}) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(url);
   const root = gltf.scene;
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
   const height = Math.max(0.1, box.max.y - box.min.y);
-  const scale = 1.78 / height;
+  const scale = (opts.height || 1.78) / height;
   const holder = new THREE.Group(); holder.name = 'rider-antony';
   root.scale.setScalar(scale);
   root.position.set(-(box.min.x + box.max.x) * 0.5 * scale, -box.min.y * scale, -(box.min.z + box.max.z) * 0.5 * scale);
@@ -65,21 +73,23 @@ export async function loadRider(url = RIDER_URL) {
   }
   // 坐骑姿态：骨骼用解析式双骨 IK 指向车把与脚踏（模型坐标系：身高 1.78m，面向 +Z，脚底 y=0）
   // holder 偏移见 HOLDER_OFFSET：模型坐标 = (-holder.x, holder.y - oy, -holder.z + oz)
-  const holderOffset = { x: 0, y: 0.03, z: 0.17 };
+  const holderOffset = { x: 0, y: 0.03, z: 0.17, ...(opts.holderOffset || {}) };
   const toModel = (x, y, z) => new THREE.Vector3(-x, y - holderOffset.y, -z + holderOffset.z);
+  const ikT = opts.ikTargets || {};
+  const ikTarget = (key, dx, dy, dz) => { const p = ikT[key] || [dx, dy, dz]; return toModel(p[0], p[1], p[2]); };
   const IK = {
-    lArm: { upper: 'lArm', lower: 'lForeArm', end: 'lHand', target: toModel(-0.30, 1.07, -0.39), pole: [0.9, -0.5, -0.55] },
-    rArm: { upper: 'rArm', lower: 'rForeArm', end: 'rHand', target: toModel(0.30, 1.07, -0.39), pole: [-0.9, -0.5, -0.55] },
-    lUpLeg: { upper: 'lUpLeg', lower: 'lLeg', end: 'lFoot', target: toModel(-0.21, 0.47, 0.0), pole: [0.55, 0.3, 1.0] },
-    rUpLeg: { upper: 'rUpLeg', lower: 'rLeg', end: 'rFoot', target: toModel(0.21, 0.47, 0.0), pole: [-0.55, 0.3, 1.0] }
+    lArm: { upper: 'lArm', lower: 'lForeArm', end: 'lHand', target: ikTarget('lArm', -0.30, 1.07, -0.39), pole: [0.9, -0.5, -0.55] },
+    rArm: { upper: 'rArm', lower: 'rForeArm', end: 'rHand', target: ikTarget('rArm', 0.30, 1.07, -0.39), pole: [-0.9, -0.5, -0.55] },
+    lUpLeg: { upper: 'lUpLeg', lower: 'lLeg', end: 'lFoot', target: ikTarget('lUpLeg', -0.21, 0.47, 0.0), pole: [0.55, 0.3, 1.0] },
+    rUpLeg: { upper: 'rUpLeg', lower: 'rLeg', end: 'rFoot', target: ikTarget('rUpLeg', 0.21, 0.47, 0.0), pole: [-0.55, 0.3, 1.0] }
   };
   // 躯干微调（x 正为前倾）
   const offsets = {
     hips: [0.10, 0, 0], spine: [0.10, 0, 0], spine1: [0.10, 0, 0], spine2: [0.08, 0, 0], neck: [-0.10, 0, 0], head: [-0.12, 0, 0],
-    lShoulder: [0, 0, 0], rShoulder: [0, 0, 0]
+    lShoulder: [0, 0, 0], rShoulder: [0, 0, 0], ...(opts.offsets || {})
   };
   const rootBasePos = root.position.clone();
-  const rootShift = { y: -0.07, z: -0.10 };
+  const rootShift = { y: -0.07, z: -0.10, ...(opts.rootShift || {}) };
   const order = Object.keys(offsets);
   const _p = new THREE.Vector3(), _c = new THREE.Vector3(), _s = new THREE.Vector3(), _ed = new THREE.Vector3(), _ee = new THREE.Vector3(), _perp = new THREE.Vector3();
   const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _q4 = new THREE.Quaternion();
@@ -262,15 +272,17 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     place(it, 0, true);
     items.push(it);
   }
-  // 6 个 InstancedMesh 画完所有行人：躯干 / 头 / 头发 / 双腿 / 双臂
+  // 2026-12-20 城市线视觉升级（主控线 A）：同 9 个 InstancedMesh 内提质——躯干/腿/臂 方块→圆角胶囊（保持原枢轴与外包尺寸）、
+  // 头/发/伞面提分段；drawCalls 仍为 9（ecology-review/city-smoke 断言口径不变）
   const N = items.length;
   const pv = (w, h, d, ty) => { const g = new THREE.BoxGeometry(w, h, d); if (ty) g.translate(0, ty, 0); return g; };
+  const cap = (r, len, ty, cs = 4, rs = 10) => { const g = new THREE.CapsuleGeometry(r, len, cs, rs); if (ty) g.translate(0, ty, 0); return g; };
   const mat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.84, metalness: 0.02 });
-  const torsoM = new THREE.InstancedMesh(pv(0.40, 0.56, 0.23), mat(), N);
-  const headM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.105, 10, 8), mat(), N);
-  const hairM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.109, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.58), mat(), N);
-  const legM = new THREE.InstancedMesh(pv(0.135, 0.82, 0.16, -0.41), mat(), N * 2);
-  const armM = new THREE.InstancedMesh(pv(0.10, 0.56, 0.12, -0.28), mat(), N * 2);
+  const torsoM = new THREE.InstancedMesh(cap(0.175, 0.22, 0, 5, 12), mat(), N);
+  const headM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.105, 16, 12), mat(), N);
+  const hairM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.109, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58), mat(), N);
+  const legM = new THREE.InstancedMesh(cap(0.07, 0.68, -0.41, 4, 10), mat(), N * 2);
+  const armM = new THREE.InstancedMesh(cap(0.05, 0.46, -0.28, 4, 10), mat(), N * 2);
   // R8（P2）：行人接地影（单 InstancedMesh，1 draw call）——脚下椭圆软阴影，解决“悬空/无阴影纸片人”
   const pedShadowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
@@ -285,8 +297,8 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
   // 2026-12-20 新增：手机微光（1 个 draw call）+ 雨天雨伞（伞面 + 伞杆，2 个 draw call，非雨天隐藏）
   const phoneM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.075, 0.14, 0.018), new THREE.MeshStandardMaterial({ color: 0x1a2430, emissive: 0xa8d8ff, emissiveIntensity: 0.95, roughness: 0.3 }), N);
   phoneM.name = 'ped-phone';
-  const umbCanopyM = new THREE.InstancedMesh(new THREE.ConeGeometry(0.62, 0.24, 8, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.08, side: THREE.DoubleSide, transparent: true, opacity: 0.86 }), N);
-  const umbShaftM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.013, 0.013, 0.82, 4), new THREE.MeshStandardMaterial({ color: 0x9aa1ad, roughness: 0.4, metalness: 0.7 }), N);
+  const umbCanopyM = new THREE.InstancedMesh(new THREE.ConeGeometry(0.62, 0.24, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.08, side: THREE.DoubleSide, transparent: true, opacity: 0.86 }), N);
+  const umbShaftM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.013, 0.013, 0.82, 6), new THREE.MeshStandardMaterial({ color: 0x9aa1ad, roughness: 0.4, metalness: 0.7 }), N);
   umbCanopyM.name = 'ped-umbrella-canopy'; umbShaftM.name = 'ped-umbrella-shaft';
   for (const m of [torsoM, headM, hairM, legM, armM, shadowM, phoneM, umbCanopyM, umbShaftM]) { m.frustumCulled = false; group.add(m); }
   umbCanopyM.visible = false; umbShaftM.visible = false;
@@ -403,7 +415,7 @@ export function createCityPedestrians(scene, city, models, { count = 10, seed = 
     info: () => {
       const kinds = {}, states = {};
       for (const it of items) { kinds[it.kind] = (kinds[it.kind] || 0) + 1; const stt = it.kind === 'phone' ? 'phone' : it.browse ? it.state : it.kind === 'jog' ? 'jog' : it.kind === 'elder' ? 'elder' : 'walk'; states[stt] = (states[stt] || 0) + 1; }
-      return { models: [...new Set(items.map(i => i.model))], active: items.filter(i => i.holder.visible).length, total: items.length, kinds, states, drawCalls: 9, umbrellaVisible: umbShown, clips: items[0]?.model ? models[0].clipNames : [], tris: models.map(m => [m.name, m.tris, m.skinned]) };
+      return { models: [...new Set(items.map(i => i.model))], active: items.filter(i => i.holder.visible).length, total: items.length, kinds, states, drawCalls: 9, umbrellaVisible: umbShown, clips: items[0]?.model ? models[0].clipNames : [], tris: models.map(m => [m.name, m.tris, m.skinned]), detail: { version: 'v2.1', limbs: 'capsule', torso: [5, 12], head: [16, 12], leg: [4, 10], arm: [4, 10] } };
     }
   };
 }
@@ -416,18 +428,22 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
   const N = count;
   const mk = (geo, mat, n = N) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
   const paintMat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.32 });
-  const body = mk(new THREE.BoxGeometry(0.44, 0.30, 1.24), paintMat());          // 车架主体
-  const shield = mk(new THREE.BoxGeometry(0.44, 0.64, 0.10), paintMat());        // 前挡板 / 腿盾
-  const cargo = mk(new THREE.BoxGeometry(0.46, 0.40, 0.42), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, metalness: 0.06 })); // 尾箱
-  const seat = mk(new THREE.BoxGeometry(0.40, 0.12, 0.60), new THREE.MeshStandardMaterial({ color: 0x24211e, roughness: 0.88 }));
-  const wheelGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.09, 12); wheelGeo.rotateZ(Math.PI / 2);
+  // 2026-12-20 城市线视觉升级（主控线 A）：车体/挡板/尾箱/座垫 改用圆角盒（RoundedBox 2 段），轮毂加浅色轮辋实例（+1 draw call → 13），
+  // 骑手躯干/手臂改胶囊、头盔/面部提分段；实例数、配色、运动逻辑与 info() 字段口径不变
+  const body = mk(new RoundedBoxGeometry(0.44, 0.30, 1.24, 2, 0.07), paintMat());          // 车架主体
+  const shield = mk(new RoundedBoxGeometry(0.44, 0.64, 0.10, 2, 0.045), paintMat());      // 前挡板 / 腿盾
+  const cargo = mk(new RoundedBoxGeometry(0.46, 0.40, 0.42, 2, 0.05), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, metalness: 0.06 })); // 尾箱
+  const seat = mk(new RoundedBoxGeometry(0.40, 0.12, 0.60, 2, 0.05), new THREE.MeshStandardMaterial({ color: 0x24211e, roughness: 0.88 }));
+  const wheelGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.09, 20); wheelGeo.rotateZ(Math.PI / 2);
   const wheel = mk(wheelGeo, new THREE.MeshStandardMaterial({ color: 0x101113, roughness: 0.94 }), N * 2);
-  const torso = mk(new THREE.CapsuleGeometry(0.19, 0.44, 3, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86 })); // 骑手躯干
+  const rimGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.102, 16); rimGeo.rotateZ(Math.PI / 2);
+  const rim = mk(rimGeo, new THREE.MeshStandardMaterial({ color: 0xb9c0c8, roughness: 0.36, metalness: 0.72 }), N * 2);
+  const torso = mk(new THREE.CapsuleGeometry(0.19, 0.44, 6, 14), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86 })); // 骑手躯干
   // R5：头盔（压扁半球）+ 面部小球 + 双臂；替代 R4 的“桃色圆球头 + 胶囊无手臂”
-  const helmetGeo = new THREE.SphereGeometry(0.185, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.64); helmetGeo.scale(1, 0.82, 1.05);
+  const helmetGeo = new THREE.SphereGeometry(0.185, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.64); helmetGeo.scale(1, 0.82, 1.05);
   const helmet = mk(helmetGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.12, side: THREE.DoubleSide }));
-  const face = mk(new THREE.SphereGeometry(0.132, 10, 8), new THREE.MeshStandardMaterial({ color: 0xc99873, roughness: 0.78 }));
-  const arm = mk(new THREE.CylinderGeometry(0.05, 0.058, 1, 6), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88 }), N * 2);
+  const face = mk(new THREE.SphereGeometry(0.132, 16, 12), new THREE.MeshStandardMaterial({ color: 0xc99873, roughness: 0.78 }));
+  const arm = mk(new THREE.CapsuleGeometry(0.05, 0.9, 3, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88 }), N * 2);
   const tail = mk(new THREE.BoxGeometry(0.28, 0.07, 0.045), new THREE.MeshBasicMaterial({ color: 0xff3a2a, toneMapped: false }));         // 尾灯
   const light = mk(new THREE.BoxGeometry(0.17, 0.10, 0.045), new THREE.MeshBasicMaterial({ color: 0xfff0c4, toneMapped: false }));        // 头灯
   // 头灯在湿/干路面上的暖色光斑（单实例化，贴地加色；夜间/雨夜可见度更高）
@@ -507,6 +523,8 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
       put(seat, i, -0.16, 0.83);
       put(wheel, i * 2, 0.58, 0.28);
       put(wheel, i * 2 + 1, -0.58, 0.28);
+      put(rim, i * 2, 0.58, 0.28);
+      put(rim, i * 2 + 1, -0.58, 0.28);
       put(torso, i, -0.15, 1.16);
       put(helmet, i, -0.13, 1.655);
       put(face, i, -0.045, 1.60);
@@ -527,14 +545,14 @@ export function createCityTraffic(scene, city, { count = 10, seed = 7 } = {}) {
       M.compose(Pg, Qg, Sg); glow.setMatrixAt(i, M);
     }
     body.instanceMatrix.needsUpdate = true; shield.instanceMatrix.needsUpdate = true; cargo.instanceMatrix.needsUpdate = true;
-    seat.instanceMatrix.needsUpdate = true; wheel.instanceMatrix.needsUpdate = true; torso.instanceMatrix.needsUpdate = true;
+    seat.instanceMatrix.needsUpdate = true; wheel.instanceMatrix.needsUpdate = true; rim.instanceMatrix.needsUpdate = true; torso.instanceMatrix.needsUpdate = true;
     helmet.instanceMatrix.needsUpdate = true; face.instanceMatrix.needsUpdate = true; arm.instanceMatrix.needsUpdate = true;
     tail.instanceMatrix.needsUpdate = true; light.instanceMatrix.needsUpdate = true; glow.instanceMatrix.needsUpdate = true;
   }
   function info() {
     const states = {}, kinds = {};
     for (const it of items) { states[it.state] = (states[it.state] || 0) + 1; kinds[it.kind] = (kinds[it.kind] || 0) + 1; }
-    return { count: items.length, states, kinds, pullovers: stats.pullovers, drawCalls: 12, items: items.map(it => ({ s: +it.s.toFixed(1), dir: it.dir, kind: it.kind, state: it.state, speed: +it.speed.toFixed(2) })) };
+    return { count: items.length, states, kinds, pullovers: stats.pullovers, drawCalls: 13, detail: { version: 'v2.1', body: 'rounded-box', rim: true, torso: [6, 14], helmet: [18, 12], arm: 'capsule' }, items: items.map(it => ({ s: +it.s.toFixed(1), dir: it.dir, kind: it.kind, state: it.state, speed: +it.speed.toFixed(2) })) };
   }
   return { items, update, info };
 }

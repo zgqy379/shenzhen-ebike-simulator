@@ -9,6 +9,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadCityData, buildCityMap, routeQuery, sampleRoute, roadNameAt } from './city_map.js';
 import { loadRider, loadPeople, createCityPedestrians, createCityTraffic } from './characters.js';
+import { RoundedBoxGeometry } from '../../showcase/vendor/jsm/geometries/RoundedBoxGeometry.js';
+import { createAudio } from './audio.js';
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -127,7 +129,37 @@ const state = {
   photoOn: false, photoAz: 0.55, photoEl: 0.3, photoDist: 8.2, photoCount: 0, photoDrag: null,
   dialogue: null, encounter: null, encounterNext: 26, encounterCounter: 0, encounters: []
 };
-let audioCtx = null;
+// 2026-12-20 声音补强：城市线接入与经典线同一套五层音频引擎（电机/环境/配乐/事件/UI），替换原先裸方波鸣笛
+const audio = createAudio();
+// 城市线分区锚点（米）：S1 园区 <1200 · S2 主干道 1200–4800 · S4 骑楼 4800–6400 · S5 村口 ≥6400
+function citySection(s) {
+  const d = Number(s) || 0;
+  if (d < 1200) return 'S1';
+  if (d < 4800) return 'S2';
+  if (d < 6400) return 'S4';
+  return 'S5';
+}
+function syncAudio() {
+  const aPhase = state.phase === 'ready' ? 'menu' : state.phase === 'finished' ? 'result' : 'playing';
+  audio.update(hero.speed * 3.6, (input.throttle || 0) * 0.85, {
+    section: citySection(hero.s),
+    phase: aPhase,
+    paused: state.paused || !!state.confirmOpen,
+    photo: state.photoOn,
+    rainAmount: state.time === 'rain' ? 0.95 : 0,
+    activeEventId: (state.encounter || state.dialogue) ? 'city-interact' : null,
+    mood: state.time, // 城市线按时段（day/dusk/night/rain）切换配乐权重（audio.js MOOD_MUSIC）
+    throttle: input.throttle || 0, brake: input.brake || 0, steer: input.steer || 0
+  });
+}
+function refreshAudioUi() {
+  const as = audio.state();
+  state.audioOn = !as.muted;
+  const mb = $('btn-mute'), mus = $('btn-music');
+  if (mb) { mb.textContent = as.muted ? '声音：关' : '声音：开'; mb.setAttribute('aria-pressed', String(!as.muted)); }
+  if (mus) { mus.textContent = as.musicOn ? '配乐：开' : '配乐：关'; mus.setAttribute('aria-pressed', String(!!as.musicOn)); }
+  return state.audioOn;
+}
 const hero = { x: 0, z: 0, heading: 0, speed: 0, lean: 0, wheelAngle: 0, s: 0, lat: 6.9, offRoute: false, crashT: 0, finished: false };
 const input = { throttle: 0, brake: 0, steer: 0 };
 const pressed = new Set();
@@ -235,58 +267,110 @@ function makeSky() {
   return m;
 }
 
+// 2026-12-20 城市线视觉升级（主控线 A）：旧版方盒拼装 → 车削轮辋 + 胎纹凹凸 + 轮毂电机 + 挤出前盾 + 圆角车身/座垫/尾箱 + 后视镜/减震/侧撑
+// 车把 (±0.30,1.06,-0.39)、踏板面 y=0.435、座垫顶 y≈0.905 与 loadRider 的 IK 目标保持一致（不动骑手姿态）
 function buildScooter() {
   const root = new THREE.Group(); root.name = 'scooter'; root.rotation.order = 'YXZ';
-  // R3 材质：车壳/内饰/轮胎整体去死黑，让夜里的轮廓光有受光面
-  const paint = new THREE.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.34, metalness: 0.3 });
+  const PI = Math.PI;
+  // 胎纹凹凸贴图（Canvas 人字纹，与经典线同款；Torus UV 环绕）
+  const treadTex = (() => {
+    try {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 16; const g = c.getContext('2d');
+      g.fillStyle = '#808080'; g.fillRect(0, 0, 64, 16); g.strokeStyle = '#1c1c1c'; g.lineWidth = 3;
+      for (let i = -2; i < 6; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16 + 12, 16); g.stroke(); g.beginPath(); g.moveTo(i * 16 + 16, 0); g.lineTo(i * 16 + 4, 16); g.stroke(); }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 40); return t;
+    } catch (e) { return null; }
+  })();
+  const paint = new THREE.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.34, metalness: 0.3, envMapIntensity: 1.35 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x343a42, roughness: 0.58, metalness: 0.28 });
-  const rubber = new THREE.MeshStandardMaterial({ color: 0x1a1c1f, roughness: 0.94 });
-  const metal = new THREE.MeshStandardMaterial({ color: 0xa6adb4, roughness: 0.28, metalness: 0.82 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x1a1c1f, roughness: 0.94, bumpMap: treadTex || null, bumpScale: treadTex ? 0.8 : 1 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xa6adb4, roughness: 0.28, metalness: 0.82, envMapIntensity: 1.3 });
   const seatMat = new THREE.MeshStandardMaterial({ color: 0x2b2724, roughness: 0.8 });
-  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = true; root.add(m); return m; };
-  // 车轮
+  const accent = new THREE.MeshStandardMaterial({ color: 0x2f8f86, roughness: 0.4, metalness: 0.35 });
+  const mirrorMat = new THREE.MeshStandardMaterial({ color: 0x9fb0c0, roughness: 0.08, metalness: 1.0, envMapIntensity: 1.8 });
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, parent = root) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+  const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, Math.min(w, h, d) * 0.45));
+  const tube = (a, b, r, mat, seg = 10, parent = root) => {
+    const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b); const dir = vb.clone().sub(va); const len = dir.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+    m.position.copy(va).add(vb).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    m.castShadow = true; parent.add(m); return m;
+  };
+  const extrudeZY = (pts, width, mat, bevel = 0.028) => {
+    const s = new THREE.Shape(); pts.forEach(([z, y], i) => { if (i === 0) s.moveTo(-z, y); else s.lineTo(-z, y); }); s.closePath();
+    const geo = new THREE.ExtrudeGeometry(s, { depth: width, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 4, steps: 1 });
+    geo.translate(0, 0, -width / 2); geo.rotateY(PI / 2);
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; root.add(m); return m;
+  };
+  // —— 车轮组（Torus 胎 + 车削轮辋 + 圆角辐条；后轮毂电机鼓包，前刹车盘）——
   const wheels = [];
-  for (const z of [-0.64, 0.58]) {
-    const w = add(new THREE.CylinderGeometry(0.245, 0.245, 0.1, 18), rubber, 0, 0.245, z, 0, 0, Math.PI / 2);
-    wheels.push(w);
-    add(new THREE.CylinderGeometry(0.11, 0.11, 0.11, 10), metal, 0, 0.245, z, 0, 0, Math.PI / 2);
-  }
-  // 踏板 + 底盘
-  add(new THREE.BoxGeometry(0.42, 0.09, 0.84), paint, 0, 0.39, 0.0);
-  add(new THREE.BoxGeometry(0.34, 0.14, 0.72), dark, 0, 0.30, 0.02);
-  // 前围板 / 前脸
-  add(new THREE.BoxGeometry(0.44, 0.72, 0.16), paint, 0, 0.76, -0.43, -0.2, 0, 0);
-  add(new THREE.BoxGeometry(0.36, 0.2, 0.12), paint, 0, 0.55, -0.53, -0.35, 0, 0);
-  // 后车身 / 侧围
-  add(new THREE.BoxGeometry(0.48, 0.35, 0.78), paint, 0, 0.55, 0.34);
-  add(new THREE.BoxGeometry(0.5, 0.16, 0.46), paint, 0, 0.5, 0.36);
-  add(new THREE.BoxGeometry(0.42, 0.36, 0.16), paint, 0, 0.54, 0.76, 0.25, 0, 0);
-  // 座垫（前低后高）
-  add(new THREE.BoxGeometry(0.4, 0.1, 0.68), seatMat, 0, 0.855, 0.28);
-  add(new THREE.BoxGeometry(0.4, 0.13, 0.28), seatMat, 0, 0.9, 0.58);
-  // 后货架 + 尾箱
-  add(new THREE.BoxGeometry(0.42, 0.04, 0.36), dark, 0, 0.93, 0.9);
-  add(new THREE.BoxGeometry(0.46, 0.42, 0.4), new THREE.MeshStandardMaterial({ color: 0x3d444c, roughness: 0.52, metalness: 0.16 }), 0, 1.15, 0.94);
-  add(new THREE.BoxGeometry(0.47, 0.05, 0.41), new THREE.MeshStandardMaterial({ color: 0xffc23a, roughness: 0.46 }), 0, 1.24, 0.94);
-  // 车把 / 立管 / 后视镜
-  add(new THREE.CylinderGeometry(0.035, 0.045, 0.5, 8), dark, 0, 0.93, -0.44, 0.22, 0, 0);
-  add(new THREE.CylinderGeometry(0.024, 0.024, 0.66, 8), metal, 0, 1.06, -0.39, 0, 0, Math.PI / 2);
+  const mkCityWheel = (z, isRear) => {
+    const g = new THREE.Group(); g.position.set(0, 0.245, z); root.add(g);
+    add(new THREE.TorusGeometry(0.185, 0.06, 16, 40), rubber, 0, 0, 0, 0, PI / 2, 0, g);
+    const rimPts = [new THREE.Vector2(0.036, -0.03), new THREE.Vector2(0.088, -0.036), new THREE.Vector2(0.104, -0.022), new THREE.Vector2(0.104, 0.022), new THREE.Vector2(0.088, 0.036), new THREE.Vector2(0.036, 0.03)];
+    add(new THREE.LatheGeometry(rimPts, 26), metal, 0, 0, 0, 0, 0, PI / 2, g);
+    add(new THREE.CylinderGeometry(0.044, 0.044, 0.1, 14), dark, 0, 0, 0, 0, 0, PI / 2, g);
+    for (let i = 0; i < 5; i++) add(new THREE.CapsuleGeometry(0.014, 0.102, 3, 8), metal, 0, 0, 0, (i / 5) * PI * 2, 0, 0, g);
+    if (isRear) {
+      add(new THREE.CylinderGeometry(0.082, 0.082, 0.118, 20), dark, 0, 0, 0, 0, 0, PI / 2, g);
+      add(new THREE.CylinderGeometry(0.046, 0.046, 0.128, 16), metal, 0, 0, 0, 0, 0, PI / 2, g);
+    } else {
+      add(new THREE.CylinderGeometry(0.086, 0.086, 0.012, 18), metal, 0.07, 0, 0, 0, 0, PI / 2, g);
+      add(new THREE.BoxGeometry(0.03, 0.07, 0.09), accent, 0.07, 0.03, 0.1, 0, 0, 0, g);
+    }
+    return g;
+  };
+  wheels.push(mkCityWheel(-0.64, false), mkCityWheel(0.58, true));
+  // —— 踏板 + 底盘 ——
+  add(rbox(0.42, 0.09, 0.84, 0.03), paint, 0, 0.39, 0.0);
+  add(rbox(0.34, 0.14, 0.72, 0.04), dark, 0, 0.30, 0.02);
+  // —— 前围板（挤出轮廓，替代方盒）+ 前脸下沿 ——
+  extrudeZY([[-0.34, 0.74], [-0.45, 0.95], [-0.385, 1.09], [-0.285, 1.04], [-0.29, 0.8], [-0.31, 0.58], [-0.42, 0.45], [-0.34, 0.37], [-0.18, 0.46], [-0.22, 0.72]], 0.4, paint, 0.028);
+  add(rbox(0.34, 0.16, 0.12, 0.04), paint, 0, 0.52, -0.5, -0.35, 0, 0);
+  // —— 后车身 / 侧围 / 后挡泥板 ——
+  add(rbox(0.48, 0.35, 0.78, 0.09), paint, 0, 0.55, 0.34);
+  add(rbox(0.5, 0.16, 0.46, 0.06), paint, 0, 0.5, 0.36);
+  add(rbox(0.42, 0.36, 0.16, 0.05), paint, 0, 0.54, 0.76, 0.25, 0, 0);
+  for (const s of [-1, 1]) add(rbox(0.02, 0.055, 0.5, 0.01), accent, s * 0.243, 0.6, 0.34);
+  // —— 座垫（前低后高，圆角）——
+  add(rbox(0.4, 0.1, 0.68, 0.045), seatMat, 0, 0.855, 0.28);
+  add(rbox(0.4, 0.13, 0.28, 0.05), seatMat, 0, 0.9, 0.58);
+  // —— 后货架 + 尾箱 ——
+  add(rbox(0.42, 0.04, 0.36, 0.015), dark, 0, 0.93, 0.9);
+  for (const s of [-1, 1]) { tube([s * 0.17, 0.92, 0.72], [s * 0.17, 0.82, 1.04], 0.016, dark, 8); tube([s * 0.17, 0.82, 1.04], [s * 0.17, 0.6, 1.0], 0.016, dark, 8); }
+  add(rbox(0.46, 0.42, 0.4, 0.055), new THREE.MeshStandardMaterial({ color: 0x3d444c, roughness: 0.52, metalness: 0.16 }), 0, 1.15, 0.94);
+  add(rbox(0.47, 0.05, 0.41, 0.02), new THREE.MeshStandardMaterial({ color: 0xffc23a, roughness: 0.46 }), 0, 1.24, 0.94);
+  add(new THREE.BoxGeometry(0.3, 0.04, 0.015), new THREE.MeshStandardMaterial({ color: 0xe8ecf0, roughness: 0.4, emissive: 0x555c66, emissiveIntensity: 0.5 }), 0, 1.0, 1.145);
+  // —— 车把 / 立管 / 后视镜（镜壳 + 镜片，替代旧版小方块）——
+  add(new THREE.CylinderGeometry(0.038, 0.048, 0.52, 12), dark, 0, 0.92, -0.44, 0.22, 0, 0);
+  add(new THREE.CylinderGeometry(0.024, 0.024, 0.66, 12), metal, 0, 1.06, -0.39, 0, 0, PI / 2);
   for (const s of [-1, 1]) {
-    add(new THREE.CylinderGeometry(0.034, 0.034, 0.14, 8), rubber, s * 0.3, 1.06, -0.39, 0, 0, Math.PI / 2);
-    add(new THREE.CylinderGeometry(0.01, 0.01, 0.19, 5), dark, s * 0.28, 1.15, -0.4, 0.1, 0, s * 0.35);
-    add(new THREE.BoxGeometry(0.1, 0.06, 0.02), dark, s * 0.34, 1.25, -0.39, 0, s * 0.2, 0);
+    add(new THREE.CylinderGeometry(0.034, 0.034, 0.14, 12), rubber, s * 0.3, 1.06, -0.39, 0, 0, PI / 2);
+    tube([s * 0.27, 1.07, -0.4], [s * 0.35, 1.24, -0.39], 0.012, dark, 8);
+    add(new THREE.CylinderGeometry(0.074, 0.074, 0.026, 16), dark, s * 0.35, 1.27, -0.39, PI / 2, 0, 0);
+    add(new THREE.CircleGeometry(0.06, 16), mirrorMat, s * 0.35, 1.27, -0.372);
   }
-  // 前叉 / 挡泥板
-  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.022, 0.026, 0.66, 7), metal, s * 0.1, 0.55, -0.59, 0.2, 0, 0);
-  add(new THREE.BoxGeometry(0.2, 0.06, 0.46), paint, 0, 0.51, -0.64, 0.06, 0, 0);
-  // 挡风玻璃
+  // 仪表小屏
+  add(rbox(0.2, 0.08, 0.05, 0.02), dark, 0, 1.0, -0.35, -0.3, 0, 0);
+  add(new THREE.PlaneGeometry(0.14, 0.048), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.16, 0.75, 0.95), toneMapped: false }), 0, 1.005, -0.324, -0.3, 0, 0);
+  // —— 前叉 / 前挡泥板 / 后减震 / 侧撑 ——
+  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.025, 0.03, 0.7, 10), metal, s * 0.09, 0.6, -0.57, 0.16, 0, 0);
+  add(rbox(0.2, 0.06, 0.46, 0.03), paint, 0, 0.51, -0.64, 0.06, 0, 0);
+  for (const s of [-1, 1]) tube([s * 0.17, 0.29, 0.58], [s * 0.17, 0.5, 0.44], 0.024, dark, 8);
+  tube([-0.2, 0.28, 0.2], [-0.29, 0.04, 0.28], 0.014, dark, 8);
+  // —— 挡风玻璃 + 细边框 ——
   const shield = add(new THREE.PlaneGeometry(0.46, 0.42), new THREE.MeshStandardMaterial({ color: 0xcfe2ee, transparent: true, opacity: 0.24, roughness: 0.12, metalness: 0.1, side: THREE.DoubleSide }), 0, 1.23, -0.49, -0.32, 0, 0);
-  // 前灯 / 尾灯
+  for (const s of [-1, 1]) tube([s * 0.22, 1.04, -0.47], [s * 0.2, 1.42, -0.56], 0.01, dark, 6);
+  tube([-0.2, 1.43, -0.56], [0.2, 1.43, -0.56], 0.01, dark, 6);
+  // —— 前灯 / 转向灯 / 尾灯 / 牌照 ——
   const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xfff1c8, emissiveIntensity: 2.2, roughness: 0.2 });
-  add(new THREE.BoxGeometry(0.2, 0.1, 0.05), lampMat, 0, 0.87, -0.55);
+  const lens = add(new THREE.SphereGeometry(0.085, 18, 12), lampMat, 0, 0.9, -0.555); lens.scale.set(1.12, 0.8, 0.42);
+  add(new THREE.TorusGeometry(0.088, 0.014, 8, 22), dark, 0, 0.9, -0.545);
+  for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.024, 10, 8), new THREE.MeshStandardMaterial({ color: 0xff9a2a, emissive: 0x6b3200, emissiveIntensity: 0.9 }), s * 0.17, 0.9, -0.53);
   add(new THREE.BoxGeometry(0.3, 0.05, 0.04), new THREE.MeshStandardMaterial({ color: 0xff3a26, emissive: 0xff2a18, emissiveIntensity: 2.4 }), 0, 0.62, 0.85);
-  // 车牌
   add(new THREE.BoxGeometry(0.26, 0.14, 0.02), new THREE.MeshStandardMaterial({ color: 0xeeeae0, roughness: 0.58 }), 0, 0.49, 0.87);
+  add(new THREE.BoxGeometry(0.1, 0.026, 0.015), new THREE.MeshStandardMaterial({ color: 0xd7ef45, roughness: 0.44, emissive: 0x2f3a08, emissiveIntensity: 0.7 }), 0, 0.7, 0.865);
   // 前照灯（真实 SpotLight）
   headlight = new THREE.SpotLight(0xffeccb, 16, 48, 0.52, 0.55, 1.4);
   headlight.position.set(0, 0.92, -0.52);
@@ -342,6 +426,7 @@ function checkExplore() {
     for (const s of CITY_STAMPS) {
       if (!state.stamps.includes(s.id) && Math.abs(hero.s - s.s) < 22) {
         state.stamps.push(s.id);
+        try { audio.stamp(); } catch (e) {}
         toast(`打卡 · ${s.name}（${state.stamps.length}/${CITY_STAMPS.length}）`, 2000);
       }
     }
@@ -363,6 +448,7 @@ function interactStop() {
   const st = state.prompt; if (!st || state.stops.includes(st.id)) return false;
   state.dialogue = { stop: st, asked: false };
   resetInputs();
+  try { audio.uiClick(); } catch (e) {}
   const el = $('city-dialogue');
   if (el) {
     $('dlg-name').textContent = st.name;
@@ -381,6 +467,7 @@ function interactStop() {
 function closeDialogue() {
   if (!state.dialogue) return false;
   state.dialogue = null;
+  try { audio.uiBack(); } catch (e) {}
   const el = $('city-dialogue'); if (el) { el.classList.add('hidden'); el.inert = true; el.setAttribute('aria-hidden', 'true'); }
   document.body.classList.remove('dialogue-open');
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -392,6 +479,7 @@ function chooseDialogue(choice) {
   if (c === 'supply') {
     const st = d.stop;
     if (!state.stops.includes(st.id)) state.stops.push(st.id);
+    try { audio.rest(); } catch (e) {}
     toast(`在「${st.name}」歇了口气 · 补给 ${state.stops.length}/${CITY_STOPS.length}`, 2200);
     closeDialogue();
     return true;
@@ -400,6 +488,7 @@ function chooseDialogue(choice) {
     const rep = $('dlg-reply');
     if (rep) { rep.textContent = `店主：“${d.stop.reply}”`; rep.classList.remove('hidden'); }
     d.asked = true;
+    try { audio.uiConfirm(); } catch (e) {}
     return { asked: true, reply: d.stop.reply };
   }
   closeDialogue();
@@ -411,6 +500,7 @@ function triggerEncounter(id) {
   const e = (id && ENCOUNTERS.find(x => x.id === id)) || ENCOUNTERS[(state.encounterCounter || 0) % ENCOUNTERS.length];
   state.encounter = { id: e.id, title: e.title, text: e.text, choices: e.choices.map(c => c.label), _def: e };
   resetInputs();
+  try { audio.uiClick(); } catch (e) {}
   const el = $('city-event');
   if (el) {
     $('ev-title').textContent = e.title; $('ev-text').textContent = e.text;
@@ -431,6 +521,7 @@ function chooseEncounter(i) {
   document.body.classList.remove('event-open');
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   state.encounterNext = state.elapsed + 32 + Math.random() * 20;
+  try { audio.uiConfirm(); } catch (e) {}
   toast(c.reply, 2600);
   return { id: def.id, choice: c.label, reply: c.reply, count: state.encounters.length };
 }
@@ -439,31 +530,17 @@ function playHorn() {
   const now = performance.now() / 1000;
   if (now - state._hornAt < 0.16) return false;
   state._hornAt = now; state.hornCount = (state.hornCount || 0) + 1;
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) {
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      const t0 = audioCtx.currentTime;
-      for (const f of [392, 494]) {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'square'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.05, t0 + 0.012);
-        g.gain.setValueAtTime(0.05, t0 + 0.17); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
-        o.connect(g).connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.26);
-      }
-    }
-  } catch (e) { /* 无音频设备时静默 */ }
-  state.audioOn = true;
+  try { audio.start(); audio.horn(); refreshAudioUi(); } catch (e) { /* 无音频设备时静默 */ }
   const hb = $('btn-horn'); if (hb) { hb.classList.add('hit'); setTimeout(() => hb.classList.remove('hit'), 180); }
   return { count: state.hornCount };
 }
 function setView(v) {
   if (!VIEW_LABELS[v]) return state.view;
+  const changed = state.view !== v;
   state.view = v;
   document.body.dataset.view = v;
   const b = $('btn-view'); if (b) b.textContent = '视角：' + VIEW_LABELS[v];
-  if (state.phase === 'playing') toast('视角 · ' + VIEW_LABELS[v], 1100);
+  if (state.phase === 'playing') { toast('视角 · ' + VIEW_LABELS[v], 1100); if (changed) { try { audio.uiClick(); } catch (e) {} } }
   camSnap = true;
   return state.view;
 }
@@ -471,7 +548,9 @@ function cycleView() { return setView(VIEWS[(VIEWS.indexOf(state.view) + 1) % VI
 function setPhotoMode(on) {
   const want = !!on;
   if (want && (state.phase !== 'playing' || state.paused || state.confirmOpen || state.dialogue || state.encounter)) return false;
+  const wasPhoto = state.photoOn;
   state.photoOn = want;
+  if (wasPhoto !== want && state.phase === 'playing') { try { audio.uiClick(); } catch (e) {} }
   document.body.classList.toggle('photo-mode', state.photoOn);
   const ui = $('photo-ui'); if (ui) { ui.classList.toggle('hidden', !state.photoOn); ui.inert = !state.photoOn; ui.setAttribute('aria-hidden', String(!state.photoOn)); }
   const pb = $('btn-photo'); if (pb) pb.setAttribute('aria-pressed', String(state.photoOn));
@@ -501,6 +580,7 @@ function photoCapture() {
   if (dataUrl) {
     try { const a = document.createElement('a'); a.href = dataUrl; a.download = `szdq-city-${Date.now()}.png`; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
   }
+  try { audio.photoShutter(); } catch (e) {}
   toast(`已拍照 · 第 ${state.photoCount} 张`, 1400);
   return { count: state.photoCount, bytes: dataUrl ? dataUrl.length : 0 };
 }
@@ -548,6 +628,7 @@ function startRide() {
   placeHeroAt(START_S, 6.9);
   snapCamera();
   state.phase = 'playing';
+  try { audio.start(); refreshAudioUi(); } catch (e) {}
   armKeysFade();
   showOverlay('start-screen', false); showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
   if (state.hideHud) toggleHud(); else $('hud').classList.remove('hidden');
@@ -560,6 +641,7 @@ function backToStart() {
   clearTimeout(keysTimer); document.body.classList.remove('keys-faded');
   resetInteraction();
   state.phase = 'ready'; state.paused = false; state.confirmOpen = false; state.elapsed = 0; hero.speed = 0; hero.finished = false; state.returning = null; state.prompt = null;
+  try { audio.setPaused(false); audio.setPhase('menu'); } catch (e) {}
   resetInputs();
   showOverlay('result-screen', false); showOverlay('pause-screen', false); showOverlay('confirm-screen', false);
   $('hud').classList.add('hidden'); showOverlay('start-screen', true);
@@ -616,6 +698,7 @@ function finishRide() {
   state.result = { mode: state.mode, km, elapsed: +t.toFixed(2), avg: avg == null ? null : +avg.toFixed(1), rating, timed, best, stamps: [...state.stamps], stops: [...state.stops], encounters: state.encounters.map(e => ({ ...e })), hornCount: state.hornCount || 0, photoCount: state.photoCount || 0, view: state.view, codex: { stamps: [...codexNow.stamps], stops: [...codexNow.stops], encounters: [...codexNow.encounters], runs: codexNow.runs }, autoDegraded: !!state.autoDegraded };
   syncModeLabels();
   showOverlay('result-screen', true);
+  try { audio.setPhase('result'); audio.ratingSting(rating); } catch (e) {}
 }
 
 function applyLook(key) {
@@ -985,6 +1068,7 @@ function bindInput() {
     if (e.code === 'KeyV') cycleView();
     if (e.code === 'KeyT') togglePhoto();
     if (e.code === 'KeyH') toggleHud();
+    if (e.code === 'KeyM') { try { audio.start(); audio.toggleMute(); refreshAudioUi(); } catch (err) {} }
     if (e.code === 'Escape' || e.code === 'KeyP') togglePause();
   });
   window.addEventListener('keyup', (e) => pressed.delete(e.code));
@@ -1038,6 +1122,8 @@ function bindInput() {
   const photoBtn = $('btn-photo'); if (photoBtn) photoBtn.addEventListener('click', () => togglePhoto());
   const photoShot = $('btn-photo-shot'); if (photoShot) photoShot.addEventListener('click', () => photoCapture());
   const photoExit = $('btn-photo-exit'); if (photoExit) photoExit.addEventListener('click', () => setPhotoMode(false));
+  const muteBtn = $('btn-mute'); if (muteBtn) muteBtn.addEventListener('click', () => { try { audio.start(); audio.toggleMute(); refreshAudioUi(); audio.uiClick(); } catch (e) {} });
+  const musicBtn = $('btn-music'); if (musicBtn) musicBtn.addEventListener('click', () => { try { audio.start(); audio.toggleMusic(); refreshAudioUi(); audio.uiClick(); } catch (e) {} });
   const dlgSupply = $('dlg-supply'); if (dlgSupply) dlgSupply.addEventListener('click', () => chooseDialogue('supply'));
   const dlgAsk = $('dlg-ask'); if (dlgAsk) dlgAsk.addEventListener('click', () => chooseDialogue('ask'));
   const dlgLeave = $('dlg-leave'); if (dlgLeave) dlgLeave.addEventListener('click', () => closeDialogue());
@@ -1070,6 +1156,7 @@ function togglePause(force) {
   if (wantPause === state.paused) { showOverlay('pause-screen', state.paused); return; }
   state.paused = wantPause;
   resetInputs();
+  try { if (wantPause) audio.uiBack(); else audio.uiClick(); } catch (e) {}
   showOverlay('pause-screen', state.paused);
   if (UI['btn-pause']) UI['btn-pause'].textContent = state.paused ? '继续' : '暂停';
   updateHud(true);
@@ -1276,6 +1363,11 @@ async function main() {
   applyLook(tParam);
   miniCtx = $('minimap').getContext('2d');
   bindInput();
+  // 首次手势解锁音频（浏览器自动播放策略）；点击「开始兜风」时 startRide 也会再调一次
+  const unlockCityAudio = () => { try { audio.start(); refreshAudioUi(); } catch (e) {} };
+  window.addEventListener('pointerdown', unlockCityAudio, { once: true, passive: true });
+  window.addEventListener('keydown', unlockCityAudio, { once: true });
+  refreshAudioUi();
   setMode(state.mode);
   if (state.mode === 'challenge') syncModeLabels();
 
@@ -1319,6 +1411,10 @@ async function main() {
     chooseDialogue: (c) => chooseDialogue(c === undefined ? 1 : c),
     closeDialogue: () => closeDialogue(),
     horn: () => playHorn(),
+    audioState: () => audio.state(),
+    audioStart: async () => { try { await audio.start(); refreshAudioUi(); } catch (e) {} return audio.state(); },
+    toggleMute: () => { const m = audio.toggleMute(); refreshAudioUi(); return m; },
+    toggleMusic: () => { const on = audio.toggleMusic(); refreshAudioUi(); return on; },
     cycleView: () => cycleView(),
     setView: (v) => setView(v),
     getView: () => state.view,
@@ -1338,7 +1434,7 @@ async function main() {
     renderNow() { renderFrame(0.016, true); return true; },
     renderFrame: (dt = 0.016) => renderFrame(dt, true),
     stats() { return { fps: frames.fps, calls: frames.calls, tris: frames.tris, renderer: glInfo, software, lite: state.lite, quality: state.quality, time: state.time, phase: state.phase, paused: state.paused, mode: state.mode, autoDegraded: !!state.autoDegraded }; },
-    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, reducedMotion: state.reducedMotion, turn: state.turn || null, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168, stamps: [...state.stamps], stops: [...state.stops], returning: !!state.returning, prompt: state.prompt ? state.prompt.id : null, view: state.view, photoOn: state.photoOn, photoCount: state.photoCount || 0, hornCount: state.hornCount || 0, dialogue: state.dialogue ? state.dialogue.stop.id : null, encounter: state.encounter ? state.encounter.id : null, encounterCount: state.encounters.length }; },
+    getState() { return { phase: state.phase, time: state.time, quality: state.quality, paused: state.paused, confirmOpen: state.confirmOpen, mode: state.mode, reducedMotion: state.reducedMotion, turn: state.turn || null, elapsed: +state.elapsed.toFixed(2), speedKmh: +(hero.speed * 3.6).toFixed(1), s: +hero.s * 1, total: +city.total.toFixed(1), lateral: +hero.lat.toFixed(2), offRoute: hero.offRoute, road: roadNameAt(city, hero.s), x: +hero.x.toFixed(1), z: +hero.z.toFixed(1), heading: +hero.heading.toFixed(3), offRouteLimit: 168, stamps: [...state.stamps], stops: [...state.stops], returning: !!state.returning, prompt: state.prompt ? state.prompt.id : null, view: state.view, photoOn: state.photoOn, photoCount: state.photoCount || 0, hornCount: state.hornCount || 0, dialogue: state.dialogue ? state.dialogue.stop.id : null, encounter: state.encounter ? state.encounter.id : null, encounterCount: state.encounters.length, section: citySection(hero.s), audioOn: state.audioOn }; },
     cityInfo() { return { ...map.info(), ssrSelects: map.ssrSelects.map(o => o.name), ssrEnabled: !!(ssrPass && ssrPass.enabled), gtaoEnabled: !!(gtaoPass && gtaoPass.enabled), ssrOpacity: ssrPass ? ssrPass.opacity : 0 }; },
     peopleInfo() { return peds.info(); },
     trafficInfo() { return traffic.info(); },
@@ -1380,6 +1476,7 @@ async function main() {
     const raw = Math.max(0, (now - lastT) / 1000); lastT = now;
     const dt = Math.min(raw, 0.05);
     updatePhysics(dt);
+    try { syncAudio(); } catch (e) { /* 音频异常不影响骑行 */ }
     if (!state.lite) renderFrame(dt, true);
     else { updateFx(dt, now / 1000); updateCamera(dt); updateHud(); }
     if (raw > 0) { fpsAcc += 1 / Math.max(raw, 0.0001); fpsCnt++; }
