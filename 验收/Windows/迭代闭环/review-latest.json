@@ -1,12 +1,14 @@
 {
-  "ranAt": "2026-12-19T17:35:21.478Z",
+  "ranAt": "2026-12-21T13:19:56.196Z",
   "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
   "summary": {
-    "total": 73,
-    "passed": 73,
-    "failed": 0
+    "total": 77,
+    "passed": 76,
+    "failed": 1
   },
-  "errors": [],
+  "errors": [
+    "P5 清单与素材：play_audio_manifest.json 与 Web 原清单一致，48 项分层 4/11/23/4/6 且均为 Ogg Vorbis 实体文件 | {\"manifestEqual\": false, \"entries\": 48, \"layers\": {\"music\": 4, \"ambience\": 11, \"event\": 23, \"ui\": 4, \"vehicle\": 6}, \"missing\": [], \"nonVorbis\": [], \"probeSummary\": {\"clips\": 48, \"missing\": 0, \"manifestSource\": \"bundle\"}}"
+  ],
   "checks": [
     {
       "name": "探针 W1 时段光照：pass=true 且 9 个子项全过",
@@ -138,9 +140,9 @@
     },
     {
       "name": "P5 清单与素材：play_audio_manifest.json 与 Web 原清单一致，48 项分层 4/11/23/4/6 且均为 Ogg Vorbis 实体文件",
-      "ok": true,
+      "ok": false,
       "detail": {
-        "manifestEqual": true,
+        "manifestEqual": false,
         "entries": 48,
         "layers": {
           "music": 4,
@@ -354,6 +356,51 @@
         "pass": true,
         "subChecks": 8,
         "failed": []
+      }
+    },
+    {
+      "name": "探针 P7.2 性能预算收口：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P7.2-性能预算收口-20261221/win-quality-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "P7.2 渲染器拆档探针：电影档渲染器带 WinSSAO+WinPlanar(2 特性)；均衡/流畅档渲染器无特性(0)；SSR 门控、自动选档降档、内存与截图复核",
+      "ok": true,
+      "detail": {
+        "tierBad": [],
+        "ssrOk": true,
+        "selOk": true,
+        "dgOk": true,
+        "memOk": true,
+        "shots": {
+          "01-画质-电影.png": 2073578,
+          "02-画质-均衡.png": 1707238,
+          "03-画质-流畅.png": 1693427,
+          "04-SSR-强制开启-电影.png": 2118708
+        },
+        "diff": 0.05013,
+        "tiers": {
+          "cinema": {
+            "features": [
+              "WinSSAO:ScreenSpaceAmbientOcclusion",
+              "WinPlanarReflection:PlanarReflectionFeature"
+            ],
+            "ok": true
+          },
+          "balanced": {
+            "features": [],
+            "ok": true
+          },
+          "smooth": {
+            "features": [],
+            "ok": true
+          }
+        }
       }
     },
     {
@@ -959,6 +1006,152 @@
       }
     },
     {
+      "name": "P7.2 冷启动：三档各 5 轮（进程启动→[Quality] first-frame 落盘）+ 电影档中位数 ≤5s（W-PERF-03；本机核显属指示性实测）",
+      "ok": true,
+      "detail": {
+        "missing": false,
+        "bad": [],
+        "tiers": {
+          "cinema": {
+            "median": 2.701,
+            "max": 11.763,
+            "walls": [
+              11.763,
+              2.717,
+              2.701,
+              2.642,
+              2.645
+            ],
+            "limit": 5.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "balanced": {
+            "median": 2.674,
+            "max": 2.698,
+            "walls": [
+              2.659,
+              2.698,
+              2.674,
+              2.675,
+              2.634
+            ],
+            "limit": 8.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "smooth": {
+            "median": 2.679,
+            "max": 2.727,
+            "walls": [
+              2.677,
+              2.679,
+              2.679,
+              2.686,
+              2.727
+            ],
+            "limit": 12.0,
+            "withinLimit": true,
+            "markersOk": true
+          }
+        }
+      }
+    },
+    {
+      "name": "P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+      "ok": true,
+      "detail": {
+        "soakBad": [],
+        "budgetBad": [],
+        "tiers": {
+          "cinema": {
+            "durationSeconds": 600.9,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 10,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "aiLodLines": 96,
+            "errorLines": 0,
+            "perfLines": 199,
+            "steadyFpsMedian": 60.0,
+            "steadyDrawCallsMedian": 280,
+            "steadyTrianglesMedian": 1305617,
+            "budget": {
+              "dc": 600,
+              "tri": 2500000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 7.1,
+            "memPeakWS_MB": 680.6,
+            "memSamples": 31,
+            "hudShot": 1250173,
+            "ok": true
+          },
+          "balanced": {
+            "durationSeconds": 600.9,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 9,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "aiLodLines": 1,
+            "errorLines": 0,
+            "perfLines": 199,
+            "steadyFpsMedian": 45.0,
+            "steadyDrawCallsMedian": 180,
+            "steadyTrianglesMedian": 686916,
+            "budget": {
+              "dc": 300,
+              "tri": 800000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 17.5,
+            "memPeakWS_MB": 632.5,
+            "memSamples": 31,
+            "hudShot": 1099291,
+            "ok": true
+          },
+          "smooth": {
+            "durationSeconds": 600.9,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 8,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "aiLodLines": 1,
+            "errorLines": 0,
+            "perfLines": 199,
+            "steadyFpsMedian": 30.0,
+            "steadyDrawCallsMedian": 103,
+            "steadyTrianglesMedian": 286914,
+            "budget": {
+              "dc": 150,
+              "tri": 300000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 25.9,
+            "memPeakWS_MB": 603.8,
+            "memSamples": 31,
+            "hudShot": 1169788,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
       "name": "P8 真实地图数据与探针独立复核：city_route.json 重算路线 7773.7 m/57 点/368 楼/547 路/76 绿地/17 水系，OSM+OSRM 来源；探针 12/12，起点车道/世界隔离/HUD/全程自动骑行 0 出界/4 图存在",
       "ok": true,
       "detail": {
@@ -1340,6 +1533,11 @@
       "P10 全界面入口补齐": {
         "pass": true,
         "subChecks": 8,
+        "failed": []
+      },
+      "P7.2 性能预算收口": {
+        "pass": true,
+        "subChecks": 9,
         "failed": []
       }
     },
@@ -1747,6 +1945,11 @@
       },
       "memDeltaMB": 1,
       "diff": 0.04191
+    },
+    "p72Probe": {
+      "gpu": "AMD Radeon(TM) Graphics",
+      "tierBad": [],
+      "diff": 0.05013
     },
     "p51Audio": {
       "master": {
@@ -2226,6 +2429,139 @@
           "ok": true
         }
       }
+    },
+    "p72Evidence": {
+      "cold": {
+        "cinema": {
+          "median": 2.701,
+          "max": 11.763,
+          "walls": [
+            11.763,
+            2.717,
+            2.701,
+            2.642,
+            2.645
+          ],
+          "limit": 5.0,
+          "withinLimit": true,
+          "markersOk": true
+        },
+        "balanced": {
+          "median": 2.674,
+          "max": 2.698,
+          "walls": [
+            2.659,
+            2.698,
+            2.674,
+            2.675,
+            2.634
+          ],
+          "limit": 8.0,
+          "withinLimit": true,
+          "markersOk": true
+        },
+        "smooth": {
+          "median": 2.679,
+          "max": 2.727,
+          "walls": [
+            2.677,
+            2.679,
+            2.679,
+            2.686,
+            2.727
+          ],
+          "limit": 12.0,
+          "withinLimit": true,
+          "markersOk": true
+        }
+      },
+      "soak": {
+        "cinema": {
+          "durationSeconds": 600.9,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 10,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "aiLodLines": 96,
+          "errorLines": 0,
+          "perfLines": 199,
+          "steadyFpsMedian": 60.0,
+          "steadyDrawCallsMedian": 280,
+          "steadyTrianglesMedian": 1305617,
+          "budget": {
+            "dc": 600,
+            "tri": 2500000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 7.1,
+          "memPeakWS_MB": 680.6,
+          "memSamples": 31,
+          "hudShot": 1250173,
+          "ok": true
+        },
+        "balanced": {
+          "durationSeconds": 600.9,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 9,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "aiLodLines": 1,
+          "errorLines": 0,
+          "perfLines": 199,
+          "steadyFpsMedian": 45.0,
+          "steadyDrawCallsMedian": 180,
+          "steadyTrianglesMedian": 686916,
+          "budget": {
+            "dc": 300,
+            "tri": 800000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 17.5,
+          "memPeakWS_MB": 632.5,
+          "memSamples": 31,
+          "hudShot": 1099291,
+          "ok": true
+        },
+        "smooth": {
+          "durationSeconds": 600.9,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 8,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "aiLodLines": 1,
+          "errorLines": 0,
+          "perfLines": 199,
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 103,
+          "steadyTrianglesMedian": 286914,
+          "budget": {
+            "dc": 150,
+            "tri": 300000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 25.9,
+          "memPeakWS_MB": 603.8,
+          "memSamples": 31,
+          "hudShot": 1169788,
+          "ok": true
+        }
+      },
+      "budgetBad": []
     },
     "p8Evidence": {
       "data": {

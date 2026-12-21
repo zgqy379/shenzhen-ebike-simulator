@@ -453,8 +453,9 @@ public static class WinQualityProbe
         bool hdrOk = r.hdrSupported == r.hdrExpected;
         bool targetOk = r.targetActual == r.targetExpected;
         bool postOk = idx == 2 ? (r.postOverrideActive && r.bloomOverrideZero) : (!r.postOverrideActive);
-        bool featOk = idx == 2 ? (!r.ssaoFeaturePresent && !r.planarFeaturePresent && r.featureCount == 0)
-            : (r.ssaoFeaturePresent && r.planarFeaturePresent);
+        // 2026-12-21 拆档：电影档渲染器带 WinSSAO + WinPlanarReflection；均衡档独立渲染器（无特性）；流畅档基础渲染器（无特性）。
+        bool featOk = idx == 0 ? (r.ssaoFeaturePresent && r.planarFeaturePresent && r.featureCount == 2)
+            : (!r.ssaoFeaturePresent && !r.planarFeaturePresent && r.featureCount == 0);
         bool ssrOk = r.ssrActual == r.ssrExpected;
         bool hudOk = r.hudLine.Contains(r.displayName);
         r.ok = pipeOk && scaleOk && msaaOk && shadowOk && hdrOk && targetOk && postOk && featOk && ssrOk && hudOk;

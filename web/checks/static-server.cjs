@@ -15,7 +15,7 @@ const MIME = {
   '.webmanifest': 'application/manifest+json; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm'
 };
 
-function startServer(root = REPO_ROOT) {
+function startServer(root = REPO_ROOT, port = 0) {
   const server = http.createServer((req, res) => {
     const rel = decodeURIComponent(req.url.split('?')[0]);
     let file = path.join(root, rel);
@@ -25,7 +25,17 @@ function startServer(root = REPO_ROOT) {
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   });
-  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve({ server, port: server.address().port })));
+  return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve({ server, port: server.address().port })));
 }
 
 module.exports = { REPO_ROOT, startServer };
+
+// 本地试听入口：node web/checks/static-server.cjs [端口]（默认 8123）
+if (require.main === module) {
+  const port = Number(process.argv[2]) || 8123;
+  startServer(REPO_ROOT, port).then(({ port: p }) => {
+    console.log(`Serving ${REPO_ROOT}`);
+    console.log(`Web 长局：http://127.0.0.1:${p}/web/play/index.html?mode=long`);
+    console.log(`经典短线：http://127.0.0.1:${p}/web/play/index.html`);
+  });
+}

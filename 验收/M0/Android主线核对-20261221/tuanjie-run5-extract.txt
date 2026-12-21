@@ -1,0 +1,285 @@
+# Tuanjie 引擎日志节选（run5 pid 3141，2026-12-21 13:36:57–13:39:30；已剔除 5,430 条 GLSL link error 及其 Shader 名/空行，完整原始日志见 .build-logs/android/run5-logcat-full.txt）
+# GLSL link error 统计：3,693 次 'Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)' + 1,737 次 'Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)'，全部出现在 'Universal Render Pipeline/Lit'
+
+12-21 13:36:59.577 I/Tuanjie ( 3141): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-21 13:36:59.834 I/Tuanjie ( 3141): SystemInfo CPU = x86-64, Cores = 4, Memory = 3914mb
+12-21 13:36:59.834 I/Tuanjie ( 3141): ApplicationInfo com.szdq.shenzhenebike version 0.1.0
+12-21 13:36:59.834 I/Tuanjie ( 3141): Built from 'tuanjie/1.11/staging' branch, Version '2022.3.62t20 (cb1d03ff0a43)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'x86_64', Stripping 'Disabled'
+12-21 13:37:00.024 I/Tuanjie ( 3141): License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-21 13:37:00.024 I/Tuanjie ( 3141): Company Name: SZDQ Studio
+12-21 13:37:00.024 I/Tuanjie ( 3141): Product Name: 娣卞湷鐢甸浮妯℃嫙鍣?
+12-21 13:37:00.076 D/Tuanjie ( 3141):  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROI
+12-21 13:37:00.076 D/Tuanjie ( 3141): D_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-21 13:37:00.328 I/Tuanjie ( 3141): License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-21 13:37:02.471 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.471 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.471 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.471 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.472 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.472 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.472 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 PlayerVisual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=鐜╁
+12-21 13:37:02.472 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.472 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.472 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.473 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.473 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.474 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.474 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.474 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.474 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.475 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.475 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.475 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.475 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.475 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:37:02.475 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:37:02.478 I/Tuanjie ( 3141): [RiderRig] 楠戞墜鏉愯川宸茶浆 URP/Lit锛歮ats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-21 13:37:02.478 I/Tuanjie ( 3141): SZDQ.Characters.RiderRig:Bind()
+12-21 13:37:03.201 I/Tuanjie ( 3141): [Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+12-21 13:37:03.201 I/Tuanjie ( 3141): AudioDirector:Initialize()
+12-21 13:37:03.201 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:37:03.201 I/Tuanjie ( 3141): AudioDirector:Ensure()
+12-21 13:37:03.201 I/Tuanjie ( 3141): [Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+12-21 13:37:03.201 I/Tuanjie ( 3141): AudioDirector:Initialize()
+12-21 13:37:03.201 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:37:03.201 I/Tuanjie ( 3141): AudioDirector:Ensure()
+12-21 13:37:03.202 I/Tuanjie ( 3141): [Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+12-21 13:37:03.202 I/Tuanjie ( 3141): AudioDirector:Initialize()
+12-21 13:37:03.202 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:37:03.202 I/Tuanjie ( 3141): AudioDirector:Ensure()
+12-21 13:37:03.202 I/Tuanjie ( 3141): [Audio] takeover ambient (old AmbientSoundscape suppressed)
+12-21 13:37:03.202 I/Tuanjie ( 3141): AudioDirector:Ensure()
+12-21 13:37:03.469 I/Tuanjie ( 3141): [CinematicLook] W3 instancing enabled for 70 materials
+12-21 13:37:03.469 I/Tuanjie ( 3141): CinematicLook:Apply()
+12-21 13:37:03.469 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:37:03.474 I/Tuanjie ( 3141): [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-21 13:37:03.474 I/Tuanjie ( 3141): CinematicLook:Apply()
+12-21 13:37:03.474 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:37:03.478 I/Tuanjie ( 3141): [WIR] 鍦烘櫙 M0Demo 灞為仐鐣欐紨绀哄満鏅紝淇濈暀 M0 鑰侀€昏緫锛岃烦杩囪閰?
+12-21 13:37:03.478 I/Tuanjie ( 3141): GameBootstrapAutoWire:Bootstrap()
+12-21 13:37:03.481 I/Tuanjie ( 3141): [Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+12-21 13:37:03.481 I/Tuanjie ( 3141): GraphicsQualityDirector:LoadCatalog()
+12-21 13:37:03.481 I/Tuanjie ( 3141): GraphicsQualityDirector:InitFromArgs(String)
+12-21 13:37:03.481 I/Tuanjie ( 3141): GraphicsQualityDirector:Bootstrap()
+12-21 13:37:03.484 I/Tuanjie ( 3141): [Quality] apply tier=cinema display=鐢靛奖 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (Google SwiftShader),vramMB=1024,integrated=True)) pipeline=URP_Cinema
+12-21 13:37:03.484 I/Tuanjie ( 3141): GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-21 13:37:03.484 I/Tuanjie ( 3141): GraphicsQualityDirector:InitFromArgs(String)
+12-21 13:37:03.484 I/Tuanjie ( 3141): GraphicsQualityDirector:Bootstrap()
+12-21 13:37:03.485 I/Tuanjie ( 3141): [M0Loop] 楠戣鍦烘櫙妫€娴嬪埌 RiderController锛屽凡鎸傝浇浜嬩欢闂幆鍒囩墖锛圥R-1~PR-3锛?
+12-21 13:37:04.120 I/Tuanjie ( 3141): [Pedestrians] 瑙掕壊鏉愯川宸茶浆 URP/Lit锛歄fficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+12-21 13:37:04.120 I/Tuanjie ( 3141): M0Pedestrians:Build()
+12-21 13:37:04.120 I/Tuanjie ( 3141): M0Pedestrians:Ensure()
+12-21 13:37:04.123 I/Tuanjie ( 3141): [Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 闈犲晢閾哄垎鍚戝弻绾? cameraClear=3.0)
+12-21 13:37:04.123 I/Tuanjie ( 3141): M0Pedestrians:Build()
+12-21 13:37:04.123 I/Tuanjie ( 3141): M0Pedestrians:Ensure()
+12-21 13:37:04.155 I/Tuanjie ( 3141): [MenuP11] bootstrap dir= argc=1 env=
+12-21 13:37:04.171 I/Tuanjie ( 3141): [Section] enter S1 鍐欏瓧妤煎洯鍖哄嚭鍙?prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+12-21 13:37:04.171 I/Tuanjie ( 3141): SectionDirector:UpdateSection(Boolean)
+12-21 13:37:04.171 I/Tuanjie ( 3141): SectionDirector:Init(RiderController)
+12-21 13:37:04.171 I/Tuanjie ( 3141): SectionDirector:Ensure(RiderController)
+12-21 13:37:04.171 I/Tuanjie ( 3141): [Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+12-21 13:37:04.171 I/Tuanjie ( 3141): SectionDirector:Init(RiderController)
+12-21 13:37:04.171 I/Tuanjie ( 3141): SectionDirector:Ensure(RiderController)
+12-21 13:37:04.253 I/Tuanjie ( 3141): [M0RoadPolish] 璺潰鏉愯川 CC0_Asphalt (Instance)锛歋moothness=0.84 BumpScale=0.36 Metallic=0.04
+12-21 13:37:04.253 I/Tuanjie ( 3141): M0RoadPolish:Apply()
+12-21 13:37:04.255 I/Tuanjie ( 3141): [MenuP10] main menu ready items=寮€濮嬮獞琛?| 瑙掕壊涓庤浇鍏?| 瑙侀椈褰曚笌瀛樻。鐮?| 璁剧疆 | 閫€鍑烘父鎴?
+12-21 13:37:04.255 I/Tuanjie ( 3141): GameMenuController:Start()
+12-21 13:37:04.303 I/Tuanjie ( 3141): [Events] 浜嬩欢绯荤粺灏辩华锛? 涓簨浠讹紝閰嶇疆閿欒 0 鏉?
+12-21 13:37:04.303 I/Tuanjie ( 3141): SZDQ.Events.EventDirectorModule:Initialize(GameContext)
+12-21 13:37:04.303 I/Tuanjie ( 3141): SZDQ.Game.GameBootstrap:InitializeModules()
+12-21 13:37:04.303 I/Tuanjie ( 3141): SZDQ.Game.GameBootstrap:CompleteInitialization(ConfigCatalog)
+12-21 13:37:04.303 I/Tuanjie ( 3141): M0EventRideBridge:CreateDirector()
+12-21 13:37:04.303 I/Tuanjie ( 3141): M0EventRideBridge:Start()
+12-21 13:37:04.303 I/Tuanjie ( 3141): [M0Loop] GameBootstrap 鐘舵€?Running锛岄厤缃枃妗?39 / 鏉＄洰 249 / 閿欒 0锛屼簨浠剁洰褰?1 涓紙杩囨护鍣?R01锛?
+12-21 13:37:04.309 I/Tuanjie ( 3141): [M0Loop] 浜嬩欢闂幆鍒囩墖灏辩华锛氱 1 杞紑濮嬶紝楠戞墜 PlayerDianji锛屽畾鐐硅Е鍙戝尯闂?80鈥?20 m锛岀粓鐐?194.5 m锛堢湡瀹為噷绋嬶紝绾︿笘鐣?z=198.5锛?
+12-21 13:37:04.313 I/Tuanjie ( 3141): [Quality] first-frame realtime=3.95s tier=cinema mode=auto
+12-21 13:37:04.313 I/Tuanjie ( 3141): [Quality] auto-benchmark hitch frameMs=3821 skipped
+12-21 13:37:04.314 I/Tuanjie ( 3141): [Audio] masterGuardProcessing(frames=53248, sampleRate=48000, peakReductionDb=0.00)
+12-21 13:37:04.314 I/Tuanjie ( 3141): [M1-PERF] fps=0.3 frameMs=3821.36 drawCalls=0 triangles=0 p99Ms=3821.36 low1Fps=0.3 maxMs=3821.4
+12-21 13:37:04.316 I/Tuanjie ( 3141): [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+12-21 13:39:08.180 I/Tuanjie ( 3141): [M1-PERF] fps=0.0 frameMs=123952.70 drawCalls=0 triangles=0 p99Ms=123952.70 low1Fps=0.0 maxMs=123952.7
+12-21 13:39:08.180 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:14.917 I/Tuanjie ( 3141): [M1-PERF] fps=0.3 frameMs=3383.34 drawCalls=740 triangles=2357947 p99Ms=6583.33 low1Fps=0.2 maxMs=6583.3
+12-21 13:39:14.917 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:19.868 I/Tuanjie ( 3141): [MenuP10] start city
+12-21 13:39:19.870 I/Tuanjie ( 3141): [M1-PERF] fps=0.2 frameMs=4950.00 drawCalls=740 triangles=2357947 p99Ms=4950.00 low1Fps=0.2 maxMs=4950.0
+12-21 13:39:19.870 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:24.832 W/Tuanjie ( 3141): [Events] 鍐欒瘉鎹け璐ワ紙涓嶅奖鍝嶇粨绠楋級锛欰ccess to the path '/data/app/~~XHO_vBS3C7M-5L1IoKLaxA==/com.szdq.shenzhenebike-E2d665ftKsNH8jLF_5OzFg==/Logs' is denied.
+12-21 13:39:24.832 W/Tuanjie ( 3141): SZDQ.Game.GameBootstrap:OnDestroy()
+12-21 13:39:24.832 I/Tuanjie ( 3141): [Audio] master guard(ChaseCamera, frames=6797312, peakReductionDb=0.00)
+12-21 13:39:24.832 I/Tuanjie ( 3141): AudioMasterGuard:OnDisable()
+12-21 13:39:24.838 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.838 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.839 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.839 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.839 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.839 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.840 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 PlayerVisual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=鐜╁
+12-21 13:39:24.840 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.840 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.840 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.841 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.841 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.841 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.841 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.842 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.842 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.842 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.842 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.843 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.843 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.843 I/Tuanjie ( 3141): [M0Art] 鍔ㄧ敾缁戝畾 Visual锛歜ody=True steer=True wheelF=True wheelR=True rider=True head=True 鏉ユ簮=AI
+12-21 13:39:24.843 I/Tuanjie ( 3141): M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-21 13:39:24.844 I/Tuanjie ( 3141): [RiderRig] 楠戞墜鏉愯川宸茶浆 URP/Lit锛歮ats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-21 13:39:24.844 I/Tuanjie ( 3141): SZDQ.Characters.RiderRig:Bind()
+12-21 13:39:29.848 I/Tuanjie ( 3141): [CinematicLook] W3 instancing enabled for 70 materials
+12-21 13:39:29.848 I/Tuanjie ( 3141): CinematicLook:Apply()
+12-21 13:39:29.848 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:39:29.849 I/Tuanjie ( 3141): [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-21 13:39:29.849 I/Tuanjie ( 3141): CinematicLook:Apply()
+12-21 13:39:29.849 I/Tuanjie ( 3141): UnityEngine.GameObject:AddComponent()
+12-21 13:39:29.850 I/Tuanjie ( 3141): [MenuP10] city layer reloaded
+12-21 13:39:29.850 I/Tuanjie ( 3141): GameMenuController:OnSceneLoaded(Scene, LoadSceneMode)
+12-21 13:39:29.862 I/Tuanjie ( 3141): [M0RoadPolish] 璺潰鏉愯川 CC0_Asphalt (Instance)锛歋moothness=0.84 BumpScale=0.36 Metallic=0.04
+12-21 13:39:29.862 I/Tuanjie ( 3141): M0RoadPolish:Apply()
+12-21 13:39:29.868 I/Tuanjie ( 3141): [City] loaded route=杞﹀叕搴欏湴閾佺珯-B鍙?鈫?鐧界煶娲插湴閾佺珯-B鍙?total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+12-21 13:39:29.868 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:29.925 I/Tuanjie ( 3141): [City] skipped intrusive OSM buildings near corridor: 8
+12-21 13:39:29.925 I/Tuanjie ( 3141): CitySceneGenerator:Generate(Transform, CityRouteData)
+12-21 13:39:29.925 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:29.957 I/Tuanjie ( 3141): [City] street wall generated: blocks=1271 shopfrontBays=3286
+12-21 13:39:29.957 I/Tuanjie ( 3141): CitySceneGenerator:Generate(Transform, CityRouteData)
+12-21 13:39:29.957 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:29.987 I/Tuanjie ( 3141): [City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+12-21 13:39:29.987 I/Tuanjie ( 3141): CitySceneGenerator:Generate(Transform, CityRouteData)
+12-21 13:39:29.987 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:30.021 I/Tuanjie ( 3141): [City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+12-21 13:39:30.021 I/Tuanjie ( 3141): CitySceneGenerator:Generate(Transform, CityRouteData)
+12-21 13:39:30.021 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:30.027 I/Tuanjie ( 3141): [CityP9] shop stalls built=7
+12-21 13:39:30.027 I/Tuanjie ( 3141): CityInteractionDirector:BuildShopStalls()
+12-21 13:39:30.027 I/Tuanjie ( 3141): CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-21 13:39:30.027 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:30.571 I/Tuanjie ( 3141): [CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+12-21 13:39:30.571 I/Tuanjie ( 3141): CityStreetLife:Build()
+12-21 13:39:30.571 I/Tuanjie ( 3141): CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-21 13:39:30.571 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:30.571 I/Tuanjie ( 3141): [CityP9] interaction ready shops=7 stalls=7 dashboard=True save=/storage/emulated/0/Android/data/com.szdq.shenzhenebike/files/city_best_p9.json tour=False
+12-21 13:39:30.571 I/Tuanjie ( 3141): CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-21 13:39:30.571 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:30.576 I/Tuanjie ( 3141): [City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=False timescale=1
+12-21 13:39:30.576 I/Tuanjie ( 3141): CityModeDirector:Build()
+12-21 13:39:30.584 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/1 fps=0.2 dc=740 tri=2357947
+12-21 13:39:30.584 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:39:30.584 I/Tuanjie ( 3141): [M1-PERF] fps=0.2 frameMs=4950.00 drawCalls=740 triangles=2357951 p99Ms=4950.00 low1Fps=0.2 maxMs=4950.0
+12-21 13:39:30.584 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:30.584 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:30.584 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:39:30.587 I/Tuanjie ( 3141): [CityTraffic] 鍩庡競杞︽祦宸插惎鐢細cars=10 lanes=4 meshTris=1306 sceneTris=3202 speedKmh=32-27
+12-21 13:39:30.587 I/Tuanjie ( 3141): CityTrafficEnhancer:TryApply(CityModeDirector)
+12-21 13:39:30.588 I/Tuanjie ( 3141): [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.028, handErrR=0.014, footErrL=0.000, footErrR=0.000)
+12-21 13:39:30.588 I/Tuanjie ( 3141): SZDQ.Characters.RiderRig:LateUpdate()
+12-21 13:39:39.648 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/2 fps=0.2 dc=740 tri=2357951
+12-21 13:39:39.648 I/Tuanjie ( 3141): [M1-PERF] fps=0.1 frameMs=14833.34 drawCalls=740 triangles=2357947 p99Ms=14833.33 low1Fps=0.1 maxMs=14833.3
+12-21 13:39:39.648 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:39.649 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:39.649 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:39:43.126 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/7 fps=0.1 dc=740 tri=2357947
+12-21 13:39:43.126 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:39:43.127 I/Tuanjie ( 3141): [M1-PERF] fps=1.4 frameMs=693.33 drawCalls=529 triangles=1045333 p99Ms=750.00 low1Fps=1.3 maxMs=750.0
+12-21 13:39:43.127 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:43.127 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:43.127 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:39:46.666 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/12 fps=1.4 dc=529 tri=1045333
+12-21 13:39:46.666 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:39:46.667 I/Tuanjie ( 3141): [M1-PERF] fps=1.4 frameMs=710.00 drawCalls=529 triangles=1045333 p99Ms=716.68 low1Fps=1.4 maxMs=716.7
+12-21 13:39:46.667 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:46.667 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:46.667 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:39:50.365 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/17 fps=1.4 dc=529 tri=1045333
+12-21 13:39:50.365 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:39:50.365 I/Tuanjie ( 3141): [M1-PERF] fps=1.4 frameMs=736.67 drawCalls=528 triangles=1042447 p99Ms=800.00 low1Fps=1.3 maxMs=800.0
+12-21 13:39:50.365 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:50.366 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:50.366 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:39:54.072 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/22 fps=1.4 dc=528 tri=1042447
+12-21 13:39:54.072 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:39:54.072 I/Tuanjie ( 3141): [M1-PERF] fps=1.4 frameMs=740.00 drawCalls=508 triangles=1040923 p99Ms=816.67 low1Fps=1.2 maxMs=816.7
+12-21 13:39:54.072 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:54.072 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:54.072 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:39:57.748 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/27 fps=1.4 dc=508 tri=1040923
+12-21 13:39:57.748 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:39:57.748 I/Tuanjie ( 3141): [M1-PERF] fps=1.4 frameMs=736.67 drawCalls=508 triangles=1040923 p99Ms=766.67 low1Fps=1.3 maxMs=766.7
+12-21 13:39:57.748 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:39:57.749 I/Tuanjie ( 3141): [M0-FPS] 0.0 fps
+12-21 13:39:57.749 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:01.344 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/32 fps=1.4 dc=508 tri=1040923
+12-21 13:40:01.344 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:01.344 I/Tuanjie ( 3141): [M1-PERF] fps=1.4 frameMs=720.00 drawCalls=512 triangles=1041239 p99Ms=733.33 low1Fps=1.4 maxMs=733.3
+12-21 13:40:01.344 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:01.345 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:01.345 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:04.343 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/36 fps=1.4 dc=512 tri=1041239
+12-21 13:40:04.343 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:04.343 I/Tuanjie ( 3141): [M1-PERF] fps=1.3 frameMs=750.00 drawCalls=512 triangles=1041015 p99Ms=800.00 low1Fps=1.3 maxMs=800.0
+12-21 13:40:04.343 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:04.344 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:04.344 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:07.962 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/40 fps=1.3 dc=512 tri=1041015
+12-21 13:40:07.962 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:07.963 I/Tuanjie ( 3141): [M1-PERF] fps=1.1 frameMs=900.00 drawCalls=512 triangles=1041015 p99Ms=1316.67 low1Fps=0.8 maxMs=1316.7
+12-21 13:40:07.963 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:07.963 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:07.963 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:11.382 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/43 fps=1.1 dc=512 tri=1041015
+12-21 13:40:11.382 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:11.383 I/Tuanjie ( 3141): [M1-PERF] fps=0.9 frameMs=1144.45 drawCalls=500 triangles=1040067 p99Ms=1233.33 low1Fps=0.8 maxMs=1233.3
+12-21 13:40:11.383 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:11.383 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:11.383 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:14.772 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/46 fps=0.9 dc=500 tri=1040067
+12-21 13:40:14.772 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:14.773 I/Tuanjie ( 3141): [M1-PERF] fps=0.9 frameMs=1127.78 drawCalls=512 triangles=1041067 p99Ms=1133.33 low1Fps=0.9 maxMs=1133.3
+12-21 13:40:14.773 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:14.773 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:14.773 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:18.276 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/49 fps=0.9 dc=512 tri=1041067
+12-21 13:40:18.276 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:18.276 I/Tuanjie ( 3141): [M1-PERF] fps=0.9 frameMs=1166.67 drawCalls=508 triangles=1040751 p99Ms=1216.68 low1Fps=0.8 maxMs=1216.7
+12-21 13:40:18.276 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:18.277 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:18.277 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:21.771 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/52 fps=0.9 dc=508 tri=1040751
+12-21 13:40:21.771 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:21.772 I/Tuanjie ( 3141): [M1-PERF] fps=0.9 frameMs=1166.66 drawCalls=516 triangles=1041495 p99Ms=1183.32 low1Fps=0.8 maxMs=1183.3
+12-21 13:40:21.772 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:21.772 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:21.772 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:25.178 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/55 fps=0.9 dc=516 tri=1041495
+12-21 13:40:25.178 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:25.179 I/Tuanjie ( 3141): [M1-PERF] fps=0.9 frameMs=1133.34 drawCalls=516 triangles=1041495 p99Ms=1149.99 low1Fps=0.9 maxMs=1150.0
+12-21 13:40:25.179 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:25.179 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:25.179 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:28.819 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/58 fps=0.9 dc=516 tri=1041495
+12-21 13:40:28.819 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:28.820 I/Tuanjie ( 3141): [M1-PERF] fps=0.8 frameMs=1216.67 drawCalls=548 triangles=1043919 p99Ms=1266.67 low1Fps=0.8 maxMs=1266.7
+12-21 13:40:28.820 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:28.821 I/Tuanjie ( 3141): [M1-PERF60] seconds=208.4 frames=63 avgFps=0.3 p99Ms=123952.70 low1Fps=0.0 maxMs=123952.7 minFpsFromMaxFrame=0.0 dcMax=740 triMax=2357951
+12-21 13:40:28.821 I/Tuanjie ( 3141): M1PerfStats:EmitSessionSummary(Single)
+12-21 13:40:28.821 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:28.821 I/Tuanjie ( 3141): [M0-FPS] 0.7 fps
+12-21 13:40:28.821 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:32.594 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/61 fps=0.8 dc=548 tri=1043919
+12-21 13:40:32.594 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:32.595 I/Tuanjie ( 3141): [M1-PERF] fps=0.8 frameMs=1255.55 drawCalls=540 triangles=1043287 p99Ms=1316.66 low1Fps=0.8 maxMs=1316.7
+12-21 13:40:32.595 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:32.595 I/Tuanjie ( 3141): [M0-FPS] 1.0 fps
+12-21 13:40:32.595 I/Tuanjie ( 3141): M0Hud:Update()
+12-21 13:40:36.477 I/Tuanjie ( 3141): [City] prog s=40.0 rem=7733.7 road=娉扮劧涓夎矾 鈫?娉扮劧浜旇矾 鏀矾鍙?lat=5.05 speed=0.0 auto=False finished=False off=0/64 fps=0.8 dc=540 tri=1043287
+12-21 13:40:36.477 I/Tuanjie ( 3141): CityModeDirector:Update()
+12-21 13:40:36.478 I/Tuanjie ( 3141): [M1-PERF] fps=0.8 frameMs=1294.44 drawCalls=540 triangles=1043287 p99Ms=1383.34 low1Fps=0.7 maxMs=1383.3
+12-21 13:40:36.478 I/Tuanjie ( 3141): M1PerfStats:Update()
+12-21 13:40:36.478 I/Tuanjie ( 3141): [M0-FPS] 1.0 fps
+12-21 13:40:36.478 I/Tuanjie ( 3141): M0Hud:Update()

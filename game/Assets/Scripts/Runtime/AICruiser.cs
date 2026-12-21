@@ -259,7 +259,10 @@ public class AICruiser : MonoBehaviour
         if (!blocked)
         {
             _followTimer = 0f;
-            if (_state == CruiseState.Follow)
+            // 2026-12-21 P7.2 修复：原来只把 Follow 复位成 Cruise，处于 Avoid（跟车超 1.2s 后进入）的车
+            // 在前车离开探测圈后状态永远停在 Avoid、_targetSpeedMs 停在 0（或很小），整条车流会永久
+            // 停死并把主角卡在后面（soak 第 4 轮起 10 辆 AI 全 0 km/h 死锁，rider 顶着前车动不了）。
+            if (_state == CruiseState.Follow || _state == CruiseState.Avoid)
             {
                 _state = CruiseState.Cruise;
                 _targetSpeedMs = cruiseSpeedKmh / 3.6f;
@@ -304,6 +307,15 @@ public class AICruiser : MonoBehaviour
                 if (nearest < followGapM) gapSpeed = 0f;
                 _targetSpeedMs = Mathf.Max(0f, gapSpeed);
             }
+        }
+        else if (_state == CruiseState.Follow || _state == CruiseState.Avoid)
+        {
+            // 2026-12-21：阻挡物已退到 6.75–9 m 的探测远端，仍算 blocked 但不再刷新目标速度。
+            // 必须显式回到巡航，否则 target 停留在上一次的 0，等前车驶出 9 m 时虽会走上面的 !blocked 分支，
+            // 但在此期间车辆会先停死、后车读到的前车速度也是 0，形成连锁死锁。恢复巡航后由下一次探测再减速。
+            _followTimer = 0f;
+            _state = CruiseState.Cruise;
+            _targetSpeedMs = cruiseSpeedKmh / 3.6f;
         }
     }
 

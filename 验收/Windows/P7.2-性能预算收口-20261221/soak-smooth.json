@@ -1,0 +1,249 @@
+{
+  "generatedBy": "tools/win_p7b_evidence.py",
+  "tier": "smooth",
+  "targetFps": 30,
+  "plannedSeconds": 600.0,
+  "durationSeconds": 600.9,
+  "startedAt": "2026-12-21T21:06:55+08:00",
+  "endedAt": "2026-12-21T21:16:56+08:00",
+  "exitReason": "killed-after-soak",
+  "command": "E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\build\\ShenzhenEbikeSim.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -quality=smooth -logFile E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\run-p72-smooth.log -climate=summer,day,storm -m0-event-autochoice -m0-event-autodrive -m0-event-autorestart-loop",
+  "logPath": ".build-logs\\win-p72\\run-p72-smooth.log",
+  "qualityApplyPinned": true,
+  "qualityLines": [
+    "[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%",
+    "[Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth",
+    "[Quality] first-frame realtime=1.59s tier=smooth mode=pinned",
+    "[Quality] M0_QualityBlobShadows active targets=25 mergedDrawCalls=1"
+  ],
+  "autoDowngradeCount": 0,
+  "m1Perf": {
+    "samples": 199,
+    "steadySamples": 197,
+    "fpsAvg": 29.91,
+    "fpsMedian": 30.0,
+    "fpsMin": 11.2,
+    "fpsMax": 30.0,
+    "steadyFpsMedian": 30.0,
+    "steadyFpsMin": 30.0,
+    "drawCallsMedian": 105,
+    "drawCallsMax": 171,
+    "steadyDrawCallsMedian": 103,
+    "steadyDrawCallsMax": 171,
+    "trianglesMedian": 287226,
+    "trianglesMax": 321558,
+    "steadyTrianglesMedian": 286914,
+    "steadyTrianglesMax": 321558
+  },
+  "roundsCompleted": 8,
+  "memory": {
+    "samples": [
+      {
+        "t": 0.0,
+        "workingSetMB": 7.8,
+        "privateMB": 4.8,
+        "peakWorkingSetMB": 7.8
+      },
+      {
+        "t": 20.0,
+        "workingSetMB": 577.9,
+        "privateMB": 765.3,
+        "peakWorkingSetMB": 585.1
+      },
+      {
+        "t": 40.0,
+        "workingSetMB": 584.6,
+        "privateMB": 770.4,
+        "peakWorkingSetMB": 585.1
+      },
+      {
+        "t": 60.0,
+        "workingSetMB": 585.2,
+        "privateMB": 770.4,
+        "peakWorkingSetMB": 585.2
+      },
+      {
+        "t": 80.1,
+        "workingSetMB": 588.5,
+        "privateMB": 770.9,
+        "peakWorkingSetMB": 588.5
+      },
+      {
+        "t": 100.1,
+        "workingSetMB": 589.2,
+        "privateMB": 772.9,
+        "peakWorkingSetMB": 589.2
+      },
+      {
+        "t": 120.1,
+        "workingSetMB": 589.7,
+        "privateMB": 772.9,
+        "peakWorkingSetMB": 589.7
+      },
+      {
+        "t": 140.1,
+        "workingSetMB": 592.1,
+        "privateMB": 777.9,
+        "peakWorkingSetMB": 592.2
+      },
+      {
+        "t": 160.1,
+        "workingSetMB": 592.7,
+        "privateMB": 778.0,
+        "peakWorkingSetMB": 592.7
+      },
+      {
+        "t": 180.1,
+        "workingSetMB": 592.8,
+        "privateMB": 778.0,
+        "peakWorkingSetMB": 592.9
+      },
+      {
+        "t": 200.1,
+        "workingSetMB": 593.8,
+        "privateMB": 778.0,
+        "peakWorkingSetMB": 593.8
+      },
+      {
+        "t": 220.1,
+        "workingSetMB": 590.5,
+        "privateMB": 774.4,
+        "peakWorkingSetMB": 594.1
+      },
+      {
+        "t": 240.1,
+        "workingSetMB": 590.5,
+        "privateMB": 774.4,
+        "peakWorkingSetMB": 594.1
+      },
+      {
+        "t": 260.1,
+        "workingSetMB": 600.6,
+        "privateMB": 779.0,
+        "peakWorkingSetMB": 600.6
+      },
+      {
+        "t": 280.1,
+        "workingSetMB": 597.1,
+        "privateMB": 775.4,
+        "peakWorkingSetMB": 600.8
+      },
+      {
+        "t": 300.1,
+        "workingSetMB": 597.3,
+        "privateMB": 775.5,
+        "peakWorkingSetMB": 600.8
+      },
+      {
+        "t": 320.1,
+        "workingSetMB": 601.0,
+        "privateMB": 779.6,
+        "peakWorkingSetMB": 601.2
+      },
+      {
+        "t": 340.1,
+        "workingSetMB": 597.8,
+        "privateMB": 776.1,
+        "peakWorkingSetMB": 601.3
+      },
+      {
+        "t": 360.1,
+        "workingSetMB": 601.3,
+        "privateMB": 779.6,
+        "peakWorkingSetMB": 601.4
+      },
+      {
+        "t": 380.2,
+        "workingSetMB": 597.9,
+        "privateMB": 776.1,
+        "peakWorkingSetMB": 601.4
+      },
+      {
+        "t": 400.2,
+        "workingSetMB": 598.0,
+        "privateMB": 776.1,
+        "peakWorkingSetMB": 601.4
+      },
+      {
+        "t": 420.2,
+        "workingSetMB": 597.9,
+        "privateMB": 776.0,
+        "peakWorkingSetMB": 601.4
+      },
+      {
+        "t": 440.2,
+        "workingSetMB": 597.9,
+        "privateMB": 776.0,
+        "peakWorkingSetMB": 601.4
+      },
+      {
+        "t": 460.2,
+        "workingSetMB": 599.2,
+        "privateMB": 776.0,
+        "peakWorkingSetMB": 602.8
+      },
+      {
+        "t": 480.2,
+        "workingSetMB": 599.2,
+        "privateMB": 776.0,
+        "peakWorkingSetMB": 602.9
+      },
+      {
+        "t": 500.2,
+        "workingSetMB": 599.2,
+        "privateMB": 776.0,
+        "peakWorkingSetMB": 602.9
+      },
+      {
+        "t": 520.2,
+        "workingSetMB": 603.6,
+        "privateMB": 779.6,
+        "peakWorkingSetMB": 603.7
+      },
+      {
+        "t": 540.2,
+        "workingSetMB": 600.1,
+        "privateMB": 776.0,
+        "peakWorkingSetMB": 603.7
+      },
+      {
+        "t": 560.2,
+        "workingSetMB": 603.7,
+        "privateMB": 779.5,
+        "peakWorkingSetMB": 603.8
+      },
+      {
+        "t": 580.2,
+        "workingSetMB": 603.8,
+        "privateMB": 779.5,
+        "peakWorkingSetMB": 603.9
+      },
+      {
+        "t": 600.2,
+        "workingSetMB": 603.8,
+        "privateMB": 779.6,
+        "peakWorkingSetMB": 603.9
+      }
+    ],
+    "stableStartWorkingSetMB": 577.9,
+    "endWorkingSetMB": 603.8,
+    "growthWorkingSetMB": 25.9,
+    "stableStartPrivateMB": 765.3,
+    "endPrivateMB": 779.6,
+    "growthPrivateMB": 14.3,
+    "peakWorkingSetMB": 603.8,
+    "peakPrivateMB": 779.6
+  },
+  "errorLines": [],
+  "shots": [
+    {
+      "file": "tier-smooth-01-开局-HUD.png",
+      "bytes": 1169788
+    },
+    {
+      "file": "tier-smooth-02-结算.png",
+      "bytes": 936823
+    }
+  ],
+  "ok": true
+}

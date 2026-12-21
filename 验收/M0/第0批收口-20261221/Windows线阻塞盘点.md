@@ -1,6 +1,22 @@
 # Windows / Unity 线阻塞盘点（第 3 批 · 2026-12-21 收口）
 
-**结论：未清零，诚实挂账。** 本轮聚焦 Web 发布候选与发行准备，未修改 `game/` 代码、未重跑团结构建/Windows 探针；以下阻塞项沿用最近证据（`验收/Windows/迭代闭环/`、`验收/M0/多端构建与发布-20261220/`）。
+> **2026-12-21 晚间更新（P7.2 收口，下文原表保留为当日白天盘点快照）**
+>
+> 当日 19:30–21:15 用团结 2022.3.62t20 实改 `game/` 并批处理重建（build6），包内探针/冷启/三档 10min soak 重新取证，证据目录 `验收/Windows/P7.2-性能预算收口-20261221/`、报告 `验收报告.md`。
+>
+> | 编号 | 更新后状态 | 依据 |
+> | --- | --- | --- |
+> | `W-PERF-03` | **已闭环（核显指示）** | 去 splash；冷启 5 轮墙钟中位 电影 2.701 s（原 7.069）/均衡 2.674/流畅 2.679，`coldstart.json` |
+> | `W-PERF-04` | **已闭环（核显指示）** | 均衡拆 `UniversalRenderer_Balanced`（0 特性）；新增 `NpcVisualLod`（电影档 32 m 距离 LOD、均衡/流畅全代理，共享低模 ~300 tri/车）；流畅隐藏 4 组装饰；假阴影合批 1 DC；三档 soak 稳态中位 dc/tri 见 `soak-*.json` 与报告 §3.2 |
+> | `W-PLAY-06` | **已闭环（P10 落地，本轮复核）** | `win-p10-probe.json` settings：`面板 画质 自动/…` pinnedBalancedOk/pinnedCinemaOk/qualityPrefOk=true；P7.2 探针 HUD 三档画质行与自动选档/降档链通过 |
+> | `W-PLAY-07` | **已关闭（P10/P11 落地，本轮复核）** | `win-p10-probe.json` mainMenu/startCityReload/pauseFreezeAndResume/returnMenuAndRestart；P11 报告 52/52；城市车流为纯视觉氛围车（无碰撞/变道）仍记在问题清单 |
+> | `W-ART-11` | 自动化过，**待人工目检** | 新流畅/均衡图 `02/03-画质-*.png`：假阴影合批后仍可见（targets=25, 1 DC）；AI 近中景改低模代理的观感需人工复评 |
+> | `W-ART-10` / `W-ART-18` | 仍待人工/美术 | 本轮未改行人/城市资产 |
+> | `W-AUDIO-01` 听感、Android release 签名、OpenHarmony、iOS、CI | 不变（待人工/账号） | 同下表 |
+>
+> 另：soak 暴露并修复 `AICruiser` 永久停死 bug（Follow→Avoid 状态在前车离开探测圈后不会回 Cruise，车流连锁 0 km/h 把主角卡死）。修复前 cinema/均衡/流畅 soak 循环 600 s 只跑 3/4/4 轮，修复后 见 `soak-*.json` `roundsCompleted`。
+
+**结论（白天盘点时点）：未清零，诚实挂账。** 本轮聚焦 Web 发布候选与发行准备，未修改 `game/` 代码、未重跑团结构建/Windows 探针；以下阻塞项沿用最近证据（`验收/Windows/迭代闭环/`、`验收/M0/多端构建与发布-20261220/`）。
 
 ## 授权与环境
 

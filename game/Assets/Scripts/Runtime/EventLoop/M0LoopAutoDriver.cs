@@ -32,6 +32,28 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     private float _summaryAt = -1f;
     private float _lastDiagAt = -1f;
     private string _lastSectionId = string.Empty;
+    private Vector3 _lastStallPos;
+    private float _stallSecs;
+    private float _lastStallLogAt = -10f;
+
+    /// <summary>被卡住时打印骑手周围车流的实时状态（位置/状态/车速/目标车速），仅 -m0-event-autodrive 下生效。</summary>
+    private void DumpStall(Vector3 rp)
+    {
+        Debug.Log(string.Format(CultureInfo.InvariantCulture,
+            "[M0LoopAutoStall] rider z={0:F2} x={1:F2} secs={2:F0}", rp.z, rp.x, _stallSecs));
+        AICruiser[] all = FindObjectsOfType<AICruiser>(true);
+        System.Array.Sort(all, (a, b) => a.transform.position.z.CompareTo(b.transform.position.z));
+        for (int i = 0; i < all.Length; i++)
+        {
+            AICruiser c = all[i];
+            if (c == null) continue;
+            Vector3 p = c.transform.position;
+            if (p.z < rp.z - 4f || p.z > rp.z + 14f) continue;
+            Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                "[M0LoopAutoStall] ai={0} active={1} en={2} z={3:F2} x={4:F2} lane={5:F2} state={6} kmh={7:F1} target={8:F1}",
+                c.name, c.gameObject.activeInHierarchy, c.enabled, p.z, p.x, c.laneCenterX, c.State, c.SpeedKmh, c.TargetSpeedKmh));
+        }
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -90,6 +112,16 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
                 "[M0LoopAutoDiag] t={0:F1} z={1:F2} x={2:F2} kmh={3:F1} odo={4:F1} sec={5}",
                 Time.unscaledTime - _startAt, _rider.transform.position.z, _rider.transform.position.x,
                 _rider.SpeedKmh, _rider.DistanceMeters, sd != null && sd.Active ? sd.CurrentId : "-"));
+            // 2026-12-21 P7.2 soak 诊断：仪表车速 >1 km/h 但位移几乎为 0 视为被卡住，累计到 2 s / 每 5 s 打一条车流快照。
+            Vector3 rp = _rider.transform.position;
+            if (_rider.SpeedKmh > 1f && (rp - _lastStallPos).sqrMagnitude < 0.05f * 0.05f) _stallSecs += 1f;
+            else { _stallSecs = 0f; _lastStallLogAt = -10f; }
+            _lastStallPos = rp;
+            if (_stallSecs >= 2f && _stallSecs - _lastStallLogAt >= 5f)
+            {
+                _lastStallLogAt = _stallSecs;
+                DumpStall(rp);
+            }
         }
 
         if (_bridge == null)

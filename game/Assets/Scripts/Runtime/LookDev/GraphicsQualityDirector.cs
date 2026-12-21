@@ -20,8 +20,9 @@ using UnityEngine.SceneManagement;
 ///   3) SSR（湿路平面反射）只在电影档 + 独显（显存 >= 2048 MB 且非核显型号）开启；
 ///      核显 / 均衡 / 流畅关闭并回退现有湿路高光。显式 -wet-road 是 W2 既有调试开关，继续保留；
 ///   4) 流畅档：基础 URP 渲染器（无 SSAO/平面反射）、0.7 渲染缩放、无实时阴影、LDR、Bloom/暗角/颗粒/色散/运动模糊/景深用高优先级 Volume 覆盖关闭，保留色调映射与调色；
-///      均衡档：电影渲染器（半分辨率 SSAO，平面反射运行时关）、0.85 缩放、单级 1024 阴影、1x MSAA、Bloom 保留；
+///      均衡档：独立 UniversalRenderer_Balanced（无 SSAO / 平面反射特性，2026-12-21 拆档，W-PERF-04）、0.85 缩放、单级 1024 阴影、1x MSAA、Bloom 保留；
 ///      电影档：URP_Cinema（2 级软阴影 2048、2x MSAA、1.0 缩放、SSAO + 独显 SSR）。
+///   5) AI 车流 LOD（NpcVisualLod）：电影档用高细节电鸡 prefab；均衡/流畅档用程序化低模代理（省去 14 辆 AI 的高模细节与骑手细件），流畅档贴花假阴影合并为单网格。
 ///
 /// 测试钩子（只在显式参数或探针调用时生效，不影响正常启动）：
 ///   -qualitytest-fps=N   把实际帧率上限压到 N（测自动选档/降档），不改变档位记录；
@@ -419,7 +420,7 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
     private void AddFallbackDefs()
     {
         _defs["cinema"] = new QualityTierDef { id = "cinema", displayName = "电影", targetFps = 60, renderScale = 1.0f, msaa = 2, pipeline = "Quality/URP_Cinema", renderer = "UniversalRenderer_Cinema", post = "full", bloom = true, ssao = true, ssrDiscreteOnly = true, shadows = true, shadowDistance = 50f, shadowCascadeCount = 2, shadowMapResolution = 2048, softShadows = true, hdr = true, maxAgents = 250 };
-        _defs["balanced"] = new QualityTierDef { id = "balanced", displayName = "均衡", targetFps = 45, renderScale = 0.85f, msaa = 1, pipeline = "Quality/URP_Balanced", renderer = "UniversalRenderer_Cinema", post = "bloom+fog+grading", bloom = true, ssao = true, ssrDiscreteOnly = false, shadows = true, shadowDistance = 35f, shadowCascadeCount = 1, shadowMapResolution = 1024, softShadows = false, hdr = true, maxAgents = 150 };
+        _defs["balanced"] = new QualityTierDef { id = "balanced", displayName = "均衡", targetFps = 45, renderScale = 0.85f, msaa = 1, pipeline = "Quality/URP_Balanced", renderer = "UniversalRenderer_Balanced", post = "bloom+fog+grading", bloom = true, ssao = false, ssrDiscreteOnly = false, shadows = true, shadowDistance = 35f, shadowCascadeCount = 1, shadowMapResolution = 1024, softShadows = false, hdr = true, maxAgents = 150 };
         _defs["smooth"] = new QualityTierDef { id = "smooth", displayName = "流畅", targetFps = 30, renderScale = 0.7f, msaa = 1, pipeline = "Quality/URP_Smooth", renderer = "UniversalRenderer", post = "fog+grading", bloom = false, ssao = false, ssrDiscreteOnly = false, shadows = false, shadowDistance = 0f, shadowCascadeCount = 1, shadowMapResolution = 512, softShadows = false, hdr = false, maxAgents = 90 };
     }
 
@@ -486,6 +487,8 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
 
     // ---------------- 档位套用 ----------------
 
+    public static event System.Action<QualityTier> OnTierChanged;
+
     public void ApplyTier(QualityTier tier, bool report)
     {
         LoadCatalogIfNeeded();
@@ -533,6 +536,7 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
             def.shadows ? "on" : "off", def.post, SsrEnabled ? "on" : "off", SsrReason,
             QualitySettings.renderPipeline != null ? QualitySettings.renderPipeline.name : "null");
         if (report) Debug.Log(Marker + " apply " + LastStatus);
+        if (OnTierChanged != null) OnTierChanged(tier);
     }
 
     private void ApplyPostOverride(QualityTier tier)
@@ -758,7 +762,6 @@ public sealed class QualityBlobShadowRig : MonoBehaviour
     private sealed class Entry
     {
         public Transform target;
-        public GameObject quad;
         public float width;
         public float length;
     }
@@ -766,9 +769,15 @@ public sealed class QualityBlobShadowRig : MonoBehaviour
     private readonly List<Entry> _entries = new List<Entry>();
     private Material _mat;
     private Mesh _mesh;
+    private MeshFilter _mf;
+    private MeshRenderer _mr;
     private float _nextScan;
     private bool _visible;
     private bool _logged;
+    private Vector3[] _verts;
+    private Vector2[] _uvs;
+    private int[] _tris;
+    private int _capacity;
 
     public int ShadowCount { get { return _entries.Count; } }
 
@@ -793,55 +802,91 @@ public sealed class QualityBlobShadowRig : MonoBehaviour
         _mat.SetColor("_Color", new Color(0f, 0f, 0f, 0.52f));
         _mat.renderQueue = 3040;
 
+        // 2026-12-21（W-PERF-04）：25 个独立 quad = 25 个 draw call；改为单网格合并，1 个 draw call。
         _mesh = new Mesh();
-        _mesh.name = "M0_BlobShadowQuad";
-        _mesh.vertices = new[]
-        {
-            new Vector3(-0.5f, 0f, -0.5f), new Vector3(0.5f, 0f, -0.5f),
-            new Vector3(-0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, 0.5f)
-        };
-        _mesh.uv = new[]
-        {
-            new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f)
-        };
-        _mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
-        _mesh.RecalculateBounds();
+        _mesh.name = "M0_BlobShadowMergedMesh";
+        _mesh.MarkDynamic();
+
+        GameObject go = new GameObject("BlobShadowsMerged");
+        go.transform.SetParent(transform, false);
+        _mf = go.AddComponent<MeshFilter>();
+        _mf.sharedMesh = _mesh;
+        _mr = go.AddComponent<MeshRenderer>();
+        _mr.sharedMaterial = _mat;
+        _mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        _mr.receiveShadows = false;
+        _mr.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+        _mr.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
     }
 
     private void LateUpdate()
     {
         if (!_visible) return;
         EnsureAsset();
-        if (_mat == null) return;
+        if (_mat == null || _mesh == null) return;
         if (Time.unscaledTime >= _nextScan || _entries.Count == 0)
         {
             _nextScan = Time.unscaledTime + 1.5f;
             Rebind();
         }
+        int n = _entries.Count;
+        if (n == 0) { if (_mesh.vertexCount > 0) _mesh.Clear(); return; }
+        EnsureCapacity(n);
         float y = 0.035f;
-        for (int i = _entries.Count - 1; i >= 0; i--)
+        int w = 0;
+        for (int i = 0; i < n; i++)
         {
             Entry e = _entries[i];
-            if (e.target == null || !e.target.gameObject.activeInHierarchy)
-            {
-                if (e.quad != null) Destroy(e.quad);
-                _entries.RemoveAt(i);
-                continue;
-            }
+            if (e.target == null || !e.target.gameObject.activeInHierarchy) continue;
             Vector3 p = e.target.position;
-            e.quad.transform.position = new Vector3(p.x, y, p.z);
-            e.quad.transform.rotation = Quaternion.Euler(0f, e.target.eulerAngles.y, 0f);
-            e.quad.transform.localScale = new Vector3(e.width, 1f, e.length);
+            float yaw = e.target.eulerAngles.y * Mathf.Deg2Rad;
+            float c = Mathf.Cos(yaw), s = Mathf.Sin(yaw);
+            float hx = e.width * 0.5f, hz = e.length * 0.5f;
+            // 四角局部 (-hx,-hz) (hx,-hz) (-hx,hz) (hx,hz)，绕 Y 旋转 yaw 后平移到目标位置
+            _verts[w + 0] = new Vector3(p.x + (-hx * c + -hz * s), y, p.z + (hx * s + -hz * c));
+            _verts[w + 1] = new Vector3(p.x + (hx * c + -hz * s), y, p.z + (-hx * s + -hz * c));
+            _verts[w + 2] = new Vector3(p.x + (-hx * c + hz * s), y, p.z + (hx * s + hz * c));
+            _verts[w + 3] = new Vector3(p.x + (hx * c + hz * s), y, p.z + (-hx * s + hz * c));
+            _uvs[w + 0] = new Vector2(0f, 0f);
+            _uvs[w + 1] = new Vector2(1f, 0f);
+            _uvs[w + 2] = new Vector2(0f, 1f);
+            _uvs[w + 3] = new Vector2(1f, 1f);
+            _tris[w / 4 * 6 + 0] = w + 0;
+            _tris[w / 4 * 6 + 1] = w + 2;
+            _tris[w / 4 * 6 + 2] = w + 1;
+            _tris[w / 4 * 6 + 3] = w + 2;
+            _tris[w / 4 * 6 + 4] = w + 3;
+            _tris[w / 4 * 6 + 5] = w + 1;
+            w += 4;
         }
-        if (!_logged && _entries.Count > 0)
+        int quads = w / 4;
+        _mesh.Clear();
+        if (quads > 0)
+        {
+            _mesh.SetVertices(_verts, 0, w);
+            _mesh.SetUVs(0, _uvs, 0, w);
+            _mesh.SetTriangles(_tris, 0, quads * 6, 0, false);
+            _mesh.RecalculateBounds();
+        }
+        if (!_logged && quads > 0)
         {
             _logged = true;
-            Debug.Log("[Quality] " + NodeName + " active targets=" + _entries.Count);
+            Debug.Log("[Quality] " + NodeName + " active targets=" + quads + " mergedDrawCalls=1");
         }
+    }
+
+    private void EnsureCapacity(int n)
+    {
+        if (_capacity >= n) return;
+        _capacity = Mathf.Max(n, 8);
+        _verts = new Vector3[_capacity * 4];
+        _uvs = new Vector2[_capacity * 4];
+        _tris = new int[_capacity * 6];
     }
 
     private void Rebind()
     {
+        _entries.Clear();
         RiderController rider = FindObjectOfType<RiderController>();
         if (rider != null) AddTarget(rider.transform, 0.85f, 2.05f);
         AICruiser[] cars = FindObjectsOfType<AICruiser>();
@@ -866,17 +911,7 @@ public sealed class QualityBlobShadowRig : MonoBehaviour
         if (target == null) return;
         for (int i = 0; i < _entries.Count; i++)
             if (_entries[i].target == target) return;
-        GameObject q = new GameObject("BlobShadow_" + target.name);
-        q.transform.SetParent(transform, false);
-        MeshFilter mf = q.AddComponent<MeshFilter>();
-        mf.sharedMesh = _mesh;
-        MeshRenderer mr = q.AddComponent<MeshRenderer>();
-        mr.sharedMaterial = _mat;
-        mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        mr.receiveShadows = false;
-        mr.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
-        mr.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
-        _entries.Add(new Entry { target = target, quad = q, width = width, length = length });
+        _entries.Add(new Entry { target = target, width = width, length = length });
     }
 
     private void OnDestroy()
