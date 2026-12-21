@@ -14,7 +14,8 @@ export const SECTIONS = [
   { id: 'S4', name: '电子市场步行街', zNear: -520, zFar: -660, limitKmh: 6, push: true, hint: '步行街 · 请下车推行' },
   { id: 'S5', name: '城中村深巷', zNear: -660, zFar: -758, limitKmh: 10, xMin: -8.05, xMax: -5.65, hint: '深巷 · 家就在前面' }
 ];
-export function sectionAt(z) {
+export function sectionAt(z, long = false) {
+  if (long) return longSectionAt(z);
   for (const s of SECTIONS) if (z > s.zFar && z <= s.zNear) return s;
   return SECTIONS[SECTIONS.length - 1];
 }
@@ -30,51 +31,88 @@ export const ROUTE = {
   laneCenterX: -7.0
 };
 
-// 长局每趟 S1–S5 主街段（800 m，坐标区间保持不变，既有检查的固定 z 假设不受影响）之后追加的「绕行延伸段」。
-// 延伸段在长局专属：z 从 ROUTE.endZ(-758) 继续到 LONG_EXT_Z_END(-895)，137 m；
-// 短线模式不进入延伸段，仍在 -758 到家结算（800 m 口径不变）。
+// 长局 5.6 km 连续路线（2026-12-21）：不再每趟跳回 S1 拼 6 次，而是 6 个 937 m 街区首尾相接、
+// 从车公庙一路连续骑到白石洲（z 从 42 连续递减到 -5580，总长 5622 m；每 937 m 切换一个街区/天气/叙事段落）。
+// 旧延伸段常量保留导出仅做兼容（已不再单独计算），新口径以 LONG_START_Z / LONG_END_Z / LONG_DISTRICTS 为准。
 export const LONG_EXT_M = 137;
-export const LONG_EXT_Z_END = ROUTE.endZ - LONG_EXT_M; // -895
-export const LONG_LEG_LENGTH = ROUTE.length + LONG_EXT_M; // 937 m/趟
-
-// 全程线（2026-12-20 长局路线补强）：6 趟 × 937 m ≈ 5.62 km，正常游玩约 20–35 分钟（需求 M3「单局 20–35 分钟」）。
-// 每趟 = 800 m 主街段（S1–S5 坐标区间不变）+ 137 m 专属绕行延伸段；6 趟走 6 条可区分的街段/地标/店铺/事件焦点，
-// 不再是同一 800 m 街重复 6 趟。每趟一个叙事章节 + 一种天气（晴 → 阴 → 小雨 → 暴雨 → 雷暴 → 台风前 = 需求 M3「6 种天气全上」）；
-// 时段随时钟自然推进（长局时钟 1 现实秒 = 0.2 游戏分钟，6 趟走完 15:30 → 入夜/深夜，五时段在长局中自然覆盖）。
-// 2026-12-20 内容深度补强：「归人六愿」——每趟一个可选顺路心愿（买某家店 / 平安穿过 / 带好心情到家），
-// 达成后心态 +3 并计入全程心愿；6 趟串起阿婆的糖水铺、同事小林、修车摊老陈、环卫阿姨等回头人物，全达成解锁「全程·六愿皆成」。
-export const LONG_LEGS = [
-  { leg: 1, title: '第 1 趟 · 下班出发', sub: '园区出口还有点晒。先把车骑稳，回白石洲看看家里的灯。', condition: 'clear', weatherLabel: '晴', tag: '下班出发',
-    wish: { id: 'wish-sugar', title: '给阿婆捧个场', hint: '在「老街糖水铺」买一份', kind: 'buy', shop: 'sugar', reward: 3, done: '糖水还温着，阿婆多给了一勺芝麻糊。' } },
-  { leg: 2, title: '第 2 趟 · 云起绕路', sub: '同事把工牌落在工位，电话追过来。掉头再穿一遍晚高峰。', condition: 'cloudy', weatherLabel: '多云', tag: '云起绕路',
-    wish: { id: 'wish-tea', title: '帮小林带杯柠檬茶', hint: '在「手打柠檬茶」买一杯', kind: 'buy', shop: 'tea', reward: 3, done: '小林在电话那头喊：“明天工位请你喝奶茶！”' } },
-  { leg: 3, title: '第 3 趟 · 黄昏落雨', sub: '天色沉下来，华强北的灯先亮。雨点开始敲在车筐上。', condition: 'light-rain', weatherLabel: '小雨', tag: '黄昏落雨',
-    wish: { id: 'wish-ball', title: '落雨天吃口热的', hint: '在「潮汕牛肉丸」买一碗热汤', kind: 'buy', shop: 'ball', reward: 3, done: '一碗热汤下肚，雨点敲在棚布上都顺耳了。' } },
-  { leg: 4, title: '第 4 趟 · 蓝调暴雨', sub: '一场急雨把深南大道浇成镜子，雨衣下摆已经湿透。', condition: 'storm', weatherLabel: '暴雨', tag: '蓝调暴雨',
-    wish: { id: 'wish-safe', title: '暴雨里稳稳穿过', hint: '这一趟不摔车、不被罚', kind: 'safe', reward: 3, done: '雨幕里一路没摔没罚，你给自己比了个大拇指。' } },
-  { leg: 5, title: '第 5 趟 · 入夜雷暴', sub: '雷声压过楼顶，村口烧烤摊支起雨棚。还有最后一件事没办。', condition: 'thunder', weatherLabel: '雷暴', tag: '入夜雷暴',
-    wish: { id: 'wish-conv', title: '入夜去便利店补给', hint: '在「24H 便利店」买点热的', kind: 'buy', shop: 'conv', reward: 3, done: '夜班店员递来热豆浆：“雷这么大，慢点骑啊。”' } },
-  { leg: 6, title: '第 6 趟 · 台风前收工', sub: '风起来了，雨点变稀。这趟不再绕路，穿过深巷就到家。', condition: 'typhoon', weatherLabel: '台风前', tag: '台风前收工',
-    wish: { id: 'wish-home', title: '带着好心情收工', hint: '23:00 前到家，心态不低于 80', kind: 'home', minStatus: 80, reward: 3, done: '推开门的那一刻，屋里的灯还亮着。' } }
-];
-export const LONG_LAPS = LONG_LEGS.length;
+export const LONG_EXT_Z_END = ROUTE.endZ - LONG_EXT_M; // 旧值 -895（现为第 1→2 街区边界）
+export const LONG_LEG_LENGTH = 937; // 每街区 937 m
+export const LONG_LAPS = 6;
 export const LONG_TOTAL_LENGTH = LONG_LEG_LENGTH * LONG_LAPS; // 5622 m ≈ 5.6 km
+export const LONG_START_Z = ROUTE.startZ; // 42
+export const LONG_END_Z = LONG_START_Z - LONG_TOTAL_LENGTH; // -5580
 export const LONG_CLOCK_SCALE = 0.2; // 1 现实秒 = 0.2 游戏分钟（短线仍为 1 秒 = 1 分钟）
 export const LONG_HOME_DEADLINE = 23 * 3600; // 长局「准点到家」放宽到 23:00（短线仍为 19:30）
 export const LONG_LEG_BATTERY_BONUS = 35;
 export const LONG_LEG_STATUS_BONUS = 4;
 
-// 长局 6 趟各自的路线档案（2026-12-20 路线补强）：主街段 S1–S5 坐标区间不变，差异集中在延伸段的街段名/地标/绕行方式/本地店铺/事件焦点。
-// 这些档案既驱动章节卡与结算分段记录，也供体验/路线检查逐条比对六趟的可区分度（名称、地标、店铺、事件焦点两两不重复）。
-export const LONG_ROUTE_SEGMENTS = [
-  { leg: 1, segName: '深南辅道·车公庙段', landmark: '彩田立交底环岛', detour: '绕立交底环岛半周', shop: 'sugar', focus: ['T01', 'F01', 'F02'], lengthM: LONG_EXT_M, note: '晴日傍晚，沿辅道穿立交回流' },
-  { leg: 2, segName: '农林路·晚高峰回路', landmark: '山姆路口人行天桥', detour: '掉头穿天桥下辅道', shop: 'tea', focus: ['T02', 'T04', 'R05'], lengthM: LONG_EXT_M, note: '多云晚高峰，掉头再挤一遍车流' },
-  { leg: 3, segName: '华强北街·黄昏落雨', landmark: '电子市场牌坊', detour: '沿牌坊雨棚绕行', shop: 'ball', focus: ['W01', 'A05', 'T03'], lengthM: LONG_EXT_M, note: '小雨敲棚，牌坊下喝碗热汤' },
-  { leg: 4, segName: '侨城东大道·蓝调暴雨', landmark: '积水涵洞高基', detour: '涵洞旁高基带绕行', shop: null, focus: ['W01', 'R01', 'R05'], lengthM: LONG_EXT_M, safe: true, note: '暴雨积水，走高基带稳稳穿过' },
-  { leg: 5, segName: '沙尾路·入夜雷暴夜市', landmark: '夜市烧烤排档', detour: '夜市棚区穿插', shop: 'conv', focus: ['R02', 'R06', 'T03'], lengthM: LONG_EXT_M, note: '雷暴入夜，夜市棚区补点热的' },
-  { leg: 6, segName: '白石洲深巷·台风前', landmark: '村口大榕树', detour: '深巷直插到楼下', shop: null, focus: ['F02', 'F01'], lengthM: LONG_EXT_M, home: true, note: '风起雨稀，穿过深巷就到家' }
+// 连续路线 6 段叙事（内部仍用 leg 1..6 表示当前所在街区段，UI 统一称「第 N 段」；段与段之间不重置位置，只路过换电站补给）
+export const LONG_LEGS = [
+  { leg: 1, title: '第 1 段 · 车公庙出发', sub: '从科苑路园区出来，汇入深南辅道一路向西。5.6 公里路，这才刚开始。', condition: 'clear', weatherLabel: '晴', tag: '车公庙出发',
+    wish: { id: 'wish-sugar', title: '给阿婆捧个场', hint: '在「老街糖水铺」买一份', kind: 'buy', shop: 'sugar', reward: 3, done: '糖水还温着，阿婆多给了一勺芝麻糊。' } },
+  { leg: 2, title: '第 2 段 · 农林路晚高峰', sub: '天桥下全是下班的车流。小林打电话来，托你顺路带杯柠檬茶。', condition: 'cloudy', weatherLabel: '多云', tag: '农林路晚高峰',
+    wish: { id: 'wish-tea', title: '帮小林带杯柠檬茶', hint: '在「农林路·手打柠檬茶」买一杯', kind: 'buy', shop: 'tea', reward: 3, done: '小林在电话那头喊：“到了请我喝奶茶！”' } },
+  { leg: 3, title: '第 3 段 · 华强北落雨', sub: '雨点敲在电子市场的雨棚上，华强北的灯先亮了。', condition: 'light-rain', weatherLabel: '小雨', tag: '华强北落雨',
+    wish: { id: 'wish-ball', title: '落雨天吃口热的', hint: '在「华强北·潮汕牛肉丸」买一碗热汤', kind: 'buy', shop: 'ball', reward: 3, done: '一碗热汤下肚，雨点敲在棚布上都顺耳了。' } },
+  { leg: 4, title: '第 4 段 · 侨城东蓝调暴雨', sub: '一场急雨把侨城东大道浇成镜子，涵洞前积了水，走高基带才稳。', condition: 'storm', weatherLabel: '暴雨', tag: '侨城东蓝调暴雨',
+    wish: { id: 'wish-safe', title: '暴雨里稳稳穿过', hint: '这一段不摔车、不被罚', kind: 'safe', reward: 3, done: '雨幕里一路没摔没罚，你给自己比了个大拇指。' } },
+  { leg: 5, title: '第 5 段 · 沙尾夜市雷暴', sub: '雷声压过楼顶，沙尾夜市支起雨棚，还有一段路才到家。', condition: 'thunder', weatherLabel: '雷暴', tag: '沙尾夜市雷暴',
+    wish: { id: 'wish-conv', title: '入夜去便利店补给', hint: '在「沙尾·24H 便利店」买点热的', kind: 'buy', shop: 'conv', reward: 3, done: '夜班店员递来热豆浆：“雷这么大，慢点骑啊。”' } },
+  { leg: 6, title: '第 6 段 · 白石洲台风前', sub: '风起来了，雨点变稀。穿过白石洲的握手楼深巷，家就在前面。', condition: 'typhoon', weatherLabel: '台风前', tag: '白石洲台风前',
+    wish: { id: 'wish-home', title: '带着好心情收工', hint: '23:00 前到家，心态不低于 80', kind: 'home', minStatus: 80, reward: 3, done: '推开门的那一刻，屋里的灯还亮着。' } }
 ];
+LONG_LEGS[0].leg = 1;
+
+// 长局 6 个街区的完整路线档案（连续路线，非重复拼接）：每段 937 m，有独立街名、地标、店铺、事件焦点与起止 z。
+export const LONG_ROUTE_SEGMENTS = [
+  { leg: 1, segName: '车公庙·深南辅道', landmark: '彩田立交环岛', detour: '沿立交辅道直行', shop: 'sugar', focus: ['T01', 'F01', 'F02'], lengthM: LONG_LEG_LENGTH, startZ: 42, endZ: -895, note: '晴日傍晚，从园区汇入深南辅道' },
+  { leg: 2, segName: '农林路·晚高峰', landmark: '山姆路口人行天桥', detour: '天桥下穿辅道', shop: 'tea', focus: ['T02', 'T04', 'R05'], lengthM: LONG_LEG_LENGTH, startZ: -895, endZ: -1832, note: '多云晚高峰，穿过天桥与仓储超市' },
+  { leg: 3, segName: '华强北·电子市场', landmark: '华强北牌坊与雨棚街', detour: '牌坊下推车穿过步行街', shop: 'ball', focus: ['W01', 'A05', 'T03'], lengthM: LONG_LEG_LENGTH, startZ: -1832, endZ: -2769, note: '小雨敲棚，电子市场霓虹亮起' },
+  { leg: 4, segName: '侨城东大道·涵洞高基', landmark: '积水涵洞与高架桥', detour: '涵洞旁高基带绕行', shop: 'rice', focus: ['W01', 'R01', 'R05'], lengthM: LONG_LEG_LENGTH, startZ: -2769, endZ: -3706, note: '蓝调暴雨，走高基带穿过积水涵洞' },
+  { leg: 5, segName: '沙尾路·雷暴夜市', landmark: '沙尾夜市牌坊与烧烤排档', shop: 'conv', detour: '夜市棚区慢行', focus: ['R02', 'R06', 'T03'], lengthM: LONG_LEG_LENGTH, startZ: -3706, endZ: -4643, note: '雷暴入夜，夜市棚区灯火通明' },
+  { leg: 6, segName: '白石洲·台风深巷', landmark: '村口大榕树与握手楼深巷', shop: 'bbq', detour: '深巷直插到楼下', focus: ['F02', 'F01'], lengthM: LONG_LEG_LENGTH, startZ: -4643, endZ: -5580, note: '风起雨稀，穿过深巷就到家' }
+];
+export const LONG_DISTRICTS = LONG_ROUTE_SEGMENTS;
 export function routeSegmentForLeg(leg) { return LONG_ROUTE_SEGMENTS[Math.max(0, Math.min(LONG_ROUTE_SEGMENTS.length - 1, leg - 1))] || null; }
+
+// 连续路线街区定位：按 z 落到 6 个 937 m 街区之一（z=42 → 1；z=-5580 → 6）
+export function longDistrictAt(z) {
+  const idx = Math.max(0, Math.min(LONG_LAPS - 1, Math.floor((LONG_START_Z - z) / LONG_LEG_LENGTH)));
+  return LONG_ROUTE_SEGMENTS[idx];
+}
+// 长局各街区内部的可玩规则分区：D1 保留 S1–S5 规则并把 S5 延伸到 -895；D2–D6 各不相同（限速/步行街推行/涵洞窄道/夜市慢行/深巷收窄）。
+const L_S = (id, district, name, limitKmh, pool, extra = {}) => ({ id, district, name, limitKmh, pool, hint: `${name} · 限速 ${limitKmh}`, ...extra });
+const LONG_ZONE_D2 = L_S('D2', 2, '农林路晚高峰', 25, 'S3');
+const LONG_ZONE_D3A = L_S('D3a', 3, '华强北电子市场街', 25, 'S2');
+const LONG_ZONE_D3B = L_S('D3b', 3, '华强北步行街', 6, 'S4', { push: true, hint: '步行街 · 请下车推行' });
+const LONG_ZONE_D3C = L_S('D3c', 3, '华强北雨棚街', 25, 'S3');
+const LONG_ZONE_D4A = L_S('D4a', 4, '侨城东大道', 25, 'S3');
+const LONG_ZONE_D4B = L_S('D4b', 4, '涵洞高基段', 15, 'S2', { xMin: -7.85, xMax: -5.55, hint: '涵洞高基 · 慢行 15' });
+const LONG_ZONE_D4C = L_S('D4c', 4, '侨城东高架下', 25, 'S3');
+const LONG_ZONE_D5 = L_S('D5', 5, '沙尾路夜市', 15, 'S2', { hint: '夜市慢行 · 限速 15' });
+const LONG_ZONE_D6A = L_S('D6a', 6, '白石洲村口', 15, 'S5', { hint: '村口 · 限速 15' });
+const LONG_ZONE_D6B = L_S('D6b', 6, '白石洲深巷', 10, 'S5', { xMin: -8.05, xMax: -5.65, hint: '深巷 · 家就在前面' });
+export function longSectionAt(z) {
+  if (z > -895) {
+    if (z <= -660) return { ...SECTIONS[4], zFar: -895, district: 1, pool: 'S5' };
+    const s = SECTIONS.find(x => z > x.zFar && z <= x.zNear) || SECTIONS[0];
+    return { ...s, district: 1, pool: s.id };
+  }
+  if (z > -1832) return LONG_ZONE_D2;
+  if (z > -2769) {
+    if (z > -2180) return LONG_ZONE_D3A;
+    if (z > -2360) return LONG_ZONE_D3B;
+    return LONG_ZONE_D3C;
+  }
+  if (z > -3706) {
+    if (z > -3220) return LONG_ZONE_D4A;
+    if (z > -3460) return LONG_ZONE_D4B;
+    return LONG_ZONE_D4C;
+  }
+  if (z > -4643) return LONG_ZONE_D5;
+  if (z > -5200) return LONG_ZONE_D6A;
+  return LONG_ZONE_D6B;
+}
 
 // 路边可互动店铺（沿 800 m 路线分布；x 为人行道侧，靠近路边减速后按 E 购买，需求 7 章「店铺外摆/互动」）
 export const SHOP_SPOTS = [
@@ -97,6 +135,19 @@ const SHOP_GOODS = {
   bbq: [{ tier: '小吃', item: '烤肠', cost: 6, status: 6, clock: 4 }, { tier: '主食', item: '炒粉', cost: 12, status: 10, clock: 8 }, { tier: '饮料', item: '冰可乐', cost: 4, status: 4, clock: 2 }]
 };
 SHOP_SPOTS.forEach(s => { s.goods = SHOP_GOODS[s.id]; });
+
+// 长局 5.6 km 连续路线上的店铺（沿 6 个街区分段分布，z 为全程连续坐标；不再集中在前 800 m）
+export const LONG_SHOPS = [
+  { id: 'sugar', name: '老街糖水铺', item: '芝麻糊', z: -22, cost: 5, status: 6, clock: 4, side: 'L', district: 1 },
+  { id: 'tea', name: '农林路·手打柠檬茶', item: '柠檬茶', z: -1320, cost: 6, status: 6, clock: 4, side: 'L', district: 2 },
+  { id: 'ball', name: '华强北·潮汕牛肉丸', item: '牛肉丸汤', z: -2420, cost: 10, status: 8, clock: 6, side: 'R', district: 3 },
+  { id: 'rice', name: '侨城东·隆江猪脚饭', item: '猪脚饭', z: -3010, cost: 15, status: 12, clock: 10, side: 'L', district: 4 },
+  { id: 'noodle', name: '沙尾·肠粉王', item: '鸡蛋肠粉', z: -3820, cost: 8, status: 7, clock: 5, side: 'L', district: 5 },
+  { id: 'conv', name: '沙尾·24H 便利店', item: '热豆浆', z: -3990, cost: 4, status: 5, clock: 3, side: 'R', district: 5 },
+  { id: 'bbq', name: '沙尾·不夜城烧烤', item: '烤肠', z: -4230, cost: 6, status: 6, clock: 4, side: 'L', district: 5 }
+];
+LONG_SHOPS.forEach(s => { s.goods = SHOP_GOODS[s.id] || SHOP_GOODS.conv; });
+export function activeShops(st) { return st && st.long ? LONG_SHOPS : SHOP_SPOTS; }
 
 // 需求 4.3 天气对手感的影响：晴 ×1.0，小雨 ×1.2，暴雨 ×1.4；路面湿滑同时影响视觉与刹车距离。
 // dusk-to-night 为 S3「黄昏→入夜」连续时段：刹车倍率由 1.2 随游戏时钟渐变到 1.4（见 currentWeatherRule）。
@@ -196,8 +247,9 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length,
     eco: false, finishedAt: null, shopsVisited: [], shopPrompt: null, purchased: 0,
     // 全程线（长局）字段：短线模式保持 long=false / leg=1 / totalDistance=800，不影响既有断言
-    long: false, leg: 1, totalLegs: 1, legsCompleted: 0, totalDistance: ROUTE.length, batterySwaps: 0, legSplits: [], longWeathers: [], longTimes: [],
-    // 长局延伸段：ext=true 表示当前在 S5 之后的 137 m 绕行段；extM 记录延伸段已走米数
+    // 连续路线：district=当前街区 1..6；leg 同步表示当前段；无每趟重置/传送
+    long: false, leg: 1, district: 1, totalLegs: 1, legsCompleted: 0, totalDistance: ROUTE.length, batterySwaps: 0, legSplits: [], longWeathers: [], longTimes: [],
+    // 旧延伸段字段保留兼容（新连续路线不再使用 ext；extM 恒 0）
     ext: false, extM: 0,
     // 归人六愿（2026-12-20）：wishesDone = 已达成的愿望 id；legWishes = 每趟评估记录；legStart = 本趟起点累计值（用于判定本趟无罚/无摔）
     wishesDone: [], legWishes: [], legStart: { fines: 0, crashes: 0, purchased: 0 }
@@ -253,7 +305,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       fines: 0, crashes: 0, stun: 0, invuln: 0, offLaneTime: 0, wrongWayTime: 0, violationCooldown: 0, violationSeen: { R01: false, R06: false },
       eventsResolved: 0, chronicle: [], lastEventId: null, eventsSeen: [], eventTotal: Object.keys(cfg.events || {}).length, eco: false, finishedAt: null,
       shopsVisited: [], shopPrompt: null, purchased: 0,
-      long: isLong, leg: 1, totalLegs: isLong ? LONG_LAPS : 1, legsCompleted: 0,
+      long: isLong, leg: 1, district: 1, totalLegs: isLong ? LONG_LAPS : 1, legsCompleted: 0,
       totalDistance: isLong ? LONG_TOTAL_LENGTH : ROUTE.length, batterySwaps: 0, legSplits: [],
       longWeathers: [], longTimes: [], wishesDone: [], legWishes: [], legStart: { fines: 0, crashes: 0, purchased: 0 },
       ext: false, extM: 0
@@ -285,7 +337,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     const seg = routeSegmentForLeg(legIdx);
     st.legSplits.push({
       leg: legIdx,
-      title: chapter ? chapter.title : `第 ${legIdx} 趟`,
+      title: chapter ? chapter.title : `第 ${legIdx} 段`,
+      district: seg ? seg.leg : legIdx,
       weather: chapter ? chapter.condition : null,
       clockSec: Math.round(st.clockSec),
       rideSec: Math.round(st.rideSec),
@@ -320,28 +373,29 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     return rec;
   }
 
-  // 长局一趟到站：清掉本趟临时状态、换电 +35%、心态 +4、店铺/事件冷却重置，原地接下一趟
+  // 连续路线进入下一街区：不清空位置/速度/朝向（不传送、不重复拼接），只做换电站补给 + 心愿结算 + 章节/天气切换
   function startNextLeg() {
     const done = st.leg;
-    const wish = evalLegWish(done); // 先结算本趟心愿（+心态），再记录本趟快照与换趟补给
+    const wish = evalLegWish(done); // 先结算本段心愿（+心态），再记录本段快照与换电补给
     recordLegSplit(done);
     st.legsCompleted = done;
-    st.leg = done + 1;
+    st.leg = Math.min(LONG_LAPS, done + 1);
+    st.district = longDistrictAt(st.z).leg;
     const chapter = LONG_LEGS[st.leg - 1];
-    // 位置与运动归零到 S1 起点
-    st.x = ROUTE.startX; st.z = ROUTE.startZ; st.heading = 0; st.speed = 0; st.lean = 0;
-    st.section = 'S1'; st.pushing = false; st.r04Shown = false;
-    st.ext = false; st.extM = 0;
-    st.distance = (st.leg - 1) * LONG_LEG_LENGTH; // 累计里程从 937×(N-1) 起算
-    // 每趟补给：换电、调整心态
+    // 连续路线：保留当前位置 x/z/heading/speed，只更新所在分区
+    st.section = sectionAt(st.z, true).id;
+    st.pushing = !!sectionAt(st.z, true).push;
+    st.r04Shown = false;
+    st.distance = Math.max(0, Math.min(LONG_TOTAL_LENGTH, ROUTE.startZ - st.z));
+    // 路过换电站：换电、调整心态
     const batteryBefore = st.battery;
     st.battery = Math.min(100, st.battery + LONG_LEG_BATTERY_BONUS);
     st.batterySwaps += 1;
     st.status = Math.min(100, st.status + LONG_LEG_STATUS_BONUS);
-    // 违规、事件、店铺、慢动作等本趟状态清空
+    // 违规、事件、慢动作等本段状态清空；店铺已购记录保留（连续路线每家店只消费一次）
     st.offLaneTime = 0; st.wrongWayTime = 0; st.violationCooldown = 0; st.violationSeen = { R01: false, R06: false };
-    st.stun = 0; st.invuln = Math.max(st.invuln, 1.2);
-    st.shopsVisited = []; st.shopPrompt = null;
+    st.stun = 0; st.invuln = Math.max(st.invuln, 1.0);
+    st.shopPrompt = null;
     st.legStart = { fines: st.fines, crashes: st.crashes, purchased: st.purchased };
     activeEvent = null; banner = null; shopChoice = null;
     eventTimer = 4.0;
@@ -349,25 +403,26 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     tickCodex(true);
     emit('leg', {
       completed: done, leg: st.leg, total: LONG_LAPS,
-      distance: done * LONG_LEG_LENGTH, chapter,
+      distance: st.distance, chapter,
       batteryBefore, battery: st.battery, swaps: st.batterySwaps,
       statusBonus: LONG_LEG_STATUS_BONUS, status: st.status,
       wish: wish ? { ...wish } : null, wishesDone: st.wishesDone.slice(),
       clockSec: st.clockSec, weathers: st.longWeathers.slice(), times: st.longTimes.slice()
     });
-    emit('section', sectionAt(st.z), null);
+    emit('section', sectionAt(st.z, true), null);
   }
 
   function finish() {
     if (st.phase === 'finished') return;
     if (st.long) {
-      // 末趟心愿（带着好心情收工）在结算前评估，+心态 后参与 computeEnding
+      // 末段心愿（带着好心情收工）在结算前评估，+心态 后参与 computeEnding
       if (!st.legWishes.some(w => w.leg === LONG_LAPS)) evalLegWish(LONG_LAPS);
-      // 长局收尾兜底：确保结算是完整 6 趟 / 4.8 km / 换电 5 次口径
+      // 长局收尾兜底：确保结算是完整 6 段 / 5622 m / 换电 5 次口径（连续路线在第 6 段结束）
       if (st.legsCompleted < LONG_LAPS) {
         if (st.legSplits.length < LONG_LAPS || st.legSplits[st.legSplits.length - 1].leg !== LONG_LAPS) recordLegSplit(LONG_LAPS);
         st.legsCompleted = LONG_LAPS;
         st.leg = LONG_LAPS;
+        st.district = LONG_LAPS;
       }
       st.distance = LONG_TOTAL_LENGTH;
       st.totalDistance = LONG_TOTAL_LENGTH;
@@ -403,15 +458,16 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   function scheduleNext() {
     // 需求 7.8 各段事件间隔：S1 20–30 s，S2 12–18 s，S3 8–12 s，S4 12–18 s，S5 10–15 s
     const ranges = { S1: [10, 15], S2: [8, 12], S3: [6, 9], S4: [8, 12], S5: [8, 12] };
-    const r = ranges[sectionAt(st.z).id] || [8, 12];
-    // 长局 6 趟把间隔放宽 1.3 倍：全程事件量约 70+，尽量把 80 个事件各见一次、又不至于一路被卡片打断
+    const sec = sectionAt(st.z, st.long);
+    const r = ranges[sec.pool || sec.id] || [8, 12];
+    // 长局 6 段把间隔放宽 1.3 倍：全程事件量约 70+，尽量把 80 个事件各见一次、又不至于一路被卡片打断
     const gapMul = st.long ? 1.3 : 1;
     eventTimer = (r[0] + rnd() * (r[1] - r[0])) * gapMul;
   }
 
   function pickAutoEvent() {
-    const sec = sectionAt(st.z);
-    const pool = SECTION_EVENT_POOLS[sec.id] || EVENT_CYCLE;
+    const sec = sectionAt(st.z, st.long);
+    const pool = SECTION_EVENT_POOLS[sec.pool || sec.id] || EVENT_CYCLE;
     const ctx = climateCtx;
     const seen = Array.isArray(st.eventsSeen) ? st.eventsSeen : [];
     // 长局 6 趟会把各段事件池跑完：优先「没见过的 + 符合气候上下文」→「没见过的」→「符合上下文」→「仅不与上个重复」
@@ -526,7 +582,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (banner) return;
     if (!autoEvents) return;
     // 2026-12-19 录屏审查 W-06：最后 20 m（家门口前）不再弹新的自动事件，避免骑着「房东催租」这类卡片到达终点、把到家画面和结算挡住
-    if (st.z <= ROUTE.endZ + 20) return;
+    if (st.z <= (st.long ? LONG_END_Z + 24 : ROUTE.endZ + 20)) return;
     eventTimer -= dt;
     if (eventTimer <= 0) {
       openEvent(pickAutoEvent());
@@ -545,7 +601,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   function findNearbyShop() {
     if (st.phase !== 'riding' || activeEvent) return null;
     if (st.speed * 3.6 > 8.5) return null;
-    for (const s of SHOP_SPOTS) {
+    for (const s of activeShops(st)) {
       if (st.shopsVisited.includes(s.id)) continue;
       if (Math.abs(st.z - s.z) <= 4.2) return s;
     }
@@ -623,7 +679,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (st.violationCooldown > 0) st.violationCooldown = Math.max(0, st.violationCooldown - d);
 
     const brakeMul = currentWeatherRule().brakeMul;
-    const sec = sectionAt(st.z);
+    const sec = sectionAt(st.z, st.long);
     const baseMaxMs = maxSpeedMs();
     // 分路段限速：S1 10 km/h、S5 10 km/h、S2/S3 25 km/h；S4 步行街禁行电动车，只能推行（电门无效，上限 6 km/h）
     const maxMs = Math.min(baseMaxMs, sec.limitKmh / 3.6);
@@ -674,22 +730,21 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     if (hitEdge) st.speed = Math.min(st.speed, 1.5);
     st.wheelAngle -= (st.speed * d) / 0.31;
     const moved = Math.hypot(dx, dz);
-    // 长局按累计里程：第 N 趟 = (N-1)×937 + 本趟进度（主街段 800 + 延伸段 137）；短线 totalLegs=1 结果同为 startZ - z
-    const legProgress = Math.max(0, Math.min(LONG_LEG_LENGTH, ROUTE.startZ - st.z));
-    st.distance = Math.max(0, (st.leg - 1) * LONG_LEG_LENGTH + legProgress);
-    st.extM = st.ext ? Math.max(0, Math.min(LONG_EXT_M, ROUTE.endZ - st.z)) : 0;
+    // 连续路线按全程累计里程：z 从 42 连续递减到 -5580，总长 5622 m；短线为 42→-758（800 m）
+    st.distance = Math.max(0, Math.min(st.long ? LONG_TOTAL_LENGTH : ROUTE.length, ROUTE.startZ - st.z));
+    st.ext = false; st.extM = 0;
     // 推行不耗电
     if (!sec.push) st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
     st.eco = st.battery < cfg.batteryEcoModeThreshold;
     // 分段切换：emit 'section' 给 HUD/场景；刚进 S4 若车速 > 10 km/h 触发 R04「误入一级限行区」
-    const nextSec = sectionAt(st.z);
+    const nextSec = sectionAt(st.z, st.long);
     if (nextSec.id !== sec.id) {
       const prev = sec.id;
       st.section = nextSec.id;
       if (!st.visitedSections.includes(nextSec.id)) st.visitedSections.push(nextSec.id);
       tickCodex(true);
       emit('section', nextSec, prev);
-      if (nextSec.id === 'S4' && !st.r04Shown) {
+      if ((nextSec.id === 'S4' || nextSec.id === 'D3b') && !st.r04Shown) {
         st.r04Shown = true;
         if (st.speed * 3.6 > 10 && !activeEvent && !banner) triggerEvent('R04');
       }
@@ -728,21 +783,16 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     }
     tickCodex();
 
-    // 到家 / 长局绕行延伸段
+    // 连续 5.6 km 路线（2026-12-21）：跨过 937 m 街区边界时只切换街区/天气/叙事，不重置 z、不跳回起点；骑到 -5580 才到家
     if (st.long) {
-      if (!st.ext && st.z <= ROUTE.endZ) {
-        // 主街段 S5 到家点之后：进入本趟 137 m 专属绕行延伸段，暂不换趟
-        st.ext = true;
-      } else if (st.ext && st.z <= LONG_EXT_Z_END) {
-        st.z = LONG_EXT_Z_END;
-        if (st.leg < LONG_LAPS) {
-          // 长局未到末趟：延伸段骑完，结算换电/心态补给后原地开下一趟
-          st.distance = st.leg * LONG_LEG_LENGTH;
-          startNextLeg();
-        } else {
-          st.distance = LONG_TOTAL_LENGTH;
-          finish();
-        }
+      const here = longDistrictAt(st.z);
+      st.district = here.leg;
+      if (here.leg > st.leg && st.leg < LONG_LAPS) startNextLeg();
+      if (st.z <= LONG_END_Z) {
+        st.z = LONG_END_Z;
+        st.distance = LONG_TOTAL_LENGTH;
+        st.district = LONG_LAPS;
+        finish();
       }
     } else if (st.z <= ROUTE.endZ) {
       st.z = ROUTE.endZ;
@@ -758,6 +808,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     get banner() { return banner; },
     get eventTimer() { return eventTimer; },
     get shopChoice() { return shopChoice; },
+    clearTransient() { activeEvent = null; banner = null; shopChoice = null; },
     currentWeatherRule, maxSpeedMs, on,
     setAutoEvents(v) { autoEvents = !!v; },
     setWeather(w) { if (WEATHER_RULES[w]) { st.weather = w; climateRule = null; climateCtx = null; emit('weather', w, currentWeatherRule()); } },

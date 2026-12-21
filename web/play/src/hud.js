@@ -11,7 +11,7 @@ export function createHud(cfg) {
     speed: $('speed'), batteryBar: $('battery-bar'), batteryVal: $('battery-val'),
     statusBar: $('status-bar'), statusVal: $('status-val'), wallet: $('wallet'),
     clock: $('clock'), weatherName: $('weather-name'), routeFill: $('route-fill'),
-    routePos: $('route-pos'), routeDest: $('route-dest'), routeZone: $('route-zone'), routeHint: $('route-hint'), pushBadge: $('push-badge'), eco: $('eco-badge'),
+    routePos: $('route-pos'), routeDest: $('route-dest'), routeZone: $('route-zone'), routeHint: $('route-hint'), routeTitle: $('route-title'), pushBadge: $('push-badge'), eco: $('eco-badge'),
     banner: $('event-banner'), evCat: $('event-cat'), evName: $('event-name'), evTimer: $('event-timer'),
     evTitle: $('event-title'), evDesc: $('event-desc'), evChoices: $('event-choices'),
     toast: $('toast'), flash: $('flash'),
@@ -83,13 +83,13 @@ export function createHud(cfg) {
     showPlaying() { el.start.classList.add('hidden'); el.pause.classList.add('hidden'); el.result.classList.add('hidden'); el.hud.classList.remove('hidden'); this.setRuleWarn(''); this.hideShop(); document.body.classList.remove('keys-faded'); },
     showChapter(chapter, leg, total) {
       if (!el.chapterCard || !chapter) return;
-      if (el.chapterKicker) el.chapterKicker.textContent = `全程线 · 第 ${leg} / ${total} 趟`;
-      if (el.chapterTitle) el.chapterTitle.textContent = chapter.title || `第 ${leg} 趟`;
+      if (el.chapterKicker) el.chapterKicker.textContent = `全程线 · 第 ${leg} / ${total} 段`;
+      if (el.chapterTitle) el.chapterTitle.textContent = chapter.title || `第 ${leg} 段`;
       if (el.chapterSub) el.chapterSub.textContent = chapter.sub || '';
       if (el.chapterMeta) el.chapterMeta.textContent = `${chapter.weatherLabel || ''} · ${chapter.tag || ''}`.replace(/^ · | · $/g, '');
-      // 归人六愿：每趟章节卡带上本趟顺路心愿（可选，不做也能到站）
-      if (el.chapterWish) el.chapterWish.textContent = chapter.wish ? `本趟心愿 · ${chapter.wish.title}｜${chapter.wish.hint}` : '';
-      // 先收起再显示并强制回流：即使上一趟的章节卡还没自动淡出，也能重新播放淡入动画
+      // 归人六愿：每段章节卡带上本段顺路心愿（可选，不做也能到站）
+      if (el.chapterWish) el.chapterWish.textContent = chapter.wish ? `本段心愿 · ${chapter.wish.title}｜${chapter.wish.hint}` : '';
+      // 先收起再显示并强制回流：即使上一段的章节卡还没自动淡出，也能重新播放淡入动画
       el.chapterCard.classList.add('hidden');
       void el.chapterCard.offsetWidth;
       el.chapterCard.classList.remove('hidden');
@@ -105,7 +105,7 @@ export function createHud(cfg) {
           if (st.long) {
             const wish = LONG_LEGS[Math.max(0, Math.min(LONG_LEGS.length - 1, (st.leg || 1) - 1))].wish;
             const doneN = (st.wishesDone || []).length;
-            el.pauseStats.textContent = `第 ${st.leg} / ${st.totalLegs} 趟 · 进度 ${Math.round(st.distance)} / ${Math.round(st.totalDistance || ROUTE.length)} m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件 · 本趟心愿：${wish.title}（${wish.hint}） · 已达成 ${doneN} / ${LONG_LEGS.length}`;
+            el.pauseStats.textContent = `第 ${st.leg} / ${st.totalLegs} 段 · 进度 ${Math.round(st.distance)} / ${Math.round(st.totalDistance || ROUTE.length)} m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件 · 本段心愿：${wish.title}（${wish.hint}） · 已达成 ${doneN} / ${LONG_LEGS.length}`;
           } else {
             el.pauseStats.textContent = `进度 ${Math.round(st.distance)} / 800 m · 电量 ${Math.round(st.battery)}% · 心态 ${Math.round(st.status)} · ${t} · 已化解 ${st.eventsResolved} 个事件`;
           }
@@ -118,7 +118,7 @@ export function createHud(cfg) {
       el.hud.classList.add('hidden');
       document.body.classList.remove('keys-faded');
       this.hideShop(); this.hideEvent(); this.setShopPrompt(null); this.setRuleWarn(''); this.hideChapter();
-      el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村${st.long ? ` · 全程线 ${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 趟` : ''}`;
+      el.resultKicker.textContent = `${formatClock(st.clockSec)} · 白石洲城中村${st.long ? ` · 全程线 ${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 段` : ''}`;
       el.resultEnding.textContent = ending.title;
       el.resultSub.textContent = ending.sub;
       const stats = [
@@ -132,12 +132,12 @@ export function createHud(cfg) {
         ['沿路消费', `${st.purchased || 0} 次`]
       ];
       if (st.long) {
-        stats.splice(2, 0, ['全程趟数', `${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 趟`]);
+        stats.splice(2, 0, ['全程段数', `${st.legsCompleted || st.totalLegs} / ${st.totalLegs} 段`]);
         stats.splice(3, 0, ['中途换电', `${st.batterySwaps || 0} 次`]);
         stats.splice(4, 0, ['顺路心愿', `${(st.wishesDone || []).length} / ${LONG_LEGS.length}`]);
         // 归人六愿 · 剧情收尾（按达成数给一句收束，接在结局副文案后）
         const wn = (st.wishesDone || []).length;
-        const tail = wn >= LONG_LEGS.length ? '六件小事都有了着落。推开门，屋里的灯还亮着。' : wn >= 3 ? '几件小事有了着落，剩下的留给下一趟夜路。' : '这趟路只顾着赶，下次不妨在街边停一停。';
+        const tail = wn >= LONG_LEGS.length ? '六件小事都有了着落。推开门，屋里的灯还亮着。' : wn >= 3 ? '几件小事有了着落，剩下的留给下一段夜路。' : '这趟路只顾着赶，下次不妨在街边停一停。';
         if (el.resultSub) el.resultSub.textContent = `${ending.sub} ${tail}`;
       }
       el.resultStats.innerHTML = stats.map(([k, v]) => `<div class="result-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
@@ -256,8 +256,9 @@ export function createHud(cfg) {
         const destText = `${Math.round(totalDist)} m`;
         if (el.routeDest.textContent !== destText) el.routeDest.textContent = destText;
       }
-      const sec = sectionAt(st.z);
-      if (el.routeZone) el.routeZone.textContent = st.long ? `第 ${st.leg}/${st.totalLegs} 趟 · ${sec.id} ${sec.name}` : `${sec.id} ${sec.name}`;
+      const sec = sectionAt(st.z, st.long);
+      if (el.routeZone) el.routeZone.textContent = st.long ? `第 ${st.leg}/${st.totalLegs} 段 · ${sec.id} ${sec.name}` : `${sec.id} ${sec.name}`;
+      if (el.routeTitle) el.routeTitle.textContent = st.long ? '车公庙 → 白石洲城中村' : '科苑路 → 白石洲城中村';
       if (el.routeHint) el.routeHint.textContent = sec.hint || '';
       if (el.pushBadge) el.pushBadge.classList.toggle('on', !!st.pushing);
       if (weatherRule && weatherRule.combo) {

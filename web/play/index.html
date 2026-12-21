@@ -448,6 +448,58 @@
     .shop-choices { gap: 6px; }
     .shop-choice { min-height: 44px; padding: 6px 10px; font-size: 12.5px; }
   }
+/* ---------- 全程连续路线地图（5.6 km · 6 街区，不重复拼接） ---------- */
+  #route-map { position: fixed; z-index: 23; top: calc(102px + var(--safe-t)); right: 18px; width: 318px; padding: 8px 10px 7px; background: rgba(10, 9, 8, .89); border: 1px solid var(--line); border-top: 2px solid var(--amber); border-radius: 4px; color: var(--paper); box-shadow: 0 10px 26px rgba(0, 0, 0, .42); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  #route-map.hidden { display: none; }
+  #route-map .rm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  #route-map .rm-head b { font-family: var(--display); font-weight: 400; font-size: 16px; letter-spacing: .02em; }
+  #route-map .rm-sub { font-family: var(--digit); font-size: 9.5px; letter-spacing: .08em; color: var(--amber); margin-left: 7px; }
+  #route-map .rm-toggle { pointer-events: auto; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); color: var(--dim); font-size: 10.5px; padding: 3px 8px; border-radius: 3px; cursor: pointer; }
+  #route-map .rm-toggle:hover { color: var(--paper); border-color: var(--amber); }
+  #route-map canvas { display: block; width: 100%; height: auto; border-radius: 2px; }
+  #route-map .rm-foot { display: flex; justify-content: space-between; gap: 8px; font-family: var(--digit); font-size: 10px; color: var(--paper); margin-top: 4px; }
+  #route-map .rm-foot #rm-landmark { color: var(--amber); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+  #route-map .rm-legend { display: flex; gap: 10px; font-size: 9.5px; color: var(--dim); margin-top: 4px; }
+  #route-map .rm-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  #route-map .rm-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  #route-map .rm-dot.done { background: var(--amber); }
+  #route-map .rm-dot.cur { background: #fff7e6; box-shadow: 0 0 0 2px var(--amber); }
+  #route-map .rm-dot.next { background: #2b2925; border: 1px solid #6b655c; }
+  #route-map .rm-dot.shop { background: #fbbf24; border-radius: 1px; }
+  #route-map.collapsed #rm-canvas, #route-map.collapsed .rm-foot, #route-map.collapsed .rm-legend { display: none; }
+  @media (max-height: 520px) {
+    #route-map { top: calc(78px + var(--safe-t)); right: 8px; width: 236px; padding: 6px 7px 5px; }
+    #route-map .rm-head b { font-size: 13px; }
+    #route-map .rm-sub { font-size: 8.5px; margin-left: 4px; }
+    #route-map .rm-legend { font-size: 8.5px; gap: 7px; }
+    #route-map .rm-foot { font-size: 9px; }
+  }
+  @media (max-width: 640px) {
+    #route-map { width: 230px; right: 8px; }
+  }
+
+  /* ---------- 定制多语种对白 + 口型立绘 ---------- */
+  #dialogue-layer { position: fixed; z-index: 33; left: 50%; bottom: calc(54px + var(--safe-b)); transform: translateX(-50%); width: min(660px, 92vw); display: flex; align-items: stretch; gap: 10px; padding: 8px 12px 8px 8px; background: linear-gradient(90deg, rgba(10, 9, 8, .96), rgba(14, 12, 10, .9)); border: 1px solid var(--line-2); border-left: 4px solid var(--speaker-color, var(--amber)); border-radius: 5px; box-shadow: 0 10px 34px rgba(0, 0, 0, .55); color: var(--paper); pointer-events: none; }
+  #dialogue-layer.hidden { display: none; }
+  #dialogue-portrait { width: 108px; height: 119px; flex: 0 0 auto; border-radius: 4px; background: #0b0a09; border: 1px solid var(--line); }
+  #dialogue-layer .dialogue-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  #dialogue-layer .dialogue-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--digit); font-size: 10px; letter-spacing: .06em; }
+  #dialogue-speaker { color: var(--speaker-color, var(--amber)); font-family: var(--display); font-size: 15px; letter-spacing: .02em; }
+  #dialogue-lang { color: #0b0a09; background: var(--amber); padding: 1px 6px; border-radius: 2px; font-size: 9.5px; }
+  #dialogue-lang[data-lang="yue"] { background: #7dd3fc; }
+  #dialogue-lang[data-lang="en"] { background: #86efac; }
+  #dialogue-lang[data-fallback="1"] { background: #d6d3d1; }
+  #dialogue-kind { color: var(--dim); }
+  #dialogue-text { font-size: 13.5px; line-height: 1.55; color: #f2ece0; word-break: break-word; }
+  #dialogue-layer .dialogue-bar { height: 3px; background: rgba(255, 255, 255, .1); border-radius: 2px; overflow: hidden; margin-top: 2px; }
+  #dialogue-progress { display: block; height: 100%; width: 0%; background: var(--speaker-color, var(--amber)); }
+  #btn-lang.active { border-color: var(--amber); color: var(--amber); }
+  @media (max-width: 720px), (max-height: 520px) {
+    #dialogue-layer { bottom: calc(46px + var(--safe-b)); width: 94vw; padding: 6px 9px 6px 6px; gap: 8px; }
+    #dialogue-portrait { width: 78px; height: 86px; }
+    #dialogue-text { font-size: 11.5px; line-height: 1.42; }
+    #dialogue-speaker { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -457,7 +509,7 @@
   <div class="hud-top">
     <div class="route-card">
       <div class="chapter">第一章 · 下班回家 · <span id="route-zone">S1 写字楼园区出口</span></div>
-      <h1>科苑路 → 白石洲城中村</h1>
+      <h1 id="route-title">科苑路 → 白石洲城中村</h1>
       <div class="route-bar"><i id="route-fill"></i></div>
       <div class="meta"><span id="route-pos">0 m</span><span id="route-hint">园区路 · 限速 10</span><span id="route-dest">800 m</span></div>
       <div id="push-badge" class="push-badge">推行中 · 步行街禁行电动车</div>
@@ -468,6 +520,8 @@
         <div class="time" id="clock">18:00</div>
         <div class="day" id="clock-day">夏 · 白天 · 下班</div>
       </div>
+      <button class="icon-btn" id="btn-map" title="全程路线地图 (T)" aria-label="切换全程路线地图">地图</button>
+      <button class="icon-btn" id="btn-lang" title="切换配音/字幕语种 (L)" aria-label="切换配音与字幕语种">语种 中</button>
       <button class="icon-btn" id="btn-cam" title="切换视角 (V)" aria-label="切换视角 (V)">视角</button>
       <button class="icon-btn" id="btn-mute" title="静音 (M)" aria-label="静音 (M)">声音</button>
       <button class="icon-btn" id="btn-pause" title="暂停 (Esc)" aria-label="暂停 (Esc)">暂停</button>
@@ -498,7 +552,7 @@
 
   </div>
   <button id="shop-prompt" class="shop-prompt hidden"></button>
-  <div class="hint-bar">W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · Tab 拍照 · M 静音 · Esc 暂停</div>
+  <div class="hint-bar">W/↑ 油门 · S/↓ 刹车 · A/D 转向 · F 鸣笛 · E 买东西 · C 电影镜头 · Q 回头 · V 视角 · L 语种 · T 地图 · Tab 拍照 · M 静音 · Esc 暂停</div>
 
   <div id="touch-ui">
     <div class="joy-zone" id="joy-zone" role="slider" tabindex="0" aria-label="转向摇杆" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" aria-valuetext="居中"><div class="joy-knob" id="joy-knob"></div></div>
@@ -534,17 +588,18 @@
   <div class="panel">
     <div class="kicker" id="start-kicker">深圳 · 夏 · 白天 · 下班路</div>
     <h1 class="brand" id="start-title">深圳电鸡模拟器</h1>
-    <div class="brand-en">SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M</div>
-    <p class="lead" id="start-lead">下班了。电动车还剩 40% 的电。从科苑路的写字楼园区出发，拐进只能推着走的电子市场步行街，再钻进白石洲的深巷。八百米，到家。<br>不赶时间，就慢慢骑。</p>
+    <div class="brand-en">SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M · 全程线 5.6 KM 连续路线</div>
+    <p class="lead" id="start-lead">下班了。想快点到家，就骑八百米穿五段街；想把这座城慢慢看完，就选全程线——从车公庙出发，一路连续骑过六个街区、五点六公里，不回头。农林路的天桥、华强北的牌坊、侨城东的涵洞、沙尾的夜市、白石洲村口的大榕树，一程接一程，到家。<br>路上有 32 段定制角色语音（中/粤/英，带口型对白），不赶时间，就慢慢骑。</p>
     <div class="start-route">
-      <div class="stop"><b>S1</b>写字楼园区出口</div>
-      <div class="stop"><b>S2</b>商务区辅道</div>
-      <div class="stop"><b>S3</b>主干道三分离</div>
-      <div class="stop"><b>S4</b>电子市场步行街</div>
-      <div class="stop"><b>S5</b>城中村深巷</div>
+      <div class="stop"><b>D1</b>车公庙</div>
+      <div class="stop"><b>D2</b>农林路</div>
+      <div class="stop"><b>D3</b>华强北</div>
+      <div class="stop"><b>D4</b>侨城东</div>
+      <div class="stop"><b>D5</b>沙尾</div>
+      <div class="stop"><b>D6</b>白石洲</div>
     </div>
-    <div class="start-meta">800 m · 80 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气 · 靠右行 · 不逆行 · 步行街推车</div>
-    <div class="rules-tip">规则：靠右走非机动车道 · 不逆行 · S4 步行街下车推行 · 按路段限速骑行</div>
+    <div class="start-meta">短线 800 m · 全程线 5.6 km 连续 6 街区 · 32 段定制多语种语音 · 80 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气</div>
+    <div class="rules-tip">规则：靠右走非机动车道 · 不逆行 · 步行街下车推行 · 按路段限速骑行 · 全程线语音/字幕按 L 切中/粤/英</div>
     <div class="divider"></div>
     <div class="climate-row"><span class="label">季节</span>
       <div class="choice-row" id="season-choice">
@@ -600,16 +655,16 @@
     </div>
     <div class="start-actions">
       <button class="btn-primary" id="btn-start">开始骑行</button>
-      <button class="btn-primary btn-long" id="btn-start-long" aria-label="全程线：6 趟共 5.6 公里，约 20 到 35 分钟">全程线 6 趟 · 5.6 km<small>20–35 分钟</small></button>
+      <button class="btn-primary btn-long" id="btn-start-long" aria-label="全程线：6 个街区连续 5.6 公里，约 20 到 35 分钟">全程线 6 段 · 5.6 km<small>连续 6 街区 · 20–35 分钟</small></button>
     </div>
     <a class="city-entry" id="btn-city" href="./city.html">真实地图模式 · 自由兜风 / 路线挑战 · 7.8 km →</a>
     <a class="city-entry" id="btn-credits" href="./assets/CREDITS.md" target="_blank" rel="noopener">制作与致谢 · 第三方素材署名与许可 →</a>
   </div>
 </div>
 
-<!-- 全程线章节卡（长局每趟开场，自动淡出，不阻塞操作） -->
+<!-- 全程线章节卡（长局每段开场，自动淡出，不阻塞操作） -->
 <div id="chapter-card" class="hidden" role="status" aria-live="polite">
-  <div id="chapter-kicker">全程线 · 第 1 / 6 趟</div>
+  <div id="chapter-kicker">全程线 · 第 1 / 6 段</div>
   <div id="chapter-title">第 1 趟 · 下班出发</div>
   <div id="chapter-sub"></div>
   <div id="chapter-meta"></div>

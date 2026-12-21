@@ -1,0 +1,1349 @@
+{
+  "at": "2026-12-21T02:58:45.644Z",
+  "steps": {
+    "boot": {
+      "ready": true,
+      "leg": 1,
+      "totalDistance": 5622,
+      "continuous": true,
+      "voiceStats": {
+        "clipCount": 32,
+        "storyClips": 18,
+        "shopClips": 14,
+        "totalDuration": 299.77,
+        "distinctSpeakers": 12
+      },
+      "longWorldDistricts": [
+        "2:农林路·晚高峰",
+        "3:华强北·电子市场",
+        "4:侨城东大道·涵洞高基",
+        "5:沙尾路·雷暴夜市",
+        "6:白石洲·台风深巷"
+      ],
+      "routeMapVisible": true,
+      "routeMapLegend": [
+        "车公庙",
+        "农林路",
+        "华强北",
+        "侨城东",
+        "沙尾",
+        "白石洲"
+      ],
+      "diag": {
+        "long": true,
+        "z": 42,
+        "district": 1,
+        "longWorldCurrent": 1,
+        "classicLayer": true,
+        "sectionsRootVisible": true,
+        "trafficVisible": true,
+        "skyZ": 46.4,
+        "sunTargetZ": -34
+      },
+      "voiceState": {
+        "speaking": true,
+        "clipId": "story-d1-zh",
+        "mouthOpen": 1,
+        "portraitFrames": 2,
+        "speaker": "糖水阿婆"
+      },
+      "stats": {
+        "calls": 1568,
+        "tris": 2191147,
+        "autoDegraded": false
+      }
+    },
+    "spots": [
+      {
+        "dn": {
+          "long": true,
+          "z": -1300,
+          "district": 2,
+          "longWorldCurrent": 2,
+          "classicLayer": false,
+          "sectionsRootVisible": false,
+          "trafficVisible": false,
+          "skyZ": -1295.6,
+          "sunTargetZ": -1310
+        },
+        "longWorldCurrent": 2,
+        "stats": {
+          "calls": 382,
+          "tris": 281651,
+          "fps": 28.4,
+          "autoDegraded": false
+        },
+        "weather": "夏 · 白天 · 阴",
+        "map": {
+          "leg": 2,
+          "distance": 1342,
+          "progress": 0.239,
+          "landmark": "人行天桥"
+        },
+        "voice": {
+          "speaking": true,
+          "clipId": "story-d2-zh",
+          "lang": "zh",
+          "resolvedLang": "zh",
+          "speaker": "小林",
+          "subtitle": "喂，是我小林！今晚农林路肯定堵，你顺路帮我带杯手打柠檬茶呗，明天请你喝奶茶！",
+          "mouthOpen": 0,
+          "mouthShape": 0,
+          "portraitFrames": 19
+        },
+        "state": {
+          "z": -1300,
+          "leg": 2,
+          "district": 2,
+          "section": "D2",
+          "pushing": false,
+          "distance": 1342
+        },
+        "hudTitle": "车公庙 → 白石洲城中村",
+        "spot": "d2",
+        "landmark": "山姆路口人行天桥"
+      },
+      {
+        "dn": {
+          "long": true,
+          "z": -2262.08,
+          "district": 3,
+          "longWorldCurrent": 3,
+          "classicLayer": false,
+          "sectionsRootVisible": false,
+          "trafficVisible": false,
+          "skyZ": -2257.6,
+          "sunTargetZ": -2272.1
+        },
+        "longWorldCurrent": 3,
+        "stats": {
+          "calls": 420,
+          "tris": 197617,
+          "fps": 86.2,
+          "autoDegraded": false
+        },
+        "weather": "夏 · 白天 · 小雨",
+        "map": {
+          "leg": 3,
+          "distance": 2304.1,
+          "progress": 0.41,
+          "landmark": "华强北牌坊"
+        },
+        "voice": {
+          "speaking": true,
+          "clipId": "story-d3-zh",
+          "lang": "zh",
+          "resolvedLang": "zh",
+          "speaker": "老陈",
+          "subtitle": "下雨啦，小伙子。华强北的雨棚能挡雨，前头牌坊有家潮汕牛肉丸，先喝碗热汤暖暖身子。",
+          "mouthOpen": 0,
+          "mouthShape": 0,
+          "portraitFrames": 28
+        },
+        "state": {
+          "z": -2262.1,
+          "leg": 3,
+          "district": 3,
+          "section": "D3b",
+          "pushing": true,
+          "distance": 2304
+        },
+        "hudTitle": "车公庙 → 白石洲城中村",
+        "spot": "d3",
+        "landmark": "华强北牌坊与雨棚街"
+      },
+      {
+        "dn": {
+          "long": true,
+          "z": -3168.26,
+          "district": 4,
+          "longWorldCurrent": 4,
+          "classicLayer": false,
+          "sectionsRootVisible": false,
+          "trafficVisible": false,
+          "skyZ": -3163.7,
+          "sunTargetZ": -3178.3
+        },
+        "longWorldCurrent": 4,
+        "stats": {
+          "calls": 416,
+          "tris": 303305,
+          "fps": 86.5,
+          "autoDegraded": false
+        },
+        "weather": "夏 · 白天 · 暴雨",
+        "map": {
+          "leg": 4,
+          "distance": 3210.3,
+          "progress": 0.571,
+          "landmark": "积水涵洞·高基"
+        },
+        "voice": {
+          "speaking": true,
+          "clipId": "story-d4-zh",
+          "lang": "zh",
+          "resolvedLang": "zh",
+          "speaker": "环卫阿姨",
+          "subtitle": "雨太大了，涵洞底下积水了！走旁边的高基带，稳一点，别逞强啊。",
+          "mouthOpen": 0.02,
+          "mouthShape": 0,
+          "portraitFrames": 16
+        },
+        "state": {
+          "z": -3168.3,
+          "leg": 4,
+          "district": 4,
+          "section": "D4a",
+          "pushing": false,
+          "distance": 3210
+        },
+        "hudTitle": "车公庙 → 白石洲城中村",
+        "spot": "d4",
+        "landmark": "积水涵洞与高架桥"
+      },
+      {
+        "dn": {
+          "long": true,
+          "z": -3920.68,
+          "district": 5,
+          "longWorldCurrent": 5,
+          "classicLayer": false,
+          "sectionsRootVisible": false,
+          "trafficVisible": false,
+          "skyZ": -3916.2,
+          "sunTargetZ": -3930.7
+        },
+        "longWorldCurrent": 5,
+        "stats": {
+          "calls": 439,
+          "tris": 324973,
+          "fps": 89.4,
+          "autoDegraded": false
+        },
+        "weather": "夏 · 白天 · 雷暴",
+        "map": {
+          "leg": 5,
+          "distance": 3962.7,
+          "progress": 0.705,
+          "landmark": "夜市牌坊"
+        },
+        "voice": {
+          "speaking": true,
+          "clipId": "story-d5-zh",
+          "lang": "zh",
+          "resolvedLang": "zh",
+          "speaker": "胖哥",
+          "subtitle": "雷打得这么响，还没到家呀？过来吃串烧烤，喝口热豆浆，歇一会儿再走！",
+          "mouthOpen": 0.99,
+          "mouthShape": 2,
+          "portraitFrames": 85
+        },
+        "state": {
+          "z": -3920.7,
+          "leg": 5,
+          "district": 5,
+          "section": "D5",
+          "pushing": false,
+          "distance": 3963
+        },
+        "hudTitle": "车公庙 → 白石洲城中村",
+        "spot": "d5",
+        "landmark": "沙尾夜市牌坊与烧烤排档"
+      },
+      {
+        "dn": {
+          "long": true,
+          "z": -4760.06,
+          "district": 6,
+          "longWorldCurrent": 6,
+          "classicLayer": false,
+          "sectionsRootVisible": false,
+          "trafficVisible": false,
+          "skyZ": -4755.6,
+          "sunTargetZ": -4770.1
+        },
+        "longWorldCurrent": 6,
+        "stats": {
+          "calls": 420,
+          "tris": 306603,
+          "fps": 88.9,
+          "autoDegraded": false
+        },
+        "weather": "夏 · 白天 · 台风前",
+        "map": {
+          "leg": 6,
+          "distance": 4802.1,
+          "progress": 0.854,
+          "landmark": "村口大榕树"
+        },
+        "voice": {
+          "speaking": true,
+          "clipId": "story-d6-zh",
+          "lang": "zh",
+          "resolvedLang": "zh",
+          "speaker": "房东阿姨",
+          "subtitle": "起风了，雨也快停了。孩子，拐个弯就是白石洲村口，大榕树认得路。到家记得把窗关好。",
+          "mouthOpen": 0,
+          "mouthShape": 0,
+          "portraitFrames": 18
+        },
+        "state": {
+          "z": -4760.1,
+          "leg": 6,
+          "district": 6,
+          "section": "D6a",
+          "pushing": false,
+          "distance": 4802
+        },
+        "hudTitle": "车公庙 → 白石洲城中村",
+        "spot": "d6",
+        "landmark": "村口大榕树与握手楼深巷"
+      }
+    ],
+    "langTest": {
+      "langTest": [
+        {
+          "lang": "zh",
+          "clipId": "story-d2-zh",
+          "resolvedLang": "zh",
+          "fallback": false,
+          "speaker": "小林",
+          "subtitle": "喂，是我小林！今晚农林路肯定堵，你顺路帮我带杯手打柠檬茶呗，明天请你喝奶茶！",
+          "first": {
+            "speaking": true,
+            "elapsed": 0.05,
+            "frames": 5,
+            "clip": "story-d2-zh"
+          },
+          "maxMouthOpen": 1,
+          "portraitFramesDelta": 39,
+          "frames": 44
+        },
+        {
+          "lang": "yue",
+          "clipId": "story-d2-yue",
+          "resolvedLang": "yue",
+          "fallback": false,
+          "speaker": "小林",
+          "subtitle": "喂，我系小林呀！今晚农林路实塞车，你顺路帮我带杯手打柠檬茶啦，听日请你饮奶茶！",
+          "first": {
+            "speaking": true,
+            "elapsed": 0.02,
+            "frames": 7,
+            "clip": "story-d2-yue"
+          },
+          "maxMouthOpen": 1,
+          "portraitFramesDelta": 48,
+          "frames": 55
+        },
+        {
+          "lang": "en",
+          "clipId": "story-d2-en",
+          "resolvedLang": "en",
+          "fallback": false,
+          "speaker": "小林",
+          "subtitle": "Hey, it's Xiaolin! Nonglin Road is going to be packed t",
+          "first": {
+            "speaking": true,
+            "elapsed": 0.14,
+            "frames": 6,
+            "clip": "story-d2-en"
+          },
+          "maxMouthOpen": 0.69,
+          "portraitFramesDelta": 47,
+          "frames": 53
+        }
+      ],
+      "shopVoice": {
+        "clipId": "shop-tea-zh",
+        "resolvedLang": "zh",
+        "speaker": "柠檬茶店员",
+        "subtitle": "手打柠檬茶好啦，少冰多糖，拿去给小林吧！",
+        "mouthOpen": 0.29,
+        "kind": "shop"
+      }
+    },
+    "shopCross": {
+      "prompt": false,
+      "ask": {
+        "ok": true,
+        "ask": true,
+        "shop": "sugar"
+      },
+      "bought": {
+        "ok": true,
+        "bought": true,
+        "item": "芝麻糊",
+        "cost": 5
+      },
+      "afterBuy": {
+        "shopsVisited": [
+          "sugar"
+        ],
+        "wallet": 45,
+        "status": 76,
+        "purchased": 1
+      },
+      "beforeCross": {
+        "z": -894.2,
+        "x": -7.1,
+        "leg": 1
+      },
+      "afterCross": {
+        "z": -904.12,
+        "x": -7.1,
+        "leg": 2,
+        "district": 2,
+        "shopsVisited": [
+          "sugar"
+        ],
+        "swaps": 1
+      }
+    },
+    "fullRun": {
+      "run": {
+        "ms": 59,
+        "phase": "finished",
+        "z": -5580,
+        "x": -7.15,
+        "distance": 5622,
+        "leg": 6,
+        "district": 6,
+        "legsCompleted": 6,
+        "batterySwaps": 5,
+        "battery": 91,
+        "status": 96,
+        "fines": 0,
+        "crashes": 0,
+        "purchased": 0,
+        "rideSec": 1283,
+        "clockSec": 71191,
+        "wishesDone": [
+          "wish-safe",
+          "wish-home"
+        ],
+        "visitedSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "D2",
+          "D3a",
+          "D3b",
+          "D3c",
+          "D4a",
+          "D4b",
+          "D4c",
+          "D5",
+          "D6a",
+          "D6b"
+        ],
+        "shopsVisited": [],
+        "legSplits": [
+          {
+            "leg": 1,
+            "distance": null,
+            "duration": null
+          },
+          {
+            "leg": 2,
+            "distance": null,
+            "duration": null
+          },
+          {
+            "leg": 3,
+            "distance": null,
+            "duration": null
+          },
+          {
+            "leg": 4,
+            "distance": null,
+            "duration": null
+          },
+          {
+            "leg": 5,
+            "distance": null,
+            "duration": null
+          },
+          {
+            "leg": 6,
+            "distance": null,
+            "duration": null
+          }
+        ],
+        "mode": {
+          "long": true,
+          "continuous": true,
+          "leg": 6,
+          "district": 6,
+          "longDistrict": 6,
+          "legs": 6,
+          "legsCompleted": 6,
+          "totalDistance": 5622,
+          "distance": 5622,
+          "clockScale": 0.2,
+          "homeDeadlineSec": 82800,
+          "routeStartZ": 42,
+          "routeEndZ": -5580,
+          "districtLengthM": 937,
+          "legLengthM": 937,
+          "extLengthM": 0,
+          "extTotalM": 0,
+          "extZEnd": -5580,
+          "ext": false,
+          "extM": 0,
+          "segment": {
+            "leg": 6,
+            "segName": "白石洲·台风深巷",
+            "landmark": "村口大榕树与握手楼深巷",
+            "shop": "bbq",
+            "detour": "深巷直插到楼下",
+            "focus": [
+              "F02",
+              "F01"
+            ],
+            "lengthM": 937,
+            "startZ": -4643,
+            "endZ": -5580,
+            "note": "风起雨稀，穿过深巷就到家"
+          },
+          "segments": [
+            {
+              "leg": 1,
+              "segName": "车公庙·深南辅道",
+              "landmark": "彩田立交环岛",
+              "detour": "沿立交辅道直行",
+              "shop": "sugar",
+              "focus": [
+                "T01",
+                "F01",
+                "F02"
+              ],
+              "lengthM": 937,
+              "startZ": 42,
+              "endZ": -895,
+              "note": "晴日傍晚，从园区汇入深南辅道"
+            },
+            {
+              "leg": 2,
+              "segName": "农林路·晚高峰",
+              "landmark": "山姆路口人行天桥",
+              "detour": "天桥下穿辅道",
+              "shop": "tea",
+              "focus": [
+                "T02",
+                "T04",
+                "R05"
+              ],
+              "lengthM": 937,
+              "startZ": -895,
+              "endZ": -1832,
+              "note": "多云晚高峰，穿过天桥与仓储超市"
+            },
+            {
+              "leg": 3,
+              "segName": "华强北·电子市场",
+              "landmark": "华强北牌坊与雨棚街",
+              "detour": "牌坊下推车穿过步行街",
+              "shop": "ball",
+              "focus": [
+                "W01",
+                "A05",
+                "T03"
+              ],
+              "lengthM": 937,
+              "startZ": -1832,
+              "endZ": -2769,
+              "note": "小雨敲棚，电子市场霓虹亮起"
+            },
+            {
+              "leg": 4,
+              "segName": "侨城东大道·涵洞高基",
+              "landmark": "积水涵洞与高架桥",
+              "detour": "涵洞旁高基带绕行",
+              "shop": "rice",
+              "focus": [
+                "W01",
+                "R01",
+                "R05"
+              ],
+              "lengthM": 937,
+              "startZ": -2769,
+              "endZ": -3706,
+              "note": "蓝调暴雨，走高基带穿过积水涵洞"
+            },
+            {
+              "leg": 5,
+              "segName": "沙尾路·雷暴夜市",
+              "landmark": "沙尾夜市牌坊与烧烤排档",
+              "shop": "conv",
+              "detour": "夜市棚区慢行",
+              "focus": [
+                "R02",
+                "R06",
+                "T03"
+              ],
+              "lengthM": 937,
+              "startZ": -3706,
+              "endZ": -4643,
+              "note": "雷暴入夜，夜市棚区灯火通明"
+            },
+            {
+              "leg": 6,
+              "segName": "白石洲·台风深巷",
+              "landmark": "村口大榕树与握手楼深巷",
+              "shop": "bbq",
+              "detour": "深巷直插到楼下",
+              "focus": [
+                "F02",
+                "F01"
+              ],
+              "lengthM": 937,
+              "startZ": -4643,
+              "endZ": -5580,
+              "note": "风起雨稀，穿过深巷就到家"
+            }
+          ],
+          "districts": [
+            {
+              "leg": 1,
+              "segName": "车公庙·深南辅道",
+              "landmark": "彩田立交环岛",
+              "detour": "沿立交辅道直行",
+              "shop": "sugar",
+              "focus": [
+                "T01",
+                "F01",
+                "F02"
+              ],
+              "lengthM": 937,
+              "startZ": 42,
+              "endZ": -895,
+              "note": "晴日傍晚，从园区汇入深南辅道"
+            },
+            {
+              "leg": 2,
+              "segName": "农林路·晚高峰",
+              "landmark": "山姆路口人行天桥",
+              "detour": "天桥下穿辅道",
+              "shop": "tea",
+              "focus": [
+                "T02",
+                "T04",
+                "R05"
+              ],
+              "lengthM": 937,
+              "startZ": -895,
+              "endZ": -1832,
+              "note": "多云晚高峰，穿过天桥与仓储超市"
+            },
+            {
+              "leg": 3,
+              "segName": "华强北·电子市场",
+              "landmark": "华强北牌坊与雨棚街",
+              "detour": "牌坊下推车穿过步行街",
+              "shop": "ball",
+              "focus": [
+                "W01",
+                "A05",
+                "T03"
+              ],
+              "lengthM": 937,
+              "startZ": -1832,
+              "endZ": -2769,
+              "note": "小雨敲棚，电子市场霓虹亮起"
+            },
+            {
+              "leg": 4,
+              "segName": "侨城东大道·涵洞高基",
+              "landmark": "积水涵洞与高架桥",
+              "detour": "涵洞旁高基带绕行",
+              "shop": "rice",
+              "focus": [
+                "W01",
+                "R01",
+                "R05"
+              ],
+              "lengthM": 937,
+              "startZ": -2769,
+              "endZ": -3706,
+              "note": "蓝调暴雨，走高基带穿过积水涵洞"
+            },
+            {
+              "leg": 5,
+              "segName": "沙尾路·雷暴夜市",
+              "landmark": "沙尾夜市牌坊与烧烤排档",
+              "shop": "conv",
+              "detour": "夜市棚区慢行",
+              "focus": [
+                "R02",
+                "R06",
+                "T03"
+              ],
+              "lengthM": 937,
+              "startZ": -3706,
+              "endZ": -4643,
+              "note": "雷暴入夜，夜市棚区灯火通明"
+            },
+            {
+              "leg": 6,
+              "segName": "白石洲·台风深巷",
+              "landmark": "村口大榕树与握手楼深巷",
+              "shop": "bbq",
+              "detour": "深巷直插到楼下",
+              "focus": [
+                "F02",
+                "F01"
+              ],
+              "lengthM": 937,
+              "startZ": -4643,
+              "endZ": -5580,
+              "note": "风起雨稀，穿过深巷就到家"
+            }
+          ],
+          "section": {
+            "id": "D6b",
+            "district": 6,
+            "name": "白石洲深巷",
+            "limitKmh": 10,
+            "pool": "S5",
+            "hint": "深巷 · 家就在前面",
+            "xMin": -8.05,
+            "xMax": -5.65
+          },
+          "sectionId": "D6b",
+          "batterySwaps": 5,
+          "legSplits": [
+            {
+              "leg": 1,
+              "title": "第 1 段 · 车公庙出发",
+              "district": 1,
+              "weather": "clear",
+              "clockSec": 59092,
+              "rideSec": 274,
+              "status": 70,
+              "battery": 32,
+              "wish": "wish-sugar",
+              "wishDone": false,
+              "segment": {
+                "segName": "车公庙·深南辅道",
+                "landmark": "彩田立交环岛",
+                "detour": "沿立交辅道直行",
+                "shop": "sugar",
+                "focus": [
+                  "T01",
+                  "F01",
+                  "F02"
+                ],
+                "lengthM": 937,
+                "legLengthM": 937
+              }
+            },
+            {
+              "leg": 2,
+              "title": "第 2 段 · 农林路晚高峰",
+              "district": 2,
+              "weather": "cloudy",
+              "clockSec": 60723,
+              "rideSec": 410,
+              "status": 74,
+              "battery": 58,
+              "wish": "wish-tea",
+              "wishDone": false,
+              "segment": {
+                "segName": "农林路·晚高峰",
+                "landmark": "山姆路口人行天桥",
+                "detour": "天桥下穿辅道",
+                "shop": "tea",
+                "focus": [
+                  "T02",
+                  "T04",
+                  "R05"
+                ],
+                "lengthM": 937,
+                "legLengthM": 937
+              }
+            },
+            {
+              "leg": 3,
+              "title": "第 3 段 · 华强北落雨",
+              "district": 3,
+              "weather": "light-rain",
+              "clockSec": 63346,
+              "rideSec": 629,
+              "status": 78,
+              "battery": 85,
+              "wish": "wish-ball",
+              "wishDone": false,
+              "segment": {
+                "segName": "华强北·电子市场",
+                "landmark": "华强北牌坊与雨棚街",
+                "detour": "牌坊下推车穿过步行街",
+                "shop": "ball",
+                "focus": [
+                  "W01",
+                  "A05",
+                  "T03"
+                ],
+                "lengthM": 937,
+                "legLengthM": 937
+              }
+            },
+            {
+              "leg": 4,
+              "title": "第 4 段 · 侨城东蓝调暴雨",
+              "district": 4,
+              "weather": "storm",
+              "clockSec": 65247,
+              "rideSec": 787,
+              "status": 85,
+              "battery": 91,
+              "wish": "wish-safe",
+              "wishDone": true,
+              "segment": {
+                "segName": "侨城东大道·涵洞高基",
+                "landmark": "积水涵洞与高架桥",
+                "detour": "涵洞旁高基带绕行",
+                "shop": "rice",
+                "focus": [
+                  "W01",
+                  "R01",
+                  "R05"
+                ],
+                "lengthM": 937,
+                "legLengthM": 937
+              }
+            },
+            {
+              "leg": 5,
+              "title": "第 5 段 · 沙尾夜市雷暴",
+              "district": 5,
+              "weather": "thunder",
+              "clockSec": 67946,
+              "rideSec": 1012,
+              "status": 89,
+              "battery": 91,
+              "wish": "wish-conv",
+              "wishDone": false,
+              "segment": {
+                "segName": "沙尾路·雷暴夜市",
+                "landmark": "沙尾夜市牌坊与烧烤排档",
+                "detour": "夜市棚区慢行",
+                "shop": "conv",
+                "focus": [
+                  "R02",
+                  "R06",
+                  "T03"
+                ],
+                "lengthM": 937,
+                "legLengthM": 937
+              }
+            },
+            {
+              "leg": 6,
+              "title": "第 6 段 · 白石洲台风前",
+              "district": 6,
+              "weather": "typhoon",
+              "clockSec": 71191,
+              "rideSec": 1283,
+              "status": 96,
+              "battery": 91,
+              "wish": "wish-home",
+              "wishDone": true,
+              "segment": {
+                "segName": "白石洲·台风深巷",
+                "landmark": "村口大榕树与握手楼深巷",
+                "detour": "深巷直插到楼下",
+                "shop": "bbq",
+                "focus": [
+                  "F02",
+                  "F01"
+                ],
+                "lengthM": 937,
+                "legLengthM": 937
+              }
+            }
+          ],
+          "longWeathers": [
+            "clear",
+            "cloudy",
+            "light-rain",
+            "storm",
+            "thunder",
+            "typhoon"
+          ],
+          "longTimes": [
+            "day",
+            "golden",
+            "blue",
+            "night"
+          ],
+          "legBatteryBonus": 35,
+          "legStatusBonus": 4,
+          "wishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "kind": "buy"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「农林路·手打柠檬茶」买一杯",
+              "kind": "buy"
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+              "kind": "buy"
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一段不摔车、不被罚",
+              "kind": "safe"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「沙尾·24H 便利店」买点热的",
+              "kind": "buy"
+            },
+            {
+              "leg": 6,
+              "id": "wish-home",
+              "title": "带着好心情收工",
+              "hint": "23:00 前到家，心态不低于 80",
+              "kind": "home"
+            }
+          ],
+          "wishesDone": [
+            "wish-safe",
+            "wish-home"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「农林路·手打柠檬茶」买一杯",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一段不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「沙尾·24H 便利店」买点热的",
+              "done": false,
+              "reward": 0,
+              "text": ""
+            },
+            {
+              "leg": 6,
+              "id": "wish-home",
+              "title": "带着好心情收工",
+              "hint": "23:00 前到家，心态不低于 80",
+              "done": true,
+              "reward": 3,
+              "text": "推开门的那一刻，屋里的灯还亮着。"
+            }
+          ],
+          "shops": [
+            {
+              "id": "sugar",
+              "name": "老街糖水铺",
+              "z": -22,
+              "district": 1,
+              "side": "L"
+            },
+            {
+              "id": "tea",
+              "name": "农林路·手打柠檬茶",
+              "z": -1320,
+              "district": 2,
+              "side": "L"
+            },
+            {
+              "id": "ball",
+              "name": "华强北·潮汕牛肉丸",
+              "z": -2420,
+              "district": 3,
+              "side": "R"
+            },
+            {
+              "id": "rice",
+              "name": "侨城东·隆江猪脚饭",
+              "z": -3010,
+              "district": 4,
+              "side": "L"
+            },
+            {
+              "id": "noodle",
+              "name": "沙尾·肠粉王",
+              "z": -3820,
+              "district": 5,
+              "side": "L"
+            },
+            {
+              "id": "conv",
+              "name": "沙尾·24H 便利店",
+              "z": -3990,
+              "district": 5,
+              "side": "R"
+            },
+            {
+              "id": "bbq",
+              "name": "沙尾·不夜城烧烤",
+              "z": -4230,
+              "district": 5,
+              "side": "L"
+            }
+          ]
+        }
+      },
+      "legLog": [
+        {
+          "leg": 2,
+          "completed": 1,
+          "z": -895.05,
+          "x": -7.15,
+          "distance": 937,
+          "shopsVisited": [],
+          "battery": 67,
+          "swaps": 1,
+          "status": 74,
+          "clockSec": 59092
+        },
+        {
+          "leg": 3,
+          "completed": 2,
+          "z": -1832.03,
+          "x": -7.15,
+          "distance": 1874,
+          "shopsVisited": [],
+          "battery": 93,
+          "swaps": 2,
+          "status": 78,
+          "clockSec": 60723
+        },
+        {
+          "leg": 4,
+          "completed": 3,
+          "z": -2769.02,
+          "x": -7.15,
+          "distance": 2811,
+          "shopsVisited": [],
+          "battery": 100,
+          "swaps": 3,
+          "status": 82,
+          "clockSec": 63346
+        },
+        {
+          "leg": 5,
+          "completed": 4,
+          "z": -3706.04,
+          "x": -7.15,
+          "distance": 3748,
+          "shopsVisited": [],
+          "battery": 100,
+          "swaps": 4,
+          "status": 89,
+          "clockSec": 65247
+        },
+        {
+          "leg": 6,
+          "completed": 5,
+          "z": -4643.05,
+          "x": -7.15,
+          "distance": 4685,
+          "shopsVisited": [],
+          "battery": 100,
+          "swaps": 5,
+          "status": 93,
+          "clockSec": 67946
+        }
+      ],
+      "finalHud": {
+        "resultVisible": true,
+        "resultEnding": "体面的一天",
+        "routePos": "0 m",
+        "routeDest": "5622 m",
+        "routeZone": "第 1/6 段 · S1 写字楼园区出口"
+      }
+    }
+  },
+  "catalog": {
+    "segments": [
+      {
+        "leg": 1,
+        "segName": "车公庙·深南辅道",
+        "landmark": "彩田立交环岛",
+        "detour": "沿立交辅道直行",
+        "shop": "sugar",
+        "focus": [
+          "T01",
+          "F01",
+          "F02"
+        ],
+        "lengthM": 937,
+        "startZ": 42,
+        "endZ": -895,
+        "note": "晴日傍晚，从园区汇入深南辅道"
+      },
+      {
+        "leg": 2,
+        "segName": "农林路·晚高峰",
+        "landmark": "山姆路口人行天桥",
+        "detour": "天桥下穿辅道",
+        "shop": "tea",
+        "focus": [
+          "T02",
+          "T04",
+          "R05"
+        ],
+        "lengthM": 937,
+        "startZ": -895,
+        "endZ": -1832,
+        "note": "多云晚高峰，穿过天桥与仓储超市"
+      },
+      {
+        "leg": 3,
+        "segName": "华强北·电子市场",
+        "landmark": "华强北牌坊与雨棚街",
+        "detour": "牌坊下推车穿过步行街",
+        "shop": "ball",
+        "focus": [
+          "W01",
+          "A05",
+          "T03"
+        ],
+        "lengthM": 937,
+        "startZ": -1832,
+        "endZ": -2769,
+        "note": "小雨敲棚，电子市场霓虹亮起"
+      },
+      {
+        "leg": 4,
+        "segName": "侨城东大道·涵洞高基",
+        "landmark": "积水涵洞与高架桥",
+        "detour": "涵洞旁高基带绕行",
+        "shop": "rice",
+        "focus": [
+          "W01",
+          "R01",
+          "R05"
+        ],
+        "lengthM": 937,
+        "startZ": -2769,
+        "endZ": -3706,
+        "note": "蓝调暴雨，走高基带穿过积水涵洞"
+      },
+      {
+        "leg": 5,
+        "segName": "沙尾路·雷暴夜市",
+        "landmark": "沙尾夜市牌坊与烧烤排档",
+        "shop": "conv",
+        "detour": "夜市棚区慢行",
+        "focus": [
+          "R02",
+          "R06",
+          "T03"
+        ],
+        "lengthM": 937,
+        "startZ": -3706,
+        "endZ": -4643,
+        "note": "雷暴入夜，夜市棚区灯火通明"
+      },
+      {
+        "leg": 6,
+        "segName": "白石洲·台风深巷",
+        "landmark": "村口大榕树与握手楼深巷",
+        "shop": "bbq",
+        "detour": "深巷直插到楼下",
+        "focus": [
+          "F02",
+          "F01"
+        ],
+        "lengthM": 937,
+        "startZ": -4643,
+        "endZ": -5580,
+        "note": "风起雨稀，穿过深巷就到家"
+      }
+    ],
+    "districtCount": 5,
+    "clipCount": 32,
+    "langs": [
+      "zh",
+      "yue",
+      "en"
+    ],
+    "speakers": [
+      "apo",
+      "xiaolin",
+      "chen",
+      "cleaner",
+      "pang",
+      "landlady",
+      "tea_clerk",
+      "meat_shop",
+      "rice_clerk",
+      "noodle_aunt",
+      "conv_clerk",
+      "bbq_pang"
+    ],
+    "kinds": [
+      "story",
+      "shop"
+    ]
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "boot.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boot.continuous5622",
+      "ok": true,
+      "detail": "totalDistance=5622"
+    },
+    {
+      "name": "voice.32clips",
+      "ok": true,
+      "detail": "{\"clipCount\":32,\"storyClips\":18,\"shopClips\":14,\"totalDuration\":299.77,\"distinctSpeakers\":12}"
+    },
+    {
+      "name": "voice.12speakers",
+      "ok": true,
+      "detail": "speakers=12, dur=299.77"
+    },
+    {
+      "name": "voice.langsKinds",
+      "ok": true,
+      "detail": "zh,yue,en / 12"
+    },
+    {
+      "name": "world.5newDistricts",
+      "ok": true,
+      "detail": "districts=5, segments=6"
+    },
+    {
+      "name": "map.visible6nodes",
+      "ok": true,
+      "detail": "[\"车公庙\",\"农林路\",\"华强北\",\"侨城东\",\"沙尾\",\"白石洲\"]"
+    },
+    {
+      "name": "spots.all6districts",
+      "ok": true,
+      "detail": "2,3,4,5,6"
+    },
+    {
+      "name": "spots.classicHiddenTrafficOff",
+      "ok": true,
+      "detail": "false/false,false/false,false/false,false/false,false/false"
+    },
+    {
+      "name": "spots.dialoguePerDistrict",
+      "ok": true,
+      "detail": "story-d2-zh:19,story-d3-zh:28,story-d4-zh:16,story-d5-zh:85,story-d6-zh:18"
+    },
+    {
+      "name": "spots.hudTitleFixed",
+      "ok": true,
+      "detail": "车公庙 → 白石洲城中村"
+    },
+    {
+      "name": "lang.zhYueEn",
+      "ok": true,
+      "detail": "story-d2-zh,story-d2-yue,story-d2-en"
+    },
+    {
+      "name": "lip.mouthAnimates",
+      "ok": true,
+      "detail": "zh:open1/f39,yue:open1/f48,en:open0.69/f47"
+    },
+    {
+      "name": "lang.shopVoice",
+      "ok": true,
+      "detail": "{\"clipId\":\"shop-tea-zh\",\"resolvedLang\":\"zh\",\"speaker\":\"柠檬茶店员\",\"subtitle\":\"手打柠檬茶好啦，少冰多糖，拿去给小林吧！\",\"mouthOpen\":0.29,\"kind\":\"shop\"}"
+    },
+    {
+      "name": "shop.buyThenKeepAcrossBoundary",
+      "ok": true,
+      "detail": "z=-904.12, x=-7.1, visited=sugar"
+    },
+    {
+      "name": "run.finished5622",
+      "ok": true,
+      "detail": "phase=finished, dist=5622, z=-5580"
+    },
+    {
+      "name": "run.6legs5swaps",
+      "ok": true,
+      "detail": "completed=6, swaps=5, splits=6"
+    },
+    {
+      "name": "run.5continuousBoundaries",
+      "ok": true,
+      "detail": "2@-895.05/x-7.15,3@-1832.03/x-7.15,4@-2769.02/x-7.15,5@-3706.04/x-7.15,6@-4643.05/x-7.15"
+    },
+    {
+      "name": "run.rideTime20to35min",
+      "ok": true,
+      "detail": "rideSec=1283 (21.4 min)"
+    },
+    {
+      "name": "run.cleanEnding",
+      "ok": true,
+      "detail": "{\"resultVisible\":true,\"resultEnding\":\"体面的一天\",\"routePos\":\"0 m\",\"routeDest\":\"5622 m\",\"routeZone\":\"第 1/6 段 · S1 写字楼园区出口\"}"
+    },
+    {
+      "name": "errors.zero",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "pass": 21,
+    "fail": 0
+  }
+}

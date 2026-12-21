@@ -9,8 +9,10 @@ import { buildWorld, STREET } from '../../showcase/src/world.js';
 import { GRADE_SHADER } from '../../showcase/src/shaders.js';
 import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
 import { loadGameConfig, WEATHER_LABELS } from './config.js';
-import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_LEG_LENGTH, LONG_EXT_M, LONG_EXT_Z_END, LONG_ROUTE_SEGMENTS, routeSegmentForLeg, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
-import { playVoice, voiceClips, shopVoice } from './voice.js';
+import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, LONG_SHOPS, activeShops, longDistrictAt, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_LEG_LENGTH, LONG_EXT_M, LONG_EXT_Z_END, LONG_START_Z, LONG_END_Z, LONG_ROUTE_SEGMENTS, LONG_DISTRICTS, routeSegmentForLeg, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
+import { initVoice, voiceReady, voiceInfo, voiceClips, shopVoice, playDialogue, stopDialogue, setVoiceLang, getVoiceLang, cycleVoiceLang, getVoiceState } from './voice.js';
+import { buildLongWorld } from './long_world.js';
+import { createRouteMap } from './route_map.js';
 import { createInput } from './input.js';
 import { createHud } from './hud.js';
 import { createAudio } from './audio.js';
@@ -255,12 +257,20 @@ async function main() {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   hud.setLoaderText('搭建五段街景（S1 园区 → S5 白石洲深巷）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
-  // 迭代 4（P&S-06 / PS-R2-02）：七家目标店铺的门头高亮描边（进店提示出现时脉动，已购后常亮弱光）
+  // 5.6 km 连续长局街区 D2–D6 与全程路线地图（2026-12-21）：D1 复用经典街景，D2–D6 每段独立街区世界，按所在街区切换显示
+  let longWorld = null;
+  try { longWorld = buildLongWorld(scene, renderer, { aniso }); } catch (e) { console.warn('longWorld failed', e); }
+  const routeMap = longWorld ? createRouteMap({ districts: LONG_ROUTE_SEGMENTS, shops: LONG_SHOPS, totalLength: LONG_TOTAL_LENGTH, endZ: LONG_END_Z }) : null;
+  // 长局 D2–D6 的大地坪（盖住路段/楼体之间的暗缝）
+  { const slab = new THREE.Mesh(new THREE.PlaneGeometry(240, 6100), new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.97 })); slab.rotation.x = -Math.PI / 2; slab.position.set(0, -0.075, -2600); slab.name = 'long-ground-slab'; scene.add(slab); }
+  // 店铺门头高亮：短线 7 家 + 长局沿 5.6 km 分布的 7 家（sugar 与短线同位去重）；键为 id@z
   const shopHlMat = new THREE.MeshBasicMaterial({ color: 0xf6b51d, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
   const shopHighlights = new Map();
   let lastShopAnchor = null;
-  for (const sp of SHOP_SPOTS) {
-    const grp = new THREE.Group(); grp.name = 'shop-highlight-' + sp.id;
+  for (const sp of [...SHOP_SPOTS, ...LONG_SHOPS]) {
+    const key = `${sp.id}@${sp.z}`;
+    if (shopHighlights.has(key)) continue;
+    const grp = new THREE.Group(); grp.name = 'shop-highlight-' + sp.id + '@' + sp.z;
     const bars = [[5.96, 0.065, 0, 0.52], [5.96, 0.065, 0, -0.52], [0.065, 1.04, -2.98, 0], [0.065, 1.04, 2.98, 0]];
     for (const [bw, bh, bx, by] of bars) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), shopHlMat);
@@ -268,8 +278,8 @@ async function main() {
     }
     grp.position.set(sp.side === 'L' ? -6.14 : 6.14, 3.62, sp.z);
     grp.rotation.y = Math.PI / 2;
-    grp.visible = false; grp.userData.spot = sp.id;
-    scene.add(grp); shopHighlights.set(sp.id, grp);
+    grp.visible = false; grp.userData.spot = sp.id; grp.userData.z = sp.z; grp.userData.side = sp.side;
+    scene.add(grp); shopHighlights.set(key, grp);
   }
   // 段间兜底地面（迭代 2 / P&S-11）：一条连续的暗色地坪盖住 S1–S5 交界与尽头可能的缝隙
   { const slab = new THREE.Mesh(new THREE.PlaneGeometry(140, 1050), new THREE.MeshStandardMaterial({ color: 0x0a0a0b, roughness: 0.96, metalness: 0.0 })); slab.rotation.x = -Math.PI / 2; slab.position.set(0, -0.045, -370); slab.receiveShadow = true; slab.name = 'ground-slab'; scene.add(slab); }
@@ -408,6 +418,7 @@ async function main() {
     state.presetKey = uiKey;
     if (!opts.transient) state.currentPreset = p;
     world.applyPreset(p);
+    if (longWorld) longWorld.applyPreset(p);
     applyFoliage(p.season || (meta && meta.season) || 'summer');
     scene.environment = envMaps[p.env] || envMaps['night-rain'] || null;
     bloomPass.strength = p.bloom.strength;
@@ -724,7 +735,7 @@ async function main() {
     audio.setActiveEvent(null);
     handleResultFeedback(ev.result, ev.id);
   });
-  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); const v = shopVoice(choice && choice.id); if (v) playVoice(v); });
+  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); const base = shopVoice(choice && choice.id); if (base) playDialogue(base, { kind: 'shop' }); });
   sim.on('shopClose', () => { hud.hideShop(); });
   sim.on('toast', (t) => {
     hud.toast(t.text, t.kind || 'info', 3000);
@@ -748,26 +759,29 @@ async function main() {
   });
   sim.on('crash', () => { audio.crash(); if (!state.reducedMotion) { cam.shake = 1.1; hud.flash('crash'); } });
   sim.on('section', (sec) => {
-    audio.setSection(sec.id);
+    audio.setSection(sec.pool || sec.id);
     if (state.phase !== 'playing') return;
     if (sec.push) hud.toast(`${sec.id} ${sec.name} · 步行街禁行电动车，已自动下车推行`, 'warn', 3400);
     else hud.toast(`${sec.id} ${sec.name} · ${sec.hint}`, 'info', 2600);
   });
-  // 全程线（长局）：一趟到站 → 切章节天气（按当前时钟自动选时段）、恢复 S1、章节卡 + 提示
+  // 连续 5.6 km 路线：骑过 937 m 街区边界 → 原地切下一街区/天气/叙事（不重置 z、不跳回起点），章节卡 + 定制对白（带口型/多语种）
+  const legLog = [];
   sim.on('leg', (info) => {
+    legLog.push({ leg: info.leg, completed: info.completed, z: +sim.state.z.toFixed(2), x: +sim.state.x.toFixed(2), distance: Math.round(info.distance), shopsVisited: [...(sim.state.shopsVisited || [])], battery: Math.round(info.battery), swaps: info.swaps, status: Math.round(info.status), clockSec: Math.round(info.clockSec) });
     const chapter = info.chapter || LONG_LEGS[info.leg - 1];
     const tk = timeOfDayAt(sim.state.clockSec);
     applyClimateSelection({ season: 'summer', time: tk, weather: chapter.condition }, { immediate: false, syncClock: false, dur: 2.2 });
-    audio.setSection('S1');
+    const secNow = sectionAt(sim.state.z, true);
+    audio.setSection(secNow.pool || 'S1');
     audio.setActiveEvent(null);
     hud.hideEvent();
     hud.setShopPrompt(null);
     if (hud.showChapter) hud.showChapter(chapter, info.leg, info.total);
-    playVoice('leg' + info.leg);
+    playDialogue('story-d' + info.leg, { stage: info.leg });
     if (hud.toast) {
       const w = info.wish;
       const wTxt = w ? (w.done ? ` · 心愿达成「${w.title}」心态 +${w.reward}` : ` · 心愿未成「${w.title}」`) : '';
-      hud.toast(`第 ${info.completed} 趟到站 · 换电 +${LONG_LEG_BATTERY_BONUS}% · 心态 +${LONG_LEG_STATUS_BONUS}${wTxt}`, w && !w.done ? 'warn' : 'good', w ? 4400 : 3600);
+      hud.toast(`第 ${info.leg} 段 · ${chapter.tag || chapter.title} · 换电 +${LONG_LEG_BATTERY_BONUS}% · 心态 +${LONG_LEG_STATUS_BONUS}${wTxt}`, w && !w.done ? 'warn' : 'good', w ? 4400 : 3600);
     }
     resetCamera();
     bumpReflection(60);
@@ -776,6 +790,8 @@ async function main() {
 
   let best = null;
   sim.on('finish', (ending) => {
+    stopDialogue();
+    if (routeMap) routeMap.update({ long: false });
     state.phase = 'result';
     if (hud.hideChapter) hud.hideChapter();
     if (state.photoMode) setPhotoMode(false);
@@ -783,7 +799,7 @@ async function main() {
     best = saveBest(ending, sim.state);
     audio.setActiveEvent(null);
     audio.setPhase('result');
-    audio.update(0, 0, { phase: 'result', section: sim.state.section, activeEventId: null });
+    audio.update(0, 0, { phase: 'result', section: audioSectionNow(), activeEventId: null });
     const show = () => {
       if (state.phase === 'result') hud.showResult(ending, sim.state, best, { allChronicle: best.chronicle, saveCode: exportSaveCode(), endings: best.endings || [], newEnding: best.lastNewEnding || null });
     };
@@ -928,14 +944,21 @@ async function main() {
       }
       sim.start();
     }
-    audio.setSection(sim.state.section);
+    audio.setSection(audioSectionNow());
     state.phase = 'playing'; state.paused = false;
     lastTimeBlend = -1;
     hud.hideEvent();
     hud.setShopPrompt(null);
     if (long) {
       if (hud.showChapter) hud.showChapter(LONG_LEGS[0], 1, LONG_LAPS);
-    } else if (hud.hideChapter) hud.hideChapter();
+      // 开局即播第 1 段定制对白（阿婆 · 中/粤/英 + 口型立绘）
+      playDialogue('story-d1', { stage: 1 });
+    } else {
+      stopDialogue();
+      if (hud.hideChapter) hud.hideChapter();
+    }
+    if (longWorld) longWorld.setDistrict(long ? 1 : 0);
+    if (routeMap) routeMap.update(sim.state);
     hud.showPlaying();
     if (state.weather !== 'climate') hud.setWeatherUI(state.weather);
     resetCamera();
@@ -1100,6 +1123,12 @@ async function main() {
     if (typeof dashPlane !== 'undefined') { dashPlane.visible = !firstPerson; dashHousing.visible = !firstPerson; }
   }
 
+  function audioSectionNow() {
+    const s = sim.state;
+    if (!s.long) return s.section;
+    return sectionAt(s.z, true).pool || s.section;
+  }
+
   function renderFrame(dt, doRender = true) {
     const simRunning = state.phase === 'playing' && !state.paused && !state.photoMode;
     const vdt = state.phase === 'paused' ? 0 : dt;
@@ -1117,8 +1146,27 @@ async function main() {
     if (forceRefl) forceReflFrames--;
     const viewState = { paused: state.phase === 'paused' || state.photoMode || forceRefl, playMode: true };
     world.update(vdt, worldTime, camera, viewState);
-    if (sections) sections.update(vdt, worldTime, camera, sim.state);
-    if (world.car) world.car.visible = sim.state.z > -655;
+    // 长局模式：切换 5.6 km 连续街区世界、天空/阴影跟随、隐藏经典段车流行人
+    const stScene = sim.state;
+    const visDistrict = stScene.long ? longDistrictAt(stScene.z).leg : 0;
+    const isClassicLayer = visDistrict <= 1;
+    if (longWorld) {
+      longWorld.setDistrict(visDistrict);
+      longWorld.update(vdt, worldTime, camera, stScene);
+    }
+    if (sections && sections.root) sections.root.visible = isClassicLayer;
+    if (sections) sections.update(vdt, worldTime, camera, stScene);
+    if (world.sky && world.sky.mesh) world.sky.mesh.position.set(camera.position.x, 0, camera.position.z);
+    if (stScene.long && visDistrict > 1 && state.currentPreset && state.currentPreset.sun) {
+      const sd = state.currentPreset.sun.dir || [0.4, 0.7, 0.4];
+      const sl = Math.hypot(sd[0], sd[1], sd[2]) || 1;
+      world.sun.position.set(stScene.x + (sd[0] / sl) * 70, (sd[1] / sl) * 70 + 20, stScene.z + (sd[2] / sl) * 70 - 20);
+      world.sun.target.position.set(stScene.x, 0, stScene.z - 10);
+      world.sun.target.updateMatrixWorld();
+    }
+    if (world.car) world.car.visible = isClassicLayer && stScene.z > -655;
+    if (traffic.setVisible) traffic.setVisible(isClassicLayer);
+    if (pedestrians.setVisible) pedestrians.setVisible(isClassicLayer);
     // 气候粒子（春花瓣/夏浮尘/秋落叶/台风碎屑）+ 随机闪电 + 彩虹
     const metaFx = state.climateMeta || { season: 'summer', time: 'day', weather: 'clear' };
     const fxRes = climateFx.update(vdt, worldTime, camera, {
@@ -1132,8 +1180,8 @@ async function main() {
       if (!state.lightningHold) state.lightningPulse = Math.max(0, state.lightningPulse - vdt);
       lightningLight.intensity = state.lightningHold ? 85 * state.lightningHold : Math.pow(state.lightningPulse / 0.42, 2) * 85;
     } else lightningLight.intensity = 0;
-    if (state.phase !== 'paused') traffic.update(vdt, sim.state);
-    if (state.phase !== 'paused') pedestrians.update(vdt, sim.state.z, worldTime, sim.currentWeatherRule().rainAmount || 0);
+    if (state.phase !== 'paused' && isClassicLayer) traffic.update(vdt, sim.state);
+    if (state.phase !== 'paused' && isClassicLayer) pedestrians.update(vdt, sim.state.z, worldTime, sim.currentWeatherRule().rainAmount || 0);
     // 街景道具变体（全程线第 4 趟起夜市摊、第 6 趟台风备防；短线/菜单只有常驻家具）
     streetDressing.update(vdt, worldTime, {
       long: !!sim.state.long, leg: sim.state.leg,
@@ -1171,12 +1219,25 @@ async function main() {
         } catch (e) {}
       }
       hud.setShopPrompt(state.phase === 'playing' && !state.photoMode && !sim.shopChoice ? st.shopPrompt : null, shopPos);
-      // 迭代 4：门头高亮——当前可进店的铺面脉动，已购店铺常亮弱光
-      { let any = false; for (const [id, grp] of shopHighlights) { const cur = !!(st.shopPrompt && st.shopPrompt.id === id); const vis = (st.shopsVisited || []).includes(id); grp.visible = !!(cur || vis); if (grp.visible) any = true; } shopHlMat.opacity = state.reducedMotion ? 0.8 : (0.58 + Math.sin(performance.now() / 210) * 0.3); shopHlMat.visible = any; }
+      // 门头高亮：只在当前模式对应店铺集合里显示；当前可进店脉动，已购常亮弱光（长局 7 家沿 5.6 km 分布）
+      {
+        let any = false;
+        for (const grp of shopHighlights.values()) {
+          const id = grp.userData.spot, zz = grp.userData.z;
+          const inMode = st.long ? LONG_SHOPS.some(s => s.id === id && s.z === zz) : SHOP_SPOTS.some(s => s.id === id && s.z === zz);
+          const cur = inMode && !!(st.shopPrompt && st.shopPrompt.id === id);
+          const vis = inMode && (st.shopsVisited || []).includes(id);
+          grp.visible = !!(cur || vis);
+          if (grp.visible) any = true;
+        }
+        shopHlMat.opacity = state.reducedMotion ? 0.8 : (0.58 + Math.sin(performance.now() / 210) * 0.3);
+        shopHlMat.visible = any;
+      }
       try {
         const marks = [];
+        const activeList = activeShops(st);
         for (const id of (st.shopsVisited || [])) {
-          const sp = SHOP_SPOTS.find(s => s.id === id); if (!sp) continue;
+          const sp = activeList.find(s => s.id === id); if (!sp) continue;
           _v.set(sp.side === 'L' ? -6.2 : 6.2, 2.3, sp.z).project(camera);
           if (_v.z < 1 && Math.abs(_v.x) < 1.15 && Math.abs(_v.y) < 1.15) marks.push({ id, name: sp.name, x: Math.round((_v.x * 0.5 + 0.5) * window.innerWidth), y: Math.round((-_v.y * 0.5 + 0.5) * window.innerHeight) });
         }
@@ -1186,7 +1247,8 @@ async function main() {
       else if (sim.banner) hud.renderBannerEvent(sim.banner);
       else hud.hideEvent();
       // 规则预警（超速 / 逆行 / 驶入机动车道）
-      const warn = state.phase === 'playing' && !state.photoMode ? computeRuleWarn(st, sectionAt(st.z), st.speed * 3.6) : { key: '', text: '', kind: 'warn' };
+      const warn = state.phase === 'playing' && !state.photoMode ? computeRuleWarn(st, sectionAt(st.z, st.long), st.speed * 3.6) : { key: '', text: '', kind: 'warn' };
+      if (routeMap) routeMap.update(st);
       hud.setRuleWarn(warn.text, warn.kind);
       if (warn.key && warn.key !== lastWarnKey && performance.now() - lastWarnToast > 5000 && !sim.activeEvent && !sim.banner) {
         lastWarnToast = performance.now(); lastWarnKey = warn.key; hud.toast(warn.text, warn.kind, 2000);
@@ -1217,16 +1279,16 @@ async function main() {
       const load = inp.throttle > 0.05 ? 1 : inp.brake > 0.05 ? 0 : 0.35;
       audio.update(sim.state.speed * 3.6, load, {
         throttle: inp.throttle, brake: inp.brake, steer: inp.steer,
-        section: sim.state.section, pushing: sim.state.pushing,
+        section: audioSectionNow(), pushing: sim.state.pushing,
         phase: 'playing', paused: false, photo: false,
         activeEventId: sim.activeEvent ? sim.activeEvent.id : (sim.banner ? sim.banner.id : null)
       });
     } else if (state.phase === 'playing' && state.photoMode) {
-      audio.update(0, 0, { section: sim.state.section, pushing: sim.state.pushing, phase: 'playing', paused: false, photo: true, activeEventId: null });
+      audio.update(0, 0, { section: audioSectionNow(), pushing: sim.state.pushing, phase: 'playing', paused: false, photo: true, activeEventId: null });
     } else if (state.phase === 'paused') {
-      audio.update(0, 0, { section: sim.state.section, pushing: sim.state.pushing, phase: 'playing', paused: true, photo: false, activeEventId: null });
+      audio.update(0, 0, { section: audioSectionNow(), pushing: sim.state.pushing, phase: 'playing', paused: true, photo: false, activeEventId: null });
     } else {
-      audio.update(0, 0, { section: sim.state.section, phase: state.phase, activeEventId: null });
+      audio.update(0, 0, { section: audioSectionNow(), phase: state.phase, activeEventId: null });
     }
     if (rawDt > 0) { fpsAcc += 1 / Math.max(rawDt, 0.0001); fpsCount++; }
     statAcc += rawDt;
@@ -1283,17 +1345,20 @@ async function main() {
     restart: () => startRun(true),
     getModeInfo() {
       const st = sim.state;
+      const dNow = st.long ? longDistrictAt(st.z) : { leg: 1 };
       return {
-        long: !!st.long, leg: st.leg, legs: st.totalLegs || (st.long ? LONG_LAPS : 1), legsCompleted: st.legsCompleted || 0,
+        long: !!st.long, continuous: !!st.long, leg: st.leg, district: st.district || 1, longDistrict: dNow.leg, legs: st.totalLegs || (st.long ? LONG_LAPS : 1), legsCompleted: st.legsCompleted || 0,
         totalDistance: st.totalDistance || ROUTE.length, distance: st.distance, clockScale: st.long ? LONG_CLOCK_SCALE : 1,
         homeDeadlineSec: st.long ? LONG_HOME_DEADLINE : 19.5 * 3600,
-        legLengthM: LONG_LEG_LENGTH, extLengthM: LONG_EXT_M, extTotalM: LONG_TOTAL_LENGTH - ROUTE.length * LONG_LAPS, extZEnd: LONG_EXT_Z_END,
-        ext: !!st.ext, extM: Math.round(st.extM || 0),
-        segment: routeSegmentForLeg(st.leg), segments: LONG_ROUTE_SEGMENTS,
+        routeStartZ: LONG_START_Z, routeEndZ: LONG_END_Z, districtLengthM: LONG_LEG_LENGTH, legLengthM: LONG_LEG_LENGTH,
+        extLengthM: 0, extTotalM: 0, extZEnd: LONG_END_Z, ext: false, extM: 0,
+        segment: routeSegmentForLeg(st.leg), segments: LONG_ROUTE_SEGMENTS, districts: LONG_DISTRICTS,
+        section: sectionAt(st.z, st.long), sectionId: st.section,
         batterySwaps: st.batterySwaps || 0, legSplits: (st.legSplits || []).slice(), longWeathers: (st.longWeathers || []).slice(), longTimes: (st.longTimes || []).slice(),
         legBatteryBonus: LONG_LEG_BATTERY_BONUS, legStatusBonus: LONG_LEG_STATUS_BONUS,
         wishes: LONG_LEGS.map(l => ({ leg: l.leg, id: l.wish.id, title: l.wish.title, hint: l.wish.hint, kind: l.wish.kind })),
-        wishesDone: (st.wishesDone || []).slice(), legWishes: (st.legWishes || []).map(w => ({ ...w }))
+        wishesDone: (st.wishesDone || []).slice(), legWishes: (st.legWishes || []).map(w => ({ ...w })),
+        shops: (st.long ? LONG_SHOPS : SHOP_SPOTS).map(s => ({ id: s.id, name: s.name, z: s.z, district: s.district || 1, side: s.side }))
       };
     },
     pause: () => togglePause(true),
@@ -1338,7 +1403,26 @@ async function main() {
     choose(i) { return sim.activeEvent ? sim.choose(i) : null; },
     getAppPhase() { return state.phase; },
     setInvuln(sec) { sim.state.invuln = Math.max(0, Number(sec) || 0); },
-    teleport(z, x) { sim.state.z = Number(z); if (x !== undefined) sim.state.x = Number(x); sim.state.invuln = Math.max(sim.state.invuln, 0.9); sim.state.shopPrompt = sim.findNearbyShop(); sim.setSection(sectionAt(sim.state.z).id, true); resetCamera(); bumpReflection(40); },
+    teleport(z, x) {
+      const st = sim.state;
+      st.z = Number(z); if (x !== undefined) st.x = Number(x);
+      st.invuln = Math.max(st.invuln, 0.9);
+      if (st.long) {
+        const d = longDistrictAt(st.z);
+        st.district = d.leg; st.leg = d.leg;
+        st.distance = Math.max(0, Math.min(LONG_TOTAL_LENGTH, ROUTE.startZ - st.z));
+        const sec = sectionAt(st.z, true);
+        st.section = sec.id; st.pushing = !!sec.push;
+        if (!st.visitedSections.includes(sec.id)) st.visitedSections.push(sec.id);
+      } else {
+        sim.setSection(sectionAt(st.z, false).id, true);
+      }
+      st.shopPrompt = sim.findNearbyShop();
+      if (longWorld) longWorld.setDistrict(st.long ? st.leg : 0);
+      if (routeMap) routeMap.update(st);
+      resetCamera(); bumpReflection(40);
+    },
+    previewLongClimate(d) { const ch = LONG_LEGS[Math.max(1, Math.min(LONG_LAPS, Number(d) || 1)) - 1]; const tk = timeOfDayAt(sim.state.clockSec); applyClimateSelection({ season: 'summer', time: tk, weather: ch.condition }, { immediate: true, syncClock: false }); return ch.condition; },
     getSections() { return { current: sim.state.section, visited: sim.state.visitedSections.slice(), pushing: sim.state.pushing, models: sections ? sections.modelStats : null, visible: sections ? Object.fromEntries(Object.entries(sections.groups).map(([k, g]) => [k, g.visible])) : null, counts: sections ? Object.fromEntries(Object.entries(sections.groups).map(([k, g]) => [k, g.children.length])) : null, rootParent: sections && sections.root.parent ? sections.root.parent.type : null, rootVisible: sections ? sections.root.visible : null }; },
     setSection(id) { sim.setSection(id); },
     setCollisions(v) { state.collisions = !!v; },
@@ -1348,8 +1432,18 @@ async function main() {
     interact() { return sim.interact(); },
     chooseShop(i) { return sim.chooseShop(i); },
     cancelShop() { return sim.cancelShop(); },
+    voiceReady: () => voiceReady(),
+    voiceInfo() { return voiceInfo(); },
+    getVoiceState() { return getVoiceState(); },
     voiceClips() { return voiceClips(); },
-    playVoice(n) { return playVoice(n); },
+    playVoice(n, opts) { return playDialogue(n, opts || {}); },
+    playDialogue(base, opts) { return playDialogue(base, opts || {}); },
+    stopDialogue() { stopDialogue(); return true; },
+    dismissTransient() { sim.clearTransient(); hud.hideEvent(); hud.hideShop(); audio.setActiveEvent(null); return true; },
+    setAutoEvents(v) { sim.setAutoEvents(!!v); return !!v; },
+    setVoiceLang(lang) { return setVoiceLang(lang); },
+    getVoiceLang() { return getVoiceLang(); },
+    cycleVoiceLang() { return cycleVoiceLang(); },
     shopChoice() { return sim.shopChoice; },
     showHints() { try { localStorage.removeItem('szdq_onboard_v2'); } catch (e) {} queueOnboarding(); return true; },
     getFirstPerson() { const u = world.hero.userData; return { cameraMode: state.cameraMode, mirrorsVisible: !!(u.mirrors && u.mirrors.some(m => m.visible)), dashVisible: !!(dashPlane && dashPlane.visible), screenVisible: !!(u.screen && u.screen.visible), shieldVisible: !!(u.shield && u.shield.visible) }; },
@@ -1357,7 +1451,12 @@ async function main() {
     getReducedMotion() { return state.reducedMotion; },
     testFail(msg) { hud.fail(msg); return document.getElementById('loader-retry') ? getComputedStyle(document.getElementById('loader-retry')).display : ''; },
     crash(reason) { return sim.crash(reason); },
-    finish() { sim.state.z = ROUTE.endZ - 0.05; sim.finish(); },
+    finish() {
+      const st = sim.state;
+      if (st.long) { st.z = LONG_END_Z - 0.05; st.distance = LONG_TOTAL_LENGTH; st.district = LONG_LAPS; st.leg = LONG_LAPS; }
+      else st.z = ROUTE.endZ - 0.05;
+      sim.finish();
+    },
     setPhoto(on) { return setPhotoMode(on); },
     photoOrbit(dx, dy) { return photoOrbit(dx, dy); },
     photoZoom(d) { return photoZoom(d); },
@@ -1365,6 +1464,21 @@ async function main() {
     renderNow() { renderFrame(0.016, true); return true; },
     // 体验代理专用确定性步进：按固定 1/60 s 推进一步物理（先采样虚拟输入）+ 镜头/出图，供自动化量化手感与镜头指标
     driveFrame() { const inp = input.sample(); sim.step(FIXED_DT, { throttle: inp.throttle, brake: inp.brake, steer: inp.steer }); renderFrame(FIXED_DT, true); return JSON.parse(JSON.stringify(sim.state)); },
+    // 无渲染定步进（自动化长距离连续骑行验证）：每步推进固定 1/60 s 物理，可自动清掉弹出事件；结束补一帧渲染
+    advanceSim(seconds, opts = {}) {
+      const n = Math.max(1, Math.round((Number(seconds) || 1) / FIXED_DT));
+      const thr = opts.throttle === undefined ? 1 : Number(opts.throttle);
+      const brk = opts.brake === undefined ? 0 : Number(opts.brake);
+      const str = opts.steer === undefined ? 0 : Number(opts.steer);
+      for (let i = 0; i < n; i++) {
+        if (opts.autoDismiss && (sim.activeEvent || sim.banner)) { sim.clearTransient(); hud.hideEvent(); audio.setActiveEvent(null); }
+        sim.step(FIXED_DT, { throttle: thr, brake: brk, steer: str });
+        if (sim.state.phase !== 'riding') break;
+      }
+      if (opts.render !== false) renderFrame(FIXED_DT, true);
+      return JSON.parse(JSON.stringify(sim.state));
+    },
+    getLegLog() { return legLog.slice(); },
     photoState() { return { on: state.photoMode, ...state.photo, lastDataUrl: state.photo.lastDataUrl ? state.photo.lastDataUrl.length : 0 }; },
     musicToggle() { const on = audio.toggleMusic(); hud.setMusicUI(on); return on; },
     exportSaveCode: () => exportSaveCode(),
@@ -1391,7 +1505,7 @@ async function main() {
         routeZone: document.getElementById('route-zone') ? document.getElementById('route-zone').textContent : '',
         routeHint: document.getElementById('route-hint') ? document.getElementById('route-hint').textContent : '',
         pushOn: document.getElementById('push-badge') ? document.getElementById('push-badge').classList.contains('on') : false,
-        section: sim.state.section, pushing: sim.state.pushing,
+        section: audioSectionNow(), pushing: sim.state.pushing,
         eventVisible: !document.getElementById('event-banner').classList.contains('hidden'),
         eventTitle: document.getElementById('event-title').textContent,
         eventDesc: document.getElementById('event-desc').textContent,
@@ -1456,8 +1570,12 @@ async function main() {
     trafficSpots() { return traffic.items.map(a => ({ x: +a.x.toFixed(2), z: +a.z.toFixed(2), kind: a.kind, state: a.state, dir: a.dir })); },
     ecologyInfo() { const p = pedestrians.info(), t = traffic.info(); return { pedestrians: { count: p.count, archetypes: p.archetypes, states: p.states, drawCalls: p.drawCalls, parts: p.parts }, traffic: { count: t.count, states: t.states, kinds: t.kinds, wrongWay: t.wrongWay, overtakes: t.overtakes, pullovers: t.pullovers, yields: t.yields } }; },
     codexInfo() { return sim.codexInfo(); },
-    worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length }; },
-    shopHighlightInfo() { const visible = []; for (const [id, grp] of shopHighlights) if (grp.visible) visible.push(id); return { visible, target: sim.state.shopPrompt ? sim.state.shopPrompt.id : null, visited: [...(sim.state.shopsVisited || [])], opacity: +shopHlMat.opacity.toFixed(2), visibleMat: shopHlMat.visible, count: shopHighlights.size }; },
+    worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length, longShops: LONG_SHOPS.length, longWorld: longWorld ? longWorld.info() : null }; },
+    longWorldInfo() { return longWorld ? longWorld.info() : null; },
+    routeMapInfo() { return routeMap ? routeMap.info() : null; },
+    routeMapToggle() { return routeMap ? routeMap.toggle() : false; },
+    districtNow() { const st = sim.state; return { long: !!st.long, z: +st.z.toFixed(2), district: st.long ? longDistrictAt(st.z).leg : 0, longWorldCurrent: longWorld ? longWorld.current : 0, classicLayer: !st.long || longDistrictAt(st.z).leg <= 1, sectionsRootVisible: !!(sections && sections.root && sections.root.visible), trafficVisible: traffic.items.some(a => a.group && a.group.visible), skyZ: world.sky && world.sky.mesh ? +world.sky.mesh.position.z.toFixed(1) : null, sunTargetZ: world.sun && world.sun.target ? +world.sun.target.position.z.toFixed(1) : null }; },
+    shopHighlightInfo() { const visible = []; for (const [key, grp] of shopHighlights) if (grp.visible) visible.push(key); return { visible, target: sim.state.shopPrompt ? sim.state.shopPrompt.id : null, visited: [...(sim.state.shopsVisited || [])], opacity: +shopHlMat.opacity.toFixed(2), visibleMat: shopHlMat.visible, count: shopHighlights.size }; },
     shopAnchorInfo() { const el = document.getElementById('shop-prompt'); return { anchor: lastShopAnchor ? { ...lastShopAnchor } : null, dataset: el ? { rawX: el.dataset.rawX || null, rawY: el.dataset.rawY || null, clamped: el.dataset.clamped || null } : null, rect: el ? (() => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, cx: (r.left + r.right) / 2 }; })() : null }; }
   };
 }
