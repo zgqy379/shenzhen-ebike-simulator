@@ -5,13 +5,14 @@
 // 做法：真实浏览器（msedge，1440×810）内用 __play.driveFrame() 按固定 1/60 s 确定性步进，
 //       采集加速 / 刹车 / 转向 / 镜头位置抖动与加速度 / 输入到位首帧位移 / 低端节流前后帧率，
 //       输出 JSON + 1440×810 截图。物理锚点（0→20 km/h 4.5 s、20 km/h 刹车 3.2 m、转弯半径 1.8 m、限速 25）不改。
-// 产物：验收/M0/长局路线与体验-20261220/json/experience-review.json + screenshots/exp-*.png
+// 产物：验收/M0/回归-<时间>/长局路线与体验/json/experience-review.json + screenshots/exp-*.png（默认独立目录）
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', '长局路线与体验-20261220');
+const OUT = evidenceDir('长局路线与体验');
 const JSON_DIR = path.join(OUT, 'json');
 const SHOTS = path.join(OUT, 'screenshots');
 fs.mkdirSync(JSON_DIR, { recursive: true });
@@ -134,13 +135,13 @@ async function main() {
     await page.evaluate(() => window.__play.setCamera('first')); await sleep(160); await shot('exp-02-第一人称.png', '第一人称镜头 1440×810');
     await page.evaluate(() => window.__play.cinematic('cine-side')); await sleep(160); await shot('exp-03-电影侧移.png', '电影·侧移镜头 1440×810');
 
-    // 路线可区分度（长局六趟档案）；总长/分段长度直接读 sim.js 常量，不受短线模式 totalDistance 影响
-    const consts = await page.evaluate(async () => { const m = await import('./src/sim.js'); return { total: m.LONG_TOTAL_LENGTH, leg: m.LONG_LEG_LENGTH, ext: m.LONG_EXT_M, extZ: m.LONG_EXT_Z_END, segments: m.LONG_ROUTE_SEGMENTS }; });
+    // 路线可区分度（连续 5.6 km 长局六段街区档案）；总长/分段长度直接读 sim.js 常量，不受短线模式 totalDistance 影响
+    const consts = await page.evaluate(async () => { const m = await import('./src/sim.js'); return { total: m.LONG_TOTAL_LENGTH, leg: m.LONG_LEG_LENGTH, laps: m.LONG_LAPS, segments: m.LONG_ROUTE_SEGMENTS }; });
     const seg = consts.segments || [];
     const uniq = (k) => new Set(seg.map(s => String(s[k]))).size;
     const routeDistinct = {
-      totalDistance: consts.total, legLengthM: consts.leg, extLengthM: consts.ext, extZEnd: consts.extZ,
-      legs: seg.map(s => ({ leg: s.leg, segName: s.segName, landmark: s.landmark, shop: s.shop, focus: s.focus, extM: s.lengthM })),
+      totalDistance: consts.total, legLengthM: consts.leg, laps: consts.laps, continuous: true,
+      legs: seg.map(s => ({ leg: s.leg, segName: s.segName, landmark: s.landmark, shop: s.shop, focus: s.focus, startZ: s.startZ, endZ: s.endZ, lengthM: s.lengthM })),
       distinct: { segName: uniq('segName'), landmark: uniq('landmark'), shop: uniq('shop'), focusPool: new Set(seg.flatMap(s => s.focus)).size }
     };
     rec.metrics.route = routeDistinct;
@@ -166,8 +167,8 @@ async function main() {
     check('镜头·追尾跟随：帧间位置抖动均值 < 0.06 m、位置加速度 RMS < 0.08 m（低晕动代理指标）', c.jitterMeanM < 0.06 && c.posAccelRmsM < 0.08, { camera: c });
     check('输入·首帧响应：给油后第一帧即产生可测位移/速度，无输入冻结帧', ride.firstFrame.ddistance > 0 || ride.firstFrame.speedKmh > 0, { firstFrame: ride.firstFrame });
     check('低端节流：lite / 低 DPR 档位平均帧率 ≥15 fps，无自动降档', liteFps.avg >= 15 && liteFps.autoDegraded === false, liteFps);
-    check('路线·六趟可区分：街段名 / 地标 / 店铺 / 事件焦点集合两两不重复，总长与分段长度写入证据',
-      routeDistinct.distinct.segName === 6 && routeDistinct.distinct.landmark === 6 && routeDistinct.distinct.shop >= 4 && routeDistinct.legs.length === 6 && routeDistinct.totalDistance >= 5600,
+    check('路线·六段连续街区可区分：街段名 / 地标 / 店铺 / 事件焦点集合两两不重复，6 段首尾 z 连续且总长 5622 m 写入证据',
+      routeDistinct.distinct.segName === 6 && routeDistinct.distinct.landmark === 6 && routeDistinct.distinct.shop >= 4 && routeDistinct.legs.length === 6 && routeDistinct.totalDistance >= 5600 && routeDistinct.legs.every((l, i) => i === 0 || l.startZ === routeDistinct.legs[i - 1].endZ),
       routeDistinct.distinct);
     check('稳定性：全程无控制台错误 / 页异常 / 失败请求', rec.consoleErrors.length === 0 && rec.pageErrors.length === 0 && rec.failedResponses.length === 0,
       { consoleErrors: rec.consoleErrors, pageErrors: rec.pageErrors, failedResponses: rec.failedResponses });

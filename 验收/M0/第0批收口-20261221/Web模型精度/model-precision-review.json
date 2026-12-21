@@ -1,0 +1,477 @@
+{
+  "ranAt": "2026-12-21T09:18:47.235Z",
+  "lite": false,
+  "channel": "msedge",
+  "budget": {
+    "minFps": 20,
+    "avgMaxCalls": 2300,
+    "avgMaxTris": 2400000
+  },
+  "checks": [
+    {
+      "name": "主角骑手·Antony 蒙皮 GLB 已接入经典线（非程序化兜底）：35,114 三角面 / 7 个蒙皮 primitive / ≥19 根映射骨骼",
+      "ok": true,
+      "detail": {
+        "glb": true,
+        "fallbackProcedural": false,
+        "tris": 35114,
+        "skinned": 7,
+        "bones": 20
+      }
+    },
+    {
+      "name": "主角骑手·全盔随头骨联动（helmetRig 挂到 mixamorig_Head_* 骨骼，不再悬浮或丢盔）",
+      "ok": true,
+      "detail": {
+        "helmetAttached": true,
+        "helmetParent": "mixamorig_Head_06",
+        "headJoint": [
+          0.002,
+          1.439,
+          0.199
+        ]
+      }
+    },
+    {
+      "name": "主角骑手·IK 贴合：双手到车把握点误差 ≤ 3 cm、双脚到踏板踝点误差 ≤ 1 cm",
+      "ok": true,
+      "detail": {
+        "lHand": 0.018,
+        "rHand": 0.005,
+        "lFoot": 0,
+        "rFoot": 0
+      }
+    },
+    {
+      "name": "主角电鸡·程序化精度细化在位：后轮毂电机鼓包 + 车削轮辋/胎纹贴图（wheelMotor / 三角面与网格预算）",
+      "ok": true,
+      "detail": {
+        "wheelMotor": true,
+        "heroTrisApprox": 69356,
+        "heroMeshes": 124
+      }
+    },
+    {
+      "name": "行人 v3.1：40 人 10 类 / 20 个 InstancedMesh / 部件口径不变（帽盔≥12、反光背心≥7、红领巾≥4、鞋 80、狗≥3、扫帚≥3），四肢改圆角胶囊不改计数",
+      "ok": true,
+      "detail": {
+        "count": 40,
+        "drawCalls": 20,
+        "detail": {
+          "version": "v3.1",
+          "limbs": "capsule",
+          "torso": [
+            6,
+            14
+          ],
+          "head": [
+            16,
+            12
+          ],
+          "leg": [
+            4,
+            12
+          ],
+          "arm": [
+            4,
+            10
+          ]
+        },
+        "parts": {
+          "hair": true,
+          "hat": 15,
+          "vest": 7,
+          "scarf": 4,
+          "shoes": 80,
+          "dogs": 3,
+          "brooms": 3
+        }
+      }
+    },
+    {
+      "name": "AI 车流口径不变：12 辆 / delivery 与 commuter 两类均在 / 2 辆逆行 / 巡航状态机",
+      "ok": true,
+      "detail": {
+        "count": 12,
+        "kinds": {
+          "delivery": 9,
+          "commuter": 3
+        },
+        "wrongWay": 2,
+        "states": {
+          "cruise": 10,
+          "overtake": 2
+        }
+      }
+    },
+    {
+      "name": "常驻街景道具 427 件计数口径不变（共享单车轮胎提分段不改实例数）",
+      "ok": true,
+      "detail": {
+        "total": 427,
+        "bikes": 36
+      }
+    },
+    {
+      "name": "视角互斥·追尾：GLB 坐姿骑手可见",
+      "ok": true,
+      "detail": {
+        "riderVisible": true,
+        "cam": "chase"
+      }
+    },
+    {
+      "name": "视角互斥·第一人称：骑手（含头盔/蒙皮网格）与风挡隐藏，不穿镜头",
+      "ok": true,
+      "detail": {
+        "riderVisible": false,
+        "shieldVisible": false,
+        "cam": "first"
+      }
+    },
+    {
+      "name": "视角互斥·切回追尾：骑手恢复可见",
+      "ok": true,
+      "detail": {
+        "riderVisible": true
+      }
+    },
+    {
+      "name": "雨夜联动·雨披与车灯：poncho=true / ponchoMesh=true（挂在新的 rider 组上不丢）+ GLB 骑手可见 + 车灯光束/地面光斑亮起",
+      "ok": true,
+      "detail": {
+        "weather": "night-rain",
+        "poncho": true,
+        "ponchoMesh": true,
+        "spray": true,
+        "lamp": true,
+        "beam": true,
+        "pool": true,
+        "glb": true,
+        "riderVisible": true
+      }
+    },
+    {
+      "name": "性能预算（桌面·白天晴·均值 24 采样）：fps 均值 ≥ 20 / draw calls 均值 ≤ 2300 / 三角面均值 ≤ 2.4M / 未触发自动降档",
+      "ok": true,
+      "detail": {
+        "fpsAvg": 36.19,
+        "fpsMin": 20.5,
+        "callsAvg": 1751,
+        "callsMax": 2655,
+        "trisAvg": 2203746,
+        "trisMax": 2936453,
+        "autoDegraded": false,
+        "samples": [
+          "21.5|1838|2151103",
+          "20.5|1838|2151103",
+          "20.5|2653|2936429",
+          "40.9|1840|2151127",
+          "40.9|2655|2936453",
+          "37.1|1841|2151139",
+          "37.1|967|1345721",
+          "37.9|871|1323853",
+          "37.8|1591|2087339",
+          "37.8|2370|2870901",
+          "38.3|1589|2087315",
+          "38.3|1585|2087267",
+          "38.2|2336|2867065",
+          "38.2|1555|2080911",
+          "37.8|1555|2080911",
+          "37.8|2310|2861197",
+          "39.6|1608|2100935",
+          "37.4|2343|2867867",
+          "37.4|1553|2080907",
+          "38.7|850|1320623",
+          "38.7|849|1320611",
+          "38.3|1547|2080855",
+          "38.3|2298|2861113",
+          "39.6|1575|2087167"
+        ]
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "mp-01-主角骑手-白天追尾.png",
+      "label": "经典线白天追尾视角：Antony 蒙皮骑手（格纹衬衫/手部握把/全盔）+ 电鸡轮毂电机/胎纹"
+    },
+    {
+      "file": "mp-02-第一人称-骑手隐藏.png",
+      "label": "第一人称视角：骑手与风挡隐藏，只留车把/仪表"
+    },
+    {
+      "file": "mp-03-主角骑手-侧视近景.png",
+      "label": "拍照模式侧视近景：骑手前倾骑行姿态、双手握把、双脚踩踏板、全盔随头骨"
+    },
+    {
+      "file": "mp-04-主角-前34近景.png",
+      "label": "拍照模式前 3/4 近景：面部护目镜、格纹衬衫、前盾/大灯/车把"
+    },
+    {
+      "file": "mp-05-电鸡后轮-轮辋电机近景.png",
+      "label": "拍照模式后侧低机位：后轮毂电机鼓包、车削轮辋、胎纹凹凸、尾灯牌照"
+    },
+    {
+      "file": "mp-06-雨夜骑行-雨披骑手.png",
+      "label": "雨夜骑行追尾：黄色雨披覆盖 Antony 骑手 + 车轮水雾 + 车灯"
+    },
+    {
+      "file": "mp-07-雨夜骑行-侧视近景.png",
+      "label": "雨夜拍照侧视：雨披兜帽/盔顶、车灯光束、湿路反光"
+    },
+    {
+      "file": "mp-08-行人v31-近景.png",
+      "label": "经典白天·拍照模式行人近景（dogWalker）：圆角胶囊四肢 / 提分段头身 / 伞面提分段"
+    },
+    {
+      "file": "mp-09-AI车流-雨夜近景.png",
+      "label": "雨夜拍照：主角 Antony 骑手与 AI 车流（程序化简化骑手仍在，作为诚实边界对照）同框"
+    },
+    {
+      "file": "mp-10-运行态-性能采样帧.png",
+      "label": "性能采样同帧（z=-260 非机动车道·白天晴）：Antony 骑手 + 街景 + 车流 + 行人"
+    }
+  ],
+  "metrics": {
+    "init": {
+      "hero": {
+        "glb": true,
+        "fallbackProcedural": false,
+        "tris": 35114,
+        "skinned": 7,
+        "bones": 20,
+        "helmetAttached": true,
+        "helmetParent": "mixamorig_Head_06",
+        "ikError": {
+          "lHand": 0.018,
+          "rHand": 0.005,
+          "lFoot": 0,
+          "rFoot": 0
+        },
+        "joints": {
+          "hips": [
+            0.001,
+            0.947,
+            -0.038
+          ],
+          "spine2": [
+            0.001,
+            1.248,
+            0.041
+          ],
+          "head": [
+            0.002,
+            1.439,
+            0.199
+          ],
+          "lArm": [
+            0.164,
+            1.331,
+            0.07
+          ],
+          "lForeArm": [
+            0.253,
+            1.184,
+            0.24
+          ],
+          "lHand": [
+            0.295,
+            1.06,
+            0.446
+          ],
+          "rArm": [
+            -0.164,
+            1.323,
+            0.081
+          ],
+          "rForeArm": [
+            -0.257,
+            1.171,
+            0.258
+          ],
+          "rHand": [
+            -0.299,
+            1.053,
+            0.456
+          ],
+          "lUpLeg": [
+            0.085,
+            0.881,
+            -0.05
+          ],
+          "lLeg": [
+            0.298,
+            0.771,
+            0.316
+          ],
+          "lFoot": [
+            0.2,
+            0.425,
+            0.11
+          ],
+          "rUpLeg": [
+            -0.081,
+            0.881,
+            -0.043
+          ],
+          "rLeg": [
+            -0.298,
+            0.763,
+            0.323
+          ],
+          "rFoot": [
+            -0.2,
+            0.425,
+            0.11
+          ]
+        },
+        "holderOffset": {
+          "x": 0,
+          "y": 0.02,
+          "z": 0.07
+        },
+        "heroMeshes": 124,
+        "heroTrisApprox": 69356,
+        "wheelMotor": true,
+        "riderVisible": true
+      },
+      "stats": {
+        "calls": 577,
+        "tris": 1286623,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "ped": {
+        "count": 40,
+        "drawCalls": 20,
+        "detail": {
+          "version": "v3.1",
+          "limbs": "capsule",
+          "torso": [
+            6,
+            14
+          ],
+          "head": [
+            16,
+            12
+          ],
+          "leg": [
+            4,
+            12
+          ],
+          "arm": [
+            4,
+            10
+          ]
+        },
+        "parts": {
+          "hair": true,
+          "hat": 15,
+          "vest": 7,
+          "scarf": 4,
+          "shoes": 80,
+          "dogs": 3,
+          "brooms": 3
+        }
+      },
+      "traffic": {
+        "count": 12,
+        "kinds": {
+          "delivery": 9,
+          "commuter": 3
+        },
+        "wrongWay": 2
+      },
+      "dressTotal": 427
+    },
+    "rain": {
+      "weather": "night-rain",
+      "poncho": true,
+      "ponchoMesh": true,
+      "spray": true,
+      "lamp": true,
+      "beam": true,
+      "pool": true,
+      "glb": true,
+      "riderVisible": true
+    },
+    "pedShot": {
+      "archetype": "dogWalker",
+      "dir": 1,
+      "pickedZ": -628.9,
+      "photo": {
+        "az": -2.95,
+        "el": 0.06,
+        "dist": 7.89,
+        "on": true
+      }
+    },
+    "trafficShot": {
+      "pick": {
+        "x": -6.71,
+        "z": -623.61,
+        "kind": "commuter",
+        "state": "cruise",
+        "dir": -1
+      },
+      "hero": {
+        "x": -5.359999999999999,
+        "z": -623.21
+      },
+      "photo": {
+        "az": -1.86,
+        "el": 0.1,
+        "dist": 4.81
+      }
+    },
+    "perf": {
+      "fpsAvg": 36.19,
+      "fpsMin": 20.5,
+      "callsAvg": 1751,
+      "callsMax": 2655,
+      "trisAvg": 2203746,
+      "trisMax": 2936453,
+      "autoDegraded": false,
+      "samples": [
+        "21.5|1838|2151103",
+        "20.5|1838|2151103",
+        "20.5|2653|2936429",
+        "40.9|1840|2151127",
+        "40.9|2655|2936453",
+        "37.1|1841|2151139",
+        "37.1|967|1345721",
+        "37.9|871|1323853",
+        "37.8|1591|2087339",
+        "37.8|2370|2870901",
+        "38.3|1589|2087315",
+        "38.3|1585|2087267",
+        "38.2|2336|2867065",
+        "38.2|1555|2080911",
+        "37.8|1555|2080911",
+        "37.8|2310|2861197",
+        "39.6|1608|2100935",
+        "37.4|2343|2867867",
+        "37.4|1553|2080907",
+        "38.7|850|1320623",
+        "38.7|849|1320611",
+        "38.3|1547|2080855",
+        "38.3|2298|2861113",
+        "39.6|1575|2087167"
+      ],
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "note": "对照：上一轮 play-smoke 单点采样 1766 calls / 1,149,245 tris / 39.3 fps（隔帧渲染单点波动大，仅作量级参考）"
+    }
+  },
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "screenshots": 10
+  }
+}

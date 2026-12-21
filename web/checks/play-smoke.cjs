@@ -8,9 +8,10 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-// SZDQ_SMOKE_OUT 仅改证据落盘目录，便于自检 before/after 对照；默认路径保持不变。
-const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', process.env.SZDQ_SMOKE_OUT || 'Web成品线-五段章节-20261217');
+// SZDQ_SMOKE_OUT 仅改证据落盘目录，便于自检 before/after 对照；未指定时写入当次独立证据目录，避免覆盖历史验收。
+const OUT_DIR = process.env.SZDQ_SMOKE_OUT ? path.join(REPO_ROOT, '验收', 'M0', process.env.SZDQ_SMOKE_OUT) : evidenceDir('Web成品线');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const CHANNEL = process.env.PW_CHANNEL || 'msedge';
 const LAUNCH_ARGS = (process.env.SZDQ_BROWSER_ARGS || '').split(',').filter(Boolean);

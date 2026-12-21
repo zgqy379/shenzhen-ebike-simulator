@@ -1990,7 +1990,9 @@ export async function buildWorld(scene, renderer, { aniso = 4, street = 'showcas
     // 主角 / 车灯
     heroSpot.intensity = preset.hero.spot;
     heroSpot.color.set(preset.hero.color);
-    heroSpot.visible = preset.hero.spot > 0.1;
+    // 2026-12-21：默认按预设开关（经典线白天隐藏以省一盏聚光的着色开销）；长局由 main.js 设 alwaysVisible=true，
+    // 让晴/雨章切换时 NUM_SPOT_LIGHTS 恒定，避免全场景着色器重编译（首切街区卡顿）。
+    heroSpot.visible = !!heroSpot.userData.alwaysVisible || preset.hero.spot > 0.1;
     hero.userData.mats.head.color.setRGB(preset.hero.lampR, preset.hero.lampG, preset.hero.lampB);
     hero.userData.mats.tail.color.setRGB(3.2 * preset.tailGlow, 0.16 * preset.tailGlow, 0.08 * preset.tailGlow);
     if (preset.camFill) { camFill.intensity = preset.camFill.intensity; camFill.color.set(preset.camFill.color || '#a9c2f0'); camFill.distance = preset.camFill.distance || 9; }

@@ -251,7 +251,28 @@ function ambienceWeights(o) {
     w.bedCity = 0.48; w.bedTraffic = 0.20; w.bedAc = 0.10;
     w.ambNightStreet = 0.55; w.ambMainRoad = 0.25; w.ambOffice = 0.10;
   } else {
-    switch (o.section) {
+    // 连续长局 D2–D6 专属环境声权重（2026-12-21）：按 `sectionAt(z,true).pool` 的 D 段 id 映射到已有 11 路环境层
+    const sec = String(o.section || '');
+    const dLeg = /^D([2-6])/.exec(sec);
+    if (dLeg) {
+      const k = dLeg[1];
+      if (k === '2') { // 农林路晚高峰：车流为主 + 办公/天桥底噪
+        w.bedCity = 0.46; w.bedTraffic = 0.38; w.bedAc = 0.10;
+        w.ambMainRoad = 0.58; w.ambBridge = 0.24; w.ambOffice = 0.16; w.ambNightStreet = 0.32;
+      } else if (k === '3') { // 华强北电子市场：市场人声 + 雨棚街
+        w.bedCity = 0.45; w.bedTraffic = 0.22; w.bedAc = 0.08;
+        w.ambMarket = sec.startsWith('D3b') ? 0.72 : 0.58; w.ambNightStreet = 0.44; w.ambConstruction = 0.18; w.ambMainRoad = 0.20;
+      } else if (k === '4') { // 侨城东大道/高架涵洞：高架回响 + 暴雨闷响
+        w.bedCity = 0.46; w.bedTraffic = 0.36; w.bedAc = 0.06;
+        w.ambMainRoad = 0.42; w.ambBridge = 0.68; w.ambConstruction = 0.28; w.ambNightStreet = 0.34;
+      } else if (k === '5') { // 沙尾雷暴夜市：大排档市场 + 夜街
+        w.bedCity = 0.44; w.bedTraffic = 0.14; w.bedAc = 0.06;
+        w.ambMarket = 0.96; w.ambNightStreet = 0.42; w.ambVillage = 0.26; w.ambConstruction = 0.08;
+      } else { // D6 白石洲台风深巷：村落窄巷 + 夜街风声
+        w.bedCity = 0.42; w.bedTraffic = 0.12; w.bedAc = 0.08;
+        w.ambVillage = 1.0; w.ambNightStreet = 0.30; w.ambConstruction = 0.06;
+      }
+    } else switch (o.section) {
       case 'S1':
         w.bedCity = 0.46; w.bedTraffic = 0.20; w.bedAc = 0.42;
         w.ambOffice = 0.72; w.ambNightStreet = 0.22; w.ambMainRoad = 0.16;
@@ -278,7 +299,8 @@ function ambienceWeights(o) {
   }
   if (rain > 0.02) {
     let rainW = HEAVY_RAIN_WEIGHT * Math.pow(rain, 1.1);
-    if (o.section === 'S4' && o.phase === 'playing') rainW *= 0.62; // 步行街有骑楼遮挡
+    const secId = String(o.section || '');
+    if ((o.section === 'S4' || secId === 'D3b') && o.phase === 'playing') rainW *= 0.62; // 步行街/雨棚街有骑楼遮挡
     if (o.section === 'S1' && o.phase === 'playing') rainW *= 0.78; // 园区楼宇遮挡
     w.ambHeavyRain = rainW;
     w.ambNightStreet = Math.max(w.ambNightStreet, 0.16 * rain);
@@ -1127,7 +1149,7 @@ export function createAudio() {
     const sp = Number(speedKmh);
     st.speedKmh = Number.isFinite(sp) ? Math.max(0, sp) : 0;
     st.load = clamp(Number(load) || 0, 0, 1);
-    if (opts.section) st.section = opts.section;
+    if (opts.section && opts.section !== st.section) { st.section = opts.section; ambDirty = true; mixDirty = true; }
     if (opts.pushing !== undefined) st.pushing = !!opts.pushing;
     if (opts.phase) st.phase = opts.phase;
     if (opts.paused !== undefined) st.paused = !!opts.paused;

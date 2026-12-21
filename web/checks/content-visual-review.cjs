@@ -7,14 +7,16 @@
 //   内容深度：事件总数 100（80 基础 + 20 新增）；20 个新事件逐条强制触发并选择 → 均能结算且写入对应事件见闻（65 条事件见闻）
 //   角色/画面：经典线 40 名 10 类行人 + 头发/帽子/反光背心/红领巾/鞋子/宠物狗/扫帚部件（ecology-review 同步断言）
 //   主角细节：雨夜骑行 → 雨披 + 车轮水雾 + 车灯（beam/pool）亮起；捏刹车 → 刹车灯光晕亮起、松刹恢复；雷暴闪电 → 可见分叉闪电出现
-//   长局场景变体：第 5 趟入夜雷暴 S4 步行街 → 夜市摊 6 摊 / 暖灯 / 蒸汽亮起；第 6 趟台风前 → 沙袋 / 雨布 / 倒伏单车 / 围挡
-// 产物：验收/M0/Web内容视觉-20261220/content-visual-review.json + shots/cv-*.png
+//   连续 5.6 km 长局（2026-12-21 现行）：D5 沙尾路·雷暴夜市（14 顶夜市棚 / 70 只灯泡 / 45 颗跨街串灯 + 入夜雷暴）；
+//                     D6 白石洲·台风前（村口牌坊/大榕树 / 26 处沙袋 / 6 处封店挡板 / 白石洲 7 号门口暖灯）
+// 产物：验收/M0/回归-<时间>/Web内容视觉/content-visual-review.json + shots/cv-*.png（不覆盖历史目录）
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', 'Web内容视觉-20261220');
+const OUT = evidenceDir('Web内容视觉');
 const SHOTS = path.join(OUT, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -178,51 +180,42 @@ async function main() {
     await cPage.evaluate(() => { window.__play.clearLightning(); });
     await cCtx.close();
 
-    // ================= 全程线：夜市摊 / 台风备防变体 + 截图 =================
+    // ================= 连续 5.6 km 长局：D5 沙尾夜市 / D6 白石洲台风前（现行路线，D2–D6 独立街区） =================
     const { ctx: lCtx, page: lPage } = await openPage('longvariants');
     await lPage.click('#btn-start-long', { timeout: 60000 });
     await sleep(700);
-    await lPage.evaluate(() => { const P = window.__play; P.setAutoEvents(false); P.setCollisions(false); P.setInvuln(99999); P.setSpeed(0); P.resetSave(); });
-    for (let leg = 1; leg <= 4; leg++) {
-      await lPage.evaluate(async () => { const P = window.__play; const sleep = ms => new Promise(r => setTimeout(r, ms)); P.teleport(-890, -7.15); P.setSpeed(0); await sleep(260); P.setInput({ throttle: 1, steer: 0 }); });
-      await lPage.waitForFunction((next) => { const st = window.__play.getState(); return st.leg === next + 1; }, leg, { timeout: 30000, polling: 100 }).catch(() => {});
-      await lPage.evaluate(() => window.__play.setInput({ throttle: 0, steer: 0 }));
-      await sleep(300);
-    }
-    // 现在进入第 5 趟（入夜雷暴）：切到深夜雷暴、停在 S4 步行街夜市摊旁
-    const leg5 = await lPage.evaluate(async () => {
+    await lPage.evaluate(() => { const P = window.__play; P.setAutoEvents(false); P.setCollisions(false); P.setInvuln(99999); P.setSpeed(0); });
+    // D5 沙尾路·雷暴夜市：真实传送到 D5（z≈-4150，沙尾夜市牌坊/棚区前），入夜雷暴
+    const d5 = await lPage.evaluate(async () => {
       const P = window.__play; const sleep = ms => new Promise(r => setTimeout(r, ms));
-      const mode = P.getModeInfo(); const st = P.getState();
+      P.teleport(-4150, -7.0); P.setSpeed(0); P.setInput({ throttle: 0, brake: 0 });
+      await sleep(3000);
       P.setClimate({ season: 'summer', time: 'night', weather: 'thunder' }, true);
-      P.teleport(-581, -6.9); P.setSpeed(0); P.setInput({ throttle: 0, brake: 0 });
-      await sleep(900); P.renderNow();
-      const d = P.streetDressingInfo();
-      return { leg: st.leg, legMode: mode.leg, condition: P.getClimate().selection ? P.getClimate().selection.weather : null, dressing: d, hud: P.getHud().routeZone };
+      await sleep(1100); P.stopDialogue(); P.playDialogue('story-d5', { stage: 5 }); await sleep(600); P.renderNow();
+      const st = P.getState(); const lw = P.longWorldInfo(); const dn = P.districtNow();
+      return { leg: st.leg, district: dn.district, longWorldCurrent: dn.longWorldCurrent, z: +st.z.toFixed(1), features: lw.features, condition: P.getClimate().selection ? P.getClimate().selection.weather : null, hud: P.getHud().routeZone };
     });
-    rec.metrics.longLeg5 = { leg: leg5.leg, condition: leg5.condition, market: leg5.dressing.nightMarket, typhoon: leg5.dressing.typhoonPrep.visible, hud: leg5.hud };
-    check('体量与重复度·长局第 5 趟入夜雷暴：夜市摊变体亮起（6 摊 / 18 只暖灯 / 2 盏暖光 intensity>0 / 30 个蒸汽粒子），台风备防未出现，章节为第 5/6 趟',
-      leg5.leg === 5 && leg5.dressing.nightMarket.visible === true && leg5.dressing.nightMarket.lit === true && leg5.dressing.nightMarket.stalls === 6 && leg5.dressing.nightMarket.bulbs === 18 && leg5.dressing.nightMarket.lights.every(x => x > 0) && leg5.dressing.nightMarket.steamPoints === 30 && leg5.dressing.typhoonPrep.visible === false && /第 5\/6 趟/.test(leg5.hud),
-      { leg: leg5.leg, hud: leg5.hud, condition: leg5.condition, market: leg5.dressing.nightMarket, typhoon: leg5.dressing.typhoonPrep.visible });
-    await shot(lPage, 'cv-05-第5趟-夜市摊亮灯.png', '全程线第 5 趟·入夜雷暴·S4 步行街：6 个夜市摊暖灯亮起 + 蒸汽 + 湿路反光');
+    rec.metrics.longD5 = d5;
+    check('体量与重复度·连续路线 D5 沙尾路雷暴夜市：进入第 5/6 段独立街区（longWorld current=5），14 顶夜市棚 / 70 只灯泡 / 45 颗跨街串灯 / 沙尾夜市牌坊就位，入夜雷暴生效',
+      d5.leg === 5 && d5.district === 5 && d5.longWorldCurrent === 5 && d5.features.marketStalls === 14 && d5.features.stallBulbs === 70 && d5.features.stringLights === 45 && d5.features.marketGate === 1 && d5.condition === 'thunder' && /第 5\/6 段/.test(d5.hud) && /沙尾/.test(d5.hud),
+      { leg: d5.leg, district: d5.district, longWorldCurrent: d5.longWorldCurrent, condition: d5.condition, hud: d5.hud, features: d5.features });
+    await shot(lPage, 'cv-05-D5沙尾-雷暴夜市.png', '连续路线 D5 沙尾路·入夜雷暴：沙尾夜市牌坊 + 14 顶彩色夜市棚 + 暖灯串 + 湿路反光');
 
-    // 冲线进第 6 趟台风前：台风备防变体
-    await lPage.evaluate(async () => { const P = window.__play; const sleep = ms => new Promise(r => setTimeout(r, ms)); P.teleport(-890, -7.15); P.setSpeed(0); await sleep(260); P.setInput({ throttle: 1, steer: 0 }); });
-    await lPage.waitForFunction(() => window.__play.getState().leg === 6, null, { timeout: 30000, polling: 100 }).catch(() => {});
-    await lPage.evaluate(() => window.__play.setInput({ throttle: 0, steer: 0 }));
-    await sleep(300);
-    const leg6 = await lPage.evaluate(async () => {
+    // D6 白石洲·台风前：传送到村口牌坊/大榕树前（z≈-4748），蓝调台风前
+    const d6 = await lPage.evaluate(async () => {
       const P = window.__play; const sleep = ms => new Promise(r => setTimeout(r, ms));
-      P.setClimate({ season: 'summer', time: 'night', weather: 'typhoon' }, true);
-      P.teleport(-132, -7.15); P.setSpeed(0); P.setInput({ throttle: 0, brake: 0 });
-      await sleep(900); P.renderNow();
-      const d = P.streetDressingInfo(); const st = P.getState();
-      return { leg: st.leg, condition: P.getClimate().selection ? P.getClimate().selection.weather : null, dressing: d, hud: P.getHud().routeZone };
+      P.teleport(-4748, -7.0); P.setSpeed(0); P.setInput({ throttle: 0, brake: 0 });
+      await sleep(3000);
+      P.setClimate({ season: 'summer', time: 'blue', weather: 'typhoon' }, true);
+      await sleep(1100); P.stopDialogue(); P.playDialogue('story-d6', { stage: 6 }); await sleep(600); P.renderNow();
+      const st = P.getState(); const lw = P.longWorldInfo(); const dn = P.districtNow();
+      return { leg: st.leg, district: dn.district, longWorldCurrent: dn.longWorldCurrent, z: +st.z.toFixed(1), features: lw.features, condition: P.getClimate().selection ? P.getClimate().selection.weather : null, hud: P.getHud().routeZone };
     });
-    rec.metrics.longLeg6 = { leg: leg6.leg, condition: leg6.condition, typhoon: leg6.dressing.typhoonPrep, market: leg6.dressing.nightMarket.visible, hud: leg6.hud };
-    check('体量与重复度·长局第 6 趟台风前：切到台风备防变体（沙袋 34 / 雨布 6 / 倒伏共享单车 7 / 警示围挡 8），夜市摊切走不重叠，章节为第 6/6 趟',
-      leg6.leg === 6 && leg6.dressing.typhoonPrep.visible === true && leg6.dressing.typhoonPrep.sandbags === 34 && leg6.dressing.typhoonPrep.tarps === 6 && leg6.dressing.typhoonPrep.fallenBikes === 7 && leg6.dressing.typhoonPrep.barriers === 8 && leg6.dressing.nightMarket.visible === false && /第 6\/6 趟/.test(leg6.hud),
-      { leg: leg6.leg, hud: leg6.hud, condition: leg6.condition, typhoon: leg6.dressing.typhoonPrep, market: leg6.dressing.nightMarket.visible });
-    await shot(lPage, 'cv-06-第6趟-台风备防.png', '全程线第 6 趟·台风前·老街糖水铺门口：沙袋 / 警示围挡 / 倒伏共享单车');
+    rec.metrics.longD6 = d6;
+    check('体量与重复度·连续路线 D6 白石洲台风前：进入第 6/6 段独立街区（longWorld current=6），村口牌坊/大榕树 + 26 处沙袋 / 6 处封店挡板 / 2 块台风预警牌 / 白石洲 7 号门口暖灯就位，台风前生效',
+      d6.leg === 6 && d6.district === 6 && d6.longWorldCurrent === 6 && d6.features.sandbagStacks === 26 && d6.features.shutterBoards === 6 && d6.features.banyanTrees === 1 && d6.features.villageGate === 1 && d6.features.homeDoorLight === 1 && d6.features.typhoonSigns === 2 && d6.condition === 'typhoon' && /第 6\/6 段/.test(d6.hud) && /白石洲/.test(d6.hud),
+      { leg: d6.leg, district: d6.district, longWorldCurrent: d6.longWorldCurrent, condition: d6.condition, hud: d6.hud, features: d6.features });
+    await shot(lPage, 'cv-06-D6白石洲-台风前.png', '连续路线 D6 白石洲·台风前：村口「白石洲」牌坊 + 大榕树 + 防台沙袋/封店挡板/预警牌');
     await lCtx.close();
   } catch (e) {
     rec.fatal = String(e && e.stack ? e.stack : e);

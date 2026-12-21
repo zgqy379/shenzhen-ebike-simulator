@@ -1,14 +1,15 @@
 // Web 成品线音频运行时回归（经典线 web/play/index.html + 真实地图城市线 web/play/city.html）
 //
 //   node web/checks/audio-review.cjs
-// 产物：验收/M0/Web声音补强-20261220/audio-review.json
+// 产物：验收/M0/回归-<时间>/Web声音补强/audio-review.json（默认独立目录，不覆盖历史证据）
 // 说明：无头浏览器 + 自动播放放行参数，跑真实 WebAudio 运行时（解码头、配乐五层、总线守卫、事件 cue、城市线五层接入）。
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', 'Web声音补强-20261220');
+const OUT_DIR = evidenceDir('Web声音补强');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const CHANNEL = process.env.PW_CHANNEL || 'msedge';
 const EXTRA_ARGS = (process.env.SZDQ_BROWSER_ARGS || '').split(',').filter(Boolean);

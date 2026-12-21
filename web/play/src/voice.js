@@ -1,6 +1,6 @@
-// 语音 / 多语种对白 / 口型层（2026-12-21 替换旧 8 句系统 SAPI）
-// 资产：assets/voice/*.ogg（text_to_audio_plus 定制的 12 位角色人声，32 段：6 街区剧情 × 中/粤/英 18 段 + 7 家店 × 中/粤 14 段），
-// 非系统 TTS；voice_manifest.json 记录文案/角色/语种，lip_sync.json 为 30fps 波形包络（openness 0..1 + viseme 0..3）。
+// 语音 / 多语种对白 / 口型层（2026-12-21 收口：63 段定制人声 / 14 说话人 / 中·粤·英各 21 段，替换旧 8 句系统 SAPI 与 32 段版本）
+// 资产：assets/voice/*.ogg（定制角色人声，63 段：6 街区剧情 × 中/粤/英 18 段 + 7 家店 × 中/粤/英 21 段
+// + 6 段主角独白 × 中/粤/英 18 段 + 2 处街坊吆喝 × 中/粤/英 6 段，14 位说话人），非系统 TTS；
 // 浏览器自动播放策略：只在用户手势（开始骑行/进店/切语种）后播放；被拦截时仍展示字幕与口型时间线，不阻塞骑行。
 const VOICE_ROOT = new URL('../assets/voice/', import.meta.url);
 const LANGS = ['zh', 'yue', 'en'];
@@ -26,6 +26,63 @@ function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catc
 
 const savedLang = safeStorageGet('szdq-voice-lang');
 if (savedLang && LANGS.includes(savedLang)) currentLang = savedLang;
+
+// 语音独立设置（2026-12-21）：语音音量独立于环境/配乐/SE，字幕开关持久化到 localStorage
+const SETTINGS_KEY = 'szdq-voice-settings-v1';
+const DEFAULT_VOICE_SETTINGS = { volume: 0.88, subtitles: true };
+function loadVoiceSettings() {
+  try {
+    const raw = JSON.parse(safeStorageGet(SETTINGS_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      const v = Number(raw.volume);
+      return {
+        volume: Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : DEFAULT_VOICE_SETTINGS.volume,
+        subtitles: raw.subtitles !== false
+      };
+    }
+  } catch (e) {}
+  return { ...DEFAULT_VOICE_SETTINGS };
+}
+let voiceSettings = loadVoiceSettings();
+function persistVoiceSettings() { safeStorageSet(SETTINGS_KEY, JSON.stringify(voiceSettings)); }
+export function getVoiceSettings() { return { ...voiceSettings }; }
+export function setVoiceVolume(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return { ...voiceSettings };
+  voiceSettings = { ...voiceSettings, volume: Math.max(0, Math.min(1, n)) };
+  persistVoiceSettings();
+  if (active && active.audio) { try { active.audio.volume = voiceSettings.volume; } catch (e) {} }
+  refreshVoiceSettingsUI();
+  return { ...voiceSettings };
+}
+export function setSubtitles(on) {
+  voiceSettings = { ...voiceSettings, subtitles: !!on };
+  persistVoiceSettings();
+  applySubtitleVisibility();
+  refreshVoiceSettingsUI();
+  return { ...voiceSettings };
+}
+function applySubtitleVisibility() {
+  ensureUi();
+  if (ui && ui.text) {
+    ui.text.style.display = voiceSettings.subtitles ? '' : 'none';
+    ui.text.setAttribute('aria-hidden', voiceSettings.subtitles ? 'false' : 'true');
+  }
+  if (ui && ui.layer) ui.layer.dataset.subtitles = voiceSettings.subtitles ? 'on' : 'off';
+}
+function refreshVoiceSettingsUI() {
+  if (typeof document === 'undefined') return;
+  const vol = document.getElementById('voice-vol');
+  const out = document.getElementById('voice-vol-out');
+  if (vol) vol.value = String(Math.round(voiceSettings.volume * 100));
+  if (out) out.textContent = `${Math.round(voiceSettings.volume * 100)}%`;
+  const sub = document.getElementById('btn-subtitle');
+  if (sub) {
+    sub.textContent = `对白字幕：${voiceSettings.subtitles ? '开' : '关'}`;
+    sub.setAttribute('aria-pressed', voiceSettings.subtitles ? 'true' : 'false');
+    sub.dataset.subtitles = voiceSettings.subtitles ? 'on' : 'off';
+  }
+}
 
 function clipSrc(file) { return new URL(file, VOICE_ROOT).href; }
 function normalizeLang(lang) { return LANGS.includes(lang) ? lang : currentLang; }
@@ -122,9 +179,9 @@ export function playVoice(name, opts = {}) { return playDialogue(name, opts); }
 
 export function getVoiceState() {
   if (typeof window !== 'undefined') {
-    window.__voiceDiag = { ...state, ready, lang: currentLang, clipCount: index.size };
+    window.__voiceDiag = { ...state, ready, lang: currentLang, clipCount: index.size, settings: { ...voiceSettings } };
   }
-  return { ...state, ready, lang: currentLang, clipCount: index.size };
+  return { ...state, ready, lang: currentLang, clipCount: index.size, settings: { ...voiceSettings } };
 }
 
 export function playDialogue(base, opts = {}) {
@@ -142,7 +199,7 @@ export function playDialogue(base, opts = {}) {
   let audio = null;
   try {
     audio = new Audio(clip.src);
-    audio.volume = Math.max(0, Math.min(1, opts.volume ?? 0.88));
+    audio.volume = Math.max(0, Math.min(1, opts.volume ?? voiceSettings.volume));
     const p = audio.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
   } catch (e) { audio = null; }
@@ -279,6 +336,16 @@ function ensureUi() {
       cycleVoiceLang();
     });
   }
+  const vol = document.getElementById('voice-vol');
+  if (vol && !vol.dataset.bound) {
+    vol.dataset.bound = '1';
+    vol.addEventListener('input', () => setVoiceVolume(Number(vol.value) / 100));
+  }
+  const sub = document.getElementById('btn-subtitle');
+  if (sub && !sub.dataset.bound) {
+    sub.dataset.bound = '1';
+    sub.addEventListener('click', (e) => { e.stopPropagation(); setSubtitles(!voiceSettings.subtitles); });
+  }
   ui = {
     layer, canvas: document.getElementById('dialogue-portrait'),
     speaker: document.getElementById('dialogue-speaker'),
@@ -288,9 +355,11 @@ function ensureUi() {
     progress: document.getElementById('dialogue-progress')
   };
   if (ui.canvas) ui.ctx = ui.canvas.getContext('2d');
+  applySubtitleVisibility();
+  refreshVoiceSettingsUI();
   return ui;
 }
-function buildUi() { ensureUi(); refreshLangButton(); }
+function buildUi() { ensureUi(); refreshLangButton(); refreshVoiceSettingsUI(); }
 
 function renderDialogueDom(a) {
   ensureUi();
@@ -301,11 +370,15 @@ function renderDialogueDom(a) {
   ui.lang.textContent = `语种 ${LANG_SHORT[a.resolvedLang] || a.resolvedLang}${a.fallback ? `（${LANG_LABEL[a.resolvedLang]}）` : ''}`;
   ui.lang.dataset.lang = a.resolvedLang;
   ui.lang.dataset.fallback = a.fallback ? '1' : '0';
-  ui.kind.textContent = a.kind === 'shop' ? '店头招呼' : (a.stage ? `第 ${a.stage} 段` : '路边对白');
+  ui.kind.textContent = a.kind === 'shop' ? '店头招呼'
+    : a.kind === 'mono' ? `主角独白${a.stage ? ` · 第 ${a.stage} 段` : ''}`
+    : a.kind === 'passer' ? '街坊吆喝'
+    : (a.stage ? `第 ${a.stage} 段` : '路边对白');
   ui.text.textContent = a.text;
   ui.progress.style.width = '0%';
   ui.layer.dataset.speaker = a.speaker;
   ui.layer.dataset.lang = a.resolvedLang;
+  applySubtitleVisibility();
   drawPortrait(a, 0, 0, 0, 0, false);
 }
 function updateDialogueDom(a, elapsed, open, shape) {
@@ -316,7 +389,7 @@ function updateDialogueDom(a, elapsed, open, shape) {
   ui.layer.dataset.mouthShape = String(shape);
 }
 
-// —— 口型立绘：Canvas 2D 12 位角色（发型/帽子/围裙/眼镜按角色区分），下颌与嘴型随包络帧变化 ——
+// —— 口型立绘：Canvas 2D 14 位角色（发型/帽子/围裙/眼镜按角色区分，含主角阿明与街坊阿姨），下颌与嘴型随包络帧变化 ——
 function drawPortrait(a, open, shape, frame, elapsed, ended) {
   ensureUi();
   if (!ui || !ui.ctx) return;

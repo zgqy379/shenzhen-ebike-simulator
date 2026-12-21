@@ -18,8 +18,9 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', 'Web模型精度-20261220');
+const OUT = evidenceDir('Web模型精度');
 const SHOTS = path.join(OUT, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));

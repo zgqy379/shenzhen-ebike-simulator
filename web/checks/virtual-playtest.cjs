@@ -12,8 +12,9 @@ const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', 'Web生态与体量-20261220');
+const OUT = evidenceDir('Web生态与体量');
 const SHOTS = path.join(OUT, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));

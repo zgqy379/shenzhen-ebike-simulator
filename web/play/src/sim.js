@@ -465,6 +465,9 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     eventTimer = (r[0] + rnd() * (r[1] - r[0])) * gapMul;
   }
 
+  // 规则类事件中，R01（走机动车道/逆行无人机）、R06（逆行被罚）、R04（误入步行街）由实际违规/进段检测触发，
+  // R03（闯红灯抓拍，Web 版无真实闯红灯判定）不参与随机抽取——否则守规骑行也会被随机罚款，破坏 0 罚款路线与归人六愿。
+  const POOL_SKIP = new Set(['R01', 'R03', 'R04', 'R06']);
   function pickAutoEvent() {
     const sec = sectionAt(st.z, st.long);
     const pool = SECTION_EVENT_POOLS[sec.pool || sec.id] || EVENT_CYCLE;
@@ -482,12 +485,15 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       for (let k = 0; k < pool.length; k++) {
         const idx = (eventCursor + k) % pool.length;
         const id = pool[idx];
-        if (id && id !== st.lastEventId && eventDoc(id) && ok(id)) { eventCursor = (idx + 1) % pool.length; return id; }
+        if (id && id !== st.lastEventId && !POOL_SKIP.has(id) && eventDoc(id) && ok(id)) { eventCursor = (idx + 1) % pool.length; return id; }
       }
     }
-    const id = EVENT_CYCLE[eventCursor % EVENT_CYCLE.length];
-    eventCursor++;
-    return id;
+    for (let k = 0; k < EVENT_CYCLE.length; k++) {
+      const idx = (eventCursor + k) % EVENT_CYCLE.length;
+      const id = EVENT_CYCLE[idx];
+      if (!POOL_SKIP.has(id) && id !== st.lastEventId && eventDoc(id)) { eventCursor = (idx + 1) % EVENT_CYCLE.length; return id; }
+    }
+    return EVENT_CYCLE[eventCursor++ % EVENT_CYCLE.length];
   }
 
   function openEvent(id, opts = {}) {

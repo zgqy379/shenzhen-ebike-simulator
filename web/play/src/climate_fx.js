@@ -187,6 +187,7 @@ export function createClimateFx(scene) {
   }
 
   return {
+    meshes: [petals.mesh, leaves.mesh, debris.mesh, motes.mesh, rainbow],
     update(dt, time, camera, opts = {}) {
       const season = opts.season || 'summer';
       const cond = opts.condition || 'clear';

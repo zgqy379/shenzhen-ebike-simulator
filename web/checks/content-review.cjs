@@ -3,20 +3,21 @@
 //   cd web/checks && node content-review.cjs
 //
 // 覆盖：
-//   经典线：见闻录总池 100 条（65 事件见闻 + 25 街坊见闻 + 10 全程线长局专属）完整/无重名；35 条街坊/长局见闻逐条可达（纯函数 evaluateCodex：路段/店铺/四季/五时段/天气/长局 6 趟+6 天气+归人六愿）
+//   经典线：见闻录总池 100 条（65 事件见闻 + 25 街坊见闻 + 10 全程线长局专属）完整/无重名；35 条街坊/长局见闻逐条可达（纯函数 evaluateCodex：路段/店铺/四季/五时段/天气/连续长局 6 段+6 天气+归人六愿）
 //   2026-12-20 内容深度补强：事件 80→100（新 20 事件各带 1 条见闻）、长局「归人六愿」+ 三愿/六愿两条见闻
 //           实机流程：走完 5 段触发 5 条路段见闻；依次进 7 家店买 1 份触发 7 条味道见闻；切气候 1.2 s 时累积器按季节/时段/天气正确累加
 //           7 个结局逐一无障碍触发（体面的一天 / 平凡的一天 / 狼狈的一天 / 罚款单 / 推车回家 / 今天不宜骑车 / 夜宵局）
 //   城市线：16 个打卡点全部盖章、8 个补给点全部歇脚、16 个路遇事件全部触发并记录；结算文案口径正确
 //           跨局「城市行记」去重合并（第 2 趟只打卡 1 个 → 累计仍 16，已骑 2 趟）
-// 产物：验收/M0/Web生态与体量-20261220/content-review.json
+// 产物：验收/M0/回归-<时间>/Web生态与体量/content-review.json（默认独立目录，不覆盖历史证据）
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', 'Web生态与体量-20261220');
+const OUT = evidenceDir('Web生态与体量');
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const CHANNEL = process.env.PW_CHANNEL || 'msedge';
@@ -81,14 +82,14 @@ async function main() {
     for (const k of ['spring', 'summer', 'autumn', 'winter']) unlock(evaluateCodex({ chronicle: [] }, { accum: { season: { [k]: CODEX_DWELL_SECONDS } } }));
     for (const k of ['day', 'golden', 'blue', 'night', 'late']) unlock(evaluateCodex({ chronicle: [] }, { accum: { time: { [k]: CODEX_DWELL_SECONDS } } }));
     for (const k of ['clear', 'cloudy', 'light-rain', 'storm', 'thunder', 'typhoon', 'humid']) unlock(evaluateCodex({ chronicle: [] }, { accum: { condition: { [k]: CODEX_DWELL_SECONDS } } }));
-    // 全程线长局专属 10 条：只有 long=true 且完成 6 趟 / 集齐 6 种天气 / 完成 6 个心愿才解锁
+    // 连续长局专属 10 条：只有 long=true 且完成 6 段 / 集齐 6 种天气 / 完成 6 个心愿才解锁
     const WISHES6 = ['wish-sugar', 'wish-tea', 'wish-ball', 'wish-safe', 'wish-conv', 'wish-home'];
     const longFull = evaluateCodex({ chronicle: [], visitedSections: [], shopsVisited: [], long: true, legsCompleted: 6, longWeathers: ['clear', 'cloudy', 'light-rain', 'storm', 'thunder', 'typhoon'], wishesDone: WISHES6 }, { accum: {} });
     unlock(longFull);
     const missingCodex = CODEX_ENTRIES.filter(e => !reachable.has(e.id)).map(e => e.id);
     const belowDwell = evaluateCodex({ chronicle: [] }, { accum: { season: { spring: CODEX_DWELL_SECONDS - 0.1 }, time: { day: 5 }, condition: { clear: 19.9 } } }).length;
     const alreadyHave = evaluateCodex({ chronicle: [codexTitles[0]], visitedSections: ['S1'], shopsVisited: [] }, { accum: {} }).filter(e => e.title === codexTitles[0]).length;
-    // 边界：短线不误解锁长局条目；长局只到第 1 趟只解锁 long-leg1；完成 3 个心愿只解锁三愿、不误解锁六愿
+    // 边界：短线不误解锁长局条目；连续长局只到第 1 段只解锁 long-leg1；完成 3 个心愿只解锁三愿、不误解锁六愿
     const shortNoLong = evaluateCodex({ chronicle: [], long: false, legsCompleted: 6, longWeathers: ['clear', 'cloudy', 'light-rain', 'storm', 'thunder', 'typhoon'], wishesDone: WISHES6 }, { accum: {} }).filter(e => e.id.startsWith('long-')).length;
     const longLeg1Only = evaluateCodex({ chronicle: [], long: true, legsCompleted: 1, longWeathers: ['clear'], wishesDone: ['wish-sugar'] }, { accum: {} }).filter(e => e.id.startsWith('long-')).map(e => e.id).join(',');
     const wishEdge = evaluateCodex({ chronicle: [], long: true, legsCompleted: 3, longWeathers: ['clear', 'cloudy', 'light-rain'], wishesDone: WISHES6.slice(0, 3) }, { accum: {} }).filter(e => e.id.startsWith('long-wish')).map(e => e.id).join(',');
@@ -97,7 +98,7 @@ async function main() {
       missingCodex.length === 0 && reachable.size === 35 && belowDwell === 0 && alreadyHave === 0 && longFull.length === 10 && shortNoLong === 0 && longLeg1Only === 'long-leg1' && wishEdge === 'long-wish3',
       { reached: reachable.size, missing: missingCodex, belowDwell, alreadyHave, longFull: longFull.length, shortNoLong, longLeg1Only, wishEdge });
     const wishInfo = await cPage.evaluate(async () => { const m = await import('./src/sim.js'); return m.LONG_LEGS.map(l => ({ leg: l.leg, id: l.wish && l.wish.id, kind: l.wish && l.wish.kind, shop: l.wish && l.wish.shop, title: l.wish && l.wish.title, hint: l.wish && l.wish.hint })); });
-    check('全程·归人六愿：6 趟各 1 个顺路心愿（4 趟买店 + 1 趟平安 + 1 趟好心情到家），id 唯一、标题/提示非空',
+    check('全程·归人六愿：连续 6 段各 1 个顺路心愿（4 段买店 + 1 段平安 + 1 段好心情到家），id 唯一、标题/提示非空',
       wishInfo.length === 6 && new Set(wishInfo.map(w => w.id)).size === 6 && wishInfo.every(w => w.id && w.title && w.hint && w.title.length >= 4) && wishInfo.filter(w => w.kind === 'buy').length === 4 && wishInfo.some(w => w.kind === 'safe') && wishInfo.some(w => w.kind === 'home'),
       wishInfo.map(w => `${w.leg}:${w.id}:${w.kind}${w.shop ? ':' + w.shop : ''}`));
 

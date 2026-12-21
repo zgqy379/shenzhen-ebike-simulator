@@ -62,3 +62,4 @@ Also used for the Web build: `web/showcase/assets/models/scooter_sf3d_8k.glb` (e
 ## 7. 音频
 
 - `音频/M1五层/`、`音频/电机声/`、`game/Assets/Resources/Audio/`、`web/play/audio/` 下的全部电机声、环境声、事件音、UI 音与配乐均为本项目程序化合成（`tools/audio/`），不含第三方采样。
+- `web/play/assets/voice/` 下 63 段角色人声（`voice_manifest.json` version 3，14 位说话人，中/粤/英，总 485.0 s）由本项目使用定制语音生成工具制作（非系统 TTS），文案、角色与生成记录见 `web/checks/build_voice_assets.py`；旧 32 段版本与 8 个 Windows SAPI WAV 已移除。边界：未做人耳试听与母语审校；正式商店上架前需按目标平台对合成语音的披露规则确认。

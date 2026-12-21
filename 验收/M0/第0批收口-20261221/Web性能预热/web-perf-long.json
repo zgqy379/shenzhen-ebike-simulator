@@ -1,0 +1,362 @@
+{
+  "ranAt": "2026-12-21T09:26:03.250Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "预热：D2–D6 五个街区在后台全部预热完成，各自有编译耗时与纹理上传记录",
+      "ok": true,
+      "detail": {
+        "done": [
+          {
+            "district": 2,
+            "ms": 135.4,
+            "textures": 17,
+            "programs": 2
+          },
+          {
+            "district": 3,
+            "ms": 25.7,
+            "textures": 23,
+            "programs": 2
+          },
+          {
+            "district": 4,
+            "ms": 19.6,
+            "textures": 18,
+            "programs": 2
+          },
+          {
+            "district": 5,
+            "ms": 20.5,
+            "textures": 26,
+            "programs": 2
+          },
+          {
+            "district": 6,
+            "ms": 19.9,
+            "textures": 16,
+            "programs": 2
+          }
+        ],
+        "totalMs": 221.1,
+        "textures": 100,
+        "warmWaitMs": 11418
+      }
+    },
+    {
+      "name": "首帧预算：加载到 ready ≤ 15 s；菜单首帧 renderMsAvg ≤ 30 ms；D1 起步 calls ≤ 2600 / tris ≤ 3.2M",
+      "ok": true,
+      "detail": {
+        "readyMs": 13961,
+        "menu": {
+          "renderMsAvg": 26,
+          "calls": 1136,
+          "tris": 2086617,
+          "fps": 0,
+          "autoDegraded": false
+        }
+      }
+    },
+    {
+      "name": "D1 起步帧率：进入长局前 3 s 平均 ≥ 20 fps，未触发自动降档",
+      "ok": true,
+      "detail": {
+        "fpsSamples": [
+          36,
+          36.3,
+          37.7,
+          31.3,
+          34.7,
+          34.9
+        ],
+        "avgFps": 35.1,
+        "autoDegraded": false
+      }
+    },
+    {
+      "name": "D2–D6 首次切入：5 个街区都真实进入，切入后 2.6 s 帧间隔 p95 ≤ 50 ms、平均帧率 ≥ 25 fps、单街区 calls ≤ 800 / tris ≤ 900k（D2 含高层天际线实测约 82 万面）",
+      "ok": true,
+      "detail": {
+        "entries": [
+          {
+            "district": 2,
+            "entered": true,
+            "p50": 16.6,
+            "p95": 25,
+            "max": 191.9,
+            "over50": 2,
+            "avgFps": 64.5,
+            "calls": 249,
+            "tris": 176359
+          },
+          {
+            "district": 3,
+            "entered": true,
+            "p50": 16.6,
+            "p95": 25,
+            "max": 58.4,
+            "over50": 1,
+            "avgFps": 67.5,
+            "calls": 422,
+            "tris": 224627
+          },
+          {
+            "district": 4,
+            "entered": true,
+            "p50": 16.7,
+            "p95": 25.1,
+            "max": 75.1,
+            "over50": 1,
+            "avgFps": 59.6,
+            "calls": 372,
+            "tris": 220665
+          },
+          {
+            "district": 5,
+            "entered": true,
+            "p50": 16.7,
+            "p95": 25,
+            "max": 50.1,
+            "over50": 1,
+            "avgFps": 64.9,
+            "calls": 380,
+            "tris": 226385
+          },
+          {
+            "district": 6,
+            "entered": true,
+            "p50": 16.6,
+            "p95": 17.4,
+            "max": 33.3,
+            "over50": 0,
+            "avgFps": 68.4,
+            "calls": 484,
+            "tris": 323699
+          }
+        ]
+      }
+    },
+    {
+      "name": "稳定性：性能测量全程 0 控制台错误 / 0 页异常 / 0 失败请求，无自动降档",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedResponses": []
+      }
+    }
+  ],
+  "logs": [
+    "[warm] D2 135.4ms tex=17 prog=2",
+    "[warm] D3 25.7ms tex=23 prog=2",
+    "[warm] D4 19.6ms tex=18 prog=2",
+    "[warm] D5 20.5ms tex=26 prog=2",
+    "[warm] D6 19.9ms tex=16 prog=2"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "metrics": {
+    "url": "http://127.0.0.1:59962/web/play/index.html?seed=20261221&nosw=1&autoq=0",
+    "load": {
+      "readyMs": 13961,
+      "warmWaitMs": 11418,
+      "warm": {
+        "done": [
+          {
+            "district": 2,
+            "ms": 135.4,
+            "textures": 17,
+            "programs": 2
+          },
+          {
+            "district": 3,
+            "ms": 25.7,
+            "textures": 23,
+            "programs": 2
+          },
+          {
+            "district": 4,
+            "ms": 19.6,
+            "textures": 18,
+            "programs": 2
+          },
+          {
+            "district": 5,
+            "ms": 20.5,
+            "textures": 26,
+            "programs": 2
+          },
+          {
+            "district": 6,
+            "ms": 19.9,
+            "textures": 16,
+            "programs": 2
+          }
+        ],
+        "ms": 221.1,
+        "textures": 100
+      },
+      "warmLogs": [
+        "[warm] D2 135.4ms tex=17 prog=2",
+        "[warm] D3 25.7ms tex=23 prog=2",
+        "[warm] D4 19.6ms tex=18 prog=2",
+        "[warm] D5 20.5ms tex=26 prog=2",
+        "[warm] D6 19.9ms tex=16 prog=2"
+      ]
+    },
+    "menuFrame": {
+      "renderMsAvg": 26,
+      "calls": 1136,
+      "tris": 2086617,
+      "fps": 0,
+      "autoDegraded": false
+    },
+    "programsAfterWarm": 150,
+    "d1": {
+      "fpsSamples": [
+        36,
+        36.3,
+        37.7,
+        31.3,
+        34.7,
+        34.9
+      ],
+      "avgFps": 35.1,
+      "calls": 2507,
+      "tris": 3061651,
+      "autoDegraded": false
+    },
+    "entries": [
+      {
+        "district": 2,
+        "entered": true,
+        "boundary": -895,
+        "atEntry": {
+          "calls": 588,
+          "tris": 330487,
+          "fps": 71.9
+        },
+        "frameDelta": {
+          "n": 238,
+          "avg": 15.5,
+          "p50": 16.6,
+          "p95": 25,
+          "max": 191.9,
+          "over50": 2
+        },
+        "fpsEnd": 81.8,
+        "z": -911,
+        "districtNow": 2,
+        "calls": 249,
+        "tris": 176359,
+        "allWindowMax": 191.9
+      },
+      {
+        "district": 3,
+        "entered": true,
+        "boundary": -1832,
+        "atEntry": {
+          "calls": 286,
+          "tris": 173093,
+          "fps": 89.8
+        },
+        "frameDelta": {
+          "n": 245,
+          "avg": 14.82,
+          "p50": 16.6,
+          "p95": 25,
+          "max": 58.4,
+          "over50": 1
+        },
+        "fpsEnd": 69.9,
+        "z": -1854.8,
+        "districtNow": 3,
+        "calls": 422,
+        "tris": 224627,
+        "allWindowMax": 58.4
+      },
+      {
+        "district": 4,
+        "entered": true,
+        "boundary": -2769,
+        "atEntry": {
+          "calls": 434,
+          "tris": 234219,
+          "fps": 76.6
+        },
+        "frameDelta": {
+          "n": 217,
+          "avg": 16.77,
+          "p50": 16.7,
+          "p95": 25.1,
+          "max": 75.1,
+          "over50": 1
+        },
+        "fpsEnd": 65.4,
+        "z": -2791.8,
+        "districtNow": 4,
+        "calls": 372,
+        "tris": 220665,
+        "allWindowMax": 75.1
+      },
+      {
+        "district": 5,
+        "entered": true,
+        "boundary": -3706,
+        "atEntry": {
+          "calls": 380,
+          "tris": 226385,
+          "fps": 78
+        },
+        "frameDelta": {
+          "n": 236,
+          "avg": 15.42,
+          "p50": 16.7,
+          "p95": 25,
+          "max": 50.1,
+          "over50": 1
+        },
+        "fpsEnd": 73.4,
+        "z": -3719.7,
+        "districtNow": 5,
+        "calls": 380,
+        "tris": 226385,
+        "allWindowMax": 158.5
+      },
+      {
+        "district": 6,
+        "entered": true,
+        "boundary": -4643,
+        "atEntry": {
+          "calls": 268,
+          "tris": 196855,
+          "fps": 83.5
+        },
+        "frameDelta": {
+          "n": 250,
+          "avg": 14.62,
+          "p50": 16.6,
+          "p95": 17.4,
+          "max": 33.3,
+          "over50": 0
+        },
+        "fpsEnd": 70.2,
+        "z": -4656.8,
+        "districtNow": 6,
+        "calls": 484,
+        "tris": 323699,
+        "allWindowMax": 33.3
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

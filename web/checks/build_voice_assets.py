@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""构建 5.6 km 连续长局的定制多语种语音清单与口型包络（2026-12-21）。
-
-输入：raw WAV 目录（text_to_audio_plus 定制人声产物，非系统 TTS），文件名 <clip>.wav
-输出：web/play/assets/voice/voice_manifest.json + lip_sync.json（由本脚本按 30fps 从波形计算 openness/viseme）
-用法：python web/checks/build_voice_assets.py <raw_wav_dir> <out_dir>
-编码：32 个 OGG 由原始 WAV 用 ffmpeg 逐条转 mono / 32000 Hz / Vorbis q4，并做响度与峰值归一化
-      （-af "loudnorm=I=-18:TP=-1.5:LRA=9,alimiter=limit=0.55:level=false:attack=5:release=80" -ar 32000 -ac 1 -c:a libvorbis -q:a 4）
-      未加 limiter 时多个片段 Ogg 解码峰值会超过 0 dBFS 被 audio-objective 判削波。
+"""构建 5.6 km 连续长局的定制多语种语音清单与口型包络（2026-12-21，v3：63 段）。
 """
+# 输入：raw WAV 目录（text_to_audio_plus / audio_to_audio_plus 定制人声产物，非系统 TTS），文件名 <clip>.wav
+# 输出：web/play/assets/voice/voice_manifest.json + lip_sync.json（由本脚本按 30fps 从波形计算 openness/viseme）
+# 用法：python web/checks/build_voice_assets.py <raw_wav_dir> <out_dir>
+# 编码：63 个 OGG 由原始 WAV 用 ffmpeg 逐条转 mono / 32000 Hz / Vorbis q4，并做响度与峰值归一化
+#       （-af "loudnorm=I=-18:TP=-1.5:LRA=9,alimiter=limit=0.55:level=false:attack=5:release=80" -ar 32000 -ac 1 -c:a libvorbis -q:a 4）
+#       未加 limiter 时多个片段 Ogg 解码峰值会超过 0 dBFS 被 audio-objective 判削波。
+#       2026-12-21 v3 增补：7 家店英文语音（参考原店员音色）、6 街区 × 中/粤/英 主角独白（18 段）、2 处街坊吆喝 × 3 语（6 段）。
+# """
 import json
 import math
 import os
@@ -28,6 +29,8 @@ SPEAKERS = {
     'noodle_aunt': {'name': '肠粉王阿姨', 'role': '沙尾肠粉王', 'color': '#f59e0b', 'hair': '#374151', 'skin': '#e0b48e', 'style': 'bun'},
     'conv_clerk': {'name': '便利店夜班小哥', 'role': '沙尾 24H 便利店', 'color': '#0284c7', 'hair': '#1f2937', 'skin': '#edc4a0', 'style': 'short'},
     'bbq_pang': {'name': '烧烤胖哥', 'role': '沙尾不夜城烧烤', 'color': '#dc2626', 'hair': '#111827', 'skin': '#d4a373', 'style': 'short'},
+    'me': {'name': '阿明', 'role': '下班路上的主角', 'color': '#f6b51d', 'hair': '#1f2937', 'skin': '#e8bd96', 'style': 'short'},
+    'passer': {'name': '街坊阿姨', 'role': '华强北 / 沙尾路边街坊', 'color': '#0d9488', 'hair': '#4b5563', 'skin': '#e0b48e', 'style': 'bun'},
 }
 
 # (base_id, lang, speaker, kind, ref, source_url, text)
@@ -64,6 +67,40 @@ CLIPS = [
     ('shop-conv', 'yue', 'conv_clerk', 'shop', 'conv', 'https://aka.doubaocdn.com/s/udBrEVpP8R', '欢迎光临，咁夜仲喺度跑？热豆浆帮你装好喇，慢行！'),
     ('shop-bbq', 'zh', 'bbq_pang', 'shop', 'bbq', 'https://aka.doubaocdn.com/s/sY3MRweEKc', '烤肠给你烤焦香一点，路上小心，回去早点睡！'),
     ('shop-bbq', 'yue', 'bbq_pang', 'shop', 'bbq', 'https://aka.doubaocdn.com/s/4x7gOL4XCO', '烤肠帮你烤焦香啲，路上小心，返去早啲瞓！'),
+    # ---- 2026-12-21 v3：7 家店英文语音（audio_to_audio_plus 参考原店员音色，非系统 TTS） ----
+    ('shop-sugar', 'en', 'apo', 'shop', 'sugar', 'https://aka.doubaocdn.com/s/x00i21r7vj', "The sesame paste is fresh off the stove, five yuan a bowl. Have it while it's hot before you go."),
+    ('shop-tea', 'en', 'tea_clerk', 'shop', 'tea', 'https://aka.doubaocdn.com/s/YOGUrmz8zV', "Your hand-smashed lemon tea is ready — less ice, extra sweet. Bring it to Xiaolin!"),
+    ('shop-ball', 'en', 'meat_shop', 'shop', 'ball', 'https://aka.doubaocdn.com/s/tuweE6VXUn', "Chaoshan beef balls, fresh out of the pot. Careful, they're hot!"),
+    ('shop-rice', 'en', 'rice_clerk', 'shop', 'rice', 'https://aka.doubaocdn.com/s/sClShy12B3', "Longjiang braised pork rice, slow-cooked and full of flavor. Let me add an extra spoon of gravy for you!"),
+    ('shop-noodle', 'en', 'noodle_aunt', 'shop', 'noodle', 'https://aka.doubaocdn.com/s/xw2ePa1Yme', "Egg rice rolls, steamed to order. Silky smooth — eat them while they're hot!"),
+    ('shop-conv', 'en', 'conv_clerk', 'shop', 'conv', 'https://aka.doubaocdn.com/s/afoiyEVDiV', "Welcome in! Still riding this late? Your hot soy milk is packed. Take care!"),
+    ('shop-bbq', 'en', 'bbq_pang', 'shop', 'bbq', 'https://aka.doubaocdn.com/s/TiOopU6i79', "I grilled your sausage extra crispy. Ride safe, and get home early to sleep!"),
+    # ---- v3：6 街区主角独白（中 / 粤 / 英 18 段，audio_to_audio_plus 参考同一条主音色） ----
+    ('mono-d1', 'zh', 'me', 'mono', 'd1', 'https://aka.doubaocdn.com/s/jqZCpQRsm5', '终于收工了。今晚不赶时间，顺着这条路，慢慢骑回白石洲。'),
+    ('mono-d2', 'zh', 'me', 'mono', 'd2', 'https://aka.doubaocdn.com/s/wGF45hU3Nx', '前面是农林路，天桥底下穿过去，跟着车流慢慢走，别抢道。'),
+    ('mono-d3', 'zh', 'me', 'mono', 'd3', 'https://aka.doubaocdn.com/s/oLmwc1MKU7', '华强北到了，下雨路滑，过了牌坊记得下车推行。'),
+    ('mono-d4', 'zh', 'me', 'mono', 'd4', 'https://aka.doubaocdn.com/s/IU4zHGhzbX', '侨城东的暴雨真大，涵洞积水了，走旁边高基带稳一点。'),
+    ('mono-d5', 'zh', 'me', 'mono', 'd5', 'https://aka.doubaocdn.com/s/QJQPL6Gkkz', '沙尾夜市还亮着灯，雷暴天，慢一点，前面的巷子窄。'),
+    ('mono-d6', 'zh', 'me', 'mono', 'd6', 'https://aka.doubaocdn.com/s/tDOIGwKDwZ', '白石洲到了，村口大榕树右转，家就在巷子尽头。'),
+    ('mono-d1', 'yue', 'me', 'mono', 'd1', 'https://aka.doubaocdn.com/s/PPCn7CCkcR', '终于收工啦。今晚唔赶时间，顺住呢条路，慢慢骑返白石洲。'),
+    ('mono-d2', 'yue', 'me', 'mono', 'd2', 'https://aka.doubaocdn.com/s/GWcJ2hAAE3', '前面系农林路，天桥底穿过去，跟住车流慢慢行，唔好抢道。'),
+    ('mono-d3', 'yue', 'me', 'mono', 'd3', 'https://aka.doubaocdn.com/s/GIbpQR1b20', '华强北到喇，落雨路滑，过咗牌坊记得落车推住行。'),
+    ('mono-d4', 'yue', 'me', 'mono', 'd4', 'https://aka.doubaocdn.com/s/S3N3MVZYru', '侨城东暴雨咁大，涵洞积水喇，行旁边高基带稳阵啲。'),
+    ('mono-d5', 'yue', 'me', 'mono', 'd5', 'https://aka.doubaocdn.com/s/CocxxiQc4n', '沙尾夜市仲亮紧灯，雷暴天，慢啲，前面啲巷好窄。'),
+    ('mono-d6', 'yue', 'me', 'mono', 'd6', 'https://aka.doubaocdn.com/s/CFi9SSzVVQ', '白石洲到喇，村口大榕树转右，屋企就喺巷仔尽头。'),
+    ('mono-d1', 'en', 'me', 'mono', 'd1', 'https://aka.doubaocdn.com/s/FZrSVG1Ttz', "Finally off work. No rush tonight — I'll just cruise back to Baishizhou along this road."),
+    ('mono-d2', 'en', 'me', 'mono', 'd2', 'https://aka.doubaocdn.com/s/k6JY2e689B', "This is Nonglin Road. Go under the footbridge and ride with the flow — don't fight the traffic."),
+    ('mono-d3', 'en', 'me', 'mono', 'd3', 'https://aka.doubaocdn.com/s/apkEby5ZvC', "Huaqiangbei already. The road's slippery in the rain — get off and push past the arch."),
+    ('mono-d4', 'en', 'me', 'mono', 'd4', 'https://aka.doubaocdn.com/s/K7VVdtmmee', 'The rain in Qiaocheng East is heavy, and the underpass is flooded. Take the raised path beside it.'),
+    ('mono-d5', 'en', 'me', 'mono', 'd5', 'https://aka.doubaocdn.com/s/pNHgKpIntY', 'Shawei night market lights are still on. Thunderstorm tonight — slow down, the alley ahead is narrow.'),
+    ('mono-d6', 'en', 'me', 'mono', 'd6', 'https://aka.doubaocdn.com/s/So1OBraU3X', 'Baishizhou. Turn right at the old banyan by the village gate — home is at the end of the lane.'),
+    # ---- v3：2 处街坊吆喝（中 / 粤 / 英 6 段，audio_to_audio_plus 参考同一条街坊阿姨音色） ----
+    ('passer-d3', 'zh', 'passer', 'passer', 'd3', 'https://aka.doubaocdn.com/s/rmwtwkhQUq', '下雨咯——快回家吧，前面雨棚底下淋不到雨！'),
+    ('passer-d3', 'yue', 'passer', 'passer', 'd3', 'https://aka.doubaocdn.com/s/5QAHcxJVxS', '落雨咯——快啲返屋企啦，前面雨棚底唔会淋湿㗎！'),
+    ('passer-d3', 'en', 'passer', 'passer', 'd3', 'https://aka.doubaocdn.com/s/Q5M62Y2FVt', "It's raining! Head home quick — the awning up ahead will keep you dry!"),
+    ('passer-d5', 'zh', 'passer', 'passer', 'd5', 'https://aka.doubaocdn.com/s/y8r7I0LTbf', '新鲜滚热辣的砂锅粥，最后一锅啦，过来吃碗再走！'),
+    ('passer-d5', 'yue', 'passer', 'passer', 'd5', 'https://aka.doubaocdn.com/s/uMtX6RpVmy', '新鲜滚热辣嘅砂锅粥，最后一煲啦，埋嚟食碗先走啦！'),
+    ('passer-d5', 'en', 'passer', 'passer', 'd5', 'https://aka.doubaocdn.com/s/WPlaPalFdL', 'Fresh hot claypot porridge, last pot of the night! Come grab a bowl before you go!'),
 ]
 
 
@@ -147,9 +184,9 @@ def main():
             'frames': len(env['open']),
         })
     manifest = {
-        'version': 2,
+        'version': 3,
         'route': '5.6km-continuous',
-        'generator': 'text_to_audio_plus（定制角色人声，非系统 TTS）',
+        'generator': 'text_to_audio_plus / audio_to_audio_plus（定制角色人声，非系统 TTS）',
         'builtAt': '2026-12-21',
         'languages': [
             {'id': 'zh', 'label': '中文', 'button': '中/EN'},
@@ -162,6 +199,8 @@ def main():
             'clipCount': len(clips),
             'storyClips': sum(1 for c in clips if c['kind'] == 'story'),
             'shopClips': sum(1 for c in clips if c['kind'] == 'shop'),
+            'monoClips': sum(1 for c in clips if c['kind'] == 'mono'),
+            'passerClips': sum(1 for c in clips if c['kind'] == 'passer'),
             'totalDuration': round(sum(c['duration'] for c in clips), 2),
             'distinctSpeakers': len(set(c['speaker'] for c in clips)),
         },

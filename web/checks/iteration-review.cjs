@@ -13,8 +13,9 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', '迭代闭环');
+const OUT = evidenceDir('迭代闭环');
 const SHOTS = path.join(OUT, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -91,8 +92,8 @@ async function classicDesktop(browser, base) {
   const w0 = await page.evaluate(() => window.__play.getState().wallet);
   const shopAnchor = await page.evaluate(() => ({ info: window.__play.shopAnchorInfo(), hl: window.__play.shopHighlightInfo(), promptVis: !document.getElementById('shop-prompt').classList.contains('hidden'), promptText: document.getElementById('shop-prompt').textContent }));
   metrics.classicShopAnchor = shopAnchor;
-  check('C-13 经典店铺气泡锚定门头：投影点取门头上沿（非路中央/车尾），气泡位于锚点上方 12px 且箭指锚点；当前目标店铺门头出现高亮（7 家描边就位）',
-    shopAnchor.promptVis && shopAnchor.info.anchor && shopAnchor.info.anchor.spot === 'sugar' && shopAnchor.info.dataset && shopAnchor.info.dataset.clamped === 'false' && Math.abs(shopAnchor.info.anchor.rawY - shopAnchor.info.anchor.y) <= 1 && Math.abs(shopAnchor.info.rect.cx - shopAnchor.info.anchor.x) <= 2 && Math.abs((shopAnchor.info.anchor.y - 12) - shopAnchor.info.rect.bottom) <= 2 && shopAnchor.info.anchor.y < 480 && shopAnchor.hl.count === 7 && shopAnchor.hl.target === 'sugar' && shopAnchor.hl.visible.includes('sugar') && shopAnchor.hl.visibleMat === true, { anchor: shopAnchor.info.anchor, rect: shopAnchor.info.rect, dataset: shopAnchor.info.dataset, hl: shopAnchor.hl });
+  check('C-13 经典店铺气泡锚定门头：投影点取门头上沿（非路中央/车尾），气泡位于锚点上方 12px 且箭指锚点；当前目标店铺门头出现高亮（7 家经典 + 7 家长局共 13 家描边就位，糖水同位）',
+    shopAnchor.promptVis && shopAnchor.info.anchor && shopAnchor.info.anchor.spot === 'sugar' && shopAnchor.info.dataset && shopAnchor.info.dataset.clamped === 'false' && Math.abs(shopAnchor.info.anchor.rawY - shopAnchor.info.anchor.y) <= 1 && Math.abs(shopAnchor.info.rect.cx - shopAnchor.info.anchor.x) <= 2 && Math.abs((shopAnchor.info.anchor.y - 12) - shopAnchor.info.rect.bottom) <= 2 && shopAnchor.info.anchor.y < 480 && shopAnchor.hl.count === 13 && shopAnchor.hl.target === 'sugar' && shopAnchor.hl.visible.some(k => k === 'sugar' || k.startsWith('sugar@')) && shopAnchor.hl.visibleMat === true, { anchor: shopAnchor.info.anchor, rect: shopAnchor.info.rect, dataset: shopAnchor.info.dataset, hl: shopAnchor.hl });
   await page.keyboard.press('e'); await sleep(350);
   const shop1 = await page.evaluate(() => ({ vis: !document.getElementById('shop-screen').classList.contains('hidden'), name: document.getElementById('shop-name').textContent, btns: [...document.querySelectorAll('#shop-choices .shop-choice')].map(b => b.textContent.trim()), desc: (document.getElementById('shop-desc') || {}).textContent || '', wallet: window.__play.getState().wallet, cancel: !!document.getElementById('btn-shop-cancel') }));
   check('C-08 店铺选择层：按 E 弹出面板（店名 + 分层商品 2 项：小吃·芝麻糊 / 饮料·杨枝甘露 + 不买出口，无冗余取消钮），确认前钱包不变', shop1.vis && shop1.name.includes('糖水') && shop1.btns.length === 3 && shop1.btns[0].includes('小吃') && shop1.btns[0].includes('芝麻糊') && shop1.btns[1].includes('饮料') && shop1.btns[1].includes('杨枝甘露') && shop1.btns[2].includes('看看') && shop1.wallet === w0 && shop1.cancel === false && /2 种可选/.test(shop1.desc), shop1);
@@ -107,7 +108,7 @@ async function classicDesktop(browser, base) {
   const mark = await page.evaluate(() => ({ n: document.querySelectorAll('#shop-marks .shop-mark').length, txt: [...document.querySelectorAll('#shop-marks .shop-mark')].map(e => e.textContent.trim()) }));
   check('C-10b 已购店铺在门头位置显示「已购」标记（#shop-marks 层）', mark.n >= 1 && mark.txt.some(s => s.includes('已购')), mark);
   const hlBuy = await page.evaluate(() => window.__play.shopHighlightInfo());
-  check('C-13b 已购店铺门头高亮保持常亮（visited 含 sugar 且高亮可见），不随进店气泡关闭而消失', hlBuy.visited.includes('sugar') && hlBuy.visible.includes('sugar') && hlBuy.visibleMat === true, hlBuy);
+  check('C-13b 已购店铺门头高亮保持常亮（visited 含 sugar 且高亮可见），不随进店气泡关闭而消失', hlBuy.visited.includes('sugar') && hlBuy.visible.some(k => k === 'sugar' || k.startsWith('sugar@')) && hlBuy.visibleMat === true, hlBuy);
   // 暂停面板行程数据
   await page.keyboard.press('Escape'); await sleep(350);
   const pauseStats = await page.evaluate(() => ({ paused: window.__play.getHud().pauseVisible, text: (document.getElementById('pause-stats') || {}).textContent || '', shopHidden: document.getElementById('shop-screen').classList.contains('hidden') }));

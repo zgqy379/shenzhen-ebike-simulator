@@ -1,19 +1,23 @@
 // 连续 5.6 km 长局自动化验收探针（2026-12-21）
 // 验证：① 6 街区完整连续路线（D1 实骑跨过 5 个边界直到 -5580 到家，不重置 z/x、不拼回起点）；
 //      ② D2–D6 独立街区场景与地标随街区切换、旧经典层隐藏、车流关闭；
-//      ③ 32 段定制多语种语音（非系统 TTS）+ 口型驱动 + 语种切换 + 店铺语音。
+//      ③ 63 段定制多语种语音（非系统 TTS）/ 14 说话人 + 口型驱动 + 三语切换 + 三语店铺不回落 + 街区生命/环境声。
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const out = path.join(REPO_ROOT, '验收', 'M0', 'Web连续长局-20261221', 'probe');
+  const out = evidenceDir('连续长局探针');
   fs.mkdirSync(out, { recursive: true });
   const { server, port } = await startServer(REPO_ROOT);
-  const base = `http://127.0.0.1:${port}/web/play/index.html?seed=20261220&nosw=1&autoq=0`;
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
+  const CHANNEL = process.env.PW_CHANNEL || 'msedge';
+  const LITE = process.env.SZDQ_SMOKE_LITE === '1';
+  const LAUNCH_ARGS = (process.env.SZDQ_BROWSER_ARGS || '').split(',').filter(Boolean);
+  const base = `http://127.0.0.1:${port}/web/play/index.html?seed=20261220&nosw=1&autoq=0${LITE ? '&ao=0&dpr=0.5&lite=1' : ''}`;
+  const browser = await chromium.launch({ channel: CHANNEL, headless: true, args: LAUNCH_ARGS });
+  const page = await browser.newPage({ viewport: LITE ? { width: 960, height: 540 } : { width: 1440, height: 810 } });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e && e.stack || e)));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -81,6 +85,8 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     [6, -4760, 'd6', '村口大榕树与握手楼深巷']
   ];
   report.steps.spots = [];
+  // 等 D2–D6 后台预热完成再逐街区取景：慢机/软件渲染预热编译会阻塞 rAF 数秒，未完成就传送会压低口型帧数
+  await page.waitForFunction(() => { const w = window.__play.longWarmInfo && window.__play.longWarmInfo(); return w && w.done && w.done.length >= 5; }, null, { timeout: 90000 }).catch(() => {});
   await page.evaluate(() => { window.__play.stopDialogue(); window.__play.setAutoEvents(false); window.__play.dismissTransient(); });
   for (const [d, z, tag, landmark] of spots) {
     await page.evaluate(({ d, z }) => {
@@ -100,8 +106,10 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
       const dn = window.__play.districtNow();
       const stt = window.__play.stats();
       const state = window.__play.getState();
+      const lw = window.__play.longWorldInfo();
+      const au = window.__play.audioState();
       return {
-        dn, longWorldCurrent: window.__play.longWorldInfo().current,
+        dn, longWorldCurrent: lw.current, life: lw.life, audio: { section: au.section, weights: au.amb && au.amb.weights ? { ...au.amb.weights } : {} },
         stats: { calls: stt.calls, tris: stt.tris, fps: Math.round(stt.fps * 10) / 10, autoDegraded: stt.autoDegraded },
         weather: stt.climate || stt.weather,
         map: lm.last && { leg: lm.last.leg, distance: lm.last.distance, progress: +lm.last.progress.toFixed(3), landmark: lm.last.landmark },
@@ -161,6 +169,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     window.__play.teleport(-22, -7.1);
     const prompt = window.__play.getHud().shopPromptVisible;
     const ask = window.__play.interact();
+    const voiceAfterOpen = window.__play.getVoiceState();
     const bought = window.__play.chooseShop(0);
     const afterBuy = window.__play.getState();
     window.__play.teleport(-894.2, -7.1);
@@ -168,7 +177,9 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     window.__play.advanceSim(4, { throttle: 1, brake: 0, steer: 0, autoDismiss: true, render: false });
     const afterCross = window.__play.getState();
     return {
-      prompt, ask: ask && { ok: ask.ok, ask: ask.ask, shop: ask.shop && ask.shop.id }, bought: bought && { ok: bought.ok, bought: bought.bought, item: bought.item, cost: bought.cost },
+      prompt, ask: ask && { ok: ask.ok, ask: ask.ask, shop: ask.shop && ask.shop.id },
+      shopVoice: { speaking: !!voiceAfterOpen.speaking, clipId: voiceAfterOpen.clipId, base: voiceAfterOpen.base, kind: voiceAfterOpen.kind, lang: voiceAfterOpen.lang },
+      bought: bought && { ok: bought.ok, bought: bought.bought, item: bought.item, cost: bought.cost },
       afterBuy: { shopsVisited: afterBuy.shopsVisited, wallet: afterBuy.wallet, status: afterBuy.status, purchased: afterBuy.purchased },
       beforeCross: { z: +beforeCross.z.toFixed(2), x: +beforeCross.x.toFixed(2), leg: beforeCross.leg },
       afterCross: { z: +afterCross.z.toFixed(2), x: +afterCross.x.toFixed(2), leg: afterCross.leg, district: afterCross.district, shopsVisited: afterCross.shopsVisited, swaps: afterCross.batterySwaps }
@@ -220,9 +231,9 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const boot = report.steps.boot;
   ck('boot.ready', boot.ready === true);
   ck('boot.continuous5622', boot.totalDistance === 5622 && boot.continuous === true && boot.leg === 1, `totalDistance=${boot.totalDistance}`);
-  ck('voice.32clips', boot.voiceStats.clipCount === 32 && boot.voiceStats.storyClips === 18 && boot.voiceStats.shopClips === 14, JSON.stringify(boot.voiceStats));
-  ck('voice.12speakers', boot.voiceStats.distinctSpeakers === 12 && boot.voiceStats.totalDuration > 250, `speakers=${boot.voiceStats.distinctSpeakers}, dur=${boot.voiceStats.totalDuration}`);
-  ck('voice.langsKinds', report.catalog.langs.join(',') === 'zh,yue,en' && report.catalog.kinds.includes('story') && report.catalog.kinds.includes('shop') && report.catalog.speakers.length === 12, `${report.catalog.langs} / ${report.catalog.speakers.length}`);
+  ck('voice.63clips', boot.voiceStats.clipCount === 63 && boot.voiceStats.storyClips === 18 && boot.voiceStats.shopClips === 21 && boot.voiceStats.monoClips === 18 && boot.voiceStats.passerClips === 6, JSON.stringify(boot.voiceStats));
+  ck('voice.14speakers', boot.voiceStats.distinctSpeakers === 14 && boot.voiceStats.totalDuration > 450, `speakers=${boot.voiceStats.distinctSpeakers}, dur=${boot.voiceStats.totalDuration}`);
+  ck('voice.langsKinds', report.catalog.langs.join(',') === 'zh,yue,en' && ['story', 'shop', 'mono', 'passer'].every(k => report.catalog.kinds.includes(k)) && report.catalog.speakers.length === 14, `${report.catalog.langs} / ${report.catalog.speakers.length} / ${report.catalog.kinds}`);
   ck('world.5newDistricts', report.catalog.districtCount === 5 && report.catalog.segments.length === 6, `districts=${report.catalog.districtCount}, segments=${report.catalog.segments.length}`);
   ck('map.visible6nodes', boot.routeMapVisible === true && boot.routeMapLegend.length === 6, JSON.stringify(boot.routeMapLegend));
   const SP = report.steps.spots;
@@ -230,12 +241,16 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   ck('spots.classicHiddenTrafficOff', SP.every(s => s.dn.classicLayer === false && s.dn.sectionsRootVisible === false && s.dn.trafficVisible === false), SP.map(s => s.dn.sectionsRootVisible + '/' + s.dn.trafficVisible).join(','));
   ck('spots.dialoguePerDistrict', SP.every((s, i) => s.voice.clipId === `story-d${i + 2}-zh` && s.voice.speaking && s.voice.portraitFrames > 0 && s.voice.subtitle.length > 5), SP.map(s => s.voice.clipId + ':' + s.voice.portraitFrames).join(','));
   ck('spots.hudTitleFixed', SP.every(s => s.hudTitle === '车公庙 → 白石洲城中村'), SP[0] && SP[0].hudTitle);
+  ck('spots.streetLife', SP.every((s, i) => s.life && s.life.pedestrians === 14 && s.life.vehicles === 4 && s.life.dynamicElements === [0, 2, 2, 3, 2][i]), SP.map(s => s.life && `${s.life.pedestrians}/${s.life.vehicles}/${s.life.umbrellas}/${s.life.dynamicElements}`).join(','));
+  const ambKey = ['ambMainRoad', 'ambMarket', 'ambBridge', 'ambMarket', 'ambVillage'];
+  ck('spots.ambienceByDistrict', SP.every((s, i) => s.audio && s.audio.section === s.state.section && (s.audio.weights[ambKey[i]] || 0) >= 0.5), SP.map((s, i) => `${s.audio && s.audio.section}:${s.audio && s.audio.weights[ambKey[i]]}`).join(','));
   const LT = report.steps.langTest.langTest;
   ck('lang.zhYueEn', LT.length === 3 && LT[0].clipId === 'story-d2-zh' && LT[1].clipId === 'story-d2-yue' && LT[2].clipId === 'story-d2-en' && LT.every(x => !x.fallback && x.resolvedLang === x.lang), LT.map(x => x.clipId).join(','));
   ck('lip.mouthAnimates', LT.every(x => x.maxMouthOpen > 0.3 && x.portraitFramesDelta > 3), LT.map(x => `${x.lang}:open${x.maxMouthOpen}/f${x.portraitFramesDelta}`).join(','));
-  ck('lang.shopVoice', report.steps.langTest.shopVoice.clipId === 'shop-tea-zh' && report.steps.langTest.shopVoice.kind === 'shop' && report.steps.langTest.shopVoice.subtitle.length > 3, JSON.stringify(report.steps.langTest.shopVoice));
+  ck('lang.shopVoiceEn', report.steps.langTest.shopVoice.clipId === 'shop-tea-en' && report.steps.langTest.shopVoice.resolvedLang === 'en' && !report.steps.langTest.shopVoice.fallback && report.steps.langTest.shopVoice.kind === 'shop' && report.steps.langTest.shopVoice.subtitle.length > 3, JSON.stringify(report.steps.langTest.shopVoice));
   const SC = report.steps.shopCross;
   ck('shop.buyThenKeepAcrossBoundary', SC.bought && SC.bought.bought && SC.afterBuy.shopsVisited.includes('sugar') && SC.afterCross.leg === 2 && SC.afterCross.z < -895 && SC.afterCross.z > -905 && Math.abs(SC.afterCross.x - (-7.1)) < 0.02 && SC.afterCross.shopsVisited.includes('sugar'), `z=${SC.afterCross.z}, x=${SC.afterCross.x}, visited=${SC.afterCross.shopsVisited}`);
+  ck('shop.openPlaysShopVoice', SC.shopVoice && SC.shopVoice.speaking && SC.shopVoice.clipId === 'shop-sugar-zh' && SC.shopVoice.kind === 'shop', JSON.stringify(SC.shopVoice));
   const FR = report.steps.fullRun, LL = FR.legLog || [];
   ck('run.finished5622', FR.run.phase === 'finished' && FR.run.distance === 5622 && Math.abs(FR.run.z - (-5580)) < 0.01, `phase=${FR.run.phase}, dist=${FR.run.distance}, z=${FR.run.z}`);
   ck('run.6legs5swaps', FR.run.legsCompleted === 6 && FR.run.leg === 6 && FR.run.district === 6 && FR.run.batterySwaps === 5 && FR.run.legSplits.length === 6, `completed=${FR.run.legsCompleted}, swaps=${FR.run.batterySwaps}, splits=${FR.run.legSplits.length}`);

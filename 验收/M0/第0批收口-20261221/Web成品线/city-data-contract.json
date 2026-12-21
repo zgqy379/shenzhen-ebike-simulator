@@ -1,0 +1,107 @@
+{
+  "file": "web/play/data/city-route.json",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "version",
+      "ok": true,
+      "info": 1
+    },
+    {
+      "name": "sources.attribution",
+      "ok": true,
+      "info": "© OpenStreetMap contributors (ODbL 1.0) | OSRM demo server (BSD-2-Clause)"
+    },
+    {
+      "name": "origin",
+      "ok": true,
+      "info": "{\"lat\":22.538311,\"lon\":113.997323}"
+    },
+    {
+      "name": "route.points.cum",
+      "ok": true,
+      "info": "points=114 cum=57"
+    },
+    {
+      "name": "route.cum.monotonicZeroBased",
+      "ok": true,
+      "info": "first=0 last=7773.7"
+    },
+    {
+      "name": "route.distance",
+      "ok": true,
+      "info": "distance=7773.7 lastCum=7773.7"
+    },
+    {
+      "name": "route.geo",
+      "ok": true,
+      "info": "len=286 start=114.027277,22.535963"
+    },
+    {
+      "name": "route.startEnd",
+      "ok": true,
+      "info": "车公庙地铁站-B口 -> 白石洲地铁站-B口"
+    },
+    {
+      "name": "route.segments",
+      "ok": true,
+      "info": "n=10 sum=7782.4 distance=7773.7"
+    },
+    {
+      "name": "counts.buildings",
+      "ok": true,
+      "info": "counts=368 actual=368"
+    },
+    {
+      "name": "counts.roads",
+      "ok": true,
+      "info": "counts=547 actual=547"
+    },
+    {
+      "name": "counts.greens",
+      "ok": true,
+      "info": "counts=76 actual=76"
+    },
+    {
+      "name": "counts.waters",
+      "ok": true,
+      "info": "counts=17 actual=17"
+    },
+    {
+      "name": "counts.boxes",
+      "ok": true,
+      "info": 8
+    },
+    {
+      "name": "buildings.shape",
+      "ok": true,
+      "info": "n=368"
+    },
+    {
+      "name": "roads.shape",
+      "ok": true,
+      "info": "n=547"
+    },
+    {
+      "name": "greens.shape",
+      "ok": true,
+      "info": "n=76"
+    },
+    {
+      "name": "waters.shape",
+      "ok": true,
+      "info": "n=17"
+    }
+  ],
+  "summary": {
+    "distance": 7773.7,
+    "points": 57,
+    "segments": 10,
+    "buildings": 368,
+    "roads": 547,
+    "greens": 76,
+    "waters": 17
+  }
+}

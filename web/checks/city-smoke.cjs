@@ -11,8 +11,9 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT_DIR = path.join(REPO_ROOT, '验收', 'M0', process.env.SZDQ_CITY_OUT || 'Web真实地图-角色GI-20261218');
+const OUT_DIR = process.env.SZDQ_CITY_OUT ? path.join(REPO_ROOT, '验收', 'M0', process.env.SZDQ_CITY_OUT) : evidenceDir('Web真实地图');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const CHANNEL = process.env.PW_CHANNEL || 'msedge';
 const LAUNCH_ARGS = (process.env.SZDQ_BROWSER_ARGS || '').split(',').filter(Boolean);

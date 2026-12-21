@@ -10,7 +10,7 @@ import { GRADE_SHADER } from '../../showcase/src/shaders.js';
 import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
 import { loadGameConfig, WEATHER_LABELS } from './config.js';
 import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, LONG_SHOPS, activeShops, longDistrictAt, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_LEG_LENGTH, LONG_EXT_M, LONG_EXT_Z_END, LONG_START_Z, LONG_END_Z, LONG_ROUTE_SEGMENTS, LONG_DISTRICTS, routeSegmentForLeg, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
-import { initVoice, voiceReady, voiceInfo, voiceClips, shopVoice, playDialogue, stopDialogue, setVoiceLang, getVoiceLang, cycleVoiceLang, getVoiceState } from './voice.js';
+import { initVoice, voiceReady, voiceInfo, voiceClips, shopVoice, playDialogue, stopDialogue, setVoiceLang, getVoiceLang, cycleVoiceLang, getVoiceState, getVoiceSettings, setVoiceVolume, setSubtitles } from './voice.js';
 import { buildLongWorld } from './long_world.js';
 import { createRouteMap } from './route_map.js';
 import { createInput } from './input.js';
@@ -70,7 +70,11 @@ const state = {
   photo: { az: 0.72, el: 0.28, dist: 5.2, count: 0, lastDataUrl: null },
   reducedMotion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
   onboard: null,
-  keysTimer: 0
+  keysTimer: 0,
+  legVoiceAt: 0,
+  pendingStory: 0,
+  monoPlayed: new Set(),
+  passerPlayed: new Set()
 };
 
 const hud = createHud({ events: {} });
@@ -257,6 +261,24 @@ async function main() {
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   hud.setLoaderText('搭建五段街景（S1 园区 → S5 白石洲深巷）…');
   const world = await buildWorld(scene, renderer, { aniso, street: 's3' });
+  // 经典 D1 街景根对象（2026-12-21）：长局进入 D2+ 时隐藏不带灯光的经典街景网格，
+  // 避免 D1 尾段（-758..-910）在 17 盏点光下重新编译整批经典材质（首切 D2 约 5 s 尖峰来源）。
+  // 保留主角/车（含灯）、天空、雨/涟漪、路灯组（6 盏基础点光）、太阳/半球光、独立点光等。
+  const classicRoots = scene.children.slice();
+  const classicHideable = classicRoots.filter((root) => {
+    if (!root) return false;
+    if (root === world.hero || root === world.car) return false;
+    if (world.sky && root === world.sky.mesh) return false;
+    if (world.rain && root === world.rain.mesh) return false;
+    if (world.ripples && root === world.ripples.mesh) return false;
+    if (world.lamps && root === world.lamps.group) return false;
+    if (world.sun && (root === world.sun || root === world.sun.target)) return false;
+    if (world.hemi && root === world.hemi) return false;
+    if (root.isLight) return false;
+    let hasLight = false;
+    root.traverse((o) => { if (o.isLight) hasLight = true; });
+    return !hasLight;
+  }).map((root) => ({ root, base: root.visible }));
   // 5.6 km 连续长局街区 D2–D6 与全程路线地图（2026-12-21）：D1 复用经典街景，D2–D6 每段独立街区世界，按所在街区切换显示
   let longWorld = null;
   try { longWorld = buildLongWorld(scene, renderer, { aniso }); } catch (e) { console.warn('longWorld failed', e); }
@@ -735,7 +757,8 @@ async function main() {
     audio.setActiveEvent(null);
     handleResultFeedback(ev.result, ev.id);
   });
-  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); const base = shopVoice(choice && choice.id); if (base) playDialogue(base, { kind: 'shop' }); });
+  // shopOpen 传出的是 { shop, options }，店铺 id 在 choice.shop.id（旧代码读 choice.id 导致真实进店从不触发店铺语音）
+  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); const sid = choice && ((choice.shop && choice.shop.id) || choice.id); const base = shopVoice(sid); if (base) playDialogue(base, { kind: 'shop' }); });
   sim.on('shopClose', () => { hud.hideShop(); });
   sim.on('toast', (t) => {
     hud.toast(t.text, t.kind || 'info', 3000);
@@ -759,7 +782,7 @@ async function main() {
   });
   sim.on('crash', () => { audio.crash(); if (!state.reducedMotion) { cam.shake = 1.1; hud.flash('crash'); } });
   sim.on('section', (sec) => {
-    audio.setSection(sec.pool || sec.id);
+    audio.setSection(sec.id || sec.pool);
     if (state.phase !== 'playing') return;
     if (sec.push) hud.toast(`${sec.id} ${sec.name} · 步行街禁行电动车，已自动下车推行`, 'warn', 3400);
     else hud.toast(`${sec.id} ${sec.name} · ${sec.hint}`, 'info', 2600);
@@ -772,7 +795,10 @@ async function main() {
     const tk = timeOfDayAt(sim.state.clockSec);
     applyClimateSelection({ season: 'summer', time: tk, weather: chapter.condition }, { immediate: false, syncClock: false, dur: 2.2 });
     const secNow = sectionAt(sim.state.z, true);
-    audio.setSection(secNow.pool || 'S1');
+    audio.setSection(secNow.id);
+    state.legVoiceAt = performance.now();
+    if (!state.monoPlayed) state.monoPlayed = new Set();
+    if (!state.passerPlayed) state.passerPlayed = new Set();
     audio.setActiveEvent(null);
     hud.hideEvent();
     hud.setShopPrompt(null);
@@ -790,6 +816,7 @@ async function main() {
 
   let best = null;
   sim.on('finish', (ending) => {
+    state.pendingStory = 0;
     stopDialogue();
     if (routeMap) routeMap.update({ long: false });
     state.phase = 'result';
@@ -908,6 +935,11 @@ async function main() {
     hud.setCamUI(CAM_LABELS.chase);
     // 模式判定：显式 mode 优先；重开沿用当前局模式；否则 URL ?mode=long 可把默认开始按钮切成长局
     const long = mode === 'long' ? true : mode === 'short' ? false : (restart ? !!sim.state.long : params.get('mode') === 'long');
+    // 长局让主角补光恒常驻（灯光数恒定，避免晴/雨章切换重编译）；经典线恢复按预设开关以降低着色开销
+    if (world && world.heroSpot) world.heroSpot.userData.alwaysVisible = !!long;
+    state.monoPlayed = new Set();
+    state.passerPlayed = new Set();
+    state.legVoiceAt = performance.now();
     if (long) {
       // 全程线：强制夏天/白天/晴、时钟 15:30 起步（6 趟走完自然到入夜；不受开始页上次气候选择影响）
       const selLong = { season: 'summer', time: 'day', weather: 'clear' };
@@ -951,9 +983,11 @@ async function main() {
     hud.setShopPrompt(null);
     if (long) {
       if (hud.showChapter) hud.showChapter(LONG_LEGS[0], 1, LONG_LAPS);
-      // 开局即播第 1 段定制对白（阿婆 · 中/粤/英 + 口型立绘）
-      playDialogue('story-d1', { stage: 1 });
+      // 第 1 段定制对白（阿婆 · 中/粤/英 + 口型立绘）放到首个长局画面渲染完成后再起播：
+      // 切入长局时点亮主角路灯会让材质重新编译，慢机首帧可能阻塞数秒，先播会被直接掐掉
+      state.pendingStory = 1;
     } else {
+      state.pendingStory = 0;
       stopDialogue();
       if (hud.hideChapter) hud.hideChapter();
     }
@@ -1126,7 +1160,75 @@ async function main() {
   function audioSectionNow() {
     const s = sim.state;
     if (!s.long) return s.section;
-    return sectionAt(s.z, true).pool || s.section;
+    // 长局传街区规则分区 id（D2/D3a/D3b…），供 audio.js 做 D2–D6 专属环境声权重映射
+    const z = sectionAt(s.z, true);
+    return z.id || z.pool || s.section;
+  }
+
+  // 长局自动语音调度（2026-12-21）：每段开场剧情播完后自动接主角独白（mono-d{k}）；
+  // 骑到华强北雨棚街 / 沙尾夜市附近各自动播一次街坊吆喝（passer-d3/d5）。遇到事件卡/店铺面板/其他对白时让路，不抢话。
+  function maybeDistrictVoices() {
+    if (state.pendingStory) return;
+    if (state.phase !== 'playing' || state.paused || state.photoMode) return;
+    const st = sim.state;
+    if (!st || !st.long) return;
+    if (st.z <= LONG_END_Z + 15) return;
+    const vs = getVoiceState();
+    if (vs.speaking) return;
+    if (sim.activeEvent || sim.banner || sim.shopChoice) return;
+    if (!state.monoPlayed) state.monoPlayed = new Set();
+    if (!state.passerPlayed) state.passerPlayed = new Set();
+    const now = performance.now();
+    const leg = Math.max(1, Math.min(LONG_LAPS, st.leg || 1));
+    if (!state.monoPlayed.has(leg) && now - (state.legVoiceAt || 0) >= 2500) {
+      if (playDialogue('mono-d' + leg, { kind: 'mono', stage: leg })) { state.monoPlayed.add(leg); return; }
+    }
+    if (leg === 3 && !state.passerPlayed.has('d3') && st.z <= -2210 && st.z > -2710) {
+      if (playDialogue('passer-d3', { kind: 'passer', stage: 3 })) { state.passerPlayed.add('d3'); return; }
+    }
+    if (leg === 5 && !state.passerPlayed.has('d5') && st.z <= -3980 && st.z > -4560) {
+      if (playDialogue('passer-d5', { kind: 'passer', stage: 5 })) { state.passerPlayed.add('d5'); return; }
+    }
+  }
+
+  // 长局 D2–D6 预热（2026-12-21）：首帧之后分帧编译各街区 program、上传纹理，避免第一次切入街区时掉帧。
+  const warmQueue = longWorld ? [2, 3, 4, 5, 6] : [];
+  let warmTimer = null;
+  // 预热按长局实际可见光源计数（街区 4 点光 + 基础 13 = 17 恒定）
+  // 同时预热 sun.castShadow × heroSpot.visible 组合，覆盖晴/阴/雨/雷暴/台风前各章光照 variant；
+  // extras 覆盖长局仍可见的共享对象（主角/雨披、车、地坪、街景道具、气候粒子/雨），避免晴天→雨天首次显形重编译
+  let classicLayerShown = true;
+  function longWarmExtras() {
+    const ex = [world.hero, world.car, world.rain && world.rain.mesh, world.ripples && world.ripples.mesh];
+    for (const name of ['long-ground-slab', 'ground-slab']) { const o = scene.getObjectByName(name); if (o) ex.push(o); }
+    if (streetDressing && streetDressing.root) ex.push(streetDressing.root);
+    if (climateFx && climateFx.meshes) for (const m of climateFx.meshes) if (m) ex.push(m);
+    return ex.filter(Boolean);
+  }
+  function longWarmOpts() { return { sun: world.sun || null, heroSpot: world.heroSpot || null, extras: longWarmExtras() }; }
+  function prewarmLongStep() {
+    warmTimer = null;
+    if (!longWorld || !warmQueue.length) return null;
+    const k = warmQueue.shift();
+    let rec = null;
+    try { rec = longWorld.prewarm(k, renderer, camera, scene, longWarmOpts()); } catch (e) { console.warn('longWorld prewarm failed', e); }
+    if (rec) console.log(`[warm] D${rec.district} ${rec.ms}ms tex=${rec.textures} prog=${rec.programs}`);
+    if (warmQueue.length) warmTimer = setTimeout(prewarmLongStep, 120);
+    return rec;
+  }
+  function scheduleLongWarm() {
+    if (!longWorld || warmTimer || !warmQueue.length) return;
+    // 2026-12-21：首帧后先让第 1 段剧情语音播完（约 8–10 s）再开始分帧预热，避免慢机/软件渲染编译阻塞把开场对白掐断
+    warmTimer = setTimeout(prewarmLongStep, 9000);
+  }
+  function prewarmLongNow() {
+    if (warmTimer) { clearTimeout(warmTimer); warmTimer = null; }
+    const out = [];
+    while (longWorld && warmQueue.length) {
+      const k = warmQueue.shift();
+      try { const rec = longWorld.prewarm(k, renderer, camera, scene, longWarmOpts()); if (rec) out.push(rec); } catch (e) { console.warn('longWorld prewarm failed', e); }
+    }
+    return out;
   }
 
   function renderFrame(dt, doRender = true) {
@@ -1153,6 +1255,10 @@ async function main() {
     if (longWorld) {
       longWorld.setDistrict(visDistrict);
       longWorld.update(vdt, worldTime, camera, stScene);
+      if (isClassicLayer !== classicLayerShown) {
+        for (const e of classicHideable) e.root.visible = isClassicLayer ? e.base : false;
+        classicLayerShown = isClassicLayer;
+      }
     }
     if (sections && sections.root) sections.root.visible = isClassicLayer;
     if (sections) sections.update(vdt, worldTime, camera, stScene);
@@ -1164,7 +1270,7 @@ async function main() {
       world.sun.target.position.set(stScene.x, 0, stScene.z - 10);
       world.sun.target.updateMatrixWorld();
     }
-    if (world.car) world.car.visible = isClassicLayer && stScene.z > -655;
+    if (world.car) world.car.visible = stScene.long ? true : (isClassicLayer && stScene.z > -655); // 长局保持车灯 SpotLight 常驻，避免进入 D2 时灯光数量变化触发全场景重编译
     if (traffic.setVisible) traffic.setVisible(isClassicLayer);
     if (pedestrians.setVisible) pedestrians.setVisible(isClassicLayer);
     // 气候粒子（春花瓣/夏浮尘/秋落叶/台风碎屑）+ 随机闪电 + 彩虹
@@ -1271,9 +1377,18 @@ async function main() {
     const dt = Math.min(rawDt, 0.05);
     handleEdges();
     const inp = input.sample();
-    if (state.phase === 'playing' && !state.photoMode) stepSim(dt);
+    if (state.phase === 'playing' && !state.photoMode) { stepSim(dt); maybeDistrictVoices(); }
     else acc = 0;
     renderFrame(dt, !state.lite);
+
+    // 首帧完成后再起播第 1 段剧情语音，随后 9 s 再分帧预热其余街区
+    if (state.pendingStory && state.phase === 'playing' && !state.paused && !state.photoMode) {
+      const stg = state.pendingStory;
+      state.pendingStory = 0;
+      state.legVoiceAt = performance.now();
+      playDialogue('story-d' + stg, { stage: stg });
+      scheduleLongWarm();
+    }
 
     if (state.phase === 'playing' && !state.photoMode) {
       const load = inp.throttle > 0.05 ? 1 : inp.brake > 0.05 ? 0 : 0.35;
@@ -1324,6 +1439,8 @@ async function main() {
     state.phase = 'playing';
     resetCamera();
   } else {
+    // 开局前先加载语音清单/口型包，保证玩家点「开始骑行」后第 1 段剧情立即可播（2026-12-21 修复：此前首播时清单未就绪会漏掉开场对白）
+    try { await initVoice(); } catch (e) {}
     renderFrame(0.016);
     hud.hideLoader();
     hud.showStart();
@@ -1339,7 +1456,7 @@ async function main() {
   // ---------- 自动化 / 调试 API ----------
   window.__play = {
     ready: true,
-    version: '0.4.0',
+    version: '0.9.0-web-rc1',
     start: (mode = null) => startRun(false, mode === 'long' ? 'long' : mode === 'short' ? 'short' : null),
     startLong: () => startRun(false, 'long'),
     restart: () => startRun(true),
@@ -1444,6 +1561,10 @@ async function main() {
     setVoiceLang(lang) { return setVoiceLang(lang); },
     getVoiceLang() { return getVoiceLang(); },
     cycleVoiceLang() { return cycleVoiceLang(); },
+    getVoiceSettings() { return getVoiceSettings(); },
+    setVoiceVolume(v) { return setVoiceVolume(v); },
+    setSubtitles(on) { return setSubtitles(on); },
+    longVoiceState() { return { monoPlayed: [...state.monoPlayed], passerPlayed: [...state.passerPlayed], legVoiceAt: state.legVoiceAt, activeBase: getVoiceState().base || null, speaking: !!getVoiceState().speaking }; },
     shopChoice() { return sim.shopChoice; },
     showHints() { try { localStorage.removeItem('szdq_onboard_v2'); } catch (e) {} queueOnboarding(); return true; },
     getFirstPerson() { const u = world.hero.userData; return { cameraMode: state.cameraMode, mirrorsVisible: !!(u.mirrors && u.mirrors.some(m => m.visible)), dashVisible: !!(dashPlane && dashPlane.visible), screenVisible: !!(u.screen && u.screen.visible), shieldVisible: !!(u.shield && u.shield.visible) }; },
@@ -1572,6 +1693,25 @@ async function main() {
     codexInfo() { return sim.codexInfo(); },
     worldInfo() { return { street: STREET, route: ROUTE, carZ: world.car ? world.car.position.z : null, buildings: world.stats.buildings, signs: world.stats.signs, traffic: traffic.items.length, pedestrians: pedestrians.items.length, shops: SHOP_SPOTS.length, longShops: LONG_SHOPS.length, longWorld: longWorld ? longWorld.info() : null }; },
     longWorldInfo() { return longWorld ? longWorld.info() : null; },
+    prewarmLongWorld(k) {
+      if (!longWorld) return null;
+      if (k !== undefined) {
+        const idx = warmQueue.indexOf(Number(k)); if (idx >= 0) warmQueue.splice(idx, 1);
+        return longWorld.prewarm(Number(k), renderer, camera, scene, longWarmOpts());
+      }
+      return prewarmLongNow();
+    },
+    longWarmInfo() { return longWorld ? longWorld.info().warm : null; },
+    lightCounts() {
+      const out = {};
+      scene.traverseVisible((o) => { if (o.isLight) { const key = `${o.type}|${o.parent && o.parent.name ? o.parent.name : '?'}`; out[key] = (out[key] || 0) + 1; } });
+      return out;
+    },
+    glPrograms() {
+      const ps = renderer.info.programs || [];
+      const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+      return { count: ps.length, keys: ps.map(p => `${hash(String(p.cacheKey || ''))}:${String(p.cacheKey || '').length}`), raw: ps.map(p => String(p.cacheKey || '')) };
+    },
     routeMapInfo() { return routeMap ? routeMap.info() : null; },
     routeMapToggle() { return routeMap ? routeMap.toggle() : false; },
     districtNow() { const st = sim.state; return { long: !!st.long, z: +st.z.toFixed(2), district: st.long ? longDistrictAt(st.z).leg : 0, longWorldCurrent: longWorld ? longWorld.current : 0, classicLayer: !st.long || longDistrictAt(st.z).leg <= 1, sectionsRootVisible: !!(sections && sections.root && sections.root.visible), trafficVisible: traffic.items.some(a => a.group && a.group.visible), skyZ: world.sky && world.sky.mesh ? +world.sky.mesh.position.z.toFixed(1) : null, sunTargetZ: world.sun && world.sun.target ? +world.sun.target.position.z.toFixed(1) : null }; },

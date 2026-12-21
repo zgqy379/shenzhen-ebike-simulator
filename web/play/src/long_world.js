@@ -519,11 +519,13 @@ function buildStreetLamps(group, cfg, mats, rnd) {
   mats.lampHeads.push(headMat);
   const hm = merged(heads, headMat, `lamp-heads-${cfg.leg}`, { cast: false, receive: false });
   if (hm) group.add(hm);
-  // 几个真实点光源（夜晚照明，控制数量）
+  // 几个真实点光源（夜晚照明，控制数量）；D6 把第 4 盏让位给「白石洲 7 号」门口暖灯，保证每个街区都是 4 盏点光
+  // （所有街区总点光恒为 17：基础 13 + 街区 4，D6 少 1 盏路灯不改变光源总数，避免跨界 17→18 触发全场景重编译）
   const lights = [];
-  for (let i = 0; i < 4; i++) {
+  const lampZs = cfg.leg === 6 ? [-80, -350, -640] : [-80, -300, -520, -740];
+  for (let i = 0; i < lampZs.length; i++) {
     const l = new THREE.PointLight(0xffd9a0, 0, 34, 1.8);
-    l.position.set(i % 2 === 0 ? -6.5 : 6.5, 5.6, -80 - i * 220);
+    l.position.set(i % 2 === 0 ? -6.5 : 6.5, 5.6, lampZs[i]);
     group.add(l); lights.push(l);
   }
   return lights;
@@ -687,6 +689,7 @@ function landmarkD3(group, cfg, mats, rnd) {
   // 电子市场导视牌
   addSignPlane(group, '赛格电子市场 → 2F 配件 / 3F 通讯', { w: 1024, h: 140, bg: '#0e3b5c', fg: '#e8f7ff', border: '#45e6ff', size: 56, aniso: 8 }, -11.8, 5.2, -300, 9, 1.25, mats);
   addSignPlane(group, '华强北步行街 · 请下车推行', { w: 1024, h: 140, bg: '#1b1b1f', fg: '#ffd166', border: '#ffd166', size: 62, aniso: 8 }, 0, 7.0, -365, 12, 1.5, mats);
+  group.userData.dyn = { screenMat, stripMat };
 }
 
 function landmarkD4(group, cfg, mats, rnd) {
@@ -748,6 +751,7 @@ function landmarkD4(group, cfg, mats, rnd) {
   }
   group.add(merged(warnGeos, warnMat, 'd4-warn-lights', { cast: false, receive: false }));
   // 高架下绿化带与远处玻璃塔楼已由通用建筑生成
+  group.userData.dyn = { warnMat, ledMat };
 }
 
 function landmarkD5(group, cfg, mats, rnd) {
@@ -810,6 +814,8 @@ function landmarkD5(group, cfg, mats, rnd) {
   // 夜市招牌
   addSignPlane(group, '砂锅粥 · 烤生蚝 · 炒牛河 · 糖水', { w: 1024, h: 150, bg: '#3b1d0f', fg: '#ffe1a0', border: '#ff8c42', size: 66, aniso: 8 }, 0, 7.4, -466, 16, 2.1, mats);
   addSignPlane(group, '沙尾路夜市 · 慢行 15', { w: 1024, h: 140, bg: '#1a1512', fg: '#ffd166', border: '#ffd166', size: 60, aniso: 8 }, 0, 5.2, -288, 11, 1.4, mats);
+  group.userData.features = { marketStalls: 14, stallBulbs: bulbs.length, stringLights: strings.length, canopyColors: canopyCols.length, marketGate: 1 };
+  group.userData.dyn = { bulbMat, strMat, cMats };
 }
 
 function landmarkD6(group, cfg, mats, rnd) {
@@ -878,6 +884,70 @@ function landmarkD6(group, cfg, mats, rnd) {
   // 尽头横向围楼，避免看到世界外
   pushBox(trunkGeos, 40, 24, 10, 0, 12, -970, 12);
   group.add(merged([new THREE.BoxGeometry(40, 24, 10).translate(0, 12, -970)], mats.endTowerMat, 'd6-endcap', { cast: false, receive: true }));
+  group.userData.features = { sandbagStacks: 26, shutterBoards: 6, banyanTrees: 1, villageGate: 1, homeDoorLight: 1, typhoonSigns: 2 };
+  group.userData.dyn = { doorMat, ribbonMat };
+}
+
+// 街区生命（2026-12-21）：每街区 14 个行人 + 4 辆迎面电鸡车流（InstancedMesh 逐帧更新，各 2–3 draw call）
+function buildStreetLife(group, cfg, mats, rnd) {
+  const N = 14, NV = 4;
+  const bodyGeos = [];
+  pushBox(bodyGeos, 0.42, 0.56, 0.26, 0, 1.05, 0, 0);
+  pushBox(bodyGeos, 0.15, 0.72, 0.18, -0.11, 0.36, 0, 0);
+  pushBox(bodyGeos, 0.15, 0.72, 0.18, 0.11, 0.36, 0, 0);
+  pushBox(bodyGeos, 0.11, 0.5, 0.14, -0.28, 1.02, 0, 0);
+  pushBox(bodyGeos, 0.11, 0.5, 0.14, 0.28, 1.02, 0, 0);
+  const bodyGeo = mergeGeometries(bodyGeos, false);
+  const headGeo = new THREE.SphereGeometry(0.16, 8, 6); headGeo.translate(0, 1.49, 0);
+  const umbGeo = new THREE.ConeGeometry(0.62, 0.22, 8, 1, true); umbGeo.translate(0, 2.02, 0);
+  const vehGeos = [];
+  pushBox(vehGeos, 0.58, 0.42, 1.45, 0, 0.72, 0, 0);
+  pushBox(vehGeos, 0.5, 0.62, 0.16, 0, 1.03, 0.72, 0);
+  pushBox(vehGeos, 0.52, 0.42, 0.42, 0, 0.86, -0.5, 0);
+  for (const wz of [-0.62, 0.62]) { const w = new THREE.CylinderGeometry(0.26, 0.26, 0.12, 10); w.rotateZ(PI / 2); w.translate(0, 0.3, wz); vehGeos.push(w); }
+  pushBox(vehGeos, 0.42, 0.56, 0.3, 0, 1.27, -0.12, 0);
+  const riderHead = new THREE.SphereGeometry(0.17, 8, 6); riderHead.translate(0, 1.71, -0.08); vehGeos.push(riderHead);
+  const vehGeo = mergeGeometries(vehGeos, false);
+  const lampGeo = new THREE.SphereGeometry(0.1, 6, 5);
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86 });
+  const headMat = new THREE.MeshStandardMaterial({ color: 0xd9a679, roughness: 0.82 });
+  const umbMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, side: THREE.DoubleSide });
+  const vehMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.18 });
+  const lampMat = new THREE.MeshBasicMaterial({ color: 0xfff1c2, fog: true, toneMapped: false });
+  const body = new THREE.InstancedMesh(bodyGeo, bodyMat, N); body.name = `life-peds-${cfg.leg}`;
+  const head = new THREE.InstancedMesh(headGeo, headMat, N); head.name = `life-heads-${cfg.leg}`;
+  const umb = new THREE.InstancedMesh(umbGeo, umbMat, N); umb.name = `life-umbrellas-${cfg.leg}`;
+  const veh = new THREE.InstancedMesh(vehGeo, vehMat, NV); veh.name = `life-vehicles-${cfg.leg}`;
+  const lamp = new THREE.InstancedMesh(lampGeo, lampMat, NV); lamp.name = `life-headlights-${cfg.leg}`;
+  for (const m of [body, head, umb, veh, lamp]) {
+    m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false;
+    if (m.instanceMatrix && m.instanceMatrix.setUsage) m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    group.add(m);
+  }
+  const bodyCols = [0x3b5998, 0x8a3b3b, 0x4a5a3a, 0x555555, 0xb08a5a, 0x2c6a6a, 0x6b4a6f, 0xcfd4da, 0x384f70, 0x7a5c3c];
+  const umbCols = [0x2b3038, 0x7c2020, 0x204a6b, 0x9b7a20, 0x2f5a42, 0x5a3b63];
+  const vehCols = [0xd8d8d4, 0x8a1f1a, 0x1f3d6b, 0x2b2d31];
+  const umbrellaRate = { 2: 0.12, 3: 0.72, 4: 0.86, 5: 0.5, 6: 0.42 }[cfg.leg] ?? 0.5;
+  const peds = [], vehicles = [];
+  const c = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const side = i % 2 ? 1 : -1;
+    const x = side * (10.1 + rnd() * 2.4);
+    const z = -18 - rnd() * 890;
+    const v = (rnd() < 0.5 ? 1 : -1) * (0.55 + rnd() * 0.55);
+    peds.push({ x, z, v, phase: rnd() * PI * 2, umb: i < Math.round(N * umbrellaRate), lean: (rnd() - 0.5) * 0.07 });
+    body.setColorAt(i, c.setHex(bodyCols[Math.floor(rnd() * bodyCols.length) % bodyCols.length]));
+    umb.setColorAt(i, c.setHex(umbCols[Math.floor(rnd() * umbCols.length) % umbCols.length]));
+  }
+  for (let i = 0; i < NV; i++) {
+    vehicles.push({ x: 5.15 + (i % 2 ? 0.62 : -0.2), z: -50 - i * 228 - rnd() * 42, v: 4.6 + rnd() * 2.4, phase: rnd() * PI * 2 });
+    veh.setColorAt(i, c.setHex(vehCols[i % vehCols.length]));
+  }
+  for (const m of [body, umb, veh]) { if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+  group.userData.life = {
+    peds, vehicles, meshes: { body, head, umb, veh, lamp },
+    counts: { pedestrians: peds.length, vehicles: vehicles.length, umbrellas: peds.filter(p => p.umb).length }
+  };
 }
 
 // 每街区店铺专用招牌/灯箱（沿全局坐标挂到对应街区）
@@ -1040,12 +1110,127 @@ export function buildLongWorld(scene, renderer, { aniso = 8 } = {}) {
     if (cfg.treeStep) buildTrees(group, cfg, localMats, rnd);
     const beacons = addShopSigns(group, cfg, localMats, aniso);
     cfg.landmark(group, cfg, localMats, rnd);
+    buildStreetLife(group, cfg, localMats, rnd);
     scene.add(group);
     groups[k] = { group, lights, beacons, cfg, stats: { buildings: b.count, signs: b.signAnchors.length + beacons.length } };
     districtInfo.push({ leg: k, name: LONG_ROUTE_SEGMENTS[k - 1].segName, landmark: LONG_ROUTE_SEGMENTS[k - 1].landmark, zStart: cfg.zStart, buildings: b.count, beacons: beacons.length });
   }
   let current = 0;
   const tmp = new THREE.Vector3();
+  const lifeDummy = new THREE.Object3D();
+  const lifeLamp = new THREE.Vector3();
+  const warm = { done: [], ms: 0, textures: 0 };
+  // 预热单个街区（2026-12-21）：临时只显示该街区，用真实场景灯光编译它的着色器变体并上传纹理，
+  // 完成后恢复可见性。D2–D5 运行时是 4 盏点光源、D6 多一盏门灯，逐个预热可精确匹配各自灯光数量的 program。
+  // 传入 opts.sun / opts.hide 后同时预热「有日光阴影 / 无日光阴影」两套变体（D2 多云起无阴影），并临时隐藏
+  // 经典街 sections.root / world.car，使参与编译的可见光源数量与 D2–D6 运行时完全一致——否则首次切入仍会重编译。
+  function prewarm(k, renderer, camera, scene, opts = {}) {
+    const g = groups[k];
+    if (!g || !renderer || !scene) return null;
+    const prevCurrent = current;
+    const prev = {};
+    for (const key of Object.keys(groups)) { prev[key] = groups[key].group.visible; groups[key].group.visible = Number(key) === Number(k); }
+    const hideList = (opts.hide || []).filter(o => o && typeof o === 'object');
+    const prevHide = hideList.map(o => o.visible);
+    hideList.forEach(o => { o.visible = false; });
+    // 预热时全部按运行时点亮状态计入，避免少算点光导致重编译
+    const lightList = [];
+    g.group.traverse((o) => { if (o.isLight) lightList.push([o, o.visible]); });
+    lightList.forEach(([o]) => { o.visible = true; });
+    const sun = opts.sun || null;
+    const heroSpot = opts.heroSpot || null;
+    const prevSunCast = sun ? sun.castShadow : null;
+    const prevSpotVis = heroSpot ? heroSpot.visible : null;
+    // 光照组合决定 program 变体：sun.castShadow × heroSpot.visible（D1 晴/白天与 D2–D6 各章天气不同）
+    // 长局 heroSpot 设为 alwaysVisible 后恒为 true，不再编译隐藏变体
+    const keepSpot = !!(heroSpot && heroSpot.userData && heroSpot.userData.alwaysVisible);
+    const combos = [];
+    if (sun && heroSpot) {
+      for (const sc of [!!prevSunCast, !prevSunCast]) for (const sv of (keepSpot ? [true] : [!!prevSpotVis, !prevSpotVis])) combos.push([sc, sv]);
+    } else if (sun) {
+      combos.push([!!prevSunCast], [!prevSunCast]);
+    } else {
+      combos.push([]);
+    }
+    const t0 = performance.now();
+    let texCount = 0;
+    let programs = 0;
+    // three r160 的 renderer.compile(scene, camera, targetScene) 会把 targetScene 和 scene 两处灯光都计入；
+    // 直接把真实场景当 targetScene 会让本街区 4/5 盏点光重复计一遍（17 变成 21），编译出的 program 运行时命中不了。
+    // 这里用一个只含「基础场景灯光」的轻量 targetScene，g.group 自身遍历时再补上本街区灯，数量与运行时一致。
+    const base = { point: 0, spot: 0, dir: 0, hemi: 0, amb: 0 };
+    (function walk(o) {
+      if (o === g.group || !o.visible) return;
+      if (o.isPointLight) base.point++;
+      else if (o.isSpotLight) base.spot++;
+      else if (o.isDirectionalLight) base.dir++;
+      else if (o.isHemisphereLight) base.hemi++;
+      else if (o.isAmbientLight) base.amb++;
+      for (const c of o.children) walk(c);
+    })(scene);
+    const ws = new THREE.Scene();
+    // scene 级渲染状态决定 envMap / fog / 色调映射等 program 参数，必须与真实场景对齐，否则预热编译出的是另一套变体
+    ws.environment = scene.environment;
+    ws.environmentIntensity = scene.environmentIntensity;
+    ws.environmentRotation = scene.environmentRotation;
+    ws.background = scene.background;
+    ws.backgroundBlurriness = scene.backgroundBlurriness;
+    ws.backgroundIntensity = scene.backgroundIntensity;
+    ws.backgroundRotation = scene.backgroundRotation;
+    ws.fog = scene.fog;
+    const dirDummies = [];
+    for (let i = 0; i < base.dir; i++) { const l = new THREE.DirectionalLight(0xffffff, 1); l.castShadow = false; ws.add(l); dirDummies.push(l); }
+    for (let i = 0; i < base.point; i++) ws.add(new THREE.PointLight(0xffffff, 1));
+    const spotDummies = [];
+    for (let i = 0; i < base.spot; i++) { const l = new THREE.SpotLight(0xffffff, 1); ws.add(l); spotDummies.push(l); }
+    for (let i = 0; i < base.hemi; i++) ws.add(new THREE.HemisphereLight(0xffffff, 0x333333, 1));
+    for (let i = 0; i < base.amb; i++) ws.add(new THREE.AmbientLight(0xffffff, 1));
+    const prevRT = renderer.getRenderTarget();
+    const warmRT = new THREE.WebGLRenderTarget(4, 4);
+    renderer.setRenderTarget(warmRT);
+    const extras = (opts.extras || []).filter(o => o && typeof o.traverse === 'function');
+    const compileRoot = extras.length ? {
+      traverse(cb) { g.group.traverse(cb); for (const o of extras) o.traverse(cb); },
+      traverseVisible(cb) { g.group.traverseVisible(cb); }
+    } : g.group;
+    try {
+      for (const combo of combos) {
+        if (sun) sun.castShadow = combo[0];
+        if (heroSpot) heroSpot.visible = combo[1];
+        if (dirDummies.length) dirDummies[0].castShadow = combo[0];
+        if (spotDummies.length && combo.length > 1) spotDummies[spotDummies.length - 1].visible = combo[1];
+        renderer.compile(compileRoot, camera, ws);
+        programs++;
+      }
+      const seen = new Set();
+      g.group.traverse((o) => {
+        const mat = o.material;
+        if (!mat) return;
+        const list = Array.isArray(mat) ? mat : [mat];
+        for (const m of list) {
+          for (const key in m) {
+            const v = m[key];
+            if (v && v.isTexture && !seen.has(v)) { seen.add(v); try { renderer.initTexture(v); texCount++; } catch (e) {} }
+          }
+        }
+      });
+    } finally {
+      renderer.setRenderTarget(prevRT);
+      warmRT.dispose();
+      if (sun) sun.castShadow = prevSunCast;
+      if (heroSpot) heroSpot.visible = prevSpotVis;
+      for (const [o, v] of lightList) o.visible = v;
+      for (let i = 0; i < hideList.length; i++) hideList[i].visible = prevHide[i];
+      for (const key of Object.keys(groups)) groups[key].group.visible = prev[key];
+      current = prevCurrent;
+    }
+    const ms = +(performance.now() - t0).toFixed(1);
+    const rec = { district: Number(k), ms, textures: texCount, programs };
+    if (!warm.done.some(x => x.district === Number(k))) warm.done.push(rec);
+    warm.ms = +(warm.ms + ms).toFixed(1);
+    warm.textures += texCount;
+    return rec;
+  }
   function setDistrict(d) {
     const dd = Number(d) || 0;
     if (dd === current) return;
@@ -1069,7 +1254,7 @@ export function buildLongWorld(scene, renderer, { aniso = 8 } = {}) {
     const plLight = preset.lamp?.light ?? 18;
     for (const k of Object.keys(groups)) {
       for (const l of groups[k].lights) l.intensity = Math.max(0, plLight * 0.7);
-      for (const l of mats.endLights) l.intensity = Math.max(0, (preset.lamp?.light ?? 18) * 0.9);
+      for (const l of mats.endLights) { l.intensity = Math.max(0, (preset.lamp?.light ?? 18) * 0.9); l.userData.baseInt = l.intensity; }
     }
     // 雨天路面更湿更亮：roughness 随天气降低（D3–D6 的湿路反光）
     const wet = clamp01(preset.rain ?? preset.wetness ?? 0);
@@ -1085,14 +1270,84 @@ export function buildLongWorld(scene, renderer, { aniso = 8 } = {}) {
     const pulse = 0.85 + Math.sin(time * 2.1) * 0.1;
     for (const m of mats.glows) m.opacity = Math.min(0.85, (m.userData.baseOpacity ?? 0.5) * pulse);
     for (const m of mats.water) m.emissiveIntensity = 0.3 + Math.sin(time * 1.7) * 0.08;
-    for (const l of mats.endLights) l.visible = current === 6;
+    for (const l of mats.endLights) {
+      l.visible = current === 6;
+      if (current === 6) l.intensity = Math.max(0, (l.userData.baseInt ?? l.intensity) * (0.9 + 0.1 * Math.sin(time * 2.1)));
+    }
+    // 每街区动态元素：D3 电子屏呼吸/雨棚灯带、D4 涵洞爆闪/LED、D5 夜市灯泡/串灯、D6 门口暖灯闪烁
+    const dyn = g.group.userData.dyn || {};
+    if (current === 3 && dyn.screenMat) {
+      const k = 0.84 + 0.12 * Math.sin(time * 2.6) + 0.04 * Math.sin(time * 7.3);
+      dyn.screenMat.color.setRGB(k * 0.92, k, Math.min(1.12, k * 1.1));
+      if (dyn.stripMat) dyn.stripMat.color.setScalar(0.78 + 0.16 * Math.sin(time * 3.4 + 1.1));
+    } else if (current === 4 && dyn.warnMat) {
+      const blink = Math.sin(time * 11) > 0.1 ? 1 : 0.26;
+      dyn.warnMat.color.setRGB(blink, 0.69 * blink, 0.125 * blink);
+      if (dyn.ledMat) dyn.ledMat.color.setScalar(0.88 + 0.08 * Math.sin(time * 4.2));
+    } else if (current === 5 && dyn.bulbMat) {
+      dyn.bulbMat.color.setRGB(1, 0.77 + 0.13 * Math.sin(time * 2.7), 0.38 + 0.1 * Math.sin(time * 5.1 + 0.7));
+      if (dyn.strMat) dyn.strMat.color.setRGB(1, 0.69 + 0.13 * Math.sin(time * 2.1 + 1.3), 0.3);
+    } else if (current === 6 && dyn.doorMat) {
+      const k = 0.8 + 0.18 * Math.sin(time * 1.9) + (Math.sin(time * 13) > 0.93 ? 0.12 : 0);
+      dyn.doorMat.color.setRGB(k, k * 0.78, k * 0.42);
+    }
+    // 街区生命：行人沿两侧人行道往返、部分撑伞；4 辆迎面电鸡车流带车灯
+    const life = g.group.userData.life;
+    if (life && life.meshes) {
+      const dt = Math.max(0, Math.min(0.1, vdt || 0));
+      const { body, head, umb, veh, lamp } = life.meshes;
+      for (let i = 0; i < life.peds.length; i++) {
+        const p = life.peds[i];
+        p.z += p.v * dt;
+        if (p.z > -8) p.z = -930; else if (p.z < -930) p.z = -8;
+        const bob = Math.abs(Math.sin(time * (4.6 + Math.abs(p.v) * 2.4) + p.phase)) * 0.04;
+        lifeDummy.position.set(p.x, bob, p.z);
+        lifeDummy.rotation.set(0, p.v > 0 ? 0 : PI, p.lean);
+        lifeDummy.scale.set(1, 1, 1);
+        lifeDummy.updateMatrix();
+        body.setMatrixAt(i, lifeDummy.matrix);
+        head.setMatrixAt(i, lifeDummy.matrix);
+        if (p.umb) {
+          umb.setMatrixAt(i, lifeDummy.matrix);
+        } else {
+          lifeDummy.position.set(p.x, -10, p.z - 500);
+          lifeDummy.rotation.set(0, 0, 0);
+          lifeDummy.scale.set(0.001, 0.001, 0.001);
+          lifeDummy.updateMatrix();
+          umb.setMatrixAt(i, lifeDummy.matrix);
+        }
+      }
+      body.instanceMatrix.needsUpdate = true; head.instanceMatrix.needsUpdate = true; umb.instanceMatrix.needsUpdate = true;
+      for (let i = 0; i < life.vehicles.length; i++) {
+        const v = life.vehicles[i];
+        v.z += v.v * dt;
+        if (v.z > -4) v.z = -930;
+        lifeDummy.position.set(v.x, 0, v.z);
+        lifeDummy.rotation.set(0, Math.sin(time * 1.7 + v.phase) * 0.03, 0);
+        lifeDummy.scale.set(1, 1, 1);
+        lifeDummy.updateMatrix();
+        veh.setMatrixAt(i, lifeDummy.matrix);
+        lifeLamp.set(0, 0.98, 0.8).applyQuaternion(lifeDummy.quaternion).add(lifeDummy.position);
+        lifeDummy.position.copy(lifeLamp);
+        lifeDummy.rotation.set(0, 0, 0);
+        lifeDummy.updateMatrix();
+        lamp.setMatrixAt(i, lifeDummy.matrix);
+      }
+      veh.instanceMatrix.needsUpdate = true; lamp.instanceMatrix.needsUpdate = true;
+    }
   }
   function info() {
     const visible = current ? [current] : [];
+    const curG = current && groups[current] ? groups[current].group : null;
+    const life = curG && curG.userData.life ? curG.userData.life : null;
+    const dyn = curG && curG.userData.dyn ? curG.userData.dyn : null;
     return {
       districts: districtInfo.slice(), current, visible, groups: Object.keys(groups).map(Number),
       beacons: Object.values(groups).flatMap(g => g.beacons.map(b => ({ ...b, leg: g.cfg.leg }))),
-      totalBuildings: districtInfo.reduce((a, b) => a + b.buildings, 0)
+      totalBuildings: districtInfo.reduce((a, b) => a + b.buildings, 0),
+      features: curG ? (curG.userData.features || {}) : {},
+      life: current && life ? { district: current, pedestrians: life.peds.length, vehicles: life.vehicles.length, umbrellas: life.counts.umbrellas, dynamicElements: dyn ? Object.keys(dyn).length : 0 } : null,
+      warm: { done: warm.done.slice(), ms: warm.ms, textures: warm.textures }
     };
   }
   function districtAt(z) {
@@ -1100,5 +1355,5 @@ export function buildLongWorld(scene, renderer, { aniso = 8 } = {}) {
     for (let k = 2; k <= 6; k++) if (z <= DISTRICT_CFG[k].zStart && z > DISTRICT_CFG[k].zStart - ROAD_LEN) return k;
     return 6;
   }
-  return { groups, setDistrict, applyPreset, update, info, districtAt, get current() { return current; } };
+  return { groups, setDistrict, applyPreset, update, info, districtAt, prewarm, get current() { return current; } };
 }

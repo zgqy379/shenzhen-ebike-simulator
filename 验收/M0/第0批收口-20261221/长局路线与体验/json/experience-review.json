@@ -1,0 +1,1001 @@
+{
+  "ranAt": "2026-12-21T09:52:57.673Z",
+  "channel": "msedge",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "checks": [
+    {
+      "name": "手感·加速：确定性步进下能达到 ≥20 km/h（S3 限速 25），加速过程可复现",
+      "ok": true,
+      "detail": {
+        "hit": {
+          "f": 337,
+          "t": 5.617,
+          "kmh": 25,
+          "distance": 321.65,
+          "z": -279.65
+        },
+        "lastKmh": 25
+      }
+    },
+    {
+      "name": "手感·刹车：满刹能在 0.2 km/h 内停住，刹车距离按 20 km/h 干地 3.2 m 锚点量级（雨天倍率另计）",
+      "ok": true,
+      "detail": {
+        "stopped": {
+          "f": 85,
+          "t": 1.417,
+          "distance": 4.94
+        }
+      }
+    },
+    {
+      "name": "手感·转向：左右打满转向角速度有界（≤2.5 rad/s），不出现瞬时跳变",
+      "ok": true,
+      "detail": {
+        "steer": {
+          "peakLeftRadS": 1.202,
+          "peakRightRadS": 0.966,
+          "samples": [
+            {
+              "f": 0,
+              "heading": 0.002,
+              "rate": 0.134
+            },
+            {
+              "f": 1,
+              "heading": 0.006,
+              "rate": 0.253
+            },
+            {
+              "f": 2,
+              "heading": 0.012,
+              "rate": 0.359
+            },
+            {
+              "f": 3,
+              "heading": 0.02,
+              "rate": 0.453
+            },
+            {
+              "f": 4,
+              "heading": 0.029,
+              "rate": 0.537
+            },
+            {
+              "f": 5,
+              "heading": 0.039,
+              "rate": 0.612
+            },
+            {
+              "f": 6,
+              "heading": 0.05,
+              "rate": 0.679
+            },
+            {
+              "f": 7,
+              "heading": 0.063,
+              "rate": 0.739
+            },
+            {
+              "f": 8,
+              "heading": 0.076,
+              "rate": 0.791
+            },
+            {
+              "f": 9,
+              "heading": 0.09,
+              "rate": 0.839
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "镜头·追尾跟随：帧间位置抖动均值 < 0.06 m、位置加速度 RMS < 0.08 m（低晕动代理指标）",
+      "ok": true,
+      "detail": {
+        "camera": {
+          "frames": 120,
+          "jitterMeanM": 0.009,
+          "jitterPeakM": 0.0702,
+          "posAccelRmsM": 0.0016,
+          "posAccelPeakM": 0.008,
+          "lastPos": [
+            -6.11933788800958,
+            2.04496041685461,
+            -304.21160891192716
+          ]
+        }
+      }
+    },
+    {
+      "name": "输入·首帧响应：给油后第一帧即产生可测位移/速度，无输入冻结帧",
+      "ok": true,
+      "detail": {
+        "firstFrame": {
+          "dz": 0,
+          "ddistance": 0,
+          "speedKmh": 0.07
+        }
+      }
+    },
+    {
+      "name": "低端节流：lite / 低 DPR 档位平均帧率 ≥15 fps，无自动降档",
+      "ok": true,
+      "detail": {
+        "samples": [
+          100.2,
+          100.2,
+          100.2,
+          81.3,
+          81.3,
+          81.3,
+          117.3,
+          117.3,
+          117.3,
+          117.3,
+          116.7,
+          116.7,
+          116.7,
+          118.8,
+          118.8,
+          118.8,
+          118.8,
+          118.8,
+          118.8,
+          118.8,
+          117.8,
+          117.8,
+          117.8,
+          117.8,
+          117.3,
+          117.3,
+          117.3,
+          117.3,
+          119.9,
+          119.9
+        ],
+        "avg": 112.5,
+        "min": 81.3,
+        "lite": true,
+        "autoDegraded": false
+      }
+    },
+    {
+      "name": "路线·六段连续街区可区分：街段名 / 地标 / 店铺 / 事件焦点集合两两不重复，6 段首尾 z 连续且总长 5622 m 写入证据",
+      "ok": true,
+      "detail": {
+        "segName": 6,
+        "landmark": 6,
+        "shop": 6,
+        "focusPool": 12
+      }
+    },
+    {
+      "name": "稳定性：全程无控制台错误 / 页异常 / 失败请求",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedResponses": []
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "exp-01-追尾镜头.png",
+      "label": "追尾镜头 1440×810（直行跟拍）"
+    },
+    {
+      "file": "exp-02-第一人称.png",
+      "label": "第一人称镜头 1440×810"
+    },
+    {
+      "file": "exp-03-电影侧移.png",
+      "label": "电影·侧移镜头 1440×810"
+    }
+  ],
+  "metrics": {
+    "full": {
+      "accel": {
+        "hit": {
+          "f": 337,
+          "t": 5.617,
+          "kmh": 25,
+          "distance": 321.65,
+          "z": -279.65
+        },
+        "lastKmh": 25,
+        "frames": 338,
+        "samples": [
+          {
+            "f": 0,
+            "t": 0,
+            "kmh": 0.07,
+            "z": -260,
+            "distance": 302
+          },
+          {
+            "f": 1,
+            "t": 0.017,
+            "kmh": 0.15,
+            "z": -260,
+            "distance": 302
+          },
+          {
+            "f": 2,
+            "t": 0.033,
+            "kmh": 0.22,
+            "z": -260,
+            "distance": 302
+          },
+          {
+            "f": 3,
+            "t": 0.05,
+            "kmh": 0.3,
+            "z": -260,
+            "distance": 302
+          },
+          {
+            "f": 4,
+            "t": 0.067,
+            "kmh": 0.37,
+            "z": -260.01,
+            "distance": 302.01
+          },
+          {
+            "f": 5,
+            "t": 0.083,
+            "kmh": 0.44,
+            "z": -260.01,
+            "distance": 302.01
+          },
+          {
+            "f": 6,
+            "t": 0.1,
+            "kmh": 0.52,
+            "z": -260.01,
+            "distance": 302.01
+          },
+          {
+            "f": 7,
+            "t": 0.117,
+            "kmh": 0.59,
+            "z": -260.01,
+            "distance": 302.01
+          },
+          {
+            "f": 8,
+            "t": 0.133,
+            "kmh": 0.67,
+            "z": -260.02,
+            "distance": 302.02
+          },
+          {
+            "f": 9,
+            "t": 0.15,
+            "kmh": 0.74,
+            "z": -260.02,
+            "distance": 302.02
+          },
+          {
+            "f": 10,
+            "t": 0.167,
+            "kmh": 0.81,
+            "z": -260.02,
+            "distance": 302.02
+          },
+          {
+            "f": 11,
+            "t": 0.183,
+            "kmh": 0.89,
+            "z": -260.03,
+            "distance": 302.03
+          },
+          {
+            "f": 332,
+            "t": 5.533,
+            "kmh": 24.67,
+            "z": -279.07,
+            "distance": 321.07
+          },
+          {
+            "f": 333,
+            "t": 5.55,
+            "kmh": 24.74,
+            "z": -279.19,
+            "distance": 321.19
+          },
+          {
+            "f": 334,
+            "t": 5.567,
+            "kmh": 24.81,
+            "z": -279.3,
+            "distance": 321.3
+          },
+          {
+            "f": 335,
+            "t": 5.583,
+            "kmh": 24.89,
+            "z": -279.42,
+            "distance": 321.42
+          },
+          {
+            "f": 336,
+            "t": 5.6,
+            "kmh": 24.96,
+            "z": -279.53,
+            "distance": 321.53
+          },
+          {
+            "f": 337,
+            "t": 5.617,
+            "kmh": 25,
+            "z": -279.65,
+            "distance": 321.65
+          }
+        ]
+      },
+      "brake": {
+        "stopped": {
+          "f": 85,
+          "t": 1.417,
+          "distance": 4.94
+        },
+        "frames": 86,
+        "samples": [
+          {
+            "f": 0,
+            "t": 0,
+            "kmh": 24.71,
+            "z": -279.76
+          },
+          {
+            "f": 1,
+            "t": 0.017,
+            "kmh": 24.42,
+            "z": -279.87
+          },
+          {
+            "f": 2,
+            "t": 0.033,
+            "kmh": 24.13,
+            "z": -279.99
+          },
+          {
+            "f": 3,
+            "t": 0.05,
+            "kmh": 23.84,
+            "z": -280.1
+          },
+          {
+            "f": 4,
+            "t": 0.067,
+            "kmh": 23.55,
+            "z": -280.21
+          },
+          {
+            "f": 5,
+            "t": 0.083,
+            "kmh": 23.26,
+            "z": -280.31
+          },
+          {
+            "f": 6,
+            "t": 0.1,
+            "kmh": 22.97,
+            "z": -280.42
+          },
+          {
+            "f": 7,
+            "t": 0.117,
+            "kmh": 22.69,
+            "z": -280.52
+          },
+          {
+            "f": 80,
+            "t": 1.333,
+            "kmh": 1.56,
+            "z": -284.57
+          },
+          {
+            "f": 81,
+            "t": 1.35,
+            "kmh": 1.27,
+            "z": -284.58
+          },
+          {
+            "f": 82,
+            "t": 1.367,
+            "kmh": 0.98,
+            "z": -284.58
+          },
+          {
+            "f": 83,
+            "t": 1.383,
+            "kmh": 0.69,
+            "z": -284.59
+          },
+          {
+            "f": 84,
+            "t": 1.4,
+            "kmh": 0.41,
+            "z": -284.59
+          },
+          {
+            "f": 85,
+            "t": 1.417,
+            "kmh": 0.12,
+            "z": -284.59
+          }
+        ]
+      },
+      "steer": {
+        "peakLeftRadS": 1.202,
+        "peakRightRadS": 0.966,
+        "samples": [
+          {
+            "f": 0,
+            "heading": 0.002,
+            "rate": 0.134
+          },
+          {
+            "f": 1,
+            "heading": 0.006,
+            "rate": 0.253
+          },
+          {
+            "f": 2,
+            "heading": 0.012,
+            "rate": 0.359
+          },
+          {
+            "f": 3,
+            "heading": 0.02,
+            "rate": 0.453
+          },
+          {
+            "f": 4,
+            "heading": 0.029,
+            "rate": 0.537
+          },
+          {
+            "f": 5,
+            "heading": 0.039,
+            "rate": 0.612
+          },
+          {
+            "f": 6,
+            "heading": 0.05,
+            "rate": 0.679
+          },
+          {
+            "f": 7,
+            "heading": 0.063,
+            "rate": 0.739
+          },
+          {
+            "f": 8,
+            "heading": 0.076,
+            "rate": 0.791
+          },
+          {
+            "f": 9,
+            "heading": 0.09,
+            "rate": 0.839
+          }
+        ]
+      },
+      "firstFrame": {
+        "dz": 0,
+        "ddistance": 0,
+        "speedKmh": 0.07
+      },
+      "camera": {
+        "frames": 120,
+        "jitterMeanM": 0.009,
+        "jitterPeakM": 0.0702,
+        "posAccelRmsM": 0.0016,
+        "posAccelPeakM": 0.008,
+        "lastPos": [
+          -6.11933788800958,
+          2.04496041685461,
+          -304.21160891192716
+        ]
+      },
+      "route": {
+        "long": false,
+        "continuous": false,
+        "leg": 1,
+        "district": 1,
+        "longDistrict": 1,
+        "legs": 1,
+        "legsCompleted": 0,
+        "totalDistance": 800,
+        "distance": 351.3202379016141,
+        "clockScale": 1,
+        "homeDeadlineSec": 70200,
+        "routeStartZ": 42,
+        "routeEndZ": -5580,
+        "districtLengthM": 937,
+        "legLengthM": 937,
+        "extLengthM": 0,
+        "extTotalM": 0,
+        "extZEnd": -5580,
+        "ext": false,
+        "extM": 0,
+        "segment": {
+          "leg": 1,
+          "segName": "车公庙·深南辅道",
+          "landmark": "彩田立交环岛",
+          "detour": "沿立交辅道直行",
+          "shop": "sugar",
+          "focus": [
+            "T01",
+            "F01",
+            "F02"
+          ],
+          "lengthM": 937,
+          "startZ": 42,
+          "endZ": -895,
+          "note": "晴日傍晚，从园区汇入深南辅道"
+        },
+        "segments": [
+          {
+            "leg": 1,
+            "segName": "车公庙·深南辅道",
+            "landmark": "彩田立交环岛",
+            "detour": "沿立交辅道直行",
+            "shop": "sugar",
+            "focus": [
+              "T01",
+              "F01",
+              "F02"
+            ],
+            "lengthM": 937,
+            "startZ": 42,
+            "endZ": -895,
+            "note": "晴日傍晚，从园区汇入深南辅道"
+          },
+          {
+            "leg": 2,
+            "segName": "农林路·晚高峰",
+            "landmark": "山姆路口人行天桥",
+            "detour": "天桥下穿辅道",
+            "shop": "tea",
+            "focus": [
+              "T02",
+              "T04",
+              "R05"
+            ],
+            "lengthM": 937,
+            "startZ": -895,
+            "endZ": -1832,
+            "note": "多云晚高峰，穿过天桥与仓储超市"
+          },
+          {
+            "leg": 3,
+            "segName": "华强北·电子市场",
+            "landmark": "华强北牌坊与雨棚街",
+            "detour": "牌坊下推车穿过步行街",
+            "shop": "ball",
+            "focus": [
+              "W01",
+              "A05",
+              "T03"
+            ],
+            "lengthM": 937,
+            "startZ": -1832,
+            "endZ": -2769,
+            "note": "小雨敲棚，电子市场霓虹亮起"
+          },
+          {
+            "leg": 4,
+            "segName": "侨城东大道·涵洞高基",
+            "landmark": "积水涵洞与高架桥",
+            "detour": "涵洞旁高基带绕行",
+            "shop": "rice",
+            "focus": [
+              "W01",
+              "R01",
+              "R05"
+            ],
+            "lengthM": 937,
+            "startZ": -2769,
+            "endZ": -3706,
+            "note": "蓝调暴雨，走高基带穿过积水涵洞"
+          },
+          {
+            "leg": 5,
+            "segName": "沙尾路·雷暴夜市",
+            "landmark": "沙尾夜市牌坊与烧烤排档",
+            "shop": "conv",
+            "detour": "夜市棚区慢行",
+            "focus": [
+              "R02",
+              "R06",
+              "T03"
+            ],
+            "lengthM": 937,
+            "startZ": -3706,
+            "endZ": -4643,
+            "note": "雷暴入夜，夜市棚区灯火通明"
+          },
+          {
+            "leg": 6,
+            "segName": "白石洲·台风深巷",
+            "landmark": "村口大榕树与握手楼深巷",
+            "shop": "bbq",
+            "detour": "深巷直插到楼下",
+            "focus": [
+              "F02",
+              "F01"
+            ],
+            "lengthM": 937,
+            "startZ": -4643,
+            "endZ": -5580,
+            "note": "风起雨稀，穿过深巷就到家"
+          }
+        ],
+        "districts": [
+          {
+            "leg": 1,
+            "segName": "车公庙·深南辅道",
+            "landmark": "彩田立交环岛",
+            "detour": "沿立交辅道直行",
+            "shop": "sugar",
+            "focus": [
+              "T01",
+              "F01",
+              "F02"
+            ],
+            "lengthM": 937,
+            "startZ": 42,
+            "endZ": -895,
+            "note": "晴日傍晚，从园区汇入深南辅道"
+          },
+          {
+            "leg": 2,
+            "segName": "农林路·晚高峰",
+            "landmark": "山姆路口人行天桥",
+            "detour": "天桥下穿辅道",
+            "shop": "tea",
+            "focus": [
+              "T02",
+              "T04",
+              "R05"
+            ],
+            "lengthM": 937,
+            "startZ": -895,
+            "endZ": -1832,
+            "note": "多云晚高峰，穿过天桥与仓储超市"
+          },
+          {
+            "leg": 3,
+            "segName": "华强北·电子市场",
+            "landmark": "华强北牌坊与雨棚街",
+            "detour": "牌坊下推车穿过步行街",
+            "shop": "ball",
+            "focus": [
+              "W01",
+              "A05",
+              "T03"
+            ],
+            "lengthM": 937,
+            "startZ": -1832,
+            "endZ": -2769,
+            "note": "小雨敲棚，电子市场霓虹亮起"
+          },
+          {
+            "leg": 4,
+            "segName": "侨城东大道·涵洞高基",
+            "landmark": "积水涵洞与高架桥",
+            "detour": "涵洞旁高基带绕行",
+            "shop": "rice",
+            "focus": [
+              "W01",
+              "R01",
+              "R05"
+            ],
+            "lengthM": 937,
+            "startZ": -2769,
+            "endZ": -3706,
+            "note": "蓝调暴雨，走高基带穿过积水涵洞"
+          },
+          {
+            "leg": 5,
+            "segName": "沙尾路·雷暴夜市",
+            "landmark": "沙尾夜市牌坊与烧烤排档",
+            "shop": "conv",
+            "detour": "夜市棚区慢行",
+            "focus": [
+              "R02",
+              "R06",
+              "T03"
+            ],
+            "lengthM": 937,
+            "startZ": -3706,
+            "endZ": -4643,
+            "note": "雷暴入夜，夜市棚区灯火通明"
+          },
+          {
+            "leg": 6,
+            "segName": "白石洲·台风深巷",
+            "landmark": "村口大榕树与握手楼深巷",
+            "shop": "bbq",
+            "detour": "深巷直插到楼下",
+            "focus": [
+              "F02",
+              "F01"
+            ],
+            "lengthM": 937,
+            "startZ": -4643,
+            "endZ": -5580,
+            "note": "风起雨稀，穿过深巷就到家"
+          }
+        ],
+        "section": {
+          "id": "S3",
+          "name": "主干道三分离",
+          "zNear": -220,
+          "zFar": -520,
+          "limitKmh": 25,
+          "hint": "三分离 · 天桥与无人机"
+        },
+        "sectionId": "S3",
+        "batterySwaps": 0,
+        "legSplits": [],
+        "longWeathers": [],
+        "longTimes": [],
+        "legBatteryBonus": 35,
+        "legStatusBonus": 4,
+        "wishes": [
+          {
+            "leg": 1,
+            "id": "wish-sugar",
+            "title": "给阿婆捧个场",
+            "hint": "在「老街糖水铺」买一份",
+            "kind": "buy"
+          },
+          {
+            "leg": 2,
+            "id": "wish-tea",
+            "title": "帮小林带杯柠檬茶",
+            "hint": "在「农林路·手打柠檬茶」买一杯",
+            "kind": "buy"
+          },
+          {
+            "leg": 3,
+            "id": "wish-ball",
+            "title": "落雨天吃口热的",
+            "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+            "kind": "buy"
+          },
+          {
+            "leg": 4,
+            "id": "wish-safe",
+            "title": "暴雨里稳稳穿过",
+            "hint": "这一段不摔车、不被罚",
+            "kind": "safe"
+          },
+          {
+            "leg": 5,
+            "id": "wish-conv",
+            "title": "入夜去便利店补给",
+            "hint": "在「沙尾·24H 便利店」买点热的",
+            "kind": "buy"
+          },
+          {
+            "leg": 6,
+            "id": "wish-home",
+            "title": "带着好心情收工",
+            "hint": "23:00 前到家，心态不低于 80",
+            "kind": "home"
+          }
+        ],
+        "wishesDone": [],
+        "legWishes": [],
+        "shops": [
+          {
+            "id": "sugar",
+            "name": "老街糖水铺",
+            "z": -22,
+            "district": 1,
+            "side": "L"
+          },
+          {
+            "id": "tea",
+            "name": "手打柠檬茶",
+            "z": -132,
+            "district": 1,
+            "side": "L"
+          },
+          {
+            "id": "ball",
+            "name": "潮汕牛肉丸",
+            "z": -248,
+            "district": 1,
+            "side": "R"
+          },
+          {
+            "id": "rice",
+            "name": "隆江猪脚饭",
+            "z": -362,
+            "district": 1,
+            "side": "L"
+          },
+          {
+            "id": "noodle",
+            "name": "肠粉王",
+            "z": -478,
+            "district": 1,
+            "side": "L"
+          },
+          {
+            "id": "conv",
+            "name": "24H 便利店",
+            "z": -596,
+            "district": 1,
+            "side": "R"
+          },
+          {
+            "id": "bbq",
+            "name": "不夜城烧烤",
+            "z": -704,
+            "district": 1,
+            "side": "L"
+          }
+        ]
+      }
+    },
+    "route": {
+      "totalDistance": 5622,
+      "legLengthM": 937,
+      "laps": 6,
+      "continuous": true,
+      "legs": [
+        {
+          "leg": 1,
+          "segName": "车公庙·深南辅道",
+          "landmark": "彩田立交环岛",
+          "shop": "sugar",
+          "focus": [
+            "T01",
+            "F01",
+            "F02"
+          ],
+          "startZ": 42,
+          "endZ": -895,
+          "lengthM": 937
+        },
+        {
+          "leg": 2,
+          "segName": "农林路·晚高峰",
+          "landmark": "山姆路口人行天桥",
+          "shop": "tea",
+          "focus": [
+            "T02",
+            "T04",
+            "R05"
+          ],
+          "startZ": -895,
+          "endZ": -1832,
+          "lengthM": 937
+        },
+        {
+          "leg": 3,
+          "segName": "华强北·电子市场",
+          "landmark": "华强北牌坊与雨棚街",
+          "shop": "ball",
+          "focus": [
+            "W01",
+            "A05",
+            "T03"
+          ],
+          "startZ": -1832,
+          "endZ": -2769,
+          "lengthM": 937
+        },
+        {
+          "leg": 4,
+          "segName": "侨城东大道·涵洞高基",
+          "landmark": "积水涵洞与高架桥",
+          "shop": "rice",
+          "focus": [
+            "W01",
+            "R01",
+            "R05"
+          ],
+          "startZ": -2769,
+          "endZ": -3706,
+          "lengthM": 937
+        },
+        {
+          "leg": 5,
+          "segName": "沙尾路·雷暴夜市",
+          "landmark": "沙尾夜市牌坊与烧烤排档",
+          "shop": "conv",
+          "focus": [
+            "R02",
+            "R06",
+            "T03"
+          ],
+          "startZ": -3706,
+          "endZ": -4643,
+          "lengthM": 937
+        },
+        {
+          "leg": 6,
+          "segName": "白石洲·台风深巷",
+          "landmark": "村口大榕树与握手楼深巷",
+          "shop": "bbq",
+          "focus": [
+            "F02",
+            "F01"
+          ],
+          "startZ": -4643,
+          "endZ": -5580,
+          "lengthM": 937
+        }
+      ],
+      "distinct": {
+        "segName": 6,
+        "landmark": 6,
+        "shop": 6,
+        "focusPool": 12
+      }
+    },
+    "lite": {
+      "samples": [
+        100.2,
+        100.2,
+        100.2,
+        81.3,
+        81.3,
+        81.3,
+        117.3,
+        117.3,
+        117.3,
+        117.3,
+        116.7,
+        116.7,
+        116.7,
+        118.8,
+        118.8,
+        118.8,
+        118.8,
+        118.8,
+        118.8,
+        118.8,
+        117.8,
+        117.8,
+        117.8,
+        117.8,
+        117.3,
+        117.3,
+        117.3,
+        117.3,
+        119.9,
+        119.9
+      ],
+      "avg": 112.5,
+      "min": 81.3,
+      "lite": true,
+      "autoDegraded": false
+    }
+  },
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

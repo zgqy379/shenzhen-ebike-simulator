@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0908">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>深圳电鸡模拟器 · 下班回家 800 m</title>
+<title>深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
@@ -71,7 +71,7 @@
   #start-screen .start-actions .btn-long small { font-family: var(--digit); font-size: .68em; opacity: .85; margin-left: 6px; letter-spacing: .02em; }
   @media (max-width: 560px) { #start-screen .start-actions { flex-direction: column; } }
 
-  /* 全程线章节卡：每趟开场在屏幕上方淡入 5.6s，不阻塞操作 */
+  /* 全程线章节卡：每段开场在屏幕上方淡入 5.6s，不阻塞操作 */
   #chapter-card { position: fixed; left: 50%; top: calc(84px + var(--safe-t)); transform: translateX(-50%); z-index: 32; width: min(560px, 84vw); padding: 12px 18px 12px 20px; border-left: 3px solid var(--amber, #f6b51d); background: linear-gradient(90deg, rgba(8, 8, 7, .92) 0%, rgba(8, 8, 7, .74) 100%); color: var(--paper, #f2ece0); pointer-events: none; box-shadow: 0 8px 28px rgba(0, 0, 0, .42); animation: chapterIn .35s ease-out; }
   #chapter-card.hidden { display: none; }
   #chapter-kicker { font-family: var(--digit); font-size: 10.5px; letter-spacing: .14em; color: var(--amber, #f6b51d); }
@@ -90,6 +90,39 @@
   #start-screen .keys { margin-top: 10px; gap: 4px 24px; font-size: 11.5px; }
   #start-screen .import-row { margin-top: 10px; }
   #start-screen .btn-primary { margin-top: 12px; padding: 11px 16px; font-size: 20px; }
+  /* 1280×720 / 1366×768 等桌面矮屏：压缩开始面板纵向间距，确保两个开始按钮与下方入口都在首屏内可见（2026-12-21） */
+  @media (max-height: 780px) and (min-width: 761px) {
+    #start-screen { padding-top: calc(12px + var(--safe-t)); padding-bottom: calc(12px + var(--safe-b)); }
+    #start-screen .panel { max-height: calc(100vh - 24px); padding-top: 0; padding-bottom: 0; }
+    #start-screen h1.brand { font-size: 44px; margin: 4px 0 2px; }
+    #start-screen .brand-en { font-size: 10px; }
+    #start-screen .lead { margin-top: 6px; font-size: 12px; line-height: 1.5; }
+    #start-screen .start-route { margin-top: 6px; }
+    #start-screen .start-route .stop { padding-top: 11px; font-size: 11px; }
+    #start-screen .start-meta { margin-top: 4px; font-size: 10px; line-height: 1.4; }
+    #start-screen .rules-tip { margin-top: 2px; font-size: 10.5px; line-height: 1.4; }
+    #start-screen .divider { margin: 5px 0 4px; }
+    #start-screen .climate-row .choice-row .chip { padding-top: 4px; padding-bottom: 4px; font-size: 12px; }
+    #start-screen .keys { margin-top: 4px; gap: 2px 18px; font-size: 10.5px; }
+    #start-screen .keys.keys-touch { display: none; }
+    #start-screen .import-row { margin-top: 4px; }
+    #start-screen .import-row input { padding-top: 5px; padding-bottom: 5px; }
+    #start-screen .start-actions { margin-top: 6px; }
+    #start-screen .start-actions .btn-primary { padding: 8px 12px; font-size: 17px; min-height: 44px; }
+    #start-screen .city-entry { margin-top: 4px; padding: 5px 10px; font-size: 11.5px; min-height: 44px; box-sizing: border-box; }
+    #start-screen #btn-credits { margin-top: 2px; padding: 2px 8px; font-size: 10.5px; }
+  }
+  @media (max-height: 420px) and (min-width: 761px) {
+    #start-screen .divider { margin: 3px 0; }
+    #start-screen .start-actions { margin-top: 4px; }
+  }
+  /* 语音设置：暂停面板独立语音音量 + 对白字幕开关 */
+  .voice-setting { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; min-height: 32px; font-size: 11.5px; color: var(--faint); }
+  .voice-setting input[type="range"] { width: 78px; accent-color: var(--amber); cursor: pointer; }
+  .voice-setting output { font-family: var(--digit); font-size: 10.5px; color: var(--dim); min-width: 26px; text-align: right; }
+  body.touch #pause-screen .voice-setting { min-height: 44px; }
+  body.touch #pause-screen .voice-setting input[type="range"] { width: 72px; }
+  body.touch #pause-screen #btn-subtitle { min-height: 44px; }
   #start-screen .city-entry { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 9px 14px; border-radius: 4px; border: 1px solid rgba(246, 181, 29, .45); color: var(--amber, #f6b51d); font-size: 13px; letter-spacing: .04em; text-decoration: none; background: rgba(246, 181, 29, .06); }
   #start-screen .city-entry:hover { border-color: var(--amber, #f6b51d); background: rgba(246, 181, 29, .14); }
   body.touch #start-screen .city-entry { margin-top: 6px; padding: 7px 12px; font-size: 12px; }
@@ -397,6 +430,10 @@
     body.touch #start-screen .city-entry { margin-top: 4px; padding: 5px 10px; font-size: 11.5px; }
     /* 「制作与致谢」是次级文字链：矮屏触屏压缩成一行小字，不再占 44px 热区高度（否则 844×390 面板内容 403 > 可见 374，T-01 失败） */
     body.touch #start-screen #btn-credits { min-height: 0; margin-top: 2px; padding: 2px 4px; border: 0; background: none; font-size: 10.5px; opacity: .78; }
+    /* 新增 63 段语音/63 段口径元信息后 844×390 面板多出约 4px，再压一档间距保持无内部滚动 */
+    body.touch #start-screen .divider { margin: 2px 0; }
+    body.touch #start-screen .start-meta { margin-top: 2px; }
+    body.touch #start-screen .start-actions { margin-top: 4px; }
     /* 暂停面板 844×390 矮屏：去掉导语/键位表，压缩间距，确保「继续骑行 / 重新开始」在首屏内且等高 */
     #pause-screen .panel { padding-top: 4px; padding-bottom: 4px; }
     #pause-screen .kicker, #pause-screen .sub, #pause-screen .keys { display: none; }
@@ -589,7 +626,7 @@
     <div class="kicker" id="start-kicker">深圳 · 夏 · 白天 · 下班路</div>
     <h1 class="brand" id="start-title">深圳电鸡模拟器</h1>
     <div class="brand-en">SHENZHEN E-BIKE SIMULATOR / 下班回家 800 M · 全程线 5.6 KM 连续路线</div>
-    <p class="lead" id="start-lead">下班了。想快点到家，就骑八百米穿五段街；想把这座城慢慢看完，就选全程线——从车公庙出发，一路连续骑过六个街区、五点六公里，不回头。农林路的天桥、华强北的牌坊、侨城东的涵洞、沙尾的夜市、白石洲村口的大榕树，一程接一程，到家。<br>路上有 32 段定制角色语音（中/粤/英，带口型对白），不赶时间，就慢慢骑。</p>
+    <p class="lead" id="start-lead">下班了。想快点到家，就骑八百米穿五段街；想把这座城慢慢看完，就选全程线——从车公庙出发，一路连续骑过六个街区、五点六公里，不回头。农林路的天桥、华强北的牌坊、侨城东的涵洞、沙尾的夜市、白石洲村口的大榕树，一程接一程，到家。<br>路上有 63 段定制角色语音（中/粤/英：剧情、主角独白、街坊吆喝、店铺招呼，带口型对白），不赶时间，就慢慢骑。</p>
     <div class="start-route">
       <div class="stop"><b>D1</b>车公庙</div>
       <div class="stop"><b>D2</b>农林路</div>
@@ -598,7 +635,7 @@
       <div class="stop"><b>D5</b>沙尾</div>
       <div class="stop"><b>D6</b>白石洲</div>
     </div>
-    <div class="start-meta">短线 800 m · 全程线 5.6 km 连续 6 街区 · 32 段定制多语种语音 · 80 个事件 · 7 家路边店 · 7 种结局 · 四季 × 五时段 × 七种天气</div>
+    <div class="start-meta">短线 800 m · 全程线 5.6 km / 6 段 · 63 段语音 · 100 事件 · 7 店 · 7 结局 · 靠右行 · 不逆行 · 步行街推车 · 四季 × 五时段 × 七天气 · v0.9.0-web-rc1</div>
     <div class="rules-tip">规则：靠右走非机动车道 · 不逆行 · 步行街下车推行 · 按路段限速骑行 · 全程线语音/字幕按 L 切中/粤/英</div>
     <div class="divider"></div>
     <div class="climate-row"><span class="label">季节</span>
@@ -645,7 +682,7 @@
       <div><b>Tab</b> 拍照模式（游玩中）</div><div><b>1 2 3</b> 事件选择</div>
       <div><b>Esc</b> 暂停</div><div><b>M</b> 静音</div>
     </div>
-    <div class="keys" style="margin-top:6px;grid-template-columns:1fr">
+    <div class="keys keys-touch" style="margin-top:6px;grid-template-columns:1fr">
       <div><b>触屏</b> 左下摇杆转向 · 右下油门 / 刹车 / 鸣笛</div>
       <div><b>手柄</b> 左摇杆转向 · RT 油门 · LT 刹车</div>
     </div>
@@ -665,7 +702,7 @@
 <!-- 全程线章节卡（长局每段开场，自动淡出，不阻塞操作） -->
 <div id="chapter-card" class="hidden" role="status" aria-live="polite">
   <div id="chapter-kicker">全程线 · 第 1 / 6 段</div>
-  <div id="chapter-title">第 1 趟 · 下班出发</div>
+  <div id="chapter-title">第 1 段 · 车公庙出发</div>
   <div id="chapter-sub"></div>
   <div id="chapter-meta"></div>
   <div id="chapter-wish"></div>
@@ -719,6 +756,8 @@
       <button class="chip" id="btn-quality">画质：高（GTAO 开）</button>
       <button class="chip" id="btn-mute2">声音：开</button>
       <button class="chip" id="btn-music">配乐：开</button>
+      <label class="voice-setting" for="voice-vol">语音 <input id="voice-vol" type="range" min="0" max="100" step="1" value="88" aria-label="语音音量"><output id="voice-vol-out" for="voice-vol">88%</output></label>
+      <button class="chip" id="btn-subtitle" type="button" aria-pressed="true">对白字幕：开</button>
     </div>
     <div class="result-actions">
       <button class="btn-primary" id="btn-resume">继续骑行</button>

@@ -1,0 +1,1096 @@
+{
+  "ranAt": "2026-12-21T09:51:56.101Z",
+  "lite": false,
+  "checks": [
+    {
+      "name": "经典+全程·见闻录体量：65 条事件见闻 + 25 条街坊见闻 + 10 条全程线专属 = 100 条，无重名（对齐 M3「见闻录 60+」）",
+      "ok": true,
+      "detail": {
+        "event": 65,
+        "codex": 35,
+        "long": 10,
+        "overlap": 0,
+        "total": 100
+      }
+    },
+    {
+      "name": "经典+全程·街坊/长局见闻可达性：35 条（5 路段 + 7 味道 + 4 季 + 5 时段 + 4 天气 + 10 全程线）逐条可由对应条件解锁；未满 20 秒/已拥有/短线不误触发长局条目",
+      "ok": true,
+      "detail": {
+        "reached": 35,
+        "missing": [],
+        "belowDwell": 0,
+        "alreadyHave": 0,
+        "longFull": 10,
+        "shortNoLong": 0,
+        "longLeg1Only": "long-leg1",
+        "wishEdge": "long-wish3"
+      }
+    },
+    {
+      "name": "全程·归人六愿：连续 6 段各 1 个顺路心愿（4 段买店 + 1 段平安 + 1 段好心情到家），id 唯一、标题/提示非空",
+      "ok": true,
+      "detail": [
+        "1:wish-sugar:buy:sugar",
+        "2:wish-tea:buy:tea",
+        "3:wish-ball:buy:ball",
+        "4:wish-safe:safe",
+        "5:wish-conv:buy:conv",
+        "6:wish-home:home"
+      ]
+    },
+    {
+      "name": "经典·实机：依次进入 S1–S5 五段，5 条路段见闻写入本局见闻录（含 toast 提示来源）",
+      "ok": true,
+      "detail": {
+        "visitedSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "hasAll": true
+      }
+    },
+    {
+      "name": "经典·实机：7 家店逐一进店买一份（选最便宜档，合计 ≤50 元）→ 7 条味道见闻写入见闻录",
+      "ok": true,
+      "detail": {
+        "shops": [
+          "sugar:ok¥5",
+          "tea:ok¥6",
+          "ball:ok¥10",
+          "rice:ok¥3",
+          "noodle:ok¥3",
+          "conv:ok¥3",
+          "bbq:ok¥4"
+        ],
+        "walletLeft": 16,
+        "shopTitlesAll": true
+      }
+    },
+    {
+      "name": "经典·见闻录累积器：切到 春·黄昏·小雨 骑行 1.5 s → season/time/condition 三维时长同步累加（≥1.0 s）",
+      "ok": true,
+      "detail": {
+        "season": {
+          "summer": 7.19999999999998,
+          "spring": 1.4999999999999996
+        },
+        "time": {
+          "day": 7.19999999999998,
+          "golden": 1.4999999999999996
+        },
+        "condition": {
+          "clear": 7.19999999999998,
+          "light-rain": 1.4999999999999996
+        }
+      }
+    },
+    {
+      "name": "经典·结算：12 条新见闻（5 路段 + 7 味道）进入跨局见闻录并显示在结算页",
+      "ok": true,
+      "detail": {
+        "ending": "体面的一天",
+        "has12": 12,
+        "crossRun": 12
+      }
+    },
+    {
+      "name": "经典·结局「体面的一天」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "体面的一天",
+        "status": 70,
+        "wallet": 50,
+        "fines": 0,
+        "crashes": 0,
+        "clockSec": 66014,
+        "hasSnack": false
+      }
+    },
+    {
+      "name": "经典·结局「平凡的一天」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "平凡的一天",
+        "status": 68,
+        "wallet": 50,
+        "fines": 0,
+        "crashes": 0,
+        "clockSec": 66029,
+        "hasSnack": false
+      }
+    },
+    {
+      "name": "经典·结局「狼狈的一天」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "狼狈的一天",
+        "status": 25,
+        "wallet": 50,
+        "fines": 0,
+        "crashes": 2,
+        "clockSec": 66054,
+        "hasSnack": false
+      }
+    },
+    {
+      "name": "经典·结局「罚款单」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "罚款单",
+        "status": 65,
+        "wallet": -50,
+        "fines": 2,
+        "crashes": 0,
+        "clockSec": 66059,
+        "hasSnack": false
+      }
+    },
+    {
+      "name": "经典·结局「推车回家」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "推车回家",
+        "status": 40,
+        "wallet": -7,
+        "fines": 0,
+        "crashes": 0,
+        "clockSec": 66084,
+        "hasSnack": false
+      }
+    },
+    {
+      "name": "经典·结局「今天不宜骑车」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "今天不宜骑车",
+        "status": 25,
+        "wallet": 50,
+        "fines": 0,
+        "crashes": 3,
+        "clockSec": 66054,
+        "hasSnack": false
+      }
+    },
+    {
+      "name": "经典·结局「夜宵局」：流程可达且结算标题一致",
+      "ok": true,
+      "detail": {
+        "ending": "夜宵局",
+        "status": 74,
+        "wallet": 50,
+        "fines": 0,
+        "crashes": 0,
+        "clockSec": 66040,
+        "hasSnack": true
+      }
+    },
+    {
+      "name": "城市·内容池：16 个打卡点 / 8 个补给点 / 16 个路遇事件（每个路遇含标题与 ≥2 选项）",
+      "ok": true,
+      "detail": {
+        "stamps": 16,
+        "stops": 8,
+        "encounters": 16,
+        "encounterTitles": [
+          "路边修车阿伯",
+          "并排的外卖小哥",
+          "天色压下来了",
+          "巷口凉茶摊",
+          "园区门口的保安",
+          "并排骑车的学生",
+          "天桥下的吉他手",
+          "广场舞阿姨",
+          "遛狗的阿伯",
+          "便利店夜班店员",
+          "问路的游客",
+          "路边的积水",
+          "头顶的无人机",
+          "卖气球的婆婆",
+          "收摊的糖水车",
+          "巷口的橘猫"
+        ]
+      }
+    },
+    {
+      "name": "城市·打卡可达性：逐个经过 16 个打卡点 → 16/16 自动盖章且不重复",
+      "ok": true,
+      "detail": {
+        "count": 16,
+        "ids": [
+          "st1",
+          "st2",
+          "st3",
+          "st4",
+          "st5",
+          "st6",
+          "st7",
+          "st8",
+          "st9",
+          "st10",
+          "st11",
+          "st12",
+          "st13",
+          "st14",
+          "st15",
+          "st16"
+        ]
+      }
+    },
+    {
+      "name": "城市·补给可达性：逐个靠近 8 个补给点 → 提示「按 E 进店」→ 对话选补给 → 8/8 记录",
+      "ok": true,
+      "detail": {
+        "count": 8,
+        "log": [
+          "cp1:ok",
+          "cp2:ok",
+          "cp3:ok",
+          "cp4:ok",
+          "cp5:ok",
+          "cp6:ok",
+          "cp7:ok",
+          "cp8:ok"
+        ]
+      }
+    },
+    {
+      "name": "城市·路遇可达性：逐个触发 16 个路遇事件并选择 → 16/16 弹出、选择后记录且计数递增",
+      "ok": true,
+      "detail": {
+        "count": 16,
+        "log": [
+          "repair:ok",
+          "courier:ok",
+          "rain:ok",
+          "tea:ok",
+          "guard:ok",
+          "student:ok",
+          "busker:ok",
+          "dance:ok",
+          "dog:ok",
+          "clerk:ok",
+          "lost:ok",
+          "puddle:ok",
+          "drone:ok",
+          "balloon:ok",
+          "sweetcart:ok",
+          "cat:ok"
+        ]
+      }
+    },
+    {
+      "name": "城市·结算口径：沿途打卡 16/16 · 路边补给 8/8 · 路遇 16 次；行记累计 16/8/16 · 已骑 1 趟",
+      "ok": true,
+      "detail": {
+        "extra": "沿途打卡 16 / 16 · 路边补给 8 / 8 · 路遇 16 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 16/16 · 补给 8/8 · 路遇 16/16 · 已骑 1 趟",
+        "codex": {
+          "stamps": [
+            "st1",
+            "st2",
+            "st3",
+            "st4",
+            "st5",
+            "st6",
+            "st7",
+            "st8",
+            "st9",
+            "st10",
+            "st11",
+            "st12",
+            "st13",
+            "st14",
+            "st15",
+            "st16"
+          ],
+          "stops": [
+            "cp1",
+            "cp2",
+            "cp3",
+            "cp4",
+            "cp5",
+            "cp6",
+            "cp7",
+            "cp8"
+          ],
+          "encounters": [
+            "repair",
+            "courier",
+            "rain",
+            "tea",
+            "guard",
+            "student",
+            "busker",
+            "dance",
+            "dog",
+            "clerk",
+            "lost",
+            "puddle",
+            "drone",
+            "balloon",
+            "sweetcart",
+            "cat"
+          ],
+          "runs": 1,
+          "totals": {
+            "stamps": 16,
+            "stops": 8,
+            "encounters": 16
+          }
+        }
+      }
+    },
+    {
+      "name": "城市·跨局行记：第 2 趟只打卡 1 个点 → 本局 1 个，累计仍 16（去重合并），已骑 2 趟",
+      "ok": true,
+      "detail": {
+        "runStamps": [
+          "st1"
+        ],
+        "codex": {
+          "stamps": [
+            "st1",
+            "st2",
+            "st3",
+            "st4",
+            "st5",
+            "st6",
+            "st7",
+            "st8",
+            "st9",
+            "st10",
+            "st11",
+            "st12",
+            "st13",
+            "st14",
+            "st15",
+            "st16"
+          ],
+          "stops": [
+            "cp1",
+            "cp2",
+            "cp3",
+            "cp4",
+            "cp5",
+            "cp6",
+            "cp7",
+            "cp8"
+          ],
+          "encounters": [
+            "repair",
+            "courier",
+            "rain",
+            "tea",
+            "guard",
+            "student",
+            "busker",
+            "dance",
+            "dog",
+            "clerk",
+            "lost",
+            "puddle",
+            "drone",
+            "balloon",
+            "sweetcart",
+            "cat"
+          ],
+          "runs": 2
+        },
+        "extra": "沿途打卡 1 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 16/16 · 补给 8/8 · 路遇 16/16 · 已骑 2 趟"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "metrics": {
+    "chroniclePool": {
+      "event": 65,
+      "codex": 35,
+      "overlap": [],
+      "total": 100,
+      "placeholderInConfig": 1,
+      "eventTitles": [
+        "机动车道上的骑手",
+        "大厦亮灯",
+        "运维的一天",
+        "摩的师傅",
+        "限行区",
+        "捎同事一程",
+        "帮骑手送餐",
+        "夜宵局",
+        "修车铺师傅",
+        "给游客指路",
+        "送醉汉回家",
+        "推车找修车铺",
+        "海湾与跨海大桥",
+        "一线天与晾衣杆",
+        "深夜肠粉摊",
+        "雨后彩虹",
+        "雨天买伞",
+        "糖炒栗子",
+        "洒水车",
+        "巷口倒车",
+        "让行大巴",
+        "隧道回声",
+        "有惊无险",
+        "守线",
+        "车把减负",
+        "广场舞",
+        "村口象棋",
+        "关东煮小灯牌",
+        "代驾师傅",
+        "收摊肠粉",
+        "认路",
+        "雨衣",
+        "校门口让行",
+        "桥下预判",
+        "喊停快递车",
+        "婚车队伍",
+        "戴好头盔",
+        "听指挥绕行",
+        "帮店主收棚",
+        "绕开反涌",
+        "借出雨衣",
+        "村口荔枝",
+        "修车摊打气",
+        "帮环卫阿姨照亮",
+        "让小哥先放",
+        "裁缝铺穿针",
+        "停车捡手机",
+        "擦干后视镜",
+        "木棉花开",
+        "凤凰花开",
+        "秋日晴空",
+        "簕杜鹃爬满阳台",
+        "冬夜打边炉",
+        "夜行开灯",
+        "秋老虎",
+        "穿堂风",
+        "寒潮夜雨",
+        "深圳湾晚霞",
+        "霓虹雨夜",
+        "天台灯火",
+        "桥下光柱",
+        "雨后倒影",
+        "灯光长廊",
+        "榕树下的粤剧",
+        "雨后的晚风"
+      ]
+    },
+    "codexReachable": {
+      "total": 35,
+      "reached": 35,
+      "missing": [],
+      "shops": [
+        "sugar",
+        "tea",
+        "ball",
+        "rice",
+        "noodle",
+        "conv",
+        "bbq"
+      ],
+      "longFull": [
+        "long-leg1",
+        "long-leg2",
+        "long-leg3",
+        "long-leg4",
+        "long-leg5",
+        "long-leg6",
+        "long-weather",
+        "long-all",
+        "long-wish3",
+        "long-wish6"
+      ],
+      "shortNoLong": 0,
+      "longLeg1Only": "long-leg1",
+      "wishEdge": "long-wish3"
+    },
+    "sectionUnlock": {
+      "visitedSections": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "chronicle": [
+        "写字楼园区出口",
+        "辅道上的公交站",
+        "三分离主干道",
+        "推着电鸡逛步行街",
+        "深巷尽头的家"
+      ]
+    },
+    "shopUnlock": {
+      "log": [
+        {
+          "id": "sugar",
+          "prompt": "sugar",
+          "choiceShop": "sugar",
+          "choiceCount": 3,
+          "bought": true,
+          "item": "芝麻糊",
+          "cost": 5,
+          "wallet": 45
+        },
+        {
+          "id": "tea",
+          "prompt": "tea",
+          "choiceShop": "tea",
+          "choiceCount": 3,
+          "bought": true,
+          "item": "手打柠檬茶",
+          "cost": 6,
+          "wallet": 39
+        },
+        {
+          "id": "ball",
+          "prompt": "ball",
+          "choiceShop": "ball",
+          "choiceCount": 3,
+          "bought": true,
+          "item": "牛肉丸汤",
+          "cost": 10,
+          "wallet": 29
+        },
+        {
+          "id": "rice",
+          "prompt": "rice",
+          "choiceShop": "rice",
+          "choiceCount": 3,
+          "bought": true,
+          "item": "卤蛋",
+          "cost": 3,
+          "wallet": 26
+        },
+        {
+          "id": "noodle",
+          "prompt": "noodle",
+          "choiceShop": "noodle",
+          "choiceCount": 4,
+          "bought": true,
+          "item": "豆浆",
+          "cost": 3,
+          "wallet": 23
+        },
+        {
+          "id": "conv",
+          "prompt": "conv",
+          "choiceShop": "conv",
+          "choiceCount": 3,
+          "bought": true,
+          "item": "茶叶蛋",
+          "cost": 3,
+          "wallet": 20
+        },
+        {
+          "id": "bbq",
+          "prompt": "bbq",
+          "choiceShop": "bbq",
+          "choiceCount": 4,
+          "bought": true,
+          "item": "冰可乐",
+          "cost": 4,
+          "wallet": 16
+        }
+      ],
+      "shopsVisited": [
+        "sugar",
+        "tea",
+        "ball",
+        "rice",
+        "noodle",
+        "conv",
+        "bbq"
+      ],
+      "chronicle": [
+        "写字楼园区出口",
+        "辅道上的公交站",
+        "三分离主干道",
+        "推着电鸡逛步行街",
+        "深巷尽头的家",
+        "味道·老街糖水铺",
+        "味道·手打柠檬茶",
+        "味道·潮汕牛肉丸",
+        "味道·隆江猪脚饭",
+        "味道·肠粉王",
+        "味道·24H 便利店",
+        "味道·不夜城烧烤"
+      ],
+      "wallet": 16
+    },
+    "climateAccum": {
+      "season": {
+        "summer": 7.19999999999998,
+        "spring": 1.4999999999999996
+      },
+      "time": {
+        "day": 7.19999999999998,
+        "golden": 1.4999999999999996
+      },
+      "condition": {
+        "clear": 7.19999999999998,
+        "light-rain": 1.4999999999999996
+      }
+    },
+    "classicResult": {
+      "ending": "体面的一天",
+      "chronicleAll": "见闻录（跨局保存 12 条）：写字楼园区出口、辅道上的公交站、三分离主干道、推着电鸡逛步行街、深巷尽头的家、味道·老街糖水铺、味道·手打柠檬茶、味道·潮汕牛肉丸、味道·隆江猪脚饭、味道·肠粉王、味道·24H 便利店、味道·不夜城烧烤",
+      "chronLen": 12,
+      "chron": [
+        "写字楼园区出口",
+        "辅道上的公交站",
+        "三分离主干道",
+        "推着电鸡逛步行街",
+        "深巷尽头的家",
+        "味道·老街糖水铺",
+        "味道·手打柠檬茶",
+        "味道·潮汕牛肉丸",
+        "味道·隆江猪脚饭",
+        "味道·肠粉王",
+        "味道·24H 便利店",
+        "味道·不夜城烧烤"
+      ],
+      "unlocked": 12
+    },
+    "endings": {
+      "decent": {
+        "ending": "体面的一天",
+        "pre": {
+          "status": 70,
+          "wallet": 50,
+          "fines": 0,
+          "crashes": 0,
+          "clockSec": 66014,
+          "hasSnack": false
+        }
+      },
+      "ordinary": {
+        "ending": "平凡的一天",
+        "pre": {
+          "status": 68,
+          "wallet": 50,
+          "fines": 0,
+          "crashes": 0,
+          "clockSec": 66029,
+          "hasSnack": false
+        }
+      },
+      "rough": {
+        "ending": "狼狈的一天",
+        "pre": {
+          "status": 25,
+          "wallet": 50,
+          "fines": 0,
+          "crashes": 2,
+          "clockSec": 66054,
+          "hasSnack": false
+        }
+      },
+      "fines": {
+        "ending": "罚款单",
+        "pre": {
+          "status": 65,
+          "wallet": -50,
+          "fines": 2,
+          "crashes": 0,
+          "clockSec": 66059,
+          "hasSnack": false
+        }
+      },
+      "pushHome": {
+        "ending": "推车回家",
+        "pre": {
+          "status": 40,
+          "wallet": -7,
+          "fines": 0,
+          "crashes": 0,
+          "clockSec": 66084,
+          "hasSnack": false
+        }
+      },
+      "noRide": {
+        "ending": "今天不宜骑车",
+        "pre": {
+          "status": 25,
+          "wallet": 50,
+          "fines": 0,
+          "crashes": 3,
+          "clockSec": 66054,
+          "hasSnack": false
+        }
+      },
+      "midnightSnack": {
+        "ending": "夜宵局",
+        "pre": {
+          "status": 74,
+          "wallet": 50,
+          "fines": 0,
+          "crashes": 0,
+          "clockSec": 66040,
+          "hasSnack": true
+        }
+      }
+    },
+    "cityContentInfo": {
+      "stamps": 16,
+      "stops": 8,
+      "encounters": 16,
+      "encounterTitles": [
+        "路边修车阿伯",
+        "并排的外卖小哥",
+        "天色压下来了",
+        "巷口凉茶摊",
+        "园区门口的保安",
+        "并排骑车的学生",
+        "天桥下的吉他手",
+        "广场舞阿姨",
+        "遛狗的阿伯",
+        "便利店夜班店员",
+        "问路的游客",
+        "路边的积水",
+        "头顶的无人机",
+        "卖气球的婆婆",
+        "收摊的糖水车",
+        "巷口的橘猫"
+      ]
+    },
+    "cityStamps": {
+      "log": [
+        {
+          "id": "st1",
+          "got": true,
+          "n": 1
+        },
+        {
+          "id": "st2",
+          "got": true,
+          "n": 2
+        },
+        {
+          "id": "st3",
+          "got": true,
+          "n": 3
+        },
+        {
+          "id": "st4",
+          "got": true,
+          "n": 4
+        },
+        {
+          "id": "st5",
+          "got": true,
+          "n": 5
+        },
+        {
+          "id": "st6",
+          "got": true,
+          "n": 6
+        },
+        {
+          "id": "st7",
+          "got": true,
+          "n": 7
+        },
+        {
+          "id": "st8",
+          "got": true,
+          "n": 8
+        },
+        {
+          "id": "st9",
+          "got": true,
+          "n": 9
+        },
+        {
+          "id": "st10",
+          "got": true,
+          "n": 10
+        },
+        {
+          "id": "st11",
+          "got": true,
+          "n": 11
+        },
+        {
+          "id": "st12",
+          "got": true,
+          "n": 12
+        },
+        {
+          "id": "st13",
+          "got": true,
+          "n": 13
+        },
+        {
+          "id": "st14",
+          "got": true,
+          "n": 14
+        },
+        {
+          "id": "st15",
+          "got": true,
+          "n": 15
+        },
+        {
+          "id": "st16",
+          "got": true,
+          "n": 16
+        }
+      ],
+      "count": 16,
+      "ids": [
+        "st1",
+        "st2",
+        "st3",
+        "st4",
+        "st5",
+        "st6",
+        "st7",
+        "st8",
+        "st9",
+        "st10",
+        "st11",
+        "st12",
+        "st13",
+        "st14",
+        "st15",
+        "st16"
+      ]
+    },
+    "cityStops": {
+      "log": [
+        {
+          "id": "cp1",
+          "prompt": "cp1",
+          "dlg": "cp1",
+          "got": true,
+          "n": 1,
+          "promptAfter": null
+        },
+        {
+          "id": "cp2",
+          "prompt": "cp2",
+          "dlg": "cp2",
+          "got": true,
+          "n": 2,
+          "promptAfter": null
+        },
+        {
+          "id": "cp3",
+          "prompt": "cp3",
+          "dlg": "cp3",
+          "got": true,
+          "n": 3,
+          "promptAfter": null
+        },
+        {
+          "id": "cp4",
+          "prompt": "cp4",
+          "dlg": "cp4",
+          "got": true,
+          "n": 4,
+          "promptAfter": null
+        },
+        {
+          "id": "cp5",
+          "prompt": "cp5",
+          "dlg": "cp5",
+          "got": true,
+          "n": 5,
+          "promptAfter": null
+        },
+        {
+          "id": "cp6",
+          "prompt": "cp6",
+          "dlg": "cp6",
+          "got": true,
+          "n": 6,
+          "promptAfter": null
+        },
+        {
+          "id": "cp7",
+          "prompt": "cp7",
+          "dlg": "cp7",
+          "got": true,
+          "n": 7,
+          "promptAfter": null
+        },
+        {
+          "id": "cp8",
+          "prompt": "cp8",
+          "dlg": "cp8",
+          "got": true,
+          "n": 8,
+          "promptAfter": null
+        }
+      ],
+      "count": 8,
+      "ids": [
+        "cp1",
+        "cp2",
+        "cp3",
+        "cp4",
+        "cp5",
+        "cp6",
+        "cp7",
+        "cp8"
+      ]
+    },
+    "cityEncounters": {
+      "log": [
+        "repair:ok",
+        "courier:ok",
+        "rain:ok",
+        "tea:ok",
+        "guard:ok",
+        "student:ok",
+        "busker:ok",
+        "dance:ok",
+        "dog:ok",
+        "clerk:ok",
+        "lost:ok",
+        "puddle:ok",
+        "drone:ok",
+        "balloon:ok",
+        "sweetcart:ok",
+        "cat:ok"
+      ],
+      "count": 16
+    },
+    "cityResult1": {
+      "extra": "沿途打卡 16 / 16 · 路边补给 8 / 8 · 路遇 16 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 16/16 · 补给 8/8 · 路遇 16/16 · 已骑 1 趟",
+      "codex": {
+        "stamps": [
+          "st1",
+          "st2",
+          "st3",
+          "st4",
+          "st5",
+          "st6",
+          "st7",
+          "st8",
+          "st9",
+          "st10",
+          "st11",
+          "st12",
+          "st13",
+          "st14",
+          "st15",
+          "st16"
+        ],
+        "stops": [
+          "cp1",
+          "cp2",
+          "cp3",
+          "cp4",
+          "cp5",
+          "cp6",
+          "cp7",
+          "cp8"
+        ],
+        "encounters": [
+          "repair",
+          "courier",
+          "rain",
+          "tea",
+          "guard",
+          "student",
+          "busker",
+          "dance",
+          "dog",
+          "clerk",
+          "lost",
+          "puddle",
+          "drone",
+          "balloon",
+          "sweetcart",
+          "cat"
+        ],
+        "runs": 1,
+        "totals": {
+          "stamps": 16,
+          "stops": 8,
+          "encounters": 16
+        }
+      },
+      "mode": "free",
+      "stamps": 16,
+      "stops": 8,
+      "encounters": 16
+    },
+    "cityResult2": {
+      "extra": "沿途打卡 1 / 16 · 路边补给 0 / 8 · 路遇 0 次 · 兜风闭环：打卡 + 歇脚 + 到家 · 行记累计：打卡 16/16 · 补给 8/8 · 路遇 16/16 · 已骑 2 趟",
+      "codex": {
+        "stamps": [
+          "st1",
+          "st2",
+          "st3",
+          "st4",
+          "st5",
+          "st6",
+          "st7",
+          "st8",
+          "st9",
+          "st10",
+          "st11",
+          "st12",
+          "st13",
+          "st14",
+          "st15",
+          "st16"
+        ],
+        "stops": [
+          "cp1",
+          "cp2",
+          "cp3",
+          "cp4",
+          "cp5",
+          "cp6",
+          "cp7",
+          "cp8"
+        ],
+        "encounters": [
+          "repair",
+          "courier",
+          "rain",
+          "tea",
+          "guard",
+          "student",
+          "busker",
+          "dance",
+          "dog",
+          "clerk",
+          "lost",
+          "puddle",
+          "drone",
+          "balloon",
+          "sweetcart",
+          "cat"
+        ],
+        "runs": 2,
+        "totals": {
+          "stamps": 16,
+          "stops": 8,
+          "encounters": 16
+        }
+      },
+      "runStamps": [
+        "st1"
+      ]
+    }
+  },
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

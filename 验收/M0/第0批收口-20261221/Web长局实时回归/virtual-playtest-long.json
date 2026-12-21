@@ -1,0 +1,3827 @@
+{
+  "ranAt": "2026-12-21T09:28:04.427Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "实时长局·完整一局：仅按住虚拟油门 + 到店减速/事件作答（无传送/跳关/时间加速），真实耗时 20–35 分钟跑到结算",
+      "ok": true,
+      "detail": {
+        "wallSec": 1340.5,
+        "wallMin": 22.34,
+        "finished": true,
+        "distance": 5622,
+        "z": -5580,
+        "legs": "6/6",
+        "crashes": 0,
+        "kicker": "20:04 · 白石洲城中村 · 全程线 6 / 6 段"
+      }
+    },
+    {
+      "name": "实时长局·连续 6 街区不重复拼接：5 次跨界都在对应边界 z≈-895/-1832/-2769/-3706/-4643 原地换段，横向一路保持非机动车道 x≈-7.15",
+      "ok": true,
+      "detail": {
+        "crosses": [
+          {
+            "leg": 2,
+            "z": -895.76,
+            "x": -7.15,
+            "t": 297
+          },
+          {
+            "leg": 3,
+            "z": -1832.06,
+            "x": -7.15,
+            "t": 438.3
+          },
+          {
+            "leg": 4,
+            "z": -2769.07,
+            "x": -7.15,
+            "t": 663.7
+          },
+          {
+            "leg": 5,
+            "z": -3706.1,
+            "x": -7.15,
+            "t": 827.9
+          },
+          {
+            "leg": 6,
+            "z": -4643.01,
+            "x": -7.15,
+            "t": 1067.4
+          }
+        ],
+        "xRange": [
+          -7.15,
+          -7.15
+        ]
+      }
+    },
+    {
+      "name": "实时长局·六段章节与六种天气：晴→多云→小雨→暴雨→雷暴→台风前 随路段连续切换，每段章节卡标题为「第 N 段」",
+      "ok": true,
+      "detail": {
+        "legs": [
+          {
+            "leg": 1,
+            "t": 0,
+            "title": "第 1 段 · 车公庙出发",
+            "weather": "clear",
+            "swaps": 0,
+            "status": 70
+          },
+          {
+            "leg": 2,
+            "t": 297,
+            "z": -895.76,
+            "title": "第 2 段 · 农林路晚高峰",
+            "weather": "cloudy",
+            "swaps": 1,
+            "status": 93
+          },
+          {
+            "leg": 3,
+            "t": 438.3,
+            "z": -1832.06,
+            "title": "第 3 段 · 华强北落雨",
+            "weather": "light-rain",
+            "swaps": 2,
+            "status": 100
+          },
+          {
+            "leg": 4,
+            "t": 663.7,
+            "z": -2769.07,
+            "title": "第 4 段 · 侨城东蓝调暴雨",
+            "weather": "storm",
+            "swaps": 3,
+            "status": 100
+          },
+          {
+            "leg": 5,
+            "t": 827.9,
+            "z": -3706.1,
+            "title": "第 5 段 · 沙尾夜市雷暴",
+            "weather": "thunder",
+            "swaps": 4,
+            "status": 97
+          },
+          {
+            "leg": 6,
+            "t": 1067.4,
+            "z": -4643.01,
+            "title": "第 6 段 · 白石洲台风前",
+            "weather": "typhoon",
+            "swaps": 5,
+            "status": 100
+          }
+        ],
+        "chapterSeen": [
+          {
+            "leg": 1,
+            "title": "第 1 段 · 车公庙出发"
+          },
+          {
+            "leg": 2,
+            "title": "第 2 段 · 农林路晚高峰"
+          },
+          {
+            "leg": 3,
+            "title": "第 3 段 · 华强北落雨"
+          },
+          {
+            "leg": 4,
+            "title": "第 4 段 · 侨城东蓝调暴雨"
+          },
+          {
+            "leg": 5,
+            "title": "第 5 段 · 沙尾夜市雷暴"
+          },
+          {
+            "leg": 6,
+            "title": "第 6 段 · 白石洲台风前"
+          }
+        ],
+        "longWeathers": [
+          "clear",
+          "cloudy",
+          "light-rain",
+          "storm",
+          "thunder",
+          "typhoon"
+        ]
+      }
+    },
+    {
+      "name": "实时长局·时钟与时段：15:30 起步、时钟 0.2x 放慢（每现实秒 0.2±15% 游戏分钟），自然走过 ≥3 个时段且 23:00 前到家",
+      "ok": true,
+      "detail": {
+        "wallSec": 1340.5,
+        "startClock": 55812,
+        "finalClock": 72289,
+        "gameMinutes": 274.6,
+        "minutesPerRealSec": 0.2049,
+        "longTimes": [
+          "day",
+          "golden",
+          "blue",
+          "night"
+        ],
+        "timeKeys": [
+          {
+            "key": "day",
+            "t": 1.4,
+            "clockSec": 55825
+          },
+          {
+            "key": "golden",
+            "t": 302.9,
+            "clockSec": 59403
+          },
+          {
+            "key": "blue",
+            "t": 668.1,
+            "clockSec": 63906
+          },
+          {
+            "key": "night",
+            "t": 983.6,
+            "clockSec": 67860
+          }
+        ]
+      }
+    },
+    {
+      "name": "实时长局·归人六愿：6 家心愿店都在真实到店（减速 ≤8.5 km/h 进窗）买到，六愿全部达成（D4 无罚无摔 / D6 23:00 前到家且心态≥80 且 0 罚款）",
+      "ok": true,
+      "detail": {
+        "bought": [
+          {
+            "id": "sugar",
+            "item": "芝麻糊",
+            "cost": 5,
+            "z": -18.1,
+            "kmh": 6.3
+          },
+          {
+            "id": "tea",
+            "item": "手打柠檬茶",
+            "cost": 6,
+            "z": -1315.9,
+            "kmh": 6.2
+          },
+          {
+            "id": "ball",
+            "item": "牛肉丸汤",
+            "cost": 10,
+            "z": -2416.1,
+            "kmh": 6.5
+          },
+          {
+            "id": "rice",
+            "item": "卤蛋",
+            "cost": 3,
+            "z": -3006.2,
+            "kmh": 6.5
+          },
+          {
+            "id": "noodle",
+            "item": "豆浆",
+            "cost": 3,
+            "z": -3815.8,
+            "kmh": 6.7
+          },
+          {
+            "id": "conv",
+            "item": "茶叶蛋",
+            "cost": 3,
+            "z": -3986.2,
+            "kmh": 6.3
+          },
+          {
+            "id": "bbq",
+            "item": "冰可乐",
+            "cost": 4,
+            "z": -4226,
+            "kmh": 6.7
+          }
+        ],
+        "wishesDone": [
+          "wish-sugar",
+          "wish-tea",
+          "wish-ball",
+          "wish-safe",
+          "wish-conv",
+          "wish-home"
+        ],
+        "legWishes": [
+          {
+            "leg": 1,
+            "id": "wish-sugar",
+            "done": true
+          },
+          {
+            "leg": 2,
+            "id": "wish-tea",
+            "done": true
+          },
+          {
+            "leg": 3,
+            "id": "wish-ball",
+            "done": true
+          },
+          {
+            "leg": 4,
+            "id": "wish-safe",
+            "done": true
+          },
+          {
+            "leg": 5,
+            "id": "wish-conv",
+            "done": true
+          },
+          {
+            "leg": 6,
+            "id": "wish-home",
+            "done": true
+          }
+        ],
+        "fines": 0,
+        "status": 100,
+        "wallet": 36
+      }
+    },
+    {
+      "name": "实时长局·事件真实作答：全程 ≥30 个事件真实弹出并逐条选择，选择结果无罚款，同时收到 ≥1 条自动横幅事件",
+      "ok": true,
+      "detail": {
+        "handled": 93,
+        "autoBanners": 46,
+        "fines": 0,
+        "eventFines": [],
+        "sample": [
+          {
+            "id": "P02",
+            "pick": 0,
+            "label": "答应"
+          },
+          {
+            "id": "T11",
+            "pick": 0,
+            "label": "靠边等水车过去"
+          },
+          {
+            "id": "P06",
+            "pick": 0,
+            "label": "指路"
+          },
+          {
+            "id": "T03",
+            "pick": 0,
+            "label": "靠右让行"
+          },
+          {
+            "id": "R05",
+            "pick": 0,
+            "label": "掉头"
+          },
+          {
+            "id": "T10",
+            "pick": 0,
+            "label": "减速预判"
+          },
+          {
+            "id": "P01",
+            "pick": 0,
+            "label": "帮送一单"
+          },
+          {
+            "id": "R04",
+            "pick": 1,
+            "label": "下车推行"
+          }
+        ]
+      }
+    },
+    {
+      "name": "实时长局·对白与口型链路：6 段剧情语音 story-d1..d6（zh）全部真实播放，并为买过的店铺播放对应 shop-* 语音",
+      "ok": true,
+      "detail": {
+        "voiceSeen": [
+          {
+            "t": 1.4,
+            "clipId": "story-d1-zh",
+            "speaker": "糖水阿婆"
+          },
+          {
+            "t": 10,
+            "clipId": "mono-d1-zh",
+            "speaker": "阿明"
+          },
+          {
+            "t": 28.6,
+            "clipId": "shop-sugar-zh",
+            "speaker": "糖水阿婆"
+          },
+          {
+            "t": 297,
+            "clipId": "story-d2-zh",
+            "speaker": "小林"
+          },
+          {
+            "t": 308.1,
+            "clipId": "mono-d2-zh",
+            "speaker": "阿明"
+          },
+          {
+            "t": 361.7,
+            "clipId": "shop-tea-zh",
+            "speaker": "柠檬茶店员"
+          },
+          {
+            "t": 438.3,
+            "clipId": "story-d3-zh",
+            "speaker": "老陈"
+          },
+          {
+            "t": 453.7,
+            "clipId": "mono-d3-zh",
+            "speaker": "阿明"
+          },
+          {
+            "t": 507.4,
+            "clipId": "passer-d3-zh",
+            "speaker": "街坊阿姨"
+          },
+          {
+            "t": 610.9,
+            "clipId": "shop-ball-zh",
+            "speaker": "牛肉丸店主"
+          },
+          {
+            "t": 663.7,
+            "clipId": "story-d4-zh",
+            "speaker": "环卫阿姨"
+          },
+          {
+            "t": 672.8,
+            "clipId": "mono-d4-zh",
+            "speaker": "阿明"
+          },
+          {
+            "t": 701.2,
+            "clipId": "shop-rice-zh",
+            "speaker": "猪脚饭店员"
+          },
+          {
+            "t": 827.9,
+            "clipId": "story-d5-zh",
+            "speaker": "胖哥"
+          },
+          {
+            "t": 838.6,
+            "clipId": "mono-d5-zh",
+            "speaker": "阿明"
+          },
+          {
+            "t": 857.9,
+            "clipId": "shop-noodle-zh",
+            "speaker": "肠粉王阿姨"
+          },
+          {
+            "t": 899.8,
+            "clipId": "passer-d5-zh",
+            "speaker": "街坊阿姨"
+          },
+          {
+            "t": 903.5,
+            "clipId": "shop-conv-zh",
+            "speaker": "便利店夜班小哥"
+          },
+          {
+            "t": 965.7,
+            "clipId": "shop-bbq-zh",
+            "speaker": "烧烤胖哥"
+          },
+          {
+            "t": 1067.4,
+            "clipId": "story-d6-zh",
+            "speaker": "房东阿姨"
+          },
+          {
+            "t": 1081.5,
+            "clipId": "mono-d6-zh",
+            "speaker": "阿明"
+          }
+        ],
+        "clips": 21,
+        "storyClips": [
+          "story-d1-zh",
+          "story-d2-zh",
+          "story-d3-zh",
+          "story-d4-zh",
+          "story-d5-zh",
+          "story-d6-zh"
+        ]
+      }
+    },
+    {
+      "name": "实时长局·数值与流程：中途换电 5 次、电量刚好用满 6 段有余量、结算页 5622 m / 6 / 6 段 / 换电 5 次 / 长局最佳记录；结局非罚款单",
+      "ok": true,
+      "detail": {
+        "ending": "夜宵局",
+        "battery": 90.6,
+        "status": 100,
+        "wallet": 36,
+        "swaps": 5,
+        "fines": 0,
+        "kicker": "20:04 · 白石洲城中村 · 全程线 6 / 6 段",
+        "stats": "到家时间20:04骑行里程5622 m全程段数6 / 6 段中途换电5 次顺路心愿6 / 6剩余电量90.6%心态100钱包¥ 36被罚次数0 次化解事件93 个沿路消费7 次",
+        "best": {
+          "longRuns": 1,
+          "longBestTime": "20:04"
+        },
+        "chronicleLong": [
+          "全程·车公庙出发",
+          "全程·农林路晚高峰",
+          "全程·华强北雨棚",
+          "全程·三愿得偿",
+          "全程·侨城东涵洞",
+          "全程·沙尾雷暴夜市",
+          "全程·六种天气走一遭",
+          "全程·白石洲台风前",
+          "全程·6 段 5.6 km 连续骑完",
+          "全程·六愿皆成"
+        ],
+        "chronicleCount": 89
+      }
+    },
+    {
+      "name": "实时长局·逐段取证截图：开场 + 5 个新街区章节卡 + 步行街推行/涵洞/夜市 + 结算 ≥10 张",
+      "ok": true,
+      "detail": {
+        "shots": [
+          "rt-01-第1段-车公庙-开场.png",
+          "rt-02-第2段-cloudy.png",
+          "rt-03-第3段-light-rain.png",
+          "rt-d3-步行街推行.png",
+          "rt-04-第4段-storm.png",
+          "rt-d4-涵洞高基.png",
+          "rt-05-第5段-thunder.png",
+          "rt-d5-沙尾夜市.png",
+          "rt-06-第6段-typhoon.png",
+          "rt-99-长局结算.png"
+        ]
+      }
+    },
+    {
+      "name": "实时长局·稳定性：全程 0 控制台错误 / 0 页异常 / 0 失败请求，未自动降档，平均 ≥20 fps",
+      "ok": true,
+      "detail": {
+        "fps": {
+          "min": 16.5,
+          "avg": 68,
+          "samples": 4556
+        },
+        "autoDegraded": false,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedResponses": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "rt-01-第1段-车公庙-开场.png",
+      "label": "真实时间整局：第 1 段 车公庙开场（连续 5.6 km 起点）"
+    },
+    {
+      "file": "rt-02-第2段-cloudy.png",
+      "label": "真实时间整局：第 2 段开场（第 2 段 · 农林路晚高峰）"
+    },
+    {
+      "file": "rt-03-第3段-light-rain.png",
+      "label": "真实时间整局：第 3 段开场（第 3 段 · 华强北落雨）"
+    },
+    {
+      "file": "rt-d3-步行街推行.png",
+      "label": "真实时间整局：D3 华强北步行街自动切推行（限速 6 km/h）"
+    },
+    {
+      "file": "rt-04-第4段-storm.png",
+      "label": "真实时间整局：第 4 段开场（第 4 段 · 侨城东蓝调暴雨）"
+    },
+    {
+      "file": "rt-d4-涵洞高基.png",
+      "label": "真实时间整局：D4 侨城东涵洞高基段（暴雨）"
+    },
+    {
+      "file": "rt-05-第5段-thunder.png",
+      "label": "真实时间整局：第 5 段开场（第 5 段 · 沙尾夜市雷暴）"
+    },
+    {
+      "file": "rt-d5-沙尾夜市.png",
+      "label": "真实时间整局：D5 沙尾路雷暴夜市"
+    },
+    {
+      "file": "rt-06-第6段-typhoon.png",
+      "label": "真实时间整局：第 6 段开场（第 6 段 · 白石洲台风前）"
+    },
+    {
+      "file": "rt-99-长局结算.png",
+      "label": "真实时间整局结算：5622 m / 6/6 段 / 6 家店 / 归人六愿"
+    }
+  ],
+  "metrics": {
+    "url": "http://127.0.0.1:57949/web/play/index.html?seed=20261221&nosw=1&autoq=0",
+    "shopsPlanned": [
+      {
+        "id": "sugar",
+        "name": "老街糖水铺",
+        "z": -22,
+        "buyIndex": 0,
+        "item": "芝麻糊",
+        "cost": 5
+      },
+      {
+        "id": "tea",
+        "name": "农林路·手打柠檬茶",
+        "z": -1320,
+        "buyIndex": 0,
+        "item": "手打柠檬茶",
+        "cost": 6
+      },
+      {
+        "id": "ball",
+        "name": "华强北·潮汕牛肉丸",
+        "z": -2420,
+        "buyIndex": 0,
+        "item": "牛肉丸汤",
+        "cost": 10
+      },
+      {
+        "id": "rice",
+        "name": "侨城东·隆江猪脚饭",
+        "z": -3010,
+        "buyIndex": 1,
+        "item": "卤蛋",
+        "cost": 3
+      },
+      {
+        "id": "noodle",
+        "name": "沙尾·肠粉王",
+        "z": -3820,
+        "buyIndex": 2,
+        "item": "豆浆",
+        "cost": 3
+      },
+      {
+        "id": "conv",
+        "name": "沙尾·24H 便利店",
+        "z": -3990,
+        "buyIndex": 1,
+        "item": "茶叶蛋",
+        "cost": 3
+      },
+      {
+        "id": "bbq",
+        "name": "沙尾·不夜城烧烤",
+        "z": -4230,
+        "buyIndex": 2,
+        "item": "冰可乐",
+        "cost": 4
+      }
+    ],
+    "ride": {
+      "wallSec": 1340.5,
+      "finished": true,
+      "startClock": 55812,
+      "finalClock": 72289,
+      "gameMinutes": 274.6,
+      "clockRatio": 0.2049,
+      "legTimeline": [
+        {
+          "leg": 1,
+          "t": 0,
+          "wall": 0,
+          "clockSec": 55812,
+          "title": "第 1 段 · 车公庙出发",
+          "chapterMeta": "晴 · 车公庙出发",
+          "battery": 40,
+          "status": 70,
+          "weather": "clear",
+          "swaps": 0
+        },
+        {
+          "leg": 2,
+          "fromLeg": 1,
+          "t": 297,
+          "wall": 297,
+          "z": -895.76,
+          "x": -7.15,
+          "clockSec": 59315,
+          "title": "第 2 段 · 农林路晚高峰",
+          "chapterMeta": "多云 · 农林路晚高峰",
+          "battery": 64,
+          "status": 93,
+          "weather": "cloudy",
+          "swaps": 1,
+          "wishesDone": [
+            "wish-sugar"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            }
+          ]
+        },
+        {
+          "leg": 3,
+          "fromLeg": 2,
+          "t": 438.3,
+          "wall": 438.3,
+          "z": -1832.06,
+          "x": -7.15,
+          "clockSec": 61078,
+          "title": "第 3 段 · 华强北落雨",
+          "chapterMeta": "小雨 · 华强北落雨",
+          "battery": 89.7,
+          "status": 100,
+          "weather": "light-rain",
+          "swaps": 2,
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「农林路·手打柠檬茶」买一杯",
+              "done": true,
+              "reward": 3,
+              "text": "小林在电话那头喊：“到了请我喝奶茶！”"
+            }
+          ]
+        },
+        {
+          "leg": 4,
+          "fromLeg": 3,
+          "t": 663.7,
+          "wall": 663.7,
+          "z": -2769.07,
+          "x": -7.15,
+          "clockSec": 63840,
+          "title": "第 4 段 · 侨城东蓝调暴雨",
+          "chapterMeta": "暴雨 · 侨城东蓝调暴雨",
+          "battery": 100,
+          "status": 100,
+          "weather": "storm",
+          "swaps": 3,
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「农林路·手打柠檬茶」买一杯",
+              "done": true,
+              "reward": 3,
+              "text": "小林在电话那头喊：“到了请我喝奶茶！”"
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+              "done": true,
+              "reward": 3,
+              "text": "一碗热汤下肚，雨点敲在棚布上都顺耳了。"
+            }
+          ]
+        },
+        {
+          "leg": 5,
+          "fromLeg": 4,
+          "t": 827.9,
+          "wall": 827.9,
+          "z": -3706.1,
+          "x": -7.15,
+          "clockSec": 65957,
+          "title": "第 5 段 · 沙尾夜市雷暴",
+          "chapterMeta": "雷暴 · 沙尾夜市雷暴",
+          "battery": 100,
+          "status": 97,
+          "weather": "thunder",
+          "swaps": 4,
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball",
+            "wish-safe"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「农林路·手打柠檬茶」买一杯",
+              "done": true,
+              "reward": 3,
+              "text": "小林在电话那头喊：“到了请我喝奶茶！”"
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+              "done": true,
+              "reward": 3,
+              "text": "一碗热汤下肚，雨点敲在棚布上都顺耳了。"
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一段不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            }
+          ]
+        },
+        {
+          "leg": 6,
+          "fromLeg": 5,
+          "t": 1067.4,
+          "wall": 1067.4,
+          "z": -4643.01,
+          "x": -7.15,
+          "clockSec": 68911,
+          "title": "第 6 段 · 白石洲台风前",
+          "chapterMeta": "台风前 · 白石洲台风前",
+          "battery": 100,
+          "status": 100,
+          "weather": "typhoon",
+          "swaps": 5,
+          "wishesDone": [
+            "wish-sugar",
+            "wish-tea",
+            "wish-ball",
+            "wish-safe",
+            "wish-conv"
+          ],
+          "legWishes": [
+            {
+              "leg": 1,
+              "id": "wish-sugar",
+              "title": "给阿婆捧个场",
+              "hint": "在「老街糖水铺」买一份",
+              "done": true,
+              "reward": 3,
+              "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+            },
+            {
+              "leg": 2,
+              "id": "wish-tea",
+              "title": "帮小林带杯柠檬茶",
+              "hint": "在「农林路·手打柠檬茶」买一杯",
+              "done": true,
+              "reward": 3,
+              "text": "小林在电话那头喊：“到了请我喝奶茶！”"
+            },
+            {
+              "leg": 3,
+              "id": "wish-ball",
+              "title": "落雨天吃口热的",
+              "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+              "done": true,
+              "reward": 3,
+              "text": "一碗热汤下肚，雨点敲在棚布上都顺耳了。"
+            },
+            {
+              "leg": 4,
+              "id": "wish-safe",
+              "title": "暴雨里稳稳穿过",
+              "hint": "这一段不摔车、不被罚",
+              "done": true,
+              "reward": 3,
+              "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+            },
+            {
+              "leg": 5,
+              "id": "wish-conv",
+              "title": "入夜去便利店补给",
+              "hint": "在「沙尾·24H 便利店」买点热的",
+              "done": true,
+              "reward": 3,
+              "text": "夜班店员递来热豆浆：“雷这么大，慢点骑啊。”"
+            }
+          ]
+        }
+      ],
+      "chapterSeen": [
+        {
+          "leg": 1,
+          "title": "第 1 段 · 车公庙出发",
+          "meta": "晴 · 车公庙出发"
+        },
+        {
+          "leg": 2,
+          "title": "第 2 段 · 农林路晚高峰",
+          "meta": "多云 · 农林路晚高峰",
+          "sub": "天桥下全是下班的车流。小林打电话来，托你顺路带杯柠檬茶。",
+          "wish": "本段心愿 · 帮小林带杯柠檬茶｜在「农林路·手打柠檬茶」买一杯"
+        },
+        {
+          "leg": 3,
+          "title": "第 3 段 · 华强北落雨",
+          "meta": "小雨 · 华强北落雨",
+          "sub": "雨点敲在电子市场的雨棚上，华强北的灯先亮了。",
+          "wish": "本段心愿 · 落雨天吃口热的｜在「华强北·潮汕牛肉丸」买一碗热汤"
+        },
+        {
+          "leg": 4,
+          "title": "第 4 段 · 侨城东蓝调暴雨",
+          "meta": "暴雨 · 侨城东蓝调暴雨",
+          "sub": "一场急雨把侨城东大道浇成镜子，涵洞前积了水，走高基带才稳。",
+          "wish": "本段心愿 · 暴雨里稳稳穿过｜这一段不摔车、不被罚"
+        },
+        {
+          "leg": 5,
+          "title": "第 5 段 · 沙尾夜市雷暴",
+          "meta": "雷暴 · 沙尾夜市雷暴",
+          "sub": "雷声压过楼顶，沙尾夜市支起雨棚，还有一段路才到家。",
+          "wish": "本段心愿 · 入夜去便利店补给｜在「沙尾·24H 便利店」买点热的"
+        },
+        {
+          "leg": 6,
+          "title": "第 6 段 · 白石洲台风前",
+          "meta": "台风前 · 白石洲台风前",
+          "sub": "风起来了，雨点变稀。穿过白石洲的握手楼深巷，家就在前面。",
+          "wish": "本段心愿 · 带着好心情收工｜23:00 前到家，心态不低于 80"
+        }
+      ],
+      "weatherKeys": [
+        "clear",
+        "cloudy",
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon"
+      ],
+      "timeKeys": [
+        {
+          "key": "day",
+          "t": 1.4,
+          "clockSec": 55825
+        },
+        {
+          "key": "golden",
+          "t": 302.9,
+          "clockSec": 59403
+        },
+        {
+          "key": "blue",
+          "t": 668.1,
+          "clockSec": 63906
+        },
+        {
+          "key": "night",
+          "t": 983.6,
+          "clockSec": 67860
+        }
+      ],
+      "finalClockKey": "night",
+      "startBattery": 40,
+      "startStatus": 70,
+      "samples": 4556,
+      "polls": 4556,
+      "maxSpeedKmh": 25,
+      "sawPush": true,
+      "zRange": [
+        -5580,
+        40.83
+      ],
+      "xRange": [
+        -7.15,
+        -7.15
+      ],
+      "eventsHandled": [
+        {
+          "t": 4.6,
+          "id": "P02",
+          "pick": 0,
+          "label": "答应",
+          "before": {
+            "fines": 0,
+            "wallet": 50,
+            "status": 70,
+            "clockSec": 55860.7399999991
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 50,
+            "status": 74,
+            "clockSec": 55875.919999999096
+          }
+        },
+        {
+          "t": 34.6,
+          "id": "T11",
+          "pick": 0,
+          "label": "靠边等水车过去",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 78,
+            "clockSec": 56208.37999999439
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 78,
+            "clockSec": 56214.49999999438
+          }
+        },
+        {
+          "t": 52.8,
+          "id": "P06",
+          "pick": 0,
+          "label": "指路",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 78,
+            "clockSec": 56425.19999999131
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 81,
+            "clockSec": 56435.319999991305
+          }
+        },
+        {
+          "t": 64.3,
+          "id": "T03",
+          "pick": 0,
+          "label": "靠右让行",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 81,
+            "clockSec": 56571.339999989315
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 81,
+            "clockSec": 56571.339999989315
+          }
+        },
+        {
+          "t": 76,
+          "id": "R05",
+          "pick": 0,
+          "label": "掉头",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 81,
+            "clockSec": 56709.279999987295
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 81,
+            "clockSec": 56715.33999998729
+          }
+        },
+        {
+          "t": 92.9,
+          "id": "T10",
+          "pick": 0,
+          "label": "减速预判",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 74,
+            "clockSec": 56926.139999984356
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 75,
+            "clockSec": 56930.25999998435
+          }
+        },
+        {
+          "t": 102.9,
+          "id": "P01",
+          "pick": 0,
+          "label": "帮送一单",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 75,
+            "clockSec": 57046.99999998264
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 78,
+            "clockSec": 57072.17999998263
+          }
+        },
+        {
+          "t": 112.8,
+          "id": "R04",
+          "pick": 1,
+          "label": "下车推行",
+          "before": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 78,
+            "clockSec": 57188.01999998093
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 80,
+            "clockSec": 57203.19999998092
+          }
+        },
+        {
+          "t": 123.4,
+          "id": "R12",
+          "pick": 0,
+          "label": "靠边停车戴好头盔",
+          "before": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 80,
+            "clockSec": 57329.59999997908
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 81,
+            "clockSec": 57332.719999979076
+          }
+        },
+        {
+          "t": 135.3,
+          "id": "T06",
+          "pick": 0,
+          "label": "保持距离",
+          "before": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 81,
+            "clockSec": 57473.71999997701
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 57,
+            "status": 81,
+            "clockSec": 57475.77999997701
+          }
+        },
+        {
+          "t": 150.2,
+          "id": "T04",
+          "pick": 1,
+          "label": "等待",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 77,
+            "clockSec": 57658.15999997441
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 77,
+            "clockSec": 57678.219999974404
+          }
+        },
+        {
+          "t": 164,
+          "id": "T05",
+          "pick": 0,
+          "label": "减速让行",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 77,
+            "clockSec": 57842.059999972
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 77,
+            "clockSec": 57848.179999971995
+          }
+        },
+        {
+          "t": 196,
+          "id": "T12",
+          "pick": 0,
+          "label": "捏闸等它倒完",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 75,
+            "clockSec": 58078.17999996863
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 75,
+            "clockSec": 58083.35999996863
+          }
+        },
+        {
+          "t": 207.1,
+          "id": "R11",
+          "pick": 0,
+          "label": "把东西挪进车筐放稳",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 75,
+            "clockSec": 58214.5599999667
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 76,
+            "clockSec": 58218.5599999667
+          }
+        },
+        {
+          "t": 225.1,
+          "id": "P20",
+          "pick": 1,
+          "label": "聊两句再走",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 75,
+            "clockSec": 58424.51999996374
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 76,
+            "clockSec": 58429.639999963736
+          }
+        },
+        {
+          "t": 237.7,
+          "id": "T08",
+          "pick": 2,
+          "label": "帮把手",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 76,
+            "clockSec": 58579.55999996155
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 79,
+            "clockSec": 58591.67999996155
+          }
+        },
+        {
+          "t": 249.3,
+          "id": "P05",
+          "pick": 2,
+          "label": "聊两句",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 79,
+            "clockSec": 58728.97999995953
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 82,
+            "clockSec": 58737.15999995952
+          }
+        },
+        {
+          "t": 262.1,
+          "id": "P09",
+          "pick": 0,
+          "label": "急刹",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 82,
+            "clockSec": 58888.5399999573
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 85,
+            "clockSec": 58892.599999957296
+          }
+        },
+        {
+          "t": 276,
+          "id": "P10",
+          "pick": 0,
+          "label": "耐心等",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 85,
+            "clockSec": 59056.35999995489
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 88,
+            "clockSec": 59064.41999995489
+          }
+        },
+        {
+          "t": 288,
+          "id": "P03",
+          "pick": 1,
+          "label": "说明天",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 88,
+            "clockSec": 59208.67999995279
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 86,
+            "clockSec": 59208.739999952784
+          }
+        },
+        {
+          "t": 300.9,
+          "id": "R02",
+          "pick": 1,
+          "label": "解释",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 93,
+            "clockSec": 59360.67999995056
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 90,
+            "clockSec": 59378.73999995056
+          }
+        },
+        {
+          "t": 321.1,
+          "id": "T13",
+          "pick": 0,
+          "label": "减速让大巴先并进来",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 96,
+            "clockSec": 59625.659999947035
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 97,
+            "clockSec": 59629.659999947035
+          }
+        },
+        {
+          "t": 329.1,
+          "id": "T14",
+          "pick": 0,
+          "label": "开灯减速进洞",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 97,
+            "clockSec": 59724.75999994564
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 98,
+            "clockSec": 59727.81999994564
+          }
+        },
+        {
+          "t": 340.3,
+          "id": "T15",
+          "pick": 0,
+          "label": "跟着急刹",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 98,
+            "clockSec": 59859.319999943706
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 100,
+            "clockSec": 59861.319999943706
+          }
+        },
+        {
+          "t": 351.3,
+          "id": "A09",
+          "pick": 0,
+          "label": "靠边停车重新打开导航",
+          "before": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 100,
+            "clockSec": 59991.35999994179
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 45,
+            "status": 100,
+            "clockSec": 59999.41999994179
+          }
+        },
+        {
+          "t": 364.1,
+          "id": "T17",
+          "pick": 0,
+          "label": "提前松电门让行",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60156.03999993956
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60159.03999993956
+          }
+        },
+        {
+          "t": 374.1,
+          "id": "T18",
+          "pick": 0,
+          "label": "按喇叭喊停小哥",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60276.05999993783
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60279.11999993783
+          }
+        },
+        {
+          "t": 384.6,
+          "id": "R13",
+          "pick": 0,
+          "label": "听指挥从侧巷绕行",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60404.839999936
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60416.899999935995
+          }
+        },
+        {
+          "t": 395.8,
+          "id": "A11",
+          "pick": 0,
+          "label": "靠边停车再捡",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60550.69999993403
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60554.69999993403
+          }
+        },
+        {
+          "t": 405.5,
+          "id": "T02",
+          "pick": 1,
+          "label": "观望",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60668.61999993236
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60682.679999932356
+          }
+        },
+        {
+          "t": 417.4,
+          "id": "A05",
+          "pick": 0,
+          "label": "鸣笛",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 60823.37999993029
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 90,
+            "clockSec": 60823.439999930284
+          }
+        },
+        {
+          "t": 442.5,
+          "id": "R09",
+          "pick": 0,
+          "label": "往后倒回线内",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61127.159999925905
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61127.2199999259
+          }
+        },
+        {
+          "t": 454.6,
+          "id": "T16",
+          "pick": 0,
+          "label": "减速跟在家长后面",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61269.399999923815
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61273.45999992381
+          }
+        },
+        {
+          "t": 471.6,
+          "id": "P18",
+          "pick": 0,
+          "label": "把备用雨衣借给他",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61477.459999920844
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61481.51999992084
+          }
+        },
+        {
+          "t": 484.1,
+          "id": "A12",
+          "pick": 0,
+          "label": "靠边擦干再走",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61629.49999991867
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61632.55999991867
+          }
+        },
+        {
+          "t": 489.2,
+          "id": "R04",
+          "pick": 1,
+          "label": "下车推行",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61691.519999917786
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 61706.57999991778
+          }
+        },
+        {
+          "t": 505.6,
+          "id": "P11",
+          "pick": 1,
+          "label": "摆摆手",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 98,
+            "clockSec": 61901.49999991493
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 98,
+            "clockSec": 61901.55999991493
+          }
+        },
+        {
+          "t": 518.9,
+          "id": "P12",
+          "pick": 1,
+          "label": "闻闻味儿就走",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 98,
+            "clockSec": 62059.69999991261
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 98,
+            "clockSec": 62059.75999991261
+          }
+        },
+        {
+          "t": 544.1,
+          "id": "A10",
+          "pick": 0,
+          "label": "停车把雨衣拽出来",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 97,
+            "clockSec": 62366.33999990822
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 97,
+            "clockSec": 62370.399999908215
+          }
+        },
+        {
+          "t": 555.4,
+          "id": "P13",
+          "pick": 0,
+          "label": "停下来看一会儿",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 97,
+            "clockSec": 62505.799999906245
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 62513.85999990624
+          }
+        },
+        {
+          "t": 571.2,
+          "id": "P15",
+          "pick": 0,
+          "label": "搭把手帮她挂好",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 62701.0999999035
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 62704.0999999035
+          }
+        },
+        {
+          "t": 586.1,
+          "id": "W13",
+          "pick": 0,
+          "label": "搭把手帮店主压住帆布",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 62882.1199999009
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 62892.179999900894
+          }
+        },
+        {
+          "t": 606.4,
+          "id": "A07",
+          "pick": 0,
+          "label": "稳住车把，轻点后刹",
+          "before": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 63133.35999989738
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 39,
+            "status": 100,
+            "clockSec": 63137.479999897376
+          }
+        },
+        {
+          "t": 636.2,
+          "id": "T19",
+          "pick": 0,
+          "label": "跟着车队耐心等",
+          "before": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63502.73999989219
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63507.79999989219
+          }
+        },
+        {
+          "t": 645,
+          "id": "W14",
+          "pick": 0,
+          "label": "绕开水柱走外侧",
+          "before": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63610.899999890666
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63615.95999989066
+          }
+        },
+        {
+          "t": 662.5,
+          "id": "T03",
+          "pick": 0,
+          "label": "靠右让行",
+          "before": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63826.3599998876
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63826.4199998876
+          }
+        },
+        {
+          "t": 667.8,
+          "id": "T02",
+          "pick": 1,
+          "label": "观望",
+          "before": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63888.499999886684
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 100,
+            "clockSec": 63902.55999988668
+          }
+        },
+        {
+          "t": 681.3,
+          "id": "T04",
+          "pick": 1,
+          "label": "等待",
+          "before": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 98,
+            "clockSec": 64063.19999988434
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 98,
+            "clockSec": 64083.259999884336
+          }
+        },
+        {
+          "t": 691.5,
+          "id": "A05",
+          "pick": 0,
+          "label": "鸣笛",
+          "before": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 98,
+            "clockSec": 64203.95999988256
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 29,
+            "status": 88,
+            "clockSec": 64204.019999882556
+          }
+        },
+        {
+          "t": 713.9,
+          "id": "R02",
+          "pick": 1,
+          "label": "解释",
+          "before": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 99,
+            "clockSec": 64473.77999987865
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 96,
+            "clockSec": 64491.77999987865
+          }
+        },
+        {
+          "t": 724.4,
+          "id": "R05",
+          "pick": 0,
+          "label": "掉头",
+          "before": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 96,
+            "clockSec": 64617.15999987682
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 96,
+            "clockSec": 64623.21999987682
+          }
+        },
+        {
+          "t": 734.3,
+          "id": "T07",
+          "pick": 1,
+          "label": "帮忙挪一辆",
+          "before": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 96,
+            "clockSec": 64741.1999998751
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 100,
+            "clockSec": 64761.259999875096
+          }
+        },
+        {
+          "t": 749,
+          "id": "T09",
+          "pick": 0,
+          "label": "聊两句",
+          "before": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 100,
+            "clockSec": 64936.839999872536
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 100,
+            "clockSec": 64946.899999872534
+          }
+        },
+        {
+          "t": 762.6,
+          "id": "R08",
+          "pick": 0,
+          "label": "答应",
+          "before": {
+            "fines": 0,
+            "wallet": 26,
+            "status": 100,
+            "clockSec": 65109.99999987015
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 65116.05999987015
+          }
+        },
+        {
+          "t": 776.4,
+          "id": "P02",
+          "pick": 0,
+          "label": "答应",
+          "before": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 65279.439999867755
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 65294.49999986775
+          }
+        },
+        {
+          "t": 789.5,
+          "id": "P06",
+          "pick": 0,
+          "label": "指路",
+          "before": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 65449.87999986547
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 65459.93999986547
+          }
+        },
+        {
+          "t": 800.6,
+          "id": "R02",
+          "pick": 1,
+          "label": "解释",
+          "before": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 65590.71999986355
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 97,
+            "clockSec": 65608.77999986355
+          }
+        },
+        {
+          "t": 811.2,
+          "id": "R05",
+          "pick": 0,
+          "label": "掉头",
+          "before": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 97,
+            "clockSec": 65734.8199998617
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 97,
+            "clockSec": 65740.8799998617
+          }
+        },
+        {
+          "t": 831.9,
+          "id": "T13",
+          "pick": 0,
+          "label": "减速让大巴先并进来",
+          "before": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 97,
+            "clockSec": 66004.99999985809
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 98,
+            "clockSec": 66009.05999985809
+          }
+        },
+        {
+          "t": 846.3,
+          "id": "T15",
+          "pick": 0,
+          "label": "跟着急刹",
+          "before": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 98,
+            "clockSec": 66180.09999985558
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 46,
+            "status": 100,
+            "clockSec": 66182.15999985558
+          }
+        },
+        {
+          "t": 860.2,
+          "id": "R09",
+          "pick": 0,
+          "label": "往后倒回线内",
+          "before": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66349.77999985316
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66349.89999985315
+          }
+        },
+        {
+          "t": 874.6,
+          "id": "R11",
+          "pick": 0,
+          "label": "把东西挪进车筐放稳",
+          "before": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66521.79999985064
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66525.85999985064
+          }
+        },
+        {
+          "t": 888.3,
+          "id": "A09",
+          "pick": 0,
+          "label": "靠边停车重新打开导航",
+          "before": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66689.23999984826
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66697.29999984826
+          }
+        },
+        {
+          "t": 900.3,
+          "id": "T16",
+          "pick": 0,
+          "label": "减速跟在家长后面",
+          "before": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66840.15999984616
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 43,
+            "status": 100,
+            "clockSec": 66844.21999984616
+          }
+        },
+        {
+          "t": 915,
+          "id": "T18",
+          "pick": 0,
+          "label": "按喇叭喊停小哥",
+          "before": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67021.1199998436
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67024.1799998436
+          }
+        },
+        {
+          "t": 929.3,
+          "id": "R12",
+          "pick": 0,
+          "label": "靠边停车戴好头盔",
+          "before": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67194.51999984111
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67197.57999984111
+          }
+        },
+        {
+          "t": 943.6,
+          "id": "W14",
+          "pick": 0,
+          "label": "绕开水柱走外侧",
+          "before": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67367.79999983862
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67372.85999983862
+          }
+        },
+        {
+          "t": 956.5,
+          "id": "P18",
+          "pick": 0,
+          "label": "把备用雨衣借给他",
+          "before": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67526.75999983637
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 40,
+            "status": 100,
+            "clockSec": 67530.81999983637
+          }
+        },
+        {
+          "t": 971.7,
+          "id": "P20",
+          "pick": 1,
+          "label": "聊两句再走",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 67712.65999983373
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 67717.77999983373
+          }
+        },
+        {
+          "t": 984.8,
+          "id": "A11",
+          "pick": 0,
+          "label": "靠边停车再捡",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 67873.53999983145
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 67877.65999983145
+          }
+        },
+        {
+          "t": 996.1,
+          "id": "A12",
+          "pick": 0,
+          "label": "靠边擦干再走",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68011.41999982948
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68014.47999982948
+          }
+        },
+        {
+          "t": 1011.5,
+          "id": "T05",
+          "pick": 0,
+          "label": "减速让行",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68196.7199998268
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68202.8399998268
+          }
+        },
+        {
+          "t": 1022.9,
+          "id": "T06",
+          "pick": 0,
+          "label": "保持距离",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68338.17999982482
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68340.29999982481
+          }
+        },
+        {
+          "t": 1035.3,
+          "id": "T07",
+          "pick": 1,
+          "label": "帮忙挪一辆",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68487.17999982266
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68507.29999982266
+          }
+        },
+        {
+          "t": 1050.2,
+          "id": "T10",
+          "pick": 0,
+          "label": "减速预判",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68685.57999982005
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68689.63999982005
+          }
+        },
+        {
+          "t": 1065.7,
+          "id": "R02",
+          "pick": 1,
+          "label": "解释",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 68872.39999981737
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 97,
+            "clockSec": 68890.45999981737
+          }
+        },
+        {
+          "t": 1078.6,
+          "id": "W02",
+          "pick": 1,
+          "label": "下车推",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 69045.6599998151
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 69060.6599998151
+          }
+        },
+        {
+          "t": 1104.1,
+          "id": "P08",
+          "pick": 1,
+          "label": "帮一把",
+          "before": {
+            "fines": 0,
+            "wallet": 28,
+            "status": 86,
+            "clockSec": 69404.29999981067
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 91,
+            "clockSec": 69422.35999981067
+          }
+        },
+        {
+          "t": 1116.1,
+          "id": "P14",
+          "pick": 0,
+          "label": "凑过去看两眼",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 91,
+            "clockSec": 69565.31999980858
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 94,
+            "clockSec": 69570.37999980857
+          }
+        },
+        {
+          "t": 1127.5,
+          "id": "P16",
+          "pick": 0,
+          "label": "回一句“快收工了”",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 94,
+            "clockSec": 69704.9399998066
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 96,
+            "clockSec": 69706.99999980659
+          }
+        },
+        {
+          "t": 1141.5,
+          "id": "P17",
+          "pick": 1,
+          "label": "让老板早点收工",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 96,
+            "clockSec": 69874.03999980415
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 97,
+            "clockSec": 69874.03999980415
+          }
+        },
+        {
+          "t": 1157.1,
+          "id": "P19",
+          "pick": 1,
+          "label": "摆摆手往前走",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70060.15999980143
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70060.21999980143
+          }
+        },
+        {
+          "t": 1172.4,
+          "id": "P21",
+          "pick": 0,
+          "label": "停下车灯帮她照一会儿",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70240.45999979878
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70250.51999979878
+          }
+        },
+        {
+          "t": 1186.4,
+          "id": "P23",
+          "pick": 0,
+          "label": "停下来帮阿姨穿根线",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70417.39999979634
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70423.45999979634
+          }
+        },
+        {
+          "t": 1203.6,
+          "id": "P04",
+          "pick": 1,
+          "label": "不买",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70627.87999979334
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 70627.93999979334
+          }
+        },
+        {
+          "t": 1223.5,
+          "id": "A10",
+          "pick": 0,
+          "label": "停车把雨衣拽出来",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 98,
+            "clockSec": 70866.51999978987
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 98,
+            "clockSec": 70870.57999978987
+          }
+        },
+        {
+          "t": 1236.6,
+          "id": "P13",
+          "pick": 0,
+          "label": "停下来看一会儿",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 98,
+            "clockSec": 71025.3399997876
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71033.3999997876
+          }
+        },
+        {
+          "t": 1251.2,
+          "id": "P14",
+          "pick": 0,
+          "label": "凑过去看两眼",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71206.51999978506
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71211.57999978506
+          }
+        },
+        {
+          "t": 1264.6,
+          "id": "P15",
+          "pick": 0,
+          "label": "搭把手帮她挂好",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71371.03999978272
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71374.09999978272
+          }
+        },
+        {
+          "t": 1275.3,
+          "id": "P16",
+          "pick": 0,
+          "label": "回一句“快收工了”",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71500.41999978086
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71502.47999978086
+          }
+        },
+        {
+          "t": 1291.1,
+          "id": "P17",
+          "pick": 1,
+          "label": "让老板早点收工",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71689.91999977811
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71689.97999977811
+          }
+        },
+        {
+          "t": 1311.5,
+          "id": "R12",
+          "pick": 0,
+          "label": "靠边停车戴好头盔",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71934.29999977455
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 71937.41999977455
+          }
+        },
+        {
+          "t": 1323.9,
+          "id": "W13",
+          "pick": 0,
+          "label": "搭把手帮店主压住帆布",
+          "before": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 72084.19999977239
+          },
+          "after": {
+            "fines": 0,
+            "wallet": 36,
+            "status": 100,
+            "clockSec": 72094.25999977239
+          }
+        }
+      ],
+      "eventAutoSeen": [
+        {
+          "t": 24.9,
+          "id": "R07",
+          "title": "头盔 / 车牌检查"
+        },
+        {
+          "t": 28.3,
+          "id": "T01",
+          "title": "外卖骑手从机动车道飞驰而过"
+        },
+        {
+          "t": 85.6,
+          "id": "W03",
+          "title": "台风前大风"
+        },
+        {
+          "t": 89.3,
+          "id": "W05",
+          "title": "烈日高温"
+        },
+        {
+          "t": 146.6,
+          "id": "A06",
+          "title": "停放时被刮"
+        },
+        {
+          "t": 179.8,
+          "id": "W07",
+          "title": "午后雷阵雨"
+        },
+        {
+          "t": 221.3,
+          "id": "W08",
+          "title": "台风白色预警"
+        },
+        {
+          "t": 310.3,
+          "id": "W06",
+          "title": "雷暴"
+        },
+        {
+          "t": 314,
+          "id": "F06",
+          "title": "雨后彩虹"
+        },
+        {
+          "t": 317.7,
+          "id": "F08",
+          "title": "凤凰花开"
+        },
+        {
+          "t": 426,
+          "id": "F01",
+          "title": "晚霞黄金时刻"
+        },
+        {
+          "t": 429.6,
+          "id": "F02",
+          "title": "大厦亮灯 / 灯光秀"
+        },
+        {
+          "t": 433.3,
+          "id": "W04",
+          "title": "回南天"
+        },
+        {
+          "t": 436.9,
+          "id": "F03",
+          "title": "海湾与跨海大桥"
+        },
+        {
+          "t": 468.1,
+          "id": "W15",
+          "title": "雨后积水里的倒影"
+        },
+        {
+          "t": 502,
+          "id": "W01",
+          "title": "突降暴雨"
+        },
+        {
+          "t": 533.3,
+          "id": "F10",
+          "title": "簕杜鹃爬满阳台"
+        },
+        {
+          "t": 537,
+          "id": "W09",
+          "title": "冬日湿冷海风"
+        },
+        {
+          "t": 540.7,
+          "id": "A08",
+          "title": "回南天刹车发软"
+        },
+        {
+          "t": 582.5,
+          "id": "F13",
+          "title": "霓虹雨夜"
+        },
+        {
+          "t": 599.3,
+          "id": "F07",
+          "title": "木棉花开"
+        },
+        {
+          "t": 603,
+          "id": "F09",
+          "title": "秋日晴空"
+        },
+        {
+          "t": 618,
+          "id": "R10",
+          "title": "夜行开灯"
+        },
+        {
+          "t": 621.7,
+          "id": "W10",
+          "title": "秋老虎"
+        },
+        {
+          "t": 625.4,
+          "id": "W11",
+          "title": "穿堂风"
+        },
+        {
+          "t": 628.8,
+          "id": "F12",
+          "title": "深圳湾晚霞"
+        },
+        {
+          "t": 632.5,
+          "id": "F15",
+          "title": "桥下光柱"
+        },
+        {
+          "t": 655.4,
+          "id": "F16",
+          "title": "深南大道灯光长廊"
+        },
+        {
+          "t": 659.1,
+          "id": "F18",
+          "title": "雨停后的第一缕晚风"
+        },
+        {
+          "t": 677.9,
+          "id": "W01",
+          "title": "突降暴雨"
+        },
+        {
+          "t": 700.6,
+          "id": "F01",
+          "title": "晚霞黄金时刻"
+        },
+        {
+          "t": 706.8,
+          "id": "F02",
+          "title": "大厦亮灯 / 灯光秀"
+        },
+        {
+          "t": 710.2,
+          "id": "T01",
+          "title": "外卖骑手从机动车道飞驰而过"
+        },
+        {
+          "t": 820.5,
+          "id": "R07",
+          "title": "头盔 / 车牌检查"
+        },
+        {
+          "t": 824.2,
+          "id": "W03",
+          "title": "台风前大风"
+        },
+        {
+          "t": 1071.5,
+          "id": "F04",
+          "title": "城中村“一线天”与晾衣杆"
+        },
+        {
+          "t": 1075.2,
+          "id": "F05",
+          "title": "深夜肠粉摊的热气"
+        },
+        {
+          "t": 1093.3,
+          "id": "A01",
+          "title": "爆胎 / 掉链"
+        },
+        {
+          "t": 1096.7,
+          "id": "A02",
+          "title": "电池没电"
+        },
+        {
+          "t": 1100.4,
+          "id": "A03",
+          "title": "手机没电"
+        },
+        {
+          "t": 1153.4,
+          "id": "F14",
+          "title": "天台灯火"
+        },
+        {
+          "t": 1199.9,
+          "id": "F17",
+          "title": "榕树下的粤剧声"
+        },
+        {
+          "t": 1216.1,
+          "id": "F11",
+          "title": "冬夜打边炉"
+        },
+        {
+          "t": 1219.8,
+          "id": "W12",
+          "title": "寒潮夜雨"
+        },
+        {
+          "t": 1304.3,
+          "id": "F13",
+          "title": "霓虹雨夜"
+        },
+        {
+          "t": 1308,
+          "id": "F14",
+          "title": "天台灯火"
+        }
+      ],
+      "eventFines": [],
+      "shopsBought": [
+        {
+          "t": 28.3,
+          "id": "sugar",
+          "name": "老街糖水铺",
+          "item": "芝麻糊",
+          "cost": 5,
+          "z": -18.1,
+          "kmh": 6.3,
+          "statusBefore": 72
+        },
+        {
+          "t": 361.4,
+          "id": "tea",
+          "name": "农林路·手打柠檬茶",
+          "item": "手打柠檬茶",
+          "cost": 6,
+          "z": -1315.9,
+          "kmh": 6.2,
+          "statusBefore": 100
+        },
+        {
+          "t": 610.6,
+          "id": "ball",
+          "name": "华强北·潮汕牛肉丸",
+          "item": "牛肉丸汤",
+          "cost": 10,
+          "z": -2416.1,
+          "kmh": 6.5,
+          "statusBefore": 100
+        },
+        {
+          "t": 700.9,
+          "id": "rice",
+          "name": "侨城东·隆江猪脚饭",
+          "item": "卤蛋",
+          "cost": 3,
+          "z": -3006.2,
+          "kmh": 6.5,
+          "statusBefore": 93
+        },
+        {
+          "t": 857.6,
+          "id": "noodle",
+          "name": "沙尾·肠粉王",
+          "item": "豆浆",
+          "cost": 3,
+          "z": -3815.8,
+          "kmh": 6.7,
+          "statusBefore": 100
+        },
+        {
+          "t": 903.2,
+          "id": "conv",
+          "name": "沙尾·24H 便利店",
+          "item": "茶叶蛋",
+          "cost": 3,
+          "z": -3986.2,
+          "kmh": 6.3,
+          "statusBefore": 100
+        },
+        {
+          "t": 965.3,
+          "id": "bbq",
+          "name": "沙尾·不夜城烧烤",
+          "item": "冰可乐",
+          "cost": 4,
+          "z": -4226,
+          "kmh": 6.7,
+          "statusBefore": 100
+        }
+      ],
+      "voiceSeen": [
+        {
+          "t": 1.4,
+          "clipId": "story-d1-zh",
+          "base": "story-d1",
+          "lang": "zh",
+          "speaker": "糖水阿婆",
+          "kind": "story"
+        },
+        {
+          "t": 10,
+          "clipId": "mono-d1-zh",
+          "base": "mono-d1",
+          "lang": "zh",
+          "speaker": "阿明",
+          "kind": "mono"
+        },
+        {
+          "t": 28.6,
+          "clipId": "shop-sugar-zh",
+          "base": "shop-sugar",
+          "lang": "zh",
+          "speaker": "糖水阿婆",
+          "kind": "shop"
+        },
+        {
+          "t": 297,
+          "clipId": "story-d2-zh",
+          "base": "story-d2",
+          "lang": "zh",
+          "speaker": "小林",
+          "kind": "story"
+        },
+        {
+          "t": 308.1,
+          "clipId": "mono-d2-zh",
+          "base": "mono-d2",
+          "lang": "zh",
+          "speaker": "阿明",
+          "kind": "mono"
+        },
+        {
+          "t": 361.7,
+          "clipId": "shop-tea-zh",
+          "base": "shop-tea",
+          "lang": "zh",
+          "speaker": "柠檬茶店员",
+          "kind": "shop"
+        },
+        {
+          "t": 438.3,
+          "clipId": "story-d3-zh",
+          "base": "story-d3",
+          "lang": "zh",
+          "speaker": "老陈",
+          "kind": "story"
+        },
+        {
+          "t": 453.7,
+          "clipId": "mono-d3-zh",
+          "base": "mono-d3",
+          "lang": "zh",
+          "speaker": "阿明",
+          "kind": "mono"
+        },
+        {
+          "t": 507.4,
+          "clipId": "passer-d3-zh",
+          "base": "passer-d3",
+          "lang": "zh",
+          "speaker": "街坊阿姨",
+          "kind": "passer"
+        },
+        {
+          "t": 610.9,
+          "clipId": "shop-ball-zh",
+          "base": "shop-ball",
+          "lang": "zh",
+          "speaker": "牛肉丸店主",
+          "kind": "shop"
+        },
+        {
+          "t": 663.7,
+          "clipId": "story-d4-zh",
+          "base": "story-d4",
+          "lang": "zh",
+          "speaker": "环卫阿姨",
+          "kind": "story"
+        },
+        {
+          "t": 672.8,
+          "clipId": "mono-d4-zh",
+          "base": "mono-d4",
+          "lang": "zh",
+          "speaker": "阿明",
+          "kind": "mono"
+        },
+        {
+          "t": 701.2,
+          "clipId": "shop-rice-zh",
+          "base": "shop-rice",
+          "lang": "zh",
+          "speaker": "猪脚饭店员",
+          "kind": "shop"
+        },
+        {
+          "t": 827.9,
+          "clipId": "story-d5-zh",
+          "base": "story-d5",
+          "lang": "zh",
+          "speaker": "胖哥",
+          "kind": "story"
+        },
+        {
+          "t": 838.6,
+          "clipId": "mono-d5-zh",
+          "base": "mono-d5",
+          "lang": "zh",
+          "speaker": "阿明",
+          "kind": "mono"
+        },
+        {
+          "t": 857.9,
+          "clipId": "shop-noodle-zh",
+          "base": "shop-noodle",
+          "lang": "zh",
+          "speaker": "肠粉王阿姨",
+          "kind": "shop"
+        },
+        {
+          "t": 899.8,
+          "clipId": "passer-d5-zh",
+          "base": "passer-d5",
+          "lang": "zh",
+          "speaker": "街坊阿姨",
+          "kind": "passer"
+        },
+        {
+          "t": 903.5,
+          "clipId": "shop-conv-zh",
+          "base": "shop-conv",
+          "lang": "zh",
+          "speaker": "便利店夜班小哥",
+          "kind": "shop"
+        },
+        {
+          "t": 965.7,
+          "clipId": "shop-bbq-zh",
+          "base": "shop-bbq",
+          "lang": "zh",
+          "speaker": "烧烤胖哥",
+          "kind": "shop"
+        },
+        {
+          "t": 1067.4,
+          "clipId": "story-d6-zh",
+          "base": "story-d6",
+          "lang": "zh",
+          "speaker": "房东阿姨",
+          "kind": "story"
+        },
+        {
+          "t": 1081.5,
+          "clipId": "mono-d6-zh",
+          "base": "mono-d6",
+          "lang": "zh",
+          "speaker": "阿明",
+          "kind": "mono"
+        }
+      ],
+      "toastSeen": [
+        "晴天骑车最舒服",
+        "多云·不晒的一天",
+        "雨天骑行",
+        "蓝调时刻",
+        "夜晚·路灯亮起",
+        "全程·六愿皆成"
+      ],
+      "fps": {
+        "min": 16.5,
+        "avg": 68,
+        "samples": 4556
+      },
+      "final": {
+        "leg": 6,
+        "legsCompleted": 6,
+        "totalLegs": 6,
+        "distance": 5622,
+        "z": -5580,
+        "x": -7.15,
+        "battery": 90.6,
+        "status": 100,
+        "wallet": 36,
+        "fines": 0,
+        "crashes": 0,
+        "swaps": 5,
+        "clockSec": 72289,
+        "longWeathers": [
+          "clear",
+          "cloudy",
+          "light-rain",
+          "storm",
+          "thunder",
+          "typhoon"
+        ],
+        "longTimes": [
+          "day",
+          "golden",
+          "blue",
+          "night"
+        ],
+        "legSplits": [
+          {
+            "leg": 1,
+            "title": "第 1 段 · 车公庙出发",
+            "district": 1,
+            "weather": "clear",
+            "clockSec": 59312,
+            "rideSec": 277,
+            "status": 89,
+            "battery": 29,
+            "wish": "wish-sugar",
+            "wishDone": true,
+            "segment": {
+              "segName": "车公庙·深南辅道",
+              "landmark": "彩田立交环岛",
+              "detour": "沿立交辅道直行",
+              "shop": "sugar",
+              "focus": [
+                "T01",
+                "F01",
+                "F02"
+              ],
+              "lengthM": 937,
+              "legLengthM": 937
+            }
+          },
+          {
+            "leg": 2,
+            "title": "第 2 段 · 农林路晚高峰",
+            "district": 2,
+            "weather": "cloudy",
+            "clockSec": 61078,
+            "rideSec": 417,
+            "status": 100,
+            "battery": 55,
+            "wish": "wish-tea",
+            "wishDone": true,
+            "segment": {
+              "segName": "农林路·晚高峰",
+              "landmark": "山姆路口人行天桥",
+              "detour": "天桥下穿辅道",
+              "shop": "tea",
+              "focus": [
+                "T02",
+                "T04",
+                "R05"
+              ],
+              "lengthM": 937,
+              "legLengthM": 937
+            }
+          },
+          {
+            "leg": 3,
+            "title": "第 3 段 · 华强北落雨",
+            "district": 3,
+            "weather": "light-rain",
+            "clockSec": 63840,
+            "rideSec": 641,
+            "status": 100,
+            "battery": 82,
+            "wish": "wish-ball",
+            "wishDone": true,
+            "segment": {
+              "segName": "华强北·电子市场",
+              "landmark": "华强北牌坊与雨棚街",
+              "detour": "牌坊下推车穿过步行街",
+              "shop": "ball",
+              "focus": [
+                "W01",
+                "A05",
+                "T03"
+              ],
+              "lengthM": 937,
+              "legLengthM": 937
+            }
+          },
+          {
+            "leg": 4,
+            "title": "第 4 段 · 侨城东蓝调暴雨",
+            "district": 4,
+            "weather": "storm",
+            "clockSec": 65957,
+            "rideSec": 804,
+            "status": 93,
+            "battery": 91,
+            "wish": "wish-safe",
+            "wishDone": true,
+            "segment": {
+              "segName": "侨城东大道·涵洞高基",
+              "landmark": "积水涵洞与高架桥",
+              "detour": "涵洞旁高基带绕行",
+              "shop": "rice",
+              "focus": [
+                "W01",
+                "R01",
+                "R05"
+              ],
+              "lengthM": 937,
+              "legLengthM": 937
+            }
+          },
+          {
+            "leg": 5,
+            "title": "第 5 段 · 沙尾夜市雷暴",
+            "district": 5,
+            "weather": "thunder",
+            "clockSec": 68911,
+            "rideSec": 1041,
+            "status": 100,
+            "battery": 91,
+            "wish": "wish-conv",
+            "wishDone": true,
+            "segment": {
+              "segName": "沙尾路·雷暴夜市",
+              "landmark": "沙尾夜市牌坊与烧烤排档",
+              "detour": "夜市棚区慢行",
+              "shop": "conv",
+              "focus": [
+                "R02",
+                "R06",
+                "T03"
+              ],
+              "lengthM": 937,
+              "legLengthM": 937
+            }
+          },
+          {
+            "leg": 6,
+            "title": "第 6 段 · 白石洲台风前",
+            "district": 6,
+            "weather": "typhoon",
+            "clockSec": 72289,
+            "rideSec": 1312,
+            "status": 100,
+            "battery": 91,
+            "wish": "wish-home",
+            "wishDone": true,
+            "segment": {
+              "segName": "白石洲·台风深巷",
+              "landmark": "村口大榕树与握手楼深巷",
+              "detour": "深巷直插到楼下",
+              "shop": "bbq",
+              "focus": [
+                "F02",
+                "F01"
+              ],
+              "lengthM": 937,
+              "legLengthM": 937
+            }
+          }
+        ],
+        "wishesDone": [
+          "wish-sugar",
+          "wish-tea",
+          "wish-ball",
+          "wish-safe",
+          "wish-conv",
+          "wish-home"
+        ],
+        "legWishes": [
+          {
+            "leg": 1,
+            "id": "wish-sugar",
+            "title": "给阿婆捧个场",
+            "hint": "在「老街糖水铺」买一份",
+            "done": true,
+            "reward": 3,
+            "text": "糖水还温着，阿婆多给了一勺芝麻糊。"
+          },
+          {
+            "leg": 2,
+            "id": "wish-tea",
+            "title": "帮小林带杯柠檬茶",
+            "hint": "在「农林路·手打柠檬茶」买一杯",
+            "done": true,
+            "reward": 3,
+            "text": "小林在电话那头喊：“到了请我喝奶茶！”"
+          },
+          {
+            "leg": 3,
+            "id": "wish-ball",
+            "title": "落雨天吃口热的",
+            "hint": "在「华强北·潮汕牛肉丸」买一碗热汤",
+            "done": true,
+            "reward": 3,
+            "text": "一碗热汤下肚，雨点敲在棚布上都顺耳了。"
+          },
+          {
+            "leg": 4,
+            "id": "wish-safe",
+            "title": "暴雨里稳稳穿过",
+            "hint": "这一段不摔车、不被罚",
+            "done": true,
+            "reward": 3,
+            "text": "雨幕里一路没摔没罚，你给自己比了个大拇指。"
+          },
+          {
+            "leg": 5,
+            "id": "wish-conv",
+            "title": "入夜去便利店补给",
+            "hint": "在「沙尾·24H 便利店」买点热的",
+            "done": true,
+            "reward": 3,
+            "text": "夜班店员递来热豆浆：“雷这么大，慢点骑啊。”"
+          },
+          {
+            "leg": 6,
+            "id": "wish-home",
+            "title": "带着好心情收工",
+            "hint": "23:00 前到家，心态不低于 80",
+            "done": true,
+            "reward": 3,
+            "text": "推开门的那一刻，屋里的灯还亮着。"
+          }
+        ],
+        "shopsVisited": [
+          "sugar",
+          "tea",
+          "ball",
+          "rice",
+          "noodle",
+          "conv",
+          "bbq"
+        ],
+        "eventsSeen": [
+          "P02",
+          "R07",
+          "T01",
+          "T11",
+          "P06",
+          "T03",
+          "R05",
+          "W03",
+          "W05",
+          "T10",
+          "P01",
+          "R04",
+          "R12",
+          "T06",
+          "A06",
+          "T04",
+          "T05",
+          "W07",
+          "T12",
+          "R11",
+          "W08",
+          "P20",
+          "T08",
+          "P05",
+          "P09",
+          "P10",
+          "P03",
+          "R02",
+          "W06",
+          "F06",
+          "F08",
+          "T13",
+          "T14",
+          "T15",
+          "A09",
+          "T17",
+          "T18",
+          "R13",
+          "A11",
+          "T02",
+          "A05",
+          "F01",
+          "F02",
+          "W04",
+          "F03",
+          "R09",
+          "T16",
+          "W15",
+          "P18",
+          "A12",
+          "W01",
+          "P11",
+          "P12",
+          "F10",
+          "W09",
+          "A08",
+          "A10",
+          "P13",
+          "P15",
+          "F13",
+          "W13",
+          "F07",
+          "F09",
+          "A07",
+          "R10",
+          "W10",
+          "W11",
+          "F12",
+          "F15",
+          "T19",
+          "W14",
+          "F16",
+          "F18",
+          "T07",
+          "T09",
+          "R08",
+          "F04",
+          "F05",
+          "W02",
+          "A01",
+          "A02",
+          "A03",
+          "P08",
+          "P14",
+          "P16",
+          "P17",
+          "F14",
+          "P19",
+          "P21",
+          "P23",
+          "F17",
+          "P04",
+          "F11",
+          "W12"
+        ],
+        "chronicle": [
+          "写字楼园区出口",
+          "夜宵局",
+          "夏天·黏糊糊的晚风",
+          "白天·日头下的通勤",
+          "晴天骑车最舒服",
+          "机动车道上的骑手",
+          "味道·老街糖水铺",
+          "洒水车",
+          "辅道上的公交站",
+          "给游客指路",
+          "三分离主干道",
+          "帮骑手送餐",
+          "推着电鸡逛步行街",
+          "限行区",
+          "戴好头盔",
+          "巷口倒车",
+          "车把减负",
+          "深巷尽头的家",
+          "修车铺师傅",
+          "全程·车公庙出发",
+          "雨后彩虹",
+          "多云·不晒的一天",
+          "凤凰花开",
+          "让行大巴",
+          "隧道回声",
+          "有惊无险",
+          "认路",
+          "味道·手打柠檬茶",
+          "桥下预判",
+          "喊停快递车",
+          "听指挥绕行",
+          "停车捡手机",
+          "大厦亮灯",
+          "海湾与跨海大桥",
+          "全程·农林路晚高峰",
+          "守线",
+          "校门口让行",
+          "黄昏·金色时刻",
+          "雨天骑行",
+          "雨后倒影",
+          "借出雨衣",
+          "擦干后视镜",
+          "簕杜鹃爬满阳台",
+          "雨衣",
+          "广场舞",
+          "关东煮小灯牌",
+          "霓虹雨夜",
+          "帮店主收棚",
+          "木棉花开",
+          "秋日晴空",
+          "味道·潮汕牛肉丸",
+          "夜行开灯",
+          "秋老虎",
+          "穿堂风",
+          "深圳湾晚霞",
+          "桥下光柱",
+          "婚车队伍",
+          "绕开反涌",
+          "灯光长廊",
+          "雨后的晚风",
+          "全程·华强北雨棚",
+          "全程·三愿得偿",
+          "味道·隆江猪脚饭",
+          "运维的一天",
+          "摩的师傅",
+          "捎同事一程",
+          "全程·侨城东涵洞",
+          "蓝调时刻",
+          "味道·肠粉王",
+          "味道·24H 便利店",
+          "味道·不夜城烧烤",
+          "全程·沙尾雷暴夜市",
+          "全程·六种天气走一遭",
+          "一线天与晾衣杆",
+          "深夜肠粉摊",
+          "夜晚·路灯亮起",
+          "推车找修车铺",
+          "送醉汉回家",
+          "村口象棋",
+          "代驾师傅",
+          "天台灯火",
+          "帮环卫阿姨照亮",
+          "裁缝铺穿针",
+          "榕树下的粤剧",
+          "冬夜打边炉",
+          "寒潮夜雨",
+          "全程·白石洲台风前",
+          "全程·6 段 5.6 km 连续骑完",
+          "全程·六愿皆成"
+        ],
+        "chronicleLong": [
+          "全程·车公庙出发",
+          "全程·农林路晚高峰",
+          "全程·华强北雨棚",
+          "全程·三愿得偿",
+          "全程·侨城东涵洞",
+          "全程·沙尾雷暴夜市",
+          "全程·六种天气走一遭",
+          "全程·白石洲台风前",
+          "全程·6 段 5.6 km 连续骑完",
+          "全程·六愿皆成"
+        ],
+        "ending": "夜宵局",
+        "resultVisible": true,
+        "kicker": "20:04 · 白石洲城中村 · 全程线 6 / 6 段",
+        "title": "",
+        "statsHtml": "到家时间20:04骑行里程5622 m全程段数6 / 6 段中途换电5 次顺路心愿6 / 6剩余电量90.6%心态100钱包¥ 36被罚次数0 次化解事件93 个沿路消费7 次",
+        "chronText": "本局见闻：写字楼园区出口、夜宵局、夏天·黏糊糊的晚风、白天·日头下的通勤、晴天骑车最舒服、机动车道上的骑手、味道·老街糖水铺、洒水车、辅道上的公交站、给游客指路、三分离主干道、帮骑手送餐、推着电鸡逛步行街、限行区、戴好头盔、巷口倒车、车把减负、深巷尽头的家、修车铺师傅、全程·车公庙出发、雨后彩虹、多云·不晒的一天、凤凰花开、让行大巴、隧道回声、有惊无险、认路、味道·手打柠檬茶、桥下预判、喊停快递车、听指挥绕行、停车捡手机、大厦亮灯、海湾与跨海大桥、全程·农林路晚高峰、守线、校门口让行、黄昏·金色时刻、雨天骑行、雨后倒影、借出雨衣、擦干后视镜、簕杜鹃爬满阳台、雨衣、广场舞、关东煮小灯牌、霓虹雨夜、帮店主收棚、木棉花开、秋日晴空、味道·潮汕牛肉丸、夜行开灯、秋老虎、穿堂风、深圳湾晚霞、桥下光柱、婚车队伍、绕开反涌、灯光长廊、雨后的晚风、全程·华强北雨棚、全程·三愿得偿、味道·隆江猪脚饭、运维的一天、摩的师傅、捎同事一程、全程·侨城东涵洞、蓝调时刻、味道·肠粉王、味道·24H 便利店、味道·不夜城烧烤、全程·沙尾雷暴夜市、全程·六种天气走一遭、一线天与晾衣杆、深夜肠粉摊、夜晚·路灯亮起、推车找修车铺、送醉汉回家、村口象棋、代驾师傅、天台灯火、帮环卫阿姨照亮、裁缝铺穿针、榕树下的粤剧、冬夜打边炉、寒潮夜雨、全程·白石洲台风前、全程·6 段 5.6 km 连续骑完、全程·六愿皆成　|　归人六愿 6 / 6：给阿婆捧个场✓、帮小林带杯柠檬茶✓、落雨天吃口热的✓、暴雨里稳稳穿过✓、入夜去便利店补给✓、带着好心情收工✓　|　事件进度 94 / 100 · 结局解锁 1 / 7（本局新解锁：夜宵局）　|　本地最佳：夜宵局 · 长局最快到家 20:04 · 全程 1 局",
+        "crossLong": [
+          "全程·车公庙出发",
+          "全程·农林路晚高峰",
+          "全程·华强北雨棚",
+          "全程·三愿得偿",
+          "全程·侨城东涵洞",
+          "全程·沙尾雷暴夜市",
+          "全程·六种天气走一遭",
+          "全程·白石洲台风前",
+          "全程·6 段 5.6 km 连续骑完",
+          "全程·六愿皆成"
+        ],
+        "best": {
+          "runs": 1,
+          "chronicle": [
+            "写字楼园区出口",
+            "夜宵局",
+            "夏天·黏糊糊的晚风",
+            "白天·日头下的通勤",
+            "晴天骑车最舒服",
+            "机动车道上的骑手",
+            "味道·老街糖水铺",
+            "洒水车",
+            "辅道上的公交站",
+            "给游客指路",
+            "三分离主干道",
+            "帮骑手送餐",
+            "推着电鸡逛步行街",
+            "限行区",
+            "戴好头盔",
+            "巷口倒车",
+            "车把减负",
+            "深巷尽头的家",
+            "修车铺师傅",
+            "全程·车公庙出发",
+            "雨后彩虹",
+            "多云·不晒的一天",
+            "凤凰花开",
+            "让行大巴",
+            "隧道回声",
+            "有惊无险",
+            "认路",
+            "味道·手打柠檬茶",
+            "桥下预判",
+            "喊停快递车",
+            "听指挥绕行",
+            "停车捡手机",
+            "大厦亮灯",
+            "海湾与跨海大桥",
+            "全程·农林路晚高峰",
+            "守线",
+            "校门口让行",
+            "黄昏·金色时刻",
+            "雨天骑行",
+            "雨后倒影",
+            "借出雨衣",
+            "擦干后视镜",
+            "簕杜鹃爬满阳台",
+            "雨衣",
+            "广场舞",
+            "关东煮小灯牌",
+            "霓虹雨夜",
+            "帮店主收棚",
+            "木棉花开",
+            "秋日晴空",
+            "味道·潮汕牛肉丸",
+            "夜行开灯",
+            "秋老虎",
+            "穿堂风",
+            "深圳湾晚霞",
+            "桥下光柱",
+            "婚车队伍",
+            "绕开反涌",
+            "灯光长廊",
+            "雨后的晚风",
+            "全程·华强北雨棚",
+            "全程·三愿得偿",
+            "味道·隆江猪脚饭",
+            "运维的一天",
+            "摩的师傅",
+            "捎同事一程",
+            "全程·侨城东涵洞",
+            "蓝调时刻",
+            "味道·肠粉王",
+            "味道·24H 便利店",
+            "味道·不夜城烧烤",
+            "全程·沙尾雷暴夜市",
+            "全程·六种天气走一遭",
+            "一线天与晾衣杆",
+            "深夜肠粉摊",
+            "夜晚·路灯亮起",
+            "推车找修车铺",
+            "送醉汉回家",
+            "村口象棋",
+            "代驾师傅",
+            "天台灯火",
+            "帮环卫阿姨照亮",
+            "裁缝铺穿针",
+            "榕树下的粤剧",
+            "冬夜打边炉",
+            "寒潮夜雨",
+            "全程·白石洲台风前",
+            "全程·6 段 5.6 km 连续骑完",
+            "全程·六愿皆成"
+          ],
+          "bestEnding": "夜宵局",
+          "bestTime": null,
+          "bestTimeSec": null,
+          "endings": [
+            "夜宵局"
+          ],
+          "longRuns": 1,
+          "longBestTime": "20:04",
+          "longBestTimeSec": 72289.45999976955,
+          "lastNewEnding": "夜宵局"
+        },
+        "legLog": [
+          {
+            "leg": 2,
+            "completed": 1,
+            "z": -895.03,
+            "x": -7.15,
+            "distance": 937,
+            "shopsVisited": [
+              "sugar"
+            ],
+            "battery": 64,
+            "swaps": 1,
+            "status": 93,
+            "clockSec": 59312
+          },
+          {
+            "leg": 3,
+            "completed": 2,
+            "z": -1832.06,
+            "x": -7.15,
+            "distance": 1874,
+            "shopsVisited": [
+              "sugar",
+              "tea"
+            ],
+            "battery": 90,
+            "swaps": 2,
+            "status": 100,
+            "clockSec": 61078
+          },
+          {
+            "leg": 4,
+            "completed": 3,
+            "z": -2769.07,
+            "x": -7.15,
+            "distance": 2811,
+            "shopsVisited": [
+              "sugar",
+              "tea",
+              "ball"
+            ],
+            "battery": 100,
+            "swaps": 3,
+            "status": 100,
+            "clockSec": 63840
+          },
+          {
+            "leg": 5,
+            "completed": 4,
+            "z": -3706.1,
+            "x": -7.15,
+            "distance": 3748,
+            "shopsVisited": [
+              "sugar",
+              "tea",
+              "ball",
+              "rice"
+            ],
+            "battery": 100,
+            "swaps": 4,
+            "status": 97,
+            "clockSec": 65957
+          },
+          {
+            "leg": 6,
+            "completed": 5,
+            "z": -4643.01,
+            "x": -7.15,
+            "distance": 4685,
+            "shopsVisited": [
+              "sugar",
+              "tea",
+              "ball",
+              "rice",
+              "noodle",
+              "conv",
+              "bbq"
+            ],
+            "battery": 100,
+            "swaps": 5,
+            "status": 100,
+            "clockSec": 68911
+          }
+        ],
+        "autoDegraded": false,
+        "lite": false
+      }
+    }
+  },
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

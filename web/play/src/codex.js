@@ -1,5 +1,5 @@
 // 街坊见闻录 · 骑出来的城市见闻（2026-12-20 生态与体量补强；2026-12-21 全程线长局专属见闻 +8；2026-12-20 内容深度补强 +2 心愿见闻）
-// 事件产出 65 条见闻 + 这里 25 条「骑过、买过、熬过」自动解锁的见闻 + 10 条全程线长局专属（6 趟 + 六天气 + 六趟 5.6 km + 三愿/六愿）= 见闻录总池 100 条。
+// 事件产出 65 条见闻 + 这里 25 条「骑过、买过、熬过」自动解锁的见闻 + 10 条全程线长局专属（6 段 + 六天气 + 6 段 5.6 km + 三愿/六愿）= 见闻录总池 100 条。
 // 本模块只做纯规则判定，不碰 DOM / Three.js；状态累积与事件派发在 sim.js。
 export const CODEX_SECTION = [
   { id: 'sec-S1', title: '写字楼园区出口', category: '路段', hint: '骑过 S1 园区出口' },
@@ -41,18 +41,18 @@ export const CODEX_CONDITIONS = [
   { id: 'cond-humid', key: 'humid', title: '回南天·墙在流汗', category: '天时' }
 ];
 
-// 全程线（6 趟 × 937 m = 800 m 主线 + 137 m 延伸段，共 5622 m 长局）专属见闻：只有跑长局才会解锁，给 20–35 分钟长线一个独立收集目标
+// 全程线（连续 6 段 × 937 m，共 5622 m 长局）专属见闻：只有跑长局才会解锁，给 20–35 分钟长线一个独立收集目标
 const longLegDone = (st, n) => !!(st && st.long && (st.legsCompleted || 0) >= n);
 export const CODEX_LONG = [
-  { id: 'long-leg1', title: '全程·下班出发', category: '全程', hint: '全程线第 1 趟到站', check: (st) => longLegDone(st, 1) },
-  { id: 'long-leg2', title: '全程·云起绕路', category: '全程', hint: '全程线第 2 趟到站', check: (st) => longLegDone(st, 2) },
-  { id: 'long-leg3', title: '全程·黄昏落雨', category: '全程', hint: '全程线第 3 趟到站', check: (st) => longLegDone(st, 3) },
-  { id: 'long-leg4', title: '全程·蓝调暴雨', category: '全程', hint: '全程线第 4 趟到站', check: (st) => longLegDone(st, 4) },
-  { id: 'long-leg5', title: '全程·入夜雷暴', category: '全程', hint: '全程线第 5 趟到站', check: (st) => longLegDone(st, 5) },
-  { id: 'long-leg6', title: '全程·台风前收工', category: '全程', hint: '全程线第 6 趟到站', check: (st) => longLegDone(st, 6) },
+  { id: 'long-leg1', title: '全程·车公庙出发', category: '全程', hint: '全程线第 1 段到站', check: (st) => longLegDone(st, 1) },
+  { id: 'long-leg2', title: '全程·农林路晚高峰', category: '全程', hint: '全程线第 2 段到站', check: (st) => longLegDone(st, 2) },
+  { id: 'long-leg3', title: '全程·华强北雨棚', category: '全程', hint: '全程线第 3 段到站', check: (st) => longLegDone(st, 3) },
+  { id: 'long-leg4', title: '全程·侨城东涵洞', category: '全程', hint: '全程线第 4 段到站', check: (st) => longLegDone(st, 4) },
+  { id: 'long-leg5', title: '全程·沙尾雷暴夜市', category: '全程', hint: '全程线第 5 段到站', check: (st) => longLegDone(st, 5) },
+  { id: 'long-leg6', title: '全程·白石洲台风前', category: '全程', hint: '全程线第 6 段到站', check: (st) => longLegDone(st, 6) },
   { id: 'long-weather', title: '全程·六种天气走一遭', category: '全程', hint: '全程线里经历晴、多云、小雨、暴雨、雷暴、台风前', check: (st) => !!(st && st.long && new Set(st.longWeathers || []).size >= 6) },
-  { id: 'long-all', title: '全程·六趟 5.6 km 骑完', category: '全程', hint: '全程线 6 趟全部骑完到家', check: (st) => !!(st && st.long && (st.legsCompleted || 0) >= 6) },
-  // 归人六愿（2026-12-20）：长局每趟一个可选顺路心愿；完成 3 件 / 6 件各解锁一条见闻
+  { id: 'long-all', title: '全程·6 段 5.6 km 连续骑完', category: '全程', hint: '全程线 6 段连续骑完到家', check: (st) => !!(st && st.long && (st.legsCompleted || 0) >= 6) },
+  // 归人六愿（2026-12-20）：长局每段一个可选顺路心愿；完成 3 件 / 6 件各解锁一条见闻
   { id: 'long-wish3', title: '全程·三愿得偿', category: '全程', hint: '全程线里完成至少 3 件顺路心愿', check: (st) => !!(st && st.long && (st.wishesDone || []).length >= 3) },
   { id: 'long-wish6', title: '全程·六愿皆成', category: '全程', hint: '全程线里把 6 件顺路心愿全部完成', check: (st) => !!(st && st.long && (st.wishesDone || []).length >= 6) }
 ];

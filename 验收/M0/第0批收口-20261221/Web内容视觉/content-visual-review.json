@@ -1,0 +1,591 @@
+{
+  "ranAt": "2026-12-21T09:08:13.618Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "内容深度·事件体量：事件总数 100（80 基础 + 20 新增）；见闻录规则池 35 条（事件见闻 65 + 规则 35 = 总池 100）",
+      "ok": true,
+      "detail": {
+        "eventTotal": 100,
+        "codexPool": 35
+      }
+    },
+    {
+      "name": "角色与画面·经典线行人 v3：40 名 10 类 / 20 个 InstancedMesh / 部件齐备（帽盔 15 / 反光背心 7 / 红领巾 4 / 鞋 80 / 宠物狗 3 / 扫帚 3）",
+      "ok": true,
+      "detail": {
+        "count": 40,
+        "archetypes": {
+          "commuter": 4,
+          "student": 4,
+          "phone": 4,
+          "courier": 4,
+          "elder": 4,
+          "kid": 4,
+          "sanitation": 3,
+          "dogWalker": 3,
+          "browser": 5,
+          "vendor": 5
+        },
+        "drawCalls": 20,
+        "parts": {
+          "hair": true,
+          "hat": 15,
+          "vest": 7,
+          "scarf": 4,
+          "shoes": 80,
+          "dogs": 3,
+          "brooms": 3
+        }
+      }
+    },
+    {
+      "name": "画面·常驻街景道具层：短线圈（菜单）即就位 427 件街道家具（垃圾桶 21 / 消防栓 9 / 共享单车 36 / 护柱 28 / 花箱 16 / A 字立牌 14 / 长椅 9 / 雪糕筒 15），夜市摊与台风备防均隐藏",
+      "ok": true,
+      "detail": {
+        "baseProps": {
+          "bins": 21,
+          "hydrants": 9,
+          "bikes": 36,
+          "bollards": 28,
+          "planters": 16,
+          "aSigns": 14,
+          "benches": 9,
+          "cones": 15
+        },
+        "total": 427,
+        "market": false,
+        "typhoon": false
+      }
+    },
+    {
+      "name": "内容深度·20 个新事件逐条可触发可结算：T16–T19 / R12–R13 / W13–W15 / P18–P23 / A11–A12 / F16–F18 全部弹出、选择（或自动）后各写入 1 条独立事件见闻，无缺漏",
+      "ok": true,
+      "detail": {
+        "ok": 20,
+        "bad": [],
+        "titles": [
+          "T16:校门口让行",
+          "T17:桥下预判",
+          "T18:喊停快递车",
+          "T19:婚车队伍",
+          "R12:戴好头盔",
+          "R13:听指挥绕行",
+          "W13:帮店主收棚",
+          "W14:绕开反涌",
+          "W15:雨后倒影",
+          "P18:借出雨衣",
+          "P19:村口荔枝",
+          "P20:修车摊打气",
+          "P21:帮环卫阿姨照亮",
+          "P22:让小哥先放",
+          "P23:裁缝铺穿针",
+          "A11:停车捡手机",
+          "A12:擦干后视镜",
+          "F16:灯光长廊",
+          "F17:榕树下的粤剧",
+          "F18:雨后的晚风"
+        ]
+      }
+    },
+    {
+      "name": "角色与画面·雨夜骑行细节：雨披披上（poncho=true）+ 车轮水雾粒子可见（spray=true, level>0）+ 车灯亮起（lamp=true, beam/pool 可见）+ 行人撑伞",
+      "ok": true,
+      "detail": {
+        "fx": {
+          "poncho": true,
+          "spray": true,
+          "brake": false,
+          "lamp": true,
+          "bolt": {
+            "visible": false,
+            "x": 0,
+            "z": 0
+          },
+          "sprayLevel": 0.469,
+          "glow": 0,
+          "beamVisible": true,
+          "poolVisible": true,
+          "ponchoMesh": true,
+          "ponchoOpacity": 0.66
+        },
+        "speed": 4.49,
+        "umbrella": true
+      }
+    },
+    {
+      "name": "角色与画面·刹车灯：捏刹车时 brake=true、红色光晕 glow≥0.8；松开后 brake=false、glow=0",
+      "ok": true,
+      "detail": {
+        "on": {
+          "brake": true,
+          "glow": 0.85
+        },
+        "off": {
+          "brake": false,
+          "glow": 0
+        }
+      }
+    },
+    {
+      "name": "角色与画面·雷暴可见闪电：lightning(0.3) 后街道上空走廊（x∈±7.5, 玩家前方 34–60 m）出现分叉闪电 bolt.visible=true，不再只有全屏闪白",
+      "ok": true,
+      "detail": {
+        "bolt": {
+          "visible": true,
+          "x": 5,
+          "z": -294.4
+        },
+        "climate": "夏 · 入夜 · 雷暴",
+        "lamp": true
+      }
+    },
+    {
+      "name": "体量与重复度·连续路线 D5 沙尾路雷暴夜市：进入第 5/6 段独立街区（longWorld current=5），14 顶夜市棚 / 70 只灯泡 / 45 颗跨街串灯 / 沙尾夜市牌坊就位，入夜雷暴生效",
+      "ok": true,
+      "detail": {
+        "leg": 5,
+        "district": 5,
+        "longWorldCurrent": 5,
+        "condition": "thunder",
+        "hud": "第 5/6 段 · D5 沙尾路夜市",
+        "features": {
+          "marketStalls": 14,
+          "stallBulbs": 70,
+          "stringLights": 45,
+          "canopyColors": 3,
+          "marketGate": 1
+        }
+      }
+    },
+    {
+      "name": "体量与重复度·连续路线 D6 白石洲台风前：进入第 6/6 段独立街区（longWorld current=6），村口牌坊/大榕树 + 26 处沙袋 / 6 处封店挡板 / 2 块台风预警牌 / 白石洲 7 号门口暖灯就位，台风前生效",
+      "ok": true,
+      "detail": {
+        "leg": 6,
+        "district": 6,
+        "longWorldCurrent": 6,
+        "condition": "typhoon",
+        "hud": "第 6/6 段 · D6a 白石洲村口",
+        "features": {
+          "sandbagStacks": 26,
+          "shutterBoards": 6,
+          "banyanTrees": 1,
+          "villageGate": 1,
+          "homeDoorLight": 1,
+          "typhoonSigns": 2
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "cv-01-行人角色升级-步行街白天.png",
+      "label": "经典白天·拍照模式行人近景：新增行人类型（sanitation）+ 常驻街景道具"
+    },
+    {
+      "file": "cv-02-雨夜骑行-雨披水雾车灯.png",
+      "label": "雨夜骑行：黄色半透明雨披 + 车轮甩水雾 + 前照灯光束/地面光斑 + 行人撑伞"
+    },
+    {
+      "file": "cv-03-雨夜刹车-尾灯光晕.png",
+      "label": "捏刹车：尾灯提亮 + 红色光晕"
+    },
+    {
+      "file": "cv-04-雷暴可见闪电.png",
+      "label": "雷暴：玩家前方天空可见分叉闪电 + 闪白"
+    },
+    {
+      "file": "cv-05-D5沙尾-雷暴夜市.png",
+      "label": "连续路线 D5 沙尾路·入夜雷暴：沙尾夜市牌坊 + 14 顶彩色夜市棚 + 暖灯串 + 湿路反光"
+    },
+    {
+      "file": "cv-06-D6白石洲-台风前.png",
+      "label": "连续路线 D6 白石洲·台风前：村口「白石洲」牌坊 + 大榕树 + 防台沙袋/封店挡板/预警牌"
+    }
+  ],
+  "metrics": {
+    "classicInit": {
+      "eventTotal": 100,
+      "codexPool": 35,
+      "ped": {
+        "count": 40,
+        "types": 10,
+        "drawCalls": 20,
+        "parts": {
+          "hair": true,
+          "hat": 15,
+          "vest": 7,
+          "scarf": 4,
+          "shoes": 80,
+          "dogs": 3,
+          "brooms": 3
+        }
+      },
+      "dress": {
+        "bins": 21,
+        "hydrants": 9,
+        "bikes": 36,
+        "bollards": 28,
+        "planters": 16,
+        "aSigns": 14,
+        "benches": 9,
+        "cones": 15
+      },
+      "dressTotal": 427,
+      "autoDegraded": false
+    },
+    "newEvents": [
+      {
+        "id": "T16",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "校门口让行"
+        ],
+        "resolved": 1,
+        "seen": true
+      },
+      {
+        "id": "T17",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "桥下预判"
+        ],
+        "resolved": 2,
+        "seen": true
+      },
+      {
+        "id": "T18",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "喊停快递车"
+        ],
+        "resolved": 3,
+        "seen": true
+      },
+      {
+        "id": "T19",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "婚车队伍"
+        ],
+        "resolved": 4,
+        "seen": true
+      },
+      {
+        "id": "R12",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "戴好头盔"
+        ],
+        "resolved": 5,
+        "seen": true
+      },
+      {
+        "id": "R13",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "听指挥绕行"
+        ],
+        "resolved": 6,
+        "seen": true
+      },
+      {
+        "id": "W13",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "帮店主收棚"
+        ],
+        "resolved": 7,
+        "seen": true
+      },
+      {
+        "id": "W14",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "绕开反涌"
+        ],
+        "resolved": 8,
+        "seen": true
+      },
+      {
+        "id": "W15",
+        "kind": "auto",
+        "delta": 1,
+        "added": [
+          "雨后倒影"
+        ],
+        "resolved": 8,
+        "seen": true
+      },
+      {
+        "id": "P18",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "借出雨衣"
+        ],
+        "resolved": 9,
+        "seen": true
+      },
+      {
+        "id": "P19",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "村口荔枝"
+        ],
+        "resolved": 10,
+        "seen": true
+      },
+      {
+        "id": "P20",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "修车摊打气"
+        ],
+        "resolved": 11,
+        "seen": true
+      },
+      {
+        "id": "P21",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "帮环卫阿姨照亮"
+        ],
+        "resolved": 12,
+        "seen": true
+      },
+      {
+        "id": "P22",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "让小哥先放"
+        ],
+        "resolved": 13,
+        "seen": true
+      },
+      {
+        "id": "P23",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "裁缝铺穿针"
+        ],
+        "resolved": 14,
+        "seen": true
+      },
+      {
+        "id": "A11",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "停车捡手机"
+        ],
+        "resolved": 15,
+        "seen": true
+      },
+      {
+        "id": "A12",
+        "kind": "choice",
+        "delta": 1,
+        "added": [
+          "擦干后视镜"
+        ],
+        "resolved": 16,
+        "seen": true
+      },
+      {
+        "id": "F16",
+        "kind": "auto",
+        "delta": 1,
+        "added": [
+          "灯光长廊"
+        ],
+        "resolved": 16,
+        "seen": true
+      },
+      {
+        "id": "F17",
+        "kind": "auto",
+        "delta": 1,
+        "added": [
+          "榕树下的粤剧"
+        ],
+        "resolved": 16,
+        "seen": true
+      },
+      {
+        "id": "F18",
+        "kind": "auto",
+        "delta": 1,
+        "added": [
+          "雨后的晚风"
+        ],
+        "resolved": 16,
+        "seen": true
+      }
+    ],
+    "pedShot": {
+      "archetype": "sanitation",
+      "dir": 1,
+      "pickedZ": -639.4,
+      "wolf": -639.4,
+      "photo": {
+        "az": -2.94,
+        "el": 0.06,
+        "dist": 7.9,
+        "on": true
+      },
+      "nearArchetypes": [
+        "commuter",
+        "phone",
+        "kid",
+        "sanitation",
+        "dogWalker",
+        "student",
+        "phone",
+        "phone",
+        "elder",
+        "student",
+        "phone",
+        "elder",
+        "vendor",
+        "vendor",
+        "vendor"
+      ]
+    },
+    "heroRainRide": {
+      "fx": {
+        "poncho": true,
+        "spray": true,
+        "brake": false,
+        "lamp": true,
+        "bolt": {
+          "visible": false,
+          "x": 0,
+          "z": 0
+        },
+        "sprayLevel": 0.469,
+        "glow": 0,
+        "beamVisible": true,
+        "poolVisible": true,
+        "ponchoMesh": true,
+        "ponchoOpacity": 0.66
+      },
+      "speed": 4.48559670781893,
+      "pushing": false,
+      "ped": true
+    },
+    "heroBrake": {
+      "on": {
+        "poncho": true,
+        "spray": true,
+        "brake": true,
+        "lamp": true,
+        "bolt": {
+          "visible": false,
+          "x": 0,
+          "z": 0
+        },
+        "sprayLevel": 0.517,
+        "glow": 0.85,
+        "beamVisible": true,
+        "poolVisible": true,
+        "ponchoMesh": true,
+        "ponchoOpacity": 0.66
+      },
+      "off": {
+        "poncho": true,
+        "spray": true,
+        "brake": false,
+        "lamp": true,
+        "bolt": {
+          "visible": false,
+          "x": 0,
+          "z": 0
+        },
+        "sprayLevel": 0.173,
+        "glow": 0,
+        "beamVisible": true,
+        "poolVisible": true,
+        "ponchoMesh": true,
+        "ponchoOpacity": 0.66
+      }
+    },
+    "heroBolt": {
+      "fx": {
+        "poncho": true,
+        "spray": false,
+        "brake": false,
+        "lamp": true,
+        "bolt": {
+          "visible": true,
+          "x": 5,
+          "z": -294.4
+        },
+        "sprayLevel": 0,
+        "glow": 0,
+        "beamVisible": true,
+        "poolVisible": true,
+        "ponchoMesh": true,
+        "ponchoOpacity": 0.66
+      },
+      "climate": "夏 · 入夜 · 雷暴"
+    },
+    "longD5": {
+      "leg": 5,
+      "district": 5,
+      "longWorldCurrent": 5,
+      "z": -4150,
+      "features": {
+        "marketStalls": 14,
+        "stallBulbs": 70,
+        "stringLights": 45,
+        "canopyColors": 3,
+        "marketGate": 1
+      },
+      "condition": "thunder",
+      "hud": "第 5/6 段 · D5 沙尾路夜市"
+    },
+    "longD6": {
+      "leg": 6,
+      "district": 6,
+      "longWorldCurrent": 6,
+      "z": -4748,
+      "features": {
+        "sandbagStacks": 26,
+        "shutterBoards": 6,
+        "banyanTrees": 1,
+        "villageGate": 1,
+        "homeDoorLight": 1,
+        "typhoonSigns": 2
+      },
+      "condition": "typhoon",
+      "hud": "第 6/6 段 · D6a 白石洲村口"
+    }
+  },
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

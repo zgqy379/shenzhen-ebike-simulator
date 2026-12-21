@@ -1,0 +1,257 @@
+{
+  "ranAt": "2026-12-21T09:56:59.940Z",
+  "lite": false,
+  "channel": "msedge",
+  "checks": [
+    {
+      "name": "虚拟试玩·完整一局：仅按住虚拟油门（无传送/跳关/人工输入）从起点骑到终点并进入结算",
+      "ok": true,
+      "detail": {
+        "wallSec": 258.7,
+        "finished": true,
+        "distance": 800,
+        "ending": "体面的一天",
+        "crashes": 0
+      }
+    },
+    {
+      "name": "虚拟试玩·五段章节顺序 S1→S2→S3→S4→S5；S4 步行街自动切推行（观察到 pushing 且低速）",
+      "ok": true,
+      "detail": {
+        "order": "S1→S2→S3→S4→S5",
+        "sawPush": true,
+        "maxSpeedKmh": 25,
+        "timeline": [
+          {
+            "s": "S1",
+            "t": 0.1,
+            "push": false
+          },
+          {
+            "s": "S2",
+            "t": 39.8,
+            "push": false
+          },
+          {
+            "s": "S3",
+            "t": 64.2,
+            "push": false
+          },
+          {
+            "s": "S4",
+            "t": 107.6,
+            "push": true
+          },
+          {
+            "s": "S5",
+            "t": 222.2,
+            "push": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "虚拟试玩·物理与数值自然推进：一路拧油门最高 ≥20 km/h；电量下降但未耗尽；游戏内时钟推进 ≈ 实际骑行秒数（误差 ≤15%）",
+      "ok": true,
+      "detail": {
+        "maxSpeedKmh": 25,
+        "battery": [
+          40,
+          33.4
+        ],
+        "clock": [
+          55839,
+          69323
+        ],
+        "gameMinutes": 224.7,
+        "wallSec": 258.7
+      }
+    },
+    {
+      "name": "虚拟试玩·见闻录边骑边解锁：全程解锁 5 条路段见闻 + 3 条时令见闻（夏/白天/晴），每条解锁均发出「见闻录 +」提示（逐条记录 toast 变化）",
+      "ok": true,
+      "detail": {
+        "unlocked": 9,
+        "codexToasts": [
+          "见闻录 +「写字楼园区出口」",
+          "见闻录 +「晴天骑车最舒服」",
+          "见闻录 +「夏天·黏糊糊的晚风」",
+          "见闻录 +「白天·日头下的通勤」",
+          "见闻录 +「辅道上的公交站」",
+          "见闻录 +「三分离主干道」",
+          "见闻录 +「推着电鸡逛步行街」",
+          "见闻录 +「深巷尽头的家」"
+        ],
+        "toastedTitles": [
+          "写字楼园区出口",
+          "晴天骑车最舒服",
+          "夏天·黏糊糊的晚风",
+          "白天·日头下的通勤",
+          "辅道上的公交站",
+          "三分离主干道",
+          "推着电鸡逛步行街",
+          "深巷尽头的家"
+        ],
+        "hasAll": true
+      }
+    },
+    {
+      "name": "虚拟试玩·结算结局「体面的一天」；全程无控制台错误 / 页异常 / 失败请求，无自动降档",
+      "ok": true,
+      "detail": {
+        "ending": "体面的一天",
+        "status": 72,
+        "fines": 0,
+        "fpsAvg": 38.7,
+        "autoDegraded": false
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "screenshots": [
+    {
+      "file": "vp-01-S3-主干道骑行.png",
+      "label": "虚拟试玩：S3 主干道骑行中（无人工操作，自动油门）"
+    },
+    {
+      "file": "vp-02-S4-推行.png",
+      "label": "虚拟试玩：S4 步行街自动切推行（6 km/h）"
+    },
+    {
+      "file": "vp-03-结算.png",
+      "label": "虚拟试玩：自动骑完全程后的结算界面"
+    }
+  ],
+  "metrics": {
+    "url": "http://127.0.0.1:56345/web/play/index.html?seed=20261220&nosw=1&autoq=0",
+    "ride": {
+      "wallSec": 258.7,
+      "finished": true,
+      "sectionOrder": "S1→S2→S3→S4→S5",
+      "sectionTimeline": [
+        {
+          "section": "S1",
+          "t": 0.1,
+          "z": 42,
+          "pushing": false,
+          "clockSec": 55839
+        },
+        {
+          "section": "S2",
+          "t": 39.8,
+          "z": -63.2,
+          "pushing": false,
+          "clockSec": 58164
+        },
+        {
+          "section": "S3",
+          "t": 64.2,
+          "z": -228.6,
+          "pushing": false,
+          "clockSec": 59624
+        },
+        {
+          "section": "S4",
+          "t": 107.6,
+          "z": -520.3,
+          "pushing": true,
+          "clockSec": 62151
+        },
+        {
+          "section": "S5",
+          "t": 222.2,
+          "z": -660.1,
+          "pushing": false,
+          "clockSec": 67197
+        }
+      ],
+      "samples": 153,
+      "initial": {
+        "t": 0.1,
+        "z": 42,
+        "section": "S1",
+        "speedKmh": 0.2,
+        "pushing": false,
+        "battery": 40,
+        "clockSec": 55839,
+        "status": 70,
+        "fps": 14.8,
+        "chron": 1
+      },
+      "last": {
+        "t": 258.7,
+        "z": -758,
+        "section": "S5",
+        "speedKmh": 0,
+        "pushing": false,
+        "battery": 33.4,
+        "clockSec": 69323,
+        "status": 72,
+        "fps": 56.1,
+        "chron": 9
+      },
+      "final": {
+        "section": "S5",
+        "z": -758,
+        "distance": 800,
+        "visitedSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "battery": 33.4,
+        "clockSec": 69323,
+        "status": 72,
+        "crashes": 0,
+        "fines": 0,
+        "wallet": 50,
+        "pushing": false
+      },
+      "maxSpeedKmh": 25,
+      "sawPush": true,
+      "fps": {
+        "min": 14.8,
+        "avg": 38.7,
+        "samples": 153
+      },
+      "codexToasts": [
+        "见闻录 +「写字楼园区出口」",
+        "见闻录 +「晴天骑车最舒服」",
+        "见闻录 +「夏天·黏糊糊的晚风」",
+        "见闻录 +「白天·日头下的通勤」",
+        "见闻录 +「辅道上的公交站」",
+        "见闻录 +「三分离主干道」",
+        "见闻录 +「推着电鸡逛步行街」",
+        "见闻录 +「深巷尽头的家」"
+      ],
+      "chronicle": [
+        "写字楼园区出口",
+        "夏天·黏糊糊的晚风",
+        "白天·日头下的通勤",
+        "晴天骑车最舒服",
+        "辅道上的公交站",
+        "三分离主干道",
+        "推着电鸡逛步行街",
+        "限行区",
+        "深巷尽头的家"
+      ],
+      "ending": "体面的一天",
+      "resultVisible": true,
+      "chronicleAll": "见闻录（跨局保存 9 条）：写字楼园区出口、夏天·黏糊糊的晚风、白天·日头下的通勤、晴天骑车最舒服、辅道上的公交站、三分离主干道、推着电鸡逛步行街、限行区、深巷尽头的家",
+      "autoDegraded": false,
+      "lite": false
+    }
+  },
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0
+  }
+}

@@ -1,18 +1,18 @@
-// 音频客观检验 + 语音层校验（2026-12-20 长局路线与体验补强，任务 C）
+// 音频客观检验 + 语音层校验（2026-12-21 连续 5.6 km 长局现行口径）
 //
 //   cd web/checks && node audio-objective.cjs
 //
-// 在真实浏览器（msedge）内用 decodeAudioData 解码头/事件/UI/环境/语音 WAV，独立重算：
+// 在真实浏览器（msedge）内用 decodeAudioData 解码 82 个 Ogg（含 11 类环境/事件/UI/电机音）与 63 段定制多语种角色人声 OGG，独立重算：
 //   真峰值、峰值 dBFS、RMS/近似 LUFS、削波比例、低/中/高频段能量、循环首尾接缝相关性、时长；
-// 与 manifest 声明的 lufs_i / peak_dbfs 做容差交叉核对；校验 8 个离线合成语音 WAV。
-// 产物：验收/M0/长局路线与体验-20261220/json/audio-objective.json + screenshots/audio-objective-*.png
-// 说明：本检查为新增补强检查，不替代 audio-review.cjs（其 22/22 基线不得退化）。
+// 与 manifest 声明的 lufs_i / peak_dbfs 做容差交叉核对；校验 63 段定制语音 = 18 剧情 + 21 店铺（7 店 × 中/粤/英）+ 18 主角独白（6 街区 × 3 语）+ 6 街坊吆喝（2 处 × 3 语），非系统 TTS。
+// 产物：验收/M0/回归-<时间>/声音与语音客观检验/audio-objective.json + audio-objective-峰值分布.png（默认独立目录，不覆盖历史证据）
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 const { REPO_ROOT, startServer } = require('./static-server.cjs');
+const { evidenceDir } = require('./evidence.cjs');
 
-const OUT = path.join(REPO_ROOT, '验收', 'M0', 'Web连续长局-20261221');
+const OUT = evidenceDir('声音与语音客观检验');
 const JSON_DIR = OUT;
 const SHOTS = OUT;
 fs.mkdirSync(JSON_DIR, { recursive: true });
@@ -85,7 +85,7 @@ async function main() {
         try { const m = await decodeOne(base + '/audio/' + meta.file); audio.push({ key, category: meta.category || meta.layer || 'other', loop: !!meta.loop, declaredLufs: meta.lufs_i, declaredPeak: meta.peak_dbfs, declaredSeam: meta.loop_seam_ratio, ...m }); }
         catch (e) { audio.push({ key, category: meta.category || 'other', decodeError: String(e && e.message || e) }); }
       }
-      // 2026-12-21：语音层已由 8 个系统 SAPI WAV 升级为 32 段定制多语种角色人声 OGG（见 assets/voice/voice_manifest.json）。
+      // 2026-12-21：语音层已由 8 个系统 SAPI WAV 升级为定制多语种角色人声 OGG（v3 = 63 段，见 assets/voice/voice_manifest.json）。
       const vm = await (await fetch(base + '/assets/voice/voice_manifest.json', { cache: 'no-store' })).json();
       const voiceFiles = (vm.clips || []).map(c => c.file);
       const voice = [];
@@ -93,7 +93,7 @@ async function main() {
         try { const m = await decodeOne(base + '/assets/voice/' + f); voice.push({ file: f, ...m }); }
         catch (e) { voice.push({ file: f, decodeError: String(e && e.message || e) }); }
       }
-      return { audio, voice, voiceStats: vm.stats || null, voiceLangs: vm.languages || [], categories: Object.keys(manifest.files || {}).reduce((a, k) => { const c = manifest.files[k].category || 'other'; a[c] = (a[c] || 0) + 1; return a; }, {}) };
+      return { audio, voice, voiceStats: vm.stats || null, voiceSpeakers: vm.speakers || {}, voiceLangs: vm.languages || [], categories: Object.keys(manifest.files || {}).reduce((a, k) => { const c = manifest.files[k].category || 'other'; a[c] = (a[c] || 0) + 1; return a; }, {}) };
     }, base);
 
     rec.metrics.audio = result.audio;
@@ -124,14 +124,18 @@ async function main() {
     const voiceOk = result.voice.filter(x => !x.decodeError);
     const voiceBad = result.voice.filter(x => x.decodeError);
     const voiceShape = voiceOk.filter(x => !(x.channels === 1 && x.duration >= 0.5 && x.duration <= 25 && x.peakDbfs <= -0.3 && x.rmsDbfs > -50));
-    check('语音·资产：32 段定制多语种角色人声 OGG 全部存在且可解码（非系统 TTS）', voiceBad.length === 0 && voiceOk.length === 32, { decoded: voiceOk.length, failed: voiceBad.map(x => x.file), stats: result.voiceStats, langs: result.voiceLangs });
+    const vs = result.voiceStats || {};
+    check('语音·资产：63 段定制多语种角色人声 OGG 全部存在且可解码（非系统 TTS）', voiceBad.length === 0 && voiceOk.length === 63 && vs.clipCount === 63, { decoded: voiceOk.length, failed: voiceBad.map(x => x.file), stats: vs, langs: result.voiceLangs });
+    check('语音·多语种覆盖：18 剧情 + 21 店铺（7 店 × 中/粤/英）+ 18 主角独白（6 街区 × 3 语）+ 6 街坊吆喝（2 处 × 3 语），14 位说话人',
+      vs.storyClips === 18 && vs.shopClips === 21 && vs.monoClips === 18 && vs.passerClips === 6 && vs.distinctSpeakers === 14 && vs.totalDuration > 450,
+      { stats: vs, speakerCount: Object.keys(result.voiceSpeakers || {}).length });
     check('语音·形态：单声道、时长 0.5–25 s、无削波（峰值 ≤ −0.3 dBFS）、RMS > −50 dBFS', voiceShape.length === 0, { bad: voiceShape.map(x => ({ file: x.file, channels: x.channels, duration: x.duration, peakDbfs: x.peakDbfs, rmsDbfs: x.rmsDbfs })), voice: voiceOk.map(x => ({ file: x.file, duration: x.duration, peakDbfs: x.peakDbfs, rmsDbfs: x.rmsDbfs })) });
 
     // 图：峰值 dBFS 分布（音频 + 语音）
     await page.evaluate((rows) => {
       const ok = rows.filter(r => r.peakDbfs != null);
       const bars = ok.map(r => { const h = Math.max(2, Math.round((r.peakDbfs + 24) / 24 * 120)); return `<div class="bar" title="${r.key || r.file} ${r.peakDbfs} dBFS"><div class="fill" style="height:${h}px"></div><div class="lbl">${(r.key || r.file).slice(0, 7)}</div></div>`; }).join('');
-      document.body.innerHTML = `<div class="wrap"><h2>音频/语音客观检验 · 峰值 dBFS 分布（${ok.length} 项）</h2><div class="axis">−24 dBFS ─────────── 0 dBFS</div><div class="row">${bars}</div><div class="note">越高越接近削波红线；语音 OGG 为 32 段定制多语种角色人声（非系统 TTS）。</div></div>`;
+      document.body.innerHTML = `<div class="wrap"><h2>音频/语音客观检验 · 峰值 dBFS 分布（${ok.length} 项）</h2><div class="axis">−24 dBFS ─────────── 0 dBFS</div><div class="row">${bars}</div><div class="note">越高越接近削波红线；语音 OGG 为 63 段定制多语种角色人声（非系统 TTS）。</div></div>`;
       const st = document.createElement('style'); st.textContent = `.wrap{font-family:system-ui,sans-serif;color:#111;padding:24px}h2{margin:0 0 12px}.axis{font-size:12px;color:#555;margin-bottom:8px}.row{display:flex;align-items:flex-end;gap:3px;flex-wrap:wrap}.bar{display:flex;flex-direction:column;align-items:center;width:26px}.fill{width:16px;background:#3b82f6}.bar .lbl{font-size:8px;color:#444;margin-top:3px}.note{margin-top:14px;font-size:12px;color:#666}`; document.head.appendChild(st);
     }, result.audio.concat(result.voice));
     await sleep(150);

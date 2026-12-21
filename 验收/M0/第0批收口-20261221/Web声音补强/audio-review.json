@@ -1,0 +1,939 @@
+{
+  "ranAt": "2026-12-21T09:25:24.880Z",
+  "checks": [
+    {
+      "name": "classic: 菜单相位配乐权重（main>0 且 lead>0，无张力）",
+      "ok": true,
+      "detail": {
+        "main": 0.56,
+        "tension": 0,
+        "rhythm": 0,
+        "release": 0.12,
+        "lead": 0.14
+      }
+    },
+    {
+      "name": "classic: 运行时主总线守卫已配置（P5.1 口径：Threshold −6 / Ratio 2.5 / Ceiling −1 dBFS）",
+      "ok": true,
+      "detail": {
+        "masterLevel": 0.91,
+        "thresholdDb": -6,
+        "ratio": 2.5,
+        "ceiling": 0.8810296507289733
+      }
+    },
+    {
+      "name": "classic: 全部 Ogg Opus 资产解码成功（82 项：含 musicLead 动机轨，失败 0）",
+      "ok": true,
+      "detail": {
+        "total": 82,
+        "loaded": 82,
+        "failed": 0,
+        "buffers": 82,
+        "contextState": "running",
+        "layerSources": [
+          "musicRhythm",
+          "musicRelease",
+          "musicLead",
+          "musicTension",
+          "musicMain"
+        ]
+      }
+    },
+    {
+      "name": "classic: 配乐五层音源在同一锚点起播（main/tension/rhythm/release/lead）",
+      "ok": true,
+      "detail": {
+        "layerSources": [
+          "musicRhythm",
+          "musicRelease",
+          "musicLead",
+          "musicTension",
+          "musicMain"
+        ],
+        "contextState": "running"
+      }
+    },
+    {
+      "name": "classic: 动态配乐随路段切换且五层权重随路段变化（S4 节奏升、S5 释放层升、lead 全程存在）",
+      "ok": true,
+      "detail": {
+        "S1": {
+          "main": 0.72,
+          "tension": 0.03,
+          "rhythm": 0.1,
+          "release": 0.04,
+          "lead": 0.24
+        },
+        "S3": {
+          "main": 0.68,
+          "tension": 0.1,
+          "rhythm": 0.34,
+          "release": 0.02,
+          "lead": 0.14
+        },
+        "S4": {
+          "main": 0.58,
+          "tension": 0.04,
+          "rhythm": 0.55,
+          "release": 0.117,
+          "lead": 0.2
+        },
+        "S5": {
+          "main": 0.5,
+          "tension": 0.03,
+          "rhythm": 0.09,
+          "release": 0.6,
+          "lead": 0.24
+        }
+      }
+    },
+    {
+      "name": "classic: 电机连续合成随速度变化（10→20 km/h 频率约翻倍，6 阶啸叫）",
+      "ok": true,
+      "detail": {
+        "hz10": 49.651,
+        "hz20": 99.761,
+        "whineHz": 598.56,
+        "mode": "synth+sample"
+      }
+    },
+    {
+      "name": "classic: 新国标喇叭采样 vehHorn 触发",
+      "ok": true,
+      "detail": {
+        "lastSfx": "vehHorn"
+      }
+    },
+    {
+      "name": "classic: 事件 cue 触发（T03 → evT03Headon）且张力层抬升、主旋律让位",
+      "ok": true,
+      "detail": {
+        "lastCueId": "T03",
+        "activeEventId": "T03",
+        "layers": {
+          "main": 0.619,
+          "tension": 0.58,
+          "rhythm": 0.085,
+          "release": 0.04,
+          "lead": 0.132
+        },
+        "recent": [
+          "vehHorn",
+          "evT03Headon"
+        ]
+      }
+    },
+    {
+      "name": "classic: 选择结果触发 outcome 音效并记录",
+      "ok": true,
+      "detail": {
+        "lastOutcome": {
+          "eventId": "T03",
+          "kind": "good",
+          "visual": null,
+          "sfx": "uiConfirm",
+          "skipped": false
+        },
+        "lastSfx": "uiConfirm",
+        "recent": [
+          "vehHorn",
+          "evT03Headon",
+          "uiConfirm"
+        ]
+      }
+    },
+    {
+      "name": "classic: 暂停配乐 duck（main×0.28）且恢复",
+      "ok": true,
+      "detail": {
+        "pre": 0.619,
+        "paused": 0.173,
+        "post": 0.619,
+        "pausedFlag": true
+      }
+    },
+    {
+      "name": "classic: M 键静音/恢复 + 配乐开关（muted 翻转、musicOn=false）",
+      "ok": true,
+      "detail": {
+        "muted": true,
+        "musicOn": false
+      }
+    },
+    {
+      "name": "classic: 结算相位配乐（release 主导 + lead>0）",
+      "ok": true,
+      "detail": {
+        "phase": "result",
+        "layers": {
+          "main": 0.22,
+          "tension": 0,
+          "rhythm": 0,
+          "release": 0.85,
+          "lead": 0.3
+        }
+      }
+    },
+    {
+      "name": "city: 城市线接入共享音频引擎（audioState 可用 + 声音/配乐按钮存在）",
+      "ok": true,
+      "detail": {
+        "phase": "menu",
+        "muteBtn": true,
+        "musicBtn": true
+      }
+    },
+    {
+      "name": "city: 五层音频（电机/环境/配乐/事件/UI）资产解码完整（82 项，失败 0，五层音源就位）",
+      "ok": true,
+      "detail": {
+        "total": 82,
+        "loaded": 82,
+        "failed": 0,
+        "buffers": 82,
+        "contextState": "running",
+        "layerSources": [
+          "musicRhythm",
+          "musicLead",
+          "musicRelease",
+          "musicTension",
+          "musicMain"
+        ]
+      }
+    },
+    {
+      "name": "city: 骑行时电机连续合成激活并随速度出声",
+      "ok": true,
+      "detail": {
+        "speedKmh": 18.8,
+        "motor": {
+          "hz": 94.929,
+          "whineHz": 569.58,
+          "f_e": 94.929,
+          "gain": 0.2597,
+          "sampleGain": 0.2539,
+          "tireGain": 0.052,
+          "windGain": 0.0251,
+          "chainGain": 0.0209,
+          "load": 0.85,
+          "active": true,
+          "mode": "synth+sample"
+        },
+        "layers": {
+          "main": 0.7,
+          "tension": 0,
+          "rhythm": 0.35,
+          "release": 0.1,
+          "lead": 0.25
+        },
+        "mood": "day",
+        "section": "S1"
+      }
+    },
+    {
+      "name": "city: 四时段 mood 驱动配乐权重（day 节奏高 / dusk 抬 release / night 降节奏抬 release / rain 联动 tension）",
+      "ok": true,
+      "detail": {
+        "day": {
+          "main": 0.7,
+          "tension": 0,
+          "rhythm": 0.35,
+          "release": 0.1,
+          "lead": 0.25
+        },
+        "dusk": {
+          "main": 0.7,
+          "tension": 0.05,
+          "rhythm": 0.2,
+          "release": 0.25,
+          "lead": 0.2
+        },
+        "night": {
+          "main": 0.65,
+          "tension": 0,
+          "rhythm": 0.1,
+          "release": 0.546,
+          "lead": 0.15
+        },
+        "rain": {
+          "main": 0.6,
+          "tension": 0.1,
+          "rhythm": 0.15,
+          "release": 0.3,
+          "lead": 0.1
+        }
+      }
+    },
+    {
+      "name": "city: 雨夜环境层联动（rainAmount≈0.95，暴雨组 0.65×0.95^1.1×0.62≈0.38 + 雨噪）",
+      "ok": true,
+      "detail": {
+        "rainAmount": 0.95,
+        "weights": {
+          "bedCity": 0.44,
+          "bedTraffic": 0.12,
+          "bedAc": 0.12,
+          "ambMainRoad": 0,
+          "ambNightStreet": 0.3,
+          "ambHeavyRain": 0.381,
+          "ambBridge": 0,
+          "ambConstruction": 0.1,
+          "ambOffice": 0,
+          "ambMarket": 1,
+          "ambVillage": 0
+        }
+      }
+    },
+    {
+      "name": "city: 城市线鸣笛接入共享引擎（hornCount+1 且 vehHorn 出队）",
+      "ok": true,
+      "detail": {
+        "before": {
+          "horn": 0,
+          "sfx": 0
+        },
+        "after": {
+          "horn": 1,
+          "lastSfx": "vehHorn",
+          "sfxCount": 1,
+          "recent": [
+            "vehHorn"
+          ]
+        }
+      }
+    },
+    {
+      "name": "city: 拍照模式切换触发 UI 音效",
+      "ok": true,
+      "detail": {
+        "before": 1,
+        "after": {
+          "sfx": 2,
+          "lastSfx": "uiClick"
+        }
+      }
+    },
+    {
+      "name": "city: 暂停配乐 duck 0.28 且恢复",
+      "ok": true,
+      "detail": {
+        "pre": 0.7,
+        "paused": 0.196,
+        "post": 0.7
+      }
+    },
+    {
+      "name": "city: 声音/配乐按钮状态与文案同步（静音→audioOn=false；配乐关→musicOn=false、文案「配乐：关」→ 恢复「配乐：开」）",
+      "ok": true,
+      "detail": {
+        "mute": {
+          "a": {
+            "speedKmh": 0,
+            "load": 0,
+            "playing": false,
+            "muted": true,
+            "ready": true,
+            "error": null,
+            "musicOn": true,
+            "musicStep": 9,
+            "musicBar": 2,
+            "section": "S4",
+            "phase": "playing",
+            "paused": false,
+            "photo": false,
+            "pushing": false,
+            "mood": "day",
+            "rainAmount": 0,
+            "assetsTotal": 82,
+            "assetsLoaded": 82,
+            "assetsFailed": 0,
+            "assetsReady": true,
+            "layers": {
+              "main": 0.7,
+              "tension": 0,
+              "rhythm": 0.35,
+              "release": 0.117,
+              "lead": 0.25
+            },
+            "motor": {
+              "hz": 0,
+              "whineHz": 0,
+              "f_e": 0,
+              "gain": 0,
+              "sampleGain": 0,
+              "tireGain": 0,
+              "windGain": 0,
+              "chainGain": 0,
+              "load": 0,
+              "active": false,
+              "mode": "idle"
+            },
+            "amb": {
+              "rainAmount": 0,
+              "weights": {
+                "bedCity": 0.44,
+                "bedTraffic": 0.18,
+                "bedAc": 0.12,
+                "ambMainRoad": 0,
+                "ambNightStreet": 0.3,
+                "ambHeavyRain": 0,
+                "ambBridge": 0,
+                "ambConstruction": 0.1,
+                "ambOffice": 0,
+                "ambMarket": 1,
+                "ambVillage": 0
+              }
+            },
+            "tension": 0,
+            "releaseMood": 0.15,
+            "activeEventId": null,
+            "lastSfx": "uiClick",
+            "lastSfxAt": 6.26,
+            "sfxCount": 6,
+            "lastCueId": null,
+            "lastOutcome": null,
+            "lastThunder": null,
+            "recentSfx": [
+              {
+                "name": "vehHorn",
+                "t": 4.47
+              },
+              {
+                "name": "uiClick",
+                "t": 4.75
+              },
+              {
+                "name": "uiClick",
+                "t": 5.01
+              },
+              {
+                "name": "uiBack",
+                "t": 5.52
+              },
+              {
+                "name": "uiClick",
+                "t": 5.88
+              },
+              {
+                "name": "uiClick",
+                "t": 6.26
+              }
+            ],
+            "contextState": "running",
+            "contextTime": 6.52,
+            "musicAnchor": 0.17,
+            "sampleRate": 48000,
+            "layerSources": [
+              "musicRhythm",
+              "musicLead",
+              "musicRelease",
+              "musicTension",
+              "musicMain"
+            ],
+            "ambSources": [
+              "bedCity",
+              "bedTraffic",
+              "bedAc",
+              "ambMainRoad",
+              "ambNightStreet",
+              "ambHeavyRain",
+              "ambBridge",
+              "ambConstruction",
+              "ambOffice",
+              "ambMarket",
+              "ambVillage"
+            ],
+            "bufferCount": 82,
+            "fallbackMusic": false,
+            "guard": {
+              "masterLevel": 0.91,
+              "thresholdDb": -6,
+              "ratio": 2.5,
+              "ceiling": 0.8810296507289733
+            },
+            "voices": 1,
+            "voiceCaps": {
+              "ui": 2,
+              "sfx": 4,
+              "veh": 2
+            },
+            "lastSting": null
+          },
+          "txt": "声音：关",
+          "audioOn": false
+        },
+        "musicOff": {
+          "on": false,
+          "txt": "配乐：关",
+          "layers": {
+            "main": 0.7,
+            "tension": 0,
+            "rhythm": 0.35,
+            "release": 0.117,
+            "lead": 0.25
+          }
+        },
+        "musicOn": {
+          "on": true,
+          "txt": "配乐：开"
+        }
+      }
+    },
+    {
+      "name": "city: 结算相位配乐（result：release 主导）+ 评级提示音写入 lastSting",
+      "ok": true,
+      "detail": {
+        "phase": "finished",
+        "aPhase": "result",
+        "layers": {
+          "main": 0.22,
+          "tension": 0,
+          "rhythm": 0,
+          "release": 0.85,
+          "lead": 0.3
+        },
+        "lastSting": "—",
+        "rating": "—"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "metrics": {
+    "classicMenu": {
+      "phase": "menu",
+      "layers": {
+        "main": 0.56,
+        "tension": 0,
+        "rhythm": 0,
+        "release": 0.12,
+        "lead": 0.14
+      },
+      "guard": {
+        "masterLevel": 0.91,
+        "thresholdDb": -6,
+        "ratio": 2.5,
+        "ceiling": 0.8810296507289733
+      },
+      "assetsTotal": 0
+    },
+    "classicAssets": {
+      "total": 82,
+      "loaded": 82,
+      "failed": 0,
+      "buffers": 82,
+      "contextState": "running",
+      "layerSources": [
+        "musicRhythm",
+        "musicRelease",
+        "musicLead",
+        "musicTension",
+        "musicMain"
+      ]
+    },
+    "classicLayers": {
+      "S1": {
+        "main": 0.72,
+        "tension": 0.03,
+        "rhythm": 0.1,
+        "release": 0.04,
+        "lead": 0.24
+      },
+      "S3": {
+        "main": 0.68,
+        "tension": 0.1,
+        "rhythm": 0.34,
+        "release": 0.02,
+        "lead": 0.14
+      },
+      "S4": {
+        "main": 0.58,
+        "tension": 0.04,
+        "rhythm": 0.55,
+        "release": 0.117,
+        "lead": 0.2
+      },
+      "S5": {
+        "main": 0.5,
+        "tension": 0.03,
+        "rhythm": 0.09,
+        "release": 0.6,
+        "lead": 0.24
+      }
+    },
+    "classicMotor": {
+      "m1": {
+        "hz": 49.651,
+        "whineHz": 297.91,
+        "f_e": 49.651,
+        "gain": 0.167,
+        "sampleGain": 0.1753,
+        "tireGain": 0.031,
+        "windGain": 0.0069,
+        "chainGain": 0.0109,
+        "load": 0.35,
+        "active": true,
+        "mode": "synth+sample"
+      },
+      "m2": {
+        "hz": 99.761,
+        "whineHz": 598.56,
+        "f_e": 99.761,
+        "gain": 0.2078,
+        "sampleGain": 0.2181,
+        "tireGain": 0.0768,
+        "windGain": 0.0277,
+        "chainGain": 0.022,
+        "load": 0.35,
+        "active": true,
+        "mode": "synth+sample"
+      }
+    },
+    "classicPause": {
+      "pre": 0.619,
+      "paused": 0.173,
+      "post": 0.619,
+      "pausedFlag": true
+    },
+    "cityAssets": {
+      "total": 82,
+      "loaded": 82,
+      "failed": 0,
+      "buffers": 82,
+      "contextState": "running",
+      "layerSources": [
+        "musicRhythm",
+        "musicLead",
+        "musicRelease",
+        "musicTension",
+        "musicMain"
+      ]
+    },
+    "cityRide": {
+      "speedKmh": 18.8,
+      "motor": {
+        "hz": 94.929,
+        "whineHz": 569.58,
+        "f_e": 94.929,
+        "gain": 0.2597,
+        "sampleGain": 0.2539,
+        "tireGain": 0.052,
+        "windGain": 0.0251,
+        "chainGain": 0.0209,
+        "load": 0.85,
+        "active": true,
+        "mode": "synth+sample"
+      },
+      "layers": {
+        "main": 0.7,
+        "tension": 0,
+        "rhythm": 0.35,
+        "release": 0.1,
+        "lead": 0.25
+      },
+      "mood": "day",
+      "section": "S1"
+    },
+    "cityMoods": {
+      "day": {
+        "section": "S1",
+        "mood": "day",
+        "layers": {
+          "main": 0.7,
+          "tension": 0,
+          "rhythm": 0.35,
+          "release": 0.1,
+          "lead": 0.25
+        },
+        "amb": {
+          "rainAmount": 0,
+          "weights": {
+            "bedCity": 0.46,
+            "bedTraffic": 0.2,
+            "bedAc": 0.42,
+            "ambMainRoad": 0.16,
+            "ambNightStreet": 0.22,
+            "ambHeavyRain": 0,
+            "ambBridge": 0,
+            "ambConstruction": 0,
+            "ambOffice": 0.72,
+            "ambMarket": 0,
+            "ambVillage": 0
+          }
+        },
+        "time": "day"
+      },
+      "dusk": {
+        "section": "S2",
+        "mood": "dusk",
+        "layers": {
+          "main": 0.7,
+          "tension": 0.05,
+          "rhythm": 0.2,
+          "release": 0.25,
+          "lead": 0.2
+        },
+        "amb": {
+          "rainAmount": 0,
+          "weights": {
+            "bedCity": 0.46,
+            "bedTraffic": 0.34,
+            "bedAc": 0.1,
+            "ambMainRoad": 0.7,
+            "ambNightStreet": 0.36,
+            "ambHeavyRain": 0,
+            "ambBridge": 0,
+            "ambConstruction": 0.2,
+            "ambOffice": 0.12,
+            "ambMarket": 0,
+            "ambVillage": 0
+          }
+        },
+        "time": "dusk"
+      },
+      "night": {
+        "section": "S5",
+        "mood": "night",
+        "layers": {
+          "main": 0.65,
+          "tension": 0,
+          "rhythm": 0.1,
+          "release": 0.546,
+          "lead": 0.15
+        },
+        "amb": {
+          "rainAmount": 0,
+          "weights": {
+            "bedCity": 0.44,
+            "bedTraffic": 0.16,
+            "bedAc": 0.52,
+            "ambMainRoad": 0,
+            "ambNightStreet": 0.22,
+            "ambHeavyRain": 0,
+            "ambBridge": 0,
+            "ambConstruction": 0.08,
+            "ambOffice": 0,
+            "ambMarket": 0,
+            "ambVillage": 0.95
+          }
+        },
+        "time": "night"
+      },
+      "rain": {
+        "section": "S4",
+        "mood": "rain",
+        "layers": {
+          "main": 0.6,
+          "tension": 0.1,
+          "rhythm": 0.15,
+          "release": 0.3,
+          "lead": 0.1
+        },
+        "amb": {
+          "rainAmount": 0.95,
+          "weights": {
+            "bedCity": 0.44,
+            "bedTraffic": 0.12,
+            "bedAc": 0.12,
+            "ambMainRoad": 0,
+            "ambNightStreet": 0.3,
+            "ambHeavyRain": 0.381,
+            "ambBridge": 0,
+            "ambConstruction": 0.1,
+            "ambOffice": 0,
+            "ambMarket": 1,
+            "ambVillage": 0
+          }
+        },
+        "time": "rain"
+      }
+    },
+    "cityHorn": {
+      "before": {
+        "horn": 0,
+        "sfx": 0
+      },
+      "after": {
+        "horn": 1,
+        "lastSfx": "vehHorn",
+        "sfxCount": 1,
+        "recent": [
+          "vehHorn"
+        ]
+      }
+    },
+    "cityToggles": {
+      "mute": {
+        "a": {
+          "speedKmh": 0,
+          "load": 0,
+          "playing": false,
+          "muted": true,
+          "ready": true,
+          "error": null,
+          "musicOn": true,
+          "musicStep": 9,
+          "musicBar": 2,
+          "section": "S4",
+          "phase": "playing",
+          "paused": false,
+          "photo": false,
+          "pushing": false,
+          "mood": "day",
+          "rainAmount": 0,
+          "assetsTotal": 82,
+          "assetsLoaded": 82,
+          "assetsFailed": 0,
+          "assetsReady": true,
+          "layers": {
+            "main": 0.7,
+            "tension": 0,
+            "rhythm": 0.35,
+            "release": 0.117,
+            "lead": 0.25
+          },
+          "motor": {
+            "hz": 0,
+            "whineHz": 0,
+            "f_e": 0,
+            "gain": 0,
+            "sampleGain": 0,
+            "tireGain": 0,
+            "windGain": 0,
+            "chainGain": 0,
+            "load": 0,
+            "active": false,
+            "mode": "idle"
+          },
+          "amb": {
+            "rainAmount": 0,
+            "weights": {
+              "bedCity": 0.44,
+              "bedTraffic": 0.18,
+              "bedAc": 0.12,
+              "ambMainRoad": 0,
+              "ambNightStreet": 0.3,
+              "ambHeavyRain": 0,
+              "ambBridge": 0,
+              "ambConstruction": 0.1,
+              "ambOffice": 0,
+              "ambMarket": 1,
+              "ambVillage": 0
+            }
+          },
+          "tension": 0,
+          "releaseMood": 0.15,
+          "activeEventId": null,
+          "lastSfx": "uiClick",
+          "lastSfxAt": 6.26,
+          "sfxCount": 6,
+          "lastCueId": null,
+          "lastOutcome": null,
+          "lastThunder": null,
+          "recentSfx": [
+            {
+              "name": "vehHorn",
+              "t": 4.47
+            },
+            {
+              "name": "uiClick",
+              "t": 4.75
+            },
+            {
+              "name": "uiClick",
+              "t": 5.01
+            },
+            {
+              "name": "uiBack",
+              "t": 5.52
+            },
+            {
+              "name": "uiClick",
+              "t": 5.88
+            },
+            {
+              "name": "uiClick",
+              "t": 6.26
+            }
+          ],
+          "contextState": "running",
+          "contextTime": 6.52,
+          "musicAnchor": 0.17,
+          "sampleRate": 48000,
+          "layerSources": [
+            "musicRhythm",
+            "musicLead",
+            "musicRelease",
+            "musicTension",
+            "musicMain"
+          ],
+          "ambSources": [
+            "bedCity",
+            "bedTraffic",
+            "bedAc",
+            "ambMainRoad",
+            "ambNightStreet",
+            "ambHeavyRain",
+            "ambBridge",
+            "ambConstruction",
+            "ambOffice",
+            "ambMarket",
+            "ambVillage"
+          ],
+          "bufferCount": 82,
+          "fallbackMusic": false,
+          "guard": {
+            "masterLevel": 0.91,
+            "thresholdDb": -6,
+            "ratio": 2.5,
+            "ceiling": 0.8810296507289733
+          },
+          "voices": 1,
+          "voiceCaps": {
+            "ui": 2,
+            "sfx": 4,
+            "veh": 2
+          },
+          "lastSting": null
+        },
+        "txt": "声音：关",
+        "audioOn": false
+      },
+      "musicOff": {
+        "on": false,
+        "txt": "配乐：关",
+        "layers": {
+          "main": 0.7,
+          "tension": 0,
+          "rhythm": 0.35,
+          "release": 0.117,
+          "lead": 0.25
+        }
+      },
+      "musicOn": {
+        "on": true,
+        "txt": "配乐：开"
+      }
+    },
+    "cityFinish": {
+      "phase": "finished",
+      "aPhase": "result",
+      "layers": {
+        "main": 0.22,
+        "tension": 0,
+        "rhythm": 0,
+        "release": 0.85,
+        "lead": 0.3
+      },
+      "lastSting": "—",
+      "rating": "—"
+    }
+  },
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "at": "2026-12-21T09:04:22.769Z",
+  "checks": [
+    {
+      "name": "voice.63clipsAndLangs",
+      "ok": true,
+      "detail": "{\"n\":63,\"langs\":{\"zh\":21,\"yue\":21,\"en\":21},\"kinds\":{\"story\":18,\"shop\":21,\"mono\":18,\"passer\":6}}"
+    },
+    {
+      "name": "voice.settingsUiPresent",
+      "ok": true,
+      "detail": "{\"vol\":true,\"sub\":true,\"volOut\":\"88%\",\"subText\":\"对白字幕：开\",\"subPressed\":\"true\"}"
+    },
+    {
+      "name": "auto.storyThenMonoD1",
+      "ok": true,
+      "detail": "{\"seen\":[\"story-d1-zh\",\"mono-d1-zh\"],\"monoPlayed\":[1]}"
+    },
+    {
+      "name": "auto.monoKindMouth",
+      "ok": true,
+      "detail": "{\"clipId\":\"mono-d1-zh\",\"kind\":\"mono\",\"speaker\":\"阿明\",\"lang\":\"zh\",\"resolvedLang\":\"zh\",\"text\":\"终于收工了。今晚不赶时间，顺着这条路，慢慢骑回白石洲。\",\"duration\":6.92,\"mouthMax\":1}"
+    },
+    {
+      "name": "settings.subtitleToggle",
+      "ok": true,
+      "detail": "{\"before\":\"block\",\"off\":{\"display\":\"none\",\"ds\":\"off\",\"pressed\":\"false\",\"text\":\"对白字幕：关\",\"stored\":{\"volume\":0.88,\"subtitles\":false}},\"on\":{\"display\":\"block\",\"ds\":\"on\",\"pressed\":\"true\",\"text\":\"对白字幕：开\"}}"
+    },
+    {
+      "name": "settings.voiceVolumeIndependent",
+      "ok": true,
+      "detail": "{\"v\":{\"settings\":{\"volume\":0.35,\"subtitles\":false},\"out\":\"35%\",\"stored\":{\"volume\":0.35,\"subtitles\":false}},\"after\":0.88}"
+    },
+    {
+      "name": "settings.monoKindLabel",
+      "ok": true,
+      "detail": "{\"kind\":\"主角独白 · 第 2 段\",\"text\":\"前面是农林路，天桥底下穿过去，跟着车流慢\"}"
+    },
+    {
+      "name": "auto.monoPasserD3",
+      "ok": true,
+      "detail": "{\"seen\":[\"story-d1-zh\",\"mono-d1-zh\",\"mono-d3-zh\",\"passer-d3-zh\"],\"state\":{\"monoPlayed\":[1,3],\"passerPlayed\":[\"d3\"],\"legVoiceAt\":27732.5,\"activeBase\":\"passer-d3\",\"speaking\":false}}"
+    },
+    {
+      "name": "auto.passerKindMouth",
+      "ok": true,
+      "detail": "{\"clipId\":\"passer-d3-zh\",\"kind\":\"passer\",\"speaker\":\"街坊阿姨\",\"lang\":\"zh\",\"resolvedLang\":\"zh\",\"text\":\"下雨咯——快回家吧，前面雨棚底下淋不到雨！\",\"duration\":6.13,\"mouthMax\":1}"
+    },
+    {
+      "name": "auto.monoPasserD5",
+      "ok": true,
+      "detail": "{\"seen\":[\"story-d1-zh\",\"mono-d1-zh\",\"mono-d3-zh\",\"passer-d3-zh\",\"mono-d5-zh\",\"passer-d5-zh\"],\"state\":{\"monoPlayed\":[1,3,5],\"passerPlayed\":[\"d3\",\"d5\"],\"legVoiceAt\":27732.5,\"activeBase\":\"passer-d5\",\"speaking\":false}}"
+    },
+    {
+      "name": "multi.enNoFallback",
+      "ok": true,
+      "detail": "[\"mono-d4-en:false:主角独白 · 第 4 段\",\"passer-d5-en:false:街坊吆喝\",\"shop-sugar-en:false:店头招呼\"]"
+    },
+    {
+      "name": "multi.kindLabels",
+      "ok": true,
+      "detail": "主角独白 · 第 4 段 / 街坊吆喝 / 店头招呼"
+    },
+    {
+      "name": "errors.zero",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "meta": {
+    "stats": {
+      "clipCount": 63,
+      "storyClips": 18,
+      "shopClips": 21,
+      "monoClips": 18,
+      "passerClips": 6,
+      "totalDuration": 485,
+      "distinctSpeakers": 14
+    },
+    "clipCount": 63,
+    "langs": {
+      "zh": 21,
+      "yue": 21,
+      "en": 21
+    },
+    "kinds": {
+      "story": 18,
+      "shop": 21,
+      "mono": 18,
+      "passer": 6
+    },
+    "multi": {
+      "mono": true,
+      "passer": true,
+      "shop": true
+    },
+    "ui": {
+      "vol": true,
+      "sub": true,
+      "volOut": "88%",
+      "subText": "对白字幕：开",
+      "subPressed": "true"
+    },
+    "settings": {
+      "volume": 0.88,
+      "subtitles": true
+    }
+  },
+  "immediate": {
+    "v": {
+      "speaking": false,
+      "base": null,
+      "clipId": null,
+      "lang": "zh",
+      "elapsed": 0,
+      "frame": 0,
+      "mouthOpen": 0,
+      "mouthShape": 0,
+      "portraitFrames": 0,
+      "subtitle": "",
+      "speaker": "",
+      "ready": true,
+      "clipCount": 63,
+      "settings": {
+        "volume": 0.88,
+        "subtitles": true
+      }
+    },
+    "ls": {
+      "monoPlayed": [],
+      "passerPlayed": [],
+      "legVoiceAt": 15800.29999999702,
+      "activeBase": null,
+      "speaking": false
+    },
+    "phase": "playing"
+  },
+  "live": {
+    "speaking": true,
+    "clipId": "passer-d5-zh",
+    "kind": "passer",
+    "subtitleText": "新鲜滚热辣的砂锅粥，最后一锅啦，过来吃碗再走！"
+  },
+  "d1": {
+    "seen": [
+      "story-d1-zh",
+      "mono-d1-zh"
+    ],
+    "monoPlayed": [
+      1
+    ],
+    "voiceState": {
+      "speaking": true,
+      "base": "mono-d1",
+      "clipId": "mono-d1-zh",
+      "lang": "zh",
+      "resolvedLang": "zh",
+      "fallback": false,
+      "elapsed": 3.76,
+      "frame": 112,
+      "mouthOpen": 0,
+      "mouthShape": 0,
+      "portraitFrames": 123,
+      "subtitle": "终于收工了。今晚不赶时间，顺着这条路，慢慢骑回白石洲。",
+      "speaker": "阿明",
+      "kind": "mono",
+      "duration": 6.92,
+      "frames": 208,
+      "text": "终于收工了。今晚不赶时间，顺着这条路，慢慢骑回白石洲。",
+      "fallbackLang": null,
+      "activeLipSampleCount": 208,
+      "ready": true,
+      "clipCount": 63,
+      "settings": {
+        "volume": 0.88,
+        "subtitles": true
+      }
+    }
+  },
+  "settings": {
+    "before": {
+      "display": "block",
+      "text": "前面是农林路，天桥底下穿过去，跟着车流慢",
+      "kind": "主角独白 · 第 2 段",
+      "ds": "on",
+      "pressed": "true"
+    },
+    "off": {
+      "display": "none",
+      "ds": "off",
+      "pressed": "false",
+      "text": "对白字幕：关",
+      "stored": {
+        "volume": 0.88,
+        "subtitles": false
+      }
+    },
+    "volOn": {
+      "settings": {
+        "volume": 0.35,
+        "subtitles": false
+      },
+      "out": "35%",
+      "stored": {
+        "volume": 0.35,
+        "subtitles": false
+      }
+    },
+    "on": {
+      "display": "block",
+      "ds": "on",
+      "pressed": "true",
+      "text": "对白字幕：开"
+    },
+    "after": {
+      "volume": 0.88,
+      "subtitles": true
+    }
+  },
+  "d3": {
+    "seen": [
+      "story-d1-zh",
+      "mono-d1-zh",
+      "mono-d3-zh",
+      "passer-d3-zh"
+    ],
+    "state": {
+      "monoPlayed": [
+        1,
+        3
+      ],
+      "passerPlayed": [
+        "d3"
+      ],
+      "legVoiceAt": 27732.5,
+      "activeBase": "passer-d3",
+      "speaking": false
+    }
+  },
+  "d5": {
+    "seen": [
+      "story-d1-zh",
+      "mono-d1-zh",
+      "mono-d3-zh",
+      "passer-d3-zh",
+      "mono-d5-zh",
+      "passer-d5-zh"
+    ],
+    "state": {
+      "monoPlayed": [
+        1,
+        3,
+        5
+      ],
+      "passerPlayed": [
+        "d3",
+        "d5"
+      ],
+      "legVoiceAt": 27732.5,
+      "activeBase": "passer-d5",
+      "speaking": false
+    }
+  },
+  "multi": [
+    {
+      "base": "mono-d4",
+      "kind": "mono",
+      "clipId": "mono-d4-en",
+      "resolvedLang": "en",
+      "fallback": false,
+      "kindLabel": "主角独白 · 第 4 段",
+      "mouthOpen": 0.82,
+      "speaker": "阿明",
+      "text": "The rain in Qiaocheng East is heavy,"
+    },
+    {
+      "base": "passer-d5",
+      "kind": "passer",
+      "clipId": "passer-d5-en",
+      "resolvedLang": "en",
+      "fallback": false,
+      "kindLabel": "街坊吆喝",
+      "mouthOpen": 0.9,
+      "speaker": "街坊阿姨",
+      "text": "Fresh hot claypot porridge, last pot"
+    },
+    {
+      "base": "shop-sugar",
+      "kind": "shop",
+      "clipId": "shop-sugar-en",
+      "resolvedLang": "en",
+      "fallback": false,
+      "kindLabel": "店头招呼",
+      "mouthOpen": 0.8,
+      "speaker": "糖水阿婆",
+      "text": "The sesame paste is fresh off the st"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total": 13,
+    "pass": 13,
+    "fail": 0
+  }
+}
