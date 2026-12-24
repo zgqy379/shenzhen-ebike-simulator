@@ -519,39 +519,113 @@ public sealed class CityModeDirector : MonoBehaviour
     private float _censusTimer = -1f;
     private bool _censusDone;
     private const float LanePathStep = 1.0f;
+    // r7e (2026-12-24)：与离线多帧率闭环仿真逐行一致的非机动车道折线生成器。
+    // 先按 Sample(s) 的 right 偏移 5.05m，做逐点交替投影（POCS）把 lateral 推到 >=4.95；
+    // 再按 1.0m 弧长均匀重采样 + 先平滑后投影 + 纯投影精修，保证相邻间距均匀、无路口折叠跳步。
+    private Vector2 ProjectLanePoint(float x, float y, float x0, float y0, float sk, float targetLat, float maxDisp, int innerIters, float stepCap)
+    {
+        for (int it = 0; it < innerIters; it++)
+        {
+            CityQuery cq = Data.Query(x, y, sk);
+            float rlat = cq.lateral;
+            if (rlat >= targetLat) break;
+            float rhr = cq.headingDeg * Mathf.Deg2Rad;
+            float nrx = -Mathf.Cos(rhr), nry = Mathf.Sin(rhr);
+            float d = Mathf.Min(stepCap, targetLat - rlat);
+            x += nrx * d;
+            y += nry * d;
+            float dx = x - x0, dy = y - y0;
+            float dl = Mathf.Sqrt(dx * dx + dy * dy);
+            if (dl > maxDisp)
+            {
+                x = x0 + dx * (maxDisp / dl);
+                y = y0 + dy * (maxDisp / dl);
+            }
+        }
+        return new Vector2(x, y);
+    }
+
+    private List<Vector2> ResampleLanePath(List<Vector2> src, float step)
+    {
+        int n0 = src.Count;
+        float[] cl = new float[n0];
+        cl[0] = 0f;
+        for (int i = 1; i < n0; i++) cl[i] = cl[i - 1] + Vector2.Distance(src[i - 1], src[i]);
+        float tot = cl[n0 - 1];
+        int m = Mathf.Max(1, Mathf.RoundToInt(tot / step));
+        List<Vector2> outp = new List<Vector2>(m + 1);
+        int idx = 0;
+        for (int j = 0; j <= m; j++)
+        {
+            float td = Mathf.Min(tot, j * (tot / m));
+            while (idx + 1 < n0 - 1 && cl[idx + 1] < td) idx++;
+            float segL = Mathf.Max(0.000001f, cl[idx + 1] - cl[idx]);
+            float t = Mathf.Clamp01((td - cl[idx]) / segL);
+            outp.Add(Vector2.LerpUnclamped(src[idx], src[idx + 1], t));
+        }
+        return outp;
+    }
+
     private Vector2[] EnsureLanePath()
     {
         if (_lanePath != null) return _lanePath;
-        List<Vector2> lp = new List<Vector2>(9000);
-        IList<Vector2> rp = Data.Points;
-        const float r = BikeLaneCenterLateral;
-        for (int i = 0; i + 1 < rp.Count; i++)
+        float total = Data.Total;
+        float step = 0.8f;
+        int n = Mathf.CeilToInt(total / step);
+        List<Vector2> lp = new List<Vector2>(n + 1);
+        for (int k = 0; k <= n; k++)
         {
-            Vector2 a = rp[i], b = rp[i + 1];
-            Vector2 seg = b - a; float len = seg.magnitude;
-            if (len < 0.001f) continue;
-            Vector2 nn = LaneRight(seg);
-            int steps = Mathf.Max(1, Mathf.CeilToInt(len / LanePathStep));
-            for (int k = 0; k < steps; k++) lp.Add(a + seg * ((float)k / steps) + nn * r);
-            if (i + 2 < rp.Count)
-            {
-                Vector2 seg2 = rp[i + 2] - b;
-                if (seg2.sqrMagnitude > 0.000001f)
-                {
-                    Vector2 n2 = LaneRight(seg2);
-                    float ang = Mathf.Atan2(nn.x * n2.y - nn.y * n2.x, Vector2.Dot(nn, n2));
-                    if (Mathf.Abs(ang) > 0.02f)
-                    {
-                        int arcSteps = Mathf.Max(2, Mathf.CeilToInt(Mathf.Abs(ang) * r / 0.8f));
-                        for (int k = 1; k < arcSteps; k++) lp.Add(b + LaneRot(nn, ang * k / arcSteps) * r);
-                    }
-                }
-            }
+            float sk = Mathf.Min(total, k * step);
+            CitySample cs = Data.Sample(sk);
+            float x0 = cs.pos.x + cs.right.x * BikeLaneCenterLateral;
+            float y0 = cs.pos.y + cs.right.y * BikeLaneCenterLateral;
+            lp.Add(ProjectLanePoint(x0, y0, x0, y0, sk, 4.95f, 4.5f, 12, 2.5f));
         }
+        for (int outer = 0; outer < 10; outer++)
         {
-            Vector2 a = rp[rp.Count - 2], b = rp[rp.Count - 1];
-            Vector2 nn = LaneRight(b - a);
-            lp.Add(b + nn * r);
+            lp = ResampleLanePath(lp, 1.0f);
+            int nc = lp.Count;
+            float[] nx = new float[nc], ny = new float[nc];
+            for (int k = 0; k < nc; k++) { nx[k] = lp[k].x; ny[k] = lp[k].y; }
+            for (int k = 1; k < nc - 1; k++)
+            {
+                nx[k] = lp[k].x + 0.25f * ((lp[k - 1].x + lp[k + 1].x) * 0.5f - lp[k].x);
+                ny[k] = lp[k].y + 0.25f * ((lp[k - 1].y + lp[k + 1].y) * 0.5f - lp[k].y);
+            }
+            float skStep = total / (nc - 1);
+            for (int k = 0; k < nc; k++)
+            {
+                float sk = Mathf.Min(total, k * skStep);
+                Vector2 p = ProjectLanePoint(nx[k], ny[k], lp[k].x, lp[k].y, sk, 4.75f, 2.2f, 5, 0.9f);
+                nx[k] = p.x; ny[k] = p.y;
+            }
+            lp = new List<Vector2>(nc);
+            for (int k = 0; k < nc; k++) lp.Add(new Vector2(nx[k], ny[k]));
+        }
+        for (int pass = 0; pass < 3; pass++)
+        {
+            lp = ResampleLanePath(lp, 1.0f);
+            int nc = lp.Count;
+            float skStep = total / (nc - 1);
+            List<Vector2> nl = new List<Vector2>(nc);
+            for (int k = 0; k < nc; k++)
+            {
+                float sk = Mathf.Min(total, k * skStep);
+                nl.Add(ProjectLanePoint(lp[k].x, lp[k].y, lp[k].x, lp[k].y, sk, 4.75f, 1.6f, 6, 0.8f));
+            }
+            lp = nl;
+        }
+        lp = ResampleLanePath(lp, 1.0f);
+        {
+            int nc = lp.Count;
+            float skStep = total / (nc - 1);
+            List<Vector2> fl = new List<Vector2>(nc);
+            for (int k = 0; k < nc; k++)
+            {
+                float sk = Mathf.Min(total, k * skStep);
+                fl.Add(ProjectLanePoint(lp[k].x, lp[k].y, lp[k].x, lp[k].y, sk, 4.35f, 0.8f, 4, 0.4f));
+            }
+            lp = fl;
         }
         _lanePath = lp.ToArray();
         _laneCum = new float[_lanePath.Length];
@@ -564,7 +638,6 @@ public sealed class CityModeDirector : MonoBehaviour
         _laneIdx = 0;
         return _lanePath;
     }
-
     private int _recMode;
     private float _revDistBudget;
 
@@ -610,7 +683,7 @@ public sealed class CityModeDirector : MonoBehaviour
         Vector2[] path = EnsureLanePath();
         int n = path.Length;
         Vector2 here = new Vector2(pos.x, pos.z);
-        // V3：在上一帧最近点附近小窗口找最近点，避免 C6 发卡弯两条相近平行腿间跳索引。
+        // 在上一帧最近点附近窗口找最近车道点，避免平行近邻支路间跳索引。
         int lo = Mathf.Max(0, _laneIdx - 16), hi = Mathf.Min(n - 1, _laneIdx + 45);
         float best = float.MaxValue; int bi = _laneIdx;
         for (int i = lo; i <= hi; i++)
@@ -622,59 +695,66 @@ public sealed class CityModeDirector : MonoBehaviour
 
         float progNow = (_laneCum != null && bi >= 0 && bi < _laneCum.Length) ? _laneCum[bi] : (float)bi;
         float speedMs = _rider.SpeedKmh / 3.6f;
-        float look = Mathf.Clamp(2.4f + speedMs * 0.38f, 2.6f, 6.2f);
+        float look = Mathf.Clamp(2.2f + speedMs * 0.34f, 2.2f, 5.8f);
         Vector2 aim = LanePointAhead(path, bi, look);
         Vector2 delta = aim - here;
         float desiredYaw = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float currentYaw = _rider.transform.eulerAngles.y;
         float err = Mathf.DeltaAngle(currentYaw, desiredYaw);
 
-        // 横向误差回正（已离线多帧率闭环仿真验证）：把横向偏差转成柔和航向修正，杜绝贴线漂移进机动车道或切弯甩出车道。
         Vector2 dseg = path[Mathf.Min(n - 1, bi + 1)] - path[Mathf.Max(0, bi - 1)];
-        Vector2 nright = LaneRight(dseg);
-        float crossM = Vector2.Dot(here - path[bi], nright);
-        err += Mathf.Clamp(crossM * 26f, -28f, 28f);
+        float dsegLen = dseg.magnitude;
+        Vector2 nright = dsegLen > 0.000001f ? new Vector2(-dseg.y / dsegLen, dseg.x / dsegLen) : new Vector2(1f, 0f);
+        float crossM = (here.x - path[bi].x) * nright.x + (here.y - path[bi].y) * nright.y;
+        err += Mathf.Clamp(crossM * 30f, -30f, 30f);
 
-        const float aLatMax = 1.6f;
-        const float aBrake = 0.85f;
-        float vAllowed = 99f;
-        int kmax = Mathf.Min(n - 2, bi + Mathf.CeilToInt(60f / 0.8f));
+        // r7e 闭环验证参数（alat=1.25, abr=1.2, cross_k=30, kap_min=0.04, vc_min=1.5, cruise_cap=6.4, lat_soft=7.6）：
+        // 前瞻 48m 外接圆曲率限速 + 窄死区油门(>0.05)/刹车(<-0.08) 避免松油门滑行蠕行；L1/L2 进展阈值 1.2m 防推车自锁。
+        const float aLatMax = 1.25f;
+        const float aBrake = 1.2f;
+        float vcap = _rider.ComputeMaxSpeedMs() * 0.95f;
+        float vcr = Mathf.Min(6.4f, vcap);
+        float va = vcr;
+        float sh = _laneCum[bi];
+        int kmax = Mathf.Min(n - 2, bi + 95);
         for (int j = bi + 1; j <= kmax; j++)
         {
-            Vector2 d1 = path[j] - path[j - 1], d2 = path[j + 1] - path[j];
-            float l1 = d1.magnitude, l2 = d2.magnitude;
-            if (l1 < 0.001f || l2 < 0.001f) continue;
-            float dAng = Mathf.Abs(Mathf.DeltaAngle(Mathf.Atan2(d1.x, d1.y) * Mathf.Rad2Deg, Mathf.Atan2(d2.x, d2.y) * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
-            float kap = dAng / ((l1 + l2) * 0.5f);
-            if (kap < 0.02f) continue;
-            float vC = Mathf.Clamp(Mathf.Sqrt(aLatMax / kap), 1.5f, 6.0f);
-            float dAhead = Mathf.Max(0f, (j - bi) * 0.8f);
-            float vNow = Mathf.Sqrt(vC * vC + 2f * aBrake * dAhead);
-            if (vNow < vAllowed) vAllowed = vNow;
+            float da = _laneCum[j] - sh;
+            if (da > 48f) break;
+            int k0 = Mathf.Max(0, j - 3), k2 = Mathf.Min(n - 1, j + 3);
+            Vector2 p0 = path[k0], p1 = path[j], p2 = path[k2];
+            float abx = p1.x - p0.x, abz = p1.y - p0.y;
+            float bcx = p2.x - p1.x, bcz = p2.y - p1.y;
+            float la = Mathf.Sqrt(abx * abx + abz * abz);
+            float lb = Mathf.Sqrt(bcx * bcx + bcz * bcz);
+            float dcx = p2.x - p0.x, dcz = p2.y - p0.y;
+            float lc = Mathf.Sqrt(dcx * dcx + dcz * dcz);
+            if (la < 0.8f || lb < 0.8f || lc < 0.8f) continue;
+            float kap = 2f * Mathf.Abs(abx * bcz - abz * bcx) / Mathf.Max(0.0001f, la * lb * lc);
+            if (kap < 0.04f) continue;
+            float vc = Mathf.Clamp(Mathf.Sqrt(aLatMax / kap), 1.5f, vcr);
+            float vn = Mathf.Sqrt(vc * vc + 2f * aBrake * Mathf.Max(0f, da - 0.6f));
+            if (vn < va) va = vn;
         }
+        va = Mathf.Min(va, vcap);
 
-        float steer = Mathf.Clamp(err / 12f, -1f, 1f);
-        float throttle = 1f;
-        float brake = 0f;
-        if (speedMs > vAllowed)
-        {
-            throttle = 0f;
-            brake = speedMs > vAllowed + 0.3f ? 0.85f : 0.40f;
-        }
-        if (Mathf.Abs(err) > 18f) throttle = Mathf.Min(throttle, 0.35f);
-        if (Mathf.Abs(err) > 40f && speedMs > 1.5f) { throttle = 0f; brake = Mathf.Max(brake, 0.35f); }
+        float steer = Mathf.Clamp(err / 11f, -1f, 1f);
+        float dv = va - speedMs;
+        float throttle = dv > 0.05f ? Mathf.Clamp01(0.16f + dv * 0.9f) : 0f;
+        float brake = dv < -0.08f ? Mathf.Clamp01((-dv - 0.08f) * 1.05f) : 0f;
+        if (Mathf.Abs(err) > 22f) throttle = Mathf.Min(throttle, 0.45f);
+        if (Mathf.Abs(err) > 42f && speedMs > 3.0f) { throttle = 0f; brake = Mathf.Max(brake, 0.35f); }
         if (Mathf.Abs(q.lateral) > 7.6f)
         {
-            throttle = Mathf.Min(throttle, 0.3f);
-            brake = Mathf.Max(brake, 0.15f);
+            throttle = Mathf.Min(throttle, 0.5f);
+            brake = Mathf.Max(brake, 0.12f);
         }
 
-        // 防卡死：按车道折线弧长进展衡量真实前进（发卡弯 Voronoi routeS 平台期不再误判停滞；弹窗/硬直冻结期不累计也不倒车）。
         bool modalOrPause;
         bool frozenNow = IsExternalAutoFreeze(out modalOrPause);
         float dt = Time.deltaTime;
         if (_laneRefProg < 0f) _laneRefProg = progNow;
-        if (progNow > _laneRefProg + 3.5f)
+        if (progNow > _laneRefProg + 1.2f)
         {
             _laneRefProg = progNow;
             _noProgTimer = 0f;
@@ -697,7 +777,8 @@ public sealed class CityModeDirector : MonoBehaviour
             _revDistBudget -= 0.95f * dt;
             autoRev = 0.95f;
             steer = Mathf.Clamp(-err / 10f, -1f, 1f) * 0.7f;
-            throttle = 0f; brake = 0f;
+            throttle = 0f;
+            brake = 0f;
             if (frozenNow || _revTimer <= 0f || _revDistBudget <= 0f)
             {
                 _recMode = 0;
@@ -712,21 +793,22 @@ public sealed class CityModeDirector : MonoBehaviour
             _revTimer -= dt;
             Vector2 aim2 = LanePointAhead(path, bi, 4.5f);
             Vector2 delta2 = aim2 - here;
-            float err2 = Mathf.DeltaAngle(currentYaw, Mathf.Atan2(delta2.x, delta2.y) * Mathf.Rad2Deg) + Mathf.Clamp(crossM * 32f, -35f, 35f);
+            float err2 = Mathf.DeltaAngle(currentYaw, Mathf.Atan2(delta2.x, delta2.y) * Mathf.Rad2Deg) + Mathf.Clamp(crossM * 26f, -30f, 30f);
             steer = Mathf.Clamp(err2 / 10f, -1f, 1f);
-            throttle = 0.65f;
-            brake = speedMs < 2.4f ? 0f : 0.25f;
-            if (frozenNow || progNow > _laneRefProg + 3.0f || _revTimer <= 0f)
+            throttle = 0.75f;
+            brake = speedMs < 3.0f ? 0f : 0.15f;
+            if (frozenNow || progNow > _laneRefProg + 2.5f || _revTimer <= 0f)
             {
                 _recMode = 0;
                 _laneRefProg = progNow;
                 _noProgTimer = 0f;
+                _recCooldown = 3.0f;
             }
         }
 
         if (_recMode == 0 && _recCooldown <= 0f && !frozenNow)
         {
-            if (_noProgTimer > 4.5f)
+            if (_noProgTimer > 11.0f)
             {
                 _recMode = 2;
                 _revTimer = 0.85f;
@@ -736,10 +818,10 @@ public sealed class CityModeDirector : MonoBehaviour
                     + " lat=" + q.lateral.ToString("0.00", CultureInfo.InvariantCulture)
                     + " laneProg=" + progNow.ToString("0.0", CultureInfo.InvariantCulture));
             }
-            else if (_noProgTimer > 2.2f)
+            else if (_noProgTimer > 5.5f)
             {
                 _recMode = 1;
-                _revTimer = 2.0f;
+                _revTimer = 2.5f;
                 Debug.Log("[City] autopilot recovery L1 creep s=" + q.s.ToString("0.0", CultureInfo.InvariantCulture)
                     + " lat=" + q.lateral.ToString("0.00", CultureInfo.InvariantCulture));
             }
@@ -748,7 +830,6 @@ public sealed class CityModeDirector : MonoBehaviour
         _rider.SetAutoDrive(true, throttle, brake, steer);
         _rider.SetAutoReverse(autoRev);
     }
-
     private void RunCityRendererCensus()
     {
         try
