@@ -1,0 +1,82 @@
+{
+  "pass": true,
+  "total": 15,
+  "passed": 15,
+  "results": [
+    {
+      "name": "CI verify_project",
+      "exit": 0,
+      "tail": "[OK]   .github/workflows/webgl.yml 含缓存步骤 |  | 汇总：OK 28 / WARN 0 / FAIL 0"
+    },
+    {
+      "name": "verify_m1_config",
+      "exit": 0,
+      "tail": "NOTE  web 独有、需求文档未给值的实现参数（turnRadiusGain / wheelRadius / drag / rainAmount / wetness / fogFar / lampBoost / ambientBoost）在 Tuning 里均标为 pendi |  | == 结果：全部通过 =="
+    },
+    {
+      "name": "verify_meta_guids",
+      "exit": 0,
+      "tail": "资产 guid 卫生检查：.meta 719 个；非 hex32 0；缺 guid 0；重复 guid 0 组 | PASS 悬空 guid 引用 0 处（遗留豁免 37 处：AssetChainDemo / EB_主角电鸡.prefab） | == 结果：全部通过 =="
+    },
+    {
+      "name": "verify_asset_ledger",
+      "exit": 0,
+      "tail": "登记范围扫描到的资产文件：345 | SHA-256 逐条实测一致：345 条 | PASS：源路径全部存在、SHA-256 全部一致、无漏登记、无范围外登记"
+    },
+    {
+      "name": "verify_city_m1_outcomes_parity",
+      "exit": 0,
+      "tail": "PASS：12 个 M1 事件分支 status/wallet/time 与 Web getChoiceOutcomes 完全一致（比对 60 个数值）"
+    },
+    {
+      "name": "sync_unity_audio_manifest --check",
+      "exit": 0,
+      "tail": "PASS：Unity 48 项 Vorbis（bytes/sha256/duration_s）与 Web 全量 82 项实体自洽，48 个核心逻辑键跨端 layer+时长一致"
+    },
+    {
+      "name": "sim-rules-node.mjs",
+      "exit": 0,
+      "tail": "[PASS] longRun.throttleOnlyWoodenDoesNotGetDecentForFree — 木头人（从不做选择/不换电）结局=平凡的一天，电量=0.0%，罚款=1，推车=true | [PASS] swap.batterySwapEventDeliveredToSubscribers — fired=1 cost=8 r={\"ok\":true,\"cost\":8,\"battery\":100,\"wallet\":42,\"swaps\":1} | SUMMARY: 25/25 PASS, fail=0 -> E:\\深圳电鸡模拟器\\验收\\Web\\Node规则回归-20261223"
+    },
+    {
+      "name": "verify_audio_routing",
+      "exit": 0,
+      "tail": "STAT  路由 36 条；分层 {'底噪': 3, '环境': 5, '载具': 5, '事件': 21, '配乐': 2}；循环 10 / 一次性 26；2D 18 / 3D 18；事件 12 个；伴随挂载 12 条；待实测项 15 条 |  | == 结果：全部通过 =="
+    },
+    {
+      "name": "verify_m1_consistency",
+      "exit": 0,
+      "tail": "合计 19 类已知冲突命中 |  | == 结果：无新增不一致 =="
+    },
+    {
+      "name": "verify_no_secrets --self-test",
+      "exit": 0,
+      "tail": "PASS self-test：10 个正反例全部符合预期（检出与放行规则有效）"
+    },
+    {
+      "name": "verify_no_secrets full",
+      "exit": 0,
+      "tail": "PASS：扫描 2650 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）"
+    },
+    {
+      "name": "mainline-selftest",
+      "exit": 0,
+      "tail": "[PASS] sim.zone.R04ModalShownAndPushZone — zone=C4 active=R04 | [PASS] sim.timeout.penaltyStillApplied — timeout=True wallet=-50 fine=1 | [PASS] sim.weather.dirtyFlagsAndBatteryDelta"
+    },
+    {
+      "name": "events-selftest",
+      "exit": 0,
+      "tail": "[事件自检] 通过 386 项，失败 0 项。 | [事件自检] 上游配置诊断 0 条（数据侧待收敛，不计入框架失败）： | [事件自检] 证据写入 E:\\深圳电鸡模拟器\\game\\Logs\\m1-events.json"
+    },
+    {
+      "name": "agents-selftest",
+      "exit": 0,
+      "tail": "[Agent 自检] 通过 82 项，失败 0 项。 | [Agent 自检] 上游配置诊断 0 条（数据侧待收敛，不计入框架失败）。 | [Agent 自检] 证据写入 E:\\深圳电鸡模拟器\\game\\Logs\\m1-agents.json"
+    },
+    {
+      "name": "selfcheck",
+      "exit": 0,
+      "tail": "[自检] game 目录：E:\\深圳电鸡模拟器\\game | [自检] 通过 266 项，失败 0 项。"
+    }
+  ]
+}

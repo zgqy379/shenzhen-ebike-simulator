@@ -223,8 +223,10 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
         }
 
         CurrentMode = Mode.Auto;
-        // 基准期先按电影档渲染（保持既有默认观感），3 秒后按实测帧率选档。
-        ApplyTier(QualityTier.Cinema, true);
+        // 基准期：PC/编辑器先按电影档渲染（保持既有默认观感与桌面 probe 口径），3 秒后按实测帧率选档；
+        // 移动端（GLES3 冷编译昂贵）基准期从均衡档起步，避免先编译电影档 2 级联/软阴影变体再降档二次冷编译导致首屏长时间卡死。
+        QualityTier benchStart = Application.isMobilePlatform ? QualityTier.Balanced : QualityTier.Cinema;
+        ApplyTier(benchStart, true);
         BeginBenchmark(_benchmarkSeconds, 0f);
     }
 
@@ -549,6 +551,7 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
             _overrideVolume.priority = 100f;
             _overrideVolume.weight = smooth ? 1f : 0f;
         }
+        if (_ovColorAdjust != null) _ovColorAdjust.postExposure.Override(-0.10f);
         UpdateBlobShadows(smooth);
     }
 

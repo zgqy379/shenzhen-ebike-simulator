@@ -19,12 +19,28 @@ public static class M0TouchState
     /// <summary>触屏控件是否已在当前场景创建。M0Hud 据此隐藏键盘操作提示。</summary>
     public static bool ControlsVisible;
 
+    /// <summary>触控「店铺/交互」按钮排队的单次点击请求（由 M0Input.InteractPressed 消费）。</summary>
+    public static bool InteractQueued;
+
+    public static void RequestInteract()
+    {
+        InteractQueued = true;
+    }
+
+    public static bool ConsumeInteract()
+    {
+        bool v = InteractQueued;
+        InteractQueued = false;
+        return v;
+    }
+
     /// <summary>控件被禁用 / 场景卸载时归零，避免“手指已离开但油门卡住”。</summary>
     public static void ResetInput()
     {
         Throttle = 0f;
         Brake = 0f;
         Steer = 0f;
+        InteractQueued = false;
     }
 
     /// <summary>

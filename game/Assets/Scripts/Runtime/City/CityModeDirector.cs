@@ -49,8 +49,10 @@ public sealed class CityModeDirector : MonoBehaviour
 
     public bool Active { get; private set; }
     public CityInteractionDirector Interaction { get; private set; }
+    public CityMainlineDirector Mainline { get; private set; }
     public CityRouteData Data { get; private set; }
     public CityWorldStats World { get; private set; }
+    public int StaticBoxColliders { get { return World != null ? World.staticBoxColliders : 0; } }
 
     public float RouteS { get; private set; }
     public float RemainingMeters { get { return Data != null ? Mathf.Max(0f, Data.Total - RouteS) : 0f; } }
@@ -217,6 +219,14 @@ public sealed class CityModeDirector : MonoBehaviour
         Interaction = interactionGo.AddComponent<CityInteractionDirector>();
         Interaction.Init(this, _rider);
 
+        // 2026-12-22 P0：默认 City 主线接入真实事件/分路段规则/7结局/防穿楼规则胶水
+        GameObject mainlineGo = new GameObject("[CityMainlineDirector]");
+        mainlineGo.transform.SetParent(transform, false);
+        Mainline = mainlineGo.AddComponent<CityMainlineDirector>();
+        Mainline.Init(this, _rider, Interaction);
+        Mainline.AutoPilotChoiceAssist = HasArg(AutoFlag) || Environment.GetEnvironmentVariable(AutoEnv) == "1";
+        if (Environment.GetEnvironmentVariable("SZDQ_CITY_CENSUS") == "1") _censusTimer = 6.0f;
+
         ApplyAtmosphere();
         Debug.Log("[City] world generated: meshes=" + World.meshes + " buildingMeshes=" + World.buildingMeshes
             + " buildings=" + World.buildings + " roads=" + World.roads + " greens=" + World.greens + " waters=" + World.waters
@@ -271,12 +281,39 @@ public sealed class CityModeDirector : MonoBehaviour
         _lastProgressS = StartS;
         _stuckTimer = 0f;
         _stuckCount = 0;
+        SyncLanePathCursor();
     }
 
     public void TeleportToS(float s)
     {
         TeleportToSInternal(s);
         RouteS = Mathf.Clamp(s, 0f, Data.Total);
+        SyncLanePathCursor();
+    }
+
+    // 修复：AutoDrive 只在 _laneIdx-10..+40 局部窗口搜最近点，传送后若不同步 _laneIdx，
+    // 循迹会朝传送前几千米外的旧航点打方向、斜穿车道（2026-12-22 主线实包 trace 实证）。
+    private void SyncLanePathCursor()
+    {
+        Vector2[] path = EnsureLanePath();
+        if (path == null || path.Length == 0 || _rider == null) return;
+        Vector3 pos = _rider.transform.position;
+        Vector2 here = new Vector2(pos.x, pos.z);
+        float best = float.MaxValue;
+        int bi = 0;
+        for (int i = 0; i < path.Length; i++)
+        {
+            float dd = (path[i] - here).sqrMagnitude;
+            if (dd < best) { best = dd; bi = i; }
+        }
+        _laneIdx = bi;
+        _laneRefProg = _laneCum != null && bi < _laneCum.Length ? _laneCum[bi] : (float)bi;
+        _noProgTimer = 0f;
+        _recCooldown = 0f;
+        _recMode = 0;
+        _revTimer = 0f;
+        _revDistBudget = 0f;
+        _rider.SetAutoReverse(0f);
     }
 
     private void TeleportToSInternal(float s)
@@ -309,6 +346,13 @@ public sealed class CityModeDirector : MonoBehaviour
     {
         AutoPilot = on;
         _autoReachedFinish = false;
+        _laneRefProg = -1f;
+        _noProgTimer = 0f;
+        _recCooldown = 0f;
+        _recMode = 0;
+        _revTimer = 0f;
+        _revDistBudget = 0f;
+        SyncLanePathCursor();
         if (on)
         {
             ResetRouteStats();
@@ -318,18 +362,24 @@ public sealed class CityModeDirector : MonoBehaviour
             _stuckTimer = 0f;
             _stuckCount = 0;
             _lastProgressS = RouteS;
-            if (_rider != null) _rider.SetAutoDrive(true, 1f, 0f, 0f);
+            if (_rider != null) { _rider.SetAutoDrive(true, 1f, 0f, 0f); _rider.SetAutoReverse(0f); }
             Debug.Log("[City] autopilot on s=" + RouteS.ToString("0.0", CultureInfo.InvariantCulture) + " timescale=" + Time.timeScale.ToString("0.##", CultureInfo.InvariantCulture));
         }
         else if (_rider != null)
         {
             _rider.SetAutoDrive(false, 0f, 0f, 0f);
+            _rider.SetAutoReverse(0f);
             Debug.Log("[City] autopilot off s=" + RouteS.ToString("0.0", CultureInfo.InvariantCulture));
         }
     }
 
     public void ApplyAtmosphere()
     {
+        if (_censusTimer > 0f && !_censusDone)
+        {
+            _censusTimer -= 0.5f;
+            if (_censusTimer <= 0f) { _censusDone = true; RunCityRendererCensus(); }
+        }
         Camera cam = Camera.main;
         if (cam != null)
         {
@@ -349,7 +399,11 @@ public sealed class CityModeDirector : MonoBehaviour
                 if (_citySky.HasProperty("_Rotation")) _citySky.SetFloat("_Rotation", 200f);
             }
         }
-        if (_citySky != null) RenderSettings.skybox = _citySky;
+        if (_citySky != null)
+        {
+            RenderSettings.skybox = _citySky;
+            if (Environment.GetEnvironmentVariable("SZDQ_AMBIENT_DGI") == "1") DynamicGI.UpdateEnvironment();
+        }
         if (cam != null)
         {
             if (_citySky != null) cam.clearFlags = CameraClearFlags.Skybox;
@@ -374,6 +428,7 @@ public sealed class CityModeDirector : MonoBehaviour
             _fillLight.shadows = LightShadows.None;
             lg.transform.rotation = Quaternion.Euler(34f, -28f, 0f);
         }
+        if (Mainline != null) Mainline.ApplyWeatherVisualState();
     }
 
     public string HudProgressLine()
@@ -455,7 +510,14 @@ public sealed class CityModeDirector : MonoBehaviour
     private static Vector2 LaneRight(Vector2 dir) { float l = dir.magnitude; if (l < 0.00001f) return new Vector2(1f, 0f); return new Vector2(-dir.y / l, dir.x / l); }
     private static Vector2 LaneRot(Vector2 v, float ang) { float c = Mathf.Cos(ang), s = Mathf.Sin(ang); return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c); }
     private Vector2[] _lanePath;
+    private float[] _laneCum; // 车道折线逐点累计弧长（m）：发卡弯 Voronoi 区 routeS 会平台化，停滞判定必须用车道弧长进展
     private int _laneIdx;
+    private float _laneRefProg = -1f;
+    private float _noProgTimer;
+    private float _recCooldown;
+    private float _revTimer;
+    private float _censusTimer = -1f;
+    private bool _censusDone;
     private const float LanePathStep = 1.0f;
     private Vector2[] EnsureLanePath()
     {
@@ -492,8 +554,47 @@ public sealed class CityModeDirector : MonoBehaviour
             lp.Add(b + nn * r);
         }
         _lanePath = lp.ToArray();
+        _laneCum = new float[_lanePath.Length];
+        float cumLen = 0f;
+        for (int ci = 1; ci < _lanePath.Length; ci++)
+        {
+            cumLen += Vector2.Distance(_lanePath[ci - 1], _lanePath[ci]);
+            _laneCum[ci] = cumLen;
+        }
         _laneIdx = 0;
         return _lanePath;
+    }
+
+    private int _recMode;
+    private float _revDistBudget;
+
+    private static Vector2 LanePointAhead(Vector2[] path, int baseBi, float distAhead)
+    {
+        int n = path.Length;
+        float acc = 0f;
+        Vector2 prev = path[baseBi];
+        Vector2 aim = path[Mathf.Min(n - 1, baseBi + 1)];
+        for (int i = baseBi + 1; i < n; i++)
+        {
+            float sg = Vector2.Distance(prev, path[i]);
+            if (acc + sg >= distAhead)
+                return Vector2.Lerp(prev, path[i], Mathf.Clamp01((distAhead - acc) / Mathf.Max(0.0001f, sg)));
+            acc += sg; prev = path[i]; aim = path[i];
+        }
+        return aim;
+    }
+
+    private bool IsExternalAutoFreeze(out bool modalOrPause)
+    {
+        modalOrPause = GameMenuController.IsCityPaused
+            || (Interaction != null && (Interaction.EncounterModalOpen || Interaction.ShopOpen || Interaction.JournalOpen || Interaction.PhotoMode || Interaction.IsModalOpen || Interaction.RideComplete));
+        if (modalOrPause) return true;
+        // 跨层硬直/受伤停顿（Interaction 硬直或异常状态）在更后执行序 FreezeMotion 写入 _brake=1/_throttle=0：
+        // 下一帧 AutoDrive 看到的仍是上帧冻结残留（非 AutoDrive 自己输出的刹车），识别后冻结期间不计停滞、不倒退。
+        float spd = _rider != null ? _rider.SpeedKmh / 3.6f : 0f;
+        bool looksFrozen = _rider != null && _rider.Brake01 > 0.99f && _rider.Throttle01 < 0.01f && spd < 0.05f
+            && _recMode == 0 && _noProgTimer > 0.15f;
+        return looksFrozen;
     }
 
     private void AutoDrive(CityQuery q, Vector3 pos)
@@ -501,6 +602,7 @@ public sealed class CityModeDirector : MonoBehaviour
         float total = Data.Total;
         if (q.s >= total - 3.0f)
         {
+            _rider.SetAutoReverse(0f);
             FinishAuto(q.s);
             return;
         }
@@ -508,8 +610,8 @@ public sealed class CityModeDirector : MonoBehaviour
         Vector2[] path = EnsureLanePath();
         int n = path.Length;
         Vector2 here = new Vector2(pos.x, pos.z);
-        // 在上一帧最近点附近找本帧最近点（车道线是连续折线，不再用 q.s 直接索引）
-        int lo = Mathf.Max(0, _laneIdx - 10), hi = Mathf.Min(n - 1, _laneIdx + 40);
+        // V3：在上一帧最近点附近小窗口找最近点，避免 C6 发卡弯两条相近平行腿间跳索引。
+        int lo = Mathf.Max(0, _laneIdx - 16), hi = Mathf.Min(n - 1, _laneIdx + 45);
         float best = float.MaxValue; int bi = _laneIdx;
         for (int i = lo; i <= hi; i++)
         {
@@ -518,34 +620,23 @@ public sealed class CityModeDirector : MonoBehaviour
         }
         _laneIdx = bi;
 
+        float progNow = (_laneCum != null && bi >= 0 && bi < _laneCum.Length) ? _laneCum[bi] : (float)bi;
         float speedMs = _rider.SpeedKmh / 3.6f;
-        float look = Mathf.Clamp(3.2f + speedMs * 0.50f, 3.8f, 7.0f);
-        // 沿车道折线按弧长取前视点（纯追踪）——瞄准点在车道中心线上，转角处落在圆弧段上
-        Vector2 aim = path[Mathf.Min(n - 1, bi + 1)];
-        {
-            float acc = 0f; Vector2 prev = path[bi];
-            for (int i = bi + 1; i < n; i++)
-            {
-                float sg = Vector2.Distance(prev, path[i]);
-                if (acc + sg >= look)
-                {
-                    aim = Vector2.Lerp(prev, path[i], Mathf.Clamp01((look - acc) / Mathf.Max(0.0001f, sg)));
-                    break;
-                }
-                acc += sg; prev = path[i]; aim = path[i];
-            }
-        }
+        float look = Mathf.Clamp(2.4f + speedMs * 0.38f, 2.6f, 6.2f);
+        Vector2 aim = LanePointAhead(path, bi, look);
         Vector2 delta = aim - here;
         float desiredYaw = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float currentYaw = _rider.transform.eulerAngles.y;
         float err = Mathf.DeltaAngle(currentYaw, desiredYaw);
 
-        // 弯前限速（x5）：按车道折线局部曲率 κ = Δθ/Δs 算每个前方向量的弯道通过速度 vC = sqrt(aLat/κ)，
-        // 再按刹车距离反推当前允许速度 vAllowed = min sqrt(vC² + 2·aBrake·d)。
-        // 旧法用「与当前朝向的累计夹角」估急度，圆弧是逐点渐变的 → 夹角大时距离也大，vAllowed 最低只降到 4.4 m/s（16 km/h），
-        // 进弯太快被离心力甩出车道（实测 lat 掉到 -0.3 穿越中心线）。现在半径 5.05 m 的圆弧 vC≈2.8 m/s（10 km/h）。
-        const float aLatMax = 1.5f;   // m/s²
-        const float aBrake = 0.8f;    // m/s²：按实机刹车偏软（实测约 1.1 m/s²）留余量，提前 20 多米开始减速
+        // 横向误差回正（已离线多帧率闭环仿真验证）：把横向偏差转成柔和航向修正，杜绝贴线漂移进机动车道或切弯甩出车道。
+        Vector2 dseg = path[Mathf.Min(n - 1, bi + 1)] - path[Mathf.Max(0, bi - 1)];
+        Vector2 nright = LaneRight(dseg);
+        float crossM = Vector2.Dot(here - path[bi], nright);
+        err += Mathf.Clamp(crossM * 26f, -28f, 28f);
+
+        const float aLatMax = 1.6f;
+        const float aBrake = 0.85f;
         float vAllowed = 99f;
         int kmax = Mathf.Min(n - 2, bi + Mathf.CeilToInt(60f / 0.8f));
         for (int j = bi + 1; j <= kmax; j++)
@@ -556,7 +647,7 @@ public sealed class CityModeDirector : MonoBehaviour
             float dAng = Mathf.Abs(Mathf.DeltaAngle(Mathf.Atan2(d1.x, d1.y) * Mathf.Rad2Deg, Mathf.Atan2(d2.x, d2.y) * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
             float kap = dAng / ((l1 + l2) * 0.5f);
             if (kap < 0.02f) continue;
-            float vC = Mathf.Clamp(Mathf.Sqrt(aLatMax / kap), 1.4f, 6.0f);
+            float vC = Mathf.Clamp(Mathf.Sqrt(aLatMax / kap), 1.5f, 6.0f);
             float dAhead = Mathf.Max(0f, (j - bi) * 0.8f);
             float vNow = Mathf.Sqrt(vC * vC + 2f * aBrake * dAhead);
             if (vNow < vAllowed) vAllowed = vNow;
@@ -565,38 +656,133 @@ public sealed class CityModeDirector : MonoBehaviour
         float steer = Mathf.Clamp(err / 12f, -1f, 1f);
         float throttle = 1f;
         float brake = 0f;
-
         if (speedMs > vAllowed)
         {
             throttle = 0f;
             brake = speedMs > vAllowed + 0.3f ? 0.85f : 0.40f;
         }
-        // 转弯中车头未对准前不给全油，避免转弯半径被拉大
-        if (Mathf.Abs(err) > 18f) throttle = Mathf.Min(throttle, 0.25f);
-        if (Mathf.Abs(err) > 40f && speedMs > 1.2f) { throttle = 0f; brake = Mathf.Max(brake, 0.35f); }
+        if (Mathf.Abs(err) > 18f) throttle = Mathf.Min(throttle, 0.35f);
+        if (Mathf.Abs(err) > 40f && speedMs > 1.5f) { throttle = 0f; brake = Mathf.Max(brake, 0.35f); }
         if (Mathf.Abs(q.lateral) > 7.6f)
         {
             throttle = Mathf.Min(throttle, 0.3f);
             brake = Mathf.Max(brake, 0.15f);
         }
 
-        // 防卡死：长时间原地不动（撞对角/被急弯卡住）时短暂强力倒回车道中心。
-        if (speedMs < 0.35f && throttle > 0f)
+        // 防卡死：按车道折线弧长进展衡量真实前进（发卡弯 Voronoi routeS 平台期不再误判停滞；弹窗/硬直冻结期不累计也不倒车）。
+        bool modalOrPause;
+        bool frozenNow = IsExternalAutoFreeze(out modalOrPause);
+        float dt = Time.deltaTime;
+        if (_laneRefProg < 0f) _laneRefProg = progNow;
+        if (progNow > _laneRefProg + 3.5f)
         {
-            _stuckTimer += Time.deltaTime;
-            if (_stuckTimer > 2.0f)
-            {
-                _stuckTimer = 0f;
-                _stuckCount++;
-                Debug.LogWarning("[City] autopilot low speed at s=" + q.s.ToString("0.0", CultureInfo.InvariantCulture) + " lat=" + q.lateral.ToString("0.00", CultureInfo.InvariantCulture) + "; stronger recovery steer");
-            }
+            _laneRefProg = progNow;
+            _noProgTimer = 0f;
+        }
+        else if (!frozenNow)
+        {
+            _noProgTimer += dt;
         }
         else
         {
-            _stuckTimer = 0f;
+            _noProgTimer = Mathf.Max(0f, _noProgTimer - dt * 0.5f);
+        }
+
+        _recCooldown = Mathf.Max(0f, _recCooldown - dt);
+        float autoRev = 0f;
+
+        if (_recMode == 2)
+        {
+            _revTimer -= dt;
+            _revDistBudget -= 0.95f * dt;
+            autoRev = 0.95f;
+            steer = Mathf.Clamp(-err / 10f, -1f, 1f) * 0.7f;
+            throttle = 0f; brake = 0f;
+            if (frozenNow || _revTimer <= 0f || _revDistBudget <= 0f)
+            {
+                _recMode = 0;
+                autoRev = 0f;
+                _noProgTimer = 0f;
+                _laneRefProg = progNow;
+                _recCooldown = 4.0f;
+            }
+        }
+        else if (_recMode == 1)
+        {
+            _revTimer -= dt;
+            Vector2 aim2 = LanePointAhead(path, bi, 4.5f);
+            Vector2 delta2 = aim2 - here;
+            float err2 = Mathf.DeltaAngle(currentYaw, Mathf.Atan2(delta2.x, delta2.y) * Mathf.Rad2Deg) + Mathf.Clamp(crossM * 32f, -35f, 35f);
+            steer = Mathf.Clamp(err2 / 10f, -1f, 1f);
+            throttle = 0.65f;
+            brake = speedMs < 2.4f ? 0f : 0.25f;
+            if (frozenNow || progNow > _laneRefProg + 3.0f || _revTimer <= 0f)
+            {
+                _recMode = 0;
+                _laneRefProg = progNow;
+                _noProgTimer = 0f;
+            }
+        }
+
+        if (_recMode == 0 && _recCooldown <= 0f && !frozenNow)
+        {
+            if (_noProgTimer > 4.5f)
+            {
+                _recMode = 2;
+                _revTimer = 0.85f;
+                _revDistBudget = 1.0f;
+                _stuckCount++;
+                Debug.LogWarning("[City] autopilot recovery L2 short-reverse s=" + q.s.ToString("0.0", CultureInfo.InvariantCulture)
+                    + " lat=" + q.lateral.ToString("0.00", CultureInfo.InvariantCulture)
+                    + " laneProg=" + progNow.ToString("0.0", CultureInfo.InvariantCulture));
+            }
+            else if (_noProgTimer > 2.2f)
+            {
+                _recMode = 1;
+                _revTimer = 2.0f;
+                Debug.Log("[City] autopilot recovery L1 creep s=" + q.s.ToString("0.0", CultureInfo.InvariantCulture)
+                    + " lat=" + q.lateral.ToString("0.00", CultureInfo.InvariantCulture));
+            }
         }
 
         _rider.SetAutoDrive(true, throttle, brake, steer);
+        _rider.SetAutoReverse(autoRev);
+    }
+
+    private void RunCityRendererCensus()
+    {
+        try
+        {
+            MeshRenderer[] mrs = FindObjectsOfType<MeshRenderer>();
+            int activeCount = 0, shadowOn = 0, subMeshSum = 0;
+            Dictionary<string, int[]> byKey = new Dictionary<string, int[]>(); // key -> [renderers, subMeshes]
+            for (int i = 0; i < mrs.Length; i++)
+            {
+                MeshRenderer mr = mrs[i];
+                if (mr == null || !mr.enabled || !mr.gameObject.activeInHierarchy) continue;
+                activeCount++;
+                if (mr.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.Off) shadowOn++;
+                int sub = mr.sharedMaterials != null && mr.sharedMaterials.Length > 0 ? mr.sharedMaterials.Length : 1;
+                subMeshSum += sub;
+                string rootName = mr.transform.root != null ? mr.transform.root.name : "?";
+                string pName = mr.transform.parent != null ? mr.transform.parent.name : "?";
+                string matName = mr.sharedMaterial != null ? mr.sharedMaterial.name : "null";
+                string key = rootName + "/" + pName + " mat=" + matName + " sh=" + (mr.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.Off ? 1 : 0);
+                int[] v;
+                if (!byKey.TryGetValue(key, out v)) { v = new int[2]; byKey[key] = v; }
+                v[0]++; v[1] += sub;
+            }
+            List<KeyValuePair<string, int[]>> list = new List<KeyValuePair<string, int[]>>(byKey);
+            list.Sort(delegate (KeyValuePair<string, int[]> a, KeyValuePair<string, int[]> b) { return b.Value[1].CompareTo(a.Value[1]); });
+            Debug.Log("[CityCensus] activeMR=" + activeCount + " shadowOnMR=" + shadowOn + " subMeshSum=" + subMeshSum + " topBuckets=" + list.Count);
+            int topN = Mathf.Min(25, list.Count);
+            for (int i = 0; i < topN; i++)
+                Debug.Log("[CityCensus] #" + i + " subMeshes=" + list[i].Value[1] + " renderers=" + list[i].Value[0] + " " + list[i].Key);
+        }
+        catch (Exception ce)
+        {
+            Debug.LogWarning("[CityCensus] failed: " + ce.Message);
+        }
     }
 
     private void FinishAuto(float s)
@@ -716,6 +902,7 @@ public sealed class CityModeDirector : MonoBehaviour
         public float routeLengthM;
         public float bikeLaneWidthM;
         public float corridorHalfWidthM;
+        public int staticBoxColliders;
         public Vector3 startLandmarkPos;
         public Vector3 endLandmarkPos;
         public List<string> meshNames = new List<string>();
@@ -929,6 +1116,13 @@ public static class CitySceneGenerator
     private static readonly Color PaifangRed = new Color(0.55f, 0.10f, 0.075f);
     private static readonly Color SignDark = new Color(0.10f, 0.12f, 0.16f);
 
+    private sealed class StaticBoxSpec
+    {
+        public Vector3 Center;
+        public Vector3 Size;
+        public Quaternion Rot;
+    }
+
     private sealed class MB
     {
         public readonly List<Vector3> V = new List<Vector3>();
@@ -1002,6 +1196,23 @@ public static class CitySceneGenerator
             if (z > maxZ) maxZ = z;
         }
         for (int i = 0; i < data.Points.Count; i++) Grow(data.Points[i].x, data.Points[i].y);
+
+        // 2026-12-22 P0：给沿街街墙与楼体生成静态 BoxCollider（纯物理对象无 MeshRenderer，0 draw call）。
+        // 公式与 AddStreetBlock / AddBuilding 的视觉体块完全一致，不穿楼也不侵占非机动车道走廊。
+        var staticBoxes = new List<StaticBoxSpec>();
+        void AddWallColliderSpec(Vector3 frontCenter, Vector3 tanArg, Vector3 rightArg, int side, float width, float depth, float height)
+        {
+            Vector3 outward = (rightArg * side).normalized;
+            Vector3 tangent = tanArg.normalized;
+            Vector3 center = frontCenter + outward * (depth * 0.5f) + Vector3.up * (height * 0.5f);
+            center.y = height * 0.5f;
+            staticBoxes.Add(new StaticBoxSpec
+            {
+                Center = center,
+                Size = new Vector3(depth, height, width),
+                Rot = Quaternion.LookRotation(tangent, Vector3.up)
+            });
+        }
 
         // ---- route corridor ----
         List<Vector2> rp = data.Points;
@@ -1155,6 +1366,22 @@ public static class CitySceneGenerator
                     }
                     MB walls = k == "commercial" ? B("facadeComm") : (k == "residential" ? B("facadeRes") : B("facadeTower"));
                     AddBuilding(walls, B("roof"), pts, h);
+                    // 楼体碰撞用多边形逐边薄墙，不用轴对齐外接框（斜楼/凹楼 bbox 会斜插进非机动车道，实包 240 采样曾抓到 5 个阻挡）
+                    for (int e = 0; e < pts.Count; e++)
+                    {
+                        Vector2 p0 = pts[e];
+                        Vector2 p1 = pts[(e + 1) % pts.Count];
+                        Vector2 dv = p1 - p0;
+                        float len = dv.magnitude;
+                        if (len < 0.5f) continue;
+                        Vector3 tanE = new Vector3(dv.x / len, 0f, dv.y / len);
+                        staticBoxes.Add(new StaticBoxSpec
+                        {
+                            Center = new Vector3((p0.x + p1.x) * 0.5f, h * 0.5f, (p0.y + p1.y) * 0.5f),
+                            Size = new Vector3(0.6f, h, len + 0.3f),
+                            Rot = Quaternion.LookRotation(tanE, Vector3.up)
+                        });
+                    }
                     for (int p = 0; p < pts.Count; p++) Grow(pts[p].x, pts[p].y);
                 }
                 if (skippedIntrusive > 0) Debug.Log("[City] skipped intrusive OSM buildings near corridor: " + skippedIntrusive);
@@ -1226,6 +1453,7 @@ public static class CitySceneGenerator
                     bool withNeon = !lowKiosk && h3 > 0.38f;
                     AddStreetBlock(walls, B("roof"), B("shopfront"), B("metal"), neon,
                         frontCenter, tanV, rightV, side, width, depth, height, shopCol, withNeon, h1, h2);
+                    AddWallColliderSpec(frontCenter, tanV, rightV, side, width, depth, height);
                     streetBlocks++;
                     int bays = Mathf.Max(1, Mathf.RoundToInt(width / 4.3f));
                     shopfrontBays += bays;
@@ -1250,6 +1478,7 @@ public static class CitySceneGenerator
                 MB cn = i % 2 == 0 ? B("neonWarm") : B("neonCyan");
                 AddStreetBlock(cw, B("roof"), B("shopfront"), B("metal"), cn,
                     fc, capR, capT, 1, 13.5f, 8.0f, capH[i], (byte)((i + 1) & 3), i % 2 == 0, Hash01(ch), Hash01(ch + 13u));
+                AddWallColliderSpec(fc, capR, capT, 1, 13.5f, 8.0f, capH[i]);
                 streetBlocks++;
                 shopfrontBays += 3;
             }
@@ -1509,6 +1738,22 @@ public static class CitySceneGenerator
             st.totalTriangles += mesh.triangles.Length / 3;
         }
 
+        // 静态碰撞根节点（不可见、无 Renderer、静态刚体环境，PhysX 直接参与碰撞）
+        GameObject colRoot = new GameObject("City_Colliders");
+        colRoot.transform.SetParent(root.transform, false);
+        for (int i = 0; i < staticBoxes.Count; i++)
+        {
+            StaticBoxSpec s = staticBoxes[i];
+            GameObject cgo = new GameObject("StaticBox_" + i);
+            cgo.transform.SetParent(colRoot.transform, false);
+            cgo.transform.SetPositionAndRotation(s.Center, s.Rot);
+            BoxCollider bc = cgo.AddComponent<BoxCollider>();
+            bc.isTrigger = false;
+            bc.size = s.Size;
+        }
+        st.staticBoxColliders = staticBoxes.Count;
+        Debug.Log("[City] static world colliders created: " + st.staticBoxColliders + " root=" + colRoot.name);
+
         Debug.Log("[City] meshes built: " + string.Join(",", st.meshNames.ToArray()));
         return st;
     }
@@ -1598,13 +1843,11 @@ public static class CitySceneGenerator
 
     private static void AddFlatQuad(MB b, Vector2 a, Vector2 b2, Vector2 c, Vector2 d, float y, float uvScale)
     {
-        b.Quad(new Vector3(a.x, y, a.y), new Vector3(b2.x, y, b2.y), new Vector3(c.x, y, c.y), new Vector3(d.x, y, d.y),
-            new Vector2(a.x / uvScale, a.y / uvScale), new Vector2(b2.x / uvScale, b2.y / uvScale),
-            new Vector2(c.x / uvScale, c.y / uvScale), new Vector2(d.x / uvScale, d.y / uvScale), Vector3.up);
-        // ensure underside too (huge ground viewed from above only; double-sided safe)
-        b.Quad(new Vector3(d.x, y, d.y), new Vector3(c.x, y, c.y), new Vector3(b2.x, y, b2.y), new Vector3(a.x, y, a.y),
-            new Vector2(d.x / uvScale, d.y / uvScale), new Vector2(c.x / uvScale, c.y / uvScale),
-            new Vector2(b2.x / uvScale, b2.y / uvScale), new Vector2(a.x / uvScale, a.y / uvScale), Vector3.down);
+        // 2026-12-24 几何绕序与暗面修复：原 (a,b2,c,d) 顶点序 Cross 几何法线朝 -Y（背面）却标 up 法线，又在同一 y 叠 Vector3.down 面；
+        // 在 _Cull=0 下朝上正常面与朝下暗面同深度 Z-fight，闪帧翻成纯黑面片。现只用正确朝上的绕序 (a,d,c,b2)，去掉共面下表面。
+        b.Quad(new Vector3(a.x, y, a.y), new Vector3(d.x, y, d.y), new Vector3(c.x, y, c.y), new Vector3(b2.x, y, b2.y),
+            new Vector2(a.x / uvScale, a.y / uvScale), new Vector2(d.x / uvScale, d.y / uvScale),
+            new Vector2(c.x / uvScale, c.y / uvScale), new Vector2(b2.x / uvScale, b2.y / uvScale), Vector3.up);
     }
 
     private static void AddPolygon(MB b, List<Vector2> pts, float y)
@@ -1613,15 +1856,22 @@ public static class CitySceneGenerator
         Vector2 cen = Vector2.zero;
         for (int i = 0; i < pts.Count; i++) cen += pts[i];
         cen /= pts.Count;
+        float area2 = 0f;
+        for (int i = 0; i < pts.Count; i++)
+        {
+            Vector2 q0 = pts[i], q1 = pts[(i + 1) % pts.Count];
+            area2 += q0.x * q1.y - q1.x * q0.y;
+        }
         Vector3 c3 = new Vector3(cen.x, y, cen.y);
         for (int i = 0; i < pts.Count; i++)
         {
             Vector2 p0 = pts[i];
             Vector2 p1 = pts[(i + 1) % pts.Count];
-            b.Tri(c3, new Vector3(p0.x, y, p0.y), new Vector3(p1.x, y, p1.y),
-                new Vector2(cen.x / 8f, cen.y / 8f), new Vector2(p0.x / 8f, p0.y / 8f), new Vector2(p1.x / 8f, p1.y / 8f), Vector3.up);
-            b.Tri(c3, new Vector3(p1.x, y, p1.y), new Vector3(p0.x, y, p0.y),
-                new Vector2(cen.x / 8f, cen.y / 8f), new Vector2(p1.x / 8f, p1.y / 8f), new Vector2(p0.x / 8f, p0.y / 8f), Vector3.down);
+            // 保证三角形 Cross(v1-v0, v2-v0).y > 0（朝上正面），去掉同平面 Vector3.down 共面背面
+            Vector2 pa = area2 > 0f ? p1 : p0;
+            Vector2 pb = area2 > 0f ? p0 : p1;
+            b.Tri(c3, new Vector3(pa.x, y, pa.y), new Vector3(pb.x, y, pb.y),
+                new Vector2(cen.x / 8f, cen.y / 8f), new Vector2(pa.x / 8f, pa.y / 8f), new Vector2(pb.x / 8f, pb.y / 8f), Vector3.up);
         }
     }
 
@@ -1632,15 +1882,21 @@ public static class CitySceneGenerator
         for (int i = 0; i < pts.Count; i++) cen += pts[i];
         cen /= pts.Count;
 
-        // roof
+        // roof：保证每个扇形三角形几何绕序法线为 +Y（从上方看为正面），去掉同高度叠放的 down 共面背面（消除屋顶共面暗面闪烁并省一半屋顶三角形）
         Vector3 cTop = new Vector3(cen.x, h, cen.y);
+        float roofArea2 = 0f;
+        for (int i = 0; i < pts.Count; i++)
+        {
+            Vector2 q0 = pts[i], q1 = pts[(i + 1) % pts.Count];
+            roofArea2 += q0.x * q1.y - q1.x * q0.y;
+        }
         for (int i = 0; i < pts.Count; i++)
         {
             Vector2 p0 = pts[i], p1 = pts[(i + 1) % pts.Count];
-            roof.Tri(cTop, new Vector3(p0.x, h, p0.y), new Vector3(p1.x, h, p1.y),
-                new Vector2(cen.x / 10f, cen.y / 10f), new Vector2(p0.x / 10f, p0.y / 10f), new Vector2(p1.x / 10f, p1.y / 10f), Vector3.up);
-            roof.Tri(cTop, new Vector3(p1.x, h, p1.y), new Vector3(p0.x, h, p0.y),
-                new Vector2(cen.x / 10f, cen.y / 10f), new Vector2(p1.x / 10f, p1.y / 10f), new Vector2(p0.x / 10f, p0.y / 10f), Vector3.down);
+            Vector2 pa = roofArea2 > 0f ? p1 : p0;
+            Vector2 pb = roofArea2 > 0f ? p0 : p1;
+            roof.Tri(cTop, new Vector3(pa.x, h, pa.y), new Vector3(pb.x, h, pb.y),
+                new Vector2(cen.x / 10f, cen.y / 10f), new Vector2(pa.x / 10f, pa.y / 10f), new Vector2(pb.x / 10f, pb.y / 10f), Vector3.up);
         }
 
         // walls with outward normals

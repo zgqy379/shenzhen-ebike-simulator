@@ -86,16 +86,21 @@ public static class BuildScript
     static void Build(string label, BuildTarget target, string outPath)
     {
         ConfigurePlayer(target);
+        // 所有平台统一重建 ConfigBundle（此前只有 W3/WebGL 重建，普通 Windows/Android 会打包过期规则配置）
+        if (!ConfigBundleBuilder.Build())
+            throw new InvalidOperationException("[BUILD] 配置 bundle 生成失败，取消构建：" + label);
         var scenes = EnabledScenes();
         if (scenes.Length == 0) throw new Exception("没有可构建的场景");
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath)));
         Debug.Log($"[BUILD] {label} 开始：target={target} scenes={string.Join(", ", scenes)} out={outPath}");
+        if (target == BuildTarget.Android) CleanAndroidSplitStaging();
         var opts = new BuildPlayerOptions
         {
             scenes = scenes,
             locationPathName = outPath,
             target = target,
-            options = BuildOptions.None
+            // CleanBuildCache 清理 Player 序列化数据缓存，配合分片暂存清理，避免增量构建残留上一轮 *.splitN 尾部片导致启动 lseek 死循环
+            options = target == BuildTarget.Android ? BuildOptions.CleanBuildCache : BuildOptions.None
         };
         var report = BuildPipeline.BuildPlayer(opts);
         var sum = report.summary;
@@ -105,6 +110,67 @@ public static class BuildScript
             // 交互式编辑器下 Exit 会直接杀掉编辑器实例，只在批处理模式退出。
             if (Application.isBatchMode) EditorApplication.Exit(1);
             else Debug.LogError("[BUILD] 构建失败（交互式编辑器不退出）。");
+        }
+        else
+        {
+            PostProcessPackageCompliance(target, outPath);
+        }
+    }
+
+    // 团结增量构建只覆盖同名文件、不删除 src/main/assets/bin/Data 里上一轮的尾部 *.splitN 分片。
+    // 当资源总量缩小导致片数减少时，多余旧片会与本轮新片拼成偏移错乱的序列化文件（如 globalgamemanagers.assets），
+    // Android 启动时 Loading.AsyncRead 在 lseek/ftell 间死循环、0 C# 日志、甚至拖死 WMS 触发系统 Watchdog。这里在 Android 构建前强制清理。
+    static void CleanAndroidSplitStaging()
+    {
+        string[] dirs =
+        {
+            Path.Combine("Library", "Bee", "artifacts", "Android", "Split"),
+            Path.Combine("Library", "Bee", "Android", "Prj", "IL2CPP", "Gradle", "tuanjieLibrary", "src", "main", "assets", "bin", "Data")
+        };
+        foreach (string d in dirs)
+        {
+            try
+            {
+                if (Directory.Exists(d)) { Directory.Delete(d, true); Debug.Log("[BUILD] 已清理 Android 分片暂存缓存：" + d); }
+            }
+            catch (Exception e) { Debug.LogWarning("[BUILD] 清理分片缓存失败（继续构建）：" + d + " " + e.Message); }
+        }
+    }
+
+    // P0 发布合规：删掉名字明确写 DoNotShip 的 Burst 调试信息目录；并在独立包内硬性核对许可全文随包。
+    static void PostProcessPackageCompliance(BuildTarget target, string outPath)
+    {
+        string fullOut = Path.GetFullPath(outPath);
+        string dir = Directory.Exists(fullOut) ? fullOut : Path.GetDirectoryName(fullOut);
+        if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return;
+
+        foreach (string burstDir in Directory.GetDirectories(dir, "*_BurstDebugInformation_DoNotShip", SearchOption.TopDirectoryOnly))
+        {
+            try { Directory.Delete(burstDir, true); Debug.Log("[BUILD] 已删除 DoNotShip 目录：" + burstDir); }
+            catch (Exception e) { Debug.LogWarning("[BUILD] 清理 DoNotShip 失败：" + e.Message); }
+        }
+
+        // 桌面平台（Windows/Mac/Linux）检查真实 StreamingAssets 文件夹内容；Android/WebGL/OH 的 StreamingAssets 被打进容器内
+        string[] saDirs = Directory.GetDirectories(dir, "StreamingAssets", SearchOption.AllDirectories);
+        if (target == BuildTarget.StandaloneWindows64 || target == BuildTarget.StandaloneOSX || target == BuildTarget.StandaloneLinux64)
+        {
+            if (saDirs.Length == 0) throw new Exception("[BUILD] 桌面构建产物中找不到 StreamingAssets 目录：" + dir);
+            string[] required =
+            {
+                "THIRD_PARTY_NOTICES.txt",
+                "LICENSE.txt",
+                "LICENSE_stability_community.txt",
+                "Fonts/SmileySans-OFL.txt",
+                "Fonts/Barlow-OFL.txt",
+                "Fonts/NotoSansSC-LICENSE.txt"
+            };
+            foreach (string rel in required)
+            {
+                string p = Path.Combine(saDirs[0], rel.Replace('/', Path.DirectorySeparatorChar));
+                if (!File.Exists(p) || new FileInfo(p).Length < 100)
+                    throw new Exception("[BUILD] 许可合规门禁失败，产物缺少随包许可文件：" + p);
+            }
+            Debug.Log("[BUILD] 许可全文随包校验通过：6/6 文件存在于 " + saDirs[0]);
         }
     }
 

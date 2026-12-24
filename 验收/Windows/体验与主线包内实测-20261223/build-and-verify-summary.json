@@ -1,0 +1,45 @@
+{
+  "packageExe": "C:\\szdq-build\\win-60fix-v2-dist\\ShenzhenEbikeSim.exe",
+  "packageExeNote": "主仓 E:\\深圳电鸡模拟器\\game 直接构建产物（输出目录重定向到 C 盘以节省 E 盘空间）",
+  "buildDurationSec": 565.5,
+  "result": "Succeeded",
+  "errorCSCount": 0,
+  "buildLogPath": "C:\\szdq-build\\build-logs\\win-60fix-v2-build.log",
+  "runMode": "纯 CLI 参数（-experience-evidence= / -mainline-evidence=），进程环境无任何 SZDQ_* 变量，真实主菜单 -> gm.StartCity()",
+  "probes": {
+    "ExperiencePolishEvidence": {
+      "pass": true,
+      "passed": 27,
+      "total": 27,
+      "exitCode": 0,
+      "flashLumaPass": true,
+      "flashPeakRatio": 1.1836
+    },
+    "CityMainlineEvidence": {
+      "pass": true,
+      "passed": 35,
+      "total": 35,
+      "exitCode": 0
+    },
+    "winIterationReview": {
+      "pass": true,
+      "rc": 0,
+      "passed": 78,
+      "total": 78,
+      "runLogNote": "check_runs 使用显式传入的完整五段 run-p6-spring/storm 快照日志，报告中如实标 crossVersionSnapshot（58 事件历史快照）；当期 100 事件由包内 City 探针 ExperiencePolish(27) 与 CityMainline(35) 及 WinEventProbe(25) 实测"
+    }
+  },
+  "reviewSummaryFromLatest": {
+    "pass": null,
+    "total": 78,
+    "passed": 78,
+    "generatedAt": null,
+    "metricsBuild": {
+      "log": "win-60fix-v2-build.log",
+      "result": "Succeeded",
+      "errorCS": 0
+    },
+    "runsCrossVersion": null
+  },
+  "archivedAt": "2026-12-23 21:12:12"
+}

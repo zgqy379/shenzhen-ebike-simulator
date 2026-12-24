@@ -1,0 +1,113 @@
+{
+  "stage": "Pass6-URP-LUT-root-cause-and-AB-A",
+  "date": "2026-12-23",
+  "operator": "Doubao-Takeover60Fix",
+  "build": {
+    "apkName": "ShenzhenEbikeSim-arm64-x86_64.apk",
+    "apkSize": 101794845,
+    "apkSha256": "ec46b97fda544d853d3eed110d77f576e52453973d1893a8eb0f28f671a8473f",
+    "resultSucceeded": true,
+    "buildDurationSec": 562.8,
+    "note": "Pass 6 diagnostic probe APK (probe triggered by external render_diag.flag, not active in normal startup)."
+  },
+  "runtimeEnvironment": {
+    "device": "Android Emulator sz_ebike_api37 (API 37 x86_64, SwiftShader, GLES3)",
+    "selectedQualityTier": "smooth (GraphicsQualityDirector auto benchmark measured fps=4.1 and switched pipeline to URP_Smooth)",
+    "activeColorGradingMode": "HighDynamicRange (cg=HighDynamicRange in URP_Smooth asset)"
+  },
+  "liveObservations": {
+    "Q0-off-hdr": {
+      "mode": 0,
+      "screenLog": "meanRGB=(254,254,254) luma=254.0 std=12.3 whiteFrac=0.993 saved:63061",
+      "lutLog": "size=1024x32 fmt=R16G16B16A16_SFloat meanRGB=(235.2,235.2,235.2) whiteFrac=0.923 blackFrac=0.077 meanHorizStep=3.04 corners=(255,255,255),(255,255,255),(255,255,255),mid=(0,0,0)",
+      "visualRead": "3D screen is pure white behind HUD/touch buttons; raw LUT image shows large white regions + comb-like vertical black stripes + bottom black block (uninitialized/unwritten GPU memory signature)."
+    },
+    "Q1-urpLutMat-nofeedback": {
+      "mode": 1,
+      "executedDraws": 0,
+      "whyNotExecuted": "GetLutPassObj BFS over ScriptableRenderer private fields via reflection failed to locate ColorGradingLutPass instance on IL2CPP Android player (fmtInfo=[lpNull]); material remained null and pass returned early.",
+      "conclusion": "Q1 neither proves nor disproves clean rewrite with URP original material; it proved deep private-field reflection is unreliable in IL2CPP builds, so production fix avoids reflection completely."
+    },
+    "Q2-cpuLut-nofeedback": {
+      "mode": 2,
+      "method": "Independent CPU-built LUT Texture2D written into active _InternalGradingLut RT via cmd.Blit(cpuTex, lutRt) while post-processing remains ON",
+      "draws": 19,
+      "screenLog": "meanRGB=(121.0,111.3,114.5) luma=113.6 std=43.2 whiteFrac=0.000 draws=19 saved:574827",
+      "lutLog": "meanRGB=(125.1,125.1,125.1) whiteFrac=0.022 blackFrac=0.007 meanHorizStep=2.74 corners=(0,120,0),(255,0,0),(255,120,255),mid=(0,120,120)",
+      "visualRead": "PASS: full crisp natural-color City 3D with post-processing ON (lane yellow lines, red/white street sign, storefront windows, trees, rider on e-bike, white van, pedestrians) plus legible HUD and 5 touch buttons. Raw LUT is smooth continuous 32^3 strip."
+    },
+    "Q3-off-restored": {
+      "mode": 0,
+      "result": "Immediately reverted to pure-white 3D (luma=254.0, saved 63061B) and broken LUT (whiteFrac=0.923, mid=(0,0,0)).",
+      "conclusion": "Strict A-B-A reversibility proves UberPost sampling and post-processing chain work normally once valid LUT bytes exist in _InternalGradingLut; failure is isolated to URP's own ColorGradingLutPass write step (BlitCameraTexture source==destination feedback binding with ClearFlag.None on GLES3 SwiftShader)."
+    },
+    "Q4-not-completed": {
+      "observation": "After switching QualitySettings.renderPipeline to URP_Cinema (renderer UniversalRenderer_Cinema with WinSSAO + WinPlanarReflection features), app (PID 3403) stopped emitting new [RenderDiag] logs and Q4/Q5 summary never saved.",
+      "suspectedCauseUnproven": "SwiftShader rendering stall on WinPlanarReflection/WinSSAO or pipeline switch; not proven (process stayed alive)."
+    }
+  },
+  "emulatorAndProbeGaps": [
+    "Raw device logcat from Pass 6 runtime was lost when emulator exited; numeric stats above are verbatim values recorded from live logcat collection during the session before emulator exit.",
+    "Both emulator disappearances during background tasks occurred with no Windows Application Error event and clean qemu stderr (last line normal 'Boot completed in 55295 ms'). Root cause: emulator was spawned as descendant of harness background shell Job Object; stopping/reaping that background task closed the Job Object and killed the whole process tree (TaskStop also returned 'kill sandbox processes failed'). Pass 7+ launches emulator/build with CREATE_BREAKAWAY_FROM_JOB from short foreground command."
+  ],
+  "imageStatsOnArchivedFiles": {
+    "lutvis-Q0-off-hdr.png": {
+      "size": [
+        1024,
+        128
+      ],
+      "bytes": 2296,
+      "meanRGB": [
+        235.25,
+        235.25,
+        235.25
+      ],
+      "meanLuma": 235.25,
+      "whiteFrac": 0.9225
+    },
+    "lutvis-Q2-cpuLut-nofeedback.png": {
+      "size": [
+        1024,
+        128
+      ],
+      "bytes": 2446,
+      "meanRGB": [
+        125.06,
+        125.06,
+        125.06
+      ],
+      "meanLuma": 125.06,
+      "whiteFrac": 0.0305
+    },
+    "Q0-off-hdr.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 63061,
+      "meanRGB": [
+        227.1,
+        229.05,
+        228.82
+      ],
+      "meanLuma": 228.44,
+      "whiteFrac": 0.8045
+    },
+    "Q2-cpuLut-nofeedback.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 574827,
+      "meanRGB": [
+        118.95,
+        116.18,
+        118.24
+      ],
+      "meanLuma": 117.24,
+      "whiteFrac": 0.0015
+    }
+  },
+  "isProductionFixEvidence": false,
+  "nextStep": "Production default GlesLutSafeGradingFeature (GLES3 only, no private reflection, clean _BlitTexture binding) must pass official tools/verify_android_touch_telemetry.py without any probe flag."
+}

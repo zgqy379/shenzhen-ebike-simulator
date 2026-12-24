@@ -56,6 +56,12 @@ public class RiderController : MonoBehaviour
     [Tooltip("推行时超限回落减速度，m/s²（web/play/src/sim.js 439 行 4.5）。")]
     public float pushOverLimitDecelMps2 = 4.5f;
 
+    [Tooltip("步行推车速度上限 km/h（需求 4.2：推行是人在推车，不是车自己跑；默认 4 km/h）。")]
+    public float pushWalkSpeedKmh = 4.0f;
+
+    [Tooltip("推行时松开油门（不再往前推车）的减速度 m/s²：松手即停，绝不自走。")]
+    public float pushIdleDecelMps2 = 1.5f;
+
     [Header("分路段横向钳制（P2 · S5 深巷收窄，Web sim.js 460–466 行）")]
     [Tooltip("打开后把车横向限制在 lateralMinX..lateralMaxX 内，碰边立刻限速 lateralEdgeSpeedCapMs。")]
     public bool lateralClampEnabled = false;
@@ -94,6 +100,17 @@ public class RiderController : MonoBehaviour
     [Range(0f, 100f)]
     public float batteryPercent = 100f;
 
+    [Header("电量与欠费规则（需求 4.2：电量 <15% 省电限速 15，0% 只能推车；钱包 <0 只能推车）")]
+    public bool enforceBatteryRules = true;
+    public float batteryEcoThreshold = 15f;
+    public float batteryEcoSpeedLimitKmh = 15f;
+
+    [Tooltip("钱包欠费（钱包 <0）时只能推车，由玩法层每帧写入。")]
+    public bool walletDebtPush = false;
+
+    [Tooltip("开启后给正前方加近距离障碍减速射线，避免速度直控硬顶墙面（City 主线开启；M0 默认关闭保持旧行为）。")]
+    public bool obstacleSlowdownEnabled = false;
+
     [Header("路段边界（M0 场景由生成器注入；默认关闭，M1 路段按需开启）")]
     [Tooltip("打开后把车限制在 boundsMinXZ..boundsMaxXZ 内；碰到边界速度清零，避免开出 200m 路段进入虚空。")]
     public bool clampToBounds = false;
@@ -129,6 +146,12 @@ public class RiderController : MonoBehaviour
     private bool _configured;
     private float _initialBatteryPercent;
     private Vector3 _lastFixedPos; // 上一物理步的位置（里程/耗电按真实位移累计，不用内部车速积分）
+    private float _lastImpactAt = -10f;
+    private bool _pendingImpactStop;
+    private float _autoReverseMs; // 仅自动循迹脱困使用：低速受控倒车速度（m/s），手动驾驶不触发
+
+    /// <summary>硬碰撞回调（相对速度 ≥3.5 m/s 且距上次 ≥2 s）：参数为相对速度 m/s 与碰撞体名。</summary>
+    public System.Action<float, string> HardImpact;
 
     // ---------------- 对外只读状态（HUD、电机声、验收脚本都读这里） ----------------
 
@@ -187,16 +210,60 @@ public class RiderController : MonoBehaviour
         }
     }
 
-    /// <summary>当前生效的最高车速 km/h：新国标硬上限与分路段限速取小（未启用分路段规则时即 maxSpeedKmh）。</summary>
+    /// <summary>当前生效的最高车速 km/h：新国标 25 硬上限、分路段限速、省电限速、步行推车限速取最小。</summary>
     public float EffectiveMaxSpeedKmh
     {
-        get { return sectionLimitKmh > 0f ? Mathf.Min(maxSpeedKmh, sectionLimitKmh) : maxSpeedKmh; }
+        get { return ComputeMaxSpeedMs() * 3.6f; }
     }
 
-    /// <summary>是否处于 S4 推行模式（电门无效、自动推行、不耗电）。</summary>
+    public float ComputeMaxSpeedMs()
+    {
+        float vKmh = maxSpeedKmh;
+        if (sectionLimitKmh > 0f) vKmh = Mathf.Min(vKmh, sectionLimitKmh);
+        if (IsWalkPushOnly) vKmh = Mathf.Min(vKmh, pushWalkSpeedKmh);
+        else if (IsBatteryEco) vKmh = Mathf.Min(vKmh, batteryEcoSpeedLimitKmh);
+        return Mathf.Max(0f, Mathf.Min(25f, vKmh) / 3.6f);
+    }
+
+    public void SetBatteryPercent(float value)
+    {
+        batteryPercent = Mathf.Clamp(value, 0f, 100f);
+    }
+
+    /// <summary>走廊横向纠偏专用：只改位置与里程基准点，不清速度、不虚增里程。</summary>
+    public void PlaceAtPosition(Vector3 pos)
+    {
+        if (_rb != null) _rb.position = pos;
+        transform.position = pos;
+        _lastFixedPos = pos;
+    }
+
+    public void DampenSpeed(float factor)
+    {
+        float f = Mathf.Clamp01(factor);
+        _speedMs *= f;
+        if (_rb != null) _rb.velocity = new Vector3(_rb.velocity.x * f, _rb.velocity.y, _rb.velocity.z * f);
+    }
+
+    /// <summary>是否处于步行推车状态（路段推行、0% 电量只能推车或钱包欠费只能推车）。</summary>
     public bool PushMode
     {
-        get { return pushMode; }
+        get { return IsWalkPushOnly; }
+    }
+
+    public bool IsBatteryEco
+    {
+        get { return enforceBatteryRules && batteryPercent < batteryEcoThreshold && batteryPercent > 0.001f; }
+    }
+
+    public bool IsBatteryDepleted
+    {
+        get { return enforceBatteryRules && batteryPercent <= 0.001f; }
+    }
+
+    public bool IsWalkPushOnly
+    {
+        get { return pushMode || IsBatteryDepleted || walletDebtPush; }
     }
 
     private void Awake()
@@ -222,10 +289,13 @@ public class RiderController : MonoBehaviour
     private void ConfigureBody()
     {
         if (_rb == null || _configured) return;
-        // 平面运动：不解重力、锁定 Y 位置与 X/Z 旋转，只让 Yaw 自由。
+        // 平面运动：不解重力、锁定 Y 位置与 X/Y/Z 旋转（绕 Y 偏航完全由 FixedUpdate 显式写 _rb.rotation 决定）。
+        // 必须锁 FreezeRotationY：否则运动学 AI 碰撞盒在物理求解步内施加的接触角速度会在步内积分，
+        // 让玩家被别一下后车头持续偏转撞死边界（2026-12-23 v4 实测在 x=8.00 以 0.1 km/h 顶死）。
         _rb.useGravity = false;
         _rb.constraints = RigidbodyConstraints.FreezePositionY
                           | RigidbodyConstraints.FreezeRotationX
+                          | RigidbodyConstraints.FreezeRotationY
                           | RigidbodyConstraints.FreezeRotationZ;
         _rb.interpolation = RigidbodyInterpolation.Interpolate;
         _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
@@ -238,6 +308,19 @@ public class RiderController : MonoBehaviour
     public void SetWetness(float factor)
     {
         wetnessFactor = Mathf.Clamp(factor, 1f, 2f);
+    }
+
+    // 环境湿滑独立乘数（City 主线天气事件写这里）：不覆盖 VehicleGarage 车辆预设的 wetnessFactor 基础属性。
+    private float _environmentWetnessMul = 1f;
+
+    public float EffectiveWetnessFactor
+    {
+        get { return Mathf.Max(1f, wetnessFactor * _environmentWetnessMul); }
+    }
+
+    public void SetEnvironmentWetness(float mul)
+    {
+        _environmentWetnessMul = Mathf.Clamp(mul, 1f, 2f);
     }
 
     /// <summary>
@@ -267,6 +350,13 @@ public class RiderController : MonoBehaviour
         autoThrottle = Mathf.Clamp01(throttle);
         autoBrake = Mathf.Clamp01(brake);
         autoSteer = Mathf.Clamp(steer, -1f, 1f);
+        if (!on) _autoReverseMs = 0f;
+    }
+
+    /// <summary>自动循迹二级脱困专用低速倒车（0..1.4 m/s）。设正后 FixedUpdate 以负速度推进车头朝向倒车，手动驾驶恒为 0。</summary>
+    public void SetAutoReverse(float reverseMs)
+    {
+        _autoReverseMs = Mathf.Clamp(reverseMs, 0f, 1.4f);
     }
 
     /// <summary>把车瞬移到指定位置并清零速度，供自动化用例复位。</summary>
@@ -295,6 +385,7 @@ public class RiderController : MonoBehaviour
         _throttle = 0f;
         _brake = 1f;
         _steerSmooth = 0f;
+        _autoReverseMs = 0f;
         if (_rb != null)
         {
             _rb.velocity = Vector3.zero;
@@ -323,7 +414,7 @@ public class RiderController : MonoBehaviour
         _steerSmooth = Mathf.MoveTowards(_steerSmooth, steerInput, steerRate);
 
         // 电机声的负载：只在真正给油时为正，滑行与刹车都是 0（离线结论：滑行 L=0）；S4 推行时电机不工作。
-        _driveLoad = (pushMode || suppressBatteryDrain) ? 0f : Mathf.Clamp01(_throttle);
+        _driveLoad = (IsWalkPushOnly || suppressBatteryDrain) ? 0f : Mathf.Clamp01(_throttle);
 
         // S5 收窄的显示帧兜底：FixedUpdate 开头钳一次，物理步进后还会越出 v*dt（约 3 cm），
         // 在 Update / LateUpdate 再拉回并把速度压到碰边限速，保证屏幕上的车不探出车道边线。
@@ -362,7 +453,10 @@ public class RiderController : MonoBehaviour
         Vector3 curPos = _rb != null ? _rb.position : transform.position;
         Vector3 stepDelta = curPos - _lastFixedPos;
         stepDelta.y = 0f;
-        float movedM = stepDelta.magnitude;
+        // 里程只计车头正前方的净推进投影：横向走廊纠偏位移、被横推挤让与脱困倒车均不虚增里程与耗电。
+        Vector3 fwdFlatM = transform.forward; fwdFlatM.y = 0f;
+        fwdFlatM = fwdFlatM.sqrMagnitude > 0.0001f ? fwdFlatM.normalized : Vector3.forward;
+        float movedM = Mathf.Max(0f, Vector3.Dot(stepDelta, fwdFlatM));
         _lastFixedPos = curPos;
 
         // ---- 分路段横向钳制（S5 深巷收窄；Web sim.js 460–466 行：x < xMin 或 x > xMax 时拉回并把速度压到 1.5 m/s） ----
@@ -383,32 +477,51 @@ public class RiderController : MonoBehaviour
             }
         }
 
-        // 生效最高车速：新国标硬上限与分路段限速取小（Web sim.js 422 行）。
-        float vMax = maxSpeedKmh / 3.6f;
-        if (sectionLimitKmh > 0f) vMax = Mathf.Min(vMax, sectionLimitKmh / 3.6f);
-
-        // ---- 纵向：加速 / 制动 / 滑行 / S4 推行 ----
-        if (pushMode)
+        if (_pendingImpactStop)
         {
-            // S4 步行街推行（Web sim.js 436–440 行）：电门无效；刹车可停；超限按 4.5 m/s² 回落；否则脚蹬自动加速到段限速。
+            _pendingImpactStop = false;
+            _speedMs = 0f;
+            if (_rb != null) _rb.velocity = Vector3.zero;
+        }
+
+        bool walkPush = IsWalkPushOnly;
+        bool reversing = autoDrive && !walkPush && _autoReverseMs > 0.01f;
+        float vMax = ComputeMaxSpeedMs();
+
+        // ---- 纵向：加速 / 制动 / 滑行 / 步行推车（需求 4.2 + 5.3） ----
+        if (reversing)
+        {
+            // 自动循迹二级脱困倒车：先把前向速度收净，位移在下方按负速度推进；电量/里程均不因倒车虚增。
+            _speedMs = Mathf.MoveTowards(_speedMs, 0f, 8f * dt);
+            if (_speedMs < 0.02f) _speedMs = 0f;
+        }
+        else if (walkPush)
+        {
+            // 修正旧逻辑「松手也按 0.9 m/s² 自动加速」的自走 bug：
+            // 步行推车靠玩家往前推车（throttle>0 时按推车加速度逼近步行上限 pushWalkSpeedKmh），
+            // 松开油门立刻按 pushIdleDecelMps2 减速到停；电机不工作、不耗电；电量 0% / 钱包欠费也只能走这个分支。
             if (_brake > 0f)
             {
-                float decel = (BrakeDecelMps2Dry / Mathf.Max(1f, wetnessFactor)) * _brake;
+                float decel = (BrakeDecelMps2Dry / Mathf.Max(1f, EffectiveWetnessFactor)) * _brake;
                 _speedMs = Mathf.MoveTowards(_speedMs, 0f, decel * dt);
             }
             else if (_speedMs > vMax)
             {
-                _speedMs = Mathf.Max(vMax, _speedMs - pushOverLimitDecelMps2 * dt);
+                _speedMs = Mathf.MoveTowards(_speedMs, vMax, pushOverLimitDecelMps2 * dt);
+            }
+            else if (_throttle > 0f)
+            {
+                _speedMs = Mathf.Min(vMax, _speedMs + pushAccelMps2 * _throttle * dt);
             }
             else
             {
-                _speedMs = Mathf.Min(vMax, _speedMs + pushAccelMps2 * dt);
+                _speedMs = Mathf.MoveTowards(_speedMs, 0f, Mathf.Max(rollingResistance, pushIdleDecelMps2) * dt);
             }
         }
         else if (_brake > 0f)
         {
             // 湿滑让制动距离变长：减速度按 wetnessFactor 折算，干地基准由验收表反推。
-            float decel = (BrakeDecelMps2Dry / Mathf.Max(1f, wetnessFactor)) * _brake;
+            float decel = (BrakeDecelMps2Dry / Mathf.Max(1f, EffectiveWetnessFactor)) * _brake;
             _speedMs = Mathf.MoveTowards(_speedMs, 0f, decel * dt);
         }
         else if (_throttle > 0f)
@@ -426,20 +539,52 @@ public class RiderController : MonoBehaviour
 
         // ---- 横向：转弯半径受横向加速度上限约束 ----
         // R = max(最小转弯半径, v²/a_lat_max)；低速时由最小转弯半径兜底，高速时由抓地力兜底。
-        float aLatLimit = Mathf.Max(0.3f, lateralAccelLimitDry / Mathf.Max(1f, wetnessFactor));
+        float aLatLimit = Mathf.Max(0.3f, lateralAccelLimitDry / Mathf.Max(1f, EffectiveWetnessFactor));
         float radius = Mathf.Max(minTurnRadiusM, (_speedMs * _speedMs) / aLatLimit);
-        float yawRate = (_steerSmooth * _speedMs) / Mathf.Max(0.05f, radius); // rad/s
+        float yawRate = (_steerSmooth * (reversing ? -_autoReverseMs : _speedMs)) / Mathf.Max(0.05f, radius); // rad/s（倒车时轮转角符号自然反相）
         float yawDelta = yawRate * Mathf.Rad2Deg * dt;
 
         // ---- 位移与旋转 ----
         Vector3 forward = transform.forward;
-        Vector3 velocity = forward * _speedMs;
+        if (obstacleSlowdownEnabled && _rb != null && _speedMs > 0.05f)
+        {
+            // City 街墙/建筑碰撞体是静态刚体环境：给正前方加贴近障碍的减速保护，杜绝速度直控硬顶墙穿模。
+            Vector3 origin = _rb.position + Vector3.up * 0.55f;
+            float checkDist = Mathf.Max(0.9f, _speedMs * dt + 0.8f);
+            RaycastHit hit;
+            if (Physics.Raycast(origin, forward, out hit, checkDist, ~0, QueryTriggerInteraction.Ignore)
+                && hit.transform != null && !hit.transform.IsChildOf(transform) && hit.rigidbody != _rb)
+            {
+                float allowedMs = Mathf.Max(0f, (hit.distance - 0.8f) / Mathf.Max(0.001f, dt));
+                if (_speedMs > allowedMs) _speedMs = Mathf.MoveTowards(_speedMs, allowedMs, 30f * dt);
+            }
+        }
+        float moveSpeedMs = reversing ? -_autoReverseMs : _speedMs;
+        if (reversing && _rb != null)
+        {
+            // 后方 0.56 m 内有静态墙/建筑碰撞体时不继续倒退（防止脱困倒车把车倒进街墙/护栏）
+            Vector3 backOrigin = _rb.position + Vector3.up * 0.55f;
+            RaycastHit[] rHits = Physics.RaycastAll(backOrigin, -forward, 0.62f, ~0, QueryTriggerInteraction.Ignore);
+            for (int ri = 0; ri < rHits.Length; ri++)
+            {
+                Collider rc = rHits[ri].collider;
+                if (rc == null || rc.transform.IsChildOf(transform) || rc.attachedRigidbody == _rb) continue;
+                if (rHits[ri].distance < 0.56f) { moveSpeedMs = 0f; break; }
+            }
+        }
+        Vector3 velocity = forward * moveSpeedMs;
+        // 速度直控模型下偏航只由转向输入决定：每物理步先清零物理碰撞残余的绕 Y 角速度。
+        // 原因：angularDrag=0 且原代码只在 yawDelta!=0 时 MoveRotation，从不清理碰撞冲量带来的 angularVelocity.y，
+        // 运动学 AI 碰撞盒（isKinematic=true）撞击后会让车永久自转画圈，按 |位移| 累计的假里程在 S2/S3 就提前触发终点结算。
+        _rb.angularVelocity = Vector3.zero;
         _rb.velocity = new Vector3(velocity.x, 0f, velocity.z);
 
         if (Mathf.Abs(yawDelta) > 0.0001f)
         {
+            // FreezeRotationY 约束下用显式位姿赋值（直接设 rotation 不受速度积分约束限制，同 Teleport 用法）。
             Quaternion targetRot = Quaternion.Euler(0f, yawDelta, 0f) * _rb.rotation;
-            _rb.MoveRotation(targetRot);
+            _rb.rotation = targetRot;
+            transform.rotation = targetRot;
         }
 
         // ---- 倾角：由侧向加速度决定，封顶 18° ----
@@ -459,9 +604,25 @@ public class RiderController : MonoBehaviour
         // ---- 里程与电量（按真实位移，见 FixedUpdate 开头的 movedM） ----
         DistanceMeters += movedM;
         // 推行路段不耗电（Web sim.js 470–471 行：if (!sec.push) 才扣电量）。
-        if (!suppressBatteryDrain && batteryDrainPercentPerKm > 0f)
+        if (!suppressBatteryDrain && !walkPush && batteryDrainPercentPerKm > 0f)
         {
             batteryPercent = Mathf.Clamp(batteryPercent - (movedM / 1000f) * batteryDrainPercentPerKm, 0f, 100f);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision == null) return;
+        float rv = collision.relativeVelocity.magnitude;
+        if (rv >= 3.5f && Time.time - _lastImpactAt >= 2f)
+        {
+            _lastImpactAt = Time.time;
+            _pendingImpactStop = true;
+            if (HardImpact != null)
+            {
+                string other = collision.collider != null ? collision.collider.gameObject.name : "unknown";
+                HardImpact.Invoke(rv, other);
+            }
         }
     }
 }

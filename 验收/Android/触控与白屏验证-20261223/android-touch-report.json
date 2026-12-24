@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-23 01:23:43",
+  "apk": "E:\\深圳电鸡模拟器\\game\\Build\\Android-60fix\\ShenzhenEbikeSim-arm64-x86_64.apk",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "apk.installSuccess",
+      "ok": true,
+      "detail": "Performing Streamed Install\r\nSuccess"
+    },
+    {
+      "name": "mainMenu.primaryButtonLocated",
+      "ok": false,
+      "detail": "display=720x1280 tealBtnCenter=(None,None) waitedSec=None"
+    },
+    {
+      "name": "touch.layerBootedOnAndroid",
+      "ok": false,
+      "detail": "TouchControls log lines=0 sample=none"
+    },
+    {
+      "name": "touch.throttleRectLogged",
+      "ok": false,
+      "detail": "throttleCenter=(633,1088) brakeCenter=(503,1100) screen=720x1280"
+    },
+    {
+      "name": "touch.throttleProducesPositiveVehicleSpeedTelemetry",
+      "ok": false,
+      "detail": "TouchTelemetry samples=0 peakSpeedKmh=0.00 maxDistM=0.00 tail=[]"
+    },
+    {
+      "name": "touch.buttonVisiblyRenderedInScreenshot",
+      "ok": false,
+      "detail": "throttle pad RGB pressed=[0.0, 0.0, 0.0] before=[0.0, 0.0, 0.0]"
+    },
+    {
+      "name": "render3d.urpLitLinksAndSceneNotWhite",
+      "ok": false,
+      "detail": "uniformExceedLogs=0 viewport3d meanLuma=32.31 std=0.00 meanRGB=[35.0, 31.0, 32.0]（触控子项 pass=False，3D 单独判定不混淆）"
+    }
+  ],
+  "pass": false,
+  "initialDisplay": [
+    720,
+    1280
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 5158\r\nWaitTime: 5320\r\nComplete\r\n",
+  "landscapeDisplay": [
+    720,
+    1280
+  ],
+  "cityReadyWaitSec": 180,
+  "actualFramebufferSize": [
+    1280,
+    720
+  ],
+  "touchTelemetry": {
+    "samples": 0,
+    "peakSpeedKmh": 0.0,
+    "maxDistM": 0.0,
+    "tail": []
+  },
+  "shaderUniformIssuesCount": 0,
+  "shaderUniformSample": [],
+  "viewport3dStats": {
+    "meanRgb": [
+      35.0,
+      31.0,
+      32.0
+    ],
+    "meanLuma": 32.31,
+    "meanStddev": 0.0
+  },
+  "render3dPass": false,
+  "touchLoopPass": false
+}

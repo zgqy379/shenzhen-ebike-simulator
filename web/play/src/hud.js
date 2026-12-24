@@ -13,7 +13,7 @@ export function createHud(cfg) {
     clock: $('clock'), weatherName: $('weather-name'), routeFill: $('route-fill'),
     routePos: $('route-pos'), routeDest: $('route-dest'), routeZone: $('route-zone'), routeHint: $('route-hint'), routeTitle: $('route-title'), pushBadge: $('push-badge'), eco: $('eco-badge'),
     banner: $('event-banner'), evCat: $('event-cat'), evName: $('event-name'), evTimer: $('event-timer'),
-    evTitle: $('event-title'), evDesc: $('event-desc'), evChoices: $('event-choices'),
+    evTitle: $('event-title'), evDesc: $('event-desc'), evChoices: $('event-choices'), evMicroFeedback: $('event-micro-feedback'),
     toast: $('toast'), flash: $('flash'),
     resultKicker: $('result-kicker'), resultEnding: $('result-ending'), resultSub: $('result-sub'),
     resultStats: $('result-stats'), resultChronicle: $('result-chronicle'),
@@ -192,13 +192,27 @@ export function createHud(cfg) {
     },
     showShop(choice) {
       if (!el.shopScreen || !choice || !choice.shop) return;
+      const shopBatteryNow = arguments.length > 1 && typeof arguments[1] === 'number' ? arguments[1] : 0;
       const s = choice.shop;
       el.shopName.textContent = s.name;
-      el.shopDesc.textContent = `${choice.options.length - 1} 种可选 · 主食 / 小吃 / 饮料各有不同价格、心态与耗时。停好车，再决定要不要来一份。`;
+      el.shopDesc.textContent = `${choice.options.length - 1} 种可选 · 可买吃食也可在下方换电柜付费换电（¥8 回满，按 B 键）。停车慢慢选。`;
       el.shopChoices.innerHTML = choice.options.map((o, i) => `<button class="shop-choice" data-shop-choice="${i}"><span><strong>${o.label}</strong><small>${o.desc}</small></span><b>${o.cost ? '¥' + o.cost : '不买'}</b></button>`).join('');
       el.shopChoices.querySelectorAll('[data-shop-choice]').forEach(b => b.addEventListener('click', () => fire('shopChoose', Number(b.dataset.shopChoice))));
+      // 店铺换电柜按钮放在 #shop-choices 容器外，避免改变商品选项数量选择器；支持键盘 B 键或点击
+      if (el.shopScreen && !el.shopScreen.querySelector('#btn-shop-swap')) {
+        const sb = document.createElement('button');
+        sb.id = 'btn-shop-swap';
+        sb.type = 'button';
+        sb.className = 'shop-swap-btn';
+        sb.style.cssText = 'margin-top:8px;width:100%;min-height:44px;cursor:pointer;border-radius:8px;border:1px solid rgba(255,176,32,0.5);background:rgba(255,176,32,0.14);color:#FFD479;font-size:13px;font-weight:600;';
+        sb.addEventListener('click', () => fire('shopSwap'));
+        el.shopChoices.insertAdjacentElement('afterend', sb);
+      }
+      const sbEl = el.shopScreen ? el.shopScreen.querySelector('#btn-shop-swap') : null;
+      if (sbEl) sbEl.textContent = `换电柜换电（回满 100% · ¥8 · 按 B 键） · 当前电量 ${Math.round(shopBatteryNow)}%`;
+      const wasHidden = el.shopScreen.classList.contains('hidden');
       el.shopScreen.classList.remove('hidden');
-      try { const f = el.shopChoices.querySelector('button'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
+      if (wasHidden) { try { const f = el.shopChoices.querySelector('button'); if (f) f.focus({ preventScroll: true }); } catch (e) {} }
     },
     hideShop() { if (el.shopScreen) el.shopScreen.classList.add('hidden'); },
     setPhotoUI(on, count = 0) {
@@ -276,6 +290,9 @@ export function createHud(cfg) {
     renderActiveEvent(active, beat) {
       if (!el.banner) return;
       el.banner.classList.remove('hidden');
+      el.banner.dataset.micro = '0';
+      el.banner.dataset.bannerKey = '';
+      if (el.evMicroFeedback) { el.evMicroFeedback.hidden = true; el.evMicroFeedback.textContent = ''; }
       const d = active.doc || {};
       el.banner.dataset.cat = d.category || 'rule';
       el.evCat.textContent = d.categoryLabel || ({ rule: '规则类', traffic: '交通类', weather: '天气类', people: '人物类', accident: '意外类', scenery: '风景类' }[d.category] || '事件');
@@ -283,7 +300,7 @@ export function createHud(cfg) {
       el.evTitle.textContent = d.name || active.id;
       el.evDesc.textContent = (d.feedback && d.feedback.subtitle) || (d.trigger && d.trigger.conditions && d.trigger.conditions[0]) || d.name || '';
       el.evTimer.textContent = `${Math.max(0, active.timer).toFixed(1)}s`;
-      if (el.banner.dataset.eventId !== active.id) {
+      if (el.banner.dataset.eventId !== active.id || el.evChoices.querySelector('.ev-micro')) {
         el.banner.dataset.eventId = active.id;
         el.evChoices.innerHTML = active.choices.map((c, i) =>
           `<button class="ev-choice" data-choice="${i}"><kbd>${i + 1}</kbd><span class="ev-body"><span class="ev-label">${c.label}</span><small>${c.consequence || ''}</small></span></button>`).join('');
@@ -300,12 +317,50 @@ export function createHud(cfg) {
       el.evTitle.textContent = d.name || banner.title || banner.id;
       el.evDesc.textContent = banner.desc || d.feedback && d.feedback.subtitle || '';
       el.evTimer.textContent = `${Math.max(0, banner.timer).toFixed(1)}s`;
-      if (el.banner.dataset.eventId !== banner.id || el.evChoices.childElementCount) {
+      const mrs = Array.isArray(banner.microResponses) ? banner.microResponses : [];
+      const bKey = `${banner.id}#${banner.uid || 0}#${mrs.length}`;
+      el.banner.dataset.micro = mrs.length > 0 ? '1' : '0';
+      if (el.banner.dataset.bannerKey !== bKey) {
+        el.banner.dataset.bannerKey = bKey;
         el.banner.dataset.eventId = banner.id;
         el.evChoices.innerHTML = '';
+        for (let i = 0; i < mrs.length; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ev-micro';
+          b.dataset.microIdx = String(i);
+          b.setAttribute('aria-label', `微应对：${mrs[i].action}（不影响事件结果）`);
+          const kbd = document.createElement('kbd');
+          kbd.textContent = String(i + 1);
+          const span = document.createElement('span');
+          span.textContent = mrs[i].action;
+          b.appendChild(kbd);
+          b.appendChild(span);
+          b.addEventListener('click', () => { b.blur(); fire('micro', i); });
+          el.evChoices.appendChild(b);
+        }
+      }
+      const used = banner.usedMicroIds || [];
+      el.evChoices.querySelectorAll('.ev-micro').forEach((b, i) => {
+        if (mrs[i]) b.classList.toggle('used', used.includes(mrs[i].id));
+      });
+      if (el.evMicroFeedback) {
+        const show = mrs.length > 0;
+        el.evMicroFeedback.hidden = !show;
+        if (show) el.evMicroFeedback.textContent = banner.microFeedback
+          ? `回应：${banner.microFeedback}`
+          : `微应对（按 1–${mrs.length} 或点击，不改事件结果）`;
       }
     },
-    hideEvent() { if (el.banner) { el.banner.classList.add('hidden'); el.banner.dataset.eventId = ''; el.evChoices.innerHTML = ''; } },
+    hideEvent() {
+      if (!el.banner) return;
+      el.banner.classList.add('hidden');
+      el.banner.dataset.eventId = '';
+      el.banner.dataset.bannerKey = '';
+      el.banner.dataset.micro = '0';
+      el.evChoices.innerHTML = '';
+      if (el.evMicroFeedback) { el.evMicroFeedback.hidden = true; el.evMicroFeedback.textContent = ''; }
+    },
 
     toast(text, kind = 'info', ms = 2600) {
       if (!el.toast || !text) return;

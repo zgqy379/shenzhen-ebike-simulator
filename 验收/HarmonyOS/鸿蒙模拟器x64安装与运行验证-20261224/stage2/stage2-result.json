@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-24T10:52:48",
+  "done": true,
+  "emulatorStoppedCleanly": true,
+  "invokedStage1BeforeStage2": {
+    "rc": 0,
+    "hap": "C:\\szdq-build\\oh-x64-artifacts-r3\\entry-default-x64-unsigned.hap"
+  },
+  "stage1Summary": {
+    "installed": false,
+    "failStage": "hdc_install_rejected",
+    "hasUdid": false,
+    "aaStart": null,
+    "installAttemptsCount": 1,
+    "lastInstallOut": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info\r\r\n\n"
+  },
+  "targetFound": false,
+  "gameplayVerified": false,
+  "error": "hdc_target_not_found_at_stage2",
+  "huaweiPidsBeforeStop": [],
+  "huaweiPidsAfterStop": [],
+  "androidAdbDevicesAfter": [
+    "emulator-5554\tdevice"
+  ]
+}

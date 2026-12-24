@@ -9,55 +9,81 @@
     "web/play/src/sim.js computeEnding（需求 4.4 失败与结局优先级）",
     "深圳电鸡模拟器-需求文档.md 4.4 失败与结局"
   ],
-  "note": "按 order 升序首条命中即结局。条件字段：crashesMin=摔车次数≥；batteryMax=电量≤；walletBelow=钱包<；finesMin=罚款次数≥；finesEq=罚款次数=；statusBelow=心态<；statusMin=心态≥；clockMaxMinutes=到家时刻≤（19:30=1170 分）；chronicleIncludes=见闻录含；anyOf=任一子条件；default=true 兜底。文本占位符：{clock}=HH:MM、{fines}=罚款次数。",
+  "note": "按 order 升序首条命中即结局。优先级与 Web sim.js computeEnding 一致：no-ride(摔车>=3) > fines(罚款>=2) > push-home(电量0或钱包<0) > rough(心态<30) > midnight-snack > decent > ordinary。2026-12-22 修正：旧表把 push-home 排在 fines 前，导致两次 50 元罚款后钱包 50-100=-50 先命中推车回家，罚款单在欠费/电量同时见底时不可达；现与 Web 对齐，push-home 仍在罚款<2 的欠费/零电时命中。条件字段：crashesMin=摔车次数≥；batteryMax=电量≤；walletBelow=钱包<；finesMin=罚款次数≥；finesEq=罚款次数=；statusBelow=心态<；statusMin=心态≥；clockMaxMinutes=到家时刻≤（19:30=1170 分）；chronicleIncludes=见闻录含；anyOf=任一子条件；default=true 兜底。文本占位符：{clock}=HH:MM、{fines}=罚款次数。",
   "endings": [
     {
       "order": 1,
       "id": "no-ride",
       "title": "今天不宜骑车",
-      "rule": { "crashesMin": 3 },
+      "rule": {
+        "crashesMin": 3
+      },
       "sub": "{clock} 到家，车筐歪着，裤子破了两个洞。今天先这样吧。车停好，明天再骑慢一点。"
     },
     {
       "order": 2,
-      "id": "push-home",
-      "title": "推车回家",
-      "rule": { "anyOf": [{ "batteryMax": 0 }, { "walletBelow": 0 }] },
-      "sub": "电量和钱包都见底了。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。"
+      "id": "fines",
+      "title": "罚款单",
+      "rule": {
+        "finesMin": 2
+      },
+      "sub": "一路被罚了 {fines} 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。"
     },
     {
       "order": 3,
-      "id": "fines",
-      "title": "罚款单",
-      "rule": { "finesMin": 2 },
-      "sub": "一路被罚了 {fines} 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。"
+      "id": "push-home",
+      "title": "推车回家",
+      "rule": {
+        "anyOf": [
+          {
+            "batteryMax": 0
+          },
+          {
+            "walletBelow": 0
+          }
+        ]
+      },
+      "sub": "电量和钱包都见底了。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。"
     },
     {
       "order": 4,
       "id": "rough",
       "title": "狼狈的一天",
-      "rule": { "statusBelow": 30 },
+      "rule": {
+        "statusBelow": 30
+      },
       "sub": "湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。热水器要等一会儿，先坐吧。"
     },
     {
       "order": 5,
       "id": "midnight-snack",
       "title": "夜宵局",
-      "rule": { "statusMin": 60, "finesEq": 0, "clockMaxMinutes": 1170, "chronicleIncludes": "夜宵局" },
+      "rule": {
+        "statusMin": 60,
+        "finesEq": 0,
+        "clockMaxMinutes": 1170,
+        "chronicleIncludes": "夜宵局"
+      },
       "sub": "{clock} 到家。同事已经在村口烧烤摊占好位子，这一天的疲惫有地方放了。"
     },
     {
       "order": 6,
       "id": "decent",
       "title": "体面的一天",
-      "rule": { "statusMin": 70, "finesEq": 0, "clockMaxMinutes": 1170 },
+      "rule": {
+        "statusMin": 70,
+        "finesEq": 0,
+        "clockMaxMinutes": 1170
+      },
       "sub": "{clock} 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。"
     },
     {
       "order": 7,
       "id": "ordinary",
       "title": "平凡的一天",
-      "rule": { "default": true },
+      "rule": {
+        "default": true
+      },
       "sub": "{clock} 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。"
     }
   ]

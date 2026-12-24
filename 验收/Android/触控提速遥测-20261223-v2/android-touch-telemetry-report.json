@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-23 02:53:28",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "city.enteredAndTouchLayerRectsLogged",
+      "ok": true,
+      "detail": "inCity=True menuDetected=True elapsedBeforeCitySec=222"
+    },
+    {
+      "name": "touch.layerMountedWithLoggedRects",
+      "ok": true,
+      "detail": "rects=('1189', '631', '1040', '642')"
+    },
+    {
+      "name": "touch.buttonVisiblyGreenRendered",
+      "ok": false,
+      "detail": "throttle RGB before=[53.1, 62.4, 66.6] during=[114.5, 174.0, 138.6]"
+    },
+    {
+      "name": "touch.realFingerHoldProducesVehicleSpeedAndDistance",
+      "ok": true,
+      "detail": "samples=4 peakSpeedKmh=8.98 speedInc=8.98 maxDistM=2.49 distInc=2.49 bat=[40.0, 40.0] buttonLumDelta=92.04"
+    }
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 4748\r\nWaitTime: 4998\r\nComplete\r\n",
+  "menuDetected": true,
+  "touchAlreadyInCityBeforeTap": false,
+  "touchLayerCenter": [
+    1189,
+    631
+  ],
+  "framebufferSize": [
+    1280,
+    720
+  ],
+  "touchTelemetry": {
+    "samples": 4,
+    "peakSpeedKmh": 8.98,
+    "maxDistM": 2.49,
+    "speedIncreaseFirstToLastKmh": 8.98,
+    "distIncreaseM": 2.49,
+    "batteryStartAndEnd": [
+      40.0,
+      40.0
+    ],
+    "speedSeriesSample": [
+      0.0,
+      3.11,
+      6.04,
+      8.98
+    ],
+    "distSeriesSample": [
+      0.0,
+      0.29,
+      1.13,
+      2.49
+    ]
+  },
+  "touchButtonLumBefore": 60.11,
+  "touchButtonLumDuring": 152.15,
+  "touchButtonRgbBefore": [
+    53.1,
+    62.4,
+    66.6
+  ],
+  "touchButtonRgbDuring": [
+    114.5,
+    174.0,
+    138.6
+  ],
+  "touchLoopPass": true,
+  "shaderUniformExceedCount": 1058,
+  "render3dPass": false,
+  "note": "触控闭环与 3D 渲染分开判定：touchLoopPass 只看触控层挂载+按钮可见+真实手指按住后车速/里程增长；render3dPass 单独看 uniform 超限。",
+  "pass": true
+}

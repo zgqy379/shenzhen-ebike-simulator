@@ -9,7 +9,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// P3 事件库 58 + 气候上下文 + 7 结局 · 自检探针（纯 EditMode，批处理入口 WinEventProbe.Run，无需 Play）。
+/// P3 事件库（与 Web 全量同步）+ 气候上下文 + 7 结局 · 自检探针（纯 EditMode，批处理入口 WinEventProbe.Run，无需 Play）。
 ///
 /// 取证内容（对应路线文档 P3 验收门槛「事件总数 58、上下文命中/回落规则、结局判定自检；与 Web play-smoke 事件断言同口径」）：
 ///   1. 事件库：Config/Rules/events_library.json 46 条扩展事件 + Config/Events/*.json 12 条 M1 事件 = 58 条；
@@ -17,7 +17,7 @@ using UnityEngine;
 ///   2. 事件池：S1..S5 每段池内 id 全部有定义，池大小与 Web SECTION_EVENT_POOLS 一致（7/17/33/16/26）；27 条上下文规则键全部有定义；
 ///   3. 上下文命中：按段 × 季节/时段/天气抽样，命中的每条都真的满足 EVENT_CONTEXT；语义断言（W05 夏不冬、P11 只雨天、W09 只冬、F09 只秋）；
 ///   4. 上下文回落：池内全部不满足上下文时，第二轮放宽为仅去重（path=relaxed）；池内只剩 lastEventId 时兜底轮换表（path=cycle）；
-///   5. 结局：endings.json 7 条规则按 Web computeEnding 顺序，逐条断言触发与优先级（摔车 3 次 > 推车回家 > 罚款单 > 狼狈 > 夜宵局 > 体面 > 平凡），文本占位符 {clock}/{fines} 替换正确。
+///   5. 结局：endings.json 7 条规则按 Web computeEnding 顺序，逐条断言触发与优先级（摔车 3 次 > 罚款单 > 推车回家 > 狼狈 > 夜宵局 > 体面 > 平凡），文本占位符 {clock}/{fines} 替换正确。
 ///
 /// 结果写到 验收/Windows/P3-事件库与结局-20261218/win-event-probe.json（可用 SZDQ_EVENT_PROBE_DIR 覆盖），
 /// 并逐条打印 "[WinEvent] PASS/FAIL 键 | 细节"。全部通过退出码 0，否则 1。
@@ -82,8 +82,10 @@ public static class WinEventProbe
                 if (string.IsNullOrEmpty(lib.Events[i].Name)) emptyName++;
             }
         }
-        Check("libraryTotal58", total == 58 && ext == 46 && m1 == 12,
-            "total=" + total + " extension=" + ext + " m1=" + m1);
+        Check("libraryTotalWebSync", lib != null && lib.DeclaredEventCount >= 58 && total == lib.DeclaredEventCount
+            && ext == lib.DeclaredExtensionCount && m1 == 12 && total == ext + m1,
+            "total=" + total + " declaredTotal=" + (lib != null ? lib.DeclaredEventCount : -1) + " extension=" + ext
+            + " declaredExt=" + (lib != null ? lib.DeclaredExtensionCount : -1) + " m1=" + m1);
         Check("uniqueIds", lib != null && lib.ById.Count == lib.Count && emptyName == 0,
             "byId=" + (lib != null ? lib.ById.Count : 0) + " emptyName=" + emptyName);
 
@@ -95,9 +97,12 @@ public static class WinEventProbe
         string r01Name = lib != null && lib.Get("R01") != null ? lib.Get("R01").Name : "(none)";
         Check("m1EventsMerged", m1NamesOk && m1ListOk, "m1List=" + (lib != null ? lib.M1Events.Count : 0) + " R01=" + r01Name);
 
-        // 事件池
-        int[] expectedPool = { 7, 17, 33, 16, 26 };
+        // 事件池：直接对照仓库 web/play/src/events46.js 的 SECTION_EVENT_POOLS 逐项比对（成员与顺序全等，不再写死长度）
         string[] secIds = { "S1", "S2", "S3", "S4", "S5" };
+        Dictionary<string, List<string>> webPools = new Dictionary<string, List<string>>();
+        HashSet<string> webCtxIds = new HashSet<string>(StringComparer.Ordinal);
+        string webParityErr;
+        bool webSrcOk = TryParseWebPoolsAndContext(out webPools, out webCtxIds, out webParityErr);
         bool poolsOk = lib != null && lib.Pools.Count == 5;
         StringBuilder poolDetail = new StringBuilder();
         int badPoolRefs = 0, poolMismatch = 0;
@@ -108,17 +113,33 @@ public static class WinEventProbe
                 string[] pool;
                 if (!lib.Pools.TryGetValue(secIds[s], out pool)) { poolsOk = false; continue; }
                 poolDetail.Append(secIds[s]).Append(':').Append(pool.Length).Append(' ');
-                if (pool.Length != expectedPool[s]) { poolMismatch++; poolsOk = false; }
                 for (int i = 0; i < pool.Length; i++) if (lib.Get(pool[i]) == null) badPoolRefs++;
+                List<string> warr;
+                if (!webSrcOk || !webPools.TryGetValue(secIds[s], out warr)) { poolMismatch += 1000; poolsOk = false; continue; }
+                if (pool.Length != warr.Count) { poolMismatch++; poolsOk = false; }
+                else
+                {
+                    for (int i = 0; i < pool.Length; i++) if (pool[i] != warr[i]) poolMismatch++;
+                    if (poolMismatch > 0) poolsOk = false;
+                }
             }
         }
-        Check("sectionPools", poolsOk && badPoolRefs == 0 && poolMismatch == 0,
-            poolDetail.ToString().Trim() + " badRefs=" + badPoolRefs + " mismatch=" + poolMismatch);
+        Check("sectionPools", poolsOk && webSrcOk && badPoolRefs == 0 && poolMismatch == 0,
+            poolDetail.ToString().Trim() + " badRefs=" + badPoolRefs + " mismatch=" + poolMismatch + " webSrc=" + webParityErr);
 
         int ctxCount = lib != null ? lib.Context.Count : 0;
-        int badCtxRefs = 0;
-        if (lib != null) foreach (KeyValuePair<string, EventContextRule> kv in lib.Context) if (lib.Get(kv.Key) == null) badCtxRefs++;
-        Check("contextRules", ctxCount == 27 && badCtxRefs == 0, "context=" + ctxCount + " badRefs=" + badCtxRefs);
+        int badCtxRefs = 0, ctxParityDiff = 0;
+        if (lib != null)
+        {
+            foreach (KeyValuePair<string, EventContextRule> kv in lib.Context)
+            {
+                if (lib.Get(kv.Key) == null) badCtxRefs++;
+                if (webSrcOk && !webCtxIds.Contains(kv.Key)) ctxParityDiff++;
+            }
+            if (webSrcOk) foreach (string wid in webCtxIds) if (!lib.Context.ContainsKey(wid)) ctxParityDiff++;
+        }
+        Check("contextRules", webSrcOk && ctxCount == webCtxIds.Count && badCtxRefs == 0 && ctxParityDiff == 0,
+            "context=" + ctxCount + " webContext=" + webCtxIds.Count + " badRefs=" + badCtxRefs + " parityDiff=" + ctxParityDiff);
 
         // 选项 / 后果形状
         int shapeErrors = 0, choiceEvents = 0, autoEvents = 0, outcomeRows = 0;
@@ -146,7 +167,7 @@ public static class WinEventProbe
                 outcomeRows += e.Outcomes.Count;
             }
         }
-        Check("outcomeShape", shapeErrors == 0 && choiceEvents == 22 && autoEvents == 24 && lib != null && outcomeRows == lib.OutcomeRowCount,
+        Check("outcomeShape", shapeErrors == 0 && choiceEvents >= 22 && autoEvents >= 24 && choiceEvents + autoEvents == ext && lib != null && outcomeRows == lib.OutcomeRowCount,
             "choice=" + choiceEvents + " auto=" + autoEvents + " outcomeRows=" + outcomeRows + " shapeErrors=" + shapeErrors);
 
         // 默认选择 / 轮换表 / 间隔
@@ -315,7 +336,7 @@ public static class WinEventProbe
         EndingRuleSet rules;
         string endingStatus;
         bool endingsLoaded = EndingRuleSet.TryLoadDocument(out rules, out endingStatus);
-        string expectedIds = "no-ride,push-home,fines,rough,midnight-snack,decent,ordinary";
+        string expectedIds = "no-ride,fines,push-home,rough,midnight-snack,decent,ordinary";
         string gotIds = string.Empty;
         if (rules != null)
         {
@@ -343,7 +364,10 @@ public static class WinEventProbe
             // ② 优先级与边界
             int pf = 0;
             pf += ExpectEnding(rules, "no-ride", Make(3, 0, -5, 5, 10, 1300, false), "优先级：摔车 > 其余全部");
-            pf += ExpectEnding(rules, "push-home", Make(0, 0, -50, 9, 10, 1300, false), "优先级：推车 > 罚款单");
+            // 2026-12-22 对齐 Web sim.js computeEnding：罚款≥2 优先于推车（旧顺序导致两次罚款钱包必负时罚款单不可达）
+            pf += ExpectEnding(rules, "fines", Make(0, 50, -50, 2, 50, 1200, false), "优先级：罚款单 > 推车（钱包负且罚款2仍可达）");
+            pf += ExpectEnding(rules, "fines", Make(0, 0, -50, 9, 10, 1300, false), "优先级：罚款单 > 推车（零电多罚）");
+            pf += ExpectEnding(rules, "push-home", Make(0, 50, -50, 1, 50, 1200, false), "单次罚款欠费钱包<0仍走推车");
             pf += ExpectEnding(rules, "fines", Make(0, 50, 10, 2, 10, 1300, false), "优先级：罚款单 > 狼狈");
             pf += ExpectEnding(rules, "rough", Make(0, 50, 10, 0, 29, 1170, true), "优先级：狼狈 > 夜宵局");
             pf += ExpectEnding(rules, "midnight-snack", Make(0, 50, 10, 0, 70, 1170, true), "优先级：夜宵局 > 体面");
@@ -351,7 +375,7 @@ public static class WinEventProbe
             pf += ExpectEnding(rules, "ordinary", Make(0, 50, 10, 0, 70, 1171, false), "体面超 19:30 → 平凡");
             pf += ExpectEnding(rules, "ordinary", Make(0, 50, 10, 1, 90, 1100, true), "有 1 次罚款 → 无体面/夜宵局 → 平凡");
             pf += ExpectEnding(rules, "ordinary", Make(0, 50, 10, 0, 59, 1100, true), "心态 59 有夜宵局 → 未到 60 仍平凡");
-            Check("endingPriorityAndEdges", pf == 0, "cases=9 unexpected=" + pf);
+            Check("endingPriorityAndEdges", pf == 0, "unexpected=" + pf);
 
             string subDecent;
             EndingDef decent = rules.Get("decent");
@@ -434,6 +458,37 @@ public static class WinEventProbe
     private static string Describe(EventPickResult p)
     {
         return p == null ? "null" : (p.Id + "/" + p.Path + "/scanned=" + p.Scanned);
+    }
+
+    private static bool TryParseWebPoolsAndContext(out Dictionary<string, List<string>> pools, out HashSet<string> ctxIds, out string detail)
+    {
+        pools = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        ctxIds = new HashSet<string>(StringComparer.Ordinal);
+        string webJs = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "web", "play", "src", "events46.js"));
+        if (!File.Exists(webJs)) { detail = "missing " + webJs; return false; }
+        string text = File.ReadAllText(webJs);
+        int pIdx = text.IndexOf("export const SECTION_EVENT_POOLS", StringComparison.Ordinal);
+        int pEnd = pIdx >= 0 ? text.IndexOf("};", pIdx, StringComparison.Ordinal) : -1;
+        if (pIdx < 0 || pEnd < 0) { detail = "SECTION_EVENT_POOLS block not found"; return false; }
+        string pBlock = text.Substring(pIdx, pEnd - pIdx);
+        string[] secIds = { "S1", "S2", "S3", "S4", "S5" };
+        for (int s = 0; s < secIds.Length; s++)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(pBlock, secIds[s] + @"\s*:\s*\[([^\]]*)\]");
+            if (!m.Success) { detail = "pool " + secIds[s] + " not found"; return false; }
+            var list = new List<string>();
+            foreach (System.Text.RegularExpressions.Match im in System.Text.RegularExpressions.Regex.Matches(m.Groups[1].Value, @"[A-Z]+\d+"))
+                list.Add(im.Value);
+            pools[secIds[s]] = list;
+        }
+        int cIdx = text.IndexOf("export const EVENT_CONTEXT", StringComparison.Ordinal);
+        int cEnd = cIdx >= 0 ? text.IndexOf("\n};", cIdx, StringComparison.Ordinal) : -1;
+        if (cIdx < 0 || cEnd < 0) { detail = "EVENT_CONTEXT block not found"; return false; }
+        string cBlock = text.Substring(cIdx, cEnd - cIdx);
+        foreach (System.Text.RegularExpressions.Match km in System.Text.RegularExpressions.Regex.Matches(cBlock, @"\b([A-Z]+\d+)\s*:"))
+            ctxIds.Add(km.Groups[1].Value);
+        detail = "ok pools=" + pools.Count + " ctx=" + ctxIds.Count;
+        return pools.Count == 5 && ctxIds.Count > 0;
     }
 
     private static EndingInput Make(int crashes, int battery, int wallet, int fines, int status, int clockMinutes, bool snack)

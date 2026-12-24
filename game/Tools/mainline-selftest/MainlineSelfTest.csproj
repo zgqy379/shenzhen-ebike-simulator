@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>szdq-mainline-selftest</AssemblyName>
+    <RootNamespace>SZDQ.MainlineSelfTest</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <!-- 与 Unity 共用同一份 SZDQ.Core / SZDQ.Config / SZDQ.RulesCore 纯 C# 源码；不引用 UnityEngine，CI 无需团结 License。 -->
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/Config/**/*.cs" />
+    <Compile Include="../../Assets/Scripts/RulesCore/*.cs" />
+  </ItemGroup>
+
+</Project>

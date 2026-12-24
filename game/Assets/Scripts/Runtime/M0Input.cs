@@ -204,9 +204,9 @@ public static class M0Input
         {
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             Keyboard kb = Keyboard.current;
-            return kb != null && kb.eKey.wasPressedThisFrame;
+            return (kb != null && kb.eKey.wasPressedThisFrame) || M0TouchState.ConsumeInteract();
 #else
-            return Input.GetKeyDown(KeyCode.E);
+            return Input.GetKeyDown(KeyCode.E) || M0TouchState.ConsumeInteract();
 #endif
         }
     }
@@ -289,7 +289,7 @@ public static class M0Input
         }
     }
 
-    /// <summary>数字键 1–4，店铺菜单选项与拍照等用。</summary>
+    /// <summary>数字键 1–4，店铺菜单选项与事件分支选择用。</summary>
     public static bool NumberPressed(int n)
     {
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
@@ -313,6 +313,19 @@ public static class M0Input
             default: return false;
         }
 #endif
+    }
+
+    /// <summary>换电快捷键 B（店内换电柜），不受 InputLocked 影响以便在店铺弹层中使用。</summary>
+    public static bool BatterySwapPressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            return Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.B);
+#endif
+        }
     }
 
     /// <summary>拍照模式环绕：A/左 为 -1，D/右 为 +1；不受 InputLocked 影响。</summary>

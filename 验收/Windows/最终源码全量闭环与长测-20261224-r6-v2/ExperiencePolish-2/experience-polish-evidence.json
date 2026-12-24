@@ -1,0 +1,252 @@
+{
+    "pass": true,
+    "generatedAt": "2026-12-24 11:39:32",
+    "configSourceMode": "bundle",
+    "configStatus": "events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle",
+    "eventTotal": 100,
+    "declaredEventCount": 100,
+    "contextCount": 56,
+    "poolUnionCount": 99,
+    "poolLengths": [
+        "S1:13",
+        "S2:35",
+        "S3:56",
+        "S4:29",
+        "S5:50"
+    ],
+    "busRecords": [
+        {
+            "bus": "music",
+            "beforeLevel": 0.8199999928474426,
+            "afterLevel": 0.328000009059906,
+            "prefsGain": 0.4000000059604645,
+            "percent": 40
+        },
+        {
+            "bus": "amb",
+            "beforeLevel": 0.8999999761581421,
+            "afterLevel": 0.6299999952316284,
+            "prefsGain": 0.699999988079071,
+            "percent": 70
+        },
+        {
+            "bus": "veh",
+            "beforeLevel": 0.9200000166893005,
+            "afterLevel": 0.46000000834465029,
+            "prefsGain": 0.5,
+            "percent": 50
+        },
+        {
+            "bus": "sfx",
+            "beforeLevel": 0.949999988079071,
+            "afterLevel": 0.8075000047683716,
+            "prefsGain": 0.8500000238418579,
+            "percent": 85
+        },
+        {
+            "bus": "ui",
+            "beforeLevel": 0.8999999761581421,
+            "afterLevel": 0.5400000214576721,
+            "prefsGain": 0.6000000238418579,
+            "percent": 60
+        }
+    ],
+    "extraNotes": [
+        "summer/day clear vs storm context-distinct events=17 stormFavored=W02,W06,F06,A07,P11,A10,F13,W13,W14,P18,A12,W01",
+        "chainLoop rawVol 100%=0.01164 sm=0.0149 -> 25% rawVol=0.00328 impliedGain 100%=0.920 25%=0.230 speedKmh=15.0"
+    ],
+    "flashBaselineNote": [
+        {
+            "file": "07-雷暴无闪基线.png",
+            "flashBoost": 0.0,
+            "flashFill": 0.0,
+            "sunIntensity": 0.7800000309944153,
+            "postExposure": -0.3100000023841858,
+            "wallTime": 22.867570877075197
+        }
+    ],
+    "flashBurst": [
+        {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "flashBoost": 1.0,
+            "flashFill": 0.8500000238418579,
+            "sunIntensity": 2.2300000190734865,
+            "postExposure": 0.03999999165534973,
+            "wallTime": 23.01272964477539
+        },
+        {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "flashBoost": 0.48835644125938418,
+            "flashFill": 0.4151029884815216,
+            "sunIntensity": 1.4881168603897095,
+            "postExposure": -0.13907524943351746,
+            "wallTime": 23.095985412597658
+        },
+        {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "flashBoost": 0.0,
+            "flashFill": 0.0,
+            "sunIntensity": 0.7800000309944153,
+            "postExposure": -0.3100000023841858,
+            "wallTime": 23.19443702697754
+        },
+        {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "flashBoost": 0.0,
+            "flashFill": 0.0,
+            "sunIntensity": 0.7800000309944153,
+            "postExposure": -0.3100000023841858,
+            "wallTime": 23.269227981567384
+        }
+    ],
+    "shots": [
+        "01-设置页-含五总线调音入口.png",
+        "02-五总线调音面板-默认100.png",
+        "03-五总线调音面板-调节后比例.png",
+        "04-扩展事件选择弹窗-生产HUD.png",
+        "05-扩展事件选择后后果反馈.png",
+        "06-扩展事件自动横幅-生产HUD.png",
+        "07-雷暴无闪基线.png",
+        "08-雷暴闪电峰值-f0.png",
+        "08-雷暴闪电峰值-f1.png",
+        "08-雷暴闪电峰值-f2.png",
+        "08-雷暴闪电峰值-f3.png"
+    ],
+    "checks": [
+        {
+            "name": "entry.mainMenuReady",
+            "ok": true,
+            "detail": "gm=True mainVisible=True"
+        },
+        {
+            "name": "mixer.settingsOpened",
+            "ok": true,
+            "detail": "panel=Settings"
+        },
+        {
+            "name": "shot.01-设置页-含五总线调音入口.png",
+            "ok": true,
+            "detail": "设置页新增五总线调音入口且保留许可署名 bytes=165200"
+        },
+        {
+            "name": "mixer.audioMixPanelOpened",
+            "ok": true,
+            "detail": "panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%"
+        },
+        {
+            "name": "shot.02-五总线调音面板-默认100.png",
+            "ok": true,
+            "detail": "五总线调音面板默认 100% bytes=161608"
+        },
+        {
+            "name": "mixer.busLevelReflectsUserMultiplier",
+            "ok": true,
+            "detail": "BusLevel 按用户倍率缩放（0.82 -> 0.33 等五条）"
+        },
+        {
+            "name": "mixer.busGainPersistedToPlayerPrefs",
+            "ok": true,
+            "detail": "PlayerPrefs szdq_busgain_* 已写入对应倍率"
+        },
+        {
+            "name": "mixer.adjustBusDeltaWorks",
+            "ok": true,
+            "detail": "veh percent=60 busLevel=0.552"
+        },
+        {
+            "name": "mixer.previewWorksForAllFiveBuses",
+            "ok": true,
+            "detail": "previewOk=5/5"
+        },
+        {
+            "name": "shot.03-五总线调音面板-调节后比例.png",
+            "ok": true,
+            "detail": "五总线各自不同档位（40/70/60/85/60）可视化与文字 bytes=167794"
+        },
+        {
+            "name": "city.enteredProductionMainline",
+            "ok": true,
+            "detail": "waitSec=0.3"
+        },
+        {
+            "name": "bundle.pureBundleWithoutEditorDisk",
+            "ok": true,
+            "detail": "src=bundle"
+        },
+        {
+            "name": "events.fullWeb100LoadedFromBundle",
+            "ok": true,
+            "detail": "S1:13,S2:35,S3:56,S4:29,S5:50 context=56 events=100"
+        },
+        {
+            "name": "events.poolReachableCoverage99",
+            "ok": true,
+            "detail": "poolUnion=99（原 58 版池并集仅 57）"
+        },
+        {
+            "name": "events.weatherContextDifferentiatesClearVsStorm",
+            "ok": true,
+            "detail": "contextDiffCount=17"
+        },
+        {
+            "name": "mixer.liveMotorLoopSourceVolumeFollowsBusGain",
+            "ok": true,
+            "detail": "chainLoop rawVol 100%=0.01164 sm=0.0149 -> 25% rawVol=0.00328 impliedGain 100%=0.920 25%=0.230 speedKmh=15.0"
+        },
+        {
+            "name": "extHud.nonR01ChoiceModalShown",
+            "ok": true,
+            "detail": "id=P06 active=P06 modalOpen=True"
+        },
+        {
+            "name": "shot.04-扩展事件选择弹窗-生产HUD.png",
+            "ok": true,
+            "detail": "非 R01 扩展事件（P06）生产选择卡片 bytes=450512"
+        },
+        {
+            "name": "extHud.nonR01ChoiceResolvedWithOutcome",
+            "ok": true,
+            "detail": "id=P06 options=2 text=你给他指了地铁口的方向，他连说“谢谢谢谢”。 wallet 50->50 mood 74->77"
+        },
+        {
+            "name": "shot.05-扩展事件选择后后果反馈.png",
+            "ok": true,
+            "detail": "选择后结算文本/Toast 反馈 bytes=604409"
+        },
+        {
+            "name": "extHud.nonR01AutoBannerShown",
+            "ok": true,
+            "detail": "id=A01 autoBannerOpen=True text=后轮彻底瘪了。你推着车找到修车铺，花了 8 块钱。"
+        },
+        {
+            "name": "shot.06-扩展事件自动横幅-生产HUD.png",
+            "ok": true,
+            "detail": "非 R01 自动扩展事件（A01）结果横幅卡片 bytes=595025"
+        },
+        {
+            "name": "flash.baselineCleanNoActiveFlash",
+            "ok": true,
+            "detail": "applied=True lightning=True boost=0.00 sun=0.78 exp=-0.31"
+        },
+        {
+            "name": "shot.07-雷暴无闪基线.png",
+            "ok": true,
+            "detail": "雷暴天气无闪电帧基线 syncSameFrame bytes=649711"
+        },
+        {
+            "name": "flash.burstScreenshotsWritten",
+            "ok": true,
+            "detail": "validPng=4/4"
+        },
+        {
+            "name": "flash.envelopeStillClearlyVisible",
+            "ok": true,
+            "detail": "peakBoost=1.000 peakFill=0.850"
+        },
+        {
+            "name": "flash.exposureBoostBoundedNotOverexposed",
+            "ok": true,
+            "detail": "baseExp=-0.31 peakExp=0.04 delta=0.350 baseSun=0.78 peakSun=2.23 peakFill=0.850"
+        }
+    ]
+}

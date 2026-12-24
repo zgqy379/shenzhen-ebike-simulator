@@ -32,7 +32,7 @@ const LITE_Q = '&ao=0&dpr=0.5&lite=1';
 // 性能预算（桌面；与 play-smoke 的 MIN_FPS_DESKTOP=20 对齐，另设 calls/tris 上限防无节制堆面）
 // 性能预算（桌面·夏 白天 晴，teleport(-260,-7.0) 油门，连续 12 次 ×250 ms 采样取均值：
   // 因为 GTAO/反射隔帧渲染，单次 stats() 的 calls/tris 会在 1.0M↔2.1M 间跳动，单点对比会失真）
-  const BUDGET = { minFps: LITE ? 8 : 20, avgMaxCalls: 2300, avgMaxTris: 2400000 };
+  const BUDGET = { minFps: LITE ? 8 : 20, avgMaxCalls: 2300, avgMaxTris: 2400000 }; // 模型精度专项预算（非需求 11.6 高档 600 DC 预算；本测试不断言 600）
 
 async function main() {
   const { server, port } = await startServer(REPO_ROOT);

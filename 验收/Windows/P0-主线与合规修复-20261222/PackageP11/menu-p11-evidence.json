@@ -1,0 +1,288 @@
+{
+    "pass": true,
+    "generatedAt": "2026-12-23 00:52:45",
+    "unityVersion": "2022.3.62t20",
+    "screen": "1280x720",
+    "catalogCount": 10,
+    "savedPref": "rain",
+    "previewWidth": 1200,
+    "previewHeight": 660,
+    "checks": [
+        {
+            "name": "main.menu.visible",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "main.garage.enabled",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "main.garage.catalog10",
+            "ok": true,
+            "detail": "count=10"
+        },
+        {
+            "name": "main.garage.locked",
+            "ok": true,
+            "detail": "uiLocked=True"
+        },
+        {
+            "name": "main.garage.noAutoOverlay",
+            "ok": true,
+            "detail": "garageVisible=False"
+        },
+        {
+            "name": "main.garage.noInlinePreview",
+            "ok": true,
+            "detail": "inline=False"
+        },
+        {
+            "name": "reset.outfit0",
+            "ok": true,
+            "detail": "outfit=0"
+        },
+        {
+            "name": "reset.vehicleStandard",
+            "ok": true,
+            "detail": "applied=0 pref=standard"
+        },
+        {
+            "name": "panel.loadout.open",
+            "ok": true,
+            "detail": "panel=Loadout"
+        },
+        {
+            "name": "panel.summary.10vehicles",
+            "ok": true,
+            "detail": "summary=角色与载具 | 骑手装扮 | 10 款载具 | 白衬衫 · 下班装 | 石墨灰 · 新国标通勤版"
+        },
+        {
+            "name": "panel.garage.locked",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "panel.inlinePreview.active",
+            "ok": true,
+            "detail": "inline=True"
+        },
+        {
+            "name": "panel.previewTexture",
+            "ok": true,
+            "detail": "1200x660"
+        },
+        {
+            "name": "select.deliveryLong.apply",
+            "ok": true,
+            "detail": "ok=True err="
+        },
+        {
+            "name": "select.deliveryLong.pref",
+            "ok": true,
+            "detail": "pref=delivery_long"
+        },
+        {
+            "name": "select.deliveryLong.preview",
+            "ok": true,
+            "detail": "sel=4 app=4"
+        },
+        {
+            "name": "select.deliveryLong.outfit",
+            "ok": true,
+            "detail": "outfit=浅蓝衬衫 · 清爽 (top=1) bottom=1 changed=0"
+        },
+        {
+            "name": "select.deliveryLong.bodyMaterialClean",
+            "ok": true,
+            "detail": "foundBody=True cloned=False mats=M0Art_Paint_Graphite M0Art_Paint_Graphite M0Art_Paint_Graphite M0Art_Paint_Graphite"
+        },
+        {
+            "name": "select.offroad.apply",
+            "ok": true,
+            "detail": "ok=True err="
+        },
+        {
+            "name": "select.offroad.pref",
+            "ok": true,
+            "detail": "pref=offroad"
+        },
+        {
+            "name": "select.offroad.preview",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "restoreDefaults.ok",
+            "ok": true,
+            "detail": "outfit=0 applied=0"
+        },
+        {
+            "name": "panel.closed.previewOff",
+            "ok": true,
+            "detail": "sub=False inline=False"
+        },
+        {
+            "name": "panel.closed.stillLockedInMenu",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "panel.settings.open",
+            "ok": true,
+            "detail": "panel=Settings"
+        },
+        {
+            "name": "panel.save.open",
+            "ok": true,
+            "detail": "panel=Save"
+        },
+        {
+            "name": "city.active",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "city.menuHidden",
+            "ok": true,
+            "detail": "main=False pause=False"
+        },
+        {
+            "name": "city.garage.unlockedHidden",
+            "ok": true,
+            "detail": "locked=False visible=False"
+        },
+        {
+            "name": "city.offroad.reappliedOnNewRider",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "city.offroad.leanLimit20",
+            "ok": true,
+            "detail": "20.0"
+        },
+        {
+            "name": "city.prefOffroad",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "city.outfitReapplied",
+            "ok": true,
+            "detail": "outfit=炭灰外套 · 夜行 (top=1) bottom=1 changed=0"
+        },
+        {
+            "name": "city.bodyMaterialClean",
+            "ok": true,
+            "detail": "foundBody=True cloned=False mats=M0Art_Paint_Graphite M0Art_Paint_Graphite"
+        },
+        {
+            "name": "garageOverlay.open",
+            "ok": true,
+            "detail": "visible=True inline=False"
+        },
+        {
+            "name": "garageOverlay.cancelKeep",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "garageOverlay.previewOff",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "pause.open",
+            "ok": true,
+            "detail": "pause=True locked=True"
+        },
+        {
+            "name": "pause.loadout.inlinePreview",
+            "ok": true,
+            "detail": "panel=Loadout inline=True sel=9"
+        },
+        {
+            "name": "pause.selectRain.apply",
+            "ok": true,
+            "detail": "ok=True err="
+        },
+        {
+            "name": "pause.selectRain.pref",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "pause.close.unlocked",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "pause.close.rainStillApplied",
+            "ok": true,
+            "detail": "err= lean=13.0"
+        },
+        {
+            "name": "shutter.director",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "shutter.captureRequested",
+            "ok": true,
+            "detail": "on=True path=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\\CityPhotos\\szdq-city-photo-01.png"
+        },
+        {
+            "name": "shutter.fileWritten",
+            "ok": true,
+            "detail": "exists=True bytes=621530"
+        },
+        {
+            "name": "shutter.pngHeader",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "shutter.noError",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "return.mainVisible",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "return.garage.lockedNoOverlay",
+            "ok": true,
+            "detail": "locked=True visible=False"
+        },
+        {
+            "name": "return.rainReapplied",
+            "ok": true,
+            "detail": "err= pref=rain"
+        },
+        {
+            "name": "return.loadout.savedSelected",
+            "ok": true,
+            "detail": "sel=5 app=5 inline=True"
+        }
+    ],
+    "shots": [
+        "p11-01-主菜单.png",
+        "p11-02-角色与载具-标准.png",
+        "p11-03-角色与载具-外卖远航.png",
+        "p11-04-角色与载具-越野探险.png",
+        "p11-05-设置.png",
+        "p11-06-存档码.png",
+        "p11-07-城市实机-越野版.png",
+        "p11-08-完整车库浮层.png",
+        "p11-09-暂停.png",
+        "p11-10-暂停-角色与载具-雨棚.png",
+        "p11-11-拍照模式.png",
+        "p11-12-返回主菜单.png",
+        "p11-13-角色与载具-持久化雨棚.png"
+    ],
+    "errors": []
+}

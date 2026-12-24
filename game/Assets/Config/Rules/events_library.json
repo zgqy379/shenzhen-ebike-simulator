@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedBy": "tools/export_win_event_library.mjs（P3 Windows 同步 Web 成品线 · 事件库 58）",
   "id": "events_library",
-  "title": "事件库 58（46 扩展 + 12 M1）",
-  "description": "Windows 侧 RideEventScheduler/EndingEvaluator 读取的事件库；46 条扩展事件 + 12 条 M1 事件 = 58。",
-  "source": "web/play/src/events46.js（EXTRA_EVENTS / EXTRA_OUTCOMES / EXTRA_AUTO / EXTRA_DEFAULT_CHOICE / EVENT_CONTEXT / SECTION_EVENT_POOLS）+ web/play/src/sim.js（DEFAULT_CHOICE / EVENT_CYCLE / scheduleNext）",
+  "generatedBy": "tools/export_win_event_library.mjs（P3 Windows 同步 Web 成品线 · 事件库 58）",
   "sources": [
-    "web/play/src/events46.js（EXTRA_EVENTS / EXTRA_OUTCOMES / EXTRA_AUTO / EXTRA_DEFAULT_CHOICE / EVENT_CONTEXT / SECTION_EVENT_POOLS）",
-    "web/play/src/sim.js（DEFAULT_CHOICE / EVENT_CYCLE / scheduleNext）",
-    "深圳电鸡模拟器-需求文档.md 7. 遭遇事件库"
+    "深圳电鸡模拟器-需求文档.md 第 7 章 遭遇事件库（M1 12 事件与扩展事件口径）",
+    "web/play/src/events46.js（Web 运行时事件库与 EVENT_CONTEXT，跨端 parity 门禁核对源）",
+    "game/Assets/Config/Events/*.json（12 个 M1 事件配置，含 W4 microResponses）",
+    "game/Assets/Config/Rules/city_m1_outcomes.json（12 个 M1 事件逐分支数值，由 tools/verify_city_m1_outcomes_parity.py 强校验）"
   ],
+  "source": "web/play/src/events46.js（EXTRA_EVENTS / EXTRA_OUTCOMES / EXTRA_AUTO / EXTRA_DEFAULT_CHOICE / EVENT_CONTEXT / SECTION_EVENT_POOLS）+ web/play/src/sim.js（DEFAULT_CHOICE / EVENT_CYCLE / scheduleNext）",
   "note": "46 条扩展事件（webExtended）+ 12 条 M1 事件（m1Events，定义见 Config/Events/*.json）= 58。键名与 Web 一致；Windows 侧 RideEventScheduler/EndingEvaluator 读本文件。",
   "m1Events": [
     "T01",
@@ -25,8 +24,8 @@
     "F01",
     "F02"
   ],
-  "eventCount": 58,
-  "extensionCount": 46,
+  "eventCount": 100,
+  "extensionCount": 88,
   "events": [
     {
       "id": "T05",
@@ -1464,6 +1463,1454 @@
           "chronicle": "冬夜打边炉"
         }
       ]
+    },
+    {
+      "id": "T11",
+      "name": "洒水车慢行",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S1–S3 晴/多云白天",
+      "subtitle": "前面一辆洒水车哼着曲子慢慢靠边喷水，水雾扫过整条非机动车道。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T11-C1",
+          "label": "靠边等水车过去",
+          "consequence": "你在路沿停下，等水雾散开再走，裤脚保住了"
+        },
+        {
+          "id": "T11-C2",
+          "label": "加速从水雾里穿过去",
+          "consequence": "水点打湿半边身子，凉快是凉快，鞋也湿了"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 6,
+          "text": "你在路沿边停下，等洒水车慢慢开过去，水雾在身后落了一地。",
+          "kind": "good",
+          "chronicle": "洒水车"
+        },
+        {
+          "status": -2,
+          "wallet": 0,
+          "time": 0,
+          "text": "水点劈头盖脸落下来，半边身子凉透了，倒是精神了不少。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "巷口倒车的外卖车",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S4 / S5 巷口",
+      "subtitle": "巷口一辆外卖电动车正倒着退出来，车尾箱几乎堵住半条巷子。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T12-C1",
+          "label": "捏闸等它倒完",
+          "consequence": "你停在巷口等了几秒，小哥探头说了声不好意思"
+        },
+        {
+          "id": "T12-C2",
+          "label": "侧身从缝里挤过去",
+          "consequence": "车把蹭到后视镜，两边都晃了一下"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 5,
+          "text": "你停在巷口等它倒完，小哥探头出来：“唔好意思，马上走！”",
+          "kind": "good",
+          "chronicle": "巷口倒车"
+        },
+        {
+          "status": -3,
+          "wallet": 0,
+          "time": 2,
+          "text": "你侧着车身从缝里挤过去，后视镜在墙上刮出“刺啦”一声。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "通勤大巴并线",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S3 辅道",
+      "subtitle": "一辆通勤大巴打着右转灯缓缓向辅道并线，车身把后视镜整个挡住了。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T13-C1",
+          "label": "减速让大巴先并进来",
+          "consequence": "你松了电门，大巴并进来时司机冲你抬了抬手"
+        },
+        {
+          "id": "T13-C2",
+          "label": "贴着车尾抢过去",
+          "consequence": "大巴车尾几乎擦着你的车把，后背一阵发凉"
+        },
+        {
+          "id": "T13-C3",
+          "label": "长按喇叭提醒",
+          "consequence": "喇叭响了两声，大巴犹豫了一下，还是并了进来"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 4,
+          "text": "你松开电门让大巴并了进来，司机在车窗里冲你抬了抬手。",
+          "kind": "good",
+          "chronicle": "让行大巴"
+        },
+        {
+          "status": -8,
+          "wallet": 0,
+          "time": 8,
+          "text": "大巴车尾擦着你的车把过去，你被逼到路缘石上，心跳漏了半拍。",
+          "kind": "bad"
+        },
+        {
+          "status": -1,
+          "wallet": 0,
+          "time": 2,
+          "text": "喇叭响了两声，大巴迟疑了一下，还是别了进来。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "name": "天桥下的短隧道",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S3 天桥下穿",
+      "subtitle": "下了天桥就是一段短隧道，洞口的白光刺得人眯眼，里面的回声把电机声放大了。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T14-C1",
+          "label": "开灯减速进洞",
+          "consequence": "车灯照亮了隧道壁上的反光条，回声一路跟着你"
+        },
+        {
+          "id": "T14-C2",
+          "label": "直接冲进去",
+          "consequence": "眼睛花了一瞬，出来才看清前面的减速带"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 3,
+          "text": "车灯照亮了隧道壁上的反光条，电机声在洞里嗡嗡回响。",
+          "kind": "good",
+          "chronicle": "隧道回声"
+        },
+        {
+          "status": -3,
+          "wallet": 0,
+          "time": 0,
+          "text": "眼睛花了一瞬，冲出洞口才看清前面的减速带，颠得手发麻。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "name": "前车急刹",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S2 / S3",
+      "subtitle": "前面的电动车突然一把急刹，后座绑着的纸箱往前一栽。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T15-C1",
+          "label": "跟着急刹",
+          "consequence": "你一把捏住刹车，两车之间只剩半个车轮的距离"
+        },
+        {
+          "id": "T15-C2",
+          "label": "猛打方向绕开",
+          "consequence": "车头一歪从旁边擦过去，后轮在标线上打了个滑"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 2,
+          "wallet": 0,
+          "time": 2,
+          "text": "你一把捏住刹车，两车之间只剩半个车轮的距离，纸箱晃了晃没掉。",
+          "kind": "good",
+          "chronicle": "有惊无险"
+        },
+        {
+          "status": -6,
+          "wallet": 0,
+          "time": 5,
+          "text": "你猛打方向从旁边擦过去，后轮在标线上打了个滑，惊出一身汗。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "越线停车",
+      "category": "rule",
+      "categoryLabel": "规则类",
+      "trigger": "路口停止线",
+      "subtitle": "红灯亮着，你的前轮已经压过了白色停止线，路口的志愿者举起了小旗。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "R09-C1",
+          "label": "往后倒回线内",
+          "consequence": "你蹬着地把车退回线内，旁边的人冲你点点头"
+        },
+        {
+          "id": "R09-C2",
+          "label": "装作没看见",
+          "consequence": "志愿者走过来敲了敲你的车把：“往后退一点。”"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 0,
+          "text": "你蹬着地把车退回线内，旁边的志愿者冲你点了点头。",
+          "kind": "good",
+          "chronicle": "守线"
+        },
+        {
+          "status": -3,
+          "wallet": 0,
+          "time": 2,
+          "text": "志愿者走过来敲了敲你的车把：“靓仔，往后退一点。”",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "夜行开灯",
+      "category": "rule",
+      "categoryLabel": "规则类",
+      "trigger": "入夜 / 深夜",
+      "subtitle": "天黑了，你的车灯还没开，前面保安亭的师傅冲你指了指车头。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 2,
+          "text": "你伸手拧开车灯，一束暖黄的光落在前面，心里踏实了。",
+          "kind": "good",
+          "chronicle": "夜行开灯"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "车把挂物",
+      "category": "rule",
+      "categoryLabel": "规则类",
+      "trigger": "S2 / S4",
+      "subtitle": "车把上挂着三袋菜和一箱快递，转弯时车把沉得发飘。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "R11-C1",
+          "label": "把东西挪进车筐放稳",
+          "consequence": "你靠边把袋子重新码好，车把一下轻了"
+        },
+        {
+          "id": "R11-C2",
+          "label": "就这么慢慢骑",
+          "consequence": "转弯时袋子甩来甩去，车头总是不听使唤"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 4,
+          "text": "你靠边把菜和快递码进车筐，车把一下子就稳了。",
+          "kind": "good",
+          "chronicle": "车把减负"
+        },
+        {
+          "status": -3,
+          "wallet": 0,
+          "time": 0,
+          "text": "袋子随着转弯甩来甩去，车头总是不听使唤。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "name": "秋老虎",
+      "category": "weather",
+      "categoryLabel": "天气类",
+      "trigger": "秋季晴/多云白天",
+      "subtitle": "秋老虎发威，柏油路面蒸起一层晃眼的热浪。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": -2,
+          "wallet": 0,
+          "time": 0,
+          "text": "秋老虎发威，柏油路面蒸起一层晃眼的热浪，后背全是汗。",
+          "kind": "warn",
+          "chronicle": "秋老虎",
+          "climate": {
+            "condition": "clear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "name": "穿堂风",
+      "category": "weather",
+      "categoryLabel": "天气类",
+      "trigger": "春/夏 傍晚",
+      "subtitle": "一阵穿堂风从楼缝里灌下来，路边的共享单车倒了一排。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": -1,
+          "wallet": 0,
+          "time": 2,
+          "text": "穿堂风从楼缝里灌下来，路边共享单车倒了一排，你压低了身子。",
+          "kind": "warn",
+          "chronicle": "穿堂风"
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "name": "寒潮夜雨",
+      "category": "weather",
+      "categoryLabel": "天气类",
+      "trigger": "冬季夜晚",
+      "subtitle": "冷空气到了，雨丝细得像雾，手套很快湿透。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": -2,
+          "wallet": 0,
+          "time": 2,
+          "text": "寒潮夜里的雨丝细得像雾，手套很快就湿透了。",
+          "kind": "warn",
+          "chronicle": "寒潮夜雨",
+          "visual": "rain"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "name": "广场舞阿姨",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S2 / S4 夜晚",
+      "subtitle": "小广场上音响开得震天响，领舞的阿姨冲你招手：“靓仔，跳一曲再走啊！”",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P13-C1",
+          "label": "停下来看一会儿",
+          "consequence": "你靠在车边看了半支舞，阿姨们转圈时冲你笑"
+        },
+        {
+          "id": "P13-C2",
+          "label": "摆摆手继续赶路",
+          "consequence": "你笑了笑拧动电门，音响声落在身后"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 8,
+          "text": "你靠在车边看了半支舞，阿姨们转圈时冲你笑，一天的疲惫散了些。",
+          "kind": "good",
+          "chronicle": "广场舞"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你笑了笑拧动电门，音响声很快落在身后。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "name": "村口象棋",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S5 傍晚 / 夜晚",
+      "subtitle": "村口榕树下两个阿伯杀得正酣，棋盘边围了一圈人，一个阿伯抬头让你评评理。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P14-C1",
+          "label": "凑过去看两眼",
+          "consequence": "你支了一招，红方阿伯一拍大腿：“后生仔会下棋！”"
+        },
+        {
+          "id": "P14-C2",
+          "label": "笑笑骑过",
+          "consequence": "“观棋不语真君子。”阿伯冲你背影喊了一句"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 3,
+          "wallet": 0,
+          "time": 5,
+          "text": "你支了一招，红方阿伯一拍大腿：“后生仔，会下棋！”",
+          "kind": "good",
+          "chronicle": "村口象棋"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "“观棋不语真君子。”阿伯冲你的背影喊了一句。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "name": "便利店的小灯牌",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S4 / S5 夜晚",
+      "subtitle": "便利店门口，夜班店员正踮脚挂“关东煮”的小灯牌，差一点点够不着。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P15-C1",
+          "label": "搭把手帮她挂好",
+          "consequence": "灯牌挂正了，暖黄的灯把门口照得像个小太阳"
+        },
+        {
+          "id": "P15-C2",
+          "label": "按了两下喇叭走开",
+          "consequence": "店员回头看了一眼，又踮起了脚"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 3,
+          "wallet": 0,
+          "time": 3,
+          "text": "灯牌挂正了，暖黄的灯把便利店门口照得像个小太阳。店员连声道谢。",
+          "kind": "good",
+          "chronicle": "关东煮小灯牌"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你按了两下喇叭走开，后视镜里店员又踮起了脚。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "name": "代驾师傅",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S4 / S5 深夜",
+      "subtitle": "路边一个代驾师傅折叠车收得飞快，冲你点点头：“同行啊？今晚单多不多？”",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P16-C1",
+          "label": "回一句“快收工了”",
+          "consequence": "“那敢情好，早点回家睡觉。”他跨上折叠车先走了"
+        },
+        {
+          "id": "P16-C2",
+          "label": "点点头继续骑",
+          "consequence": "你们在路口分开，各自汇入夜色"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 2,
+          "wallet": 0,
+          "time": 2,
+          "text": "“那敢情好，早点回家睡觉。”代驾师傅跨上折叠车，先你一步汇入夜色。",
+          "kind": "good",
+          "chronicle": "代驾师傅"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你点了点头，在路口和他分开。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "name": "收摊的肠粉摊",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S5 深夜",
+      "subtitle": "巷口肠粉摊开始收摊，老板刮干净最后一点米浆，问你要不要带走一份收尾的。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P17-C1",
+          "label": "来一份收尾的（6 元）",
+          "consequence": "最后一份鸡蛋肠粉，老板多淋了一勺豉油"
+        },
+        {
+          "id": "P17-C2",
+          "label": "让老板早点收工",
+          "consequence": "“好嘞，你也慢点骑。”老板拉下了卷闸门"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 10,
+          "wallet": -6,
+          "spend": true,
+          "time": 4,
+          "text": "最后一份鸡蛋肠粉，老板多淋了一勺豉油，说收摊的粉最香。",
+          "kind": "good",
+          "chronicle": "收摊肠粉"
+        },
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 0,
+          "text": "“好嘞，你也慢点骑。”卷闸门哗啦一声拉了下来。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "导航卡死",
+      "category": "accident",
+      "categoryLabel": "意外类",
+      "trigger": "S2 / S3 路口",
+      "subtitle": "手机导航突然卡死在路口，箭头原地打转，语音也没声了。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "A09-C1",
+          "label": "靠边停车重新打开导航",
+          "consequence": "你停在树荫下重启了导航，路线重新规划好了"
+        },
+        {
+          "id": "A09-C2",
+          "label": "凭记忆往前骑",
+          "consequence": "你凭着记忆拐进辅道，差点骑过头"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 8,
+          "text": "你停在树荫下重启了导航，路线重新规划好了，心里也踏实了。",
+          "kind": "good",
+          "chronicle": "认路"
+        },
+        {
+          "status": -2,
+          "wallet": 0,
+          "time": 0,
+          "text": "你凭着记忆拐进辅道，差点骑过头，又折返了一小段。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "雨衣卷进后轮",
+      "category": "accident",
+      "categoryLabel": "意外类",
+      "trigger": "雨天",
+      "subtitle": "雨衣下摆被风掀起，一角卷进了后轮，裤腿被拽得生疼。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "A10-C1",
+          "label": "停车把雨衣拽出来",
+          "consequence": "你靠边停稳，把雨衣下摆重新掖好，裤脚湿了一截"
+        },
+        {
+          "id": "A10-C2",
+          "label": "硬蹬着继续骑",
+          "consequence": "后轮“咯噔”一声，雨衣撕开一道口子，人也差点摔倒"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 4,
+          "text": "你靠边停稳，把雨衣下摆重新掖好，裤脚湿了一截。",
+          "kind": "good",
+          "chronicle": "雨衣"
+        },
+        {
+          "status": -8,
+          "wallet": 0,
+          "time": 6,
+          "text": "后轮“咯噔”一声，雨衣撕开一道口子，人也差点被带倒。",
+          "kind": "bad",
+          "visual": "crash"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "name": "深圳湾晚霞",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "黄昏 / 蓝调 晴或多云",
+      "subtitle": "骑上天桥，远处深圳湾的天空烧起了半场晚霞。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 5,
+          "wallet": 0,
+          "time": 0,
+          "text": "天桥上望去，深圳湾的天空烧起了半场晚霞。",
+          "kind": "good",
+          "visual": "golden",
+          "chronicle": "深圳湾晚霞"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "name": "霓虹雨夜",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "雨天 S4 / S5",
+      "subtitle": "雨点落在水洼里，把霓虹招牌揉成一片晃动的光。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 0,
+          "text": "雨点落在水洼里，把霓虹招牌揉成一片晃动的光。",
+          "kind": "good",
+          "visual": "rain",
+          "chronicle": "霓虹雨夜"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "name": "天台灯火",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "深夜 S5",
+      "subtitle": "抬头看，握手楼的天台上还亮着一排灯，有人在收衣服，有人在乘凉。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 0,
+          "text": "握手楼的天台上还亮着一排灯，有人在收衣服，有人在乘凉。",
+          "kind": "good",
+          "chronicle": "天台灯火"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "name": "桥下光柱",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "夜晚 S3",
+      "subtitle": "立交桥墩下，一排路灯把光柱打在湿漉漉的路面上。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 3,
+          "wallet": 0,
+          "time": 0,
+          "text": "立交桥墩下，一排路灯把光柱打在湿漉漉的路面上。",
+          "kind": "good",
+          "chronicle": "桥下光柱"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "name": "放学潮涌上辅道",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S2 / S4 傍晚",
+      "subtitle": "前面小学刚好放学，接孩子的家长和书包把辅道占去了一半。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T16-C1",
+          "label": "减速跟在家长后面",
+          "consequence": "你松了电门慢慢跟，一个小男孩回头冲你挥了挥手"
+        },
+        {
+          "id": "T16-C2",
+          "label": "从人群缝隙穿过去",
+          "consequence": "车把擦过一个书包带，家长回头瞪了你一眼"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 4,
+          "text": "你松了电门慢慢跟在家长后面，一个小男孩回头冲你挥了挥手。",
+          "kind": "good",
+          "chronicle": "校门口让行"
+        },
+        {
+          "status": -3,
+          "wallet": 0,
+          "time": 0,
+          "text": "车把擦过一个书包带，家长回头瞪了你一眼：“赶投胎啊！”",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "name": "桥下突然掉头",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S3 桥下",
+      "subtitle": "桥墩阴影里，一辆网约车没打灯就突然掉头，车头正对过来。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T17-C1",
+          "label": "提前松电门让行",
+          "consequence": "你远远松开电门，网约车司机抬手示意了一下"
+        },
+        {
+          "id": "T17-C2",
+          "label": "按喇叭抢过去",
+          "consequence": "喇叭响成一片，两车在桥下僵了半秒才错开"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 3,
+          "text": "你远远松开电门，网约车掉完头，司机抬手冲你示意了一下。",
+          "kind": "good",
+          "chronicle": "桥下预判"
+        },
+        {
+          "status": -5,
+          "wallet": 0,
+          "time": 0,
+          "text": "你按着喇叭抢过去，两车在桥下僵了半秒才错开，后背惊出一层汗。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "name": "快递车颠掉纸箱",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S2 / S3 快递三轮",
+      "subtitle": "前面快递三轮轧过减速带，一个纸箱“咚”地颠落在非机动车道上。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T18-C1",
+          "label": "按喇叭喊停小哥",
+          "consequence": "小哥刹住车跑回来，连声道谢，把纸箱重新码好"
+        },
+        {
+          "id": "T18-C2",
+          "label": "绕开继续走",
+          "consequence": "你绕开纸箱往前骑，后视镜里小哥还没发现"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 2,
+          "wallet": 0,
+          "time": 3,
+          "text": "你按了两下喇叭，快递小哥刹住车跑回来，连声道谢把纸箱重新码好。",
+          "kind": "good",
+          "chronicle": "喊停快递车"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你绕开纸箱继续往前骑，后视镜里小哥还没发现。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "name": "婚车车队缓行",
+      "category": "traffic",
+      "categoryLabel": "交通类",
+      "trigger": "S3 晚高峰",
+      "subtitle": "一列扎着鲜花的婚车打着双闪慢慢开，把最右车道压得死死的。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "T19-C1",
+          "label": "跟着车队耐心等",
+          "consequence": "你跟在婚车后面慢慢挪，头车还冲你比了个心"
+        },
+        {
+          "id": "T19-C2",
+          "label": "找缝隙超过去",
+          "consequence": "你贴着婚车车头挤过去，被后车按了一长声喇叭"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 5,
+          "text": "你跟在婚车后面慢慢挪，头车司机从车窗里冲你比了个心。",
+          "kind": "good",
+          "chronicle": "婚车队伍"
+        },
+        {
+          "status": -3,
+          "wallet": 0,
+          "time": 0,
+          "text": "你贴着婚车车头挤过去，被后面的车按了一长声喇叭。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "头盔还挂在车把上",
+      "category": "rule",
+      "categoryLabel": "规则类",
+      "trigger": "路口头盔检查",
+      "subtitle": "路口执勤师傅冲你指了指车把——头盔还挂在那儿，忘了戴。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "R12-C1",
+          "label": "靠边停车戴好头盔",
+          "consequence": "你停稳、扣好卡扣，师傅点了点头：“戴好再走。”"
+        },
+        {
+          "id": "R12-C2",
+          "label": "低头装没看见",
+          "consequence": "你硬着头皮往前骑，身后传来一声哨响"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 3,
+          "text": "你靠边停稳、扣好头盔卡扣，执勤师傅点了点头：“戴好再走。”",
+          "kind": "good",
+          "chronicle": "戴好头盔"
+        },
+        {
+          "status": -4,
+          "wallet": 0,
+          "time": 0,
+          "text": "你低头装没看见往前骑，身后传来一声哨响和一句“前面那位！”",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "施工围挡临时封路",
+      "category": "rule",
+      "categoryLabel": "规则类",
+      "trigger": "S3 路口施工",
+      "subtitle": "路口立起一排蓝色施工围挡，工人举着牌子示意非机动车从侧巷绕行。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "R13-C1",
+          "label": "听指挥从侧巷绕行",
+          "consequence": "你拐进侧巷，多绕了两个路口才回到主路"
+        },
+        {
+          "id": "R13-C2",
+          "label": "趁空档硬闯过去",
+          "consequence": "你从围挡缝里钻过去，被现场协管拦下教育了一番"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 12,
+          "text": "你听指挥拐进侧巷，多绕了两个路口才回到主路，倒是看见一条安静的老街。",
+          "kind": "good",
+          "chronicle": "听指挥绕行"
+        },
+        {
+          "status": -6,
+          "wallet": -30,
+          "time": 6,
+          "text": "你趁空档从围挡缝里钻过去，被现场协管拦下教育了一番，还吃了一笔罚单。",
+          "kind": "bad",
+          "visual": "police"
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "name": "台风前商铺收棚",
+      "category": "weather",
+      "categoryLabel": "天气类",
+      "trigger": "台风前预警",
+      "subtitle": "风一阵紧过一阵，沿街店主忙着收遮阳棚，一块帆布被风掀得啪啪响。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "W13-C1",
+          "label": "搭把手帮店主压住帆布",
+          "consequence": "你和店主一起把棚子收好，他塞给你一瓶水：“后生仔，好嘢！”"
+        },
+        {
+          "id": "W13-C2",
+          "label": "按喇叭绕开",
+          "consequence": "你绕开收棚的人群，帆布在风里拍得猎猎作响"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 10,
+          "text": "你和店主一起把帆布压住收好，他塞给你一瓶水：“后生仔，好嘢！”",
+          "kind": "good",
+          "chronicle": "帮店主收棚"
+        },
+        {
+          "status": -1,
+          "wallet": 0,
+          "time": 0,
+          "text": "你按了下喇叭绕开，帆布在风里拍得猎猎作响，店主一个人有点手忙脚乱。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "name": "下水道反涌",
+      "category": "weather",
+      "categoryLabel": "天气类",
+      "trigger": "暴雨积水路段",
+      "subtitle": "雨下得太急，路边井盖咕嘟咕嘟往外冒水，在路面顶起一道小水柱。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "W14-C1",
+          "label": "绕开水柱走外侧",
+          "consequence": "你提前变到外侧，绕开那道浑黄的小水柱"
+        },
+        {
+          "id": "W14-C2",
+          "label": "直接冲过去",
+          "consequence": "水花溅了一裤腿，鞋里瞬间灌满了水"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 5,
+          "text": "你提前变到外侧，绕开了那道咕嘟冒水的井盖。",
+          "kind": "good",
+          "chronicle": "绕开反涌"
+        },
+        {
+          "status": -4,
+          "wallet": 0,
+          "time": 0,
+          "text": "你直接冲过去，浑水溅了一裤腿，鞋里瞬间灌满了水。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "name": "雨后积水里的倒影",
+      "category": "weather",
+      "categoryLabel": "天气类",
+      "trigger": "雨后转多云 / 回南天",
+      "subtitle": "雨停了一会儿，路面薄薄一层积水把整条街的灯和招牌都倒映了下来。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 0,
+          "text": "雨停了一会儿，路面的积水把整条街的灯和招牌都倒映了下来。",
+          "kind": "good",
+          "visual": "cloudy",
+          "chronicle": "雨后倒影"
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "name": "同事借雨衣",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "雨天同路",
+      "subtitle": "同路的同事没带伞，在公交站台下缩着脖子给你发消息：“你包里有雨衣吗？”",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P18-C1",
+          "label": "把备用雨衣借给他",
+          "consequence": "你把包里的备用雨衣递过去，他千恩万谢地套上"
+        },
+        {
+          "id": "P18-C2",
+          "label": "说自己也就这一件",
+          "consequence": "你回了句“我就一件”，对方的头像暗了下去"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 3,
+          "wallet": 0,
+          "time": 4,
+          "text": "你把包里的备用雨衣递过去，同事套上后千恩万谢地冲你挥手。",
+          "kind": "good",
+          "chronicle": "借出雨衣"
+        },
+        {
+          "status": -1,
+          "wallet": 0,
+          "time": 0,
+          "text": "你回了句“我就一件”，对方的头像暗了下去。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "name": "巷口阿婆卖荔枝",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "夏季 S5 傍晚",
+      "subtitle": "巷口阿婆守着一筐带叶的糯米糍，见你骑过来，忙举起一袋：“靓仔，今日刚摘嘅！”",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P19-C1",
+          "label": "来一袋（12 元）",
+          "consequence": "阿婆多抓了一把塞进袋子，荔枝还带着傍晚的凉气"
+        },
+        {
+          "id": "P19-C2",
+          "label": "摆摆手往前走",
+          "consequence": "你冲阿婆笑笑，她收回手，把竹筐往阴凉处挪了挪"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 9,
+          "wallet": -12,
+          "spend": true,
+          "time": 4,
+          "text": "阿婆多抓了一把塞进袋子，荔枝还带着傍晚的凉气，剥开一颗甜到心里。",
+          "kind": "good",
+          "chronicle": "村口荔枝"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你冲阿婆笑笑，她收回手，把竹筐往阴凉处挪了挪。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "name": "修车摊老陈打气",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S2 / S5 修车摊",
+      "subtitle": "修车摊的老陈正蹲在地上补胎，抬头冲你的前轮努了努嘴：“气不太足喔。”",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P20-C1",
+          "label": "打个气（2 元）",
+          "consequence": "你花两块钱把前后轮打足气，骑起来一下轻快了"
+        },
+        {
+          "id": "P20-C2",
+          "label": "聊两句再走",
+          "consequence": "你蹲下来和老陈聊了几句，他说这条街的铺租又涨了"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 2,
+          "wallet": -2,
+          "spend": true,
+          "time": 2,
+          "text": "你花两块钱把前后轮打足了气，骑起来一下轻快了不少。",
+          "kind": "good",
+          "chronicle": "修车摊打气"
+        },
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 5,
+          "text": "你蹲下来和老陈聊了几句，他说这条街的铺租又涨了。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "name": "环卫阿姨的三轮",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S5 夜晚 / 深夜",
+      "subtitle": "巷口环卫阿姨的三轮车灯坏了，她打着手电一点点扫路边的落叶。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P21-C1",
+          "label": "停下车灯帮她照一会儿",
+          "consequence": "你把车灯对着她照了好一会儿，她直起腰连声道谢"
+        },
+        {
+          "id": "P21-C2",
+          "label": "绕过去继续赶路",
+          "consequence": "你从她身边绕过去，手电光在身后晃了晃"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 10,
+          "text": "你把车灯对着她照了好一会儿，环卫阿姨直起腰，连声道谢。",
+          "kind": "good",
+          "chronicle": "帮环卫阿姨照亮"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你从她身边绕过去，手电光在身后晃了晃。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "name": "外卖柜前的小哥们",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S1 写字楼外卖柜",
+      "subtitle": "楼下外卖柜前挤着几个跑单的小哥，最急的那个手里还拎着两单。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P22-C1",
+          "label": "让赶时间的小哥先放",
+          "consequence": "你往旁边让了让，小哥说了声“唔该”飞快地存好餐"
+        },
+        {
+          "id": "P22-C2",
+          "label": "自己先取了再说",
+          "consequence": "你低头取了自己的快递，身后小哥叹了口气"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 2,
+          "wallet": 0,
+          "time": 2,
+          "text": "你往旁边让了让，最急的那个小哥说了声“唔该”，飞快地存好餐跑了。",
+          "kind": "good",
+          "chronicle": "让小哥先放"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你低头取了自己的快递，身后的小哥轻轻叹了口气。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "P23",
+      "name": "裁缝铺的穿针活",
+      "category": "people",
+      "categoryLabel": "人物类",
+      "trigger": "S5 巷尾裁缝铺",
+      "subtitle": "巷尾裁缝铺的灯还亮着，阿姨举着针线眯着眼，半天没把线穿进去。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "P23-C1",
+          "label": "停下来帮阿姨穿根线",
+          "consequence": "你接过针线一下就穿好了，阿姨笑着夸你眼神好"
+        },
+        {
+          "id": "P23-C2",
+          "label": "笑笑骑车过去",
+          "consequence": "你冲阿姨点点头，继续往家赶"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 3,
+          "wallet": 0,
+          "time": 6,
+          "text": "你接过针线一下就穿好了，阿姨笑着夸你眼神好，说现在的后生仔手真巧。",
+          "kind": "good",
+          "chronicle": "裁缝铺穿针"
+        },
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 0,
+          "text": "你冲阿姨点点头，继续往家赶。",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "手机滑进车筐缝",
+      "category": "accident",
+      "categoryLabel": "意外类",
+      "trigger": "S2 / S3 颠簸路段",
+      "subtitle": "过减速带时手机从支架上滑了下来，一路滑进了车筐的缝隙里。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "A11-C1",
+          "label": "靠边停车再捡",
+          "consequence": "你稳稳靠边停下，把手机从筐缝里抠了出来，屏幕完好"
+        },
+        {
+          "id": "A11-C2",
+          "label": "单手扶着车把去摸",
+          "consequence": "你单手去摸手机，车头猛地一歪，差点蹭上路缘"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 0,
+          "wallet": 0,
+          "time": 4,
+          "text": "你稳稳靠边停下，把手机从筐缝里抠了出来，屏幕完好无损。",
+          "kind": "good",
+          "chronicle": "停车捡手机"
+        },
+        {
+          "status": -5,
+          "wallet": 0,
+          "time": 0,
+          "text": "你单手去摸手机，车头猛地一歪，差点蹭上路缘，惊出一身冷汗。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "后视镜糊了一层水汽",
+      "category": "accident",
+      "categoryLabel": "意外类",
+      "trigger": "雨天",
+      "subtitle": "雨一下，左右后视镜很快糊了一层水汽，后方的车灯只剩两团模糊的光。",
+      "durationSeconds": 6,
+      "mode": "choice",
+      "choices": [
+        {
+          "id": "A12-C1",
+          "label": "靠边擦干再走",
+          "consequence": "你用纸巾把两面后视镜擦得干干净净，后方路况一下清楚了"
+        },
+        {
+          "id": "A12-C2",
+          "label": "伸手胡乱抹一把",
+          "consequence": "你边骑边抹，镜面越抹越花，身后一辆车贴着你按了喇叭"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": 1,
+          "wallet": 0,
+          "time": 3,
+          "text": "你用纸巾把两面后视镜擦得干干净净，后方的路况一下清楚了。",
+          "kind": "good",
+          "chronicle": "擦干后视镜"
+        },
+        {
+          "status": -2,
+          "wallet": 0,
+          "time": 0,
+          "text": "你边骑边抹，镜面越抹越花，身后一辆车贴着你按了喇叭。",
+          "kind": "warn"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "深南大道灯光长廊",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "蓝调 / 夜晚 S2 / S3",
+      "subtitle": "深南大道的路灯一盏接一盏亮到天边，像一条望不到头的暖色长廊。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 0,
+          "text": "深南大道的路灯一盏接一盏亮到天边，像一条望不到头的暖色长廊。",
+          "kind": "good",
+          "visual": "golden",
+          "chronicle": "灯光长廊"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "name": "榕树下的粤剧声",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "夜晚 / 深夜 S5",
+      "subtitle": "村口大榕树下，一台旧收音机正放着粤剧，几位阿伯摇着蒲扇跟着哼。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 4,
+          "wallet": 0,
+          "time": 0,
+          "text": "村口大榕树下，一台旧收音机正放着粤剧，几位阿伯摇着蒲扇跟着哼。",
+          "kind": "good",
+          "chronicle": "榕树下的粤剧"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "name": "雨停后的第一缕晚风",
+      "category": "scenery",
+      "categoryLabel": "风景类",
+      "trigger": "雨后转晴 黄昏 / 蓝调",
+      "subtitle": "雨停了，云缝里漏下一线天光，晚风带着湿树叶的味道迎面吹过来。",
+      "durationSeconds": null,
+      "mode": "auto",
+      "choices": [],
+      "outcomes": [
+        {
+          "status": 5,
+          "wallet": 0,
+          "time": 0,
+          "text": "雨停了，云缝里漏下一线天光，晚风带着湿树叶的味道迎面吹过来。",
+          "kind": "good",
+          "visual": "golden",
+          "chronicle": "雨后的晚风"
+        }
+      ]
     }
   ],
   "context": {
@@ -1720,6 +3167,250 @@
         "night",
         "late"
       ]
+    },
+    "T11": {
+      "times": [
+        "day",
+        "golden"
+      ],
+      "conditions": [
+        "clear",
+        "cloudy"
+      ]
+    },
+    "R10": {
+      "times": [
+        "blue",
+        "night",
+        "late"
+      ]
+    },
+    "W10": {
+      "seasons": [
+        "autumn"
+      ],
+      "times": [
+        "day",
+        "golden"
+      ],
+      "conditions": [
+        "clear",
+        "cloudy"
+      ]
+    },
+    "W11": {
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "times": [
+        "golden",
+        "blue"
+      ],
+      "conditions": [
+        "clear",
+        "cloudy",
+        "humid"
+      ]
+    },
+    "W12": {
+      "seasons": [
+        "winter"
+      ],
+      "times": [
+        "night",
+        "late"
+      ],
+      "conditions": [
+        "light-rain",
+        "cloudy",
+        "humid"
+      ]
+    },
+    "P13": {
+      "times": [
+        "blue",
+        "night",
+        "late"
+      ]
+    },
+    "P14": {
+      "times": [
+        "golden",
+        "blue",
+        "night"
+      ]
+    },
+    "P15": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "P16": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "P17": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "A10": {
+      "conditions": [
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon",
+        "humid"
+      ]
+    },
+    "F12": {
+      "times": [
+        "golden",
+        "blue"
+      ],
+      "conditions": [
+        "clear",
+        "cloudy"
+      ]
+    },
+    "F13": {
+      "conditions": [
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon"
+      ]
+    },
+    "F14": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "F15": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "T16": {
+      "times": [
+        "golden",
+        "blue"
+      ]
+    },
+    "T19": {
+      "times": [
+        "golden",
+        "blue",
+        "night"
+      ]
+    },
+    "R13": {
+      "times": [
+        "day",
+        "golden",
+        "blue"
+      ]
+    },
+    "W13": {
+      "conditions": [
+        "typhoon",
+        "storm"
+      ]
+    },
+    "W14": {
+      "conditions": [
+        "storm",
+        "thunder",
+        "typhoon"
+      ]
+    },
+    "W15": {
+      "conditions": [
+        "cloudy",
+        "humid",
+        "light-rain"
+      ],
+      "times": [
+        "golden",
+        "blue",
+        "night"
+      ]
+    },
+    "P18": {
+      "conditions": [
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon",
+        "humid"
+      ]
+    },
+    "P19": {
+      "seasons": [
+        "summer"
+      ],
+      "times": [
+        "golden",
+        "blue",
+        "night"
+      ]
+    },
+    "P21": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "P23": {
+      "times": [
+        "blue",
+        "night",
+        "late"
+      ]
+    },
+    "A12": {
+      "conditions": [
+        "light-rain",
+        "storm",
+        "thunder",
+        "typhoon",
+        "humid"
+      ]
+    },
+    "F16": {
+      "times": [
+        "blue",
+        "night",
+        "late"
+      ],
+      "conditions": [
+        "clear",
+        "cloudy"
+      ]
+    },
+    "F17": {
+      "times": [
+        "night",
+        "late"
+      ]
+    },
+    "F18": {
+      "conditions": [
+        "cloudy",
+        "light-rain",
+        "humid"
+      ],
+      "times": [
+        "golden",
+        "blue"
+      ]
     }
   },
   "pools": {
@@ -1730,7 +3421,13 @@
       "T01",
       "F02",
       "F07",
-      "F09"
+      "F09",
+      "T11",
+      "R09",
+      "W10",
+      "R12",
+      "P22",
+      "W15"
     ],
     "S2": [
       "T05",
@@ -1749,7 +3446,25 @@
       "W08",
       "P11",
       "A07",
-      "F10"
+      "F10",
+      "T11",
+      "T13",
+      "T15",
+      "R09",
+      "R11",
+      "A09",
+      "F15",
+      "T16",
+      "T18",
+      "R12",
+      "W13",
+      "W14",
+      "W15",
+      "P18",
+      "P20",
+      "A11",
+      "A12",
+      "F16"
     ],
     "S3": [
       "R01",
@@ -1784,7 +3499,30 @@
       "F10",
       "A07",
       "A08",
-      "P12"
+      "P12",
+      "T11",
+      "T13",
+      "T14",
+      "T15",
+      "R10",
+      "R11",
+      "W10",
+      "W11",
+      "A09",
+      "F12",
+      "F15",
+      "T17",
+      "T18",
+      "T19",
+      "R12",
+      "R13",
+      "W14",
+      "W15",
+      "P18",
+      "A11",
+      "A12",
+      "F16",
+      "F18"
     ],
     "S4": [
       "R04",
@@ -1802,7 +3540,20 @@
       "F10",
       "W07",
       "W09",
-      "A08"
+      "A08",
+      "T12",
+      "R11",
+      "A10",
+      "P13",
+      "P15",
+      "F13",
+      "T16",
+      "R12",
+      "W13",
+      "P18",
+      "A12",
+      "F18",
+      "P21"
     ],
     "S5": [
       "T08",
@@ -1830,7 +3581,31 @@
       "A07",
       "A08",
       "P11",
-      "P12"
+      "P12",
+      "T12",
+      "R10",
+      "W11",
+      "W12",
+      "A10",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "F13",
+      "F14",
+      "R12",
+      "W13",
+      "W14",
+      "W15",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P23",
+      "A12",
+      "F17",
+      "F18"
     ]
   },
   "defaultChoice": {
@@ -1863,7 +3638,37 @@
     "P07": 1,
     "P08": 0,
     "P09": 0,
-    "P10": 0
+    "P10": 0,
+    "T11": 0,
+    "T12": 0,
+    "T13": 0,
+    "T14": 0,
+    "T15": 0,
+    "R09": 0,
+    "R11": 0,
+    "P13": 0,
+    "P14": 0,
+    "P15": 0,
+    "P16": 0,
+    "P17": 1,
+    "A09": 0,
+    "A10": 0,
+    "T16": 0,
+    "T17": 0,
+    "T18": 0,
+    "T19": 0,
+    "R12": 0,
+    "R13": 0,
+    "W13": 0,
+    "W14": 0,
+    "P18": 0,
+    "P19": 1,
+    "P20": 0,
+    "P21": 0,
+    "P22": 0,
+    "P23": 0,
+    "A11": 0,
+    "A12": 0
   },
   "eventCycle": [
     "R01",

@@ -224,10 +224,12 @@ public sealed class CinematicLook : MonoBehaviour
         DynamicGI.UpdateEnvironment();
         int probes = RefreshProbes();
 
-        // W3 修复：M0Art 材质资产的 enableInstancing=0（56 个），重复网格（AI 车流/店铺道具）
-        // 无法合批。这里在运行期统一开启 GPU Instancing，不改美术资产、不改观感。
-        // 同一二进制 A/B 实测：稳态 dc 中位 585→539，>600 样本 5.9%→4.5%。
+        // W3 修复（桌面 D3D/Vulkan）：M0Art 材质资产的 enableInstancing=0（56 个），重复网格（AI 车流/店铺道具）
+        // 开启 GPU Instancing 后同一二进制 A/B 实测稳态 dc 中位 585→539，>600 样本 5.9%→4.5%。
+        // 2026-12-23 GLES3 修复：OpenGL 系后端受 256 顶点 uniform 向量上限约束，实例矩阵+SH 数组叠加必超上限导致白屏，
+        // 统一交由 GpuInstancingPolicy 判定（GL 后端关闭实例化并改走 SRP Batcher，同时清掉资产预置的 enableInstancing）。
         {
+            bool allowInst = GpuInstancingPolicy.Enabled;
             HashSet<Material> seen = new HashSet<Material>();
             MeshRenderer[] all = FindObjectsOfType<MeshRenderer>(true);
             for (int i = 0; i < all.Length; i++)
@@ -235,10 +237,15 @@ public sealed class CinematicLook : MonoBehaviour
                 Material[] mats = all[i].sharedMaterials;
                 for (int j = 0; j < mats.Length; j++)
                 {
-                    if (mats[j] != null && seen.Add(mats[j])) mats[j].enableInstancing = true;
+                    if (mats[j] != null && seen.Add(mats[j])) mats[j].enableInstancing = allowInst;
                 }
             }
-            Debug.Log("[CinematicLook] W3 instancing enabled for " + seen.Count + " materials");
+            int cleaned = allowInst ? 0 : GpuInstancingPolicy.ForceDisableLoadedMaterials();
+            Debug.Log(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                allowInst
+                    ? "[CinematicLook] W3 instancing enabled for {0} materials (api={1})"
+                    : "[CinematicLook] W3 instancing disabled by GpuInstancingPolicy for {0} materials, extraCleaned={2} (api={1}, using SRP Batcher)",
+                seen.Count, SystemInfo.graphicsDeviceType, cleaned));
         }
 
         // 9) 地面光斑（fake light，需求 9.3）：路灯 + 店招溢光，城区夜灯火通明

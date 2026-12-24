@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/verify_city_m1_outcomes_parity.py build_from_web()（自动解析 web/play/src/config.js getChoiceOutcomes）",
+  "id": "city_m1_outcomes",
+  "title": "12 个 M1 事件分支级后果（与 Web config.js getChoiceOutcomes 同数值）",
+  "sources": [
+    "web/play/src/config.js getChoiceOutcomes",
+    "game/Assets/Config/Tuning/event_outcomes.json",
+    "深圳电鸡模拟器-需求文档.md 第 7 章"
+  ],
+  "note": "由 tools/verify_city_m1_outcomes_parity.py 的 build_from_web() 直接从 web/play/src/config.js 生成；status/wallet/time 与 Web 完全同值，W01 额外挂 weatherAfter=storm 落地真实雨天湿滑。crash=true 由 visual=crash 派生。parity 校验脚本在 CI 强制比对。",
+  "events": {
+    "A05": {
+      "A05-C1": {
+        "status": -10,
+        "wallet": 0,
+        "time": 0,
+        "kind": "bad",
+        "text": "按了喇叭，水还是溅了一裤腿。心态 -10。",
+        "visual": "splash",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "A05-C2": {
+        "status": -10,
+        "wallet": 0,
+        "time": 0,
+        "kind": "bad",
+        "text": "算了，忍了。湿袜子贴着脚踝，心态 -10。",
+        "visual": "splash",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "F01": {
+      "auto": {
+        "status": 5,
+        "wallet": 0,
+        "time": 0,
+        "kind": "good",
+        "text": "自动触发电影镜头；状态 +5",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "F02": {
+      "auto": {
+        "status": 3,
+        "wallet": 0,
+        "time": 0,
+        "kind": "good",
+        "text": "状态 +3；解锁见闻录",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）",
+        "chronicle": "大厦亮灯"
+      }
+    },
+    "R01": {
+      "R01-C1": {
+        "status": 0,
+        "wallet": -50,
+        "time": 12,
+        "kind": "bad",
+        "text": "靠边停车接受检查。无人机嗡地一声停在头顶，罚了 50 元。",
+        "visual": "drone",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "R01-C2": {
+        "status": -10,
+        "wallet": -50,
+        "time": 25,
+        "kind": "bad",
+        "text": "你拧把想跑，无人机一路跟着，前面路口被铁骑拦下。罚款 50，心态 -10。",
+        "visual": "drone",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "R02": {
+      "R02-C1": {
+        "status": 0,
+        "wallet": -50,
+        "time": 12,
+        "kind": "bad",
+        "text": "配合出示了行驶记录，按最低档罚了 50 元。",
+        "visual": "police",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "R02-C2": {
+        "status": -3,
+        "wallet": 0,
+        "time": 18,
+        "kind": "warn",
+        "text": "解释了两句，铁骑看你也不容易，口头提醒后放行。",
+        "visual": "police",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "R02-C3": {
+        "status": -12,
+        "wallet": -100,
+        "time": 20,
+        "kind": "bad",
+        "text": "越说越僵，罚款加倍到 100，心态 -12。",
+        "visual": "police",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "R05": {
+      "R05-C1": {
+        "status": 0,
+        "wallet": 0,
+        "time": 6,
+        "kind": "good",
+        "text": "掉头回到非机动车道。多绕几米，心里踏实。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "R05-C2": {
+        "status": -5,
+        "wallet": -50,
+        "time": 10,
+        "kind": "bad",
+        "text": "硬着头皮继续走，前方路口被拦下，罚 50、心态 -5。",
+        "visual": "police",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "R06": {
+      "auto": {
+        "status": -5,
+        "wallet": -50,
+        "time": 8,
+        "kind": "bad",
+        "text": "逆行被逮个正着，罚款 50，心态 -5。",
+        "visual": "police",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "T01": {
+      "auto": {
+        "status": 0,
+        "wallet": 0,
+        "time": 0,
+        "kind": "info",
+        "text": "擦身而过时产生风压与声音；可能带起水花。解锁见闻录「机动车道上的骑手」",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）",
+        "chronicle": "机动车道上的骑手"
+      }
+    },
+    "T02": {
+      "T02-C1": {
+        "status": 0,
+        "wallet": 0,
+        "time": 0,
+        "kind": "good",
+        "text": "跟着车流一起挤出去，居然没擦到。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "T02-C2": {
+        "status": 0,
+        "wallet": 0,
+        "time": 14,
+        "kind": "warn",
+        "text": "留在停止线后等队列走完，损失 14 秒。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "T02-C3": {
+        "status": -12,
+        "wallet": 0,
+        "time": 10,
+        "kind": "bad",
+        "text": "抢行被夹在车缝里，剐蹭了一下，心态 -12。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "T03": {
+      "T03-C1": {
+        "status": 0,
+        "wallet": 0,
+        "time": 0,
+        "kind": "good",
+        "text": "往右让了一把，对方贴着护栏过去了。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "T03-C2": {
+        "status": 0,
+        "wallet": 0,
+        "time": 0,
+        "kind": "good",
+        "text": "按了两声喇叭，对面减速靠边了。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "T03-C3": {
+        "status": -15,
+        "wallet": 0,
+        "time": 15,
+        "kind": "bad",
+        "text": "对冲摔车了。人没事，车把歪了，心态 -15。",
+        "visual": "crash",
+        "crash": true,
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "T04": {
+      "T04-C1": {
+        "status": -3,
+        "wallet": 0,
+        "time": 0,
+        "kind": "warn",
+        "text": "借机动车道绕过去，心惊胆战但没被拍。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "T04-C2": {
+        "status": 0,
+        "wallet": 0,
+        "time": 20,
+        "kind": "warn",
+        "text": "老老实实等车主挪车，损失 20 秒。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      },
+      "T04-C3": {
+        "status": -8,
+        "wallet": 0,
+        "time": 6,
+        "kind": "bad",
+        "text": "从人行道挤过去蹭到了路人，被骂了两句，心态 -8。",
+        "visual": "",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    },
+    "W01": {
+      "auto": {
+        "status": -2,
+        "wallet": 0,
+        "time": 0,
+        "kind": "warn",
+        "text": "雨突然大起来。穿上雨衣，视线变差，刹车距离 ×1.4。",
+        "visual": "rain",
+        "weatherAfter": "storm",
+        "source": "web/play/src/config.js getChoiceOutcomes（跨端同数值，parity 脚本强校验）"
+      }
+    }
+  }
+}

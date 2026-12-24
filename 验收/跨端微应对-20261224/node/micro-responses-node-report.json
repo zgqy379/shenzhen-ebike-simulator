@@ -1,0 +1,150 @@
+{
+  "pass": true,
+  "passedCount": 24,
+  "totalCount": 24,
+  "failedCount": 0,
+  "failures": [],
+  "metrics": {
+    "m1ResponseBreakdown": "T01:0+3=3, T02:3+0=3, T03:3+0=3, T04:3+0=3, R01:2+0=2, R02:3+0=3, R05:2+0=2, R06:0+2=2, W01:0+3=3, A05:2+0=2, F01:0+2=2, F02:0+2=2",
+    "longRun2400": {
+      "simTimeSec": 2400,
+      "microCallsB": 21,
+      "eventsSeenA": 79,
+      "eventsResolvedA": 49,
+      "phaseA": "finished",
+      "phaseB": "finished",
+      "distanceA": 5622,
+      "distanceB": 5622,
+      "walletA": 0,
+      "walletB": 0,
+      "batteryA": 94.882,
+      "batteryB": 94.882,
+      "endingId": "ordinary",
+      "firstDiffAtSimSec": null
+    },
+    "isolatedMicroCallsVerified": 17
+  },
+  "checks": [
+    {
+      "name": "config.loadGameConfigLoadsRealMicroResponsesFromEventsJson",
+      "ok": true,
+      "detail": "T01=3, R06=2, W01=3, F01=2, F02=2"
+    },
+    {
+      "name": "config.ES003_all12M1ChoicesPlusMicroAtLeast2",
+      "ok": true,
+      "detail": "T01:0+3=3, T02:3+0=3, T03:3+0=3, T04:3+0=3, R01:2+0=2, R02:3+0=3, R05:2+0=2, R06:0+2=2, W01:0+3=3, A05:2+0=2, F01:0+2=2, F02:0+2=2"
+    },
+    {
+      "name": "config.W4_microAffectsOutcomeFalseAndTextPresent",
+      "ok": true,
+      "detail": "all affectsOutcome !== true"
+    },
+    {
+      "name": "microBus.T01_triggerAutoDoesNotEmitMicroEvent",
+      "ok": true,
+      "detail": "kind=auto busCalls=0"
+    },
+    {
+      "name": "microBus.T01_allIndicesZeroStateDeltaAndBusDelivered",
+      "ok": true,
+      "detail": "microLen=3 localCalls=4 busCalls=4 usedDedup=3"
+    },
+    {
+      "name": "microBus.R06_triggerAutoDoesNotEmitMicroEvent",
+      "ok": true,
+      "detail": "kind=auto busCalls=0"
+    },
+    {
+      "name": "microBus.R06_allIndicesZeroStateDeltaAndBusDelivered",
+      "ok": true,
+      "detail": "microLen=2 localCalls=3 busCalls=3 usedDedup=2"
+    },
+    {
+      "name": "microBus.W01_triggerAutoDoesNotEmitMicroEvent",
+      "ok": true,
+      "detail": "kind=auto busCalls=0"
+    },
+    {
+      "name": "microBus.W01_allIndicesZeroStateDeltaAndBusDelivered",
+      "ok": true,
+      "detail": "microLen=3 localCalls=4 busCalls=4 usedDedup=3"
+    },
+    {
+      "name": "microBus.F01_triggerAutoDoesNotEmitMicroEvent",
+      "ok": true,
+      "detail": "kind=auto busCalls=0"
+    },
+    {
+      "name": "microBus.F01_allIndicesZeroStateDeltaAndBusDelivered",
+      "ok": true,
+      "detail": "microLen=2 localCalls=3 busCalls=3 usedDedup=2"
+    },
+    {
+      "name": "microBus.F02_triggerAutoDoesNotEmitMicroEvent",
+      "ok": true,
+      "detail": "kind=auto busCalls=0"
+    },
+    {
+      "name": "microBus.F02_allIndicesZeroStateDeltaAndBusDelivered",
+      "ok": true,
+      "detail": "microLen=2 localCalls=3 busCalls=3 usedDedup=2"
+    },
+    {
+      "name": "guard.idleBannerNullReturnsNull",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard.invalidIndicesNonIntegerUnknownIdRejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard.bannerNonModalRiderMovesAndTimerClosesNaturally",
+      "ok": true,
+      "detail": "dz=-7.36m bannerAfter3.7s=null"
+    },
+    {
+      "name": "guard.choiceModalOpenRejectsMicroAndChooseStillWorks",
+      "ok": true,
+      "detail": "activeEvent=T02"
+    },
+    {
+      "name": "guard.choiceModalResolveUnaffectedByRejectedMicro",
+      "ok": true,
+      "detail": "eventsResolved 0->1"
+    },
+    {
+      "name": "parity.perEventAfterAutoResolveAnd5sSim_AvsBIdentical",
+      "ok": true,
+      "detail": "T01=eq, R06=eq, W01=eq, F01=eq, F02=eq"
+    },
+    {
+      "name": "longRun.AntiVacuous_longModeBActuallyPerformedManyMicro",
+      "ok": true,
+      "detail": "microCallsB=21"
+    },
+    {
+      "name": "longRun.ES005_2400sNaturalLongCommuteStateIdentical",
+      "ok": true,
+      "detail": "z=-5580.0m dist=5622.0m wallet=0 bat=94.88 leg=6"
+    },
+    {
+      "name": "longRun.ES005_computeEndingIdentical",
+      "ok": true,
+      "detail": "ending=ordinary"
+    },
+    {
+      "name": "pwa.cacheVersionBumpedToV17AndCoreIncludesScripts",
+      "ok": true,
+      "detail": "cache=szdq-web-play-v17"
+    },
+    {
+      "name": "dom.microFeedbackElementAnd48pxTouchTargetPresent",
+      "ok": true,
+      "detail": "ev-micro-feedback & min-height:48px"
+    }
+  ],
+  "note": "纯 Node 零浏览器测试：直接驱动线上 sim.js 与真实 Config/Events/*.json，验证 W4 微应对与 listeners 白名单总线。"
+}

@@ -263,6 +263,13 @@
   .ev-choice .ev-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .ev-choice .ev-label { color: var(--paper); }
   .ev-choice small { display: block; font-size: 11px; color: var(--faint); }
+  .event-banner[data-micro="1"] .event-choices { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-top: 10px; }
+  .ev-micro { flex: 1 1 0; min-width: 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: rgba(46, 196, 182, .10); border-radius: 4px; padding: 6px 8px; font-size: 13px; color: var(--paper); cursor: pointer; transition: border-color .14s, background .14s; }
+  .ev-micro:hover, .ev-micro:focus-visible { border-color: var(--amber); background: rgba(246, 181, 29, .14); }
+  .ev-micro.used { border-color: rgba(46, 196, 182, .72); background: rgba(46, 196, 182, .22); color: #bff5ef; }
+  .ev-micro kbd { flex: 0 0 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--digit); font-size: 11px; color: var(--amber); border: 1px solid var(--amber); border-radius: 2px; }
+  .event-banner .ev-micro-feedback { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: #7fe8de; min-height: 18px; }
+  .event-banner .ev-micro-feedback[hidden] { display: none; }
 
   #toast { position: fixed; z-index: 26; top: calc(76px + var(--safe-t)); left: 50%; transform: translate(-50%, -6px); padding: 7px 14px; border-radius: 3px; background: rgba(12, 11, 10, .93); border: 1px solid var(--line); border-left: 3px solid var(--amber); font-size: 12px; color: var(--paper); opacity: 0; transition: opacity .2s, transform .2s; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -584,6 +591,7 @@
       <h3 id="event-title"></h3>
       <p id="event-desc"></p>
       <div class="event-choices" id="event-choices"></div>
+      <p id="event-micro-feedback" class="ev-micro-feedback" hidden></p>
     </div>
   </div>
 

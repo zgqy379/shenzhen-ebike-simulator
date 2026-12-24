@@ -1,0 +1,186 @@
+{
+  "archiveNote": "最终源码同快照 Windows 包完整闭环：恢复 _rb.useGravity=false 后的最终源码构建，产出 ExperiencePolish、CityMainline 与两轮 S1-S5 事件轮换实跑，并由官方 win_iteration_review.py 复核。",
+  "startedAt": "2026-12-24 00:26:34",
+  "windowsFinishedAt": "2026-12-24 00:36:46",
+  "git": {
+    "branch": "main",
+    "baselineHead": "f22d557c2646d015fa2e1b518b8581fadb62aee6",
+    "uncommittedPorcelainLines": 500,
+    "committedByAgent": false
+  },
+  "sourceSha256Manifest": {
+    "game/Assets/Scripts/Runtime/RiderController.cs": "33591b9381500f2f9c267186e0d8d3387d2bc82601597d736c0702c6fcca9914",
+    "game/Assets/Scripts/Runtime/EventLoop/M0LoopAutoDriver.cs": "37a222797b597249bbcf0c18a6d879b485cfcd7f499d45aa1d22016e85bd420f",
+    "game/Assets/Scripts/Runtime/M0TouchControls.cs": "e5c8425e64914c45719059e9574e18839de6ba0686202f559d877c3a3f07bfb1",
+    "game/Assets/Scripts/Runtime/GlesLutSafeGradingFeature.cs": "5c2e348c21544731d301316e3ef549d07234352676b760adaad390991a3ade04",
+    "game/Assets/Scripts/Runtime/Audio/AudioDirector.cs": "7efa33b8dca3db8e0f3bb77b835cbd93ad297e603386255cb9e37f0658932c29",
+    "game/Assets/Scripts/Runtime/City/CityMainlineDirector.cs": "6102dbf271d456a7ea6519f3a8c9c2276d044dffdd7c8e519ba591e40acb46ba",
+    "game/Assets/Scripts/Runtime/City/ExperiencePolishEvidence.cs": "98f31406e96a0ee1ada9327da8a2884dde16c2cbac87e34ad76b9a2c6a6eaaad",
+    "game/Assets/Scripts/Runtime/Menu/GameMenuController.cs": "1831203c64fa83bbb762732539ebf98917a3b57f5b2b7e76bfc69bd1d452d184",
+    "game/Assets/Editor/Takeover60BuildRunner.cs": "a0fe2315c336d4baad5aa376ea9816f4aff8aba13dd1a2bed720125b41115b11",
+    "game/Assets/Config/Rules/events_library.json": "3f1c9cf53a610ccfe90350ccde3d716e3e691f12aaa21756ba6b9a987bfd63db",
+    "game/Assets/Resources/ConfigBundle.json": "0d9e5ef8ce844fd69b0ef350f0f90da01773e083e1bd7283fa83724a68020258"
+  },
+  "windowsSteps": {
+    "sourceGuard": {
+      "useGravityExplicitFalse": true,
+      "freezeRotationY": true,
+      "angularVelocityReset": true,
+      "noMoveRotationInRider": true,
+      "autoDriverHasDriveStep": true,
+      "riderCrCount": 0,
+      "autoDriverCrCount": 0,
+      "riderSha256": "33591b9381500f2f9c267186e0d8d3387d2bc82601597d736c0702c6fcca9914",
+      "autoDriverSha256": "37a222797b597249bbcf0c18a6d879b485cfcd7f499d45aa1d22016e85bd420f"
+    },
+    "build": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 306.6,
+      "resultSucceeded": true,
+      "errorCSCount": 0,
+      "exeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+      "dllSha256": "166047752b6b4094bff531d38494174c303be97856db6b543ffa8572fa19f492",
+      "buildLogSha256": "76d84533f025c73d40d6995d077e4c9203f07ff6b7bc5595906a3aa70868c56d"
+    },
+    "experiencePolish": {
+      "exitCode": 0,
+      "durationSec": 32.0,
+      "timedOut": false,
+      "pass": true,
+      "checksCount": 27,
+      "passedCount": 27,
+      "failedChecks": [],
+      "configSourceMode": "bundle",
+      "eventTotal": 100,
+      "flashLumaPass": true,
+      "flashPeakRatio": 1.4577,
+      "dirName": "exp"
+    },
+    "experiencePolishEffectivePass": true,
+    "mainline": {
+      "exitCode": 0,
+      "durationSec": 70.3,
+      "timedOut": false,
+      "pass": true,
+      "checksCount": 35,
+      "passedCount": 35,
+      "failedChecks": [],
+      "configSource": "bundle"
+    },
+    "freshRuns": {
+      "spring": {
+        "exitCode": 1,
+        "durationSec": 88.3,
+        "completedS5AndSummaryObserved": true,
+        "s5AndSummaryReadyAtSec": 83.03,
+        "timeoutWindowSec": 150.0,
+        "argsFlags": [
+          "-m0-event-autodrive",
+          "-m0-event-autochoice",
+          "-m0-event-autoquit",
+          "-p3-event-rotation"
+        ],
+        "climateArg": "-climate=spring,day,clear",
+        "bytes": 20319,
+        "sha256": "be12b9b9f0b251945f7b56ff798cde47aa42b8960d2282fe75833d8c188f5273",
+        "eventLibLoadedLine": "[EventLib] loaded(source=bundle,events=100,extension=88,m1=12,choice=59,auto=41,outcomeRows=145,pools=5,context=56)",
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "audioSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "hasAudioCue": true,
+        "picksCount": 9,
+        "summaryLines": [
+          "[M0Loop] 本轮结算 轮=1 用时=79.2s 里程=195m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False"
+        ]
+      },
+      "storm": {
+        "exitCode": 1,
+        "durationSec": 88.3,
+        "completedS5AndSummaryObserved": true,
+        "s5AndSummaryReadyAtSec": 83.01,
+        "timeoutWindowSec": 150.0,
+        "argsFlags": [
+          "-m0-event-autodrive",
+          "-m0-event-autochoice",
+          "-m0-event-autoquit",
+          "-p3-event-rotation"
+        ],
+        "climateArg": "-climate=summer,day,storm",
+        "bytes": 21414,
+        "sha256": "2d467c85a29505305342d24c49e2f1037babbd79f2f1b796a0db78e11e597121",
+        "eventLibLoadedLine": "[EventLib] loaded(source=bundle,events=100,extension=88,m1=12,choice=59,auto=41,outcomeRows=145,pools=5,context=56)",
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "audioSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "hasAudioCue": true,
+        "picksCount": 9,
+        "summaryLines": [
+          "[M0Loop] 本轮结算 轮=1 用时=79.2s 里程=195m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False"
+        ]
+      }
+    },
+    "review": {
+      "previewRc": 0,
+      "previewSummary": [
+        "78",
+        "78",
+        "0"
+      ],
+      "previewFailLines": [],
+      "formalRan": true,
+      "formalRc": 0,
+      "formalSummary": [
+        "78",
+        "78",
+        "0"
+      ],
+      "lfNormalizedOfficialFiles": [],
+      "newTimestampedReviewFiles": [
+        "review-2026-12-23T16-36-45-503Z.json"
+      ],
+      "latestSha256": "6e1e36ed87a3466123beefa609573365376ea236f1a01593014264925968455a",
+      "latestJson": {
+        "total": 78,
+        "passed": 78,
+        "failed": 0
+      },
+      "latestRanAt": "2026-12-23T16:36:45.503Z"
+    }
+  },
+  "archivedCounts": {
+    "ExperiencePolish": 13,
+    "ExperiencePolishRecheck1": 0,
+    "CityMainline": 11
+  },
+  "honestyNotes": [
+    "代码未提交：仓库处于接手时已有 500+ 未提交变更的工作树状态，未执行 git commit/push（遵守未授权不提交规则）。",
+    "物理修复对真人玩家同样生效：RiderController 关闭 useGravity、锁 FreezeRotationY、每物理步清零 angularVelocity 并以 _rb.rotation 显式积分转向，杜绝碰撞冲量导致永久自转或车头偏死顶墙；未关碰撞、未开无敌、未改限速（最高速实测 25.0 km/h、S4 推车 4.0 km/h）与里程口径。",
+    "两轮轮换实跑带 -m0-event-autodrive -m0-event-autochoice -m0-event-autoquit -p3-event-rotation（autochoice 走界面按钮同一 AutoSelectFirst 路径），不传 autorestart；严格 S1..S5 与本轮结算同时满足后再观察 5 秒由外部 runner 停止进程（与 12/19 run-p6 外部观察窗口停止协议一致）。",
+    "官方 win_iteration_review.py 共 78 项，其中 --build-log 与 --run-log 来自本次最终源码新包新日志（events=100 当期严校验、crossVersion 豁免不成立）；P7-P10 部分检查项按脚本既有设计读取各自固定里程碑证据目录，并非 78 项全部由本次新包现场重跑。",
+    "闪电像素复核未改 tools/verify_flash_luma.py 的 [1.06,1.75] 阈值；若首轮出现路面高反光块在连拍相位变化导致的比值波动，原始 exp/ 结果完整保留在归档，复测结果另存 ExperiencePolishRecheck1/ 并如实并列记录。",
+    "PackageRuns 与探针 JSON 内本机绝对路径已替换为 <repo>/<evidence>/<build>/<user> 占位符，其余行逐行保留；未脱敏原始日志保留在 C:/szdq-build/win-final-snapshot-evidence/。"
+  ]
+}

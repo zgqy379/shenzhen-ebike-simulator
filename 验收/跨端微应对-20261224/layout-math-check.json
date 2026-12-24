@@ -1,0 +1,229 @@
+{
+  "pass": true,
+  "note": "纯数学矩形核验，非浏览器/引擎渲染实测；包内与浏览器截图取证仍待安静机器窗口执行。",
+  "checks": [
+    {
+      "name": "unity.mc0AutoBannerRectFormulaUnchanged",
+      "ok": true,
+      "detail": "mc=0 仍使用原 74*s 高横幅矩形公式"
+    },
+    {
+      "name": "unity.microButtonHeightEqualsChoiceRow64sAndFitsScreen",
+      "ok": true,
+      "detail": "matchedCases=10/10"
+    },
+    {
+      "name": "unity.microBannerNoOverlapWithAndroidTouchPadsAt1280x720",
+      "ok": true,
+      "detail": "throttle/brake/left/right 重叠面积均为 0"
+    },
+    {
+      "name": "web.threeViewportsBannerAndMicroButtonsClearOfTouchControls",
+      "ok": true,
+      "detail": "landscape-844x390-touch:btnW=127.5,overlaps={}; portrait-390x844-touch:btnW=106.0,overlaps={}; desktop-1440x810:btnW=184.0,overlaps={}"
+    }
+  ],
+  "unityLayoutRows": [
+    {
+      "w": 1280,
+      "h": 720,
+      "s": 1.0,
+      "mc": 2,
+      "panel": [
+        300.0,
+        288.0,
+        980.0,
+        460.0
+      ],
+      "btnW": 322.0,
+      "btnH": 64.0,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "s": 1.0,
+      "mc": 3,
+      "panel": [
+        300.0,
+        288.0,
+        980.0,
+        460.0
+      ],
+      "btnW": 212.0,
+      "btnH": 64.0,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "s": 1.5,
+      "mc": 2,
+      "panel": [
+        450.0,
+        432.0,
+        1470.0,
+        690.0
+      ],
+      "btnW": 483.0,
+      "btnH": 96.0,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "s": 1.5,
+      "mc": 3,
+      "panel": [
+        450.0,
+        432.0,
+        1470.0,
+        690.0
+      ],
+      "btnW": 318.0,
+      "btnH": 96.0,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1024,
+      "h": 700,
+      "s": 0.8,
+      "mc": 2,
+      "panel": [
+        240.0,
+        354.4,
+        784.0,
+        492.0
+      ],
+      "btnW": 257.6,
+      "btnH": 51.2,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1024,
+      "h": 700,
+      "s": 0.8,
+      "mc": 3,
+      "panel": [
+        240.0,
+        354.4,
+        784.0,
+        492.0
+      ],
+      "btnW": 169.6,
+      "btnH": 51.2,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1600,
+      "h": 900,
+      "s": 1.25,
+      "mc": 2,
+      "panel": [
+        375.0,
+        360.0,
+        1225.0,
+        575.0
+      ],
+      "btnW": 402.5,
+      "btnH": 80.0,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 1600,
+      "h": 900,
+      "s": 1.25,
+      "mc": 3,
+      "panel": [
+        375.0,
+        360.0,
+        1225.0,
+        575.0
+      ],
+      "btnW": 265.0,
+      "btnH": 80.0,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "s": 1.85,
+      "mc": 2,
+      "panel": [
+        651.0,
+        640.8,
+        1909.0,
+        959.0
+      ],
+      "btnW": 595.7,
+      "btnH": 118.4,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "s": 1.85,
+      "mc": 3,
+      "panel": [
+        651.0,
+        640.8,
+        1909.0,
+        959.0
+      ],
+      "btnW": 392.2,
+      "btnH": 118.4,
+      "overlaps": {},
+      "ok": true
+    }
+  ],
+  "webBoxModelRows": [
+    {
+      "case": "landscape-844x390-touch",
+      "banner": [
+        206.8,
+        157.0,
+        637.2,
+        374.0
+      ],
+      "microBtnW": 127.5,
+      "microBtnMinH": 48,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "case": "portrait-390x844-touch",
+      "banner": [
+        12.0,
+        112.0,
+        378.0,
+        329.0
+      ],
+      "microBtnW": 106.0,
+      "microBtnMinH": 48,
+      "overlaps": {},
+      "ok": true
+    },
+    {
+      "case": "desktop-1440x810",
+      "banner": [
+        420.0,
+        489.0,
+        1020.0,
+        706.0
+      ],
+      "microBtnW": 184.0,
+      "microBtnMinH": 48,
+      "overlaps": {},
+      "ok": true
+    }
+  ]
+}

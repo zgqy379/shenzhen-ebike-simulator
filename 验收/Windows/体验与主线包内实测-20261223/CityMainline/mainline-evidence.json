@@ -1,0 +1,219 @@
+{
+    "pass": true,
+    "generatedAt": "2026-12-23 21:10:08",
+    "unityVersion": "2022.3.62t20",
+    "configSource": "bundle",
+    "configStatus": "events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle",
+    "weatherAudio": "ps=True,playing=True,count=1785,shader=Sprites/Default",
+    "staticBoxColliders": 5471,
+    "wallDriveTowardM": 1.7641441822052003,
+    "pushIdleSpeedKmh": 0.0,
+    "pushThrottleSpeedKmh": 4.0,
+    "organicPoolEvents": 4,
+    "organicDistinctEvents": 4,
+    "organicEventIds": [
+        "T03",
+        "T02",
+        "T04",
+        "F01"
+    ],
+    "checks": [
+        {
+            "name": "entry.mainMenuShownWithoutDashCity",
+            "ok": true,
+            "detail": "gm=True mainVisible=True"
+        },
+        {
+            "name": "shot.01-主菜单.png",
+            "ok": true,
+            "detail": "默认主菜单 bytes=117555 pngHeader=True"
+        },
+        {
+            "name": "compliance.settingsPanelOpen",
+            "ok": true,
+            "detail": "panel=Settings summary=设置 | 画质 自动 | 声音 开启 | 显示 窗口"
+        },
+        {
+            "name": "shot.02-设置页许可与署名.png",
+            "ok": true,
+            "detail": "设置页含 Antony/Stability/OSM/字体署名与包内许可路径 bytes=165200 pngHeader=True"
+        },
+        {
+            "name": "mainline.StartCityEnteredCityWithRules",
+            "ok": true,
+            "detail": "city=True mainline=True cfg=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle"
+        },
+        {
+            "name": "mainline.configLoadedFromBuildBundleOnly",
+            "ok": true,
+            "detail": "src=bundle events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle"
+        },
+        {
+            "name": "mainline.defaultPlayerModeNotSuppressed",
+            "ok": true,
+            "detail": "suppress=False auto=True"
+        },
+        {
+            "name": "mainline.startOnBikeLaneZone15AndBatteryStart",
+            "ok": true,
+            "detail": "zoneLimit=15 effMax=15.0 battery=40.0"
+        },
+        {
+            "name": "shot.03-城市主线开局HUD.png",
+            "ok": true,
+            "detail": "开局路段限速15/电量起步/钱包50/心态/天气HUD bytes=586769 pngHeader=True"
+        },
+        {
+            "name": "collision.staticWorldBoxesGenerated",
+            "ok": true,
+            "detail": "staticBoxColliders=5471"
+        },
+        {
+            "name": "collision.colliderComponentsActiveInScene",
+            "ok": true,
+            "detail": "activeBoxColliders=5471"
+        },
+        {
+            "name": "collision.bikeLaneCenterClearOfStaticBoxes",
+            "ok": true,
+            "detail": "laneSamples=240 blockedSamples=0"
+        },
+        {
+            "name": "collision.cannotDriveThroughWall",
+            "ok": true,
+            "detail": "towardWallM=1.76 allowedMax=3.25 (不穿墙则停在墙前)"
+        },
+        {
+            "name": "push.highSpeedEntryTriggersR04Modal",
+            "ok": true,
+            "detail": "triggered=True active=R04 choices=2 routeS=3800.3 trace=[0.25s:s=3775,v=1.2,z=C3,act= ; 1.25s:s=3776,v=5.9,z=C3,act= ; 2.25s:s=3779,v=10.6,z=C3,act= ; 3.25s:s=3782,v=15.4,z=C3,act= ; 4.25s:s=3788,v=20.1,z=C3,act= ; 5.25s:s=3794,v=24.8,z=C3,act= ; 6.25s:s=3800,v=0.0,z=C4,act=R04]"
+        },
+        {
+            "name": "shot.04-R04禁行推行选择弹窗.png",
+            "ok": true,
+            "detail": "物理冲入严管区触发 R04 二选一弹窗 bytes=455778 pngHeader=True"
+        },
+        {
+            "name": "push.R04ChoosePushClosesModal",
+            "ok": true,
+            "detail": "modal=False locked=False"
+        },
+        {
+            "name": "push.zoneActiveAndZeroInputDoesNotSelfPropel",
+            "ok": true,
+            "detail": "zone=C4 idleSpeedKmh=0.000 effMax=4.0"
+        },
+        {
+            "name": "push.holdingThrottleWalksAtPushSpeedNotMotor",
+            "ok": true,
+            "detail": "walkSpeedKmh=4.00 driveLoad=0.00 effMax=4.0"
+        },
+        {
+            "name": "shot.05-严管推行段HUD与徽标.png",
+            "ok": true,
+            "detail": "严管区下车推行徽标与限速/电机负载0 bytes=664178 pngHeader=True"
+        },
+        {
+            "name": "event.R01ModalLocksInputAndHasChoices",
+            "ok": true,
+            "detail": "modal=True choices=2 inputLocked=True"
+        },
+        {
+            "name": "shot.06-R01无人机喊话事件弹窗.png",
+            "ok": true,
+            "detail": "R01 事件卡片、选项后果提示与超时进度条 bytes=339453 pngHeader=True"
+        },
+        {
+            "name": "event.R01ChoiceAppliesFineWalletAndUnlocks",
+            "ok": true,
+            "detail": "wallet 50→0 fines 0→1 mood 76→76 stunLock=True unlockedAfterStun=True"
+        },
+        {
+            "name": "event.walletNegativeForcesPushAndClearsFinesForLaterCases",
+            "ok": true,
+            "detail": "wallet=-30 debtPush=True throttleSpeedKmh=4.00"
+        },
+        {
+            "name": "event.W01StormWetness14AndRainParticles",
+            "ok": true,
+            "detail": "weather=storm effectiveWetness=1.40 baseVehicleWetnessPreserved=1.00 baseVehicleMaxKmh=25.00 hudWeather=暴雨 · 23°C rainInfo=ps=True,playing=True,count=1785,shader=Sprites/Default"
+        },
+        {
+            "name": "shot.07-W01暴雨湿滑雨粒与HUD天气.png",
+            "ok": true,
+            "detail": "W01 突降暴雨后的雨粒、雾效与雨天 HUD bytes=606240 pngHeader=True"
+        },
+        {
+            "name": "event.weatherClearsBackToDry",
+            "ok": true,
+            "detail": "weather=clear effectiveWetness=1.00"
+        },
+        {
+            "name": "shop.paidBatterySwapRestores100AndDeductsWallet",
+            "ok": true,
+            "detail": "opened=True wallet 50→42 battery=100 swaps=1"
+        },
+        {
+            "name": "shot.08-店铺弹窗含换电行.png",
+            "ok": true,
+            "detail": "店铺弹窗中的换电柜（B 键 / 点击）商品与离开 bytes=399307 pngHeader=True"
+        },
+        {
+            "name": "organic.schedulerPresentsEventsDuringRealRiding",
+            "ok": true,
+            "detail": "poolTotal=4 distinctPoolIds=4 autoOffRoute=0/1476"
+        },
+        {
+            "name": "ecology.noFalseCarCollisionDuringBikeLaneCruise",
+            "ok": true,
+            "detail": "bike-lane cruise trafficHits=0 pedHits=0 activeCarsFound=True"
+        },
+        {
+            "name": "ecology.physicalOverlapWithVisibleCarDetected",
+            "ok": true,
+            "detail": "trafficCollisions 0→1 crashes=1"
+        },
+        {
+            "name": "shot.09-结局罚款单结算卡.png",
+            "ok": true,
+            "detail": "罚款≥2（含钱包负）真实 MarkFinished 结算卡 bytes=516717 pngHeader=True"
+        },
+        {
+            "name": "shot.10-结局体面的一天结算卡.png",
+            "ok": true,
+            "detail": "准点无罚心态达标真实结局结算卡 bytes=520957 pngHeader=True"
+        },
+        {
+            "name": "endings.allSevenThroughProductionMarkFinished",
+            "ok": true,
+            "detail": "no-ride=>no-ride/今天不宜骑车 sub=18:21 到家，车筐歪着，裤子破了两个洞。今天先这样吧。车停好，明天再骑慢一点。 | fines=>fines/罚款单 sub=一路被罚了 2 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。 | fines-neg-wallet=>wallet=-50 id=fines | push-home=>push-home/推车回家 sub=电动车电量耗尽。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。 | rough=>rough/狼狈的一天 sub=湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。热水器要等一会儿，先坐吧。 | midnight-snack=>midnight-snack/夜宵局 sub=18:21 到家。同事已经在村口烧烤摊占好位子，这一天的疲惫有地方放了。 | decent=>decent/体面的一天 sub=18:21 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。 | ordinary=>ordinary/平凡的一天 sub=18:21 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。"
+        },
+        {
+            "name": "endings.saveCodeRoundTripWithRealEnding",
+            "ok": true,
+            "detail": "codePrefix=SZDQ1-eyJ2Ij"
+        }
+    ],
+    "shots": [
+        "01-主菜单.png",
+        "02-设置页许可与署名.png",
+        "03-城市主线开局HUD.png",
+        "04-R04禁行推行选择弹窗.png",
+        "05-严管推行段HUD与徽标.png",
+        "06-R01无人机喊话事件弹窗.png",
+        "07-W01暴雨湿滑雨粒与HUD天气.png",
+        "08-店铺弹窗含换电行.png",
+        "09-结局罚款单结算卡.png",
+        "10-结局体面的一天结算卡.png"
+    ],
+    "endingResults": [
+        "no-ride=>no-ride/今天不宜骑车 sub=18:21 到家，车筐歪着，裤子破了两个洞。今天先这样吧。车停好，明天再骑慢一点。",
+        "fines=>fines/罚款单 sub=一路被罚了 2 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。",
+        "fines-neg-wallet=>wallet=-50 id=fines",
+        "push-home=>push-home/推车回家 sub=电动车电量耗尽。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。",
+        "rough=>rough/狼狈的一天 sub=湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。热水器要等一会儿，先坐吧。",
+        "midnight-snack=>midnight-snack/夜宵局 sub=18:21 到家。同事已经在村口烧烤摊占好位子，这一天的疲惫有地方放了。",
+        "decent=>decent/体面的一天 sub=18:21 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。",
+        "ordinary=>ordinary/平凡的一天 sub=18:21 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。"
+    ]
+}

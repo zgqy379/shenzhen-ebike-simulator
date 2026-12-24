@@ -4,12 +4,12 @@ ModelImporter:
   serializedVersion: 22361
   internalIDToNameTable: []
   externalObjects: {}
-  materials:
+  materials: 
     materialImportMode: 2
     materialName: 0
     materialSearch: 1
     materialLocation: 1
-  animations:
+  animations: 
     legacyGenerateAnimations: 4
     bakeSimulation: 0
     resampleCurves: 1
@@ -41,7 +41,7 @@ ModelImporter:
     tuanjieGIGenSDFBias: 0.25
     tuanjieGIDoubleSidedMode: 0
     tuanjieGIGenFacetNums: 12
-  meshes:
+  meshes: 
     lODScreenPercentages: []
     globalScale: 1
     meshCompression: 0
@@ -79,9 +79,9 @@ ModelImporter:
     secondaryUVPackMargin: 4
     useFileScale: 1
     strictVertexDataChecks: 0
-  virtualGeometry:
+  virtualGeometry: 
     virtualGeometry: 0
-    virtualGeometrySettings:
+    virtualGeometrySettings: 
       serializedVersion: 1
       generateGeometryBuffer: 0
       surfaceCompensation: 0
@@ -95,7 +95,7 @@ ModelImporter:
       isBoneCountOverflow: 0
       hasMaterialIncompatible: 0
       perMeshControl: 0
-    virtualGeometryPlatformSettings:
+    virtualGeometryPlatformSettings: 
     - serializedVersion: 0
       overridden: 0
       ignorePlatformSupport: 0
@@ -152,7 +152,7 @@ ModelImporter:
       streamablePageSize: 0
       reserveTrianglePercent: 100
       reserveDetailLevel: 0
-    virtualGeometryMeshDatas:
+    virtualGeometryMeshDatas: 
     - meshName: default
       meshIndex: 0
       instantiatedIndex: 0
@@ -160,7 +160,7 @@ ModelImporter:
       lODLevel: 0
       generateVirtualGeometry: 1
       generateGeometryBuffer: 0
-  tangentSpace:
+  tangentSpace: 
     normalSmoothAngle: 60
     normalImportMode: 0
     tangentImportMode: 3
@@ -171,11 +171,11 @@ ModelImporter:
   referencedClips: []
   importAnimation: 1
   overrideDefaultPose: 0
-  humanDescription:
+  humanDescription: 
     serializedVersion: 3
     human: []
     skeleton: []
-    namedPoseList:
+    namedPoseList: 
     - name: Default
       skeleton: []
     armTwist: 0.5

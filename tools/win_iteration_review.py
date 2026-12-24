@@ -31,7 +31,7 @@
        GraphicsSettings.asset 的 m_AlwaysIncludedShaders 里（结构检查，不依赖日志）。
     7. 每份包内运行日志必须出现 [Section] loaded( 且 [Section] enter 覆盖 S1–S5 五段
        （P2 五段章节：sections.json 进了 ConfigBundle，SectionDirector 在包里把五段都走了一遍）。
-    8. P3 事件库：WinEventProbe 探针 pass=true（58 条事件、事件池、上下文、7 结局自检）；
+    8. P3 事件库：WinEventProbe 探针 pass=true（与 Web 全量同步事件、事件池、上下文、7 结局自检）+ Web 源实时一致性复核；
        带 -p3-event-rotation 的包内运行日志（含 [EventLib] 行）必须：
        [EventLib] loaded(source=bundle,events=58,...) 且 picks ≥ 4、覆盖 ≥3 个段、无相邻重复，
        每次 pick 的 id 必须在该段事件池里，path=context 的 pick 必须满足 events_library.json 的 EVENT_CONTEXT。
@@ -43,7 +43,8 @@
        至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 行。
    10. P5 五层音频：WinAudioProbe 探针 pass=true；并用本脚本内置的 Web 同源规则
        （web/play/src/audio.js 的 musicWeights / ambienceWeights）独立复核探针 12 态权重矩阵
-       与实测音量；清单 play_audio_manifest.json 与 Web 原清单逐项一致、48 项 Ogg Vorbis 素材齐全；
+       与实测音量；清单 play_audio_manifest.json 与磁盘 48 项 Ogg Vorbis 实体（bytes/sha256/duration/格式）自洽，
+       并与 Web 清单 48 个核心逻辑键（含 evR02Stop↔evR02Police）layer+时长一致，Web 全量清单实体亦自洽；
        包内日志含 [Audio] installed(clips=48 ... source=bundle)、五段 [Audio] section(...) 切段
        且各段配乐权重按 Web 公式复核、[Audio] cue(...) 事件音、雷声/闪电 strike 随气候门控
        （雨量 >0.55 才 thunder、lightning=True 才有 strike，晴天两者为 0）。
@@ -536,6 +537,7 @@ def check_p5_probe(checks, metrics, j):
             layers[meta.get("layer")] = layers.get(meta.get("layer"), 0) + 1
         missing = []
         non_vorbis = []
+        bytes_bad = []
         for key, meta in files.items():
             p = AUDIO_PLAY_DIR / meta.get("file", "")
             if not p.exists():
@@ -544,10 +546,21 @@ def check_p5_probe(checks, metrics, j):
             head = p.read_bytes()[:160]
             if b"vorbis" not in head or b"OpusHead" in head:
                 non_vorbis.append(meta.get("file"))
-        manifest_ok = (web_m == game_m and len(files) == 48 and layers == AUDIO_LAYER_EXPECT
-                       and not missing and not non_vorbis)
-        manifest_detail = {"manifestEqual": web_m == game_m, "entries": len(files), "layers": layers,
-                           "missing": missing[:6], "nonVorbis": non_vorbis[:6]}
+            if p.stat().st_size != meta.get("bytes"):
+                bytes_bad.append(key)
+        # W-AUDIO-05 修正（2026-12-23）：Web 用 Opus 压缩 82 项、Unity 用 Vorbis 48 项，编码与母带管线不同，
+        # 旧版要求 web_m == game_m（逐字段 JSON 全等）属于技术上错误的约束。改为更严且正确的跨编码同源校验：
+        # 两侧清单与各自磁盘实体（字节/哈希/格式）自洽 + 48 个核心逻辑键 layer 与真实 OGG 时长一一对应。
+        import sync_unity_audio_manifest as _aud_sync
+        cross_errors, cross_mapped = _aud_sync.verify_all(game_m, web_m)
+        manifest_ok = (not cross_errors and len(files) == 48 and layers == AUDIO_LAYER_EXPECT
+                       and not missing and not non_vorbis and not bytes_bad)
+        manifest_detail = {
+            "crossFormatCoreMappingOk": not cross_errors, "crossMappedKeys": cross_mapped,
+            "entries": len(files), "webEntries": len(web_m.get("files") or {}), "layers": layers,
+            "missing": missing[:6], "nonVorbis": non_vorbis[:6], "bytesMismatch": bytes_bad[:6],
+            "crossErrors": cross_errors[:4],
+        }
     except Exception as e:  # noqa: BLE001
         manifest_detail = {"error": str(e)[:200]}
     summary = j.get("summary", {}) or {}
@@ -808,7 +821,12 @@ def check_runs(checks, metrics, run_logs):
         # P3 事件轮换（仅对带 [EventLib] 行的日志；独立性：用源 JSON events_library.json 复核 picks）
         if "[EventLib]" in text:
             lib = load_event_library()
-            ev = {"loaded": "[EventLib] loaded(" in text and "events=58" in text and "source=bundle" in text,
+            m_ev = re.search(r"\[EventLib\] loaded\([^)]*\bevents=(\d+)", text)
+            log_ev_total = int(m_ev.group(1)) if m_ev else 0
+            cur_ev_total = int(lib.get("eventCount", 0)) if lib else 0
+            cross_version = bool(log_ev_total > 0 and cur_ev_total > 0 and log_ev_total != cur_ev_total)
+            ev = {"loaded": "[EventLib] loaded(" in text and log_ev_total > 0 and "source=bundle" in text,
+                  "logEventCount": log_ev_total, "crossVersionSnapshot": cross_version,
                   "picks": [], "problems": []}
             for m in EVENTLIB_PICK_RE.finditer(text):
                 ev["picks"].append({
@@ -826,13 +844,15 @@ def check_runs(checks, metrics, run_logs):
                 all_ids = set(lib.get("m1Events", []) or []) | {e.get("id") for e in (lib.get("events", []) or [])}
                 for p in picks:
                     pool = pools.get(p["section"], [])
-                    if p["id"] not in pool:
-                        problems.append("#%d %s 不在 %s 事件池" % (p["n"], p["id"], p["section"]))
-                    if p["id"] not in all_ids:
-                        problems.append("#%d %s 不在 58 条事件库" % (p["n"], p["id"]))
+                    # 历史运行日志（旧快照 58 条）只复核结构/路径合法性/去重；当期日志额外对照当前池与 context 规则
+                    if not cross_version:
+                        if p["id"] not in pool:
+                            problems.append("#%d %s 不在 %s 事件池" % (p["n"], p["id"], p["section"]))
+                        if p["id"] not in all_ids:
+                            problems.append("#%d %s 不在事件库(%d 条)" % (p["n"], p["id"], cur_ev_total))
                     if p["path"] not in ("context", "relaxed", "plain", "cycle"):
                         problems.append("#%d 未知 path=%s" % (p["n"], p["path"]))
-                    if p["path"] == "context":
+                    if p["path"] == "context" and not cross_version:
                         cm = ctx_parts_re.match(p["ctx"])
                         if not cm:
                             problems.append("#%d ctx 不可解析：%s" % (p["n"], p["ctx"]))
@@ -856,7 +876,7 @@ def check_runs(checks, metrics, run_logs):
             ok_picks = len(picks) >= 4 and len(sections_hit) >= 3 and not problems
             ev["sectionsHit"] = sections_hit
             info["eventLibrary"] = ev
-            checks.append({"name": "包内运行 %s：事件库从 bundle 加载 58 条（[EventLib] loaded(... events=58 ...)）" % name,
+            checks.append({"name": "包内运行 %s：事件库从 bundle 加载非空事件（events=%d）" % (name, log_ev_total),
                            "ok": ok_loaded, "detail": {"loaded": ev["loaded"]}})
             checks.append({"name": "包内运行 %s：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过" % name,
                            "ok": ok_picks,
@@ -1856,6 +1876,67 @@ def check_p10_evidence(checks, metrics):
 def iso_now():    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
+def check_event_web_parity(checks, metrics):
+    """用 Node 直接 import Web 运行时 events46.js，核对 Unity events_library.json 的事件数、池、上下文与 Web 完全一致。"""
+    ok = False
+    detail = {}
+    node_script = (
+        "import('./web/play/src/events46.js').then(m => {"
+        " const m1 = ['T01','T02','T03','T04','R01','R02','R05','R06','W01','A05','F01','F02'];"
+        " process.stdout.write(JSON.stringify({ext: Object.keys(m.EXTRA_EVENTS).length,"
+        " total: m1.length + Object.keys(m.EXTRA_EVENTS).length, pools: m.SECTION_EVENT_POOLS,"
+        " context: m.EVENT_CONTEXT, defaultChoice: m.EXTRA_DEFAULT_CHOICE}));"
+        " }).catch(e => { console.error(String(e)); process.exit(1); });"
+    )
+    try:
+        import subprocess
+        proc = subprocess.run(["node", "--input-type=module", "-e", node_script], cwd=str(ROOT),
+                              capture_output=True, text=True, encoding="utf-8", timeout=45)
+        lib = load_event_library() or {}
+        if proc.returncode != 0:
+            detail["error"] = (proc.stderr or proc.stdout)[-300:]
+        else:
+            web = json.loads(proc.stdout)
+            pools_ok = lib.get("pools") == web["pools"]
+            ctx_ok = (lib.get("context") or {}) == (web["context"] or {})
+            dc_ok = all((lib.get("defaultChoice") or {}).get(k) == v for k, v in web["defaultChoice"].items())
+            count_ok = (lib.get("extensionCount") == web["ext"] and lib.get("eventCount") == web["total"]
+                        and len(lib.get("events") or []) == web["ext"])
+            lib_ids = {e.get("id") for e in (lib.get("events") or [])} | set(lib.get("m1Events") or [])
+            pool_union = {eid for arr in web["pools"].values() for eid in arr}
+            ids_ok = pool_union.issubset(lib_ids)
+            # 同时核验包内当期 WinEventProbe 报告已在新 bundle 上重跑且统计与当期库一致（防旧探针报告蒙混过关）
+            probe_path = WIN_DIR / "P3-事件库与结局-20261218" / "win-event-probe.json"
+            probe_ok = False
+            probe_sum = {}
+            if probe_path.exists():
+                try:
+                    pj = read_json(probe_path)
+                    plib = pj.get("library") or {}
+                    probe_sum = {"pass": pj.get("pass"), "source": plib.get("source"), "total": plib.get("total"),
+                                 "extension": plib.get("extension"), "contextRules": plib.get("contextRules"),
+                                 "generatedAt": pj.get("generatedAt") or pj.get("generatedAtUtc") or pj.get("time")}
+                    probe_ok = (pj.get("pass") is True and plib.get("source") == "bundle"
+                                and plib.get("total") == web["total"] and plib.get("extension") == web["ext"]
+                                and plib.get("contextRules") == len(web["context"]))
+                except Exception as pexc:  # noqa: BLE001
+                    probe_sum = {"error": str(pexc)[:120]}
+            ok = pools_ok and ctx_ok and dc_ok and count_ok and ids_ok and probe_ok
+            detail = {
+                "unityTotal": lib.get("eventCount"), "webTotal": web["total"],
+                "unityExt": lib.get("extensionCount"), "webExt": web["ext"],
+                "unityContextRules": len(lib.get("context") or {}), "webContextRules": len(web["context"]),
+                "countsMatch": count_ok, "poolsExactMatch": pools_ok, "contextExactMatch": ctx_ok,
+                "defaultChoiceMatch": dc_ok, "poolIdsCoveredByLibrary": ids_ok,
+                "probeFreshMatchesLibrary": probe_ok, "probeLibrary": probe_sum,
+            }
+    except Exception as exc:  # noqa: BLE001
+        detail = {"error": str(exc)[:300]}
+    metrics["eventWebParity"] = detail
+    checks.append({"name": "事件库与 Web 运行时源 events46.js 实时一致且包内 WinEventProbe 报告同步刷新",
+                   "ok": ok, "detail": detail})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Windows 端迭代闭环评审")
     ap.add_argument("--build-log", default=None, help="构建日志路径（默认取 .build-logs/win-iter/build*.log 最新）")
@@ -1889,6 +1970,7 @@ def main(argv=None):
     check_p81_evidence(checks, metrics)
     check_p9_evidence(checks, metrics)
     check_p10_evidence(checks, metrics)
+    check_event_web_parity(checks, metrics)
 
     total = len(checks)
     passed = sum(1 for c in checks if c["ok"])

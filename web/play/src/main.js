@@ -9,7 +9,7 @@ import { buildWorld, STREET } from '../../showcase/src/world.js';
 import { GRADE_SHADER } from '../../showcase/src/shaders.js';
 import { PRESETS, blendPresets } from '../../showcase/src/presets.js';
 import { loadGameConfig, WEATHER_LABELS } from './config.js';
-import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, LONG_SHOPS, activeShops, longDistrictAt, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_LEG_LENGTH, LONG_EXT_M, LONG_EXT_Z_END, LONG_START_Z, LONG_END_Z, LONG_ROUTE_SEGMENTS, LONG_DISTRICTS, routeSegmentForLeg, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS } from './sim.js';
+import { createSim, ROUTE, WEATHER_RULES, SHOP_SPOTS, LONG_SHOPS, activeShops, longDistrictAt, formatClock, sectionAt, SECTIONS, LONG_LEGS, LONG_LAPS, LONG_TOTAL_LENGTH, LONG_LEG_LENGTH, LONG_EXT_M, LONG_EXT_Z_END, LONG_START_Z, LONG_END_Z, LONG_ROUTE_SEGMENTS, LONG_DISTRICTS, routeSegmentForLeg, LONG_CLOCK_SCALE, LONG_HOME_DEADLINE, LONG_LEG_BATTERY_BONUS, LONG_LEG_STATUS_BONUS,  BATTERY_SWAP_COST_YUAN } from './sim.js';
 import { initVoice, voiceReady, voiceInfo, voiceClips, shopVoice, playDialogue, stopDialogue, setVoiceLang, getVoiceLang, cycleVoiceLang, getVoiceState, getVoiceSettings, setVoiceVolume, setSubtitles } from './voice.js';
 import { buildLongWorld } from './long_world.js';
 import { createRouteMap } from './route_map.js';
@@ -758,8 +758,9 @@ async function main() {
     handleResultFeedback(ev.result, ev.id);
   });
   // shopOpen 传出的是 { shop, options }，店铺 id 在 choice.shop.id（旧代码读 choice.id 导致真实进店从不触发店铺语音）
-  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice); const sid = choice && ((choice.shop && choice.shop.id) || choice.id); const base = shopVoice(sid); if (base) playDialogue(base, { kind: 'shop' }); });
+  sim.on('shopOpen', (choice) => { audio.uiClick(); hud.showShop(choice, sim.state.battery); const sid = choice && ((choice.shop && choice.shop.id) || choice.id); const base = shopVoice(sid); if (base) playDialogue(base, { kind: 'shop' }); });
   sim.on('shopClose', () => { hud.hideShop(); });
+  sim.on('batterySwap', () => { if (sim.shopChoice) hud.showShop(sim.shopChoice, sim.state.battery); });
   sim.on('toast', (t) => {
     hud.toast(t.text, t.kind || 'info', 3000);
     if (t.kind === 'good' && /^在「/.test(t.text || '')) audio.payment();
@@ -799,15 +800,14 @@ async function main() {
     state.legVoiceAt = performance.now();
     if (!state.monoPlayed) state.monoPlayed = new Set();
     if (!state.passerPlayed) state.passerPlayed = new Set();
-    audio.setActiveEvent(null);
-    hud.hideEvent();
+    if (!sim.activeEvent && !sim.banner) { audio.setActiveEvent(null); hud.hideEvent(); }
     hud.setShopPrompt(null);
     if (hud.showChapter) hud.showChapter(chapter, info.leg, info.total);
     playDialogue('story-d' + info.leg, { stage: info.leg });
     if (hud.toast) {
       const w = info.wish;
       const wTxt = w ? (w.done ? ` · 心愿达成「${w.title}」心态 +${w.reward}` : ` · 心愿未成「${w.title}」`) : '';
-      hud.toast(`第 ${info.leg} 段 · ${chapter.tag || chapter.title} · 换电 +${LONG_LEG_BATTERY_BONUS}% · 心态 +${LONG_LEG_STATUS_BONUS}${wTxt}`, w && !w.done ? 'warn' : 'good', w ? 4400 : 3600);
+      hud.toast(`第 ${info.leg} 段 · ${chapter.tag || chapter.title} · 续航自理（店柜换电 ¥8）${wTxt}`, w && !w.done ? 'warn' : 'good', w ? 4400 : 3600);
     }
     resetCamera();
     bumpReflection(60);
@@ -875,8 +875,10 @@ async function main() {
   });
   hud.on('camera', () => { cycleCamera(); audio.uiClick(); });
   hud.on('choose', (i) => { if (sim.activeEvent) { audio.uiConfirm(); sim.choose(i); } });
+  hud.on('micro', (i) => { applyMicroFeedback(sim.offerMicroResponse(Number(i))); });
   hud.on('interact', () => { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); });
   hud.on('shopChoose', (i) => { const r = sim.chooseShop(Number(i) || 0); audio[r && r.bought ? 'uiConfirm' : 'uiClick'](); });
+  hud.on('shopSwap', () => { const r = sim.swapBattery(); if (r && r.ok && sim.shopChoice) hud.showShop(sim.shopChoice, sim.state.battery); audio[r && r.ok ? 'uiConfirm' : 'uiClick'](); });
   hud.on('shopCancel', () => { audio.uiBack(); sim.cancelShop(); });
   hud.on('copyCode', () => {
     audio.uiClick();
@@ -1015,7 +1017,7 @@ async function main() {
       if (input.consume('capture')) photoCapture();
       if (input.consume('pause')) setPhotoMode(false);
       // 拍照时吞掉其余边沿，避免误触发游戏操作
-      for (const k of ['camera', 'mute', 'horn', 'interact', 'cinematic']) input.consume(k);
+      for (const k of ['camera', 'mute', 'horn', 'interact', 'cinematic', 'batterySwap']) input.consume(k);
       input.consume('choice');
       return;
     }
@@ -1027,10 +1029,21 @@ async function main() {
     if (input.consume('mute')) { const m = audio.toggleMute(); hud.setMuteUI(m); audio.uiClick(); }
     if (input.consume('horn')) { audio.horn(); cam.shake = Math.min(cam.shake + 0.12, 0.4); }
     if (input.consume('interact')) { if (state.phase === 'playing') { if (sim.shopChoice) { audio.uiConfirm(); sim.chooseShop(0); } else { const r = sim.interact(); if (!r || !r.ok) audio.uiClick(); } } }
+    if (input.consume('batterySwap')) { if (state.phase === 'playing') { const r = sim.swapBattery(); if (r && r.ok && sim.shopChoice) hud.showShop(sim.shopChoice, sim.state.battery); audio[r && r.ok ? 'uiConfirm' : 'uiClick'](); } }
     const choice = input.consume('choice');
     if (shopPauseKey()) { /* Esc 关闭店铺面板 */ }
     else if (choice && sim.shopChoice) { audio.uiConfirm(); sim.chooseShop(choice - 1); }
     else if (choice && sim.activeEvent) { audio.uiConfirm(); sim.choose(choice - 1); }
+    else if (choice && sim.banner && !sim.shopChoice && state.phase === 'playing' && !state.paused && !state.photoMode) {
+      applyMicroFeedback(sim.offerMicroResponse(choice - 1));
+    }
+  }
+
+  function applyMicroFeedback(r) {
+    if (!r) return;
+    const isHorn = (r.action && r.action.indexOf('鸣笛') >= 0) || /horn/i.test(r.sfxFeedback || '');
+    if (isHorn) audio.horn(); else audio.uiConfirm();
+    hud.toast(r.text, 'info', 2400);
   }
 
   // ---------- 固定步长循环 ----------
@@ -1516,6 +1529,7 @@ async function main() {
     key(name, on) { input.key(name, on); },
     press(name) { input.press(name); },
     triggerEvent(id) { return sim.triggerEvent(id); },
+    offerMicro(i) { return sim.offerMicroResponse(i); },
     setAutoEvents(v) { sim.setAutoEvents(v); },
     choose(i) { return sim.activeEvent ? sim.choose(i) : null; },
     getAppPhase() { return state.phase; },
@@ -1607,6 +1621,7 @@ async function main() {
     getChronicle() { return loadBest().chronicle || []; },
     resetSave() { try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(LEGACY_STORE_KEY); } catch (e) {} return true; },
     getState() { return JSON.parse(JSON.stringify(sim.state)); },
+    swapBattery: () => sim.swapBattery(),
     getEvent() {
       if (sim.activeEvent) return { kind: 'choice', id: sim.activeEvent.id, timer: sim.activeEvent.timer, choices: sim.activeEvent.choices.map(c => ({ id: c.id, label: c.label, consequence: c.consequence })) };
       if (sim.banner) return { kind: 'auto', id: sim.banner.id, title: sim.banner.title, timer: sim.banner.timer };

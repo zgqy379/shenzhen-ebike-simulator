@@ -26,6 +26,12 @@ SCOPE = [
     ('资产/HDRI', {'.hdr'}),
     ('音频', {'.wav'}),
     ('game/Assets/Models', {'.obj', '.prefab'}),
+    # 2026-12-22 P0 台账补齐：此前 .glb / Resources 字体与城市图集不在 SCOPE 内，
+    # 导致 Antony（CC BY 4.0，必进包）与 9 个 Gobkit 行人、3 款 OFL 字体、OSM 地图数据全部漏登。
+    # 新增范围与 tools/ledger_packaged_external.py::ADDED_SCOPE 保持一致。
+    ('game/Assets/Models/Characters', {'.glb'}),
+    ('game/Assets/Resources/Fonts', {'.ttf', '.otf'}),
+    ('game/Assets/Resources/City', {'.json', '.png'}),
     ('game/Assets/Materials', {'.mat'}),
     ('game/Assets/Meshes', {'.asset'}),
     ('game/Assets/Textures/EbikeDetail', {'.png'}),

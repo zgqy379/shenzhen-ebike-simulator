@@ -1,0 +1,190 @@
+{
+  "archiveNote": "v5 同一代码/配置快照完整闭环：同一新构建包产出 ExperiencePolish、CityMainline 与两轮带 -m0-event-autochoice 的 S1-S5 事件轮换实跑，并提交官方 win_iteration_review.py 复核。",
+  "startedAt": "2026-12-24 00:14:21",
+  "finishedAt": "2026-12-24 00:21:58",
+  "steps": {
+    "SourceGuard": {
+      "riderControllerHasAngularVelocityReset": true,
+      "riderControllerSha256": "28c0ddb3146790191d87d538f680ac3702dbec18c9c2699a1c928219a4ac4b82",
+      "riderControllerCrCount": 0,
+      "eventsLibraryRootIdFixed": true,
+      "autoDriverHasDriveStep": true
+    },
+    "Build": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 156.9,
+      "resultSucceeded": true,
+      "errorCSCount": 0,
+      "exeExists": true,
+      "dllExists": true,
+      "buildLogSha256": "c0c406e0fe734e07f1c451c6ac8c82bdb8dfa4dcfd8cb21412f16b5aa0e7ba8e",
+      "exeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+      "dllSha256": "4c7badff172ae8aca1b4056d8fa21df15383abfd11f9564efdc5b172adfd8609",
+      "szdqEnvAllowedForBuild": [
+        "SZDQ_WIN_BUILD_DIR"
+      ]
+    },
+    "ExperiencePolish": {
+      "exitCode": 0,
+      "durationSec": 27.9,
+      "timedOut": false,
+      "argsRedacted": [
+        "-experience-evidence=C:\\szdq-build\\win-v5-evidence\\exp"
+      ],
+      "pass": true,
+      "checksCount": 27,
+      "passedCount": 27,
+      "failedChecks": [],
+      "configSourceMode": "bundle",
+      "configStatus": "events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle",
+      "eventTotal": 100,
+      "flashLumaRc": 0,
+      "flashLumaPass": true,
+      "flashPeakRatio": 1.5416
+    },
+    "Mainline": {
+      "exitCode": 0,
+      "durationSec": 70.2,
+      "timedOut": false,
+      "argsRedacted": [
+        "-mainline-evidence=C:\\szdq-build\\win-v5-evidence\\ml"
+      ],
+      "pass": true,
+      "checksCount": 35,
+      "passedCount": 35,
+      "failedChecks": [],
+      "configSource": "bundle",
+      "configStatus": "events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle"
+    },
+    "FreshRuns": {
+      "spring": {
+        "exitCode": 1,
+        "durationSec": 86.4,
+        "stoppedByRunnerAfterCompletionWindow": true,
+        "completedS5AndSummaryObserved": true,
+        "s5AndSummaryReadyAtSec": 81.19,
+        "timeoutWindowSec": 150.0,
+        "argsFlags": [
+          "-m0-event-autodrive",
+          "-m0-event-autochoice",
+          "-m0-event-autoquit",
+          "-p3-event-rotation"
+        ],
+        "climateArg": "-climate=spring,day,clear",
+        "bytes": 19946,
+        "sha256": "eae7c569e20a52b0d9f4c67f44af4e8c29a5af1cade60a85ae195695650541ef",
+        "eventLibLoadedLine": "[EventLib] loaded(source=bundle,events=100,extension=88,m1=12,choice=59,auto=41,outcomeRows=145,pools=5,context=56)",
+        "cinematicAppliedLine": "[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)",
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "audioSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "hasAudioCue": true,
+        "picksCount": 8,
+        "summaryLines": [
+          "[M0Loop] 本轮结算 轮=1 用时=77.2s 里程=195m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False"
+        ]
+      },
+      "storm": {
+        "exitCode": 1,
+        "durationSec": 86.4,
+        "stoppedByRunnerAfterCompletionWindow": true,
+        "completedS5AndSummaryObserved": true,
+        "s5AndSummaryReadyAtSec": 81.18,
+        "timeoutWindowSec": 150.0,
+        "argsFlags": [
+          "-m0-event-autodrive",
+          "-m0-event-autochoice",
+          "-m0-event-autoquit",
+          "-p3-event-rotation"
+        ],
+        "climateArg": "-climate=summer,day,storm",
+        "bytes": 21106,
+        "sha256": "c7a2cba0bfd9ca38e3426e18df8de16b111f446d478bd3c79b580e4a5d1ded16",
+        "eventLibLoadedLine": "[EventLib] loaded(source=bundle,events=100,extension=88,m1=12,choice=59,auto=41,outcomeRows=145,pools=5,context=56)",
+        "cinematicAppliedLine": "[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)",
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "audioSections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "hasAudioCue": true,
+        "picksCount": 8,
+        "summaryLines": [
+          "[M0Loop] 本轮结算 轮=1 用时=77.7s 里程=195m 最高速=25.0km/h 钱包=-50 状态=0 分支=R01/R01-C1(靠边接受检查) 超时=False"
+        ]
+      }
+    },
+    "Review": {
+      "previewRc": 0,
+      "previewSummary": [
+        "78",
+        "78",
+        "0"
+      ],
+      "previewFailLines": [],
+      "previewTail": [
+        "  [PASS] P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+        "  [PASS] P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M",
+        "  [PASS] P9 探针独立复核：得意黑+Barlow 字体/三分辨率布局自检、第一人称 3D 仪表可见、10 骨骼行人、5 机位+电影镜头自动回落、7 店 16 商品、拍照、SZDQ1 导入导出合并、收工结算、7 张 RT 图，10/10 子项通过",
+        "  [PASS] P9 包内实跑：新包 result=Succeeded / error CS 0；25 mesh 世界、7 店 7 摊位、仪表就绪；P9 巡览 TOUR BEGIN/FINISH 产出 8 张 1280x720 正式 HUD 截图（>300KB/张）、无异常",
+        "  [PASS] P10 探针独立复核：主菜单 5 项/冻结锁输入、4 装扮 5 车漆实时换色与持久化、画质/静音/全屏设置、SZDQ1 导入落盘、开始骑行重载套用、手机三 Tab、暂停冻结/暂停内设置与换装/恢复、返回主菜单与再次开始，8/8 子项通过",
+        "  [PASS] P10 包内实跑：新包 result=Succeeded / error CS 0；1280x720 与 1024x700 两轮巡览各出 10 张截图（主菜单/角色载具/设置/存档码/暂停/暂停内设置/暂停内角色载具/手机三 Tab，均 >200KB），主菜单→城市重载链路正常、无异常",
+        "  [PASS] 事件库与 Web 运行时源 events46.js 实时一致且包内 WinEventProbe 报告同步刷新",
+        "合计 78 项，通过 78，失败 0"
+      ],
+      "formalRan": true,
+      "formalRc": 0,
+      "formalSummary": [
+        "78",
+        "78",
+        "0"
+      ],
+      "lfNormalizedOfficialFiles": [],
+      "newTimestampedReviewFiles": [
+        "review-2026-12-23T16-21-58-635Z.json"
+      ],
+      "latestSha256": "aee77cc674d1c66ce3836e26d3f14629635e6af3e48acee65f08c0c82d9695d0",
+      "latestJson": {
+        "total": 78,
+        "passed": 78,
+        "failed": 0
+      },
+      "latestRunLogsInInputs": [
+        "C:\\szdq-build\\win-v5-evidence\\runs\\run-v5-spring.log",
+        "C:\\szdq-build\\win-v5-evidence\\runs\\run-v5-storm.log"
+      ]
+    }
+  },
+  "archivedCounts": {
+    "ExperiencePolish": 13,
+    "CityMainline": 11
+  },
+  "honestyNotes": [
+    "W-PLAY-02 根因修复位于 RiderController.FixedUpdate：每物理步清零碰撞残余 _rb.angularVelocity，杜绝速度直控模型在 angularDrag=0 下碰撞后永久自转画圈虚增里程。",
+    "未改关碰撞/无敌/强制限速档，未放宽 win_iteration_review.py 任何判据或阈值。",
+    "两轮轮换实跑带 -m0-event-autochoice（界面按钮同一路径 AutoSelectFirst），不传 autorestart，避免重开污染严格 S1-S5 序列；S5 与本轮结算同时满足后再观察 5 秒由外部 runner 停止进程（与 12/19 run-p6 外部观察窗口停止协议一致）。",
+    "官方 win_iteration_review.py 的 P7/P8/P9/P10 检查项按其既有设计读取各自固定里程碑证据目录；本次 --build-log 与 --run-log 全部来自本次 v5 新包新日志（不使用 12/19 的 run-p6-spring/storm.log）。",
+    "PackageRuns 内日志仅对绝对本机路径做占位符脱敏，其余行与原始运行日志逐行一致（原始日志在 C:/szdq-build/win-v5-evidence/runs/）。"
+  ]
+}

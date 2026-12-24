@@ -1,0 +1,98 @@
+{
+  "pass": false,
+  "checks": [
+    {
+      "name": "evidence_json_exists",
+      "ok": true,
+      "detail": "city-full-commute-evidence.json"
+    },
+    {
+      "name": "internal_13_checks_all_pass",
+      "ok": false,
+      "detail": "count=0 failed=[]"
+    },
+    {
+      "name": "natural_finish_near_endpoint",
+      "ok": false,
+      "detail": "endRouteS=0.0 total=0.0 ending= ()"
+    },
+    {
+      "name": "physical_odometer_over_7000m",
+      "ok": false,
+      "detail": "odometerDelta=0.0m frameAccumTravel=0.0m"
+    },
+    {
+      "name": "no_teleport_frame_jump",
+      "ok": true,
+      "detail": "maxSingleFrameJumpM=0.000 (limit 3.6m)"
+    },
+    {
+      "name": "progress_series_continuous_no_jumps",
+      "ok": false,
+      "detail": "progressSamples=0 forwardJumpsOverPhysicalBound=0 count=[]"
+    },
+    {
+      "name": "hard_speed_cap_25",
+      "ok": true,
+      "detail": "maxSpeedKmh=0.00"
+    },
+    {
+      "name": "six_zones_visited_ordered",
+      "ok": false,
+      "detail": "zoneSequence="
+    },
+    {
+      "name": "push_zone_speed_limited",
+      "ok": true,
+      "detail": "pushZoneMaxSpeedAfterSettleKmh=0.00"
+    },
+    {
+      "name": "money_conservation_independent_recalc",
+      "ok": true,
+      "detail": "endWallet=0 recomputedExpected=0 start=0 sumOutcomeDelta=0 swaps=0*8 resolvedLog=0/0"
+    },
+    {
+      "name": "battery_swapped_at_real_midroute_shop",
+      "ok": false,
+      "detail": "batterySwaps=0 successAttempts=[]"
+    },
+    {
+      "name": "encounters_enabled_and_answered_no_timeout",
+      "ok": false,
+      "detail": "presented=0 resolved=0 answered=0 timeouts=0 suppress=False autoEvents=False"
+    },
+    {
+      "name": "no_exception_or_error",
+      "ok": true,
+      "detail": "exc=0 err=0 assert=0"
+    },
+    {
+      "name": "screenshots_valid_png",
+      "ok": false,
+      "detail": "validPngScreenshots=['99-整局通勤异常中断现场.png']"
+    },
+    {
+      "name": "player_log_clean_of_unhandled_exceptions",
+      "ok": true,
+      "detail": "tokens=[]"
+    }
+  ],
+  "recomputed": {
+    "maxRouteSFirst": null,
+    "maxRouteSLast": null
+  },
+  "summaryMetrics": {
+    "rideGameMinutes": 0.0,
+    "hudClockElapsedMinutes": 0.0,
+    "withinDesign20To35GameMin": false,
+    "wallSeconds": 0.0,
+    "endRouteS": 0.0,
+    "physicalOdometerDeltaM": 0.0,
+    "finishEndingId": "",
+    "finishEndingTitle": "",
+    "clockFormatted": "",
+    "batterySwaps": 0,
+    "walletEnd": 0,
+    "crashesNote": "见 city-full-commute-evidence.json / checks endingResolvedByProductionRuleTable detail"
+  }
+}

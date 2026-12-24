@@ -1,0 +1,12 @@
+{
+  "purpose": "与 r6 首轮同一 APK、同一官方门禁脚本、同一模拟器参数；首轮门禁与系统残余负载重叠导致 SwiftShader 单帧 4.6~16.5 秒，松手后采样窗内未渲染完一帧，touchUp 边沿未记录。本次在全部构建与 Windows/鸿蒙实测结束后独占运行，并将 emulator-5554 按原参数重启静置。不改脚本、不改阈值、不改 APK。",
+  "firstAttemptArchive": "验收/Android/Android最终源码白屏触控门禁-20261224-r6 (11/12, retained untouched)",
+  "apkSha256Actual": "0820c304c39f02ddabcb9d54f111424140ed224a6c384ab0271db1274ad55e4b",
+  "apkSha256FromBuild": "0820c304c39f02ddabcb9d54f111424140ed224a6c384ab0271db1274ad55e4b",
+  "apkMatchesFirstAttempt": true,
+  "emulatorArgsIdenticalToSnapshot": true,
+  "emulatorArgsNew": "-avd sz_ebike_api37 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -port 5554",
+  "emulatorArgsSnapshot": "-avd sz_ebike_api37 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -port 5554",
+  "freshBootCompleted": true,
+  "freshBootSec": 140.3
+}

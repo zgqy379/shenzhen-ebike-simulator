@@ -1,0 +1,36 @@
+{
+  "gateCommand": "python tools/verify_android_touch_telemetry.py --apk <APK> --serial emulator-5554 --out 验收\\Android\\Android白屏生产默认修复与触控门禁-20261223",
+  "apkSha256": "d4625d991a1f76d342fad31f50b26e235d77cb547e5ac4ad3a118a5a347527f2",
+  "exitCode": 1,
+  "durationSec": 362.1,
+  "hostEnvSzdqKeys": [],
+  "preflight": {
+    "getState": "",
+    "bootCompleted": "1",
+    "extFlagFiles": [],
+    "pmPathApp": "package:/data/app/~~jgA8tHR47Mb2SkeTBBK0sA==/com.szdq.shenzhenebike-3iWZ6xlF2x4IbGvA3Grfeg==/base.apk",
+    "apkExists": true,
+    "apkSize": 101808389,
+    "note": "Before gate run, app was pm-clear'd; render_diag.flag and szdq_lut_cpu.flag removed and confirmed absent. Official script then installs APK and cold-starts via plain am start -n."
+  },
+  "extFlagFilesAfterRun": [],
+  "stdoutTail": [
+    "[1/5] Installing APK C:\\szdq-build\\game-60fix\\Build\\AndroidMultiArch\\ShenzhenEbikeSim-arm64-x86_64.apk (101808389 bytes)...",
+    "Performing Streamed Install",
+    "",
+    "Success",
+    "[2/5] Launching com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity (motionevent supported=True)...",
+    "[FATAL] never reached City with touch layer rects",
+    "{",
+    "  \"report\": \"E:\\\\深圳电鸡模拟器\\\\验收\\\\Android\\\\Android白屏生产默认修复与触控门禁-20261223\\\\android-touch-telemetry-report.json\",",
+    "  \"pass\": false,",
+    "  \"touchLoopPass\": false,",
+    "  \"render3dPass\": false,",
+    "  \"fatal\": \"never reached City with touch layer rects\",",
+    "  \"maxSpeedKmhDuringHold\": null,",
+    "  \"distGainMDuringHold\": null,",
+    "  \"uniformExceedCount\": null,",
+    "  \"checks\": {}",
+    "}"
+  ]
+}

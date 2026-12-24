@@ -12,19 +12,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/**'
-      - 'CI/**'
-      - 'tools/**'
-      - 'game/Config/**'
-      - 'game/Assets/Config/**'
-      - 'game/Assets/Editor/**'
-      - 'game/Assets/Scripts/**'
-      - 'game/Assets/Tests/**'
-      - 'game/Assets/Resources/ConfigBundle.json'
-      - 'game/Packages/manifest.json'
-      - 'game/ProjectSettings/ProjectVersion.txt'
-      - 'game/Assets/Editor/BuildScript.cs'
+    # 2026-12-22 P0 修复：移除 paths 白名单。此前只改 验收/**/raw/logcat.txt 不会触发本工作流，
+    # 绕过了 verify_no_secrets.py。静态检查开销小，main 上任何提交都必须过密钥与工程门禁。
 
 permissions:
   contents: read
@@ -55,6 +44,11 @@ jobs:
         with:
           dotnet-version: '8.0'
 
+      - name: Set up Node.js (与本地实测一致的 24.x，避免默认 Node 20 无 type:module 时把 .js 当 CJS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
       - name: Run offline self-check (含 S3 段数据 dry-run)
         shell: bash
         run: |
@@ -82,9 +76,15 @@ jobs:
           python3 tools/verify_m1_config.py --root . | tee .build-logs/verify_m1_config.txt
           python3 tools/verify_meta_guids.py --root . | tee .build-logs/verify_meta_guids.txt
           python3 tools/verify_asset_ledger.py | tee .build-logs/verify_asset_ledger.txt
+          python3 tools/verify_city_m1_outcomes_parity.py | tee .build-logs/verify_city_m1_outcomes_parity.txt
+          python3 tools/sync_unity_audio_manifest.py --check | tee .build-logs/verify_unity_audio_manifest.txt
+          node web/checks/sim-rules-node.mjs | tee .build-logs/web_sim_rules_node.txt
           python3 tools/verify_audio_routing.py | tee .build-logs/verify_audio_routing.txt
           python3 tools/verify_m1_consistency.py | tee .build-logs/verify_m1_consistency.txt
+          python3 tools/verify_no_secrets.py --self-test | tee .build-logs/verify_no_secrets_selftest.txt
           python3 tools/verify_no_secrets.py --root . | tee .build-logs/verify_no_secrets.txt
+          dotnet run --project game/Tools/mainline-selftest | tee .build-logs/mainline-selftest.txt
+          node web/checks/micro-responses-node.mjs | tee .build-logs/web_micro_responses_node.txt
 
       - name: Run events / agents self-tests
         shell: bash
@@ -93,6 +93,7 @@ jobs:
           mkdir -p .build-logs
           dotnet run --project game/Tools/events-selftest | tee .build-logs/events-selftest.txt
           dotnet run --project game/Tools/agents-selftest | tee .build-logs/agents-selftest.txt
+          dotnet run --project game/Tools/micro-response-selftest | tee .build-logs/micro-response-selftest.txt
 
       - name: Upload verification log
         if: always()

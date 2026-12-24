@@ -1,0 +1,98 @@
+{
+  "pass": false,
+  "passedCount": 14,
+  "totalCount": 15,
+  "failedCount": 1,
+  "failures": [
+    "parity.AntiVacuous_microActuallyOfferedManyTimes — microAcceptedB=10 attempts=10"
+  ],
+  "metrics": {
+    "m1ResponseBreakdown": "T01:0+3=3, T02:3+0=3, T03:3+0=3, T04:3+0=3, R01:2+0=2, R02:3+0=3, R05:2+0=2, R06:0+2=2, W01:0+3=3, A05:2+0=2, F01:0+2=2, F02:0+2=2",
+    "isolatedMicroCasesExpected": 12,
+    "isolatedMicroCasesExecuted": 12,
+    "controlParityResolvedCountA": 42,
+    "controlParityResolvedCountB": 42,
+    "controlParityMicroAttemptsB": 10,
+    "controlParityMicroAcceptedB": 10,
+    "organicPoolSourcesLawful": "T01<-pool-S1 (freshRun=0), T02<-pool-S3 (freshRun=0), T03<-pool-S3 (freshRun=0), T04<-pool-S3 (freshRun=0), R02<-pool-S3 (freshRun=0), R05<-pool-S3 (freshRun=0), W01<-pool-S3 (freshRun=0), A05<-pool-S3 (freshRun=0), F01<-pool-S1 (freshRun=5), F02<-pool-S1 (freshRun=0)",
+    "all12OrganicTriggerSourcesComplete": true
+  },
+  "checks": [
+    {
+      "name": "content.load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "content.all12M1IdsMergedWithIsM1Flag",
+      "ok": true,
+      "detail": "isM1Count=12 allPresent=True"
+    },
+    {
+      "name": "content.ES003_everyM1HasAtLeast2Responses",
+      "ok": true,
+      "detail": "T01:0+3=3, T02:3+0=3, T03:3+0=3, T04:3+0=3, R01:2+0=2, R02:3+0=3, R05:2+0=2, R06:0+2=2, W01:0+3=3, A05:2+0=2, F01:0+2=2, F02:0+2=2"
+    },
+    {
+      "name": "content.W4_fiveAutoEventsHaveMicroAndOthersKeepChoices",
+      "ok": true,
+      "detail": "fiveAutoMicroShapeOk=True otherSevenChoicesOnlyOk=True"
+    },
+    {
+      "name": "micro.eachOfAllMicroIndicesRepeatableAndZeroSideEffect",
+      "ok": true,
+      "detail": "cases=12 failures=0"
+    },
+    {
+      "name": "parity.AntiVacuous_microActuallyOfferedManyTimes",
+      "ok": false,
+      "detail": "microAcceptedB=10 attempts=10"
+    },
+    {
+      "name": "parity.ES005_controlVsHeavyMicro_ResolvedLogIdentical",
+      "ok": true,
+      "detail": "resolvedA=42 resolvedB=42 firstDiff=-1"
+    },
+    {
+      "name": "parity.ES005_finalWalletMoodBatteryClockWeatherChronicleIdentical",
+      "ok": true,
+      "detail": "A wallet/mood/bat/chron=70/81/32.7/13 B=70/81/32.7/13"
+    },
+    {
+      "name": "guard.idleOutOfRangeChoiceModalAndDismissedAllRejected",
+      "ok": true,
+      "detail": "idle=True modal=True choiceAfter=True oob=True dismissed=True"
+    },
+    {
+      "name": "tamper.affectsOutcomeTrueRejectedAtLoad",
+      "ok": true,
+      "detail": "T01 微应对 affectsOutcome 必须为 false（W4 / ES-005）：MR-T01-01"
+    },
+    {
+      "name": "tamper.ES003_emptyMicroResponsesRejectedAtLoad",
+      "ok": true,
+      "detail": "F02 M1 事件应对数不足 2（choices=0 microResponses=0，违反 ES-003 / 需求 13.3 W4 口径）"
+    },
+    {
+      "name": "organic.ES004_10PoolM1EventsAllTriggeredByNaturalPoolZeroManual",
+      "ok": true,
+      "detail": "poolHitCount=10/10 missing=none"
+    },
+    {
+      "name": "organic.R01TriggeredByMotorLaneDrivingViolationSnapshot",
+      "ok": true,
+      "detail": "tag=violation-motor"
+    },
+    {
+      "name": "organic.R06TriggeredByReverseDrivingViolationSnapshot",
+      "ok": true,
+      "detail": "tag=violation-reverse"
+    },
+    {
+      "name": "organic.ES004_All12M1OrganicallyTriggerableZeroManualTrigger",
+      "ok": true,
+      "detail": "10 pool events + R01(motor) + R06(reverse) = 12/12"
+    }
+  ],
+  "note": "W4 微应对只改即时字幕/音效/镜头反馈，不改数值/结算/横幅计时/ChoiceModalOpen/RNG；12 事件自然触发用例零手动 TriggerEvent。"
+}

@@ -7,7 +7,7 @@ export function createInput({ onAnyGesture, canPhotoTab } = {}) {
   };
   const virtual = { throttle: 0, brake: 0, steer: 0, left: false, right: false, lookBack: false };
   const keyState = { throttle: false, brake: false, left: false, right: false, lookBack: false };
-  const edges = { camera: false, pause: false, mute: false, horn: false, choice: 0, photo: false, interact: false, cinematic: false, capture: false };
+  const edges = { camera: false, pause: false, mute: false, horn: false, choice: 0, photo: false, interact: false, cinematic: false, capture: false, batterySwap: false };
   const touch = { throttle: false, brake: false, horn: false, steer: 0, joyActive: false };
   let gamepadSteer = 0, gamepadThrottle = 0, gamepadBrake = 0;
   let lastHornDown = false, lastPad = {};
@@ -40,6 +40,7 @@ export function createInput({ onAnyGesture, canPhotoTab } = {}) {
     else if (e.code === 'Digit2') edges.choice = 2;
     else if (e.code === 'Digit3') edges.choice = 3;
     else if (e.code === 'KeyE') edges.interact = true;
+    else if (e.code === 'KeyB') edges.batterySwap = true;
     else if (e.code === 'KeyC') edges.cinematic = true;
     else if (e.code === 'Enter') edges.capture = true;
     else if (e.code === 'Tab') {

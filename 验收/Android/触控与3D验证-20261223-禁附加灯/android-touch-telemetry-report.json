@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-23 03:11:47",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "city.enteredAndTouchLayerRectsLogged",
+      "ok": false,
+      "detail": "inCity=False menuDetected=True elapsedBeforeCitySec=245"
+    },
+    {
+      "name": "noFatalException",
+      "ok": false,
+      "detail": "never reached City with touch layer rects"
+    }
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 10415\r\nWaitTime: 10560\r\nComplete\r\n",
+  "menuDetected": true,
+  "touchAlreadyInCityBeforeTap": false,
+  "fatal": "never reached City with touch layer rects",
+  "pass": false
+}

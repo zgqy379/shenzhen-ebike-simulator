@@ -43,8 +43,12 @@ export const LONG_START_Z = ROUTE.startZ; // 42
 export const LONG_END_Z = LONG_START_Z - LONG_TOTAL_LENGTH; // -5580
 export const LONG_CLOCK_SCALE = 0.2; // 1 现实秒 = 0.2 游戏分钟（短线仍为 1 秒 = 1 分钟）
 export const LONG_HOME_DEADLINE = 23 * 3600; // 长局「准点到家」放宽到 23:00（短线仍为 19:30）
-export const LONG_LEG_BATTERY_BONUS = 35;
-export const LONG_LEG_STATUS_BONUS = 4;
+// 2026-12-23 规则真实性修正：跨街区不再白送 +35% 电 / +4 心态（保留导出名兼容读取方，值置 0）。
+// 需求 3.2 主角下班起始电量 40%（不变）；电量恢复只能找换电柜付费换电。
+export const LONG_LEG_BATTERY_BONUS = 0;
+export const LONG_LEG_STATUS_BONUS = 0;
+export const BATTERY_SWAP_COST_YUAN = 8;
+export const PUSH_WALK_SPEED_KMH = 4.0;
 
 // 连续路线 6 段叙事（内部仍用 leg 1..6 表示当前所在街区段，UI 统一称「第 N 段」；段与段之间不重置位置，只路过换电站补给）
 export const LONG_LEGS = [
@@ -258,10 +262,11 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   let eventCursor = 0;
   let autoEvents = true;
   let activeEvent = null; // { id, doc, choices, outcomes, timer, total, elapsed, slow, auto, bannerOnly }
-  let banner = null;      // { id, title, desc, timer }
+  let banner = null;      // { uid, id, title, desc, timer, microResponses, microFeedback, usedMicroIds }（W4 微应对挂在非模态横幅窗口上）
+  let bannerSeq = 0;
   let climateRule = null; // 组合气候规则（季节×时段×天气），存在时 st.weather='climate'，优先于 WEATHER_RULES
   let climateCtx = null;  // { season, time, condition } 用于事件自动轮换上下文过滤
-  const listeners = { weather: [], climate: [], event: [], eventResolved: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [], codex: [], leg: [], section: [] };
+  const listeners = { weather: [], climate: [], event: [], eventResolved: [], microResponse: [], toast: [], finish: [], crash: [], shopOpen: [], shopClose: [], batterySwap: [], codex: [], leg: [], section: [] };
   const on = (k, fn) => { if (listeners[k]) listeners[k].push(fn); };
   const emit = (k, ...a) => { for (const fn of listeners[k] || []) fn(...a); };
 
@@ -373,7 +378,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     return rec;
   }
 
-  // 连续路线进入下一街区：不清空位置/速度/朝向（不传送、不重复拼接），只做换电站补给 + 心愿结算 + 章节/天气切换
+  // 连续路线进入下一街区：不清空位置/速度/朝向（不传送、不重复拼接）；不做免费换电、不清事件弹窗、不清违规计时、不送无敌
   function startNextLeg() {
     const done = st.leg;
     const wish = evalLegWish(done); // 先结算本段心愿（+心态），再记录本段快照与换电补给
@@ -387,18 +392,10 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.pushing = !!sectionAt(st.z, true).push;
     st.r04Shown = false;
     st.distance = Math.max(0, Math.min(LONG_TOTAL_LENGTH, ROUTE.startZ - st.z));
-    // 路过换电站：换电、调整心态
+    // 跨界只记录心愿与段快照：电量不白送（换电必须走 swapBattery 付费）、未答完的事件继续有效、违规计时按时间自然衰减
     const batteryBefore = st.battery;
-    st.battery = Math.min(100, st.battery + LONG_LEG_BATTERY_BONUS);
-    st.batterySwaps += 1;
-    st.status = Math.min(100, st.status + LONG_LEG_STATUS_BONUS);
-    // 违规、事件、慢动作等本段状态清空；店铺已购记录保留（连续路线每家店只消费一次）
-    st.offLaneTime = 0; st.wrongWayTime = 0; st.violationCooldown = 0; st.violationSeen = { R01: false, R06: false };
-    st.stun = 0; st.invuln = Math.max(st.invuln, 1.0);
-    st.shopPrompt = null;
     st.legStart = { fines: st.fines, crashes: st.crashes, purchased: st.purchased };
-    activeEvent = null; banner = null; shopChoice = null;
-    eventTimer = 4.0;
+    eventTimer = Math.max(eventTimer, 2.0);
     recordLegEnv(st.leg);
     tickCodex(true);
     emit('leg', {
@@ -435,9 +432,19 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     emit('finish', st.finishedAt);
   }
 
+  function isWalkPushState() {
+    const sec = sectionAt(st.z, st.long);
+    // 需求 4.2：S4 路段推行、电量 0% 只能推车、钱包 <0 只能推车
+    return !!sec.push || st.battery <= 0.001 || st.wallet < 0;
+  }
+
   function maxSpeedMs() {
-    const lim = st.eco ? cfg.batteryEcoModeSpeedLimitKmh : cfg.maxSpeedKmh;
-    return lim / 3.6;
+    if (isWalkPushState()) {
+      const sec = sectionAt(st.z, st.long);
+      return Math.min(PUSH_WALK_SPEED_KMH, sec.limitKmh || PUSH_WALK_SPEED_KMH) / 3.6;
+    }
+    const lim = st.battery < cfg.batteryEcoModeThreshold ? cfg.batteryEcoModeSpeedLimitKmh : cfg.maxSpeedKmh;
+    return Math.min(25, lim) / 3.6;
   }
 
   function eventDoc(id) { return (cfg.events && cfg.events[id]) || null; }
@@ -456,13 +463,13 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   }
 
   function scheduleNext() {
-    // 需求 7.8 各段事件间隔：S1 20–30 s，S2 12–18 s，S3 8–12 s，S4 12–18 s，S5 10–15 s
-    const ranges = { S1: [10, 15], S2: [8, 12], S3: [6, 9], S4: [8, 12], S5: [8, 12] };
+    // 短线 800m（3–5 分钟）沿用原切片密度；长局 5.6km（20–35 分钟）用长局专属间隔，否则一局会弹 160+ 次卡片让人读不过来
+    // （2026-12-23 Node 纯逻辑实测：旧间隔在真实规则下一局长测弹出 169 次作答、靠电池免费 batterySet 事件才不断电）。
+    const shortRanges = { S1: [10, 15], S2: [8, 12], S3: [6, 9], S4: [8, 12], S5: [8, 12] };
+    const longRanges = { S1: [46, 64], S2: [38, 52], S3: [34, 48], S4: [36, 50], S5: [32, 48] };
     const sec = sectionAt(st.z, st.long);
-    const r = ranges[sec.pool || sec.id] || [8, 12];
-    // 长局 6 段把间隔放宽 1.3 倍：全程事件量约 70+，尽量把 80 个事件各见一次、又不至于一路被卡片打断
-    const gapMul = st.long ? 1.3 : 1;
-    eventTimer = (r[0] + rnd() * (r[1] - r[0])) * gapMul;
+    const r = (st.long ? longRanges : shortRanges)[sec.pool || sec.id] || (st.long ? [34, 48] : [8, 12]);
+    eventTimer = r[0] + rnd() * (r[1] - r[0]);
   }
 
   // 规则类事件中，R01（走机动车道/逆行无人机）、R06（逆行被罚）、R04（误入步行街）由实际违规/进段检测触发，
@@ -505,9 +512,20 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.lastEventId = id;
     if (Array.isArray(st.eventsSeen) && !st.eventsSeen.includes(id)) st.eventsSeen.push(id);
     if (!choices || choices.length === 0) {
-      // 无选择事件：自动生效 + 仅展示横幅
+      // 无选择事件：auto 原后果照常立即生效；W4 / ES-003 微应对挂在横幅窗口上，只改即时反馈不改结果
       const outcome = autoOutcome(id);
-      banner = { id, title: doc.name || id, desc: descOf(id), timer: 3.6, total: 3.6, category: doc.category || 'info', autoResult: outcome };
+      const mrs = Array.isArray(doc.microResponses)
+        ? doc.microResponses.filter(m => m && m.affectsOutcome !== true && m.action)
+        : [];
+      banner = {
+        uid: ++bannerSeq,
+        id, title: doc.name || id, desc: descOf(id), timer: 3.6, total: 3.6, category: doc.category || 'info', autoResult: outcome,
+        microResponses: mrs.map(m => ({
+          id: m.id || `${id}-MR`, action: m.action, text: m.text || '',
+          subtitleMonologue: m.subtitleMonologue || '', sfxFeedback: m.sfxFeedback || ''
+        })),
+        microFeedback: '', usedMicroIds: []
+      };
       emit('event', { kind: 'auto', id, doc, result: outcome });
       return { kind: 'auto', id, result: outcome };
     }
@@ -536,7 +554,11 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
   function resolveValues(o) {
     const statusBefore = st.status, walletBefore = st.wallet;
     st.status = Math.max(0, Math.min(100, st.status + (o.status || 0)));
-    st.wallet += (o.wallet || 0);
+    const rawWallet = o.wallet || 0;
+    const isFineCost = rawWallet < 0 && !o.spend;
+    // 与 Windows RulesCore 同源：非罚款日常花销不透支（钱包最低扣到 0，现金不足按余额结清），违章罚款才可造成负钱包欠款
+    const appliedWallet = (!isFineCost && rawWallet < 0) ? Math.max(rawWallet, -st.wallet) : rawWallet;
+    st.wallet += appliedWallet;
     if (o.time) st.clockSec += o.time;
     if (o.battery) st.battery = Math.max(0, st.battery + o.battery);
     if (typeof o.batterySet === 'number') st.battery = Math.max(0, Math.min(100, o.batterySet));
@@ -595,6 +617,32 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     }
   }
 
+  // W4 / ES-005 微应对：不结算事件、不消费 RNG、不改钱包/心态/时钟/电量/天气/见闻录，只改即时字幕/音效反馈
+  function offerMicroResponse(indexOrId) {
+    if (!banner || !Array.isArray(banner.microResponses) || banner.microResponses.length === 0) return null;
+    if (activeEvent || shopChoice) return null;
+    let idx = -1;
+    if (typeof indexOrId === 'number') {
+      if (!Number.isInteger(indexOrId)) return null;
+      idx = indexOrId;
+    } else if (typeof indexOrId === 'string') {
+      idx = banner.microResponses.findIndex(m => m.id === indexOrId);
+    } else {
+      return null;
+    }
+    const m = idx >= 0 && idx < banner.microResponses.length ? banner.microResponses[idx] : null;
+    if (!m) return null;
+    const text = m.subtitleMonologue || m.text || m.action;
+    banner.microFeedback = text;
+    if (!banner.usedMicroIds.includes(m.id)) banner.usedMicroIds.push(m.id);
+    const payload = {
+      eventId: banner.id, microId: m.id, microIndex: idx, action: m.action,
+      text, sfxFeedback: m.sfxFeedback || '', walletDelta: 0, statusDelta: 0, timeDeltaSec: 0
+    };
+    emit('microResponse', payload);
+    return payload;
+  }
+
   function triggerEvent(id) {
     // 调试 / 自动化测试入口：强制触发指定事件
     if (activeEvent) return { busy: true, active: activeEvent.id };
@@ -612,6 +660,35 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
       if (Math.abs(st.z - s.z) <= 4.2) return s;
     }
     return null;
+  }
+
+  // 店铺换电柜付费换电（与 Windows 主线同规则：店旁或店面板内换电，¥8 回满 100%，电量已充满不换）
+  function swapBattery() {
+    if (st.phase !== 'riding') return { ok: false, reason: 'not-riding' };
+    // 换电柜可重复使用：不能复用 findNearbyShop（它会排除买过吃的的店）；只看距离 <=4.2m，且需在非弹窗静止状态由玩家靠近触发
+    const nearShop = shopChoice ? shopChoice.shop : (() => {
+      for (const s of activeShops(st)) if (Math.abs(st.z - s.z) <= 4.2) return s;
+      return null;
+    })();
+    if (!nearShop) {
+      emit('toast', { text: `附近没有店铺换电柜。请减速到 8 km/h 以下靠近店铺（或进店按 B），花 ¥${BATTERY_SWAP_COST_YUAN} 换电。`, kind: 'warn' });
+      return { ok: false, reason: 'no-cabinet' };
+    }
+    if (st.battery >= 99.5) {
+      emit('toast', { text: '当前电量接近满电，无需换电。', kind: 'info' });
+      return { ok: false, reason: 'full' };
+    }
+    if (st.wallet < BATTERY_SWAP_COST_YUAN) {
+      emit('toast', { text: `换电需要 ¥${BATTERY_SWAP_COST_YUAN}，当前钱包 ¥${Math.round(st.wallet)} 不够。`, kind: 'warn' });
+      return { ok: false, reason: 'no-money' };
+    }
+    st.wallet -= BATTERY_SWAP_COST_YUAN;
+    st.battery = 100;
+    st.batterySwaps += 1;
+    st.eco = false;
+    emit('batterySwap', { cost: BATTERY_SWAP_COST_YUAN, battery: st.battery, wallet: st.wallet, swaps: st.batterySwaps, shopId: nearShop.id });
+    emit('toast', { text: `在「${nearShop.name}」换电柜换了块满电电池（¥${BATTERY_SWAP_COST_YUAN}），电量 100%。`, kind: 'good', main: '换电完成 · 电量 100%', sub: `换电柜 -¥${BATTERY_SWAP_COST_YUAN} · 钱包 ¥${Math.round(st.wallet)}` });
+    return { ok: true, cost: BATTERY_SWAP_COST_YUAN, battery: st.battery, wallet: st.wallet, swaps: st.batterySwaps };
   }
 
   // 店铺选择层（迭代 2 / P&S-07）：按 E 打开面板，2–3 个选项（买 / 不买），确认后才结算
@@ -649,7 +726,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     }
     st.wallet -= cost;
     st.status = Math.min(100, st.status + addStatus);
-    st.clockSec += addClock;
+    st.clockSec += addClock * 60; // addClock 单位是分钟（UI 文案“耽误 X 分钟”），clockSec 单位是秒——修正旧版把分钟直接当秒加的 bug
     st.shopsVisited.push(s.id);
     st.purchased += 1;
     st.shopPrompt = null;
@@ -697,16 +774,20 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     const brake = Math.max(0, Math.min(1, Number(input.brake) || 0));
     let steer = Math.max(-1, Math.min(1, Number(input.steer) || 0));
 
-    st.pushing = !!sec.push;
+    const walkPush = isWalkPushState();
+    st.pushing = walkPush;
+    st.pushReason = !walkPush ? '' : (sec.push ? 'zone' : (st.battery <= 0.001 ? 'battery' : 'wallet'));
     if (st.stun > 0) {
       st.stun = Math.max(0, st.stun - d);
       st.speed = Math.max(0, st.speed - 8 * d);
       steer = 0;
-    } else if (sec.push) {
-      // 推行：不拧电门，脚蹬着往前走（约 4.5 km/h），刹车可停；进段超速会自然降下来
+    } else if (walkPush) {
+      // 步行推车（路段禁行 / 电量 0% / 欠费推车）：电门驱动的是人推车步行（约 4 km/h），不是电机自走；
+      // 松开油门即减速停下，绝不零输入自走。电机不工作（driveLoad 由主层看 pushing 归零）。
       if (brake > 0) st.speed = Math.max(0, st.speed - brakeDecel * brake * d);
       else if (st.speed > maxMs) st.speed = Math.max(maxMs, st.speed - 4.5 * d);
-      else st.speed = Math.min(maxMs, st.speed + 0.9 * d);
+      else if (throttle > 0) st.speed = Math.min(maxMs, st.speed + 0.9 * throttle * d);
+      else st.speed = Math.max(0, st.speed - 1.5 * d);
     } else if (throttle > 0 && brake <= 0) {
       st.speed = Math.min(maxMs, st.speed + accel * throttle * d);
     } else if (brake > 0) {
@@ -740,7 +821,7 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.distance = Math.max(0, Math.min(st.long ? LONG_TOTAL_LENGTH : ROUTE.length, ROUTE.startZ - st.z));
     st.ext = false; st.extM = 0;
     // 推行不耗电
-    if (!sec.push) st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
+    if (!walkPush) st.battery = Math.max(0, st.battery - (moved / 100) * cfg.batteryPer100mPercent);
     st.eco = st.battery < cfg.batteryEcoModeThreshold;
     // 分段切换：emit 'section' 给 HUD/场景；刚进 S4 若车速 > 10 km/h 触发 R04「误入一级限行区」
     const nextSec = sectionAt(st.z, st.long);
@@ -763,10 +844,10 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
     st.lean += (targetLean - st.lean) * (1 - Math.exp(-6 * d));
 
     // 违规检测（走机动车道 / 逆行）→ 触发 R01 无人机喊话或 R06 逆行被罚
-    const inMotorLane = st.x > ROUTE.bikeLaneR + 0.15;
+    const inMotorLane = !walkPush && st.x > ROUTE.bikeLaneR + 0.15; // 推行（非骑乘）不按骑电动车走机动车道处罚
     st.offLaneTime = inMotorLane ? st.offLaneTime + d : Math.max(0, st.offLaneTime - d * 2);
     const normHeading = Math.atan2(Math.sin(st.heading), Math.cos(st.heading));
-    const wrongWay = Math.abs(normHeading) > Math.PI * 0.55 && st.speed > 1.5;
+    const wrongWay = !walkPush && Math.abs(normHeading) > Math.PI * 0.55 && st.speed > 1.5;
     st.wrongWayTime = wrongWay ? st.wrongWayTime + d : Math.max(0, st.wrongWayTime - d * 2);
     if (st.violationCooldown <= 0 && !activeEvent && !banner) {
       // W-14（R-01 复核）：每局每种违规只自动执法一次；之后再犯只保留 HUD 规则预警条（驶入机动车道/逆行提示），不再循环弹卡扣款
@@ -809,7 +890,8 @@ export function createSim(cfg, { seed = 20261217, weather = 'night-rain' } = {})
 
   return {
     state: st, route: ROUTE,
-    reset, start, step, choose, triggerEvent, crash, finish, interact, chooseShop, cancelShop, findNearbyShop, timeNorm,
+    reset, start, step, choose, triggerEvent, offerMicroResponse, crash, finish, interact, chooseShop, cancelShop, findNearbyShop, swapBattery, timeNorm,
+    isWalkPush: isWalkPushState,
     get activeEvent() { return activeEvent; },
     get banner() { return banner; },
     get eventTimer() { return eventTimer; },

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "city_sections",
+  "title": "Windows 城市主线（7.77 km 车公庙→白石洲）分路段规则与遭遇节奏",
+  "generatedBy": "2026-12-22 P0 主线货不对板修复（与 RiderController / RulesCore 共用）",
+  "sources": [
+    "深圳电鸡模拟器-需求文档.md 4.2 / 4.3 / 5.3 / 6 / 7.8",
+    "game/Assets/Resources/City/city_route.json（OSM/OSRM 真实走廊，总长 7773.7 m）"
+  ],
+  "note": "起止里程对齐 city_route.json 的 RouteS 折线投影（地铁/支路里程比例缩放后的道路边界：泰然片区 0-840m、香蜜湖/深南辅道 840-1560m、深南大道 1560-7250m、白石洲末端 7250m-终点）。真实 OSRM 路线不经过华强北，故不伪造‘华强北步行街’地名：C4 在真实深南大道走廊内设游戏内‘严管推行段’落地 S4 禁行只能推行的规则，UI 同时显示真实路名与规则提示，并触发 R04。C4 推行段长 160 m（对齐 Web D3b 180 m 量级，4 km/h 推行约 2.4 分钟、比骑行多花约 2 分钟而非 8 分钟折磨），全程六区纯骑行基准时长约 25 分钟（含停留约 25–32 分钟，落在需求 20–35 分钟）。intervalSec 按 20-35 分钟整局标定，不沿用 200m 切片的 6-9s 高频测试间隔。 经济平衡保护（2026-12-22 离线自测实证：非罚款日常支出若不设底线，46 扩展池在数十次遭遇下会把起始 ¥50 扣到 -1091 造成永久推车）：非罚款支出最低扣到钱包 0 元（现金不足按余额结清并提示），只有 IsFine 违章罚款能产生负钱包欠款。",
+  "hardMaxSpeedKmh": 25,
+  "pushWalkSpeedKmh": 4.0,
+  "batteryStartPercent": 40,
+  "batteryEcoThreshold": 15,
+  "batteryEcoSpeedLimitKmh": 15,
+  "swapCostYuan": 8,
+  "corridorMinLateral": -3.5,
+  "corridorMaxLateral": 11.0,
+  "narrowMinLateral": 4.2,
+  "narrowMaxLateral": 5.9,
+  "weatherDurationSec": 240,
+  "motorLaneLateralThreshold": 3.8,
+  "violationTriggerSec": 2.0,
+  "violationCooldownSec": 70,
+  "repeatLaneCooldownSec": 55,
+  "reverseTriggerSec": 2.0,
+  "reverseCooldownSec": 80,
+  "firstEventDelaySec": 20,
+  "rainOnlyIds": [
+    "A05",
+    "W02",
+    "A07"
+  ],
+  "clearOnlyIds": [
+    "F01"
+  ],
+  "zones": [
+    {
+      "id": "C1",
+      "name": "泰然园区出发",
+      "roadScope": "泰然三路/泰然支路/泰然五路/泰然四路/香蜜湖路入口",
+      "startM": 0,
+      "endM": 840,
+      "limitKmh": 15,
+      "push": false,
+      "narrow": false,
+      "pool": "S1",
+      "intervalMinSec": 50,
+      "intervalMaxSec": 70,
+      "hint": "园区路 · 限速 15"
+    },
+    {
+      "id": "C2",
+      "name": "香蜜湖路与深南辅道",
+      "roadScope": "香蜜湖路辅路尾段/支路口/深南大道辅路",
+      "startM": 840,
+      "endM": 1560,
+      "limitKmh": 20,
+      "push": false,
+      "narrow": false,
+      "pool": "S2",
+      "intervalMinSec": 38,
+      "intervalMaxSec": 52,
+      "hint": "辅路与支路 · 限速 20"
+    },
+    {
+      "id": "C3",
+      "name": "深南大道东段",
+      "roadScope": "深南大道非机动车道",
+      "startM": 1560,
+      "endM": 3800,
+      "limitKmh": 25,
+      "push": false,
+      "narrow": false,
+      "pool": "S3",
+      "intervalMinSec": 30,
+      "intervalMaxSec": 42,
+      "hint": "非机动车道 · 限速 25"
+    },
+    {
+      "id": "C4",
+      "name": "深南大道严管推行段",
+      "roadScope": "深南大道（严管慢行区）",
+      "startM": 3800,
+      "endM": 3960,
+      "limitKmh": 6,
+      "push": true,
+      "narrow": false,
+      "pool": "S4",
+      "intervalMinSec": 34,
+      "intervalMaxSec": 46,
+      "hint": "严管区 · 下车推行（电门无效）"
+    },
+    {
+      "id": "C5",
+      "name": "深南大道西段",
+      "roadScope": "深南大道非机动车道",
+      "startM": 3960,
+      "endM": 7250,
+      "limitKmh": 25,
+      "push": false,
+      "narrow": false,
+      "pool": "S3",
+      "intervalMinSec": 30,
+      "intervalMaxSec": 42,
+      "hint": "非机动车道 · 限速 25"
+    },
+    {
+      "id": "C6",
+      "name": "白石洲深巷到家",
+      "roadScope": "深南大道末端支路/白石洲村口街巷",
+      "startM": 7250,
+      "endM": 0,
+      "limitKmh": 10,
+      "push": false,
+      "narrow": true,
+      "pool": "S5",
+      "intervalMinSec": 30,
+      "intervalMaxSec": 42,
+      "hint": "城中村深巷 · 慢行 10 · 窄道"
+    }
+  ],
+  "nonFineWalletFloorYuan": 0,
+  "poolSkipIds": [
+    "R01",
+    "R03",
+    "R04",
+    "R06"
+  ]
+}

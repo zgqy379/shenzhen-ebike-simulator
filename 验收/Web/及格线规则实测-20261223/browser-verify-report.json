@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-22T17:21:24.916Z",
+  "browser": "ego(lite) real browser via ego-browser nodejs (Network.setCacheDisabled=true)",
+  "url": "http://127.0.0.1:18923/web/play/index.html?seed=20261223&nosw=1&v=5",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "pass": true,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "load.readyAndConfigClean",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "error": null,
+        "cfgErrors": [],
+        "events": 100,
+        "sources": 18,
+        "startVisible": true
+      }
+    },
+    {
+      "name": "rules.S1SpeedLimit10",
+      "ok": true,
+      "detail": {
+        "section": "S1",
+        "kmh": 10
+      }
+    },
+    {
+      "name": "rules.S3TopSpeed25Limit",
+      "ok": true,
+      "detail": {
+        "section": "S3",
+        "kmh": 25
+      }
+    },
+    {
+      "name": "rules.S4PushMax4NoDrainAndCoastStop",
+      "ok": true,
+      "detail": {
+        "s4a": {
+          "section": "S4",
+          "pushing": true,
+          "pushReason": "zone",
+          "kmh": 4,
+          "hudSpeed": "4",
+          "b0": 39.5021,
+          "b1": 39.5021,
+          "pushOn": true
+        },
+        "s4b": {
+          "coastKmh": 0,
+          "pushing": true
+        }
+      }
+    },
+    {
+      "name": "rules.zeroBatteryForces4KmhWalkPushInLiveGame",
+      "ok": true,
+      "detail": {
+        "iters": 60,
+        "battery": 0,
+        "pushing": true,
+        "pushReason": "battery",
+        "kmh": 4,
+        "hudSpeed": "4",
+        "pushOn": true
+      }
+    },
+    {
+      "name": "input.keyboardBPaidBatterySwapWorks",
+      "ok": true,
+      "detail": {
+        "beforeB": {
+          "battery": 0.0003530795618490293,
+          "wallet": 50,
+          "swaps": 0
+        },
+        "afterB": {
+          "battery": 100,
+          "wallet": 42,
+          "swaps": 1,
+          "pushing": false
+        }
+      }
+    },
+    {
+      "name": "ui.shopModalSwapButtonPlacementAndOptions",
+      "ok": true,
+      "detail": {
+        "openOk": true,
+        "hidden": false,
+        "btnOutside": true,
+        "btnText": "换电柜换电（回满 100% · ¥8 · 按 B 键） · 当前电量 95%",
+        "optsCount": 3,
+        "expectedOpts": 3,
+        "batteryBefore": 95.19,
+        "walletBefore": 42,
+        "swapsBefore": 1
+      }
+    },
+    {
+      "name": "ui.clickShopSwapButtonCharges8AndRefreshesLabel",
+      "ok": true,
+      "detail": {
+        "afterClick": {
+          "battery": 100,
+          "wallet": 34,
+          "swaps": 2,
+          "btnText": "换电柜换电（回满 100% · ¥8 · 按 B 键） · 当前电量 100%",
+          "errs": []
+        },
+        "expectedWallet": 34
+      }
+    },
+    {
+      "name": "rules.fineDebtForcesWalletWalkPushOnLiveGame",
+      "ok": true,
+      "detail": {
+        "fineLive": {
+          "tries": 1,
+          "wallet": -47,
+          "fines": 1,
+          "pushing": true,
+          "pushReason": "wallet",
+          "kmh": 4,
+          "hudSpeed": "4",
+          "pushOn": true,
+          "batDelta": 0
+        },
+        "fineCoast": 0
+      }
+    },
+    {
+      "name": "runtime.zeroJsErrorsDuringAllInteractions",
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "cfgErrors": []
+      }
+    },
+    {
+      "name": "rules.nonFineSpendFloorsAtZeroOnLiveGame",
+      "ok": true,
+      "detail": {
+        "wBefore": 2,
+        "wAfter": 0,
+        "finesBefore": 0,
+        "finesAfter": 0,
+        "log": [
+          {
+            "k": 0,
+            "ok": true,
+            "reason": null,
+            "w": 42
+          },
+          {
+            "k": 1,
+            "ok": true,
+            "reason": null,
+            "w": 34
+          },
+          {
+            "k": 2,
+            "ok": true,
+            "reason": null,
+            "w": 26
+          },
+          {
+            "k": 3,
+            "ok": true,
+            "reason": null,
+            "w": 18
+          },
+          {
+            "k": 4,
+            "ok": true,
+            "reason": null,
+            "w": 10
+          },
+          {
+            "k": 5,
+            "ok": true,
+            "reason": null,
+            "w": 2
+          }
+        ],
+        "errs": [],
+        "cfgErrors": []
+      }
+    },
+    {
+      "name": "rules.crossLegKeepsPopupAndHUDNoFreeBattery",
+      "ok": true,
+      "detail": {
+        "long": true,
+        "legBefore": 1,
+        "legAfter": 2,
+        "legsCompleted": 1,
+        "legBatteryBonus": 0,
+        "legStatusBonus": 0,
+        "batteryBefore": 40.0,
+        "batteryAfter": 39.99,
+        "activeEventBeforeAndAfter": "R02",
+        "evTimerBefore": 5.9167,
+        "evTimerAfter": 4.8667,
+        "hudEventVisibleAfterRender": true,
+        "cfgErrors": 0,
+        "screenshot": "05-跨界后事件弹窗仍保留且不白送电量.png（第2/6段 HUD 下 R02 选择卡可见且倒计时自然走秒）",
+        "note": "prep.hudEventVisible=false 是因 triggerEvent 后尚未调用 renderFrame 同步 DOM；renderNow 后截图与读数均为 true"
+      }
+    }
+  ],
+  "note": "非罚款 ¥0 底线在 round-06 独立 ego 轮加长烧电时长跨过 99.5% 换电阈值（钱包 ¥50→¥2 再扣 P03 ¥15 花销到 ¥0）后合并；跨界长局实机检查因构建期 CPU 满载留待构建后单独补跑（纯 Node boundary 两项已过）。"
+}

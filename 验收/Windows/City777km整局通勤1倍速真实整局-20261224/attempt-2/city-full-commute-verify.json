@@ -1,0 +1,98 @@
+{
+  "pass": false,
+  "checks": [
+    {
+      "name": "evidence_json_exists",
+      "ok": true,
+      "detail": "city-full-commute-evidence.json"
+    },
+    {
+      "name": "internal_13_checks_all_pass",
+      "ok": false,
+      "detail": "count=0 failed=[]"
+    },
+    {
+      "name": "natural_finish_near_endpoint",
+      "ok": false,
+      "detail": "endRouteS=0.0 total=7773.7 ending= ()"
+    },
+    {
+      "name": "physical_odometer_over_7000m",
+      "ok": false,
+      "detail": "odometerDelta=0.0m frameAccumTravel=0.0m"
+    },
+    {
+      "name": "no_teleport_frame_jump",
+      "ok": true,
+      "detail": "maxSingleFrameJumpM=2.538 (limit 3.6m)"
+    },
+    {
+      "name": "progress_series_continuous_no_jumps",
+      "ok": true,
+      "detail": "progressSamples=235 forwardJumpsOverPhysicalBound=0 count=[]"
+    },
+    {
+      "name": "hard_speed_cap_25",
+      "ok": true,
+      "detail": "maxSpeedKmh=0.00"
+    },
+    {
+      "name": "six_zones_visited_ordered",
+      "ok": true,
+      "detail": "zoneSequence=C1->C2->C3->C4->C5->C6"
+    },
+    {
+      "name": "push_zone_speed_limited",
+      "ok": true,
+      "detail": "pushZoneMaxSpeedAfterSettleKmh=0.00"
+    },
+    {
+      "name": "money_conservation_independent_recalc",
+      "ok": false,
+      "detail": "endWallet=0 recomputedExpected=50 start=50 sumOutcomeDelta=0 swaps=0*8 resolvedLog=0/0"
+    },
+    {
+      "name": "battery_swapped_at_real_midroute_shop",
+      "ok": false,
+      "detail": "batterySwaps=0 successAttempts=[{'shopId': 'conv', 'shopName': '24H 便利店', 'shopS': 6207.6259765625, 'routeS': 6192.7001953125, 'batteryBefore': 10.199999809265137, 'batteryAfter': 100.0, 'walletAfter': 4, 'shopOpened': True, 'swapSucceeded': True}]"
+    },
+    {
+      "name": "encounters_enabled_and_answered_no_timeout",
+      "ok": false,
+      "detail": "presented=0 resolved=0 answered=33 timeouts=0 suppress=False autoEvents=True"
+    },
+    {
+      "name": "no_exception_or_error",
+      "ok": true,
+      "detail": "exc=0 err=0 assert=0"
+    },
+    {
+      "name": "screenshots_valid_png",
+      "ok": true,
+      "detail": "validPngScreenshots=['00-整局通勤前主菜单.png', '01-整局通勤起点HUD.png', '03-低电路过真实店铺换电弹窗.png', '99-整局通勤异常中断现场.png']"
+    },
+    {
+      "name": "player_log_clean_of_unhandled_exceptions",
+      "ok": true,
+      "detail": "tokens=[]"
+    }
+  ],
+  "recomputed": {
+    "maxRouteSFirst": 66.0,
+    "maxRouteSLast": 7342.39990234375
+  },
+  "summaryMetrics": {
+    "rideGameMinutes": 0.0,
+    "hudClockElapsedMinutes": 0.0,
+    "withinDesign20To35GameMin": false,
+    "wallSeconds": 1888.1650390625,
+    "endRouteS": 0.0,
+    "physicalOdometerDeltaM": 0.0,
+    "finishEndingId": "",
+    "finishEndingTitle": "",
+    "clockFormatted": "",
+    "batterySwaps": 0,
+    "walletEnd": 0,
+    "crashesNote": "见 city-full-commute-evidence.json / checks endingResolvedByProductionRuleTable detail"
+  }
+}

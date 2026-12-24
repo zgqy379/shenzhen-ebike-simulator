@@ -262,7 +262,7 @@ public sealed class M0Pedestrians : MonoBehaviour
         m.name = name;
         m.color = color;
         if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", color);
-        m.enableInstancing = true;
+        m.enableInstancing = GpuInstancingPolicy.Enabled;
         m.renderQueue = 2990;
         return m;
     }

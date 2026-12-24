@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-23 02:05:19",
+  "apk": "E:\\深圳电鸡模拟器\\game\\Build\\Android-60fix\\ShenzhenEbikeSim-arm64-x86_64.apk",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "apk.installSuccess",
+      "ok": true,
+      "detail": "Performing Streamed Install\r\nSuccess"
+    },
+    {
+      "name": "noFatal",
+      "ok": false,
+      "detail": "Command '['D:\\\\Androidsdk\\\\platform-tools\\\\adb.exe', 'exec-out', 'screencap', '-p']' timed out after 30 seconds"
+    }
+  ],
+  "pass": false,
+  "initialDisplay": [
+    720,
+    1280
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 2225\r\nWaitTime: 2243\r\nComplete\r\n",
+  "landscapeDisplay": [
+    720,
+    1280
+  ],
+  "fatal": "Command '['D:\\\\Androidsdk\\\\platform-tools\\\\adb.exe', 'exec-out', 'screencap', '-p']' timed out after 30 seconds",
+  "touchLoopPass": false,
+  "render3dPass": false
+}

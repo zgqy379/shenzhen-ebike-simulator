@@ -168,7 +168,90 @@ public sealed class AudioDirector : MonoBehaviour
         return false;
     }
 
+    /// <summary>五条可调用户总线 ID（顺序固定，供调音 UI 与探针遍历）。</summary>
+    public static readonly string[] BusIds = { "music", "amb", "veh", "sfx", "ui" };
+    private const string BusGainPrefPrefix = "szdq_busgain_";
+    private static readonly Dictionary<string, float> _userBusGains = new Dictionary<string, float>(StringComparer.Ordinal);
+    private static bool _busGainsLoaded;
+
+    private static void EnsureBusGainsLoaded()
+    {
+        if (_busGainsLoaded) return;
+        _busGainsLoaded = true;
+        for (int i = 0; i < BusIds.Length; i++)
+        {
+            string b = BusIds[i];
+            float v = PlayerPrefs.GetFloat(BusGainPrefPrefix + b, 1f);
+            _userBusGains[b] = Mathf.Clamp01(v);
+        }
+    }
+
+    /// <summary>用户在调音面板为该总线设置的线性倍率（0..1，默认 1，PlayerPrefs 持久化）。</summary>
+    public static float GetBusUserGain(string bus)
+    {
+        EnsureBusGainsLoaded();
+        if (string.IsNullOrEmpty(bus)) bus = "sfx";
+        float g;
+        if (_userBusGains.TryGetValue(bus, out g)) return g;
+        return 1f;
+    }
+
+    /// <summary>设置用户总线倍率（0..1）并落盘 PlayerPrefs；循环音乐/环境/电机源与后续一次性音效立即按新倍率发声。</summary>
+    public static void SetBusUserGain(string bus, float gain01)
+    {
+        EnsureBusGainsLoaded();
+        if (string.IsNullOrEmpty(bus)) bus = "sfx";
+        float clamped = Mathf.Clamp(Mathf.Round(gain01 * 100f) / 100f, 0f, 1f);
+        _userBusGains[bus] = clamped;
+        PlayerPrefs.SetFloat(BusGainPrefPrefix + bus, clamped);
+        PlayerPrefs.Save();
+        Debug.Log("[Audio] busGain bus=" + bus + " userGain=" + F(clamped, "0.00") + " effectiveBusLevel=" + F(BaseBusLevel(bus) * clamped, "0.000"));
+    }
+
+    public static void ResetBusUserGains()
+    {
+        for (int i = 0; i < BusIds.Length; i++) SetBusUserGain(BusIds[i], 1f);
+    }
+
+    public static string BusLabel(string bus)
+    {
+        switch (bus)
+        {
+            case "music": return "背景音乐";
+            case "amb": return "环境天气";
+            case "veh": return "电机载具";
+            case "ui": return "界面提示";
+            default: return "事件音效";
+        }
+    }
+
+    public static string BusDescription(string bus)
+    {
+        switch (bus)
+        {
+            case "music": return "情绪配乐与主题氛围层";
+            case "amb": return "雨声、雷声、街道与车流环境层";
+            case "veh": return "电机链条、加速与制动机械声";
+            case "ui": return "菜单点击、确认与快门提示音";
+            default: return "碰撞、扫码、事件与提醒音效";
+        }
+    }
+
+    /// <summary>总线最终混音倍率 = 设计基准总线电平 × 用户调音倍率（所有循环源与一次性音效统一经此取值，不重复相乘）。</summary>
     public static float BusLevel(string bus)
+    {
+        switch (bus)
+        {
+            case "music": return MusicBusLevel * GetBusUserGain("music");
+            case "amb": return AmbBusLevel * GetBusUserGain("amb");
+            case "veh": return VehBusLevel * GetBusUserGain("veh");
+            case "ui": return UiBusLevel * GetBusUserGain("ui");
+            case "sfx": return SfxBusLevel * GetBusUserGain("sfx");
+            default: return SfxBusLevel * GetBusUserGain("sfx");
+        }
+    }
+
+    private static float BaseBusLevel(string bus)
     {
         switch (bus)
         {
@@ -179,6 +262,30 @@ public sealed class AudioDirector : MonoBehaviour
             case "sfx": return SfxBusLevel;
             default: return SfxBusLevel;
         }
+    }
+
+    /// <summary>当前电机循环 AudioSource 实际反推的有效总线增益（扣除速度与平滑器影响，便于包内探针验证正在响的循环真的变了）。</summary>
+    public float ChainSmoothedValue { get { return _chainSmoothed; } }
+    public float ChainLoopRawVolume { get { return _chainSource != null ? _chainSource.volume : -1f; } }
+
+    public float ChainLoopGainBaseNow
+    {
+        get { return (_chainSource != null && _chainSmoothed > 0.001f) ? _chainSource.volume / (MasterLevel * _chainSmoothed) : -1f; }
+    }
+
+    /// <summary>调音台「试听」：按所选总线播放对应代表音色，播放音量走标准 ProcessPending 的 MasterLevel × BusLevel(bus) 公式。</summary>
+    public bool PlayBusPreviewCue(string bus)
+    {
+        string clipKey;
+        switch (bus)
+        {
+            case "music": clipKey = "music_main_loop"; break;
+            case "amb": clipKey = "amb_heavy_rain"; break;
+            case "veh": clipKey = "veh_accel"; break;
+            case "ui": clipKey = "ui_confirm"; break;
+            default: clipKey = "ev_payment_success"; break;
+        }
+        return PlaySfx(clipKey, 0.85f, 1f, 0f, 0f, bus, false);
     }
 
     /// <summary>事件 id → 音效条目（43 条，逐项照抄 web/play/src/audio.js EVENT_CUES）。</summary>
@@ -445,6 +552,7 @@ public sealed class AudioDirector : MonoBehaviour
             AudioPlayEntry e = manifest.Entries[i];
             AudioClip clip = Resources.Load<AudioClip>("Audio/Play/" + e.ClipName);
             _clipsByKey[e.Key] = clip;
+            if (!_clipsByKey.ContainsKey(e.ClipName)) _clipsByKey[e.ClipName] = clip;
             if (clip != null)
             {
                 _clips.Add(clip);
@@ -759,14 +867,14 @@ public sealed class AudioDirector : MonoBehaviour
             _musicSmoothed[i] = Mathf.Lerp(_musicSmoothed[i], mw[i], km);
             if (_musicSources[i] != null)
             {
-                float bus = _musicOn ? MusicBusLevel : 0f;
+                float bus = _musicOn ? BusLevel("music") : 0f;
                 _musicSources[i].volume = MasterLevel * bus * _musicSmoothed[i] * LayerGainScale;
             }
         }
         for (int i = 0; i < 11; i++)
         {
             _ambSmoothed[i] = Mathf.Lerp(_ambSmoothed[i], aw[i], ka);
-            if (_ambSources[i] != null) _ambSources[i].volume = MasterLevel * AmbBusLevel * _ambSmoothed[i];
+            if (_ambSources[i] != null) _ambSources[i].volume = MasterLevel * BusLevel("amb") * _ambSmoothed[i];
         }
 
         UpdateChainAndVehicle(now, dt);
@@ -814,7 +922,7 @@ public sealed class AudioDirector : MonoBehaviour
             if (_phase == "playing" && !_paused && !_photo && M0Input.HornPressed) Horn();
         }
         _chainSmoothed = Mathf.Lerp(_chainSmoothed, chainTarget, 1f - Mathf.Exp(-dt / ChainSmoothTau));
-        if (_chainSource != null) _chainSource.volume = MasterLevel * VehBusLevel * _chainSmoothed;
+        if (_chainSource != null) _chainSource.volume = MasterLevel * BusLevel("veh") * _chainSmoothed;
     }
 
     private void TickThunder(float dt)

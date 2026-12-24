@@ -120,6 +120,8 @@ public static class MenuSaveStore
         if (b == null) b = new P9BestFile();
         if (b.chronicle == null) b.chronicle = new string[0];
         if (b.bestEnding == null) b.bestEnding = "";
+        // 三结局旧存档里的「普通的一天」统一归入七结局规则正式名「平凡的一天」
+        if (b.bestEnding == "普通的一天") b.bestEnding = "平凡的一天";
         if (b.bestTime == null) b.bestTime = "";
         if (b.bestTimeSec < 0) b.bestTimeSec = 0;
         if (b.runs < 0) b.runs = 0;

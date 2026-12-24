@@ -1,0 +1,262 @@
+{
+  "startedAt": "2026-12-24 11:58:13",
+  "launchAttempts": [
+    {
+      "cmd": "D:\\Program Files\\Huawei\\DevEco Studio\\tools\\emulator\\Emulator.exe -start Mate 90 Pro -bootMode coldboot -hdcPort 13077",
+      "at": "11:58:15"
+    }
+  ],
+  "signAttempts": [
+    {
+      "ok": true,
+      "stage": "done",
+      "bundleName": "com.szdq.shenzhenebike",
+      "minApiVersion": 14,
+      "signedHapPath": "C:\\szdq-build\\oh-emu-stage1-r2b\\entry-x64-signed.hap",
+      "signedHapSize": 256317278,
+      "profilePath": "C:\\szdq-build\\oh-emu-stage1-r2b\\sign\\signed-debug-profile.p7b",
+      "steps": [
+        {
+          "name": "keytool_keypass_check:openharmony application release",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "keytool_keypass_check:openharmony application profile debug",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "export_cert:openharmony application release",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1-r2b\\sign\\app_leaf.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "export_cert:openharmony application ca",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1-r2b\\sign\\app_ca.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "export_cert:openharmony application root ca",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1-r2b\\sign\\root_ca.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "export_cert:openharmony application profile debug",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1-r2b\\sign\\profile_leaf.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "keytool_certreq_app_release",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "keytool_gencert_app_leaf",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "sign-profile",
+          "rc": 0,
+          "stdout": "12-24 12:00:03.149  INFO - Start sign-profile\r\n12-24 12:00:03.237  INFO - D:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\toolchains\\lib\\OpenHarmony.p12 is exist. Try to load it with given passwd\r\n12-24 12:00:04.051  INFO - sign-profile success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "verify-profile",
+          "rc": 0,
+          "stdout": "12-24 12:00:04.834  INFO - Start verify-profile\r\n12-24 12:00:05.155  INFO - verify-profile success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n",
+          "verifyJson": "{\n  \"verifiedPassed\": true,\n  \"message\": \"OK\",\n  \"content\": {\n    \"version-name\": \"2.0.0\",\n    \"version-code\": 2,\n    \"uuid\": \"a99019e8-e253-400f-b71a-5f81f3de1ee1\",\n    \"validity\": {\n      \"not-before\": 1797998402,\n      \"not-after\": 2113444802\n    },\n    \"type\": \"debug\",\n    \"bundle-info\": {\n      \"developer-id\": \"OpenHarmony\",\n      \"development-certificate\": \"-----BEGIN CERTIFICATE-----\\nMIICIzCCAamgAwIBAgIIJ+9UqReJ52kwCgYIKoZIzj0EAwIwYzELMAkGA1UEBhMC\\nQ04xFDASBgNVBAoTC09wZW5IYXJtb255MRkwFwYDVQQLExBPcGVuSGFybW9ueSBU\\nZWFtMSMwIQYDVQQDExpPcGVuSGFybW9ueSBBcHBsaWNhdGlvbiBDQTAeFw0yNjEy\\nMjQwNDAwMDFaFw0zNjEyMjEwNDAwMDFaMGgxCzAJBgNVBAYTAkNOMRQwEgYDVQQK\\nEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkgVGVhbTEoMCYGA1UE\\nAxMfT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gUmVsZWFzZTBZMBMGByqGSM49AgEG\\nCCqGSM49AwEHA0IABNtg4JBClbl92Rgc3jm/RfcAdrHXaM8F0QOiwVEhnV5ebE5j\\nNIYnAx+weFRT3QTyUjRNdhmc2aAzWyi+5t5CoBOjQjBAMB0GA1UdDgQWBBT7ca7o\\nZXEQULCXcHGai7vaDVFYGjAfBgNVHSMEGDAWgBTbhrciFtULoUu33SV7ufEFfaIt\\nRzAKBggqhkjOPQQDAgNoADBlAjEA3QgPfEO6w3kRgSfPTjWHNqQV9TrdXx7LfZdK\\n0Bj3+2D8VNhs2lGo23qJz95wFChvAjA1bHGI0DjoHeB3rHf/qpjaMSAxLsncbQUK\\nqx6XQ0gc3k94srYGo/jie4mSediiWT8=\\n-----END CERTIFICATE-----\\n\",\n      \"bundle-name\": \"com.szdq.shenzhenebike\",\n      \"apl\": \"normal\",\n      \"app-feature\": \"hos_normal_app\"\n    },\n    \"acls\": {\n      \"allowed-acls\": [\n        \"\"\n      ]\n    },\n    \"permissions\": {\n      \"restricted-permissions\": [\n        \"\"\n      ]\n    },\n    \"debug-info\": {\n      \"device-ids\": [],\n      \"devi"
+        },
+        {
+          "name": "sign-app",
+          "rc": 0,
+          "stdout": "12-24 12:00:05.991  INFO - Start sign-app\r\n12-24 12:00:06.357  INFO - certificate in profile: OpenHarmony Application Release\r\n12-24 12:00:06.749  INFO - Start to sign code.\r\n12-24 12:00:06.758  INFO - profile type is: debug\r\n12-24 12:00:06.922  INFO - D:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\toolchains\\lib\\OpenHarmony.p12 is exist. Try to load it with given passwd\r\n12-24 12:00:07.156  INFO - Create a sign info successfully.\r\n12-24 12:00:07.173  INFO - Create a sign info successfully.\r\n12-24 12:00:07.254  INFO - Create a sign info successfully.\r\n12-24 12:00:07.267  INFO - Create a sign info successfully.\r\n12-24 12:00:07.353  INFO - Create a sign info successfully.\r\n12-24 12:00:07.363  INFO - Sign successfully.\r\n12-24 12:00:07.363  INFO - Start permission signing.\r\n12-24 12:00:07.689  INFO - Add sign data in sign info list success.\r\n12-24 12:00:07.697  INFO - Generate signing block success, begin write it to output file\r\n12-24 12:00:07.699  INFO - Sign Hap success!\r\n12-24 12:00:07.701  INFO - sign-app success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "verify-app",
+          "rc": 0,
+          "stdout": "12-24 12:00:09.396  INFO - Validity: 2021-02-02 20:14:18 ~ 2049-12-31 20:14:18\r\n12-24 12:00:09.396  INFO - SHA256: 9A:ED:2A:79:92:5E:CA:05:0C:D2:BB:9D:2A:7F:69:4E:49:E5:E1:35:D2:8E:BD:CE:53:83:6D:E7:6B:50:80:ED\r\n12-24 12:00:09.396  INFO - Signature Algorithm: SHA384withECDSA\r\n12-24 12:00:09.398  INFO - Key: EC, key length: 384 bits\r\n12-24 12:00:09.398  INFO - Cert Version: V3\r\n12-24 12:00:09.399  INFO - +++++++++++++++++++++++++++certificate #2 +++++++++++++++++++++++++++++++\r\n12-24 12:00:09.399  INFO - Subject: CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN\r\n12-24 12:00:09.399  INFO - Issuer: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN\r\n12-24 12:00:09.400  INFO - SerialNumber: 1e65c03d\r\n12-24 12:00:09.400  INFO - Validity: 2021-02-02 20:15:32 ~ 2049-12-31 20:15:32\r\n12-24 12:00:09.400  INFO - SHA256: EE:B0:0E:63:40:1C:85:85:3F:67:7A:73:C6:F1:2C:CB:7C:53:69:2D:44:CA:F4:59:99:4B:B2:CE:5A:47:A9:4D\r\n12-24 12:00:09.400  INFO - Signature Algorithm: SHA384withECDSA\r\n12-24 12:00:09.400  INFO - Key: EC, key length: 384 bits\r\n12-24 12:00:09.400  INFO - Cert Version: V3\r\n12-24 12:00:09.400  INFO - version is: 2, number of block is: 1\r\n12-24 12:00:09.737  INFO - Digest verify result: true, DigestAlgorithm: SHA-256\r\n12-24 12:00:09.874  INFO - verify permission sign success.\r\n12-24 12:00:09.881  INFO - Write certificate chain success!\r\n12-24 12:00:09.883  INFO - verify: Verify success\r\n12-24 12:00:09.883  INFO - verify-app success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n12-24 12:00:08.689  WARN - Missing parameter: outproof\r\n"
+        }
+      ]
+    }
+  ],
+  "installAttempts": [
+    {
+      "variant": "original-module.json",
+      "rc": 0,
+      "out": "[Info]App install path:C:\\szdq-build\\oh-emu-stage1-r2b\\entry-x64-signed.hap msg:install bundle successfully. \r\nAppMod finish\r\n\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "00-鸿蒙模拟器开机桌面",
+      "path": null,
+      "bytes": 0,
+      "rcSnap": 0,
+      "rcRecv": 0,
+      "snapOut": "fileType: \r\nerror: fileName /data/local/tmp/szdq_00-鸿蒙模拟器开机桌面 invalid, suffix must be .jpeg\r\nerror: filename /data/local/tmp/szdq_00-鸿蒙模拟器开机桌面 invalid!",
+      "recvOut": "[Fail]Error opening file: no such file or directory, path:/data/local/tmp/szdq_00-鸿蒙模拟器开机桌面"
+    },
+    {
+      "name": "01-鸿蒙模拟器启动后首屏",
+      "path": null,
+      "bytes": 0,
+      "rcSnap": 0,
+      "rcRecv": 0,
+      "snapOut": "fileType: \r\nerror: fileName /data/local/tmp/szdq_01-鸿蒙模拟器启动后首屏 invalid, suffix must be .jpeg\r\nerror: filename /data/local/tmp/szdq_01-鸿蒙模拟器启动后首屏 invalid!",
+      "recvOut": "[Fail]Error opening file: no such file or directory, path:/data/local/tmp/szdq_01-鸿蒙模拟器启动后首屏"
+    },
+    {
+      "name": "02-鸿蒙模拟器运行30秒画面",
+      "path": null,
+      "bytes": 0,
+      "rcSnap": 0,
+      "rcRecv": 0,
+      "snapOut": "fileType: \r\nerror: fileName /data/local/tmp/szdq_02-鸿蒙模拟器运行30秒画面 invalid, suffix must be .jpeg\r\nerror: filename /data/local/tmp/szdq_02-鸿蒙模拟器运行30秒画面 invalid!",
+      "recvOut": "[Fail]Error opening file: no such file or directory, path:/data/local/tmp/szdq_02-鸿蒙模拟器运行30秒画面"
+    }
+  ],
+  "preExistingHdcTargets": [],
+  "targetPollLog": [
+    {
+      "t": 0.5,
+      "targets": [],
+      "launcherExited": false
+    },
+    {
+      "t": 7.1,
+      "targets": [],
+      "launcherExited": false
+    },
+    {
+      "t": 13.6,
+      "targets": [],
+      "launcherExited": false
+    },
+    {
+      "t": 20.4,
+      "targets": [],
+      "launcherExited": false
+    },
+    {
+      "t": 27.0,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 33.9,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 40.8,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 47.7,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 54.5,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 61.3,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 68.2,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 75.0,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 81.9,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 88.7,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    },
+    {
+      "t": 95.4,
+      "targets": [
+        "127.0.0.1:13077"
+      ],
+      "launcherExited": false
+    }
+  ],
+  "connectedTarget": "127.0.0.1:13077",
+  "bootCompleted": true,
+  "bootProps": {
+    "bootevent.boot.completed": "true",
+    "const.ohos.boot.completed": "Get parameter \"const.ohos.boot.completed\" fail! errNum is:106!",
+    "sys.boot_completed": "Get parameter \"sys.boot_completed\" fail! errNum is:1002!"
+  },
+  "deviceInfo": {
+    "model": "emulator",
+    "api": "26",
+    "abi": "x86_64",
+    "uname": "x86_64"
+  },
+  "hasUdid": false,
+  "explicitHapX64Libs": [
+    "libs/x86_64/libc++_shared.so",
+    "libs/x86_64/libil2cpp.so",
+    "libs/x86_64/libtuanjie.so"
+  ],
+  "unsignedHapPath": "C:\\szdq-build\\oh-x64-artifacts-r3\\entry-default-x64-unsigned.hap",
+  "installed": true,
+  "aaStart": {
+    "rc": 0,
+    "out": "start ability successfully."
+  },
+  "pidAfter18s": "3873",
+  "processAliveAfter18s": true,
+  "pidAfter30s": "3873",
+  "displayInfoSnippet": "\r\n-------------------------------[ability]-------------------------------\r\n\r\n\r\n----------------------------------RenderService----------------------------------\r\n-- ScreenInfo\r\nscreen[0]: id=0, powerStatus=POWER_STATUS_ON, backlight=9, screenType=EXTERNAL_TYPE, render resolution=1280x2832, physical resolution=1280x2832, isVirtual=false, skipFrameInterval=1, expectedRefreshRate=-1, skipFrameStrategy=0\r\nsupportedMode[0]: 1280x2832, refreshRate=60\r\nactiveMode: 1280x2832, refreshRate=60\r\nname=express_display, phyWidth=72, phyHeight=156, supportLayers=10, virtualDispCount=1, propertyCount=0, type=DISP_INTF_UNKNOW, supportWriteBack=false\r\nisSamplingOn=0, samplingScale=1.00, samplingTranslateX=0.00, samplingTranslateY=0.00\r\nenableVisibleRect=0, mainScreenVisibleRect=[0,0,0,0]\r\n",
+  "hilogFilteredCount": 0,
+  "stage1Done": true
+}

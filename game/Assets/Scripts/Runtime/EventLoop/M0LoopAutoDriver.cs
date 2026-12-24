@@ -35,6 +35,11 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     private Vector3 _lastStallPos;
     private float _stallSecs;
     private float _lastStallLogAt = -10f;
+    private float _refZ = float.NaN;
+    private float _noProgressSecs;
+    private float _bypassUntil = -1f;
+    private float _bypassTargetX = 4.4f;
+    private float _bypassSide = 1f;
 
     /// <summary>被卡住时打印骑手周围车流的实时状态（位置/状态/车速/目标车速），仅 -m0-event-autodrive 下生效。</summary>
     private void DumpStall(Vector3 rp)
@@ -85,7 +90,7 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     private void Update()
     {
         if (_rider == null) _rider = FindObjectOfType<RiderController>();
-        if (_rider != null && _driving) _rider.SetAutoDrive(true, 1f, 0f, 0f);
+        if (_rider != null && _driving) DriveStep(_rider);
 
         // P2：切段取证——每进一段补一张带 HUD 的截图（S4 推行等车速落到 6 km/h 再拍）。
         SectionDirector sections = SectionDirector.Instance;
@@ -162,11 +167,125 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
             if (!loopRestart) _restarted = true;
             _autoRestarts++;
             _bridge.RestartRun();
+            // 重开会把骑手传送回起点，必须同步复位循迹参考里程与受阻绕行计时，
+            // 否则上一轮终点 _refZ≈195m 会让新一轮 z≈0 在 2.2s 后被误判为「无进展受阻」而斜向绕行。
+            _refZ = float.NaN;
+            _noProgressSecs = 0f;
+            _bypassUntil = -1f;
+            _bypassTargetX = 4.4f;
+            _stallSecs = 0f;
+            _lastStallLogAt = -10f;
             if (_rider != null) _rider.SetAutoDrive(true, 1f, 0f, 0f);
             Debug.Log("[M0LoopAuto] 已自动触发再来一次，等待第 " + (_autoRestarts + 1) + " 轮"
                 + (loopRestart ? "（soak 循环）" : string.Empty));
             if (!loopRestart) StartCoroutine(AfterRestart());
         }
+    }
+
+    /// <summary>
+    /// 自动跑测循迹驾驶（仅 -m0-event-autodrive 开启且 _driving=true 时调用；全程走 SetAutoDrive 公共输入接口，
+    /// 不关碰撞、不瞬移、不改限速与 S4 推行规则）：
+    /// 1) 瞄准非机动车道中心前方 8m 引导点算航向误差给转向（与 CityModeDirector autopilot 同公式），撞偏后自行回正；
+    /// 2) 正前方 10m 内探测到同车道 AI 慢车时提前收油/轻刹保持安全车距，避免满油盲目追尾；
+    /// 3) 纵向位置长时间不前进（前车临停/横挡/卡在障碍角）时，交替选左右横向绕行目标绕开，脱困后回到车道中心。
+    /// </summary>
+    private void DriveStep(RiderController rider)
+    {
+        if (rider == null) return;
+        float dt = Mathf.Max(0.001f, Time.unscaledDeltaTime);
+        Vector3 rp = rider.transform.position;
+        float speedMs = rider.SpeedKmh / 3.6f;
+
+        const float laneCenterX = 4.4f; // M0Demo 非机动车道中心（sections.json worlds.m0demo.bikeLaneCenterX）
+        const float minTargetX = -6.6f, maxTargetX = 6.6f;
+
+        if (float.IsNaN(_refZ))
+        {
+            _refZ = rp.z;
+            _noProgressSecs = 0f;
+        }
+        float dz = rp.z - _refZ;
+        if (dz >= 1.2f)
+        {
+            _refZ = rp.z;
+            _noProgressSecs = 0f;
+        }
+        else
+        {
+            _noProgressSecs += dt;
+        }
+
+        bool bypassing = Time.unscaledTime < _bypassUntil;
+        if (!bypassing && _noProgressSecs >= 2.2f)
+        {
+            _bypassSide = -_bypassSide; // 每次换一侧，避免反复撞同一侧障碍
+            _bypassTargetX = Mathf.Clamp(laneCenterX + _bypassSide * 2.4f, minTargetX, maxTargetX);
+            _bypassUntil = Time.unscaledTime + 3.5f;
+            _noProgressSecs = 0f;
+            _refZ = rp.z;
+            bypassing = true;
+            Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                "[M0LoopAuto] 纵向受阻超过 2.2s（z={0:F2} x={1:F2}），执行侧向绕行至 x={2:F2}", rp.z, rp.x, _bypassTargetX));
+        }
+        else if (bypassing && Time.unscaledTime >= _bypassUntil)
+        {
+            bypassing = false;
+            _refZ = rp.z;
+            _noProgressSecs = -1.5f; // 给足回正与加速时间再判断是否仍受阻，防抖动来回切换
+        }
+
+        float targetX = bypassing ? _bypassTargetX : laneCenterX;
+        Vector2 here = new Vector2(rp.x, rp.z);
+        Vector2 aim = new Vector2(targetX, rp.z + 8f);
+        Vector2 delta = aim - here;
+        float desiredYaw = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
+        float err = Mathf.DeltaAngle(rider.transform.eulerAngles.y, desiredYaw);
+        float steer = Mathf.Clamp(err / 12f, -0.75f, 0.75f);
+
+        float throttle = bypassing ? 0.65f : 1f;
+        float brake = 0f;
+
+        // 前向交通感知：沿车头正前方 10m 找同车道（横向偏移 <1.05m）最近的 AI 车，按净车距平滑跟车/刹停
+        Vector3 fwd = rider.transform.forward;
+        fwd.y = 0f;
+        if (fwd.sqrMagnitude < 0.001f) fwd = Vector3.forward;
+        fwd.Normalize();
+        RaycastHit[] hits = Physics.RaycastAll(rp + Vector3.up * 0.6f, fwd, 10f, ~0, QueryTriggerInteraction.Ignore);
+        float nearestGap = float.MaxValue;
+        float nearestAiMs = 0f;
+        Vector3 lateralDir = Vector3.Cross(Vector3.up, fwd);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider c = hits[i].collider;
+            if (c == null || c.transform.IsChildOf(rider.transform)) continue;
+            AICruiser ai = c.GetComponentInParent<AICruiser>();
+            if (ai == null) continue;
+            Vector3 toAi = ai.transform.position - rp;
+            float lateralOff = Mathf.Abs(Vector3.Dot(toAi, lateralDir));
+            if (lateralOff > 1.05f) continue;
+            if (hits[i].distance < nearestGap)
+            {
+                nearestGap = hits[i].distance;
+                nearestAiMs = ai.SpeedKmh / 3.6f;
+            }
+        }
+        if (nearestGap < float.MaxValue)
+        {
+            float keepGap = bypassing ? 1.8f : 2.6f;
+            float vWant = Mathf.Min(nearestAiMs + 0.4f, Mathf.Max(0f, (nearestGap - keepGap) * 1.1f));
+            if (speedMs > vWant + 0.12f)
+            {
+                throttle = 0f;
+                brake = Mathf.Clamp01((speedMs - vWant) * 0.55f);
+            }
+            else if (speedMs > vWant)
+            {
+                throttle = Mathf.Min(throttle, 0.2f);
+            }
+        }
+
+        if (Mathf.Abs(err) > 25f) throttle = Mathf.Min(throttle, 0.35f);
+        rider.SetAutoDrive(true, throttle, brake, steer);
     }
 
     private IEnumerator AfterRestart()

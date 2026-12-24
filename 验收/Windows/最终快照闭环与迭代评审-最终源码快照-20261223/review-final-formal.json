@@ -1,0 +1,2936 @@
+{
+  "ranAt": "2026-12-23T16:36:45.503Z",
+  "scope": "Windows 端迭代闭环：探针 JSON + 构建日志 + 打包实机运行日志 + 构建必带 shader 结构检查",
+  "summary": {
+    "total": 78,
+    "passed": 78,
+    "failed": 0
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "探针 W1 时段光照：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W1-时段光照-20261217/win-tod-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 W2 湿路反射：pass=true 且 4 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W2-湿路反射-20261217/win-wetroad-probe.json",
+        "pass": true,
+        "subChecks": 4,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 W3 城区亮度与日景：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "W3-城区亮度与日景-20261217/win-tod-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P1 气候系统：pass=true 且 11 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P1-气候系统-20261218/win-climate-probe.json",
+        "pass": true,
+        "subChecks": 11,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P2 五段章节与规则：pass=true 且 32 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P2-五段章节与规则-20261218/win-section-probe.json",
+        "pass": true,
+        "subChecks": 32,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P3 事件库与结局：pass=true 且 25 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P3-事件库与结局-20261218/win-event-probe.json",
+        "pass": true,
+        "subChecks": 25,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P4 气候特效与街景生命：pass=true 且 18 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P4-气候特效与街景生命-20261218/win-climate-fx-probe.json",
+        "pass": true,
+        "subChecks": 18,
+        "failed": []
+      }
+    },
+    {
+      "name": "P4 探针：9 锚点季节粒子/风速/雨伞与 Web 规则独立复核一致",
+      "ok": true,
+      "detail": {
+        "anchors": 9,
+        "mismatch": []
+      }
+    },
+    {
+      "name": "P4 探针：雷暴闪电峰值（boost>0.75 且补光>1.8）与雨后彩虹门控",
+      "ok": true,
+      "detail": {
+        "flashBoostPeak": 0.841,
+        "flashFillPeak": 2.02,
+        "rainbowVisibleOn": [
+          "夏 · 黄昏 · 晴"
+        ],
+        "autoRainbowSec": 17.86
+      }
+    },
+    {
+      "name": "P4 探针：行人 14 人/28 部件/16 材质/12 带伞、粒子不出循环盒、draw call 增量 0–70",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "autoInstalled": true,
+          "count": 14,
+          "bodyParts": 28,
+          "sharedMaterials": 16,
+          "umbrellaCarriers": 12,
+          "sidewalkOk": true,
+          "movedDelta": 0.742
+        },
+        "particleBox": {
+          "checked": 92,
+          "violations": 0,
+          "xMin": -9.33,
+          "xMax": 17.91,
+          "yMin": 0.27,
+          "yMax": 8.71,
+          "zMin": -11.77,
+          "zMax": 13.59
+        },
+        "drawCallsDelta": 23,
+        "fxDelta": 2,
+        "pedsDelta": 21
+      }
+    },
+    {
+      "name": "探针 P5 五层音频：pass=true 且 22 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P5-五层音频-20261218/win-audio-probe.json",
+        "pass": true,
+        "subChecks": 22,
+        "failed": []
+      }
+    },
+    {
+      "name": "P5 清单与素材：play_audio_manifest.json 与 Web 原清单一致，48 项分层 4/11/23/4/6 且均为 Ogg Vorbis 实体文件",
+      "ok": true,
+      "detail": {
+        "crossFormatCoreMappingOk": true,
+        "crossMappedKeys": 48,
+        "entries": 48,
+        "webEntries": 82,
+        "layers": {
+          "music": 4,
+          "ambience": 11,
+          "event": 23,
+          "ui": 4,
+          "vehicle": 6
+        },
+        "missing": [],
+        "nonVorbis": [],
+        "bytesMismatch": [],
+        "crossErrors": [],
+        "probeSummary": {
+          "clips": 48,
+          "missing": 0,
+          "manifestSource": "bundle"
+        }
+      }
+    },
+    {
+      "name": "P5 探针：12 态配乐/环境权重按 Web 公式独立复核（期望表/目标值/实测 AudioSource.volume 三层一致）",
+      "ok": true,
+      "detail": {
+        "cases": 12,
+        "mismatch": []
+      }
+    },
+    {
+      "name": "P5 探针：4 轨配乐同步/11 路环境错峰、duck 日志 4 条、cue 表 43 条、雷声与 strike 各 1 次、R01/UI/载具/outcome 子项全过",
+      "ok": true,
+      "detail": {
+        "badSub": [],
+        "summary": {
+          "cueTableSize": 43,
+          "thunderCount": 1,
+          "strikeCount": 1,
+          "duckLogCount": 4
+        },
+        "loopTimes": "musicSpread=0.000 ambSpread=15.456 musicPlaying=4 ambPlaying=11 pool=16"
+      }
+    },
+    {
+      "name": "P5.1 主总线保护：AudioMasterGuard 已挂 AudioListener 并处理最终混音帧，雷声 gain 0.42/0.45 且 strike 最小间隔 2.5 s",
+      "ok": true,
+      "detail": {
+        "note": "attached=True processing=True frames=1233920 peakRedDb=0.462 red(0.25/1.0/10.0)=0.000/3.600/21.000 thunderGains=0.420/0.450 minInterval=2.500",
+        "attached": true,
+        "processing": true,
+        "frames": 1233920,
+        "peakReductionDb": 0.462
+      }
+    },
+    {
+      "name": "探针 P6 角色与动画：pass=true 且 15 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P6-角色与动画-20261218/win-character-probe.json",
+        "pass": true,
+        "subChecks": 15,
+        "failed": []
+      }
+    },
+    {
+      "name": "P6 许可台账：characters_manifest PASS（9 行人 CC0 + 骑手 CC BY 4.0 署名 Egunoff）且 CREDITS.md 齐全",
+      "ok": true,
+      "detail": {
+        "ledger": true,
+        "credits": true,
+        "rider_tris": 29722
+      }
+    },
+    {
+      "name": "P6 骑手：Antony ≤30k tris/68 关节，Ride/Push/Walk 姿态切换与 IK 误差达标（ride≤0.035、push≤0.06）",
+      "ok": true,
+      "detail": {
+        "budget": true,
+        "ik": true,
+        "telemetry": true,
+        "rideErr": 0.0279,
+        "pushErr": 0.054,
+        "wheelDeltaDeg": 562.87,
+        "riderLeanDeg": 15.49
+      }
+    },
+    {
+      "name": "P6 行人/车壳/证据：14 骨骼行人(28 部件/16 材质)行走+投影、暴雨 12 伞、车壳曲面网格、6 张截图实体",
+      "ok": true,
+      "detail": {
+        "peds": true,
+        "shell": true,
+        "shots": {
+          "01-骑手骑行-三分之四视角.png": 2270252,
+          "02-骑手推行-三分之四视角.png": 2268444,
+          "03-骑手步行-三分之四视角.png": 2283387,
+          "04-骑手骑行-加速转向.png": 1881412,
+          "05-行人骨骼步行-春晴近景.png": 1912544,
+          "06-行人骨骼-暴雨撑伞近景.png": 1420153
+        }
+      }
+    },
+    {
+      "name": "探针 P7 三档画质与性能：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P7-画质与性能-20261218/win-quality-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "P7 三档矩阵：电影/均衡/流畅 的管线、渲染缩放、MSAA、阴影、HDR、后处理与 HUD 行独立复核一致",
+      "ok": true,
+      "detail": {
+        "configOk": true,
+        "configBad": [],
+        "tierOk": true,
+        "tierBad": []
+      }
+    },
+    {
+      "name": "P7 SSR 门控：本机核显电影档自动关；强制独显能力时电影档开湿路平面反射且 _SZDQPlanarReflection 有纹理；均衡/流畅始终关",
+      "ok": true,
+      "detail": {
+        "hardwareCapable": false,
+        "hardwareReason": "unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)",
+        "cinemaSsrOffOnHardware": true,
+        "forcedCinemaSsrOn": true,
+        "forcedPlanarFeaturePresent": true,
+        "forcedPlanarTexturePresent": true,
+        "forcedShotExists": true,
+        "balancedSsrOff": true,
+        "smoothSsrOff": true
+      }
+    },
+    {
+      "name": "P7 自动选档/降档：3 秒基准 55fps 档实测选均衡；自动档 20fps 压力下 电影→均衡→流畅 两级降档并出 HUD 提示；切档内存无泄漏",
+      "ok": true,
+      "detail": {
+        "autoSelect": {
+          "boundaryThresholdsOk": true,
+          "realBenchmarkDone": true,
+          "realBenchmarkFps": 50.46,
+          "realBenchmarkFpsCap": 55,
+          "realBenchmarkTierExpected": "balanced",
+          "realBenchmarkTierActual": "balanced",
+          "realBenchmarkOk": true
+        },
+        "autoDowngrade": {
+          "startTier": "cinema",
+          "downgradeCount": 2,
+          "finalTier": "smooth",
+          "notice": "画质已自动降档：balanced → smooth（实测 20.0 fps 低于 balanced 目标 45 fps 的 80%）",
+          "downgradeOk": true
+        },
+        "memory": {
+          "reservedBeforeBytes": 615415808,
+          "reservedAfterBytes": 616464384,
+          "deltaBytes": 1048576,
+          "deltaMB": 1,
+          "noLeak": true
+        }
+      }
+    },
+    {
+      "name": "P7 证据截图：三档 1600x900 截图 + SSR 强制开启截图存在，电影 vs 流畅像素差 >0.008",
+      "ok": true,
+      "detail": {
+        "shots": {
+          "01-画质-电影.png": 2087083,
+          "02-画质-均衡.png": 1727051,
+          "03-画质-流畅.png": 1668555,
+          "04-SSR-强制开启-电影.png": 2112383
+        },
+        "diff": 0.04191
+      }
+    },
+    {
+      "name": "探针 P8 真实地图街区：pass=true 且 12 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P8-真实地图街区-20261219/win-city-probe.json",
+        "pass": true,
+        "subChecks": 12,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P8.1 城市视觉返工：pass=true 且 12 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P8.1-城市视觉返工-20261219/win-city-probe.json",
+        "pass": true,
+        "subChecks": 12,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P9 界面与交互补齐：pass=true 且 10 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P9-界面与交互补齐-20261219/win-p9-probe.json",
+        "pass": true,
+        "subChecks": 10,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P10 全界面入口补齐：pass=true 且 8 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P10-全界面入口补齐-20261219/win-p10-probe.json",
+        "pass": true,
+        "subChecks": 8,
+        "failed": []
+      }
+    },
+    {
+      "name": "探针 P7.2 性能预算收口：pass=true 且 9 个子项全过",
+      "ok": true,
+      "detail": {
+        "path": "P7.2-性能预算收口-20261221/win-quality-probe.json",
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    {
+      "name": "P7.2 渲染器拆档探针：电影档渲染器带 WinSSAO+WinPlanar(2 特性)；均衡/流畅档渲染器无特性(0)；SSR 门控、自动选档降档、内存与截图复核",
+      "ok": true,
+      "detail": {
+        "tierBad": [],
+        "ssrOk": true,
+        "selOk": true,
+        "dgOk": true,
+        "memOk": true,
+        "shots": {
+          "01-画质-电影.png": 2073578,
+          "02-画质-均衡.png": 1707238,
+          "03-画质-流畅.png": 1693427,
+          "04-SSR-强制开启-电影.png": 2118708
+        },
+        "diff": 0.05013,
+        "tiers": {
+          "cinema": {
+            "features": [
+              "WinSSAO:ScreenSpaceAmbientOcclusion",
+              "WinPlanarReflection:PlanarReflectionFeature"
+            ],
+            "ok": true
+          },
+          "balanced": {
+            "features": [],
+            "ok": true
+          },
+          "smooth": {
+            "features": [],
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "P5.1 舒适化母带：48 项 Windows Ogg 无削波（旧 thunder 真峰值 +1.3/+1.1 已回落到 ≤ −1.5），R01 ≤ −3 dBFS（旧峰值 −1.4），峰值/时长/实体 OggS 合规",
+      "ok": true,
+      "detail": {
+        "count": 48,
+        "clippedSources": [
+          "thunder_1.ogg",
+          "thunder_2.ogg"
+        ],
+        "clippedOutputs": [],
+        "maxOutPeakDb": -2.1,
+        "peakViolations": [],
+        "durationViolations": [],
+        "missingOrBadOgg": [],
+        "thunderOk": true,
+        "r01Peak": -3.4
+      }
+    },
+    {
+      "name": "P5.1 混音审计：S1–S5 稳态骑行 −27…−24 LUFS 且真峰值 ≤ −10 dBFS（旧实测 −17.7…−17.3 / −5.6…−5.0），电机 25 km/h 独立 −27…−24 LUFS，极端叠加峰值 ≤ −1 dBFS",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "sections": {
+          "S1": [
+            -25.9,
+            -13.6
+          ],
+          "S2": [
+            -25.8,
+            -13.4
+          ],
+          "S3": [
+            -25.7,
+            -13.5
+          ],
+          "S4": [
+            -25.4,
+            -11.8
+          ],
+          "S5": [
+            -24.9,
+            -12.7
+          ]
+        },
+        "motor": [
+          -25.7,
+          -13.0
+        ],
+        "extremePeak": -5.6,
+        "sectionOk": true,
+        "motorOk": true,
+        "extremeOk": true
+      }
+    },
+    {
+      "name": "P5.1 电机声：三元参数（JSON/Python/C#）58 项 parity PASS；25 km/h 频谱跟踪 r≥0.999；ride 峰值 ≤ −10 dBFS / RMS ≤ −23 dBFS（旧 −3.3 / −25.5 中的峰值已收敛）",
+      "ok": true,
+      "detail": {
+        "parity": "PASS",
+        "passed": 58,
+        "failed": 0,
+        "sweepR": 0.999994,
+        "rideR": 0.999993,
+        "ridePeak": -12.82,
+        "rideRms": -25.46
+      }
+    },
+    {
+      "name": "P5.1 包内实跑：新包暴雨/春晴均 masterGuard attached+processing、48 项 bundle 安装、五段齐全、正常结算；春晴 0 雷 0 strike，暴雨雷声/闪电受门控且 strike ≤16/88s（旧 12/64.5s）",
+      "ok": true,
+      "detail": {
+        "storm": {
+          "thunder": 3,
+          "strike": 14,
+          "sections": true,
+          "guard": true,
+          "settled": true
+        },
+        "spring": {
+          "thunder": 0,
+          "strike": 0,
+          "guard": true,
+          "settled": true
+        }
+      }
+    },
+    {
+      "name": "shader LightPool 已列入 GraphicsSettings 的 Always Included Shaders",
+      "ok": true,
+      "detail": {
+        "guid": "9c1e5a7b3d2f4c6e8a0b1d3f5e7c9a2b"
+      }
+    },
+    {
+      "name": "shader WetRoadOverlay 已列入 GraphicsSettings 的 Always Included Shaders",
+      "ok": true,
+      "detail": {
+        "guid": "4f6d8b2a1c3e5f7091b2d4e6f8a0c2e4"
+      }
+    },
+    {
+      "name": "构建日志：result=Succeeded 且 error CS 行数为 0",
+      "ok": true,
+      "detail": {
+        "log": "C:\\szdq-build\\build-logs\\win-final-snapshot-build.log",
+        "result": "Succeeded",
+        "errorCS": 0
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：事件库从 bundle 加载非空事件（events=100）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 9,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：气候特效计数/风速按 Web 规则复核且 visible=True",
+      "ok": true,
+      "detail": {
+        "lines": [
+          {
+            "season": "spring",
+            "time": "day",
+            "weather": "clear",
+            "wind": 0.08,
+            "petals": 72,
+            "leaves": 0,
+            "debris": 0,
+            "motes": 20,
+            "visible": "True"
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：街景行人 14 人/28 部件/16 材质/12 带伞/14 骨骼/14 步态",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 28,
+          "sharedMaterials": 16,
+          "skeletal": 14,
+          "walkAnims": 14
+        },
+        "legacySchema": false
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声",
+      "ok": true,
+      "detail": {
+        "installed": {
+          "clips": 48,
+          "missing": 0,
+          "music": 4,
+          "ambience": 11,
+          "event": 23,
+          "ui": 4,
+          "vehicle": 6,
+          "source": "bundle"
+        },
+        "takeover": true
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "lines": 5,
+        "missing": [],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内",
+      "ok": true,
+      "detail": {
+        "cues": 1,
+        "ids": [
+          "R01"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-spring.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）",
+      "ok": true,
+      "detail": {
+        "weather": "clear",
+        "expectedRain": 0.0,
+        "lightning": false,
+        "thunderLines": 0,
+        "strikeLines": 0,
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：CinematicLook applied 且 pools>=18",
+      "ok": true,
+      "detail": {
+        "pools": 18
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：气候已应用（[Climate] applied(...)）",
+      "ok": true,
+      "detail": {
+        "line": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨"
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：五段章节加载（bundle）并依次进入 S1–S5",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "entered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）",
+      "ok": true,
+      "detail": {
+        "sequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：事件库从 bundle 加载非空事件（events=100）",
+      "ok": true,
+      "detail": {
+        "loaded": true
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过",
+      "ok": true,
+      "detail": {
+        "picks": 9,
+        "sections": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：气候特效计数/风速按 Web 规则复核且 visible=True",
+      "ok": true,
+      "detail": {
+        "lines": [
+          {
+            "season": "summer",
+            "time": "day",
+            "weather": "storm",
+            "wind": 0.24,
+            "petals": 0,
+            "leaves": 0,
+            "debris": 18,
+            "motes": 0,
+            "visible": "True"
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：街景行人 14 人/28 部件/16 材质/12 带伞/14 骨骼/14 步态",
+      "ok": true,
+      "detail": {
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 28,
+          "sharedMaterials": 16,
+          "skeletal": 14,
+          "walkAnims": 14
+        },
+        "legacySchema": false
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声",
+      "ok": true,
+      "detail": {
+        "installed": {
+          "clips": 48,
+          "missing": 0,
+          "music": 4,
+          "ambience": 11,
+          "event": 23,
+          "ui": 4,
+          "vehicle": 6,
+          "source": "bundle"
+        },
+        "takeover": true
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "lines": 5,
+        "missing": [],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内",
+      "ok": true,
+      "detail": {
+        "cues": 1,
+        "ids": [
+          "R01"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "包内运行 run-final-storm.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）",
+      "ok": true,
+      "detail": {
+        "weather": "storm",
+        "expectedRain": 0.88,
+        "lightning": true,
+        "thunderLines": 4,
+        "strikeLines": 14,
+        "problems": []
+      }
+    },
+    {
+      "name": "至少一份包内运行日志带 -p3-event-rotation 的证据（含 [EventLib] 行）",
+      "ok": true,
+      "detail": {
+        "logs": [
+          "run-final-spring.log",
+          "run-final-storm.log"
+        ]
+      }
+    },
+    {
+      "name": "至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 证据行",
+      "ok": true,
+      "detail": {
+        "logs": [
+          "run-final-spring.log",
+          "run-final-storm.log"
+        ]
+      }
+    },
+    {
+      "name": "至少一份包内运行日志带完整 P5 五层音频证据链（installed 48 项 + 五段 section + cue 事件音）",
+      "ok": true,
+      "detail": {
+        "logs": [
+          "run-final-spring.log",
+          "run-final-storm.log"
+        ],
+        "facts": {
+          "run-final-spring.log": {
+            "installed": true,
+            "sections": true,
+            "cues": 1,
+            "thunder": 0,
+            "strike": 0
+          },
+          "run-final-storm.log": {
+            "installed": true,
+            "sections": true,
+            "cues": 1,
+            "thunder": 4,
+            "strike": 14
+          }
+        }
+      }
+    },
+    {
+      "name": "P7 冷启动取证：三档各 5 轮（进程启动→[Quality] first-frame 落盘），中位数记录齐全并对照 5s/8s/12s 预算（本机无独显，属指示性实测，偏差记 W-PERF-03）",
+      "ok": true,
+      "detail": {
+        "runsPerTier": 5,
+        "tiers": {
+          "cinema": {
+            "median": 7.069,
+            "max": 7.558,
+            "walls": [
+              7.056,
+              6.656,
+              7.069,
+              7.447,
+              7.558
+            ],
+            "limit": 5.0,
+            "withinLimit": false,
+            "markersOk": true
+          },
+          "balanced": {
+            "median": 6.797,
+            "max": 8.353,
+            "walls": [
+              8.353,
+              7.866,
+              6.673,
+              6.697,
+              6.797
+            ],
+            "limit": 8.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "smooth": {
+            "median": 6.702,
+            "max": 8.14,
+            "walls": [
+              6.576,
+              6.702,
+              8.14,
+              6.917,
+              6.444
+            ],
+            "limit": 12.0,
+            "withinLimit": true,
+            "markersOk": true
+          }
+        },
+        "bad": [],
+        "withinLimitAll": false
+      }
+    },
+    {
+      "name": "P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）",
+      "ok": true,
+      "detail": {
+        "bad": [],
+        "tiers": {
+          "cinema": {
+            "durationSeconds": 601.3,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 9,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "errorLines": 0,
+            "perfLines": 198,
+            "steadyFpsMedian": 59.9,
+            "steadyDrawCallsMedian": 434,
+            "steadyTrianglesMedian": 1545706,
+            "budget": {
+              "dc": 600,
+              "tri": 2500000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 17.6,
+            "memPeakWS_MB": 645.9,
+            "memSamples": 31,
+            "hudShot": 1260520,
+            "ok": true
+          },
+          "balanced": {
+            "durationSeconds": 601.4,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 9,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "errorLines": 0,
+            "perfLines": 198,
+            "steadyFpsMedian": 44.9,
+            "steadyDrawCallsMedian": 264,
+            "steadyTrianglesMedian": 1058595,
+            "budget": {
+              "dc": 300,
+              "tri": 800000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": false,
+            "withinBudget": false,
+            "memGrowthWS_MB": 26.3,
+            "memPeakWS_MB": 614.1,
+            "memSamples": 31,
+            "hudShot": 1074753,
+            "ok": true
+          },
+          "smooth": {
+            "durationSeconds": 601.0,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 8,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "errorLines": 0,
+            "perfLines": 198,
+            "steadyFpsMedian": 30.0,
+            "steadyDrawCallsMedian": 157,
+            "steadyTrianglesMedian": 433536,
+            "budget": {
+              "dc": 150,
+              "tri": 300000
+            },
+            "fpsOk": true,
+            "dcOk": false,
+            "triOk": false,
+            "withinBudget": false,
+            "memGrowthWS_MB": 18.8,
+            "memPeakWS_MB": 583.7,
+            "memSamples": 31,
+            "hudShot": 1031610,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "P7.2 冷启动：三档各 5 轮（进程启动→[Quality] first-frame 落盘）+ 电影档中位数 ≤5s（W-PERF-03；本机核显属指示性实测）",
+      "ok": true,
+      "detail": {
+        "missing": false,
+        "bad": [],
+        "tiers": {
+          "cinema": {
+            "median": 2.701,
+            "max": 11.763,
+            "walls": [
+              11.763,
+              2.717,
+              2.701,
+              2.642,
+              2.645
+            ],
+            "limit": 5.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "balanced": {
+            "median": 2.674,
+            "max": 2.698,
+            "walls": [
+              2.659,
+              2.698,
+              2.674,
+              2.675,
+              2.634
+            ],
+            "limit": 8.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "smooth": {
+            "median": 2.679,
+            "max": 2.727,
+            "walls": [
+              2.677,
+              2.679,
+              2.679,
+              2.686,
+              2.727
+            ],
+            "limit": 12.0,
+            "withinLimit": true,
+            "markersOk": true
+          }
+        }
+      }
+    },
+    {
+      "name": "P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+      "ok": true,
+      "detail": {
+        "soakBad": [],
+        "budgetBad": [],
+        "tiers": {
+          "cinema": {
+            "durationSeconds": 600.9,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 10,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "aiLodLines": 96,
+            "errorLines": 0,
+            "perfLines": 199,
+            "steadyFpsMedian": 60.0,
+            "steadyDrawCallsMedian": 280,
+            "steadyTrianglesMedian": 1305617,
+            "budget": {
+              "dc": 600,
+              "tri": 2500000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 7.1,
+            "memPeakWS_MB": 680.6,
+            "memSamples": 31,
+            "hudShot": 1250173,
+            "ok": true
+          },
+          "balanced": {
+            "durationSeconds": 600.9,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 9,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "aiLodLines": 1,
+            "errorLines": 0,
+            "perfLines": 199,
+            "steadyFpsMedian": 45.0,
+            "steadyDrawCallsMedian": 180,
+            "steadyTrianglesMedian": 686916,
+            "budget": {
+              "dc": 300,
+              "tri": 800000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 17.5,
+            "memPeakWS_MB": 632.5,
+            "memSamples": 31,
+            "hudShot": 1099291,
+            "ok": true
+          },
+          "smooth": {
+            "durationSeconds": 600.9,
+            "exitReason": "killed-after-soak",
+            "roundsCompleted": 8,
+            "roundsOk": true,
+            "applyPinned": true,
+            "firstFrameTier": true,
+            "noDowngrade": true,
+            "aiLodLines": 1,
+            "errorLines": 0,
+            "perfLines": 199,
+            "steadyFpsMedian": 30.0,
+            "steadyDrawCallsMedian": 103,
+            "steadyTrianglesMedian": 286914,
+            "budget": {
+              "dc": 150,
+              "tri": 300000
+            },
+            "fpsOk": true,
+            "dcOk": true,
+            "triOk": true,
+            "withinBudget": true,
+            "memGrowthWS_MB": 25.9,
+            "memPeakWS_MB": 603.8,
+            "memSamples": 31,
+            "hudShot": 1169788,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "P8 真实地图数据与探针独立复核：city_route.json 重算路线 7773.7 m/57 点/368 楼/547 路/76 绿地/17 水系，OSM+OSRM 来源；探针 12/12，起点车道/世界隔离/HUD/全程自动骑行 0 出界/4 图存在",
+      "ok": true,
+      "detail": {
+        "routeCalcLen": 7773.7,
+        "routePoints": 57,
+        "countsMatch": true,
+        "worldOk": true,
+        "legacyOk": true,
+        "startOk": true,
+        "rideOk": true,
+        "probePerfOk": true,
+        "shots": [
+          {
+            "name": "01-开局-车公庙.png",
+            "bytes": 651664
+          },
+          {
+            "name": "02-沿途-深南大道.png",
+            "bytes": 644964
+          },
+          {
+            "name": "03-终点-白石洲.png",
+            "bytes": 709939
+          },
+          {
+            "name": "04-到达-白石洲.png",
+            "bytes": 780975
+          }
+        ],
+        "shotsOk": true,
+        "ride": {
+          "finished": true,
+          "finalS": 7771.27,
+          "wallSeconds": 189.9,
+          "gameSeconds": 1139.4,
+          "maxAbsLateral": 5.6,
+          "meanAbsLateral": 4.97,
+          "offRouteSamples": 0,
+          "bikeLaneRatio": 0.973
+        }
+      }
+    },
+    {
+      "name": "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+      "ok": true,
+      "detail": {
+        "buildResultSucceeded": true,
+        "buildErrorCS": false,
+        "worldOk": true,
+        "finishOk": true,
+        "finish": {
+          "s": 7771.3,
+          "wallSeconds": 189.4,
+          "gameSeconds": 1135.6,
+          "maxAbsLat": 5.65,
+          "meanAbsLat": 4.97,
+          "off": 0,
+          "routeSamples": 5679,
+          "bikeLaneRatio": 0.975
+        },
+        "tier": "smooth",
+        "shots": [
+          {
+            "name": "city-01-开局-车公庙.png",
+            "bytes": 498624
+          },
+          {
+            "name": "city-02-沿途-深南大道.png",
+            "bytes": 432770
+          },
+          {
+            "name": "city-03-沿途-白石洲方向.png",
+            "bytes": 461983
+          },
+          {
+            "name": "city-04-到达-白石洲.png",
+            "bytes": 358064
+          }
+        ],
+        "shotsOk": true,
+        "noException": true
+      }
+    },
+    {
+      "name": "P8 包内帧预算：[City] 世界生成后的真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M（11.6 电影档预算）",
+      "ok": true,
+      "detail": {
+        "samples": 66,
+        "medianFps": 30.0,
+        "minFps": 25.4,
+        "medianDrawCalls": 57.0,
+        "maxDrawCalls": 72,
+        "medianTriangles": 151132.0,
+        "maxTriangles": 151372,
+        "budgetDrawCalls": 600,
+        "budgetTriangles": 2500000
+      }
+    },
+    {
+      "name": "P8.1 探针独立复核：世界 25 mesh/12 地标/368 楼/554 树/1292 护栏，4 张 1600x900 截图 luma 0.03–0.6，全程自动骑行 0 出界、非机动车道 ≥90%，12/12 子项通过",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "worldOk": true,
+        "rideOk": true,
+        "perfOk": true,
+        "meshes": 25,
+        "landmarks": 12,
+        "worldTriangles": 225670,
+        "shots": [
+          {
+            "name": "01-开局-车公庙.png",
+            "bytes": 1380618
+          },
+          {
+            "name": "02-沿途-深南大道.png",
+            "bytes": 1268125
+          },
+          {
+            "name": "03-终点-白石洲.png",
+            "bytes": 1285273
+          },
+          {
+            "name": "04-到达-白石洲.png",
+            "bytes": 1126025
+          }
+        ],
+        "geometryTriangles": 274356,
+        "ride": {
+          "finished": true,
+          "finalS": 7770.87,
+          "wallSeconds": 192.2,
+          "offRouteSamples": 0,
+          "bikeLaneRatio": 0.972
+        }
+      }
+    },
+    {
+      "name": "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+      "ok": true,
+      "detail": {
+        "buildResultSucceeded": true,
+        "buildErrorCS": false,
+        "worldOk": true,
+        "finishOk": true,
+        "finish": {
+          "s": 7771.4,
+          "wallSeconds": 189.5,
+          "gameSeconds": 1135.7,
+          "maxAbsLat": 5.64,
+          "meanAbsLat": 4.97,
+          "off": 0,
+          "routeSamples": 8555,
+          "bikeLaneRatio": 0.975
+        },
+        "tier": "balanced",
+        "picked": "balanced",
+        "benchmarkFps": 59.2,
+        "hitchSkipOk": true,
+        "shots": [
+          {
+            "name": "city-01-开局-车公庙.png",
+            "bytes": 820036
+          },
+          {
+            "name": "city-02-沿途-深南大道.png",
+            "bytes": 689296
+          },
+          {
+            "name": "city-03-沿途-白石洲方向.png",
+            "bytes": 715657
+          },
+          {
+            "name": "city-04-到达-白石洲.png",
+            "bytes": 566161
+          }
+        ],
+        "shotsOk": true,
+        "noException": true
+      }
+    },
+    {
+      "name": "P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M",
+      "ok": true,
+      "detail": {
+        "samples": 65,
+        "medianFps": 45.0,
+        "minFps": 43.8,
+        "medianDrawCalls": 131,
+        "maxDrawCalls": 172,
+        "medianTriangles": 766443,
+        "maxTriangles": 1013839,
+        "budgetDrawCalls": 600,
+        "budgetTriangles": 2500000
+      }
+    },
+    {
+      "name": "P9 探针独立复核：得意黑+Barlow 字体/三分辨率布局自检、第一人称 3D 仪表可见、10 骨骼行人、5 机位+电影镜头自动回落、7 店 16 商品、拍照、SZDQ1 导入导出合并、收工结算、7 张 RT 图，10/10 子项通过",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "hudOk": true,
+        "dashOk": true,
+        "lifeOk": true,
+        "camOk": true,
+        "shopsOk": true,
+        "photoOk": true,
+        "journalSaveOk": true,
+        "finishOk": true,
+        "rtOk": true,
+        "rtFiles": 7,
+        "codeLength": 543,
+        "mergedRuns": 3,
+        "finishSummary": "里程 7.8 km · 心态 100 · 花费 ¥48 · 见闻 9 · 照片 1"
+      }
+    },
+    {
+      "name": "P9 包内实跑：新包 result=Succeeded / error CS 0；25 mesh 世界、7 店 7 摊位、仪表就绪；P9 巡览 TOUR BEGIN/FINISH 产出 8 张 1280x720 正式 HUD 截图（>300KB/张）、无异常",
+      "ok": true,
+      "detail": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 288.94,
+        "worldOk": true,
+        "readyOk": true,
+        "tourOk": true,
+        "namesOk": true,
+        "sizesOk": true,
+        "noException": true,
+        "shots": [
+          {
+            "name": "city-p9-01-正式HUD-追尾.png",
+            "bytes": 1163767
+          },
+          {
+            "name": "city-p9-02-第一人称-3D仪表.png",
+            "bytes": 1185500
+          },
+          {
+            "name": "city-p9-03-电影镜头-侧移.png",
+            "bytes": 854174
+          },
+          {
+            "name": "city-p9-04-店铺外摆与提示.png",
+            "bytes": 922766
+          },
+          {
+            "name": "city-p9-05-店铺互动菜单.png",
+            "bytes": 661839
+          },
+          {
+            "name": "city-p9-06-拍照模式.png",
+            "bytes": 915205
+          },
+          {
+            "name": "city-p9-07-见闻录与存档码.png",
+            "bytes": 453514
+          },
+          {
+            "name": "city-p9-08-收工结算.png",
+            "bytes": 678417
+          }
+        ]
+      }
+    },
+    {
+      "name": "P10 探针独立复核：主菜单 5 项/冻结锁输入、4 装扮 5 车漆实时换色与持久化、画质/静音/全屏设置、SZDQ1 导入落盘、开始骑行重载套用、手机三 Tab、暂停冻结/暂停内设置与换装/恢复、返回主菜单与再次开始，8/8 子项通过",
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "checks": 8,
+        "menuOk": true,
+        "loadoutOk": true,
+        "settingsOk": true,
+        "saveOk": true,
+        "startOk": true,
+        "phoneOk": true,
+        "pauseOk": true,
+        "returnRestartOk": true
+      }
+    },
+    {
+      "name": "P10 包内实跑：新包 result=Succeeded / error CS 0；1280x720 与 1024x700 两轮巡览各出 10 张截图（主菜单/角色载具/设置/存档码/暂停/暂停内设置/暂停内角色载具/手机三 Tab，均 >200KB），主菜单→城市重载链路正常、无异常",
+      "ok": true,
+      "detail": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 289.04,
+        "tours": [
+          {
+            "label": "1280",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 271427
+          },
+          {
+            "label": "1024",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 254428
+          }
+        ]
+      }
+    },
+    {
+      "name": "事件库与 Web 运行时源 events46.js 实时一致且包内 WinEventProbe 报告同步刷新",
+      "ok": true,
+      "detail": {
+        "unityTotal": 100,
+        "webTotal": 100,
+        "unityExt": 88,
+        "webExt": 88,
+        "unityContextRules": 56,
+        "webContextRules": 56,
+        "countsMatch": true,
+        "poolsExactMatch": true,
+        "contextExactMatch": true,
+        "defaultChoiceMatch": true,
+        "poolIdsCoveredByLibrary": true,
+        "probeFreshMatchesLibrary": true,
+        "probeLibrary": {
+          "pass": true,
+          "source": "bundle",
+          "total": 100,
+          "extension": 88,
+          "contextRules": 56,
+          "generatedAt": "2026-12-23 16:19:18"
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "probes": {
+      "W1 时段光照": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "W2 湿路反射": {
+        "pass": true,
+        "subChecks": 4,
+        "failed": []
+      },
+      "W3 城区亮度与日景": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "P1 气候系统": {
+        "pass": true,
+        "subChecks": 11,
+        "failed": []
+      },
+      "P2 五段章节与规则": {
+        "pass": true,
+        "subChecks": 32,
+        "failed": []
+      },
+      "P3 事件库与结局": {
+        "pass": true,
+        "subChecks": 25,
+        "failed": []
+      },
+      "P4 气候特效与街景生命": {
+        "pass": true,
+        "subChecks": 18,
+        "failed": []
+      },
+      "P5 五层音频": {
+        "pass": true,
+        "subChecks": 22,
+        "failed": []
+      },
+      "P6 角色与动画": {
+        "pass": true,
+        "subChecks": 15,
+        "failed": []
+      },
+      "P7 三档画质与性能": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      },
+      "P8 真实地图街区": {
+        "pass": true,
+        "subChecks": 12,
+        "failed": []
+      },
+      "P8.1 城市视觉返工": {
+        "pass": true,
+        "subChecks": 12,
+        "failed": []
+      },
+      "P9 界面与交互补齐": {
+        "pass": true,
+        "subChecks": 10,
+        "failed": []
+      },
+      "P10 全界面入口补齐": {
+        "pass": true,
+        "subChecks": 8,
+        "failed": []
+      },
+      "P7.2 性能预算收口": {
+        "pass": true,
+        "subChecks": 9,
+        "failed": []
+      }
+    },
+    "climate": {
+      "clear": {
+        "label": "夏 · 白天 · 晴",
+        "meanLum": 67.2,
+        "saturation": 0.3257,
+        "postExposure": 0.03,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.007
+      },
+      "cloudy": {
+        "label": "夏 · 白天 · 阴",
+        "meanLum": 51.09,
+        "saturation": 0.416,
+        "postExposure": -0.08,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.0112
+      },
+      "light-rain": {
+        "label": "夏 · 白天 · 小雨",
+        "meanLum": 46.35,
+        "saturation": 0.4357,
+        "postExposure": -0.12,
+        "rainParticles": 546,
+        "rainActive": true,
+        "fogDensity": 0.0154
+      },
+      "storm": {
+        "label": "夏 · 白天 · 暴雨",
+        "meanLum": 38.78,
+        "saturation": 0.46,
+        "postExposure": -0.29,
+        "rainParticles": 2022,
+        "rainActive": true,
+        "fogDensity": 0.021
+      },
+      "thunder": {
+        "label": "夏 · 白天 · 雷暴",
+        "meanLum": 38.55,
+        "saturation": 0.4664,
+        "postExposure": -0.31,
+        "rainParticles": 2408,
+        "rainActive": true,
+        "fogDensity": 0.0252
+      },
+      "typhoon": {
+        "label": "夏 · 白天 · 台风前",
+        "meanLum": 44.08,
+        "saturation": 0.4248,
+        "postExposure": -0.19,
+        "rainParticles": 1456,
+        "rainActive": true,
+        "fogDensity": 0.0154
+      },
+      "humid": {
+        "label": "夏 · 白天 · 回南天",
+        "meanLum": 54.22,
+        "saturation": 0.3366,
+        "postExposure": -0.19,
+        "rainParticles": 0,
+        "rainActive": false,
+        "fogDensity": 0.021
+      }
+    },
+    "sections": {
+      "loadStatus": "loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0)",
+      "ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "limitsKmh": [
+        10,
+        25,
+        25,
+        6,
+        10
+      ],
+      "push": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "narrow": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "routeCompleted": true,
+      "routeSeconds": 56.100013732910156,
+      "maxSpeedKmhBySection": {
+        "S1": 10,
+        "S2": 25,
+        "S3": 25,
+        "S4": 25,
+        "S5": 10
+      },
+      "s4SettledSpeedKmh": 6,
+      "odometerM": 194.99710083007812,
+      "travelM": 195.026123046875,
+      "batteryS4Delta": 0
+    },
+    "events": {
+      "source": "bundle",
+      "total": 100,
+      "extension": 88,
+      "m1": 12,
+      "choiceEvents": 52,
+      "autoEvents": 36,
+      "outcomeRows": 145,
+      "contextRules": 56,
+      "pools": {
+        "S1": 13,
+        "S2": 35,
+        "S3": 56,
+        "S4": 29,
+        "S5": 50
+      },
+      "endings": 20
+    },
+    "climateFx": {
+      "anchors": [
+        {
+          "label": "春 · 白天 · 晴",
+          "season": "spring",
+          "time": "day",
+          "weather": "clear",
+          "petals": 72,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 20,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 晴",
+          "season": "summer",
+          "time": "day",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 32,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "秋 · 白天 · 晴",
+          "season": "autumn",
+          "time": "day",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 54,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 台风前",
+          "season": "summer",
+          "time": "day",
+          "weather": "typhoon",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 46,
+          "motes": 0,
+          "wind": 0.62,
+          "umbrellaVisible": true,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 暴雨",
+          "season": "summer",
+          "time": "day",
+          "weather": "storm",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 18,
+          "motes": 0,
+          "wind": 0.24,
+          "umbrellaVisible": true,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 雷暴",
+          "season": "summer",
+          "time": "day",
+          "weather": "thunder",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.28,
+          "umbrellaVisible": true,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0.841,
+          "flashFillPeak": 2.02
+        },
+        {
+          "label": "夏 · 黄昏 · 晴",
+          "season": "summer",
+          "time": "golden",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 32,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": true,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "夏 · 白天 · 小雨",
+          "season": "summer",
+          "time": "day",
+          "weather": "light-rain",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.12,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        },
+        {
+          "label": "冬 · 白天 · 晴",
+          "season": "winter",
+          "time": "day",
+          "weather": "clear",
+          "petals": 0,
+          "leaves": 0,
+          "debris": 0,
+          "motes": 0,
+          "wind": 0.08,
+          "umbrellaVisible": false,
+          "rainbowVisible": false,
+          "flashBoostPeak": 0,
+          "flashFillPeak": 0
+        }
+      ],
+      "lightning": {
+        "lumNormal": 36.49,
+        "lumFlash": 94.95,
+        "boostPeak": 0.841,
+        "fillPeak": 2.02
+      },
+      "pedestrians": {
+        "autoInstalled": true,
+        "count": 14,
+        "bodyParts": 28,
+        "sharedMaterials": 16,
+        "umbrellaCarriers": 12,
+        "sidewalkOk": true,
+        "movedDelta": 0.742
+      },
+      "particleBox": {
+        "checked": 92,
+        "violations": 0,
+        "xMin": -9.33,
+        "xMax": 17.91,
+        "yMin": 0.27,
+        "yMax": 8.71,
+        "zMin": -11.77,
+        "zMax": 13.59
+      },
+      "ablation": {
+        "springFxOnOffDiff": 0.641,
+        "springFxOnOffRatio": 0.0059,
+        "umbrellaOnOffDiff": 2.787,
+        "umbrellaOnOffRatio": 0.0439,
+        "autoRainbowSec": 17.86,
+        "drawCallsOn": 536,
+        "drawCallsOff": 513,
+        "drawCallsBodyOnly": 534,
+        "drawCallsUmbrellaOnly": 513,
+        "drawCallsPedsBodyUmb": 534,
+        "drawCallsPedsAll": 515,
+        "drawCallsFxOnly": 515,
+        "drawCallsFxDelta": 2,
+        "drawCallsPedsDelta": 21,
+        "drawCallsDelta": 23,
+        "drawCallsRecorderValid": true
+      },
+      "gap": {
+        "springFxOnOffDiff": 0.641,
+        "umbrellaOnOffDiff": 2.787,
+        "drawCallsOn": 536,
+        "drawCallsOff": 513
+      }
+    },
+    "audio": {
+      "installed": "installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)",
+      "cases": 12,
+      "loopTimes": "musicSpread=0.000 ambSpread=15.456 musicPlaying=4 ambPlaying=11 pool=16",
+      "cueTableSize": 43,
+      "thunder": "count=1 name=thunder1/thunder1 pan=-0.567/-0.567",
+      "strike": "ok=True count=1 name=thunder1/thunder1 pan=-0.421/-0.421",
+      "apiTrace": "R01:True:2:1:evR01Drone+evMegaphone:pending=2 | outcome dup=cue-duplicate fresh=evW01RainSurge good=uiConfirm bad=uiBack info=uiClick"
+    },
+    "characters": {
+      "riderTris": 29722,
+      "riderJoints": 68,
+      "rideMaxIkErr": 0.0279,
+      "pushMaxIkErr": 0.054,
+      "wheelDeltaDeg": 562.87,
+      "riderLeanDeg": 15.49,
+      "pedestrians": {
+        "status": "peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.4,-6.0]&[6.0,7.5])",
+        "count": 14,
+        "skeletal": 14,
+        "walkAnims": 14,
+        "bodyParts": 28,
+        "sharedMaterials": 16,
+        "umbrellaCarriers": 12,
+        "umbrellaShownCount": 12,
+        "umbrellaVisibleInStorm": true,
+        "shadowCastersEnabled": 14,
+        "walkTimeA": 8.609,
+        "walkTimeB": 9.719,
+        "walkTimeDelta": 1.11,
+        "walkBoneDeltaM": 0.8866
+      },
+      "scooterShell": {
+        "verts": 994,
+        "tris": 1428,
+        "spanZ": 1.459
+      },
+      "shots": {
+        "01-骑手骑行-三分之四视角.png": 2270252,
+        "02-骑手推行-三分之四视角.png": 2268444,
+        "03-骑手步行-三分之四视角.png": 2283387,
+        "04-骑手骑行-加速转向.png": 1881412,
+        "05-行人骨骼步行-春晴近景.png": 1912544,
+        "06-行人骨骼-暴雨撑伞近景.png": 1420153
+      }
+    },
+    "quality": {
+      "gpu": "AMD Radeon(TM) Graphics",
+      "vramMB": 16014,
+      "ssrCapable": false,
+      "ssrReason": "unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)",
+      "tiers": {
+        "cinema": {
+          "target": 60,
+          "scale": 1,
+          "msaa": 2,
+          "shadows": true,
+          "postOverride": false,
+          "luma": 0.139,
+          "ok": true
+        },
+        "balanced": {
+          "target": 45,
+          "scale": 0.85,
+          "msaa": 1,
+          "shadows": true,
+          "postOverride": false,
+          "luma": 0.1439,
+          "ok": true
+        },
+        "smooth": {
+          "target": 30,
+          "scale": 0.7,
+          "msaa": 1,
+          "shadows": false,
+          "postOverride": true,
+          "luma": 0.1668,
+          "ok": true
+        }
+      },
+      "benchFps": 50.46,
+      "benchTier": "balanced",
+      "downgrade": {
+        "count": 2,
+        "final": "smooth",
+        "notice": "画质已自动降档：balanced → smooth（实测 20.0 fps 低于 balanced 目标 45 fps 的 80%）"
+      },
+      "memDeltaMB": 1,
+      "diff": 0.04191
+    },
+    "p72Probe": {
+      "gpu": "AMD Radeon(TM) Graphics",
+      "tierBad": [],
+      "diff": 0.05013
+    },
+    "p51Audio": {
+      "master": {
+        "count": 48,
+        "clippedSources": [
+          "thunder_1.ogg",
+          "thunder_2.ogg"
+        ],
+        "clippedOutputs": [],
+        "maxOutPeakDb": -2.1,
+        "peakViolations": [],
+        "durationViolations": [],
+        "missingOrBadOgg": [],
+        "thunderOk": true,
+        "r01Peak": -3.4
+      },
+      "mix": {
+        "pass": true,
+        "sections": {
+          "S1": [
+            -25.9,
+            -13.6
+          ],
+          "S2": [
+            -25.8,
+            -13.4
+          ],
+          "S3": [
+            -25.7,
+            -13.5
+          ],
+          "S4": [
+            -25.4,
+            -11.8
+          ],
+          "S5": [
+            -24.9,
+            -12.7
+          ]
+        },
+        "motor": [
+          -25.7,
+          -13.0
+        ],
+        "extremePeak": -5.6,
+        "sectionOk": true,
+        "motorOk": true,
+        "extremeOk": true
+      },
+      "motor": {
+        "parity": "PASS",
+        "passed": 58,
+        "failed": 0,
+        "sweepR": 0.999994,
+        "rideR": 0.999993,
+        "ridePeak": -12.82,
+        "rideRms": -25.46
+      },
+      "runtime": {
+        "storm": {
+          "thunder": 3,
+          "strike": 14,
+          "sections": true,
+          "guard": true,
+          "settled": true
+        },
+        "spring": {
+          "thunder": 0,
+          "strike": 0,
+          "guard": true,
+          "settled": true
+        }
+      }
+    },
+    "alwaysIncludedShaders": [
+      {
+        "shader": "LightPool",
+        "guid": "9c1e5a7b3d2f4c6e8a0b1d3f5e7c9a2b",
+        "alwaysIncluded": true
+      },
+      {
+        "shader": "WetRoadOverlay",
+        "guid": "4f6d8b2a1c3e5f7091b2d4e6f8a0c2e4",
+        "alwaysIncluded": true
+      }
+    ],
+    "build": {
+      "log": "win-final-snapshot-build.log",
+      "result": "Succeeded",
+      "errorCS": 0
+    },
+    "runs": {
+      "run-final-spring.log": {
+        "log": "run-final-spring.log",
+        "pools": 18,
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "logEventCount": 100,
+          "crossVersionSnapshot": false,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T06",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 8,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 9,
+              "id": "P05",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=spring,time=day,condition=clear",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "climateFx": {
+          "lines": [
+            {
+              "season": "spring",
+              "time": "day",
+              "weather": "clear",
+              "wind": 0.08,
+              "petals": 72,
+              "leaves": 0,
+              "debris": 0,
+              "motes": 20,
+              "visible": "True"
+            }
+          ],
+          "problems": []
+        },
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 28,
+          "sharedMaterials": 16,
+          "skeletal": 14,
+          "walkAnims": 14
+        },
+        "audioFacts": {
+          "installed": true,
+          "sections": true,
+          "cues": 1,
+          "thunder": 0,
+          "strike": 0
+        }
+      },
+      "run-final-storm.log": {
+        "log": "run-final-storm.log",
+        "pools": 18,
+        "climate": "season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨",
+        "sectionLoaded": true,
+        "sectionsEntered": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "sectionSequence": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "eventLibrary": {
+          "loaded": true,
+          "logEventCount": 100,
+          "crossVersionSnapshot": false,
+          "picks": [
+            {
+              "n": 1,
+              "id": "P02",
+              "section": "S1",
+              "pool": "S1",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 2,
+              "id": "T05",
+              "section": "S2",
+              "pool": "S2",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 3,
+              "id": "R01",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 4,
+              "id": "T03",
+              "section": "S3",
+              "pool": "S3",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 5,
+              "id": "R04",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 6,
+              "id": "T10",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 7,
+              "id": "T06",
+              "section": "S4",
+              "pool": "S4",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 8,
+              "id": "T08",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            },
+            {
+              "n": 9,
+              "id": "P05",
+              "section": "S5",
+              "pool": "S5",
+              "path": "context",
+              "ctx": "season=summer,time=day,condition=storm",
+              "ctxSource": "runtime"
+            }
+          ],
+          "problems": [],
+          "sectionsHit": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "climateFx": {
+          "lines": [
+            {
+              "season": "summer",
+              "time": "day",
+              "weather": "storm",
+              "wind": 0.24,
+              "petals": 0,
+              "leaves": 0,
+              "debris": 18,
+              "motes": 0,
+              "visible": "True"
+            }
+          ],
+          "problems": []
+        },
+        "pedestrians": {
+          "count": 14,
+          "umbrellaCarriers": 12,
+          "parts": 28,
+          "sharedMaterials": 16,
+          "skeletal": 14,
+          "walkAnims": 14
+        },
+        "audioFacts": {
+          "installed": true,
+          "sections": true,
+          "cues": 1,
+          "thunder": 4,
+          "strike": 14
+        }
+      }
+    },
+    "p7Evidence": {
+      "cold": {
+        "runsPerTier": 5,
+        "tiers": {
+          "cinema": {
+            "median": 7.069,
+            "max": 7.558,
+            "walls": [
+              7.056,
+              6.656,
+              7.069,
+              7.447,
+              7.558
+            ],
+            "limit": 5.0,
+            "withinLimit": false,
+            "markersOk": true
+          },
+          "balanced": {
+            "median": 6.797,
+            "max": 8.353,
+            "walls": [
+              8.353,
+              7.866,
+              6.673,
+              6.697,
+              6.797
+            ],
+            "limit": 8.0,
+            "withinLimit": true,
+            "markersOk": true
+          },
+          "smooth": {
+            "median": 6.702,
+            "max": 8.14,
+            "walls": [
+              6.576,
+              6.702,
+              8.14,
+              6.917,
+              6.444
+            ],
+            "limit": 12.0,
+            "withinLimit": true,
+            "markersOk": true
+          }
+        },
+        "bad": [],
+        "withinLimitAll": false
+      },
+      "soak": {
+        "cinema": {
+          "durationSeconds": 601.3,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 9,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "errorLines": 0,
+          "perfLines": 198,
+          "steadyFpsMedian": 59.9,
+          "steadyDrawCallsMedian": 434,
+          "steadyTrianglesMedian": 1545706,
+          "budget": {
+            "dc": 600,
+            "tri": 2500000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 17.6,
+          "memPeakWS_MB": 645.9,
+          "memSamples": 31,
+          "hudShot": 1260520,
+          "ok": true
+        },
+        "balanced": {
+          "durationSeconds": 601.4,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 9,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "errorLines": 0,
+          "perfLines": 198,
+          "steadyFpsMedian": 44.9,
+          "steadyDrawCallsMedian": 264,
+          "steadyTrianglesMedian": 1058595,
+          "budget": {
+            "dc": 300,
+            "tri": 800000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": false,
+          "withinBudget": false,
+          "memGrowthWS_MB": 26.3,
+          "memPeakWS_MB": 614.1,
+          "memSamples": 31,
+          "hudShot": 1074753,
+          "ok": true
+        },
+        "smooth": {
+          "durationSeconds": 601.0,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 8,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "errorLines": 0,
+          "perfLines": 198,
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 157,
+          "steadyTrianglesMedian": 433536,
+          "budget": {
+            "dc": 150,
+            "tri": 300000
+          },
+          "fpsOk": true,
+          "dcOk": false,
+          "triOk": false,
+          "withinBudget": false,
+          "memGrowthWS_MB": 18.8,
+          "memPeakWS_MB": 583.7,
+          "memSamples": 31,
+          "hudShot": 1031610,
+          "ok": true
+        }
+      }
+    },
+    "p72Evidence": {
+      "cold": {
+        "cinema": {
+          "median": 2.701,
+          "max": 11.763,
+          "walls": [
+            11.763,
+            2.717,
+            2.701,
+            2.642,
+            2.645
+          ],
+          "limit": 5.0,
+          "withinLimit": true,
+          "markersOk": true
+        },
+        "balanced": {
+          "median": 2.674,
+          "max": 2.698,
+          "walls": [
+            2.659,
+            2.698,
+            2.674,
+            2.675,
+            2.634
+          ],
+          "limit": 8.0,
+          "withinLimit": true,
+          "markersOk": true
+        },
+        "smooth": {
+          "median": 2.679,
+          "max": 2.727,
+          "walls": [
+            2.677,
+            2.679,
+            2.679,
+            2.686,
+            2.727
+          ],
+          "limit": 12.0,
+          "withinLimit": true,
+          "markersOk": true
+        }
+      },
+      "soak": {
+        "cinema": {
+          "durationSeconds": 600.9,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 10,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "aiLodLines": 96,
+          "errorLines": 0,
+          "perfLines": 199,
+          "steadyFpsMedian": 60.0,
+          "steadyDrawCallsMedian": 280,
+          "steadyTrianglesMedian": 1305617,
+          "budget": {
+            "dc": 600,
+            "tri": 2500000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 7.1,
+          "memPeakWS_MB": 680.6,
+          "memSamples": 31,
+          "hudShot": 1250173,
+          "ok": true
+        },
+        "balanced": {
+          "durationSeconds": 600.9,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 9,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "aiLodLines": 1,
+          "errorLines": 0,
+          "perfLines": 199,
+          "steadyFpsMedian": 45.0,
+          "steadyDrawCallsMedian": 180,
+          "steadyTrianglesMedian": 686916,
+          "budget": {
+            "dc": 300,
+            "tri": 800000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 17.5,
+          "memPeakWS_MB": 632.5,
+          "memSamples": 31,
+          "hudShot": 1099291,
+          "ok": true
+        },
+        "smooth": {
+          "durationSeconds": 600.9,
+          "exitReason": "killed-after-soak",
+          "roundsCompleted": 8,
+          "roundsOk": true,
+          "applyPinned": true,
+          "firstFrameTier": true,
+          "noDowngrade": true,
+          "aiLodLines": 1,
+          "errorLines": 0,
+          "perfLines": 199,
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 103,
+          "steadyTrianglesMedian": 286914,
+          "budget": {
+            "dc": 150,
+            "tri": 300000
+          },
+          "fpsOk": true,
+          "dcOk": true,
+          "triOk": true,
+          "withinBudget": true,
+          "memGrowthWS_MB": 25.9,
+          "memPeakWS_MB": 603.8,
+          "memSamples": 31,
+          "hudShot": 1169788,
+          "ok": true
+        }
+      },
+      "budgetBad": []
+    },
+    "p8Evidence": {
+      "data": {
+        "routeCalcLen": 7773.7,
+        "routePoints": 57,
+        "countsMatch": true,
+        "worldOk": true,
+        "legacyOk": true,
+        "startOk": true,
+        "rideOk": true,
+        "probePerfOk": true,
+        "shots": [
+          {
+            "name": "01-开局-车公庙.png",
+            "bytes": 651664
+          },
+          {
+            "name": "02-沿途-深南大道.png",
+            "bytes": 644964
+          },
+          {
+            "name": "03-终点-白石洲.png",
+            "bytes": 709939
+          },
+          {
+            "name": "04-到达-白石洲.png",
+            "bytes": 780975
+          }
+        ],
+        "shotsOk": true,
+        "ride": {
+          "finished": true,
+          "finalS": 7771.27,
+          "wallSeconds": 189.9,
+          "gameSeconds": 1139.4,
+          "maxAbsLateral": 5.6,
+          "meanAbsLateral": 4.97,
+          "offRouteSamples": 0,
+          "bikeLaneRatio": 0.973
+        }
+      },
+      "package": {
+        "buildResultSucceeded": true,
+        "buildErrorCS": false,
+        "worldOk": true,
+        "finishOk": true,
+        "finish": {
+          "s": 7771.3,
+          "wallSeconds": 189.4,
+          "gameSeconds": 1135.6,
+          "maxAbsLat": 5.65,
+          "meanAbsLat": 4.97,
+          "off": 0,
+          "routeSamples": 5679,
+          "bikeLaneRatio": 0.975
+        },
+        "tier": "smooth",
+        "shots": [
+          {
+            "name": "city-01-开局-车公庙.png",
+            "bytes": 498624
+          },
+          {
+            "name": "city-02-沿途-深南大道.png",
+            "bytes": 432770
+          },
+          {
+            "name": "city-03-沿途-白石洲方向.png",
+            "bytes": 461983
+          },
+          {
+            "name": "city-04-到达-白石洲.png",
+            "bytes": 358064
+          }
+        ],
+        "shotsOk": true,
+        "noException": true
+      },
+      "perf": {
+        "samples": 66,
+        "medianFps": 30.0,
+        "minFps": 25.4,
+        "medianDrawCalls": 57.0,
+        "maxDrawCalls": 72,
+        "medianTriangles": 151132.0,
+        "maxTriangles": 151372,
+        "budgetDrawCalls": 600,
+        "budgetTriangles": 2500000
+      }
+    },
+    "p81Evidence": {
+      "probe": {
+        "pass": true,
+        "worldOk": true,
+        "rideOk": true,
+        "perfOk": true,
+        "meshes": 25,
+        "landmarks": 12,
+        "worldTriangles": 225670,
+        "shots": [
+          {
+            "name": "01-开局-车公庙.png",
+            "bytes": 1380618
+          },
+          {
+            "name": "02-沿途-深南大道.png",
+            "bytes": 1268125
+          },
+          {
+            "name": "03-终点-白石洲.png",
+            "bytes": 1285273
+          },
+          {
+            "name": "04-到达-白石洲.png",
+            "bytes": 1126025
+          }
+        ],
+        "geometryTriangles": 274356,
+        "ride": {
+          "finished": true,
+          "finalS": 7770.87,
+          "wallSeconds": 192.2,
+          "offRouteSamples": 0,
+          "bikeLaneRatio": 0.972
+        }
+      },
+      "package": {
+        "buildResultSucceeded": true,
+        "buildErrorCS": false,
+        "worldOk": true,
+        "finishOk": true,
+        "finish": {
+          "s": 7771.4,
+          "wallSeconds": 189.5,
+          "gameSeconds": 1135.7,
+          "maxAbsLat": 5.64,
+          "meanAbsLat": 4.97,
+          "off": 0,
+          "routeSamples": 8555,
+          "bikeLaneRatio": 0.975
+        },
+        "tier": "balanced",
+        "picked": "balanced",
+        "benchmarkFps": 59.2,
+        "hitchSkipOk": true,
+        "shots": [
+          {
+            "name": "city-01-开局-车公庙.png",
+            "bytes": 820036
+          },
+          {
+            "name": "city-02-沿途-深南大道.png",
+            "bytes": 689296
+          },
+          {
+            "name": "city-03-沿途-白石洲方向.png",
+            "bytes": 715657
+          },
+          {
+            "name": "city-04-到达-白石洲.png",
+            "bytes": 566161
+          }
+        ],
+        "shotsOk": true,
+        "noException": true
+      },
+      "perf": {
+        "samples": 65,
+        "medianFps": 45.0,
+        "minFps": 43.8,
+        "medianDrawCalls": 131,
+        "maxDrawCalls": 172,
+        "medianTriangles": 766443,
+        "maxTriangles": 1013839,
+        "budgetDrawCalls": 600,
+        "budgetTriangles": 2500000
+      }
+    },
+    "p9Evidence": {
+      "probe": {
+        "pass": true,
+        "hudOk": true,
+        "dashOk": true,
+        "lifeOk": true,
+        "camOk": true,
+        "shopsOk": true,
+        "photoOk": true,
+        "journalSaveOk": true,
+        "finishOk": true,
+        "rtOk": true,
+        "rtFiles": 7,
+        "codeLength": 543,
+        "mergedRuns": 3,
+        "finishSummary": "里程 7.8 km · 心态 100 · 花费 ¥48 · 见闻 9 · 照片 1"
+      },
+      "package": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 288.94,
+        "worldOk": true,
+        "readyOk": true,
+        "tourOk": true,
+        "namesOk": true,
+        "sizesOk": true,
+        "noException": true,
+        "shots": [
+          {
+            "name": "city-p9-01-正式HUD-追尾.png",
+            "bytes": 1163767
+          },
+          {
+            "name": "city-p9-02-第一人称-3D仪表.png",
+            "bytes": 1185500
+          },
+          {
+            "name": "city-p9-03-电影镜头-侧移.png",
+            "bytes": 854174
+          },
+          {
+            "name": "city-p9-04-店铺外摆与提示.png",
+            "bytes": 922766
+          },
+          {
+            "name": "city-p9-05-店铺互动菜单.png",
+            "bytes": 661839
+          },
+          {
+            "name": "city-p9-06-拍照模式.png",
+            "bytes": 915205
+          },
+          {
+            "name": "city-p9-07-见闻录与存档码.png",
+            "bytes": 453514
+          },
+          {
+            "name": "city-p9-08-收工结算.png",
+            "bytes": 678417
+          }
+        ]
+      }
+    },
+    "p10Evidence": {
+      "probe": {
+        "pass": true,
+        "checks": 8,
+        "menuOk": true,
+        "loadoutOk": true,
+        "settingsOk": true,
+        "saveOk": true,
+        "startOk": true,
+        "phoneOk": true,
+        "pauseOk": true,
+        "returnRestartOk": true
+      },
+      "package": {
+        "buildSucceeded": true,
+        "buildErrorCS": false,
+        "buildSizeMB": 289.04,
+        "tours": [
+          {
+            "label": "1280",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 271427
+          },
+          {
+            "label": "1024",
+            "tourOk": true,
+            "namesOk": true,
+            "sizesOk": true,
+            "noException": true,
+            "shots": 10,
+            "minBytes": 254428
+          }
+        ]
+      }
+    },
+    "eventWebParity": {
+      "unityTotal": 100,
+      "webTotal": 100,
+      "unityExt": 88,
+      "webExt": 88,
+      "unityContextRules": 56,
+      "webContextRules": 56,
+      "countsMatch": true,
+      "poolsExactMatch": true,
+      "contextExactMatch": true,
+      "defaultChoiceMatch": true,
+      "poolIdsCoveredByLibrary": true,
+      "probeFreshMatchesLibrary": true,
+      "probeLibrary": {
+        "pass": true,
+        "source": "bundle",
+        "total": 100,
+        "extension": 88,
+        "contextRules": 56,
+        "generatedAt": "2026-12-23 16:19:18"
+      }
+    }
+  }
+}

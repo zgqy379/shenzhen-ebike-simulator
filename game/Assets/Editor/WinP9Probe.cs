@@ -714,7 +714,14 @@ public static class WinP9Probe
         _finishClockSec = _it.ClockSec;
         _finishClock = CityInteractionDirector.FormatClock(_it.ClockSec);
         _finishChronicle = _it.ChronicleCount;
-        _finishEndingOk = _finishReached && _finishEnding == "体面的一天" && _finishSummary.Contains("心态") && _finishSummary.Contains("花费") && _finishSummary.Contains("照片");
+        // 2026-12-22：结算改为真实 Rules/endings.json 七结局判定；P9 买 6 家店耽误分钟+进度钟点常超 19:30，
+        // 此处严格核对 MarkFinished 输出与规则引擎预期完全一致（不再硬编码三结局时期的「体面」），并禁止幽灵标题。
+        string expSub;
+        RiderController pr = UnityEngine.Object.FindObjectOfType<RiderController>();
+        var expDef = CityMainlineDirector.EvaluateEndingFor(_it, pr, out expSub);
+        string expTitle = expDef != null ? expDef.Title : "";
+        _finishEndingOk = _finishReached && expDef != null && _finishEnding == expTitle && _finishEnding != "普通的一天"
+            && _finishSummary.Contains("心态") && _finishSummary.Contains("花费") && _finishSummary.Contains("照片");
         _it.ExportSaveCode();
         P9SavePayload p = null;
         try { p = JsonUtility.FromJson<P9SavePayload>(_it.LastPayloadJson); } catch { }

@@ -74,6 +74,7 @@ public sealed class CityHud : MonoBehaviour
     private GUIStyle _chipLabel, _chipValue, _chipValueCjk;
     private GUIStyle _callout, _toast, _button, _buttonPrimary, _modalTitle, _optionTitle, _optionDesc;
     private GUIStyle _journalCode, _inputStyle, _centerBody, _centerTitle, _centerMuted, _centerAccent;
+    private GUIStyle _wrapBody, _wrapSmall, _finishSubWrap;
 
     private bool _importOpen;
     private string _importText = "";
@@ -288,6 +289,9 @@ public sealed class CityHud : MonoBehaviour
         _centerBody = MakeStyle(d, 16f, Ink, TextAnchor.MiddleCenter, true);
         _centerTitle = MakeStyle(d, 36f, Ink, TextAnchor.MiddleCenter);
         _centerMuted = MakeStyle(d, 14f, Muted, TextAnchor.MiddleCenter);
+        _wrapBody = MakeStyle(d, 14f, Ink, TextAnchor.UpperLeft, true);
+        _wrapSmall = MakeStyle(d, 12f, Muted, TextAnchor.UpperLeft, true);
+        _finishSubWrap = MakeStyle(d, 12f, Muted, TextAnchor.MiddleCenter, true);
     }
 
     // ------------------------------------------------------------
@@ -462,7 +466,12 @@ public sealed class CityHud : MonoBehaviour
 
         DrawFullHud(city, it, w, h, s);
 
-        if (it.ShopOpen && it.ActiveShop != null)
+        CityMainlineDirector ml = city.Mainline != null ? city.Mainline : CityMainlineDirector.Instance;
+        if (it.EncounterModalOpen && ml != null && ml.Session != null && ml.Session.ChoiceModalOpen)
+        {
+            DrawEventModal(ml, w, h, s);
+        }
+        else if (it.ShopOpen && it.ActiveShop != null)
         {
             DrawShopModal(it, w, h, s);
         }
@@ -473,6 +482,10 @@ public sealed class CityHud : MonoBehaviour
         else if (it.RideComplete)
         {
             DrawFinishCard(it, w, h, s);
+        }
+        else if (!it.IsModalOpen && ml != null && ml.Session != null && ml.Session.AutoBannerOpen)
+        {
+            DrawAutoBanner(ml, w, h, s);
         }
     }
 
@@ -520,11 +533,27 @@ public sealed class CityHud : MonoBehaviour
         // ---- 左下：仪表簇 ----
         DrawCluster(it, rider, speed, battery, maxSpeed, w, h, s);
 
-        // ---- 右下：键位卡 ----
-        Rect keys = KeysRect(w, h, s);
-        DrawGlass(keys, 12f * s);
-        Label(new Rect(keys.x + 14f * s, keys.y + 10f * s, keys.width - 24f * s, 22f * s), "V 视角 · C 电影 · P 拍照", _smallMuted);
-        Label(new Rect(keys.x + 14f * s, keys.y + 34f * s, keys.width - 24f * s, 22f * s), "E 店铺 · Tab 手机 · Esc 暂停", _smallMuted);
+        // 推行 / 省电 / 欠费状态徽标（底部中央走廊区，不压左右仪表与键位卡）
+        if (rider != null && (rider.IsWalkPushOnly || rider.IsBatteryEco))
+        {
+            string badge;
+            if (rider.walletDebtPush) badge = "欠费推车 · 钱包 < 0（换电/避免罚款）";
+            else if (rider.IsBatteryDepleted) badge = "电量耗尽 · 只能推车去换电（B/店内）";
+            else if (rider.pushMode) badge = "下车推行中 · 按住 W 推车，松开即停";
+            else badge = "省电模式 · 电量 <15% 限速 15 km/h";
+            Rect b = new Rect(w * 0.5f - 165f * s, h - 186f * s, 330f * s, 30f * s);
+            DrawRounded(b, new Color(0.09f, 0.07f, 0.03f, 0.90f), new Color(Amber.r, Amber.g, Amber.b, 0.65f), b.height * 0.5f);
+            Label(new Rect(b.x + 10f * s, b.y, b.width - 20f * s, b.height), FitText(_small, badge, b.width - 20f * s), _small);
+        }
+
+        // ---- 右下：键位卡（移动端不画键盘键位卡，避免 IMGUI 覆盖触控油门/刹车按钮） ----
+        if (!Application.isMobilePlatform)
+        {
+            Rect keys = KeysRect(w, h, s);
+            DrawGlass(keys, 12f * s);
+            Label(new Rect(keys.x + 14f * s, keys.y + 10f * s, keys.width - 24f * s, 22f * s), "V 视角 · C 电影 · P 拍照", _smallMuted);
+            Label(new Rect(keys.x + 14f * s, keys.y + 34f * s, keys.width - 24f * s, 22f * s), "E 店铺 · Tab 手机 · Esc 暂停", _smallMuted);
+        }
 
         // ---- 电影镜头标 ----
         ChaseCamera cam = it.CameraRig;
@@ -628,8 +657,9 @@ public sealed class CityHud : MonoBehaviour
         ShopDef shop = it.ActiveShop;
         int n = shop.goods != null ? shop.goods.Length : 0;
         float pw = 610f * s;
-        float rowH = 66f * s;
-        float ph = (124f + (n + 1) * (rowH + 8f) + 54f) * s;
+        float rowH = 62f * s;
+        // 多一行换电柜（B 键），label 为 B 不占数字键 1–n+1 序号（保持旧数字键契约）
+        float ph = (124f + (n + 2) * (rowH + 8f) + 54f) * s;
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 18f * s);
         DrawRounded(panel, new Color(0.065f, 0.078f, 0.09f, 0.96f), new Color(1f, 1f, 1f, 0.18f), 18f * s);
@@ -660,6 +690,19 @@ public sealed class CityHud : MonoBehaviour
             }
             y += rowH + 8f * s;
         }
+        // 换电柜（付费回满电量，需求 4.2）
+        int swapCost = CityMainlineDirector.Instance != null ? CityMainlineDirector.Instance.SwapCostYuan : 8;
+        Rect swap = new Rect(panel.x + 26f * s, y, pw - 52f * s, rowH);
+        bool sh = swap.Contains(Event.current.mousePosition);
+        DrawRounded(swap, sh ? new Color(1f, 1f, 1f, 0.10f) : new Color(0.18f, 0.77f, 0.71f, 0.07f), new Color(Teal.r, Teal.g, Teal.b, 0.35f), 12f * s);
+        DrawCircle(new Vector2(swap.x + 32f * s, swap.y + swap.height * 0.5f), 15f * s, new Color(Teal.r, Teal.g, Teal.b, 0.20f));
+        LabelColored(new Rect(swap.x + 24f * s, swap.y + swap.height * 0.5f - 14f * s, 16f * s, 28f * s), "B", _digitSmall, Teal);
+        Label(new Rect(swap.x + 60f * s, swap.y + 8f * s, 240f * s, 26f * s), "换电柜换电", _optionTitle);
+        Label(new Rect(swap.x + 60f * s, swap.y + 33f * s, 320f * s, 20f * s), "电量回满 100% · 按 B 或点击此栏", _optionDesc);
+        LabelColored(new Rect(swap.xMax - 96f * s, swap.y, 78f * s, swap.height), "¥" + swapCost, _digitSmall, it.Wallet >= swapCost ? Teal : Bad);
+        if (GUI.Button(swap, GUIContent.none, GUIStyle.none)) { it.ChooseBatterySwap(); return; }
+        y += rowH + 8f * s;
+
         // 只是看看
         Rect leave = new Rect(panel.x + 26f * s, y, pw - 52f * s, rowH);
         bool lh = leave.Contains(Event.current.mousePosition);
@@ -669,7 +712,7 @@ public sealed class CityHud : MonoBehaviour
         Label(new Rect(leave.x + 60f * s, leave.y + 10f * s, 260f * s, 28f * s), "只是看看", _optionTitle);
         Label(new Rect(leave.x + 60f * s, leave.y + 34f * s, 360f * s, 20f * s), "不花钱，也不耽误时间", _optionDesc);
         if (GUI.Button(leave, GUIContent.none, GUIStyle.none)) { it.ChooseShop(n); return; }
-        Label(new Rect(panel.x + 26f * s, panel.yMax - 40f * s, pw - 52f * s, 24f * s), "按数字键 1–" + (n + 1) + " 选择 · 鼠标可点 · Esc 离开", _smallMuted);
+        Label(new Rect(panel.x + 26f * s, panel.yMax - 36f * s, pw - 52f * s, 24f * s), "数字键 1–" + (n + 1) + " 商品/看看 · B 换电 · Esc 离开", _smallMuted);
     }
 
     // ------------------------------------------------------------
@@ -948,7 +991,7 @@ public sealed class CityHud : MonoBehaviour
             Label(new Rect(center.x - 18f * s, center.y + 10f * s, 36f * s, 18f * s), (i + 1).ToString(CultureInfo.InvariantCulture),
                 isNext ? _centerAccent : _centerMuted);
         }
-        Label(new Rect(x, c.yMax - 22f * s, cw, 20f * s), "手机看路两不误 · Tab / Esc 收起", _smallMuted);
+        Label(new Rect(x, c.yMax - 22f * s, cw, 20f * s), FitText(_smallMuted, "地图 © OpenStreetMap contributors · Tab 收起", cw), _smallMuted);
     }
 
     private void DrawPhoneMessages(CityInteractionDirector it, Rect c, float s)
@@ -1089,7 +1132,7 @@ public sealed class CityHud : MonoBehaviour
     private void DrawFinishCard(CityInteractionDirector it, float w, float h, float s)
     {
         DrawScrim(0.34f);
-        float pw = 540f * s, ph = 330f * s;
+        float pw = 580f * s, ph = 410f * s;
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 20f * s);
         DrawRounded(panel, new Color(0.06f, 0.072f, 0.085f, 0.95f), new Color(Amber.r, Amber.g, Amber.b, 0.35f), 20f * s);
@@ -1102,8 +1145,11 @@ public sealed class CityHud : MonoBehaviour
         {
             LabelColored(new Rect(panel.x, panel.y + 134f * s, pw, 28f * s), "结局 · " + it.FinishEndingTitle, _centerAccent, Amber);
         }
-        Label(new Rect(panel.x + 24f * s, panel.y + 168f * s, pw - 48f * s, 26f * s), it.FinishSummary, _centerBody);
-        Label(new Rect(panel.x + 24f * s, panel.y + 200f * s, pw - 48f * s, 22f * s), "按 Tab 打开手机查看见闻录与 SZDQ1 存档码", _centerMuted);
+        Label(new Rect(panel.x + 24f * s, panel.y + 166f * s, pw - 48f * s, 26f * s), it.FinishSummary, _centerBody);
+        Label(new Rect(panel.x + 24f * s, panel.y + 198f * s, pw - 48f * s, 22f * s),
+            "罚款 " + it.Fines + " 次 · 摔车 " + it.Crashes + " 次 · 换电 " + it.BatterySwaps + " 次 · 店铺 " + it.Purchased, _centerMuted);
+        Label(new Rect(panel.x + 28f * s, panel.y + 226f * s, pw - 56f * s, 62f * s), it.FinishEndingSub, _finishSubWrap);
+        Label(new Rect(panel.x + 24f * s, panel.yMax - 96f * s, pw - 48f * s, 22f * s), "按 Tab 查看见闻录 · 地图 © OpenStreetMap contributors", _centerMuted);
         float bw = (pw - 64f * s) * 0.5f;
         if (Button(new Rect(panel.x + 26f * s, panel.yMax - 62f * s, bw, 40f * s), "再来一程", true))
         {
@@ -1113,5 +1159,116 @@ public sealed class CityHud : MonoBehaviour
         {
             GameMenuController.ReturnToMainMenu();
         }
+    }
+
+    // ------------------------------------------------------------
+    // 主线遭遇选择弹窗与非阻塞结果横幅（2026-12-22 P0 主线补齐）
+    // ------------------------------------------------------------
+
+    private void DrawEventModal(CityMainlineDirector ml, float w, float h, float s)
+    {
+        DrawScrim(0.46f);
+        var se = ml.Session;
+        int n = se.ActiveChoiceCount;
+        float pw = Mathf.Min(w - 32f * s, 680f * s);
+        float rowH = 64f * s;
+        float ph = Mathf.Min(h - 20f * s, (152f + n * (rowH + 10f) + 48f) * s);
+        Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        DrawRounded(new Rect(panel.x + 4f * s, panel.y + 8f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.4f), new Color(0, 0, 0, 0), 20f * s);
+        DrawRounded(panel, new Color(0.05f, 0.065f, 0.08f, 0.98f), new Color(1f, 1f, 1f, 0.20f), 20f * s);
+
+        Color accent = se.ActiveSourceTag.StartsWith("violation-", StringComparison.Ordinal) ? Bad
+            : (se.ActiveEvent != null && se.ActiveEvent.Category == "rule" ? Amber : Teal);
+        DrawRect(new Rect(panel.x + 28f * s, panel.y + 24f * s, 4f * s, 62f * s), accent);
+
+        string sourceLabel = se.ActiveSourceTag.StartsWith("violation-", StringComparison.Ordinal) ? "交通执法"
+            : (se.ActiveSourceTag == "zone-push-entry" ? "路段规则" : "沿途遭遇");
+        string sub = se.ActiveCategoryLabel + " · " + sourceLabel;
+        LabelColored(new Rect(panel.x + 44f * s, panel.y + 20f * s, pw - 88f * s, 20f * s), sub, _smallMuted, accent);
+        Label(new Rect(panel.x + 44f * s, panel.y + 40f * s, pw - 88f * s, 42f * s), se.ActiveTitle, _modalTitle);
+        Label(new Rect(panel.x + 28f * s, panel.y + 88f * s, pw - 56f * s, 46f * s), se.ActiveSubtitle, _wrapBody);
+
+        float y = panel.y + 142f * s;
+        for (int i = 0; i < n; i++)
+        {
+            Rect row = new Rect(panel.x + 28f * s, y, pw - 56f * s, rowH);
+            if (row.yMax > panel.yMax - 48f * s) break;
+            bool hover = row.Contains(Event.current.mousePosition);
+            DrawRounded(row, hover ? new Color(1f, 1f, 1f, 0.11f) : new Color(1f, 1f, 1f, 0.05f),
+                hover ? new Color(Teal.r, Teal.g, Teal.b, 0.55f) : new Color(1f, 1f, 1f, 0.12f), 12f * s);
+            DrawCircle(new Vector2(row.x + 32f * s, row.y + row.height * 0.5f), 15f * s, new Color(accent.r, accent.g, accent.b, 0.2f));
+            LabelColored(new Rect(row.x + 20f * s, row.y + row.height * 0.5f - 14f * s, 24f * s, 28f * s), (i + 1).ToString(CultureInfo.InvariantCulture), _digitSmall, accent);
+            Label(new Rect(row.x + 58f * s, row.y + 8f * s, row.width - 76f * s, 26f * s), FitText(_optionTitle, se.GetChoiceLabel(i), row.width - 76f * s), _optionTitle);
+            Label(new Rect(row.x + 58f * s, row.y + 35f * s, row.width - 76f * s, 22f * s), FitText(_optionDesc, se.GetChoiceConsequence(i), row.width - 76f * s), _optionDesc);
+            if (GUI.Button(row, GUIContent.none, GUIStyle.none))
+            {
+                ml.ChooseActiveOption(i);
+                return;
+            }
+            y += rowH + 10f * s;
+        }
+
+        // 底部超时进度条 + 提示
+        float frac = se.ChoiceDurationSec > 0f ? Mathf.Clamp01(se.ChoicesLeftSec / se.ChoiceDurationSec) : 0f;
+        Rect tbg = new Rect(panel.x + 28f * s, panel.yMax - 40f * s, pw - 56f * s, 4f * s);
+        DrawRect(tbg, new Color(1f, 1f, 1f, 0.12f));
+        DrawRect(new Rect(tbg.x, tbg.y, tbg.width * frac, tbg.height), frac < 0.3f ? Bad : Teal);
+        Label(new Rect(panel.x + 28f * s, panel.yMax - 34f * s, pw - 56f * s, 22f * s),
+            "按 1–" + Mathf.Min(4, n) + " 或点击选择 · 停车思考中 · 超时按稳妥项（剩 " + Mathf.Max(0f, se.ChoicesLeftSec).ToString("0.0", CultureInfo.InvariantCulture) + "s）", _smallMuted);
+    }
+
+    private void DrawAutoBanner(CityMainlineDirector ml, float w, float h, float s)
+    {
+        var se = ml.Session;
+        int mc = se.ActiveMicroResponseCount;
+        if (mc <= 0)
+        {
+            float pw0 = Mathf.Min(w - 80f * s, 600f * s);
+            // 位于音频字幕条（约 h-232）上方，与底部 Callout（h-242）不重叠
+            Rect r0 = new Rect(w * 0.5f - pw0 * 0.5f, h - 334f * s, pw0, 74f * s);
+            DrawRounded(r0, new Color(0.05f, 0.065f, 0.08f, 0.93f), new Color(Amber.r, Amber.g, Amber.b, 0.42f), 10f * s);
+            LabelColored(new Rect(r0.x + 14f * s, r0.y + 6f * s, r0.width - 28f * s, 20f * s), se.ActiveTitle + "（已生效）", _smallMuted, Amber);
+            Label(new Rect(r0.x + 14f * s, r0.y + 27f * s, r0.width - 28f * s, r0.height - 32f * s), se.LastResolvedText, _wrapBody);
+            return;
+        }
+
+        // W4 / ES-003 微应对横幅：底边仍锚在 h-260*s（与 Callout/Toast 间距不变），向上扩展，不遮挡速度表与触控热区
+        int shown = Mathf.Min(3, mc);
+        float pw = Mathf.Min(w - 80f * s, 680f * s);
+        float bh = 172f * s;
+        float bottomY = h - 260f * s;
+        Rect r = new Rect(w * 0.5f - pw * 0.5f, bottomY - bh, pw, bh);
+        DrawRounded(r, new Color(0.05f, 0.065f, 0.08f, 0.94f), new Color(Amber.r, Amber.g, Amber.b, 0.46f), 10f * s);
+        LabelColored(new Rect(r.x + 14f * s, r.y + 8f * s, r.width - 224f * s, 20f * s), se.ActiveTitle + "（已生效）", _smallMuted, Amber);
+        LabelColored(new Rect(r.xMax - 212f * s, r.y + 8f * s, 198f * s, 20f * s), "微应对不改事件结果", _smallMuted, Teal);
+        Label(new Rect(r.x + 14f * s, r.y + 30f * s, r.width - 28f * s, 26f * s), FitText(_body, se.LastResolvedText, r.width - 28f * s), _body);
+
+        float gap = 8f * s;
+        float bw = (r.width - 28f * s - gap * (shown - 1)) / shown;
+        float by = r.y + 62f * s;
+        for (int i = 0; i < shown; i++)
+        {
+            Rect btn = new Rect(r.x + 14f * s + i * (bw + gap), by, bw, 64f * s);
+            bool used = se.IsMicroResponseUsed(i);
+            bool hover = btn.Contains(Event.current.mousePosition);
+            Color fill = used ? new Color(Teal.r, Teal.g, Teal.b, hover ? 0.26f : 0.16f)
+                : (hover ? new Color(1f, 1f, 1f, 0.12f) : new Color(1f, 1f, 1f, 0.05f));
+            DrawRounded(btn, fill, used ? new Color(Teal.r, Teal.g, Teal.b, 0.7f) : new Color(1f, 1f, 1f, 0.18f), 8f * s);
+            string text = (i + 1).ToString(CultureInfo.InvariantCulture) + " · " + se.GetMicroResponseAction(i);
+            LabelColored(new Rect(btn.x + 6f * s, btn.y + 18f * s, btn.width - 12f * s, 28f * s),
+                FitText(_button, text, btn.width - 12f * s), _button, used ? Teal : Ink);
+            if (GUI.Button(btn, GUIContent.none, GUIStyle.none))
+            {
+                ml.OfferMicroResponse(i);
+                break;
+            }
+        }
+
+        bool hasFb = !string.IsNullOrEmpty(se.CurrentBannerMicroFeedback);
+        string foot = hasFb
+            ? ("回应：" + se.CurrentBannerMicroFeedback)
+            : "按 1–" + shown + " 或点击上方微应对 · 只改即时反馈，不改数值与走向";
+        LabelColored(new Rect(r.x + 14f * s, r.y + 132f * s, r.width - 28f * s, 28f * s), FitText(_smallMuted, foot, r.width - 28f * s),
+            _smallMuted, hasFb ? Teal : Muted);
     }
 }

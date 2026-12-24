@@ -1,5 +1,20 @@
 %YAML 1.1
 %TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &-2457879600451960606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24402f40231ef1f499ee3f7c7e97417e, type: 3}
+  m_Name: GlesLutSafeGradingFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  enableOnOpenGLES3: 1
+  useCpuLut: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19,8 +34,9 @@ MonoBehaviour:
     debugMaterialIDShader: {fileID: 4800000, guid: 4cad10f498f948a4db366954d3d91f01, type: 3}
     debugCoarseDepthShader: {fileID: 4800000, guid: fba25e4299b148d3a3a56badad070f0e, type: 3}
     blitPS: {fileID: 4800000, guid: c17132b1f77d20942aa75f8429c0f8bc, type: 3}
-  m_RendererFeatures: []
-  m_RendererFeatureMap: 
+  m_RendererFeatures:
+  - {fileID: -2457879600451960606}
+  m_RendererFeatureMap: e2c0619a86dbe3dd
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   shaders:

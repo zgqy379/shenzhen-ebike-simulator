@@ -1,0 +1,142 @@
+{
+  "startedAt": "2026-12-24T12:00:53",
+  "done": true,
+  "emulatorStoppedCleanly": true,
+  "invokedStage1BeforeStage2": null,
+  "stage1Summary": {
+    "installed": true,
+    "failStage": null,
+    "hasUdid": false,
+    "aaStart": {
+      "rc": 0,
+      "out": "start ability successfully."
+    },
+    "installAttemptsCount": 1,
+    "lastInstallOut": "[Info]App install path:C:\\szdq-build\\oh-emu-stage1-r2b\\entry-x64-signed.hap msg:install bundle successfully. \r\nAppMod finish\r\n\n"
+  },
+  "targetFound": true,
+  "pidAtStage2Start": "3873",
+  "shotBefore": {
+    "file": "C:\\szdq-build\\oh-emu-stage2-r2b\\10-阶段2交互前画面.jpeg",
+    "ok": true,
+    "size": 168312,
+    "msg": "FileTransfer finish, Size:168312, File count = 1, time:56ms rate:3005.57kB/s"
+  },
+  "tealMenuAnalysis": {
+    "w": 2832,
+    "h": 1280,
+    "tealSmallPx": 330,
+    "found": true,
+    "x": 2143,
+    "y": 373
+  },
+  "shotAfterStartClick": {
+    "file": "C:\\szdq-build\\oh-emu-stage2-r2b\\11-点击开始骑行后14秒.jpeg",
+    "ok": true,
+    "size": 268166,
+    "msg": "FileTransfer finish, Size:268166, File count = 1, time:34ms rate:7887.24kB/s"
+  },
+  "diffBeforeToAfterClick": 75.344,
+  "shotAfterThrottle": {
+    "file": "C:\\szdq-build\\oh-emu-stage2-r2b\\12-模拟油门交互后画面.jpeg",
+    "ok": true,
+    "size": 268823,
+    "msg": "FileTransfer finish, Size:268823, File count = 1, time:59ms rate:4556.32kB/s"
+  },
+  "diffClickToThrottle": 1.797,
+  "shotFinalAlive": {
+    "file": "C:\\szdq-build\\oh-emu-stage2-r2b\\13-持续运行后存活画面.jpeg",
+    "ok": true,
+    "size": 267659,
+    "msg": "FileTransfer finish, Size:267659, File count = 1, time:55ms rate:4866.53kB/s"
+  },
+  "shotFinalNonWhiteFraction": 1.0,
+  "pidAtEndBeforeStop": "3873",
+  "actions": [
+    {
+      "type": "click-teal",
+      "x": 2143,
+      "y": 373,
+      "rc": 0,
+      "out": "No Error"
+    },
+    {
+      "type": "throttle-slow-swipe",
+      "n": 0,
+      "x": 2492,
+      "y": 998,
+      "rc": 0
+    },
+    {
+      "type": "throttle-slow-swipe",
+      "n": 1,
+      "x": 2492,
+      "y": 998,
+      "rc": 0
+    }
+  ],
+  "hilogRendererLines": [
+    "12-24 12:00:59.952  3873  3933 I A00001/Tuanjie: [CinematicLook] W3 instancing disabled by GpuInstancingPolicy for 71 materials, extraCleaned=0 (api=OpenGLES3, using SRP Batcher)",
+    "12-24 12:00:59.954  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=sceneLoaded:M0Demo changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:00.403  3873  3933 W A00001/Tuanjie: UnityEngine.Rendering.Universal.UniversalRenderer:CreateCameraRenderTarget(ScriptableRenderContext, RenderTextureDescriptor&, Boolean, CommandBuffer, CameraData&)",
+    "12-24 12:01:00.403  3873  3933 W A00001/Tuanjie: UnityEngine.Rendering.Universal.UniversalRenderer:Setup(ScriptableRenderContext, RenderingData&)",
+    "12-24 12:01:00.408  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 12:01:00.408  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 12:01:00.408  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 12:01:01.047  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+1s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:03.084  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+3s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:08.142  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+8s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:10.459  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 12:01:10.459  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 12:01:10.459  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 12:01:15.187  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+15s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:20.491  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 12:01:20.491  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 12:01:20.491  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 12:01:30.296  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+30s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)"
+  ],
+  "hilogFatalOrCrashLines": [],
+  "hilogUnityInfoSample": [
+    "12-24 12:01:27.042  3873  3933 I A00001/Tuanjie: [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/388 fps=14.7 dc=343 tri=297448",
+    "12-24 12:01:27.042  3873  3933 I A00001/Tuanjie: CityModeDirector:Update()",
+    "12-24 12:01:27.043  3873  3933 I A00001/Tuanjie: [M0-FPS] 14.3 fps",
+    "12-24 12:01:27.043  3873  3933 I A00001/Tuanjie: M0Hud:Update()",
+    "12-24 12:01:28.408  3873  3933 I A00001/Tuanjie: [M1-PERF] fps=15.6 frameMs=64.27 drawCalls=335 triangles=296816 p99Ms=171.63 low1Fps=5.8 maxMs=171.6",
+    "12-24 12:01:28.408  3873  3933 I A00001/Tuanjie: M1PerfStats:Update()",
+    "12-24 12:01:30.048  3873  3933 I A00001/Tuanjie: [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/438 fps=15.6 dc=335 tri=296816",
+    "12-24 12:01:30.048  3873  3933 I A00001/Tuanjie: CityModeDirector:Update()",
+    "12-24 12:01:30.048  3873  3933 I A00001/Tuanjie: [M0-FPS] 18.4 fps",
+    "12-24 12:01:30.048  3873  3933 I A00001/Tuanjie: M0Hud:Update()",
+    "12-24 12:01:30.170  3873  4136 W C01400/Vsync: PrintRequestTs: recv vsync timestamp, from:TuanjieVSync, now:184915312232, fromRsTs:184903563968, timeInterval:11748264ns",
+    "12-24 12:01:30.296  3873  3933 I A00001/Tuanjie: [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+30s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-24 12:01:30.296  3873  3933 I A00001/Tuanjie: GpuInstancingPolicyRuntime:Sweep(String)",
+    "12-24 12:01:30.296  3873  3933 I A00001/Tuanjie: <DeferredSweeps>d__6:MoveNext()",
+    "12-24 12:01:30.296  3873  3933 I A00001/Tuanjie: UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=441 size=1024x32 post=True hdr=True pipe=URP_Smooth",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)",
+    "12-24 12:01:30.519  3873  3933 I A00001/Tuanjie: UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)",
+    "12-24 12:01:31.423  3873  3933 I A00001/Tuanjie: [M1-PERF] fps=16.2 frameMs=61.64 drawCalls=334 triangles=292008 p99Ms=222.88 low1Fps=4.5 maxMs=222.9",
+    "12-24 12:01:31.423  3873  3933 I A00001/Tuanjie: M1PerfStats:Update()",
+    "12-24 12:01:33.127  3873  3933 I A00001/Tuanjie: [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/484 fps=16.2 dc=334 tri=292008",
+    "12-24 12:01:33.127  3873  3933 I A00001/Tuanjie: CityModeDirector:Update()",
+    "12-24 12:01:33.128  3873  3933 I A00001/Tuanjie: [M0-FPS] 16.0 fps",
+    "12-24 12:01:33.128  3873  3933 I A00001/Tuanjie: M0Hud:Update()"
+  ],
+  "gameplayVerified": true,
+  "huaweiPidsBeforeStop": [
+    41776
+  ],
+  "huaweiPidsAfterStop": [],
+  "androidAdbDevicesAfter": [
+    "emulator-5554\toffline"
+  ]
+}

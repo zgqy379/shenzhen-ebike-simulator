@@ -1,0 +1,67 @@
+{
+  "args": [
+    "-menu",
+    "-city-commute-evidence=C:\\szdq-build\\post-v2-followup-evidence\\CityFullCommute",
+    "-logFile",
+    "C:\\szdq-build\\post-v2-followup-evidence\\CityFullCommute\\city-commute-player.log"
+  ],
+  "dir": "C:\\szdq-build\\post-v2-followup-evidence\\CityFullCommute",
+  "exitCode": 1,
+  "durationSec": 405.4,
+  "timedOut": false,
+  "probePass": null,
+  "probeChecksTotal": 0,
+  "probeFailedChecks": [],
+  "verifyExitCode": 1,
+  "verifyPass": false,
+  "verifyOutput": {
+    "pass": false,
+    "checks": [
+      {
+        "name": "evidence_json_exists",
+        "ok": false,
+        "detail": "C:\\szdq-build\\post-v2-followup-evidence\\CityFullCommute\\city-full-commute-evidence.json"
+      },
+      {
+        "name": "player_log_clean_of_unhandled_exceptions",
+        "ok": true,
+        "detail": "tokens=[]"
+      }
+    ],
+    "recomputed": {},
+    "summaryMetrics": {
+      "rideGameMinutes": null,
+      "hudClockElapsedMinutes": null,
+      "withinDesign20To35GameMin": null,
+      "wallSeconds": null,
+      "endRouteS": null,
+      "physicalOdometerDeltaM": null,
+      "finishEndingId": null,
+      "finishEndingTitle": null,
+      "clockFormatted": null,
+      "batterySwaps": null,
+      "walletEnd": null,
+      "crashesNote": "见 city-full-commute-evidence.json / checks endingResolvedByProductionRuleTable detail"
+    }
+  },
+  "summaryMetrics": {
+    "rideGameMinutes": null,
+    "hudClockElapsedMinutes": null,
+    "withinDesign20To35GameMin": null,
+    "wallSeconds": null,
+    "endRouteS": null,
+    "physicalOdometerDeltaM": null,
+    "finishEndingId": null,
+    "finishEndingTitle": null,
+    "clockFormatted": null,
+    "batterySwaps": null,
+    "walletEnd": null,
+    "crashesNote": "见 city-full-commute-evidence.json / checks endingResolvedByProductionRuleTable detail"
+  },
+  "endRouteS": null,
+  "batterySwaps": null,
+  "finishEndingId": null,
+  "walletEnd": null,
+  "screenshots": null,
+  "pass": false
+}

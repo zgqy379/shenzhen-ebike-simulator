@@ -1,0 +1,29 @@
+{
+  "hapSha256": "5f4763b2<hex-masked>",
+  "hapSize": 255818251,
+  "preEmulatorCleanup": {
+    "killedPidsOut": "",
+    "huaweiRemainingCount": 0
+  },
+  "stage1Proc": {
+    "argsTail": [
+      "--hap",
+      "C:\\szdq-build\\oh-x64-artifacts-final\\entry-default-x64-unsigned.hap"
+    ],
+    "returncode": 0,
+    "durationSec": 139.3,
+    "timedOut": false,
+    "log": "C:\\szdq-build\\build-logs\\final-chain-oh-stage1.out"
+  },
+  "stage2Proc": {
+    "argsTail": [],
+    "returncode": 0,
+    "durationSec": 53.7,
+    "timedOut": false,
+    "log": "C:\\szdq-build\\build-logs\\final-chain-oh-stage2.out"
+  },
+  "postEmuCleanup": {
+    "killedPidsOut": "",
+    "huaweiRemainingCount": 0
+  }
+}

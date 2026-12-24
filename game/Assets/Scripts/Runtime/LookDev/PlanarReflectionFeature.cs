@@ -141,7 +141,7 @@ public sealed class PlanarReflectionFeature : ScriptableRendererFeature
             DrawingSettings drawOpaque = new DrawingSettings(new ShaderTagId("UniversalForward"), sortOpaque);
             drawOpaque.SetShaderPassName(1, new ShaderTagId("UniversalForwardOnly"));
             drawOpaque.perObjectData = PerObjectData.Lightmaps | PerObjectData.ReflectionProbes | PerObjectData.LightProbe;
-            drawOpaque.enableInstancing = true;
+            drawOpaque.enableInstancing = GpuInstancingPolicy.Enabled;
             context.DrawRenderers(cullResults, ref drawOpaque, ref filterOpaque);
 
             FilteringSettings filterTrans = new FilteringSettings(RenderQueueRange.transparent, refl.cullingMask);
@@ -149,7 +149,7 @@ public sealed class PlanarReflectionFeature : ScriptableRendererFeature
             DrawingSettings drawTrans = new DrawingSettings(new ShaderTagId("UniversalForward"), sortTrans);
             drawTrans.SetShaderPassName(1, new ShaderTagId("UniversalForwardOnly"));
             drawTrans.perObjectData = PerObjectData.Lightmaps | PerObjectData.ReflectionProbes | PerObjectData.LightProbe;
-            drawTrans.enableInstancing = true;
+            drawTrans.enableInstancing = GpuInstancingPolicy.Enabled;
             context.DrawRenderers(cullResults, ref drawTrans, ref filterTrans);
 
             cmd.SetInvertCulling(false);

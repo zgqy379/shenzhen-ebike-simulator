@@ -1,0 +1,242 @@
+{
+  "startedAt": "2026-12-24T10:53:26",
+  "serial": "emulator-5556",
+  "avd": "sz_ebike_hostgpu",
+  "gpuModeRequested": "host",
+  "windowMode": "windowed (not -no-window) so host GPU window surface can bind",
+  "sourceAvdDir": "C:\\Users\\dqy\\.android\\avd\\sz_ebike_api37.avd",
+  "clonedIniPath": "C:\\Users\\dqy\\.android\\avd\\sz_ebike_hostgpu.ini",
+  "clonedAvdDir": "C:\\Users\\dqy\\.android\\avd\\sz_ebike_hostgpu.avd",
+  "onlineBefore": [
+    "emulator-5554"
+  ],
+  "baseline5554SurfaceFlingerGLES": [
+    "GLES: Google (Google Inc.), Android Emulator OpenGL ES Translator (Google SwiftShader), OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)"
+  ],
+  "emulatorArgs": [
+    "D:\\Androidsdk\\emulator\\emulator.exe",
+    "-avd",
+    "sz_ebike_hostgpu",
+    "-port",
+    "5556",
+    "-gpu",
+    "host",
+    "-no-audio",
+    "-no-boot-anim",
+    "-no-snapshot",
+    "-memory",
+    "4096",
+    "-cores",
+    "4"
+  ],
+  "emulatorPid": 36412,
+  "bootPollTail": [
+    {
+      "t": 1.4,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 11.8,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 22.3,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 32.8,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 43.2,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 53.6,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 64.1,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 74.6,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 85.1,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 95.6,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 106.1,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 116.6,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 127.1,
+      "state": "",
+      "bootCompleted": "",
+      "procAlive": true
+    },
+    {
+      "t": 139.1,
+      "state": "device",
+      "bootCompleted": "1",
+      "procAlive": true
+    }
+  ],
+  "booted": true,
+  "bootSec": 139.1,
+  "gpuProps": {
+    "ro.hardware.egl": "emulation",
+    "ro.hardware.vulkan": "ranchu",
+    "ro.hardware.gralloc": "ranchu",
+    "ro.kernel.qemu.gltransport": "",
+    "ro.boot.qemu.gltransport": "",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.opengles.version": "196609",
+    "ro.hwui.use_vulkan": "",
+    "debug.egl.hw": ""
+  },
+  "surfaceFlingerLines": [
+    "GPU missed frame count: 58",
+    "GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 25.10.32.10.260224)",
+    "Skia's GPU caches (context, 12.30 MiB limit):  2205508 bytes, 2.10 MB (2.10 MB is purgeable)",
+    "skia/gpu_resources/resource_326/texture_renderbuffer: size[56.25 KB] label[ResourceAllocatorRegister] purgeable_size[56.25 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_327/texture_renderbuffer: size[14.06 KB] label[ResourceAllocatorRegister] purgeable_size[14.06 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_22/texture_renderbuffer: size[36.00 KB] label[ResourceAllocatorRegister] purgeable_size[36.00 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_29/texture_renderbuffer: size[2.25 KB] label[MakeDevice] purgeable_size[2.25 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_30/texture_renderbuffer: size[576.00 bytes] label[MakeDevice] purgeable_size[576.00 bytes] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_23/texture_renderbuffer: size[9.00 KB] label[ResourceAllocatorRegister] purgeable_size[9.00 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_325/texture_renderbuffer: size[225.00 KB] label[ResourceAllocatorRegister] purgeable_size[225.00 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_21/texture_renderbuffer: size[576.00 KB] label[MakeDevice] purgeable_size[576.00 KB] type[RenderTarget] category[Scratch]",
+    "skia/gpu_resources/resource_66/texture: size[64.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] purgeable_size[64.00 bytes] type[Texture] category[Image]",
+    "skia/gpu_resources/resource_3/texture: size[1.00 MB] label[] purgeable_size[1.00 MB] type[Texture] category[Scratch]",
+    "skia/gpu_resources/resource_11/texture: size[128.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] type[Texture] category[Scratch]",
+    "skia/gpu_resources/resource_4: size[32.00 KB] label[MakeGlBuffer] purgeable_size[32.00 KB] type[Buffer Object] category[Scratch]",
+    "skia/gpu_resources/resource_6: size[1.88 KB] label[MakeGlBuffer] purgeable_size[1.88 KB] type[Buffer Object] category[Other]",
+    "skia/gpu_resources/resource_15: size[144.00 KB] label[GLAttachmentMakeStencil] purgeable_size[144.00 KB] type[StencilAttachment] category[Other]",
+    "skia/gpu_resources/resource_13: size[272.00 bytes] label[MakeGlBuffer] purgeable_size[272.00 bytes] type[Buffer Object] category[Other]",
+    "skia/gpu_resources/resource_14: size[192.00 bytes] label[MakeGlBuffer] purgeable_size[192.00 bytes] type[Buffer Object] category[Other]",
+    "skia/gpu_resources/resource_5: size[180.00 bytes] label[MakeGlBuffer] purgeable_size[180.00 bytes] type[Buffer Object] category[Other]"
+  ],
+  "install": {
+    "rc": 0,
+    "out": "Performing Streamed Install\nSuccess\n\n"
+  },
+  "resolvedActivity": "com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity",
+  "screenshotMenuSaved": true,
+  "screenshotCitySaved": true,
+  "throttleRect": null,
+  "logcatRendererLines": [
+    "12-24 02:56:22.020  3106  3106 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:23.093  3146  3146 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:27.055  3213  3213 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:27.240  3214  3214 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:27.913  3263  3263 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:32.877  3146  3177 I Tuanjie : [Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Transla",
+    "12-24 02:56:35.669  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 02:56:35.669  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 02:56:35.669  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 02:56:39.553  3499  3499 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:42.398  3538  3538 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:45.866  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 02:56:45.866  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 02:56:45.866  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 02:56:48.686  3607  3607 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:49.301  3629  3629 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:50.684  3647  3647 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:52.287  3146  3177 I Tuanjie : [Quality] apply tier=smooth display=流畅 mode=auto target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (AM",
+    "12-24 02:56:52.413  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 02:56:52.413  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 02:56:52.413  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 02:56:57.072  3752  3752 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:56:59.120  3829  3829 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:57:01.724  3869  3869 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:57:02.791  3894  3894 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice",
+    "12-24 02:57:02.841  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)",
+    "12-24 02:57:02.841  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)",
+    "12-24 02:57:02.841  3146  3177 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)",
+    "12-24 02:57:03.438  3925  3925 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice"
+  ],
+  "glErrorOrUniformLinkLinesCount": 0,
+  "touchEdgeLinesSample": [],
+  "emulatorProcessExited": true,
+  "onlineAfterShutdown": [
+    "emulator-5554"
+  ],
+  "screenshotStats": {
+    "01-menu-hostgpu.png": {
+      "nonWhiteFraction": 0.9962,
+      "lumaStd": 48.27,
+      "size": [
+        320,
+        640
+      ]
+    },
+    "02-city-3d-hostgpu.png": {
+      "nonWhiteFraction": 0.9992,
+      "lumaStd": 44.24,
+      "size": [
+        320,
+        640
+      ]
+    }
+  },
+  "city3dNonWhiteOk": true,
+  "hostGpuRendererEvidenceSummary": {
+    "glesSurfaceFlinger": [
+      "GPU missed frame count: 58",
+      "GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 25.10.32.10.260224)",
+      "Skia's GPU caches (context, 12.30 MiB limit):  2205508 bytes, 2.10 MB (2.10 MB is purgeable)"
+    ],
+    "gpuProps": {
+      "ro.hardware.egl": "emulation",
+      "ro.hardware.vulkan": "ranchu",
+      "ro.hardware.gralloc": "ranchu",
+      "ro.kernel.qemu.gltransport": "",
+      "ro.boot.qemu.gltransport": "",
+      "ro.product.cpu.abi": "x86_64",
+      "ro.opengles.version": "196609",
+      "ro.hwui.use_vulkan": "",
+      "debug.egl.hw": ""
+    },
+    "mentionsSwiftShader": false,
+    "mentionsAngle": true,
+    "mentionsRadeonOrNvidiaOrIntelOrMesaOrGallium": true
+  },
+  "installPass": true,
+  "bootPass": true,
+  "pass": true
+}

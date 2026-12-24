@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-23",
+  "apkSha256": "cfe9dd13c7927eae511f2aa1bc6019ac7b0967e3b1b439329a491fbaa16dd8c2",
+  "device": "emulator-5554 (SwiftShader GLES3)",
+  "diagnosis": "URP Post-Processing chain on GLES3 is the root cause of white 3D: S0 post ON is pure white, S1 only turning off camera renderPostProcessing and Volume GameObject immediately restores full 3D city rendering while sky/fog/SRP-batcher/ambient/HDR remain unchanged.",
+  "pass4DiagAllDoneSeen": true,
+  "pass4DiagAll7Pulled": true,
+  "pilStatsCentralRoi": {
+    "S0-baseline.png": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    },
+    "S1-postOff.png": {
+      "meanRGB": [
+        119.0,
+        112.7,
+        117.3
+      ],
+      "luma": 114.4,
+      "std": 54.1,
+      "whiteFrac": 0.0012
+    },
+    "S2-noSkyFog-blueClear-postOff.png": {
+      "meanRGB": [
+        116.2,
+        111.0,
+        116.5
+      ],
+      "luma": 112.5,
+      "std": 53.7,
+      "whiteFrac": 0.001
+    },
+    "S3-srpBatcherOff.png": {
+      "meanRGB": [
+        119.2,
+        112.8,
+        117.1
+      ],
+      "luma": 114.5,
+      "std": 54.0,
+      "whiteFrac": 0.0008
+    },
+    "S4-flatAmbient-postOff.png": {
+      "meanRGB": [
+        78.2,
+        64.9,
+        61.8
+      ],
+      "luma": 67.5,
+      "std": 45.1,
+      "whiteFrac": 0.0006
+    },
+    "S5-hdrOff-postOff.png": {
+      "meanRGB": [
+        84.1,
+        71.1,
+        69.2
+      ],
+      "luma": 73.7,
+      "std": 38.0,
+      "whiteFrac": 0.0
+    },
+    "S6-hdrOff-postOn-flatAmb.png": {
+      "meanRGB": [
+        26.8,
+        56.2,
+        11.3
+      ],
+      "luma": 46.7,
+      "std": 64.9,
+      "whiteFrac": 0.0029
+    }
+  },
+  "droppedBySecretScan": 0
+}

@@ -40,7 +40,7 @@ public sealed class GameMenuController : MonoBehaviour
     private static readonly Color Good = new Color(0.37f, 0.83f, 0.55f, 1f);
     private static readonly Color Bad = new Color(1.00f, 0.35f, 0.35f, 1f);
 
-    private enum PanelKind { None, Loadout, Settings, Save }
+    private enum PanelKind { None, Loadout, Settings, Save, AudioMix }
 
     public static GameMenuController Instance { get; private set; }
     private static int _menuTourStage; // 0 无；1 菜单巡览中；2 等待城市巡览；3 已完成
@@ -84,6 +84,9 @@ public sealed class GameMenuController : MonoBehaviour
                 case PanelKind.Settings:
                     return "设置 | 画质 " + QualityNames[CurrentQualityChoice()] + " | 声音 " + (M0Sfx.Muted ? "静音" : "开启")
                         + " | 显示 " + (FullscreenDesired ? "全屏" : "窗口");
+                case PanelKind.AudioMix:
+                    return "五总线调音 | 音乐 " + GetBusVolumePercent("music") + "% · 环境 " + GetBusVolumePercent("amb") + "% · 电机 " + GetBusVolumePercent("veh")
+                        + "% · 音效 " + GetBusVolumePercent("sfx") + "% · 界面 " + GetBusVolumePercent("ui") + "%";
                 case PanelKind.Save:
                     return "见闻录与存档码 | SZDQ1 | " + MenuSaveStore.SummaryLine(_saveData);
                 default:
@@ -385,6 +388,66 @@ public sealed class GameMenuController : MonoBehaviour
         _panel = PanelKind.Settings;
         Debug.Log("[MenuP10] panel=Settings quality=" + QualityNames[CurrentQualityChoice()] + " muted=" + M0Sfx.Muted);
     }
+
+    /// <summary>五总线独立调音二级面板（从设置页「五总线调音」按钮或代码入口打开）。</summary>
+    public void OpenAudioMixPanel()
+    {
+        _panel = PanelKind.AudioMix;
+        Debug.Log("[MenuP10] panel=AudioMix summary=" + PanelSummary);
+    }
+
+    public int GetBusVolumePercent(string bus)
+    {
+        return Mathf.RoundToInt(AudioDirector.GetBusUserGain(bus) * 100f);
+    }
+
+    public void SetBusVolumePercent(string bus, int percent)
+    {
+        int p = Mathf.Clamp(Mathf.RoundToInt(percent), 0, 100);
+        AudioDirector.SetBusUserGain(bus, p / 100f);
+        ShowNotice(AudioDirector.BusLabel(bus) + " 音量调至 " + p + "%");
+        Debug.Log("[MenuP10] busVol bus=" + bus + " percent=" + p + " busLevel=" + AudioDirector.BusLevel(bus).ToString("0.000"));
+    }
+
+    public void AdjustBusVolumePercent(string bus, int deltaPercent)
+    {
+        SetBusVolumePercent(bus, GetBusVolumePercent(bus) + deltaPercent);
+    }
+
+    /// <summary>试听指定总线：有 AudioDirector 走生产音效池（含总线电平），主菜单尚未创建时回退直接按当前总线倍率播放本地片段。</summary>
+    public bool PreviewBusAudio(string bus)
+    {
+        AudioDirector ad = AudioDirector.Instance != null ? AudioDirector.Instance : FindObjectOfType<AudioDirector>();
+        if (ad != null) return ad.PlayBusPreviewCue(bus);
+        string stem;
+        switch (bus)
+        {
+            case "music": stem = "music_main_loop"; break;
+            case "amb": stem = "amb_heavy_rain"; break;
+            case "veh": stem = "veh_accel"; break;
+            case "ui": stem = "ui_confirm"; break;
+            default: stem = "ev_payment_success"; break;
+        }
+        AudioClip clip = Resources.Load<AudioClip>("Audio/Play/" + stem);
+        if (clip == null) return false;
+        if (_previewSource == null)
+        {
+            GameObject go = new GameObject("MenuAudioMixPreview");
+            go.transform.SetParent(transform, false);
+            _previewSource = go.AddComponent<AudioSource>();
+            _previewSource.playOnAwake = false;
+            _previewSource.spatialBlend = 0f;
+            _previewSource.loop = false;
+        }
+        _previewSource.Stop();
+        _previewSource.clip = clip;
+        _previewSource.volume = Mathf.Clamp01(AudioDirector.MasterLevel * AudioDirector.BusLevel(bus) * 0.85f);
+        _previewSource.Play();
+        Debug.Log("[MenuP10] busPreview bus=" + bus + " volume=" + _previewSource.volume.ToString("0.000") + " via=menu-local-source");
+        return true;
+    }
+
+    private AudioSource _previewSource;
 
     public void OpenSavePanel()
     {
@@ -988,13 +1051,13 @@ public sealed class GameMenuController : MonoBehaviour
         Label(new Rect(lx + 4f * s, top + 112f * s, 560f * s, 22f * s), "SHENZHEN E-BIKE SIMULATOR", _subtitle);
         DrawRect(new Rect(lx, top + 146f * s, 64f * s, 4f * s), Teal);
         Label(new Rect(lx, top + 168f * s, 560f * s, 34f * s), "从车公庙骑回白石洲，7.8 公里下班路。", _tagline);
-        Label(new Rect(lx, top + 214f * s, 560f * s, 24f * s), "7 家街边小店 · 7 个结局 · 10 款电鸡可选 · 0 元预算", _bodyMuted);
+        Label(new Rect(lx, top + 214f * s, 560f * s, 24f * s), "7 家店与换电 · " + CurrentEventCountLabel() + " 事件库遭遇 · 7 个结局 · 10 款电鸡", _bodyMuted);
 
         // 左下角：存档摘要 + 操作提示
         P9BestFile save = SaveData;
         Label(new Rect(lx, h - 96f * s, 560f * s, 22f * s), "收工记录：" + MenuSaveStore.SummaryLine(save), _smallMuted);
         Label(new Rect(lx, h - 66f * s, 560f * s, 22f * s), "鼠标点击 或 数字键 1–5 选择 · Enter 确认 · Esc 返回", _smallMuted);
-        Label(new Rect(lx, h - 40f * s, 560f * s, 20f * s), "深圳电鸡模拟器 · Windows 原型 · 键鼠操作", _smallMuted);
+        Label(new Rect(lx, h - 40f * s, 560f * s, 20f * s), (Application.isMobilePlatform ? "深圳电鸡模拟器 · 触控操作" : "深圳电鸡模拟器 · Windows · 键鼠操作"), _smallMuted);
 
         // 右侧菜单面板
         float pw = 420f * s;
@@ -1133,6 +1196,7 @@ public sealed class GameMenuController : MonoBehaviour
         float w = Screen.width, h = Screen.height, s = _scale;
         if (_panel == PanelKind.Loadout) { DrawLoadoutPanel(w, h, s); return; }
         if (_panel == PanelKind.Settings) { DrawSettingsPanel(w, h, s); return; }
+        if (_panel == PanelKind.AudioMix) { DrawAudioMixPanel(w, h, s); return; }
         if (_panel == PanelKind.Save) DrawSavePanel(w, h, s);
     }
 
@@ -1313,7 +1377,7 @@ public sealed class GameMenuController : MonoBehaviour
     private void DrawSettingsPanel(float w, float h, float s)
     {
         float pw = Mathf.Min(w - 48f * s, 680f * s);
-        float ph = Mathf.Min(h - 48f * s, 480f * s);
+        float ph = Mathf.Min(h - 32f * s, 556f * s);
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
         DrawPanelFrame(panel, "SETTINGS · 设置", "画质、声音与显示", "设置立即生效并记住 · Esc 返回", s);
 
@@ -1342,7 +1406,10 @@ public sealed class GameMenuController : MonoBehaviour
         DrawRect(new Rect(lx, y, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
         y += 16f * s;
         Label(new Rect(lx, y, 180f * s, 22f * s), "声音", _body);
-        Label(new Rect(lx + 120f * s, y, lw - 120f * s, 22f * s), "全局静音（M 键同效）：电机声、环境声、事件音一起关", _smallMuted);
+        Label(new Rect(lx + 120f * s, y, lw - 452f * s, 22f * s), FitText(_smallMuted, "全局静音（M 键同效）· 右侧可调五条总线", lw - 452f * s), _smallMuted);
+        Rect mixBtn = new Rect(panel.xMax - 32f * s - 320f * s, y - 4f * s, 116f * s, 36f * s);
+        if (ActionButton(mixBtn, "五总线调音", false))
+            OpenAudioMixPanel();
         Rect mb = new Rect(panel.xMax - 32f * s - 190f * s, y - 4f * s, 190f * s, 36f * s);
         if (ActionButton(mb, M0Sfx.Muted ? "已静音 · 点击恢复" : "声音开启 · 点击静音", M0Sfx.Muted))
             ToggleMuteSetting();
@@ -1361,14 +1428,87 @@ public sealed class GameMenuController : MonoBehaviour
         DrawRect(new Rect(lx, y, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
         y += 14f * s;
         Label(new Rect(lx, y, 180f * s, 22f * s), "本机存档与版本", _body);
-        Label(new Rect(lx + 120f * s, y, lw - 120f * s, 22f * s), FitText(_smallMuted, "Windows 原型 0.1.0 · 装扮 / 载具 / 画质 / 显示偏好下次启动沿用", lw - 120f * s), _smallMuted);
+        Label(new Rect(lx + 120f * s, y, lw - 120f * s, 22f * s), FitText(_smallMuted, (Application.isMobilePlatform ? "Android 移动端 · 触控操作 · 装扮 / 载具 / 画质偏好沿用" : "Windows 桌面版 0.1.0 · 装扮 / 载具 / 画质 / 显示偏好沿用"), lw - 120f * s), _smallMuted);
         y += 28f * s;
         Label(new Rect(lx, y, 120f * s, 20f * s), "存档文件", _smallMuted);
         Label(new Rect(lx + 120f * s, y, lw - 120f * s, 20f * s), FitText(_smallMuted, MenuSaveStore.SavePath, lw - 120f * s), _smallMuted);
         y += 24f * s;
         Label(new Rect(lx, y, lw, 20f * s), FitText(_smallMuted, "提示：自动化取证可用命令行参数临时覆盖画质与声音；手动画质/静音/全屏设置立即生效并落盘。", lw), _smallMuted);
+        y += 24f * s;
+
+        // CC BY 4.0 / Stability AI / ODbL 随包内游戏内可见署名（不能只躺在仓库文档里）
+        Label(new Rect(lx, y, lw, 16f * s), FitText(_smallMuted, "署名：Antony - LOD Man by Egunoff (CC BY 4.0, 修改简化) · Powered by Stability AI", lw), _smallMuted);
+        Label(new Rect(lx, y + 18f * s, lw, 16f * s), FitText(_smallMuted, "地图 © OpenStreetMap contributors (ODbL) · 字体 得意黑/Barlow/Noto Sans SC (OFL 1.1)", lw), _smallMuted);
+        Label(new Rect(lx, y + 36f * s, lw, 16f * s), FitText(_smallMuted, "许可全文：包内 StreamingAssets/（THIRD_PARTY_NOTICES / SF3D 协议 / OFL 全文）", lw), _smallMuted);
 
         if (ActionButton(new Rect(panel.xMax - 138f * s, panel.yMax - 48f * s, 110f * s, 34f * s), "返回", true))
+            ClosePanel();
+    }
+
+    private string CurrentEventCountLabel()
+    {
+        EventLibrary lib;
+        string st;
+        if (EventLibrary.TryLoadDocument(out lib, out st) && lib != null && lib.Count > 0)
+            return lib.Count.ToString();
+        return "100";
+    }
+
+    private void DrawAudioMixPanel(float w, float h, float s)
+    {
+        float pw = Mathf.Min(w - 32f * s, 860f * s);
+        float ph = Mathf.Min(h - 24f * s, 580f * s);
+        Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        DrawPanelFrame(panel, "AUDIO MIX · 五总线调音", "五条总线，各自音量随手调",
+            "调节实时作用于正在播放的音乐、雨声与电机链条声并自动保存 · 试听音量随当前档位变化", s);
+
+        float lx = panel.x + 32f * s;
+        float lw = pw - 64f * s;
+        float y = panel.y + 114f * s;
+        string[] labels = { "背景音乐", "环境天气", "电机载具", "事件音效", "界面提示" };
+        string[] descs = { "配乐与情绪氛围层", "雨声·雷声·街道环境层", "电机链条与加速制动声", "碰撞·扫码·遭遇提示", "点击·确认·快门提示音" };
+        for (int i = 0; i < AudioDirector.BusIds.Length; i++)
+        {
+            string bus = AudioDirector.BusIds[i];
+            int pct = GetBusVolumePercent(bus);
+            float gain = AudioDirector.GetBusUserGain(bus);
+
+            Label(new Rect(lx, y + 8f * s, 122f * s, 26f * s), labels[i], _rowTitle);
+            Label(new Rect(lx, y + 34f * s, 176f * s, 18f * s), descs[i], _rowDesc);
+
+            float barX = lx + 188f * s, barY = y + 20f * s, barW = 142f * s, barH = 12f * s;
+            DrawRounded(new Rect(barX, barY, barW, barH), new Color(1f, 1f, 1f, 0.10f), new Color(1f, 1f, 1f, 0.20f), 6f * s);
+            if (gain > 0.001f)
+                DrawRounded(new Rect(barX, barY, barW * gain, barH), Teal, new Color(1f, 1f, 1f, 0.25f), 6f * s);
+
+            if (ActionButton(new Rect(lx + 344f * s, y + 6f * s, 46f * s, 38f * s), "-", false))
+                AdjustBusVolumePercent(bus, -5);
+            Label(new Rect(lx + 394f * s, y + 6f * s, 70f * s, 38f * s), pct + "%", _body);
+            if (ActionButton(new Rect(lx + 468f * s, y + 6f * s, 46f * s, 38f * s), "+", false))
+                AdjustBusVolumePercent(bus, 5);
+            if (ActionButton(new Rect(lx + 528f * s, y + 6f * s, 92f * s, 38f * s), "试听", true))
+            {
+                bool ok = PreviewBusAudio(bus);
+                ShowNotice(ok ? ("正在试听：" + labels[i] + "（当前 " + GetBusVolumePercent(bus) + "%）") : ("试听素材未加载：" + labels[i]));
+            }
+
+            y += 72f * s;
+        }
+
+        DrawRect(new Rect(lx, y + 4f * s, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
+        Label(new Rect(lx, y + 12f * s, lw, 20f * s), FitText(_smallMuted, "有效总线电平 = 设计基准 × 滑块倍率（上限 1.0，不会顶破混音余量）；M 键全局静音仍然优先生效。", lw), _smallMuted);
+
+        float by = panel.yMax - 60f * s;
+        if (ActionButton(new Rect(lx, by, 168f * s, 40f * s), "恢复全部默认", false))
+        {
+            AudioDirector.ResetBusUserGains();
+            ShowNotice("五条总线已恢复默认电平");
+        }
+        if (ActionButton(new Rect(lx + 180f * s, by, 168f * s, 40f * s), M0Sfx.Muted ? "取消全局静音" : "开启全局静音", false))
+            ToggleMuteSetting();
+        if (ActionButton(new Rect(panel.xMax - 32f * s - 330f * s, by, 156f * s, 40f * s), "返回设置", false))
+            OpenSettingsPanel();
+        if (ActionButton(new Rect(panel.xMax - 32f * s - 160f * s, by, 160f * s, 40f * s), "完成关闭", true))
             ClosePanel();
     }
 
@@ -1620,7 +1760,9 @@ public sealed class GameMenuController : MonoBehaviour
             {
                 string k = e.Key as string;
                 if (string.IsNullOrEmpty(k)) continue;
-                if (k.StartsWith("SZDQ_", StringComparison.OrdinalIgnoreCase) && k != MenuProbeEnv && k != MenuTourEnv)
+                if (k.StartsWith("SZDQ_", StringComparison.OrdinalIgnoreCase) && k != MenuProbeEnv && k != MenuTourEnv
+                        && !string.Equals(k, "SZDQ_EXP_EVIDENCE", StringComparison.OrdinalIgnoreCase)
+                        && !string.Equals(k, "SZDQ_MAINLINE_EVIDENCE", StringComparison.OrdinalIgnoreCase))
                     return true;
             }
         }

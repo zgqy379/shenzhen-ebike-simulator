@@ -95,7 +95,7 @@ public sealed class CityStreetLife : MonoBehaviour
             p.dir = (i % 3 == 0) ? -1f : 1f;
             p.speed = 1.05f + Rng() * 0.55f;
             p.phase = Rng() * 6.2831853f;
-            p.height = 0.84f + Rng() * 0.10f;
+            p.height = 0.80f + Rng() * 0.10f;
             p.sway = Rng() * 0.4f;
             p.modelName = lib.pedestrianNames[mi];
 
@@ -122,10 +122,11 @@ public sealed class CityStreetLife : MonoBehaviour
                     if (um == null || !um.HasProperty("_BaseColor")) continue;
                     Color col = um.GetColor("_BaseColor");
                     float lum = col.r * 0.3f + col.g * 0.59f + col.b * 0.11f;
+                    // 2026-12-23 W-ART-10 降噪：进一步降饱和 62% / 压暗 28%，避免 Q 版橙黄亮色与写实向街道抢视线
                     um.SetColor("_BaseColor", new Color(
-                        Mathf.Lerp(col.r, lum, 0.34f) * 0.80f,
-                        Mathf.Lerp(col.g, lum, 0.34f) * 0.80f,
-                        Mathf.Lerp(col.b, lum, 0.34f) * 0.80f, col.a));
+                        Mathf.Lerp(col.r, lum, 0.62f) * 0.72f,
+                        Mathf.Lerp(col.g, lum, 0.62f) * 0.72f,
+                        Mathf.Lerp(col.b, lum, 0.62f) * 0.72f, col.a));
                 }
             }
             if (inst.GetComponentInChildren<SkinnedMeshRenderer>(true) != null) SkeletalCount++;
@@ -272,6 +273,22 @@ public sealed class CityStreetLife : MonoBehaviour
         Quaternion rot = Quaternion.LookRotation(dirVec, Vector3.up) * Quaternion.Euler(0f, 0f, sway);
         p.holder.position = new Vector3(p2.x, 0.03f + bob, p2.y);
         p.holder.rotation = rot;
+    }
+
+    /// <summary>供主线碰撞判定读取当前画面可见行人的世界位置（只读采样）。</summary>
+    public int CollectPedestrianPositions(List<Vector3> output)
+    {
+        int n = 0;
+        for (int i = 0; i < _peds.Count; i++)
+        {
+            Ped p = _peds[i];
+            if (p != null && p.holder != null && p.holder.gameObject.activeInHierarchy)
+            {
+                if (output != null) output.Add(p.holder.position);
+                n++;
+            }
+        }
+        return n;
     }
 
     private static float Rng()

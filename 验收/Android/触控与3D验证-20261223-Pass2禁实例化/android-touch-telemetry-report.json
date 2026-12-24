@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-23T16:13:03",
+  "apk": "C:\\szdq-build\\game-60fix\\Build\\AndroidMultiArch\\ShenzhenEbikeSim-arm64-x86_64.apk",
+  "outDir": "E:\\深圳电鸡模拟器\\验收\\Android\\触控与3D验证-20261223-Pass2禁实例化",
+  "checks": {},
+  "pass": false,
+  "touchLoopPass": false,
+  "render3dPass": false,
+  "fatal": "never reached City with touch layer rects",
+  "installResult": "Performing Streamed Install\r\nSuccess",
+  "inputMotionEventSupported": true,
+  "menuAttempts": [
+    {
+      "type": "keyevent-8",
+      "atSec": 92.1
+    },
+    {
+      "type": "keyevent-8",
+      "atSec": 133.7
+    },
+    {
+      "type": "keyevent-8",
+      "atSec": 179.7
+    },
+    {
+      "type": "keyevent-8",
+      "atSec": 226.2
+    }
+  ],
+  "menuReadyElapsedSec": 15.6,
+  "elapsedToCityRectsSec": 361.6,
+  "summaryLogInfo": "logcat-summary.txt lines=208 droppedBySecretScan=0",
+  "logcatTotalLines": 1718,
+  "totalElapsedSec": 361.6
+}

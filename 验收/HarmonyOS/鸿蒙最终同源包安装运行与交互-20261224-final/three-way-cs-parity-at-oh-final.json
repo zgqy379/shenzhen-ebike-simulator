@@ -1,0 +1,14 @@
+{
+  "totalCsMain": 172,
+  "totalCsAndroidMirror": 171,
+  "totalCsOhMirror": 172,
+  "nonEditorCsCount": 125,
+  "mainVsAndroidNonEditorDiffs": [],
+  "mainVsOhNonEditorDiffs": [],
+  "mainVsAndroidAllCsDiffs": [
+    "Editor/TakeoverOpenHarmonyRunner.cs",
+    "Editor/WinEventProbe.cs"
+  ],
+  "mainVsOhAllCsDiffs": [],
+  "note": "mainHas Editor/TakeoverOpenHarmonyRunner.cs etc.; AndroidMirror and OHMirror have own mirror Editor scripts — non-Editor runtime .cs compared under same Assets/ relative path."
+}

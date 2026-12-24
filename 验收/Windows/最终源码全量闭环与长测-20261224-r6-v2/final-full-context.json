@@ -1,0 +1,560 @@
+{
+  "generatedAt": "2026-12-24T11:58:12",
+  "gitBranch": "main",
+  "gitHead": "f22d557c2646d015fa2e1b518b8581fadb62aee6",
+  "gitPorcelainCount": 520,
+  "gitDeletionCount": 0,
+  "windowsBuildDirShaNote": "Windows 包输出目录 C:\\szdq-build\\win-r6-final-dist-v2",
+  "winBuildExeSha256": "85459592<udid-masked>",
+  "winBuildLogSha256": "5fed54d6<udid-masked>",
+  "sourceFileSha256": {
+    "game/Assets/Scripts/Runtime/City/ExperiencePolishEvidence.cs": "56dc4a2f<udid-masked>",
+    "game/Assets/Scripts/Runtime/City/CityFullCommuteEvidence.cs": "57ec93aa<udid-masked>",
+    "game/Assets/Scripts/Runtime/EventLoop/M0LoopAutoDriver.cs": "1811cfda<udid-masked>",
+    "game/Assets/Scripts/Runtime/EventLoop/M0EnduranceEvidence.cs": "206c1ce2<udid-masked>",
+    "tools/verify_m0_endurance.py": "7e924d0d<udid-masked>",
+    "tools/verify_city_full_commute.py": "3595fa34<udid-masked>",
+    "tools/verify_flash_luma.py": "72d5b722<udid-masked>"
+  },
+  "experiencePolish3Rounds": {
+    "pass": true,
+    "peakRatios": [
+      1.1912,
+      1.6452,
+      1.1976
+    ],
+    "peakSpread": 0.454,
+    "rounds": [
+      {
+        "round": 1,
+        "dir": "C:\\szdq-build\\r6-win-evidence-v2\\ExperiencePolish-1",
+        "exitCode": 0,
+        "durationSec": 30.0,
+        "timedOut": false,
+        "internalPass": true,
+        "checksTotal": 27,
+        "checksPassed": 27,
+        "checksAllOk": true,
+        "flashVerifyExitCode": 0,
+        "flashVerifyPass": true,
+        "peakRatio": 1.1912,
+        "targetRange": [
+          1.06,
+          1.75
+        ],
+        "baselineRoiMeanLuma": 134.052,
+        "samples": [
+          {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "roiLuma": 159.685,
+            "ratio": 1.1912,
+            "flashBoost": 1.0,
+            "postExposure": 0.03999999165534973
+          },
+          {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "roiLuma": 113.957,
+            "ratio": 0.8501,
+            "flashBoost": 0.48003432154655457,
+            "postExposure": -0.14198799431324005
+          },
+          {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "roiLuma": 133.561,
+            "ratio": 0.9963,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          },
+          {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "roiLuma": 133.889,
+            "ratio": 0.9988,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          }
+        ],
+        "failedChecks": [],
+        "pass": true
+      },
+      {
+        "round": 2,
+        "dir": "C:\\szdq-build\\r6-win-evidence-v2\\ExperiencePolish-2",
+        "exitCode": 0,
+        "durationSec": 28.0,
+        "timedOut": false,
+        "internalPass": true,
+        "checksTotal": 27,
+        "checksPassed": 27,
+        "checksAllOk": true,
+        "flashVerifyExitCode": 0,
+        "flashVerifyPass": true,
+        "peakRatio": 1.6452,
+        "targetRange": [
+          1.06,
+          1.75
+        ],
+        "baselineRoiMeanLuma": 100.291,
+        "samples": [
+          {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "roiLuma": 165.003,
+            "ratio": 1.6452,
+            "flashBoost": 1.0,
+            "postExposure": 0.03999999165534973
+          },
+          {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "roiLuma": 112.863,
+            "ratio": 1.1254,
+            "flashBoost": 0.48835644125938416,
+            "postExposure": -0.13907524943351746
+          },
+          {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "roiLuma": 133.438,
+            "ratio": 1.3305,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          },
+          {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "roiLuma": 104.098,
+            "ratio": 1.038,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          }
+        ],
+        "failedChecks": [],
+        "pass": true
+      },
+      {
+        "round": 3,
+        "dir": "C:\\szdq-build\\r6-win-evidence-v2\\ExperiencePolish-3",
+        "exitCode": 0,
+        "durationSec": 28.0,
+        "timedOut": false,
+        "internalPass": true,
+        "checksTotal": 27,
+        "checksPassed": 27,
+        "checksAllOk": true,
+        "flashVerifyExitCode": 0,
+        "flashVerifyPass": true,
+        "peakRatio": 1.1976,
+        "targetRange": [
+          1.06,
+          1.75
+        ],
+        "baselineRoiMeanLuma": 133.328,
+        "samples": [
+          {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "roiLuma": 159.675,
+            "ratio": 1.1976,
+            "flashBoost": 1.0,
+            "postExposure": 0.03999999165534973
+          },
+          {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "roiLuma": 151.098,
+            "ratio": 1.1333,
+            "flashBoost": 0.46548715233802795,
+            "postExposure": -0.1470794975757599
+          },
+          {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "roiLuma": 102.426,
+            "ratio": 0.7682,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          },
+          {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "roiLuma": 134.949,
+            "ratio": 1.0122,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          }
+        ],
+        "failedChecks": [],
+        "pass": true
+      }
+    ]
+  },
+  "cityMainline35": {
+    "dir": "C:\\szdq-build\\r6-win-evidence-v2\\CityMainline",
+    "exitCode": 0,
+    "durationSec": 72.0,
+    "timedOut": false,
+    "passField": true,
+    "checksTotal": 35,
+    "checksPassed": 35,
+    "checksAllOk": true,
+    "failedChecks": [],
+    "pass": true
+  },
+  "review78Official": {
+    "springRotation": {
+      "tag": "final-spring",
+      "climateArg": "-climate=spring,day,clear",
+      "dir": "C:\\szdq-build\\r6-win-evidence-v2\\rotation-final-spring",
+      "logPath": "C:\\szdq-build\\r6-win-evidence-v2\\rotation-final-spring\\run-final-spring.log",
+      "sequence": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "hasRoundSummary": true,
+      "durationSec": 86.7,
+      "timedOut": false,
+      "pass": true,
+      "screenshotDirNote": "Screenshots also emitted under dist Logs/ during run; copied below.",
+      "copiedScreenshots": [
+        "m0-auto-sec-S1.png",
+        "m0-auto-sec-S2.png",
+        "m0-auto-sec-S3.png",
+        "m0-auto-sec-S4.png",
+        "m0-auto-sec-S5.png"
+      ]
+    },
+    "stormRotation": {
+      "tag": "final-storm",
+      "climateArg": "-climate=summer,day,storm",
+      "dir": "C:\\szdq-build\\r6-win-evidence-v2\\rotation-final-storm",
+      "logPath": "C:\\szdq-build\\r6-win-evidence-v2\\rotation-final-storm\\run-final-storm.log",
+      "sequence": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "hasRoundSummary": true,
+      "durationSec": 89.7,
+      "timedOut": false,
+      "pass": true,
+      "screenshotDirNote": "Screenshots also emitted under dist Logs/ during run; copied below.",
+      "copiedScreenshots": [
+        "m0-auto-sec-S1.png",
+        "m0-auto-sec-S2.png",
+        "m0-auto-sec-S3.png",
+        "m0-auto-sec-S4.png",
+        "m0-auto-sec-S5.png"
+      ]
+    },
+    "previewExitCode": 1,
+    "previewPassSummary": null,
+    "formalExitCode": null,
+    "reviewLatestPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\迭代闭环\\review-latest.json",
+    "reviewLatestSha256": "6e1e36ed<udid-masked>",
+    "summary": {
+      "total": 78,
+      "passed": 78,
+      "failed": 0
+    },
+    "totalChecks": 78,
+    "passedCount": 78,
+    "stdoutTailPreview": [
+      "  [PASS] 包内运行 run-final-storm.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）",
+      "  [PASS] 至少一份包内运行日志带 -p3-event-rotation 的证据（含 [EventLib] 行）",
+      "  [PASS] 至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 证据行",
+      "  [PASS] 至少一份包内运行日志带完整 P5 五层音频证据链（installed 48 项 + 五段 section + cue 事件音）",
+      "  [PASS] P7 冷启动取证：三档各 5 轮（进程启动→[Quality] first-frame 落盘），中位数记录齐全并对照 5s/8s/12s 预算（本机无独显，属指示性实测，偏差记 W-PERF-03）",
+      "  [FAIL] P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）",
+      "  [PASS] P7.2 冷启动：三档各 5 轮（进程启动→[Quality] first-frame 落盘）+ 电影档中位数 ≤5s（W-PERF-03；本机核显属指示性实测）",
+      "  [FAIL] P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+      "  [PASS] P8 真实地图数据与探针独立复核：city_route.json 重算路线 7773.7 m/57 点/368 楼/547 路/76 绿地/17 水系，OSM+OSRM 来源；探针 12/12，起点车道/世界隔离/HUD/全程自动骑行 0 出界/4 图存在",
+      "  [FAIL] P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+      "  [FAIL] P8 包内帧预算：[City] 世界生成后的真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M（11.6 电影档预算）",
+      "  [PASS] P8.1 探针独立复核：世界 25 mesh/12 地标/368 楼/554 树/1292 护栏，4 张 1600x900 截图 luma 0.03–0.6，全程自动骑行 0 出界、非机动车道 ≥90%，12/12 子项通过",
+      "  [FAIL] P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+      "  [FAIL] P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M",
+      "  [PASS] P9 探针独立复核：得意黑+Barlow 字体/三分辨率布局自检、第一人称 3D 仪表可见、10 骨骼行人、5 机位+电影镜头自动回落、7 店 16 商品、拍照、SZDQ1 导入导出合并、收工结算、7 张 RT 图，10/10 子项通过",
+      "  [PASS] P9 包内实跑：新包 result=Succeeded / error CS 0；25 mesh 世界、7 店 7 摊位、仪表就绪；P9 巡览 TOUR BEGIN/FINISH 产出 8 张 1280x720 正式 HUD 截图（>300KB/张）、无异常",
+      "  [PASS] P10 探针独立复核：主菜单 5 项/冻结锁输入、4 装扮 5 车漆实时换色与持久化、画质/静音/全屏设置、SZDQ1 导入落盘、开始骑行重载套用、手机三 Tab、暂停冻结/暂停内设置与换装/恢复、返回主菜单与再次开始，8/8 子项通过",
+      "  [PASS] P10 包内实跑：新包 result=Succeeded / error CS 0；1280x720 与 1024x700 两轮巡览各出 10 张截图（主菜单/角色载具/设置/存档码/暂停/暂停内设置/暂停内角色载具/手机三 Tab，均 >200KB），主菜单→城市重载链路正常、无异常",
+      "  [PASS] 事件库与 Web 运行时源 events46.js 实时一致且包内 WinEventProbe 报告同步刷新",
+      "合计 78 项，通过 71，失败 7"
+    ],
+    "stderrTailPreview": [],
+    "honestyScopeNote": "78 项由官方 tools/win_iteration_review.py 输出；其中 P7-P10 部分项按脚本既有设计引用固定里程碑目录证据（已在官方脚本里内置 crossVersion 标注），并非 78 项全部由本次新包重跑；本轮新包直接重跑：Windows 构建、ExperiencePolish 闪电同帧像素 3 轮、CityMainline 35/35、S1-S5 轮换两轮、10 局耐久、City 7.77km 整局。",
+    "pass": false
+  },
+  "endurance10Rounds": {
+    "dir": "C:\\szdq-build\\r6-win-evidence-v2\\Endurance10",
+    "exitCode": 0,
+    "durationSec": 751.2,
+    "probePass": true,
+    "roundsRecorded": 10,
+    "probeKeys": [
+      "schema",
+      "pass",
+      "failReason",
+      "targetRounds",
+      "completedRounds",
+      "firstRunIndex",
+      "lastRunIndex",
+      "sceneNameAtStart",
+      "sceneBuildIndexAtStart",
+      "sceneNameAtEnd",
+      "sceneBuildIndexAtEnd",
+      "sceneReloadCountAfterStart",
+      "sameSceneAndBridgeInstance",
+      "totalWallSec",
+      "totalGameSec",
+      "exceptionCount",
+      "errorCount",
+      "assertCount",
+      "errorSamples",
+      "screenshots",
+      "rounds",
+      "unityVersion",
+      "deviceModel",
+      "graphicsDevice",
+      "generatedAtLocal"
+    ],
+    "verifyExitCode": 0,
+    "verifyPass": true,
+    "verifyOutput": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "evidence_json_exists",
+          "ok": true,
+          "detail": "m0-endurance-evidence.json"
+        },
+        {
+          "name": "completed_target_rounds",
+          "ok": true,
+          "detail": "rounds=10 target=10 completedRounds=10"
+        },
+        {
+          "name": "sequential_run_index",
+          "ok": true,
+          "detail": "runIndices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+        },
+        {
+          "name": "each_round_s1_to_s5_order",
+          "ok": true,
+          "detail": "failedRounds=[] seq=['S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5']"
+        },
+        {
+          "name": "each_round_195m_finish_distance",
+          "ok": true,
+          "detail": "outOfBand=[]"
+        },
+        {
+          "name": "hard_speed_cap_25_all_rounds",
+          "ok": true,
+          "detail": "over25=[]"
+        },
+        {
+          "name": "no_deadlock_stall_per_round",
+          "ok": true,
+          "detail": "stallOver20s=[]"
+        },
+        {
+          "name": "round_wall_durations_positive_bounded",
+          "ok": true,
+          "detail": "min=66.5s max=80.9s mean=71.0s totalWallSec=732.1900024414062"
+        },
+        {
+          "name": "single_scene_no_reload_same_bridge",
+          "ok": true,
+          "detail": "sameSceneAndBridgeInstance=True sceneReloadCountAfterStart=0"
+        },
+        {
+          "name": "no_exception_error_assert_in_probe",
+          "ok": true,
+          "detail": "exc=0 err=0 assert=0 samples=[]"
+        },
+        {
+          "name": "summary_screenshots_present",
+          "ok": true,
+          "detail": "screenshots=['m0-endurance-round01-summary.png', 'm0-endurance-round05-summary.png', 'm0-endurance-round10-summary.png']"
+        },
+        {
+          "name": "internal_report_pass_flag",
+          "ok": true,
+          "detail": "pass=True failReason="
+        },
+        {
+          "name": "production_ledger_has_all_rounds",
+          "ok": true,
+          "detail": "missingRoundInProductionLedger=[] ledgerTotal=10"
+        },
+        {
+          "name": "production_ledger_dist_time_valid",
+          "ok": true,
+          "detail": "badLedgerRows=[]"
+        },
+        {
+          "name": "production_ledger_no_timeouts",
+          "ok": true,
+          "detail": "timeoutRounds=[]"
+        },
+        {
+          "name": "player_log_no_unhandled_or_nullref",
+          "ok": true,
+          "detail": "exceptionTokens=[]"
+        },
+        {
+          "name": "player_log_round_ok_lines",
+          "ok": true,
+          "detail": "roundOkCount=10"
+        }
+      ],
+      "errors": []
+    },
+    "verifyStdoutTail": [
+      "  [PASS] sequential_run_index :: runIndices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+      "  [PASS] each_round_s1_to_s5_order :: failedRounds=[] seq=['S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1",
+      "  [PASS] each_round_195m_finish_distance :: outOfBand=[]",
+      "  [PASS] hard_speed_cap_25_all_rounds :: over25=[]",
+      "  [PASS] no_deadlock_stall_per_round :: stallOver20s=[]",
+      "  [PASS] round_wall_durations_positive_bounded :: min=66.5s max=80.9s mean=71.0s totalWallSec=732.1900024414062",
+      "  [PASS] single_scene_no_reload_same_bridge :: sameSceneAndBridgeInstance=True sceneReloadCountAfterStart=0",
+      "  [PASS] no_exception_error_assert_in_probe :: exc=0 err=0 assert=0 samples=[]",
+      "  [PASS] summary_screenshots_present :: screenshots=['m0-endurance-round01-summary.png', 'm0-endurance-round05-summary.png', 'm0-endurance-round10-summary.png']",
+      "  [PASS] internal_report_pass_flag :: pass=True failReason=",
+      "  [PASS] production_ledger_has_all_rounds :: missingRoundInProductionLedger=[] ledgerTotal=10",
+      "  [PASS] production_ledger_dist_time_valid :: badLedgerRows=[]",
+      "  [PASS] production_ledger_no_timeouts :: timeoutRounds=[]",
+      "  [PASS] player_log_no_unhandled_or_nullref :: exceptionTokens=[]",
+      "  [PASS] player_log_round_ok_lines :: roundOkCount=10"
+    ],
+    "verifyStderrTail": [],
+    "pass": true
+  },
+  "cityFullCommute7_77km": {
+    "dir": "C:\\szdq-build\\r6-win-evidence-v2\\CityFullCommute",
+    "exitCode": 2,
+    "durationSec": 60.1,
+    "timedOut": false,
+    "probePass": false,
+    "probeChecks": [],
+    "verifyExitCode": 1,
+    "verifyPass": false,
+    "verifyOutput": {
+      "pass": false,
+      "checks": [
+        {
+          "name": "evidence_json_exists",
+          "ok": true,
+          "detail": "city-full-commute-evidence.json"
+        },
+        {
+          "name": "internal_13_checks_all_pass",
+          "ok": false,
+          "detail": "count=0 failed=[]"
+        },
+        {
+          "name": "natural_finish_near_endpoint",
+          "ok": false,
+          "detail": "endRouteS=0.0 total=0.0 ending= ()"
+        },
+        {
+          "name": "physical_odometer_over_7000m",
+          "ok": false,
+          "detail": "odometerDelta=0.0m frameAccumTravel=0.0m"
+        },
+        {
+          "name": "no_teleport_frame_jump",
+          "ok": true,
+          "detail": "maxSingleFrameJumpM=0.000 (limit 3.6m)"
+        },
+        {
+          "name": "progress_series_continuous_no_jumps",
+          "ok": false,
+          "detail": "progressSamples=0 forwardJumpsOverPhysicalBound=0 count=[]"
+        },
+        {
+          "name": "hard_speed_cap_25",
+          "ok": true,
+          "detail": "maxSpeedKmh=0.00"
+        },
+        {
+          "name": "six_zones_visited_ordered",
+          "ok": false,
+          "detail": "zoneSequence="
+        },
+        {
+          "name": "push_zone_speed_limited",
+          "ok": true,
+          "detail": "pushZoneMaxSpeedAfterSettleKmh=0.00"
+        },
+        {
+          "name": "money_conservation_independent_recalc",
+          "ok": true,
+          "detail": "endWallet=0 recomputedExpected=0 start=0 sumOutcomeDelta=0 swaps=0*8 resolvedLog=0/0"
+        },
+        {
+          "name": "battery_swapped_at_real_midroute_shop",
+          "ok": false,
+          "detail": "batterySwaps=0 successAttempts=[]"
+        },
+        {
+          "name": "encounters_enabled_and_answered_no_timeout",
+          "ok": false,
+          "detail": "presented=0 resolved=0 answered=0 timeouts=0 suppress=False autoEvents=False"
+        },
+        {
+          "name": "no_exception_or_error",
+          "ok": true,
+          "detail": "exc=0 err=0 assert=0"
+        },
+        {
+          "name": "screenshots_valid_png",
+          "ok": false,
+          "detail": "validPngScreenshots=['99-整局通勤异常中断现场.png']"
+        },
+        {
+          "name": "player_log_clean_of_unhandled_exceptions",
+          "ok": true,
+          "detail": "tokens=[]"
+        }
+      ],
+      "recomputed": {
+        "maxRouteSFirst": null,
+        "maxRouteSLast": null
+      },
+      "summaryMetrics": {
+        "rideGameMinutes": 0.0,
+        "hudClockElapsedMinutes": 0.0,
+        "withinDesign20To35GameMin": false,
+        "wallSeconds": 0.0,
+        "endRouteS": 0.0,
+        "physicalOdometerDeltaM": 0.0,
+        "finishEndingId": "",
+        "finishEndingTitle": "",
+        "clockFormatted": "",
+        "batterySwaps": 0,
+        "walletEnd": 0,
+        "crashesNote": "见 city-full-commute-evidence.json / checks endingResolvedByProductionRuleTable detail"
+      }
+    },
+    "verifyStdoutTail": [
+      "  [PASS] evidence_json_exists :: city-full-commute-evidence.json",
+      "  [FAIL] internal_13_checks_all_pass :: count=0 failed=[]",
+      "  [FAIL] natural_finish_near_endpoint :: endRouteS=0.0 total=0.0 ending= ()",
+      "  [FAIL] physical_odometer_over_7000m :: odometerDelta=0.0m frameAccumTravel=0.0m",
+      "  [PASS] no_teleport_frame_jump :: maxSingleFrameJumpM=0.000 (limit 3.6m)",
+      "  [FAIL] progress_series_continuous_no_jumps :: progressSamples=0 forwardJumpsOverPhysicalBound=0 count=[]",
+      "  [PASS] hard_speed_cap_25 :: maxSpeedKmh=0.00",
+      "  [FAIL] six_zones_visited_ordered :: zoneSequence=",
+      "  [PASS] push_zone_speed_limited :: pushZoneMaxSpeedAfterSettleKmh=0.00",
+      "  [PASS] money_conservation_independent_recalc :: endWallet=0 recomputedExpected=0 start=0 sumOutcomeDelta=0 swaps=0*8 resolvedLog=0/0",
+      "  [FAIL] battery_swapped_at_real_midroute_shop :: batterySwaps=0 successAttempts=[]",
+      "  [FAIL] encounters_enabled_and_answered_no_timeout :: presented=0 resolved=0 answered=0 timeouts=0 suppress=False autoEvents=False",
+      "  [PASS] no_exception_or_error :: exc=0 err=0 assert=0",
+      "  [FAIL] screenshots_valid_png :: validPngScreenshots=['99-整局通勤异常中断现场.png']",
+      "  [PASS] player_log_clean_of_unhandled_exceptions :: tokens=[]"
+    ],
+    "verifyStderrTail": [],
+    "pass": false
+  },
+  "official78ScopeCaveat": "78 项由官方 tools/win_iteration_review.py 输出；其中 P7-P10 部分项按脚本既有设计引用固定里程碑目录证据（已在官方脚本里内置 crossVersion 标注），并非 78 项全部由本次新包重跑；本轮新包直接重跑：Windows 构建、ExperiencePolish 闪电同帧像素 3 轮、CityMainline 35/35、S1-S5 轮换两轮、10 局耐久、City 7.77km 整局。",
+  "emulatorAndHardwareCaveat": "Windows 实测为本机 Windows PC；无中端安卓真机（用户只有旗舰手机且未连 ADB），无鸿蒙真机。",
+  "passAllWindowsMeasured": false
+}

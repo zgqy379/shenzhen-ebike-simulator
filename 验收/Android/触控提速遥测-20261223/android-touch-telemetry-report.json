@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-23 02:47:48",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "city.enteredAndTouchLayerRectsLogged",
+      "ok": true,
+      "detail": "inCity=True menuDetected=True elapsedBeforeCitySec=227"
+    },
+    {
+      "name": "noFatalException",
+      "ok": false,
+      "detail": "not all arguments converted during string formatting"
+    }
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 12247\r\nWaitTime: 12273\r\nComplete\r\n",
+  "menuDetected": true,
+  "touchAlreadyInCityBeforeTap": false,
+  "touchLayerCenter": [
+    1189,
+    631
+  ],
+  "framebufferSize": [
+    1280,
+    720
+  ],
+  "touchTelemetry": {
+    "samples": 2,
+    "peakSpeedKmh": 3.11,
+    "maxDistM": 0.29,
+    "batteryStartAndEnd": [
+      40.0,
+      40.0
+    ],
+    "speedSeriesSample": [
+      0.0,
+      3.11
+    ],
+    "distSeriesSample": [
+      0.0,
+      0.29
+    ]
+  },
+  "touchButtonLumBefore": 60.11,
+  "touchButtonLumDuring": 60.11,
+  "touchButtonRgbBefore": [
+    53.1,
+    62.4,
+    66.6
+  ],
+  "touchButtonRgbDuring": [
+    53.1,
+    62.4,
+    66.6
+  ],
+  "touchLoopPass": false,
+  "fatal": "not all arguments converted during string formatting",
+  "pass": false
+}

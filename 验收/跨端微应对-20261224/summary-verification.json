@@ -1,0 +1,244 @@
+{
+  "pass": true,
+  "suiteCount": 15,
+  "suitesPassed": 15,
+  "lfCrViolations": [],
+  "encodingFFFDViolations": [],
+  "gitDeletionCount": 0,
+  "gitStatusEntriesOfThisTask": [
+    " M .github/workflows/ci-verify.yml",
+    " M game/.gitignore",
+    " M game/Assets/Config/Rules/events_library.json",
+    " M game/Assets/Resources/ConfigBundle.json",
+    " M game/Assets/Scripts/Runtime/City/CityHud.cs",
+    " M game/Assets/Scripts/Runtime/City/CityHud.cs.meta",
+    " M web/play/README.md",
+    " M web/play/index.html",
+    " M web/play/src/hud.js",
+    " M web/play/src/main.js",
+    " M web/play/src/sim.js",
+    " M web/play/sw.js",
+    " M 任务看板.md",
+    "?? game/Assets/Scripts/Runtime/City/CityMainlineDirector.cs",
+    "?? game/Assets/Scripts/Runtime/City/CityMainlineDirector.cs.meta",
+    "?? game/Tools/micro-response-selftest/",
+    "?? web/checks/micro-responses-node.mjs",
+    "?? 验收/跨端微应对-20261224/"
+  ],
+  "results": [
+    {
+      "name": "dotnet micro-response-selftest (15)",
+      "cmd": "dotnet run --project game/Tools/micro-response-selftest -c Release -- --out E:\\深圳电鸡模拟器\\验收\\跨端微应对-20261224\\dotnet",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 5.91,
+      "stdoutTail": [
+        "[PASS] tamper.affectsOutcomeTrueRejectedAtLoad — T01 微应对 affectsOutcome 必须为 false（W4 / ES-005）：MR-T01-01",
+        "[PASS] tamper.ES003_emptyMicroResponsesRejectedAtLoad — F02 M1 事件应对数不足 2（choices=0 microResponses=0，违反 ES-003 / 需求 13.3 W4 口径）",
+        "[PASS] organic.ES004_10PoolM1EventsAllTriggeredByNaturalPoolZeroManual — poolHitCount=10/10 missing=none",
+        "[PASS] organic.R01TriggeredByMotorLaneDrivingViolationSnapshot — tag=violation-motor",
+        "[PASS] organic.R06TriggeredByReverseDrivingViolationSnapshot — tag=violation-reverse",
+        "[PASS] organic.ES004_All12M1OrganicallyTriggerableZeroManualTrigger — 10 pool events + R01(motor) + R06(reverse) = 12/12",
+        "========================================",
+        "[micro-selftest] 通过 15 / 15，失败 0"
+      ]
+    },
+    {
+      "name": "node micro-responses-node (24)",
+      "cmd": "node web/checks/micro-responses-node.mjs --out E:\\深圳电鸡模拟器\\验收\\跨端微应对-20261224\\node",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 0.63,
+      "stdoutTail": [
+        "[PASS] parity.perEventAfterAutoResolveAnd5sSim_AvsBIdentical — T01=eq, R06=eq, W01=eq, F01=eq, F02=eq",
+        "[PASS] longRun.AntiVacuous_longModeBActuallyPerformedManyMicro — microCallsB=21",
+        "[PASS] longRun.ES005_2400sNaturalLongCommuteStateIdentical — z=-5580.0m dist=5622.0m wallet=0 bat=94.88 leg=6",
+        "[PASS] longRun.ES005_computeEndingIdentical — ending=ordinary",
+        "[PASS] pwa.cacheVersionBumpedToV17AndCoreIncludesScripts — cache=szdq-web-play-v17",
+        "[PASS] dom.microFeedbackElementAnd48pxTouchTargetPresent — ev-micro-feedback & min-height:48px",
+        "========================================",
+        "[micro-node] 通过 24 / 24，失败 0"
+      ]
+    },
+    {
+      "name": "dotnet mainline-selftest baseline (24)",
+      "cmd": "dotnet run --project game/Tools/mainline-selftest",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 5.35,
+      "stdoutTail": [
+        "  [PASS] sim.lawful.zoneTransitionsAlongRoute — zonesEntered=C1→C2→C3→C4→C5→C6",
+        "  [PASS] sim.lawful.fullRouteDuration20to35Min — simulatedRideMin=24.17",
+        "  [PASS] sim.violation.R01Presented — active=R01 choices=2",
+        "  [PASS] sim.violation.R01FineValues — wallet=-50 fine=1",
+        "  [PASS] sim.violation.R06FineFired — presented=1",
+        "  [PASS] sim.zone.R04ModalShownAndPushZone — zone=C4 active=R04",
+        "  [PASS] sim.timeout.penaltyStillApplied — timeout=True wallet=-50 fine=1",
+        "  [PASS] sim.weather.dirtyFlagsAndBatteryDelta"
+      ]
+    },
+    {
+      "name": "node sim-rules-node baseline (25)",
+      "cmd": "node web/checks/sim-rules-node.mjs",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 1.54,
+      "stdoutTail": [
+        "[PASS] longRun.A_noSwapDrainsBatteryAndForcesWalking — 40% 电在 4319 m 耗尽归零；不换电全程用时 37.6 分钟（>35 分钟惩罚成立）",
+        "[PASS] longRun.B_paidSwapEnables20to35minCompletion — 付费换电 1 次后全程 23.01 分钟，到达电量 59.2%，结局=体面的一天",
+        "[PASS] longRun.B_exactPaidMoneyConservation — 起始 ¥50 → 终点 ¥42，换电 1 次×¥8 理论钱包 ¥42（无白送）",
+        "[PASS] longRun.C_autoEventsPacingHumanReadable — 开启自动事件整局共触发/解决 34 次（要求 15–65 次区间，不再 160+ 轰炸），主动作答 34 次",
+        "[PASS] longRun.C_autoEventsFinishesWithValidEndingAndTime — 结局=平凡的一天（ordinary），rideSec=25.21 分钟，换电 1 次，钱包 ¥20，心态 100",
+        "[PASS] longRun.throttleOnlyWoodenDoesNotGetDecentForFree — 木头人（从不做选择/不换电）结局=平凡的一天，电量=0.0%，罚款=1，推车=true",
+        "[PASS] swap.batterySwapEventDeliveredToSubscribers — fired=1 cost=8 r={\"ok\":true,\"cost\":8,\"battery\":100,\"wallet\":42,\"swaps\":1}",
+        "SUMMARY: 25/25 PASS, fail=0 -> E:\\深圳电鸡模拟器\\验收\\Web\\Node规则回归-20261223"
+      ]
+    },
+    {
+      "name": "dotnet events-selftest baseline (386)",
+      "cmd": "dotnet run --project game/Tools/events-selftest",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 5.15,
+      "stdoutTail": [
+        "[事件自检] game 目录：E:\\深圳电鸡模拟器\\game",
+        "[事件自检] 配置来源：E:\\深圳电鸡模拟器\\game\\Assets\\Config",
+        "[事件自检] 通过 386 项，失败 0 项。",
+        "[事件自检] 上游配置诊断 0 条（数据侧待收敛，不计入框架失败）：",
+        "[事件自检] 证据写入 E:\\深圳电鸡模拟器\\game\\Logs\\m1-events.json"
+      ]
+    },
+    {
+      "name": "dotnet agents-selftest baseline (82)",
+      "cmd": "dotnet run --project game/Tools/agents-selftest",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 4.58,
+      "stdoutTail": [
+        "[Agent 自检] game 目录：E:\\深圳电鸡模拟器\\game",
+        "[Agent 自检] 配置来源：E:\\深圳电鸡模拟器\\game\\Assets\\Config",
+        "[Agent 自检] 通过 82 项，失败 0 项。",
+        "[Agent 自检] 上游配置诊断 0 条（数据侧待收敛，不计入框架失败）。",
+        "[Agent 自检] 证据写入 E:\\深圳电鸡模拟器\\game\\Logs\\m1-agents.json"
+      ]
+    },
+    {
+      "name": "dotnet selfcheck baseline (266)",
+      "cmd": "dotnet run --project game/Tools/selfcheck/SelfCheck.csproj",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 4.68,
+      "stdoutTail": [
+        "[自检] game 目录：E:\\深圳电鸡模拟器\\game",
+        "[自检] 通过 266 项，失败 0 项。"
+      ]
+    },
+    {
+      "name": "verify_m1_config",
+      "cmd": "python tools/verify_m1_config.py --root .",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 0.77,
+      "stdoutTail": [
+        "  PASS  43 条需求锚点与需求文档逐项一致（docPattern 回读 + docToken 命中 + 期望值表双向核对）",
+        "  PASS  18 条假设值全部带「待引擎实测」标记与待测项；Tuning 的 origin 取值合法",
+        "  PASS  扫描 775 个 .meta：guid 合法（32 位十六进制或团结 56 位 Base64）且仓库内唯一；新建目录每个文件与文件夹都有 .meta",
+        "  PASS  web/src/params.js 的 10 个共有锚点与需求文档一致，无冲突；web 独有的实现参数已列为假设值",
+        "",
+        "NOTE  web 独有、需求文档未给值的实现参数（turnRadiusGain / wheelRadius / drag / rainAmount / wetness / fogFar / lampBoost / ambientBoost）在 Tuning 里均标为 pending_engine_calibration。",
+        "",
+        "== 结果：全部通过 =="
+      ]
+    },
+    {
+      "name": "verify_city_m1_outcomes_parity",
+      "cmd": "python tools/verify_city_m1_outcomes_parity.py",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 0.37,
+      "stdoutTail": [
+        "PASS：12 个 M1 事件分支 status/wallet/time 与 Web getChoiceOutcomes 完全一致（比对 60 个数值）"
+      ]
+    },
+    {
+      "name": "verify_meta_guids",
+      "cmd": "python tools/verify_meta_guids.py --root .",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 4.45,
+      "stdoutTail": [
+        "资产 guid 卫生检查：.meta 728 个；非 hex32 0；缺 guid 0；重复 guid 0 组",
+        "  PASS 悬空 guid 引用 0 处（遗留豁免 37 处：AssetChainDemo / EB_主角电鸡.prefab）",
+        "== 结果：全部通过 =="
+      ]
+    },
+    {
+      "name": "CI/verify_project.py",
+      "cmd": "python CI/verify_project.py --root .",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 0.54,
+      "stdoutTail": [
+        "[OK]   .github/workflows/web-play.yml 有 runs-on",
+        "[OK]   .github/workflows/web-play.yml 无发布/外部副作用动作",
+        "[OK]   .github/workflows/web-play.yml 含缓存步骤",
+        "[OK]   .github/workflows/webgl.yml 有 runs-on",
+        "[OK]   .github/workflows/webgl.yml 无发布/外部副作用动作",
+        "[OK]   .github/workflows/webgl.yml 含缓存步骤",
+        "",
+        "汇总：OK 28 / WARN 0 / FAIL 0"
+      ]
+    },
+    {
+      "name": "verify_no_secrets --self-test",
+      "cmd": "python tools/verify_no_secrets.py --self-test",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 0.54,
+      "stdoutTail": [
+        "PASS self-test：10 个正反例全部符合预期（检出与放行规则有效）"
+      ]
+    },
+    {
+      "name": "verify_no_secrets --root .",
+      "cmd": "python tools/verify_no_secrets.py --root .",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 8.01,
+      "stdoutTail": [
+        "PASS：扫描 2762 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）"
+      ]
+    },
+    {
+      "name": "roslyn offline full compile (16 groups)",
+      "cmd": "python E:\\深圳电鸡模拟器\\验收\\跨端微应对-20261224\\roslyn_offline_compile.py",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 26.38,
+      "stdoutTail": [
+        "SZDQ.Events                      files=7    rc=0 errorCS=0",
+        "SZDQ.RulesCore                   files=4    rc=0 errorCS=0",
+        "SZDQ.Save                        files=1    rc=0 errorCS=0",
+        "SZDQ.Tests.Shared                files=7    rc=0 errorCS=0",
+        "SZDQ.Tests.EditMode              files=3    rc=0 errorCS=0",
+        "Assembly-CSharp                  files=71   rc=0 errorCS=0",
+        "Assembly-CSharp-Editor           files=46   rc=0 errorCS=0",
+        "OVERALL PASS=True groups=16 totalErrorCS=0 duration=25.9s"
+      ]
+    },
+    {
+      "name": "layout math check",
+      "cmd": "python E:\\深圳电鸡模拟器\\验收\\跨端微应对-20261224\\layout_math_check.py",
+      "exitCode": 0,
+      "pass": true,
+      "durationSec": 0.38,
+      "stdoutTail": [
+        "[PASS] unity.mc0AutoBannerRectFormulaUnchanged — mc=0 仍使用原 74*s 高横幅矩形公式",
+        "[PASS] unity.microButtonHeightEqualsChoiceRow64sAndFitsScreen — matchedCases=10/10",
+        "[PASS] unity.microBannerNoOverlapWithAndroidTouchPadsAt1280x720 — throttle/brake/left/right 重叠面积均为 0",
+        "[PASS] web.threeViewportsBannerAndMicroButtonsClearOfTouchControls — landscape-844x390-touch:btnW=127.5,overlaps={}; portrait-390x844-touch:btnW=106.0,overlaps={}; desktop-1440x810:btnW=184.0,overlaps={}",
+        "OVERALL PASS= True"
+      ]
+    }
+  ]
+}

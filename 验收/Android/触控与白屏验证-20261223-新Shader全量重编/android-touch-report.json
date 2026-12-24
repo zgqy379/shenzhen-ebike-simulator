@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-23 02:35:34",
+  "apk": "E:\\深圳电鸡模拟器\\game\\Build\\Android-60fix\\ShenzhenEbikeSim-arm64-x86_64.apk",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "apk.installSuccess",
+      "ok": true,
+      "detail": "Performing Streamed Install\r\nSuccess"
+    },
+    {
+      "name": "mainMenu.primaryButtonLocated",
+      "ok": false,
+      "detail": "display=720x1280 tealBtnCenter=(None,None) waitedSec=None"
+    },
+    {
+      "name": "touch.layerBootedOnAndroid",
+      "ok": true,
+      "detail": "TouchControls log lines=1 sample=12-22 18:40:02.725  5236  5271 I Tuanjie : [TouchControls] rects GUI/ADB pixels: throttleCenter=(1189,631) brakeCenter=(1040,642) leftCenter=(204,646) rightCenter=(332,646) shopCenter=(1189,512)"
+    },
+    {
+      "name": "touch.throttleRectLogged",
+      "ok": true,
+      "detail": "throttleCenter=(1189,631) brakeCenter=(1040,642) screen=720x1280"
+    },
+    {
+      "name": "touch.throttleProducesPositiveVehicleSpeedTelemetry",
+      "ok": false,
+      "detail": "TouchTelemetry samples=1 peakSpeedKmh=0.00 maxDistM=0.00 tail=[('0.00', '0.00', '40.0')]"
+    },
+    {
+      "name": "touch.buttonVisiblyRenderedInScreenshot",
+      "ok": true,
+      "detail": "throttle pad RGB pressed=[112.5, 167.3, 134.6] before=[112.5, 167.3, 134.6]"
+    },
+    {
+      "name": "render3d.urpLitLinksAndSceneNotWhite",
+      "ok": false,
+      "detail": "uniformExceedLogs=2004 viewport3d meanLuma=255.00 std=0.00 meanRGB=[255.0, 255.0, 255.0]（触控子项 pass=False，3D 单独判定不混淆）"
+    }
+  ],
+  "pass": false,
+  "initialDisplay": [
+    720,
+    1280
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 6918\r\nWaitTime: 6924\r\nComplete\r\n",
+  "landscapeDisplay": [
+    720,
+    1280
+  ],
+  "menuTapMode": "formula-fallback",
+  "formulaMenuBtnCenter": [
+    574,
+    550
+  ],
+  "cityReadyWaitSec": 50,
+  "actualFramebufferSize": [
+    1280,
+    720
+  ],
+  "touchTelemetry": {
+    "samples": 1,
+    "peakSpeedKmh": 0.0,
+    "maxDistM": 0.0,
+    "tail": [
+      [
+        "0.00",
+        "0.00",
+        "40.0"
+      ]
+    ]
+  },
+  "shaderUniformIssuesCount": 2004,
+  "shaderUniformSample": [
+    "12-22 18:39:14.805  5236  5316 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)",
+    "12-22 18:39:14.838  5236  5316 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)",
+    "12-22 18:39:14.870  5236  5316 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)"
+  ],
+  "viewport3dStats": {
+    "meanRgb": [
+      255.0,
+      255.0,
+      255.0
+    ],
+    "meanLuma": 255.0,
+    "meanStddev": 0.0
+  },
+  "render3dPass": false,
+  "touchLoopPass": false
+}

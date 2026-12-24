@@ -18,6 +18,8 @@ export function createPedestrians(scene, { seed = 7788, count = 40 } = {}) {
   const legGeo = new THREE.CapsuleGeometry(0.058, 0.364, 4, 12);
   const legGeo2 = legGeo.clone();
   const armGeo = new THREE.CapsuleGeometry(0.044, 0.352, 4, 10);
+  // 肩关节挂点修正（2026-12-23）：把几何原点移到胶囊顶端（肩部），绕肩旋转而不是绕臂中段旋转，摆臂时肩部绝不脱臼
+  armGeo.translate(0, -0.22, 0);
   const bagGeo = new THREE.BoxGeometry(0.32, 0.4, 0.2);
   const phoneGeo = new THREE.BoxGeometry(0.075, 0.14, 0.016);
   const hairGeo = new THREE.SphereGeometry(0.123, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.56);
@@ -315,18 +317,22 @@ export function createPedestrians(scene, { seed = 7788, count = 40 } = {}) {
       const phoneUp = p.state === 'phone' || (p.state === 'pause' && p.hasPhone);
       const armBob = bob * 0.6;
       const sweepA = sweeping ? Math.sin(time * 5.2 + p.phase) * 0.42 : 0;
-      dummy.position.set(p.x - cosRy * 0.2, yBase + 1.08 + armBob - Math.abs(armSw) * 0.05, p.z + facingZ * (0.03 + Math.sin(armSw) * 0.1));
-      dummy.rotation.set(sweeping ? -0.85 + sweepA : -armSw, ry, 0); dummy.scale.set(1, p.height, 1);
+      // 肩锚点嵌在躯干肩弧内（躯干中心 yBase+0.86*h、肩半径 0.16，肩点取 0.155 横向、1.16 高度），臂端始终留在肩内
+      const shY = yBase + (1.16 - p.stoop * 0.35) * p.height + bob;
+      const shDX = cosRy * 0.155, shDZ = facingZ * 0.02;
+      dummy.position.set(p.x - shDX, shY, p.z - shDZ);
+      dummy.rotation.set(sweeping ? -0.65 + sweepA : -armSw, ry, 0); dummy.scale.set(1, p.height, 1);
       dummy.updateMatrix();
       armL.setMatrixAt(i, dummy.matrix);
       if (phoneUp) {
-        dummy.position.set(p.x + cosRy * 0.16 + sinRy * 0.16, yBase + 1.12 * p.height + bob, p.z + facingZ * 0.2);
-        dummy.rotation.set(-1.15, ry, 0); dummy.scale.set(1, p.height * 0.78, 1);
+        // 看手机时右臂绕右肩关节前抬（底端向胸前摆起），上端保持嵌在右肩
+        dummy.position.set(p.x + shDX * 1.02, shY, p.z + shDZ * 0.5);
+        dummy.rotation.set(-1.05, ry, 0); dummy.scale.set(1, p.height * 0.9, 1);
       } else if (sweeping) {
-        dummy.position.set(p.x + cosRy * 0.17, yBase + 0.86 * p.height + bob, p.z + facingZ * 0.2);
-        dummy.rotation.set(-0.82 - sweepA, ry, 0); dummy.scale.set(1, p.height, 1);
+        dummy.position.set(p.x + shDX, shY, p.z + shDZ);
+        dummy.rotation.set(-0.65 - sweepA, ry, 0); dummy.scale.set(1, p.height, 1);
       } else {
-        dummy.position.set(p.x + cosRy * 0.2, yBase + 1.08 + armBob - Math.abs(armSw) * 0.05, p.z - facingZ * (0.03 + Math.sin(armSw) * 0.1));
+        dummy.position.set(p.x + shDX, shY, p.z + shDZ);
         dummy.rotation.set(armSw, ry, 0); dummy.scale.set(1, p.height, 1);
       }
       dummy.updateMatrix();

@@ -97,6 +97,9 @@ public sealed class EventLibrary
     public readonly List<string> EventCycle = new List<string>();
     public readonly List<string> M1Events = new List<string>();
     public string Source = "unknown";
+    /// <summary>源 JSON 声明的 eventCount / extensionCount（用于与合并后的运行时条数自洽核对）。</summary>
+    public int DeclaredEventCount;
+    public int DeclaredExtensionCount;
 
     public int Count { get { return Events.Count; } }
     public int ChoiceEventCount { get; private set; }
@@ -259,6 +262,8 @@ public sealed class EventLibrary
 
         EventLibrary lib = new EventLibrary();
         lib.Source = root.StringOr("source", string.Empty);
+        lib.DeclaredEventCount = (int)root.NumberOr("eventCount", 0);
+        lib.DeclaredExtensionCount = (int)root.NumberOr("extensionCount", 0);
 
         JsonValue events = root["events"];
         if (events != null && events.Kind == JsonKind.Array)

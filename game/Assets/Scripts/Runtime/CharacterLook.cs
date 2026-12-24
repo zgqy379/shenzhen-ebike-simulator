@@ -47,7 +47,7 @@ namespace SZDQ.Characters
             m.SetFloat("_Metallic", 0f);
             m.SetFloat("_Smoothness", 0.16f);
             m.SetFloat("_Cull", 0f); // 双面：头发/睫毛/裙摆等薄片避免单面剔除破洞
-            m.enableInstancing = true;
+            m.enableInstancing = GpuInstancingPolicy.Enabled;
             m.renderQueue = 2990;
             Cache[src] = m;
             return m;

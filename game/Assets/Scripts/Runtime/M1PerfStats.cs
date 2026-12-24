@@ -169,9 +169,21 @@ public class M1PerfStats : MonoBehaviour, IPerformanceSource
     {
         if (!_running) return;
 
-        _frames++;
         float now = Time.unscaledTime;
         float frameMs = Mathf.Max(0f, Time.unscaledDeltaTime * 1000f);
+        // 与 GraphicsQualityDirector W-PERF-05 首帧/加载卡顿口径（>0.5s）同源：场景构建、管线切换或资源上传造成的单次加载卡顿
+        // 不计入相邻 3s 稳态滚动窗（否则 1.6s 卡顿会让整窗均帧跌到 3fps，掩盖真实稳态帧率），而是从卡顿结束后重开 3s 窗口；
+        // 卡顿帧仍计入会话 60s 汇总（maxMs/P99/1%low 均保留该最差帧，绝不隐藏加载卡顿）。
+        if (frameMs > 500f)
+        {
+            _sessionFrameMs.Add(frameMs);
+            _sessionFrames++;
+            _frames = 0;
+            _windowStart = now;
+            _windowFrameMs.Clear();
+            return;
+        }
+        _frames++;
         _windowFrameMs.Add(frameMs);
         _sessionFrameMs.Add(frameMs);
         _sessionFrames++;

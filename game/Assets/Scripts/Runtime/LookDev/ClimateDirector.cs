@@ -121,9 +121,13 @@ public sealed class ClimateDirector : MonoBehaviour
     public bool RainActive { get { return _rain != null && _rain.isPlaying && RainRate > 0.001f; } }
     public bool WeatherVolumeActive { get { return _weatherVol != null && _colorAdj != null; } }
     public float EffectivePostExposure { get; private set; }
-    /// <summary>P4 闪电屏闪：当前帧补曝光强度 0..1（对应 0.10 s 衰减包络）。</summary>
+    /// <summary>闪电衰减包络时长（秒）：0.14s 保证单帧可捕捉峰值又不过度驻留。</summary>
+    public const float FlashEnvelopeSec = 0.14f;
+    /// <summary>当前实际后处理补曝光值（含闪电屏闪叠加，供包内探针核对峰值补光收敛幅度）。</summary>
+    public float CurrentPostExposure { get { return _colorAdj != null ? _colorAdj.postExposure.value : 0f; } }
+    /// <summary>P4 闪电屏闪：当前帧补曝光强度 0..1（对应 FlashEnvelopeSec 衰减包络）。</summary>
     public float FlashBoost { get; private set; }
-    /// <summary>P4 闪电补光：当前帧 M0_FlashFill 强度（2.4 × 包络）。</summary>
+    /// <summary>P4 闪电补光：当前帧 M0_FlashFill 强度（0.85 × 包络，收敛 W-ART-09 过曝）。</summary>
     public float FlashFillIntensity { get; private set; }
     /// <summary>自上次 Apply 以来观察到的最大补曝光包络（探针断言屏闪确实发生过）。</summary>
     public float FlashBoostPeak { get; private set; }
@@ -139,6 +143,7 @@ public sealed class ClimateDirector : MonoBehaviour
     private Volume _weatherVol;
     private VolumeProfile _weatherProfile;
     private ColorAdjustments _colorAdj;
+    private ColorAdjustments _smoothOvAdj; // smooth 档画质覆盖 Volume 的 ColorAdjustments（仅同步闪电屏闪补曝光，不覆盖气候基准）
     private Volume _todVolFrom;
     private Volume _todVolTo;
     private ParticleSystem _rain;
@@ -313,7 +318,7 @@ public sealed class ClimateDirector : MonoBehaviour
                     {
                         clone = new Material(m);
                         clone.name = m.name + "_Season";
-                        clone.enableInstancing = true;
+                        clone.enableInstancing = GpuInstancingPolicy.Enabled;
                         map[m] = clone;
                         _foliageClones.Add(clone);
                         _foliageBaseColors.Add(m.color);
@@ -337,17 +342,19 @@ public sealed class ClimateDirector : MonoBehaviour
     private void LateUpdate()
     {
         if (!Applied) return;
+        float dt = Time.deltaTime;
         if (Lightning)
         {
-            float dt = Time.deltaTime;
             _flashTimer -= dt;
             if (_flashTimer <= 0f)
             {
-                _flashLeft = 0.10f;
-                _flashCount++;
-                _flashTimer = 4.0f + (float)_rng.NextDouble() * 5.0f;
+                TriggerLightningFlash();
             }
-            if (_flashLeft > 0f) _flashLeft -= dt;
+        }
+        if (_flashLeft > 0f)
+        {
+            _flashLeft -= dt;
+            if (_flashLeft < 0f) _flashLeft = 0f;
         }
         if (_rain != null)
         {
@@ -355,6 +362,17 @@ public sealed class ClimateDirector : MonoBehaviour
             if (_camCache != null) _rain.transform.position = _camCache.transform.position;
         }
         ApplyWeather();
+        if (Environment.GetEnvironmentVariable("SZDQ_AMBIENT_FIX") == "1")
+        {
+            // 诊断 A/B 开关（默认关闭）：高程三向渐变环境光 + 补光强制逐像素，验证阴面/下表面近零 SH 或逐物体灯槽挤出假设
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.48f, 0.50f, 0.56f, 1f);
+            RenderSettings.ambientEquatorColor = new Color(0.40f, 0.39f, 0.42f, 1f);
+            RenderSettings.ambientGroundColor = new Color(0.26f, 0.25f, 0.27f, 1f);
+            GameObject flGo = GameObject.Find("City_FillLight");
+            Light flL = flGo != null ? flGo.GetComponent<Light>() : null;
+            if (flL != null) flL.renderMode = LightRenderMode.ForcePixel;
+        }
     }
 
     private void ApplyWeather()
@@ -371,11 +389,12 @@ public sealed class ClimateDirector : MonoBehaviour
             else if (Weather == ClimateWeather.Typhoon) c = Color.Lerp(_baseSunColor, ClimateCatalog.Hex("#bcc8d6"), 0.5f);
             else if (Weather == ClimateWeather.Humid) c = Color.Lerp(_baseSunColor, ClimateCatalog.Hex("#d9e2e6"), 0.6f);
 
-            if (_flashLeft > 0f)
+            float flashSunEnv = _flashLeft > 0f ? Mathf.Clamp01(_flashLeft / FlashEnvelopeSec) : 0f;
+            if (flashSunEnv > 0f)
             {
-                // 闪电：短促提亮主光并压向冷白
-                intensity = Mathf.Max(intensity, 2.4f) + 1.6f;
-                c = new Color(0.86f, 0.91f, 1.0f);
+                // 闪电（W-ART-09 收敛）：主光随包络平滑抬升并部分压向冷白，不再硬跳 4.0 常驻整段
+                intensity = intensity + 1.45f * flashSunEnv;
+                c = Color.Lerp(c, new Color(0.86f, 0.91f, 1.0f), Mathf.Clamp01(0.85f * flashSunEnv));
             }
             _sun.intensity = intensity;
             _sun.color = c;
@@ -389,13 +408,13 @@ public sealed class ClimateDirector : MonoBehaviour
         // 环境光压暗（时段驱动把 ambientIntensity 写在 RenderSettings 上，这里按天气乘倍数）
         RenderSettings.ambientIntensity = _baseAmbientIntensity * ClimateCatalog.WeatherAmbientMul[wi];
 
-        // 闪电屏闪包络（P4）：0.10 s 内由 1 衰减到 0；补曝光 + 补光都在包络内
-        float flashEnv = _flashLeft > 0f ? Mathf.Clamp01(_flashLeft / 0.10f) : 0f;
+        // 闪电屏闪包络（P4/W-ART-09）：0.14 s 内由 1 平滑衰减到 0；补曝光 + 补光都在包络内
+        float flashEnv = _flashLeft > 0f ? Mathf.Clamp01(_flashLeft / FlashEnvelopeSec) : 0f;
         FlashBoost = flashEnv;
         if (flashEnv > FlashBoostPeak) FlashBoostPeak = flashEnv;
         if (_flashFill != null)
         {
-            float fi = 2.4f * flashEnv;
+            float fi = 0.85f * flashEnv;
             FlashFillIntensity = fi;
             if (fi > FlashFillPeak) FlashFillPeak = fi;
             _flashFill.enabled = flashEnv > 0.001f;
@@ -409,7 +428,17 @@ public sealed class ClimateDirector : MonoBehaviour
             Color baseFilter;
             ReadTodColorBase(out basePe, out baseCt, out baseSa, out baseFilter);
             float pe = basePe + ClimateCatalog.WeatherPostExposureDelta[wi];
-            _colorAdj.postExposure.value = pe + flashEnv * 1.3f; // 屏闪补曝光（EffectivePostExposure 只记气候基值，探针可比）
+            _colorAdj.postExposure.value = pe + flashEnv * 0.35f; // W-ART-09 收敛：闪电补曝光峰值 +0.35 EV（原 +1.3 EV 叠加三光源导致整屏泛白）
+            // smooth 档画质覆盖 Volume（priority=100）写死 postExposure=-0.10 曾把闪电补曝光完全盖死，屏幕实测亮度比跌到 0.985；
+            // 这里让 smooth 覆盖在保留自身 -0.10 曝光补偿基准的前提下跟随闪电包络同步补曝光，保证真实屏幕亮度同步提升。
+            if (_smoothOvAdj == null || !_smoothOvAdj.active)
+            {
+                GameObject ovGo = GameObject.Find("M0_QualityPostOverride");
+                Volume ovVol = ovGo != null ? ovGo.GetComponent<Volume>() : null;
+                _smoothOvAdj = (ovVol != null && ovVol.sharedProfile != null && ovVol.sharedProfile.TryGet(out ColorAdjustments oca)) ? oca : null;
+            }
+            if (_smoothOvAdj != null)
+                _smoothOvAdj.postExposure.Override(-0.10f + flashEnv * 0.30f);
             _colorAdj.contrast.value = Mathf.Clamp(baseCt + ClimateCatalog.WeatherContrastDelta[wi], -100f, 100f);
             _colorAdj.saturation.value = Mathf.Clamp(baseSa + ClimateCatalog.WeatherSaturationDelta[wi], -100f, 100f);
             Color f = baseFilter * ClimateCatalog.Hex(ClimateCatalog.WeatherFilterHex[wi]);
@@ -525,6 +554,35 @@ public sealed class ClimateDirector : MonoBehaviour
     }
 
     /// <summary>P4 闪电补光：一盏无阴影的方向光，只在闪电气（0.10 s 包络）内启用，强度 2.4×包络。</summary>
+    /// <summary>立即触发一次闪电闪白包络（天气自动闪电与显式调用共用同一出口）。</summary>
+    public void TriggerLightningFlash()
+    {
+        if (_tod == null || !Applied)
+        {
+            Apply(Season, TimeSlot, ClimateWeather.Thunder);
+            if (!Applied) return;
+        }
+        if (!Lightning)
+        {
+            Apply(Season, TimeSlot, ClimateWeather.Thunder);
+            if (!Applied) return;
+        }
+        if (_rng == null) _rng = new System.Random(20261218);
+        _flashLeft = FlashEnvelopeSec;
+        _flashCount++;
+        _flashTimer = 4.0f + (float)_rng.NextDouble() * 5.0f;
+        ApplyWeather();
+    }
+
+    /// <summary>重排下一次自动闪电倒计时并清空当前闪白（运行时排程与确定性取证基线均可调用）。</summary>
+    public void ScheduleNextLightning(float delaySeconds)
+    {
+        _flashLeft = 0f;
+        _flashTimer = Mathf.Max(0.2f, delaySeconds);
+        if (_rng == null) _rng = new System.Random(20261218);
+        ApplyWeather();
+    }
+
     private void EnsureFlashFill()
     {
         if (_flashFill != null) return;

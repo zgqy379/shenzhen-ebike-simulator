@@ -1,0 +1,78 @@
+{
+  "attemptIndex": 1,
+  "dir": "C:\\szdq-build\\city-realtime-attempts\\attempt-1",
+  "args": [
+    "-menu",
+    "-city-commute-evidence=C:\\szdq-build\\city-realtime-attempts\\attempt-1",
+    "-city-commute-timescale=1",
+    "-city-commute-max-wall-sec=2700",
+    "-logFile",
+    "C:\\szdq-build\\city-realtime-attempts\\attempt-1\\city-commute-player.log"
+  ],
+  "exitCode": 2,
+  "durationSec": 1924.8,
+  "timedOutFlag": false,
+  "pass": false,
+  "probePass": false,
+  "verifyPass": false,
+  "failedInternalChecks": [],
+  "failedExternalChecks": [
+    "internal_13_checks_all_pass",
+    "natural_finish_near_endpoint",
+    "physical_odometer_over_7000m",
+    "money_conservation_independent_recalc",
+    "battery_swapped_at_real_midroute_shop",
+    "encounters_enabled_and_answered_no_timeout"
+  ],
+  "metrics": {
+    "rideGameMinutes": 0.0,
+    "hudClockElapsedMin": 0.0,
+    "withinDesign20To35GameMin": false,
+    "wallSeconds": 1900.2529296875,
+    "startRouteS": 0.0,
+    "endRouteS": 0.0,
+    "dataTotalM": 7773.7001953125,
+    "physicalOdometerDeltaM": 0.0,
+    "maxSingleFrameJumpM": 2.5222654342651367,
+    "maxSpeedKmh": 0.0,
+    "zoneSequenceCsv": "C1->C2->C3->C4->C5->C6",
+    "pushZoneMaxSpeedAfterSettleKmh": 0.0,
+    "startWallet": 50,
+    "endWallet": 0,
+    "resolvedWalletDeltaSum": 0,
+    "batteryStart": 40.0,
+    "batteryEnd": 0.0,
+    "batterySwaps": 0,
+    "eventsPresented": 0,
+    "eventsResolved": 0,
+    "choicesAnsweredByDriver": 34,
+    "timeouts": 0,
+    "crashes": null,
+    "fines": null,
+    "finishEndingId": "",
+    "finishEndingTitle": "",
+    "clockFormatted": "",
+    "exceptionCount": 0,
+    "errorCount": 0,
+    "assertCount": 0
+  },
+  "screenshots": [
+    "00-整局通勤前主菜单.png",
+    "01-整局通勤起点HUD.png",
+    "03-低电路过真实店铺换电弹窗.png",
+    "99-整局通勤异常中断现场.png"
+  ],
+  "swapAttempts": [
+    {
+      "shopId": "conv",
+      "shopName": "24H 便利店",
+      "shopS": 6207.6259765625,
+      "routeS": 6192.7001953125,
+      "batteryBefore": 10.199999809265137,
+      "batteryAfter": 100.0,
+      "walletAfter": 4,
+      "shopOpened": true,
+      "swapSucceeded": true
+    }
+  ]
+}

@@ -6,6 +6,7 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Rendering;
+using SZDQ.RulesCore;
 
 [Serializable]
 public sealed class ShopGoods
@@ -103,8 +104,17 @@ public sealed class CityInteractionDirector : MonoBehaviour
     public string LastPhotoError { get; private set; } = "";
     public string LastImportMessage { get; private set; } = "";
     public string SavePath { get; private set; } = "";
-    public string HudWeather { get { return "晴 · 24°C"; } }
+    public string HudWeather
+    {
+        get { return CityMainlineDirector.Instance != null ? CityMainlineDirector.Instance.HudWeatherLabel : "晴 · 24°C"; }
+    }
     public string FinishEndingTitle { get; private set; } = "";
+    public string FinishEndingId { get; private set; } = "";
+    public string FinishEndingSub { get; private set; } = "";
+    public int Fines { get; private set; }
+    public int Crashes { get; private set; }
+    public int BatterySwaps { get; private set; }
+    public bool EncounterModalOpen { get; private set; }
     public string FinishSummary
     {
         get
@@ -112,7 +122,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
             if (!RideComplete) return "";
             return string.Format(CultureInfo.InvariantCulture,
                 "里程 {0} km · 心态 {1} · 花费 ¥{2} · 见闻 {3} · 照片 {4}",
-                _city != null ? (_city.Data.Total / 1000f).ToString("0.0", CultureInfo.InvariantCulture) : "7.8",
+                _city != null ? (Mathf.Clamp(_city.RouteS, 0f, _city.Data.Total) / 1000f).ToString("0.0", CultureInfo.InvariantCulture) : "7.8",
                 Mood, 50 - Wallet, _chronicle.Count, PhotoCount);
         }
     }
@@ -124,7 +134,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
     public CityDashboard Dashboard { get; private set; }
     public CityStreetLife StreetLife { get; private set; }
     public ChaseCamera CameraRig { get { return _chase; } }
-    public bool IsModalOpen { get { return ShopOpen || JournalOpen || PhotoMode; } }
+    public bool IsModalOpen { get { return ShopOpen || JournalOpen || PhotoMode || EncounterModalOpen; } }
     public float PhotoAz { get; private set; }
     public float PhotoEl { get; private set; } = 0.30f;
     public float PhotoDist { get; private set; } = 5.2f;
@@ -154,6 +164,8 @@ public sealed class CityInteractionDirector : MonoBehaviour
     private int _bestTimeSec;
     private int _bestRuns;
     private string _photoPrevView = ChaseCamera.ModeChase;
+    private float _eventClockExtraSec;
+    private float _stunUntil;
     private string _tourDir = "";
     private string _photoCapturePath = "";
     private bool _tourStarted;
@@ -206,10 +218,14 @@ public sealed class CityInteractionDirector : MonoBehaviour
         _visited.Clear(); _chronicle.Clear();
         _bestEnding = ""; _bestTime = ""; _bestTimeSec = 0; _bestRuns = 0;
         RideComplete = false; FinishEndingTitle = "";
+        FinishEndingId = ""; FinishEndingSub = "";
+        Fines = 0; Crashes = 0; BatterySwaps = 0; _eventClockExtraSec = 0f; _stunUntil = 0f;
+        EncounterModalOpen = false;
         PhotoMode = false; ShopOpen = false; JournalOpen = false; IsCapturingPhoto = false;
         ActiveShop = null; PromptShop = null; LastPhotoPath = ""; LastPhotoError = "";
         LastImportMessage = ""; LastToast = ""; LastToastAt = -99f; PhotoFlashUntil = -99f;
         _saveCode = ""; _saveCodeDirty = true;
+        if (_rider != null) _rider.SetBatteryPercent(100f);
         if (_rider != null && _rider.visualRoot != null) _rider.visualRoot.gameObject.SetActive(true);
         if (_chase != null) { _chase.enabled = true; _chase.SetCameraMode(ChaseCamera.ModeChase, 0f); }
         M0Input.InputLocked = false;
@@ -291,7 +307,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
     private void UpdateClock()
     {
         float progress = _city != null ? Mathf.Clamp01(_city.Progress01) : 0f;
-        ClockSec = 18 * 3600 + 20 * 60 + progress * 55 * 60 + PurchasedMinutes * 60;
+        ClockSec = 18 * 3600 + 20 * 60 + progress * 55 * 60 + PurchasedMinutes * 60 + _eventClockExtraSec;
         ClockSec = Mathf.Clamp(ClockSec, 0f, 86399f);
     }
 
@@ -306,10 +322,17 @@ public sealed class CityInteractionDirector : MonoBehaviour
         float udt = Time.unscaledDeltaTime;
         UpdateClock();
 
-        // 任何界面打开都冻结驾驶输入；关闭后恢复。P10：暂停菜单打开时完全冻结交互输入与时钟。
+        // 任何界面（含遭遇选择弹窗与摔车硬直）打开都冻结驾驶输入；关闭后恢复。
         bool paused = GameMenuController.IsCityPaused;
-        M0Input.InputLocked = paused || PhotoMode || ShopOpen || JournalOpen;
+        bool inStun = Time.time < _stunUntil;
+        M0Input.InputLocked = paused || PhotoMode || ShopOpen || JournalOpen || EncounterModalOpen || inStun;
         if (paused) return;
+
+        if (EncounterModalOpen)
+        {
+            // 阅读遭遇选项时把车停稳，绝不让车一边盲滑一边让玩家限时答题
+            if (_rider != null) _rider.FreezeMotion();
+        }
 
         if (!IsModalOpen)
         {
@@ -334,6 +357,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
             {
                 if (M0Input.NumberPressed(i)) { ChooseShop(i - 1); break; }
             }
+            if (ShopOpen && M0Input.BatterySwapPressed) ChooseBatterySwap();
             if (ShopOpen && M0Input.CancelPressed) CancelShop();
         }
         else if (JournalOpen)
@@ -422,13 +446,14 @@ public sealed class CityInteractionDirector : MonoBehaviour
 
     public bool OpenNearbyShop()
     {
-        if (RideComplete || ShopOpen || JournalOpen || PhotoMode) return false;
+        if (RideComplete || ShopOpen || JournalOpen || PhotoMode || EncounterModalOpen) return false;
         if (PromptShop == null) PromptShop = FindNearbyShop();
         ShopDef s = PromptShop;
         if (s == null || _visited.Contains(s.id)) return false;
         ActiveShop = s;
         ShopOpen = true;
         PromptShop = s;
+        if (_rider != null) _rider.FreezeMotion();
         M0Input.InputLocked = true;
         return true;
     }
@@ -524,7 +549,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
     {
         if (on)
         {
-            if (PhotoMode || ShopOpen || JournalOpen || RideComplete) return false;
+            if (PhotoMode || ShopOpen || JournalOpen || RideComplete || EncounterModalOpen) return false;
             PromptShop = null;
             _photoPrevView = _chase != null ? _chase.ViewMode : ChaseCamera.ModeChase;
             PhotoMode = true;
@@ -653,7 +678,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
     {
         if (on)
         {
-            if (JournalOpen || ShopOpen) return;
+            if (JournalOpen || ShopOpen || EncounterModalOpen) return;
             if (PhotoMode) SetPhotoMode(false);
             JournalOpen = true;
             PromptShop = null;
@@ -890,13 +915,112 @@ public sealed class CityInteractionDirector : MonoBehaviour
             _bestTimeSec = Mathf.RoundToInt(ClockSec);
             _bestTime = clockLabel;
         }
-        FinishEndingTitle = (Mood >= 70 && Purchased >= 1) ? "体面的一天" : (Mood >= 45 ? "普通的一天" : "狼狈的一天");
-        if (string.IsNullOrEmpty(_bestEnding) || FinishEndingTitle == "体面的一天") _bestEnding = FinishEndingTitle;
+        string sub;
+        EndingDefCore endingDef = CityMainlineDirector.EvaluateEndingFor(this, _rider, out sub);
+        FinishEndingTitle = endingDef != null ? endingDef.Title : "平凡的一天";
+        FinishEndingId = endingDef != null ? endingDef.Id : "ordinary";
+        FinishEndingSub = sub ?? string.Empty;
+        if (string.IsNullOrEmpty(_bestEnding) || FinishEndingId == "decent") _bestEnding = FinishEndingTitle;
         _bestRuns++;
         AddChronicle("收工 · 到家了（白石洲）");
         PersistBest();
-        ShowToast("到家了 · 今天收工", 1);
+        ShowToast("到家了 · 今天收工（结局：" + FinishEndingTitle + "）", 1);
+        EncounterModalOpen = false;
         M0Input.InputLocked = false;
+    }
+
+    // ------------------------------------------------------------
+    // P0 主线规则接线（CityMainlineDirector 调用；CityInteractionDirector 仍是数值唯一持有者）
+    // ------------------------------------------------------------
+
+    public void SetEncounterModalOpen(bool open)
+    {
+        EncounterModalOpen = open;
+        M0Input.InputLocked = open || ShopOpen || JournalOpen || PhotoMode || GameMenuController.IsCityPaused;
+    }
+
+    public void ApplyMainlineOutcome(MainlineOutcomeResult r)
+    {
+        if (r == null) return;
+        Wallet += r.WalletDelta;
+        Mood = Mathf.Clamp(Mood + r.StatusDelta, 0, 100);
+        _eventClockExtraSec += r.TimeDeltaSec;
+        Fines += r.FineDelta;
+        Crashes += r.CrashDelta;
+        if (r.HasBatteryChange && _rider != null) _rider.SetBatteryPercent(r.BatteryAfter);
+        if (!string.IsNullOrEmpty(r.ChronicleUnlock)) AddChronicle(r.ChronicleUnlock);
+        if (r.StunSeconds > 0.01f)
+        {
+            _stunUntil = Mathf.Max(_stunUntil, Time.time + r.StunSeconds);
+            if (_rider != null) _rider.FreezeMotion();
+        }
+        _saveCodeDirty = true;
+        // 自动事件由 CityHud.DrawAutoBanner 出一张完整两行结果卡，不再重复发 Toast 造成双条叠字；选择事件结案发 Toast 反馈
+        if (!r.IsAuto)
+        {
+            int toastKind = r.Kind == "good" ? 1 : (r.Kind == "bad" ? 2 : 0);
+            ShowToast(r.Text, toastKind);
+        }
+        UpdateClock();
+    }
+
+    /// <summary>物理刚体硬碰撞造成的摔车（由 RiderController.HardImpact 触发）：与事件分支摔车统一计入 Crashes。</summary>
+    public void RecordPhysicalCrash(string sourceLabel)
+    {
+        if (!Initialized || RideComplete || EncounterModalOpen || ShopOpen || PhotoMode || JournalOpen || GameMenuController.IsCityPaused) return;
+        if (Time.time < _stunUntil) return;
+        Crashes++;
+        Mood = Mathf.Clamp(Mood - 15, 0, 100);
+        _eventClockExtraSec += 10f;
+        _stunUntil = Time.time + 1.2f;
+        if (_rider != null) _rider.FreezeMotion();
+        _saveCodeDirty = true;
+        AudioDirector ad = AudioDirector.Instance;
+        if (ad != null) ad.PlayCrash();
+        ShowToast("硬碰撞摔车！摔车 " + Crashes + " 次，心态 -15，耽误时间（连续 3 次摔车会影响结局）", 2);
+        UpdateClock();
+        Debug.Log("[CityMainline] physical crash source=" + (sourceLabel ?? "") + " crashes=" + Crashes + " mood=" + Mood);
+    }
+
+    public void ApplyStunOnly(float seconds)
+    {
+        if (seconds <= 0f) return;
+        _stunUntil = Mathf.Max(_stunUntil, Time.time + seconds);
+        if (_rider != null) _rider.FreezeMotion();
+    }
+
+    /// <summary>验收探针专用：设置确定性初始数值场景（不走分支结算副作用），随后仍调用生产 MarkFinished/骑行逻辑验收。</summary>
+    public void SetRunStatsForTest(int wallet, int mood, float battery, int fines, int crashes)
+    {
+        Wallet = wallet;
+        Mood = Mathf.Clamp(mood, 0, 100);
+        Fines = fines;
+        Crashes = crashes;
+        _stunUntil = 0f;
+        if (_rider != null) _rider.SetBatteryPercent(battery);
+        _saveCodeDirty = true;
+        UpdateClock();
+    }
+
+    /// <summary>店内换电柜换电：付费回满 100% 电量（需求 4.2 付费换电）。价格由 city_sections.json 下发。</summary>
+    public bool ChooseBatterySwap()
+    {
+        if (RideComplete || !ShopOpen || ActiveShop == null) return false;
+        int cost = CityMainlineDirector.Instance != null ? CityMainlineDirector.Instance.SwapCostYuan : 8;
+        if (Wallet < cost)
+        {
+            ShowToast("换电柜换电要 ¥" + cost + "，当前钱包 ¥" + Wallet + " 不够。", 2);
+            return false;
+        }
+        Wallet -= cost;
+        BatterySwaps++;
+        if (_rider != null) _rider.SetBatteryPercent(100f);
+        _saveCodeDirty = true;
+        AudioDirector ad = AudioDirector.Instance;
+        if (ad != null) ad.Sting("good");
+        ShowToast("换电完成（¥" + cost + "）· 电量回满 100%，剩余钱包 ¥" + Wallet, 1);
+        UpdateClock();
+        return true;
     }
 
     // ------------------------------------------------------------

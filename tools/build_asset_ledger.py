@@ -444,6 +444,13 @@ generated_ids = {a['id'] for a in records}
 others = [a for a in old_ledger.get('assets', []) if a['id'] not in generated_ids]
 final = others + records
 
+# 2026-12-22 P0 补齐：随包外部角色 GLB / Resources 字体 / 城市地图与程序化贴图，
+# 与 tools/verify_asset_ledger.py 新增 SCOPE 同源，保证全量重建也不漏掉它们。
+import ledger_packaged_external  # noqa: E402
+for _rec in ledger_packaged_external.build_packaged_records(ROOT):
+    if _rec['sourcePath'] not in {r['sourcePath'] for r in records}:
+        records.append(_rec)
+
 # 同一 sourcePath 只留一条（整车 prefab 与分件不冲突，这里兜底防呆）
 dedup = {}
 for a in final:

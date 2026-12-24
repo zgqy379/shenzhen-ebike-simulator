@@ -15,7 +15,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const CHANNEL = process.env.PW_CHANNEL || 'msedge';
   const LITE = process.env.SZDQ_SMOKE_LITE === '1';
   const LAUNCH_ARGS = (process.env.SZDQ_BROWSER_ARGS || '').split(',').filter(Boolean);
-  const base = `http://127.0.0.1:${port}/web/play/index.html?seed=20261220&nosw=1&autoq=0${LITE ? '&ao=0&dpr=0.5&lite=1' : ''}`;
+  const base = `http://127.0.0.1:${port}/web/play/index.html?seed=20261220&nosw=1${LITE ? '&ao=0&dpr=0.5&lite=1' : ''}`;
   const browser = await chromium.launch({ channel: CHANNEL, headless: true, args: LAUNCH_ARGS });
   const page = await browser.newPage({ viewport: LITE ? { width: 960, height: 540 } : { width: 1440, height: 810 } });
   const errors = [];
@@ -199,7 +199,19 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const legLogBefore = await page.evaluate(() => window.__play.getLegLog().length);
   const run = await page.evaluate(() => {
     const t0 = performance.now();
-    window.__play.advanceSim(4200, { throttle: 1, brake: 0, steer: 0, autoDismiss: true, render: false });
+    // 2026-12-23：关随机弹窗只为隔离连续几何变量；电量不足时靠店柜公开接口付费换电（¥8），不再吃跨界白送
+    const shopsInfo = (window.__play.getModeInfo().shops || []).map(x => ({ id: x.id, z: x.z }));
+    for (let g = 0; g < 1400 && !window.__play.getState().resultVisible; g++) {
+      const st0 = window.__play.getState();
+      if (st0.battery < 28) {
+        const near = shopsInfo.find(sh => Math.abs(st0.z - sh.z) <= 3.8);
+        if (near && st0.speed * 3.6 <= 6.5) { window.__play.swapBattery(); window.__play.advanceSim(1.2, { throttle: 0.4, brake: 0, render: false }); }
+        else if (near) window.__play.advanceSim(0.6, { throttle: 0, brake: 1, render: false });
+        else window.__play.advanceSim(3.0, { throttle: 0.8, brake: 0, render: false });
+      } else {
+        window.__play.advanceSim(5.0, { throttle: 1, brake: 0, render: false });
+      }
+    }
     const ms = Math.round(performance.now() - t0);
     const st = window.__play.getState();
     return {
@@ -253,7 +265,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   ck('shop.openPlaysShopVoice', SC.shopVoice && SC.shopVoice.speaking && SC.shopVoice.clipId === 'shop-sugar-zh' && SC.shopVoice.kind === 'shop', JSON.stringify(SC.shopVoice));
   const FR = report.steps.fullRun, LL = FR.legLog || [];
   ck('run.finished5622', FR.run.phase === 'finished' && FR.run.distance === 5622 && Math.abs(FR.run.z - (-5580)) < 0.01, `phase=${FR.run.phase}, dist=${FR.run.distance}, z=${FR.run.z}`);
-  ck('run.6legs5swaps', FR.run.legsCompleted === 6 && FR.run.leg === 6 && FR.run.district === 6 && FR.run.batterySwaps === 5 && FR.run.legSplits.length === 6, `completed=${FR.run.legsCompleted}, swaps=${FR.run.batterySwaps}, splits=${FR.run.legSplits.length}`);
+  ck('run.6legsRealPaidSwaps', FR.run.legsCompleted === 6 && FR.run.leg === 6 && FR.run.district === 6 && FR.run.batterySwaps >= 1 && FR.run.batterySwaps <= 4 && FR.run.legSplits.length === 6 && FR.run.battery > 0, `completed=${FR.run.legsCompleted} 实际付费换电=${FR.run.batterySwaps} 到达电量=${FR.run.battery} splits=${FR.run.legSplits.length}`);
   const bounds = [-895, -1832, -2769, -3706, -4643];
   ck('run.5continuousBoundaries', LL.length === 5 && LL.every((e, i) => e.leg === i + 2 && e.z <= bounds[i] && e.z >= bounds[i] - 8 && Math.abs(e.x - (-7.15)) < 0.02), LL.map(e => `${e.leg}@${e.z}/x${e.x}`).join(','));
   ck('run.rideTime20to35min', FR.run.rideSec >= 1200 && FR.run.rideSec <= 2100, `rideSec=${FR.run.rideSec} (${(FR.run.rideSec / 60).toFixed(1)} min)`);

@@ -216,7 +216,7 @@ public sealed class NpcVisualLod : MonoBehaviour
         if (shirt == null) shirt = paint;
         if (helmet == null) helmet = paint;
         Material[] mats = { paint, dark, shirt, helmet };
-        for (int i = 0; i < mats.Length; i++) if (mats[i] != null) mats[i].enableInstancing = true;
+        for (int i = 0; i < mats.Length; i++) if (mats[i] != null) mats[i].enableInstancing = GpuInstancingPolicy.Enabled;
 
         GameObject go = new GameObject("VisualLOD");
         go.transform.SetParent(carRoot, false);

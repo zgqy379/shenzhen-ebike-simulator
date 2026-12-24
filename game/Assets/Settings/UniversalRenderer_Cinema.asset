@@ -39,7 +39,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 4529220241990797970}
   - {fileID: -4956988032120743722}
-  m_RendererFeatureMap: 92ca5e31d005db3ed69894e5a53d35bb
+  - {fileID: 3795556641951691456}
+  m_RendererFeatureMap: 92ca5e31d005db3ed69894e5a53d35bbc0b267f8a786ac34
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   shaders:
@@ -94,6 +95,21 @@ MonoBehaviour:
   m_CopyDepthMode: 1
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
+--- !u!114 &3795556641951691456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24402f40231ef1f499ee3f7c7e97417e, type: 3}
+  m_Name: GlesLutSafeGradingFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  enableOnOpenGLES3: 1
+  useCpuLut: 1
 --- !u!114 &4529220241990797970
 MonoBehaviour:
   m_ObjectHideFlags: 0

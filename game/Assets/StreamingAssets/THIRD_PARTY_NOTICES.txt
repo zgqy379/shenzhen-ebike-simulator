@@ -13,7 +13,7 @@ This Stability AI Model is licensed under the Stability AI Community License, Co
 
 Used in this repository for the M0 delivery-rider insulated box (`Delivery_Box_SF3D.obj`, `DeliveryBox_BaseColor.png`, `DeliveryBox_Normal.png`, `EBDetail_DeliveryBox.mat`), generated on 2026-12-17 via the official `stabilityai/stable-fast-3d` Hugging Face Space from project-owned concept art (`资产/图生3D/input/delivery_box_raw.png`). The model was modified: mesh scaled to scooter rack coordinates, exported to OBJ, textures extracted as 1024×1024 PNG, and packaged as a Unity URP/Lit material.
 
-A copy of the Stability AI Community License is included at `资产/图生3D/LICENSE_stability_community.md` and distributed with the game build as `StreamingAssets/THIRD_PARTY_NOTICES.txt`. Contact/entity: individual project under US$1,000,000 annual revenue; if that threshold is exceeded, an enterprise license from Stability AI is required.
+The full Stability AI Community License text is shipped inside every game build as `StreamingAssets/LICENSE_stability_community.txt` alongside `StreamingAssets/THIRD_PARTY_NOTICES.txt` (source copy in repository: `资产/图生3D/LICENSE_stability_community.md`). Contact/entity: individual project under US$1,000,000 annual revenue; if that threshold is exceeded, an enterprise license from Stability AI is required.
 
 Also used for the Web build: `web/showcase/assets/models/scooter_sf3d_8k.glb` (electric scooter prop, generated 2026-12-17 on the same Space from `资产/图生3D/input/scooter_1024.png`, Draco-compressed for Web). Both Web GLBs are decoded with Google Draco (`web/showcase/vendor/jsm/libs/draco/`, Apache License 2.0) via three.js `DRACOLoader` (MIT).
 
@@ -40,6 +40,10 @@ Also used for the Web build: `web/showcase/assets/models/scooter_sf3d_8k.glb` (e
 | 思源黑体 Source Han Sans TW Heavy | SIL Open Font License 1.1 | `UI设计/字体/SourceHanSansTW-Heavy.otf`（`SourceHanSans-OFL.txt`） |
 | 得意黑 SmileySans Oblique | SIL Open Font License 1.1 | Web 标题字体 `UI设计/字体/SmileySans-Oblique.ttf`（`SZDQ-Display-OFL.txt`） |
 | Barlow SemiBold | SIL Open Font License 1.1 | Web 数字/英文标签字体 `UI设计/字体/Barlow-SemiBold.ttf`（`SZDQ-Digit-OFL.txt`） |
+
+## 3.1 随包许可文件（StreamingAssets）
+
+每次正式构建均在 `StreamingAssets/` 内置以下可直接查阅的许可全文：`LICENSE.txt`（自制代码 MIT 许可与范围说明）、`THIRD_PARTY_NOTICES.txt`（第三方署名汇总）、`LICENSE_stability_community.txt`（Stability AI Community License 全文）、`Fonts/SmileySans-OFL.txt`、`Fonts/Barlow-OFL.txt`、`Fonts/NotoSansSC-LICENSE.txt`（字体 OFL 1.1 全文）。游戏内「设置」页同时展示 Antony（CC BY 4.0）、Powered by Stability AI 与地图 © OpenStreetMap contributors 署名。
 
 ## 4. 代码库与工具
 

@@ -152,6 +152,68 @@ public sealed class CityTrafficEnhancer : MonoBehaviour
     private CityModeDirector _boundInst;
     private CityRouteData _data;
     private readonly List<Car> _cars = new List<Car>();
+
+    /// <summary>供主线碰撞判定读取当前画面里实际可见的活动车辆世界坐标（只读采样，不改车流驱动）。</summary>
+    public int CollectActiveVehiclePositions(List<Vector3> output)
+    {
+        int n = 0;
+        for (int i = 0; i < _cars.Count; i++)
+        {
+            Car c = _cars[i];
+            if (c != null && c.active && c.tf != null && c.tf.gameObject.activeInHierarchy)
+            {
+                if (output != null) output.Add(c.tf.position);
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /// <summary>活动车辆有向包围盒（OBB）只读快照：精确反映车身真实长宽与航向，替代旧版全向 1.85m 圆碰撞（圆半径会把同向车道车挤进非机动车道）。</summary>
+    public struct VehicleObbSnapshot
+    {
+        public Vector3 position;
+        public Vector2 forwardXZ;
+        public float halfWidth;
+        public float halfLength;
+    }
+
+    public static void GetVehicleHalfExtents(int type, out float halfW, out float halfL)
+    {
+        // 与 BuildSedanMesh / BuildVanMesh / BuildBusMesh 网格顶点 z/x 极值一致（type 0=轿车 1=出租车 2=面包车 3=公交）
+        switch (type)
+        {
+            case 2: halfW = 0.99f; halfL = 2.50f; break;
+            case 3: halfW = 1.12f; halfL = 4.55f; break;
+            default: halfW = 0.90f; halfL = 2.12f; break;
+        }
+    }
+
+    public int CollectActiveVehicleObbs(List<VehicleObbSnapshot> output)
+    {
+        if (output == null) return 0;
+        for (int i = 0; i < _cars.Count; i++)
+        {
+            Car c = _cars[i];
+            if (c != null && c.active && c.tf != null && c.tf.gameObject.activeInHierarchy)
+            {
+                Vector3 fwd = c.tf.forward;
+                fwd.y = 0f;
+                if (fwd.sqrMagnitude < 0.0001f) fwd = Vector3.forward;
+                fwd.Normalize();
+                float hw, hl;
+                GetVehicleHalfExtents(c.type, out hw, out hl);
+                output.Add(new VehicleObbSnapshot
+                {
+                    position = c.tf.position,
+                    forwardXZ = new Vector2(fwd.x, fwd.z),
+                    halfWidth = hw,
+                    halfLength = hl
+                });
+            }
+        }
+        return output.Count;
+    }
     private readonly List<Mesh> _ownedMeshes = new List<Mesh>();
     private readonly List<Material> _ownedMats = new List<Material>();
     private readonly Dictionary<string, Material> _bodyMats = new Dictionary<string, Material>();

@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-22T18:15:04.693Z",
+  "pass": 25,
+  "fail": 0,
+  "passTotal": 25,
+  "failures": [],
+  "physics": {
+    "dry": {
+      "t20": 4.517,
+      "brakeM": 3.154
+    },
+    "rain": {
+      "t20": 4.517,
+      "brakeM": 4.434
+    },
+    "rainRatio": 1.406
+  },
+  "controlledSwapSummary": {
+    "phase": "finished",
+    "rideSec": 1380.6533333327332,
+    "battery": 59.210371827956756,
+    "batterySwaps": 1,
+    "wallet": 42,
+    "ending": {
+      "id": "decent",
+      "title": "体面的一天",
+      "sub": "22:36 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。"
+    }
+  },
+  "autoEventsSummary": {
+    "phase": "finished",
+    "rideSec": 1512.459999999279,
+    "eventsResolved": 34,
+    "battery": 60.97165413238534,
+    "batterySwaps": 1,
+    "wallet": 20,
+    "status": 100,
+    "ending": {
+      "id": "ordinary",
+      "title": "平凡的一天",
+      "sub": "23:06 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。"
+    }
+  },
+  "woodenSummary": {
+    "phase": "finished",
+    "rideSec": 2457.0583333380887,
+    "distance": 5622,
+    "battery": 0.0006500685801076159,
+    "status": 100,
+    "ending": {
+      "id": "ordinary",
+      "title": "平凡的一天",
+      "sub": "02:17 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。"
+    }
+  }
+}

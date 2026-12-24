@@ -1,0 +1,133 @@
+{
+  "startedAt": "2026-12-24 10:50:23",
+  "launchAttempts": [],
+  "signAttempts": [
+    {
+      "ok": true,
+      "stage": "done",
+      "bundleName": "com.szdq.shenzhenebike",
+      "minApiVersion": 14,
+      "signedHapPath": "C:\\szdq-build\\oh-emu-stage1\\entry-x64-signed.hap",
+      "signedHapSize": 256317286,
+      "profilePath": "C:\\szdq-build\\oh-emu-stage1\\sign\\signed-debug-profile.p7b",
+      "steps": [
+        {
+          "name": "keytool_keypass_check:openharmony application release",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "keytool_keypass_check:openharmony application profile debug",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "export_cert:openharmony application release",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1\\sign\\app_leaf.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "export_cert:openharmony application ca",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1\\sign\\app_ca.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "export_cert:openharmony application root ca",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1\\sign\\root_ca.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "export_cert:openharmony application profile debug",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n�洢���ļ� <C:\\szdq-build\\oh-emu-stage1\\sign\\profile_leaf.pem> �е�֤��\r\n"
+        },
+        {
+          "name": "keytool_certreq_app_release",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "keytool_gencert_app_leaf",
+          "rc": 0,
+          "stdout": "",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "sign-profile",
+          "rc": 0,
+          "stdout": "12-24 10:52:42.608  INFO - Start sign-profile\r\n12-24 10:52:42.678  INFO - D:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\toolchains\\lib\\OpenHarmony.p12 is exist. Try to load it with given passwd\r\n12-24 10:52:43.374  INFO - sign-profile success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "verify-profile",
+          "rc": 0,
+          "stdout": "12-24 10:52:44.079  INFO - Start verify-profile\r\n12-24 10:52:44.391  INFO - verify-profile success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n",
+          "verifyJson": "{\n  \"verifiedPassed\": true,\n  \"message\": \"OK\",\n  \"content\": {\n    \"version-name\": \"2.0.0\",\n    \"version-code\": 2,\n    \"uuid\": \"b932edaa-5e69-415e-912a-d534aa92cc87\",\n    \"validity\": {\n      \"not-before\": 1797994361,\n      \"not-after\": 2113440761\n    },\n    \"type\": \"debug\",\n    \"bundle-info\": {\n      \"developer-id\": \"OpenHarmony\",\n      \"development-certificate\": \"-----BEGIN CERTIFICATE-----\\nMIICJDCCAaqgAwIBAgIJAKjhvWbxvTG3MAoGCCqGSM49BAMCMGMxCzAJBgNVBAYT\\nAkNOMRQwEgYDVQQKEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkg\\nVGVhbTEjMCEGA1UEAxMaT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gQ0EwHhcNMjYx\\nMjI0MDI1MjQxWhcNMzYxMjIxMDI1MjQxWjBoMQswCQYDVQQGEwJDTjEUMBIGA1UE\\nChMLT3Blbkhhcm1vbnkxGTAXBgNVBAsTEE9wZW5IYXJtb255IFRlYW0xKDAmBgNV\\nBAMTH09wZW5IYXJtb255IEFwcGxpY2F0aW9uIFJlbGVhc2UwWTATBgcqhkjOPQIB\\nBggqhkjOPQMBBwNCAATbYOCQQpW5fdkYHN45v0X3AHax12jPBdEDosFRIZ1eXmxO\\nYzSGJwMfsHhUU90E8lI0TXYZnNmgM1sovubeQqATo0IwQDAdBgNVHQ4EFgQU+3Gu\\n6GVxEFCwl3Bxmou72g1RWBowHwYDVR0jBBgwFoAU24a3IhbVC6FLt90le7nxBX2i\\nLUcwCgYIKoZIzj0EAwIDaAAwZQIwSOdoDert28ZIRHK3nw2uAtHOgCphnWeoofih\\nvLSW69HGVa/SWH/K5pRR/19YPYhfAjEAjecgFE6P1XK+2RGDE0+L4gaPwVFfy7hl\\n1wx6OjWNO9k4sRZDz0eaqp4HiU83wnWj\\n-----END CERTIFICATE-----\\n\",\n      \"bundle-name\": \"com.szdq.shenzhenebike\",\n      \"apl\": \"normal\",\n      \"app-feature\": \"hos_normal_app\"\n    },\n    \"acls\": {\n      \"allowed-acls\": [\n        \"\"\n      ]\n    },\n    \"permissions\": {\n      \"restricted-permissions\": [\n        \"\"\n      ]\n    },\n    \"debug-info\": {\n      \"device-ids\": [],\n      \"devi"
+        },
+        {
+          "name": "sign-app",
+          "rc": 0,
+          "stdout": "12-24 10:52:45.011  INFO - Start sign-app\r\n12-24 10:52:45.353  INFO - certificate in profile: OpenHarmony Application Release\r\n12-24 10:52:45.686  INFO - Start to sign code.\r\n12-24 10:52:45.695  INFO - profile type is: debug\r\n12-24 10:52:45.864  INFO - D:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\toolchains\\lib\\OpenHarmony.p12 is exist. Try to load it with given passwd\r\n12-24 10:52:46.068  INFO - Create a sign info successfully.\r\n12-24 10:52:46.084  INFO - Create a sign info successfully.\r\n12-24 10:52:46.151  INFO - Create a sign info successfully.\r\n12-24 10:52:46.153  INFO - Create a sign info successfully.\r\n12-24 10:52:46.225  INFO - Create a sign info successfully.\r\n12-24 10:52:46.235  INFO - Sign successfully.\r\n12-24 10:52:46.236  INFO - Start permission signing.\r\n12-24 10:52:46.488  INFO - Add sign data in sign info list success.\r\n12-24 10:52:46.491  INFO - Generate signing block success, begin write it to output file\r\n12-24 10:52:46.492  INFO - Sign Hap success!\r\n12-24 10:52:46.492  INFO - sign-app success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n"
+        },
+        {
+          "name": "verify-app",
+          "rc": 0,
+          "stdout": "12-24 10:52:47.902  INFO - Validity: 2021-02-02 20:14:18 ~ 2049-12-31 20:14:18\r\n12-24 10:52:47.902  INFO - SHA256: 9A:ED:2A:79:92:5E:CA:05:0C:D2:BB:9D:2A:7F:69:4E:49:E5:E1:35:D2:8E:BD:CE:53:83:6D:E7:6B:50:80:ED\r\n12-24 10:52:47.903  INFO - Signature Algorithm: SHA384withECDSA\r\n12-24 10:52:47.903  INFO - Key: EC, key length: 384 bits\r\n12-24 10:52:47.903  INFO - Cert Version: V3\r\n12-24 10:52:47.903  INFO - +++++++++++++++++++++++++++certificate #2 +++++++++++++++++++++++++++++++\r\n12-24 10:52:47.903  INFO - Subject: CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN\r\n12-24 10:52:47.903  INFO - Issuer: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN\r\n12-24 10:52:47.903  INFO - SerialNumber: 1e65c03d\r\n12-24 10:52:47.903  INFO - Validity: 2021-02-02 20:15:32 ~ 2049-12-31 20:15:32\r\n12-24 10:52:47.903  INFO - SHA256: EE:B0:0E:63:40:1C:85:85:3F:67:7A:73:C6:F1:2C:CB:7C:53:69:2D:44:CA:F4:59:99:4B:B2:CE:5A:47:A9:4D\r\n12-24 10:52:47.903  INFO - Signature Algorithm: SHA384withECDSA\r\n12-24 10:52:47.903  INFO - Key: EC, key length: 384 bits\r\n12-24 10:52:47.903  INFO - Cert Version: V3\r\n12-24 10:52:47.905  INFO - version is: 2, number of block is: 1\r\n12-24 10:52:48.199  INFO - Digest verify result: true, DigestAlgorithm: SHA-256\r\n12-24 10:52:48.331  INFO - verify permission sign success.\r\n12-24 10:52:48.338  INFO - Write certificate chain success!\r\n12-24 10:52:48.341  INFO - verify: Verify success\r\n12-24 10:52:48.341  INFO - verify-app success\r\n",
+          "stderr": "Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8\n12-24 10:52:47.286  WARN - Missing parameter: outproof\r\n"
+        }
+      ]
+    }
+  ],
+  "installAttempts": [
+    {
+      "variant": "original-module.json",
+      "rc": 0,
+      "out": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info\r\r\n\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "00-鸿蒙模拟器开机桌面",
+      "path": null,
+      "bytes": 0,
+      "rcSnap": 0,
+      "rcRecv": 0,
+      "snapOut": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info",
+      "recvOut": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info"
+    }
+  ],
+  "preExistingHdcTargets": [
+    "[Empty]"
+  ],
+  "connectedTarget": "[Empty]",
+  "bootCompleted": false,
+  "bootProps": {
+    "bootevent.boot.completed": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info",
+    "const.ohos.boot.completed": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info",
+    "sys.boot_completed": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info"
+  },
+  "deviceInfo": {
+    "model": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info",
+    "api": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info",
+    "abi": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info",
+    "uname": "[Fail]Not match target founded, check connect-key please\r\r\n[Fail]ExecuteCommand need connect-key? please confirm a device by help info"
+  },
+  "hasUdid": false,
+  "explicitHapX64Libs": [
+    "libs/x86_64/libc++_shared.so",
+    "libs/x86_64/libil2cpp.so",
+    "libs/x86_64/libtuanjie.so"
+  ],
+  "unsignedHapPath": "C:\\szdq-build\\oh-x64-artifacts-r3\\entry-default-x64-unsigned.hap",
+  "installed": false,
+  "failStage": "hdc_install_rejected"
+}

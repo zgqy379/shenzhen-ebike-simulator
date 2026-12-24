@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-23",
+  "stage": "Pass5-postprocess-LUT-bisect-probe-v3",
+  "verdict": "根因锁定在 ColorGrading LUT 生成/写入链；切 LDR LUT 非白但为黑底纯原色块崩坏，绝非修复证据，不用于任何 pass。",
+  "productionFixApplied": false,
+  "apkSha256": "b546acb07063842ec7203dbcd16f1bed9a02f7a99cd24ee5c0efbc291d6cee8c",
+  "pass5BuildDurationSec": 669.6,
+  "flagCatBeforeLaunch": "1",
+  "allDoneSeen": true,
+  "all8Pulled": true,
+  "pilStats": {
+    "P0-baseline-postOn": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    },
+    "P1-tonemapNone": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    },
+    "P2-tonemapNeutral": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    },
+    "P3-bloomIntensity0-only": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    },
+    "P4-bloomHQOff-only": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    },
+    "P5-colorGradingLDR-ACES-kept": {
+      "meanRGB": [
+        9.2,
+        11.3,
+        6.4
+      ],
+      "luma": 10.5,
+      "std": 44.3,
+      "whiteFrac": 0.001
+    },
+    "P6-LDR-Neutral-bloomHQOff": {
+      "meanRGB": [
+        27.4,
+        29.0,
+        18.3
+      ],
+      "luma": 27.9,
+      "std": 70.8,
+      "whiteFrac": 0.0014
+    },
+    "P7-toneNone-bloom0-restKept": {
+      "meanRGB": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "luma": 255.0,
+      "std": 0.0,
+      "whiteFrac": 1.0
+    }
+  },
+  "renderDiagLines": [
+    "probe active (v3 post isolation), outDir=/sdcard/Android/data/com.szdq.shenzhenebike/files screen=1280x720",
+    "entering city via gm.StartCity()",
+    "env activeVols=0 cgMode=1 lut=32 hdr=True device=Android Emulator OpenGL ES Translator (Google SwiftShader) api=OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) compute=False vols=[]",
+    "P0-baseline-postOn meanRGB=(254.0,254.0,254.0) luma=254.0 std=12.3 whiteFrac=0.993 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:63061@/sdcard/Android/data/com.szdq.shenzhenebike/files/P0-baseline-postOn.png activeVols=0 cgMode=1 lut=32 hdr=True device=Android Emulator OpenGL ES Translator (Google SwiftShader) api=OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) compute=False vols=[]",
+    "P1-tonemapNone meanRGB=(254.0,254.0,254.0) luma=254.0 std=12.3 whiteFrac=0.993 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:63061@/sdcard/Android/data/com.szdq.shenzhenebike/files/P1-tonemapNone.png",
+    "P2-tonemapNeutral meanRGB=(254.0,254.0,254.0) luma=254.0 std=12.3 whiteFrac=0.993 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:63061@/sdcard/Android/data/com.szdq.shenzhenebike/files/P2-tonemapNeutral.png",
+    "P3-bloomIntensity0-only meanRGB=(254.0,254.0,254.0) luma=254.0 std=12.3 whiteFrac=0.993 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:63061@/sdcard/Android/data/com.szdq.shenzhenebike/files/P3-bloomIntensity0-only.png",
+    "P4-bloomHQOff-only meanRGB=(254.0,254.0,254.0) luma=254.0 std=12.3 whiteFrac=0.993 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:63061@/sdcard/Android/data/com.szdq.shenzhenebike/files/P4-bloomHQOff-only.png",
+    "P5-colorGradingLDR-ACES-kept meanRGB=(12.6,12.2,7.6) luma=11.9 std=46.3 whiteFrac=0.001 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:168138@/sdcard/Android/data/com.szdq.shenzhenebike/files/P5-colorGradingLDR-ACES-kept.png",
+    "P6-LDR-Neutral-bloomHQOff meanRGB=(15.9,17.2,11.1) luma=16.5 std=55.3 whiteFrac=0.002 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:156394@/sdcard/Android/data/com.szdq.shenzhenebike/files/P6-LDR-Neutral-bloomHQOff.png",
+    "P7-toneNone-bloom0-restKept meanRGB=(254.0,254.0,254.0) luma=254.0 std=12.3 whiteFrac=0.993 cam=ChaseCamera clear=Skybox post=True srpAsset=URP_Balanced ts=1 saved:63061@/sdcard/Android/data/com.szdq.shenzhenebike/files/P7-toneNone-bloom0-restKept.png",
+    "ALL DONE steps=8 outDir=/sdcard/Android/data/com.szdq.shenzhenebike/files"
+  ],
+  "sourceCodeFact": "URP 14.2 ColorGradingLutPass 的 HDR 与 LDR 内部 LUT 均为二维条带 RT (lutWidth=lutSize^2=1024, lutHeight=32)；执行时用 ClearFlag.None 清屏标志且 Blitter.BlitCameraTexture(cmd, internalLutTarget, internalLutTarget, DontCare, Store, material, 0) 源与目标为同一纹理。"
+}

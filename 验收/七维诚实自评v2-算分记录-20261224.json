@@ -1,0 +1,56 @@
+{
+  "formula": "sum(earnedPoints) where maxPoints=[10,20,15,10,15,15,15], total max=100 (equivalently sum(earned/max*weight))",
+  "crossCheckWeightedSum": "65.5000",
+  "exactTotal": "65.5",
+  "dimensions": [
+    {
+      "key": "topic",
+      "label": "题材与在地真实感",
+      "maxPoints": "10",
+      "earnedPoints": "8.5",
+      "ratioPct": "85.00"
+    },
+    {
+      "key": "gameplay",
+      "label": "玩法循环与事件生态",
+      "maxPoints": "20",
+      "earnedPoints": "14.0",
+      "ratioPct": "70.00"
+    },
+    {
+      "key": "visuals",
+      "label": "画面光影与材质表现",
+      "maxPoints": "15",
+      "earnedPoints": "8.5",
+      "ratioPct": "56.67"
+    },
+    {
+      "key": "feel",
+      "label": "手感、声音与操作反馈",
+      "maxPoints": "10",
+      "earnedPoints": "7.0",
+      "ratioPct": "70.00"
+    },
+    {
+      "key": "crossPlatform",
+      "label": "跨端适配与性能",
+      "maxPoints": "15",
+      "earnedPoints": "8.5",
+      "ratioPct": "56.67"
+    },
+    {
+      "key": "engineering",
+      "label": "工程可信与验证闭环",
+      "maxPoints": "15",
+      "earnedPoints": "11.5",
+      "ratioPct": "76.67"
+    },
+    {
+      "key": "compliance",
+      "label": "安全合规与治理",
+      "maxPoints": "15",
+      "earnedPoints": "7.5",
+      "ratioPct": "50.00"
+    }
+  ]
+}
