@@ -1,0 +1,15 @@
+{
+  "name": "verify_no_secrets_arch",
+  "argv": [
+    "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+    "tools/verify_no_secrets.py",
+    "--root",
+    "E:\\深圳电鸡模拟器\\验收\\工程与跨端一致性\\三包同源Parity与9项离线门禁-20261225-r8"
+  ],
+  "rc": 0,
+  "pass": true,
+  "durationSec": 0.22,
+  "tail": [
+    "PASS：扫描 1 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）"
+  ]
+}

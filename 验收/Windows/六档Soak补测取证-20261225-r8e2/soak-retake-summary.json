@@ -1,0 +1,363 @@
+{
+  "isSamePackageRetake": true,
+  "packageExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+  "packageDllSha256": "8f587cf14303dd19b93a968af4ae51329eecca8b028fdcae7572681c12ce8d69",
+  "mergeDisclosure": "First-run soak results and first-run review snapshots in 六档Soak与官方78项评审摘要-20261225-r8e are preserved untouched. Unachieved tiers (official tiers[tid].ok==False) were re-run with UNMODIFIED tools/win_p7_evidence.py / win_p7b_evidence.py run_soak(tier, 600) on the identical win-r8e-dist package; final pass/fail judged by UNMODIFIED tools/win_iteration_review.py snapshot.",
+  "firstRunArchiveDir": "验收/Windows/六档Soak与官方78项评审摘要-20261225-r8e",
+  "firstRunReviewSummary": {
+    "total": 78,
+    "passed": 73,
+    "failed": 5
+  },
+  "firstRunSoaksBackup": [
+    {
+      "group": "p7",
+      "tier": "cinema",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 4
+    },
+    {
+      "group": "p7",
+      "tier": "balanced",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 2
+    },
+    {
+      "group": "p7",
+      "tier": "smooth",
+      "durationSeconds": 600.8,
+      "roundsCompleted": 8
+    },
+    {
+      "group": "p72",
+      "tier": "cinema",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 8
+    },
+    {
+      "group": "p72",
+      "tier": "balanced",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 2
+    },
+    {
+      "group": "p72",
+      "tier": "smooth",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 4
+    }
+  ],
+  "iterations": [
+    {
+      "iteration": 0,
+      "snapshotRepoRelPath": "验收/Windows/六档Soak补测取证-20261225-r8e2/official-review-iter0-review-2026-12-24T20-11-16-470Z.json",
+      "reviewPassed": 73,
+      "reviewTotal": 78,
+      "p7SoakCheckOk": false,
+      "p72SoakCheckOk": false,
+      "badTiers": [
+        {
+          "group": "p7",
+          "tier": "cinema",
+          "roundsCompleted": 4
+        },
+        {
+          "group": "p7",
+          "tier": "balanced",
+          "roundsCompleted": 2
+        },
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "roundsCompleted": 2
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "roundsCompleted": 4
+        }
+      ],
+      "retakesInThisIteration": [
+        {
+          "group": "p7",
+          "tier": "cinema",
+          "iteration": 0,
+          "startedAt": "2026-12-25T04:11:16",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p7-soak-cinema-iter0-1798143076.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 4,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 60.0,
+          "steadyDrawCallsMedian": 359
+        },
+        {
+          "group": "p7",
+          "tier": "balanced",
+          "iteration": 0,
+          "startedAt": "2026-12-25T04:21:17",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p7-soak-balanced-iter0-1798143677.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 8,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 45.0,
+          "steadyDrawCallsMedian": 162
+        },
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "iteration": 0,
+          "startedAt": "2026-12-25T04:31:18",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p72-soak-balanced-iter0-1798144278.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 2,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 45.0,
+          "steadyDrawCallsMedian": 192
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "iteration": 0,
+          "startedAt": "2026-12-25T04:41:19",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p72-soak-smooth-iter0-1798144879.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 3,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 124
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "snapshotRepoRelPath": "验收/Windows/六档Soak补测取证-20261225-r8e2/official-review-iter1-review-2026-12-24T20-51-21-154Z.json",
+      "reviewPassed": 73,
+      "reviewTotal": 78,
+      "p7SoakCheckOk": false,
+      "p72SoakCheckOk": false,
+      "badTiers": [
+        {
+          "group": "p7",
+          "tier": "cinema",
+          "roundsCompleted": 4
+        },
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "roundsCompleted": 2
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "roundsCompleted": 3
+        }
+      ],
+      "retakesInThisIteration": [
+        {
+          "group": "p7",
+          "tier": "cinema",
+          "iteration": 1,
+          "startedAt": "2026-12-25T04:51:21",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p7-soak-cinema-iter1-1798145481.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 6,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 60.0,
+          "steadyDrawCallsMedian": 353
+        },
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "iteration": 1,
+          "startedAt": "2026-12-25T05:01:22",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p72-soak-balanced-iter1-1798146082.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 5,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 45.0,
+          "steadyDrawCallsMedian": 174
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "iteration": 1,
+          "startedAt": "2026-12-25T05:11:23",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p72-soak-smooth-iter1-1798146683.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 5,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 116
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "snapshotRepoRelPath": "验收/Windows/六档Soak补测取证-20261225-r8e2/official-review-iter2-review-2026-12-24T21-21-24-948Z.json",
+      "reviewPassed": 74,
+      "reviewTotal": 78,
+      "p7SoakCheckOk": true,
+      "p72SoakCheckOk": false,
+      "badTiers": [
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "roundsCompleted": 5
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "roundsCompleted": 5
+        }
+      ],
+      "retakesInThisIteration": [
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "iteration": 2,
+          "startedAt": "2026-12-25T05:21:25",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p72-soak-balanced-iter2-1798147285.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 2,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 45.0,
+          "steadyDrawCallsMedian": 184
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "iteration": 2,
+          "startedAt": "2026-12-25T05:31:25",
+          "wallSec": 600.9,
+          "runException": null,
+          "fileShaChanged": true,
+          "preservedSoakJson": "验收/Windows/六档Soak补测取证-20261225-r8e2/retake-soak-files/p72-soak-smooth-iter2-1798147885.json",
+          "durationSeconds": 600.9,
+          "roundsCompleted": 2,
+          "exitReason": "killed-after-soak",
+          "steadyFpsMedian": 30.0,
+          "steadyDrawCallsMedian": 106
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "snapshotRepoRelPath": "验收/Windows/六档Soak补测取证-20261225-r8e2/official-review-iter3-review-2026-12-24T21-41-27-757Z.json",
+      "reviewPassed": 74,
+      "reviewTotal": 78,
+      "p7SoakCheckOk": true,
+      "p72SoakCheckOk": false,
+      "badTiers": [
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "roundsCompleted": 2
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "roundsCompleted": 2
+        }
+      ],
+      "retakesInThisIteration": [],
+      "stoppedByWallBudget": true
+    }
+  ],
+  "finalOfficialSnapshotRelPath": "验收/Windows/六档Soak补测取证-20261225-r8e2/official-review-iter3-review-2026-12-24T21-41-27-757Z.json",
+  "reviewSummary": {
+    "passed": 74,
+    "total": 78,
+    "failed": 4
+  },
+  "p7SoakCheckOk": true,
+  "p72SoakCheckOk": false,
+  "finalBadTiers": [
+    {
+      "group": "p72",
+      "tier": "balanced",
+      "roundsCompleted": 2
+    },
+    {
+      "group": "p72",
+      "tier": "smooth",
+      "roundsCompleted": 2
+    }
+  ],
+  "soaks": [
+    {
+      "group": "p7",
+      "tier": "cinema",
+      "inPlaceRepoRelPath": "验收/Windows/P7-画质与性能-20261218/soak-cinema.json",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 6,
+      "exitReason": "killed-after-soak"
+    },
+    {
+      "group": "p7",
+      "tier": "balanced",
+      "inPlaceRepoRelPath": "验收/Windows/P7-画质与性能-20261218/soak-balanced.json",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 8,
+      "exitReason": "killed-after-soak"
+    },
+    {
+      "group": "p7",
+      "tier": "smooth",
+      "inPlaceRepoRelPath": "验收/Windows/P7-画质与性能-20261218/soak-smooth.json",
+      "durationSeconds": 600.8,
+      "roundsCompleted": 8,
+      "exitReason": "killed-after-soak"
+    },
+    {
+      "group": "p72",
+      "tier": "cinema",
+      "inPlaceRepoRelPath": "验收/Windows/P7.2-性能预算收口-20261221/soak-cinema.json",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 8,
+      "exitReason": "killed-after-soak"
+    },
+    {
+      "group": "p72",
+      "tier": "balanced",
+      "inPlaceRepoRelPath": "验收/Windows/P7.2-性能预算收口-20261221/soak-balanced.json",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 2,
+      "exitReason": "killed-after-soak"
+    },
+    {
+      "group": "p72",
+      "tier": "smooth",
+      "inPlaceRepoRelPath": "验收/Windows/P7.2-性能预算收口-20261221/soak-smooth.json",
+      "durationSeconds": 600.9,
+      "roundsCompleted": 2,
+      "exitReason": "killed-after-soak"
+    }
+  ],
+  "firstRunProtectedFilesChecked": 39,
+  "firstRunProtectedFilesChangedCount": 0,
+  "firstRunProtectedFilesChangedList": []
+}

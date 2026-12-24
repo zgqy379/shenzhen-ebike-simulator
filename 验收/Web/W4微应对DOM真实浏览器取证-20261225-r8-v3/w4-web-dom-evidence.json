@@ -1,0 +1,1050 @@
+{
+  "url": "<local-http>/web/play/index.html?nosw=1",
+  "probeDesign": "v3-task-newPage-aboutblank + night-rain-shader-prewarm + fresh-instance-timer>=2.3s guard + e.code key probe + same 13 microOutcome & 5 top checks verbatim",
+  "steps": {
+    "networkAndCache": {
+      "swController": null,
+      "t01HttpStatus": 200
+    },
+    "configEventsCount": 100,
+    "sharedConfigLoaded": true,
+    "rainShaderPrewarm": {
+      "prewarmMs": 8776,
+      "rafFramesAdvanced": 1
+    },
+    "keyboardKeyProbe": [
+      {
+        "key": "1",
+        "code": "Digit1"
+      },
+      {
+        "key": "3",
+        "code": "Digit3"
+      },
+      {
+        "key": "1",
+        "code": "Digit1"
+      },
+      {
+        "key": "3",
+        "code": "Digit3"
+      }
+    ],
+    "keyCandidates": {
+      "k1": [
+        "Digit1",
+        "1"
+      ],
+      "k3": [
+        "Digit3",
+        "3"
+      ]
+    },
+    "beforeBaseline": {
+      "bannerHidden": false,
+      "bannerKey": "T01#2#3",
+      "bannerMicroAttr": "1",
+      "evId": "T01",
+      "timerText": "2.8s",
+      "buttons": [
+        {
+          "domOrder": 0,
+          "attrIdx": "0",
+          "used": false,
+          "cls": "ev-micro",
+          "text": "1减速观察"
+        },
+        {
+          "domOrder": 1,
+          "attrIdx": "1",
+          "used": false,
+          "cls": "ev-micro",
+          "text": "2鸣笛示警"
+        },
+        {
+          "domOrder": 2,
+          "attrIdx": "2",
+          "used": false,
+          "cls": "ev-micro",
+          "text": "3靠边避让"
+        }
+      ],
+      "feedbackHidden": false,
+      "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+      "event": {
+        "kind": "auto",
+        "id": "T01",
+        "timer": 2.7666666666666697
+      },
+      "wallet": 50,
+      "status": 68,
+      "battery": 40,
+      "phase": "playing"
+    },
+    "A_mouse_click_slot1_T01": {
+      "pass": true,
+      "finalAttempt": 1,
+      "before": {
+        "bannerHidden": false,
+        "bannerKey": "T01#3#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "3.5s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 3.5000000000000004
+        },
+        "wallet": 50,
+        "status": 68,
+        "battery": 40,
+        "phase": "playing",
+        "internalFreshnessTries": [
+          {
+            "try": 1,
+            "bannerKey": "T01#3#3",
+            "timer": 3.5000000000000004,
+            "bannerHidden": false
+          }
+        ]
+      },
+      "mid": {
+        "bannerHidden": false,
+        "bannerKey": "T01#3#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "3.0s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：按了下喇叭，提醒一声。",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 3.016666666666669
+        },
+        "wallet": 50,
+        "status": 68,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "afterShot": {
+        "bannerHidden": false,
+        "bannerKey": "T01#3#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "2.4s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：按了下喇叭，提醒一声。",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 2.3500000000000045
+        },
+        "wallet": 50,
+        "status": 68,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "checks": {
+        "sameBannerInstanceAtMid": true,
+        "sameBannerInstanceAfterScreenshot": true,
+        "bannerVisibleAtMid": true,
+        "expectedEventStillAutoUnresolved": true,
+        "threeButtonsPresent": true,
+        "targetSlotMarkedUsed": true,
+        "otherSlotsNotCrossTriggered": true,
+        "feedbackTextShown": true,
+        "feedbackTextMatchesSameInstance": true,
+        "zeroWalletDelta": true,
+        "zeroStatusDelta": true,
+        "zeroBatteryDelta": true,
+        "timerNotResetByMicro": true
+      },
+      "screenshotPath": "02-T01鼠标点击选项2后.png",
+      "pointerHitTest": {
+        "found": true,
+        "cx": 765.3281478881836,
+        "cy": 776.5416870117188,
+        "width": 182.4479217529297,
+        "height": 48,
+        "hitTag": "SPAN",
+        "hitClass": "",
+        "hitInsideTargetButton": true
+      },
+      "actualKeySent": null
+    },
+    "B_key_Digit1_slot0_W01": {
+      "pass": true,
+      "finalAttempt": 1,
+      "before": {
+        "bannerHidden": false,
+        "bannerKey": "W01#4#3",
+        "bannerMicroAttr": "1",
+        "evId": "W01",
+        "timerText": "3.5s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1靠边避让"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2减速观察"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3鸣笛示警"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+        "event": {
+          "kind": "auto",
+          "id": "W01",
+          "timer": 3.516666666666667
+        },
+        "wallet": 50,
+        "status": 66,
+        "battery": 40,
+        "phase": "playing",
+        "internalFreshnessTries": [
+          {
+            "try": 1,
+            "bannerKey": "W01#4#3",
+            "timer": 3.516666666666667,
+            "bannerHidden": false
+          }
+        ]
+      },
+      "mid": {
+        "bannerHidden": false,
+        "bannerKey": "W01#4#3",
+        "bannerMicroAttr": "1",
+        "evId": "W01",
+        "timerText": "3.3s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "1靠边避让"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2减速观察"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3鸣笛示警"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：靠到雨棚下面，等雨小一点。",
+        "event": {
+          "kind": "auto",
+          "id": "W01",
+          "timer": 3.3166666666666678
+        },
+        "wallet": 50,
+        "status": 66,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "afterShot": {
+        "bannerHidden": false,
+        "bannerKey": "W01#4#3",
+        "bannerMicroAttr": "1",
+        "evId": "W01",
+        "timerText": "2.7s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "1靠边避让"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2减速观察"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3鸣笛示警"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：靠到雨棚下面，等雨小一点。",
+        "event": {
+          "kind": "auto",
+          "id": "W01",
+          "timer": 2.6833333333333367
+        },
+        "wallet": 50,
+        "status": 66,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "checks": {
+        "sameBannerInstanceAtMid": true,
+        "sameBannerInstanceAfterScreenshot": true,
+        "bannerVisibleAtMid": true,
+        "expectedEventStillAutoUnresolved": true,
+        "threeButtonsPresent": true,
+        "targetSlotMarkedUsed": true,
+        "otherSlotsNotCrossTriggered": true,
+        "feedbackTextShown": true,
+        "feedbackTextMatchesSameInstance": true,
+        "zeroWalletDelta": true,
+        "zeroStatusDelta": true,
+        "zeroBatteryDelta": true,
+        "timerNotResetByMicro": true
+      },
+      "screenshotPath": "03-W01键盘1槽位0点亮.png",
+      "pointerHitTest": null,
+      "actualKeySent": "Digit1"
+    },
+    "C_key_Digit3_slot2_T01": {
+      "pass": true,
+      "finalAttempt": 1,
+      "before": {
+        "bannerHidden": false,
+        "bannerKey": "T01#5#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "3.5s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 3.516666666666667
+        },
+        "wallet": 50,
+        "status": 66,
+        "battery": 40,
+        "phase": "playing",
+        "internalFreshnessTries": [
+          {
+            "try": 1,
+            "bannerKey": "T01#5#3",
+            "timer": 3.516666666666667,
+            "bannerHidden": false
+          }
+        ]
+      },
+      "mid": {
+        "bannerHidden": false,
+        "bannerKey": "T01#5#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "3.4s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：往里让了半米。",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 3.350000000000001
+        },
+        "wallet": 50,
+        "status": 66,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "afterShot": {
+        "bannerHidden": false,
+        "bannerKey": "T01#5#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "2.7s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：往里让了半米。",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 2.7333333333333365
+        },
+        "wallet": 50,
+        "status": 66,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "checks": {
+        "sameBannerInstanceAtMid": true,
+        "sameBannerInstanceAfterScreenshot": true,
+        "bannerVisibleAtMid": true,
+        "expectedEventStillAutoUnresolved": true,
+        "threeButtonsPresent": true,
+        "targetSlotMarkedUsed": true,
+        "otherSlotsNotCrossTriggered": true,
+        "feedbackTextShown": true,
+        "feedbackTextMatchesSameInstance": true,
+        "zeroWalletDelta": true,
+        "zeroStatusDelta": true,
+        "zeroBatteryDelta": true,
+        "timerNotResetByMicro": true
+      },
+      "screenshotPath": "04-T01键盘3槽位2点亮.png",
+      "pointerHitTest": null,
+      "actualKeySent": "Digit3"
+    }
+  },
+  "attempts": {
+    "A_mouse_click_slot1_T01": [
+      {
+        "attempt": 1,
+        "actionKind": "mouse",
+        "targetIdx": 1,
+        "keyName": null,
+        "before": {
+          "bannerHidden": false,
+          "bannerKey": "T01#3#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "3.5s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 3.5000000000000004
+          },
+          "wallet": 50,
+          "status": 68,
+          "battery": 40,
+          "phase": "playing",
+          "internalFreshnessTries": [
+            {
+              "try": 1,
+              "bannerKey": "T01#3#3",
+              "timer": 3.5000000000000004,
+              "bannerHidden": false
+            }
+          ]
+        },
+        "pointerHitTest": {
+          "found": true,
+          "cx": 765.3281478881836,
+          "cy": 776.5416870117188,
+          "width": 182.4479217529297,
+          "height": 48,
+          "hitTag": "SPAN",
+          "hitClass": "",
+          "hitInsideTargetButton": true
+        },
+        "usedWaitOk": true,
+        "mid": {
+          "bannerHidden": false,
+          "bannerKey": "T01#3#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "3.0s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：按了下喇叭，提醒一声。",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 3.016666666666669
+          },
+          "wallet": 50,
+          "status": 68,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "screenshotPath": "02-T01鼠标点击选项2后.png",
+        "afterShot": {
+          "bannerHidden": false,
+          "bannerKey": "T01#3#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "2.4s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：按了下喇叭，提醒一声。",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 2.3500000000000045
+          },
+          "wallet": 50,
+          "status": 68,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "checks": {
+          "sameBannerInstanceAtMid": true,
+          "sameBannerInstanceAfterScreenshot": true,
+          "bannerVisibleAtMid": true,
+          "expectedEventStillAutoUnresolved": true,
+          "threeButtonsPresent": true,
+          "targetSlotMarkedUsed": true,
+          "otherSlotsNotCrossTriggered": true,
+          "feedbackTextShown": true,
+          "feedbackTextMatchesSameInstance": true,
+          "zeroWalletDelta": true,
+          "zeroStatusDelta": true,
+          "zeroBatteryDelta": true,
+          "timerNotResetByMicro": true
+        },
+        "pass": true
+      }
+    ],
+    "B_key_Digit1_slot0_W01": [
+      {
+        "attempt": 1,
+        "actionKind": "key",
+        "targetIdx": 0,
+        "keyName": "Digit1",
+        "before": {
+          "bannerHidden": false,
+          "bannerKey": "W01#4#3",
+          "bannerMicroAttr": "1",
+          "evId": "W01",
+          "timerText": "3.5s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1靠边避让"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2减速观察"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3鸣笛示警"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+          "event": {
+            "kind": "auto",
+            "id": "W01",
+            "timer": 3.516666666666667
+          },
+          "wallet": 50,
+          "status": 66,
+          "battery": 40,
+          "phase": "playing",
+          "internalFreshnessTries": [
+            {
+              "try": 1,
+              "bannerKey": "W01#4#3",
+              "timer": 3.516666666666667,
+              "bannerHidden": false
+            }
+          ]
+        },
+        "actualKeySent": "Digit1",
+        "usedWaitOk": true,
+        "mid": {
+          "bannerHidden": false,
+          "bannerKey": "W01#4#3",
+          "bannerMicroAttr": "1",
+          "evId": "W01",
+          "timerText": "3.3s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "1靠边避让"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2减速观察"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3鸣笛示警"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：靠到雨棚下面，等雨小一点。",
+          "event": {
+            "kind": "auto",
+            "id": "W01",
+            "timer": 3.3166666666666678
+          },
+          "wallet": 50,
+          "status": 66,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "screenshotPath": "03-W01键盘1槽位0点亮.png",
+        "afterShot": {
+          "bannerHidden": false,
+          "bannerKey": "W01#4#3",
+          "bannerMicroAttr": "1",
+          "evId": "W01",
+          "timerText": "2.7s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "1靠边避让"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2减速观察"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3鸣笛示警"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：靠到雨棚下面，等雨小一点。",
+          "event": {
+            "kind": "auto",
+            "id": "W01",
+            "timer": 2.6833333333333367
+          },
+          "wallet": 50,
+          "status": 66,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "checks": {
+          "sameBannerInstanceAtMid": true,
+          "sameBannerInstanceAfterScreenshot": true,
+          "bannerVisibleAtMid": true,
+          "expectedEventStillAutoUnresolved": true,
+          "threeButtonsPresent": true,
+          "targetSlotMarkedUsed": true,
+          "otherSlotsNotCrossTriggered": true,
+          "feedbackTextShown": true,
+          "feedbackTextMatchesSameInstance": true,
+          "zeroWalletDelta": true,
+          "zeroStatusDelta": true,
+          "zeroBatteryDelta": true,
+          "timerNotResetByMicro": true
+        },
+        "pass": true
+      }
+    ],
+    "C_key_Digit3_slot2_T01": [
+      {
+        "attempt": 1,
+        "actionKind": "key",
+        "targetIdx": 2,
+        "keyName": "Digit3",
+        "before": {
+          "bannerHidden": false,
+          "bannerKey": "T01#5#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "3.5s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 3.516666666666667
+          },
+          "wallet": 50,
+          "status": 66,
+          "battery": 40,
+          "phase": "playing",
+          "internalFreshnessTries": [
+            {
+              "try": 1,
+              "bannerKey": "T01#5#3",
+              "timer": 3.516666666666667,
+              "bannerHidden": false
+            }
+          ]
+        },
+        "actualKeySent": "Digit3",
+        "usedWaitOk": true,
+        "mid": {
+          "bannerHidden": false,
+          "bannerKey": "T01#5#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "3.4s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：往里让了半米。",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 3.350000000000001
+          },
+          "wallet": 50,
+          "status": 66,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "screenshotPath": "04-T01键盘3槽位2点亮.png",
+        "afterShot": {
+          "bannerHidden": false,
+          "bannerKey": "T01#5#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "2.7s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：往里让了半米。",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 2.7333333333333365
+          },
+          "wallet": 50,
+          "status": 66,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "checks": {
+          "sameBannerInstanceAtMid": true,
+          "sameBannerInstanceAfterScreenshot": true,
+          "bannerVisibleAtMid": true,
+          "expectedEventStillAutoUnresolved": true,
+          "threeButtonsPresent": true,
+          "targetSlotMarkedUsed": true,
+          "otherSlotsNotCrossTriggered": true,
+          "feedbackTextShown": true,
+          "feedbackTextMatchesSameInstance": true,
+          "zeroWalletDelta": true,
+          "zeroStatusDelta": true,
+          "zeroBatteryDelta": true,
+          "timerNotResetByMicro": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "errors": [],
+  "startedAt": "2026-12-24T22:03:13.381Z",
+  "pageLabel": "p2",
+  "checks": {
+    "sharedJsonLoadedT01W01": true,
+    "baselineBannerBeforeClickHasNoUsed": true,
+    "stepA_mouseClickSlot1Pass": true,
+    "stepB_keyDigit1OnlySlot0Pass": true,
+    "stepC_keyDigit3OnlySlot2Pass": true
+  },
+  "allPass": true,
+  "finishedAt": "2026-12-24T22:03:38.359Z"
+}

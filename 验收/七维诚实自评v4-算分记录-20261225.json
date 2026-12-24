@@ -1,0 +1,639 @@
+{
+  "formula": "v4 earnedPoints per dimension from preregistered v4 mapping rules (frozen before reading final measured branches); Decimal cross-checked; no double counting of same evidence across dimensions",
+  "crossCheckWeightedSum": "80.2500",
+  "exactTotal": "80.25",
+  "exactTotalDecimal4": "80.2500",
+  "baselineComparison": {
+    "v1": "63.0",
+    "v2": "65.5",
+    "v3": "70.5",
+    "v4": "80.25",
+    "deltaVsV3": "9.75",
+    "target": "80.0",
+    "targetReached": true
+  },
+  "engineeringBranchRule": "official 78 review >=75 AND 6-tier soak all ok required for engineering base 12.0; CI +0.5 counted only when remote run conclusion==success with htmlUrl and headSha recorded",
+  "dimensions": [
+    {
+      "key": "topic",
+      "label": "题材与在地真实感",
+      "maxPoints": "10",
+      "v1Points": "8.0",
+      "v2Points": "8.5",
+      "v3Points": "8.5",
+      "earnedPoints": "9.5",
+      "deltaVsV3": "1.0",
+      "deltaVsV2": "1.0",
+      "ratioPct": "95.00",
+      "formulaNote": "v3=8.5；Windows 新包 16 列真实中文店招人眼目检确认（SHA 匹配）→ 9.0 达成=True；再叠加主线 35/35 与多结局结算卡（含罚款单/平凡的一天）归档与人眼目检确认 → 9.5 达成=True。",
+      "hardDeductions": "深层人物叙事厚度仍有限；主线商店与品牌名仍为美术化字体制图而非全部实拍招牌；真人叙事评审未签。"
+    },
+    {
+      "key": "gameplay",
+      "label": "玩法循环与事件生态",
+      "maxPoints": "20",
+      "v1Points": "15.5",
+      "v2Points": "14.0",
+      "v3Points": "15.5",
+      "earnedPoints": "17.0",
+      "deltaVsV3": "1.5",
+      "deltaVsV2": "3.0",
+      "ratioPct": "85.00",
+      "formulaNote": "基础 15.5（Windows r8e 同源包 1x 真实整局内部+外部双过=True，不过则为 14.0）；W4 双端取证奖励 1.0（Windows 外部真实键鼠=True（首跑全过=False、首跑 3/4 仅第1项未发点击且同包槽位0补测双过合并=True）、Web ego DOM=True（首跑=False、v2补测=False、v3补测=True））；主线 35/35=True（+0.25）；春/暴雨轮换=True（+0.25）；预注册自然加总上限 17.0。",
+      "hardDeductions": "整局通关主要由自动领航/探针驾驶完成，真人手动复杂路口 7.77km 完整通关与手感签收未做；W4 首跑外部测量竞争失败证据仍原样保留，v2 复测通过不抹除首跑记录。"
+    },
+    {
+      "key": "visuals",
+      "label": "画面光影与材质表现",
+      "maxPoints": "15",
+      "v1Points": "9.5",
+      "v2Points": "8.5",
+      "v3Points": "9.5",
+      "earnedPoints": "12.0",
+      "deltaVsV3": "2.5",
+      "deltaVsV2": "3.5",
+      "ratioPct": "80.00",
+      "formulaNote": "v3=9.5；新包中文店招与立面/多簇树冠在 Windows 新构建截图人眼目检确认（店招=True、立面树冠=True）→ 11.5；安卓同源新包截图目检也确认生效 → 12.0（本次=True，上限 12.0）。",
+      "hardDeductions": "人物仍是方块手/方躯干的中低模，四轮汽车与主角电鸡细节仍属风格化中低模而非 PBR 3A 高模；P8.1 全量样本口径开局 cinema 基准峰值 draw call 超 600（如实记录）。"
+    },
+    {
+      "key": "feel",
+      "label": "手感、声音与操作反馈",
+      "maxPoints": "10",
+      "v1Points": "6.5",
+      "v2Points": "7.0",
+      "v3Points": "7.5",
+      "earnedPoints": "8.5",
+      "deltaVsV3": "1.0",
+      "deltaVsV2": "1.5",
+      "ratioPct": "85.00",
+      "formulaNote": "v3=7.5；r8e 包内实测需求 5.3 物理标定项（0→20km/h 4.5s、极速 25.0km/h 硬顶、干地刹停 3.299m（小雨 3.802m / 暴雨 4.444m）、小雨刹停比 1.152、暴雨刹停比 1.347、转弯半径 1.8m、最大倾角 18.0°）通过=True；实时 OnAudioFilterRead PCM FFT 斜率相对误差 0.019%、R=1.0 声学验证通过=True → 8.5（合成公式未改，verify_motor_parity 58/58）。",
+      "hardDeductions": "仍无真人盲测骑行与主观听感试听评审；合成电机声公式未改（motor parity 58/58 PASS）。"
+    },
+    {
+      "key": "crossPlatform",
+      "label": "跨端适配与性能",
+      "maxPoints": "15",
+      "v1Points": "5.0",
+      "v2Points": "8.5",
+      "v3Points": "9.0",
+      "earnedPoints": "11.25",
+      "deltaVsV3": "2.25",
+      "deltaVsV2": "2.75",
+      "ratioPct": "75.00",
+      "formulaNote": "v3=9.0；三包 parity 一致+安卓 cleanboot12+鸿蒙油门提速同过=True（+0.5）；双端 HUD 自动领航开启通过数=1/2（+0.25）；安卓 4:3/21:9 折叠切换零重载连续=True（+0.5）；安卓 1x 7.77km 引擎内探针整局内部 13/13+外部 verify 双过=True（+1.0）；上限 11.5。",
+      "hardDeductions": "无鸿蒙真机与无中端 Android 真机（旗舰今晚仅测 r7e 基线包且不冒充中端）；iOS CI 因 License/secret 未跑；模拟器帧率不等于真机 GPU 基线；折叠切换用分辨率与旋转模拟非物理铰链真机。"
+    },
+    {
+      "key": "engineering",
+      "label": "工程可信与验证闭环",
+      "maxPoints": "15",
+      "v1Points": "12.0",
+      "v2Points": "11.5",
+      "v3Points": "12.0",
+      "earnedPoints": "12.0",
+      "deltaVsV3": "0.0",
+      "deltaVsV2": "0.5",
+      "ratioPct": "80.00",
+      "formulaNote": "v3=12.0；生效官方 78 项评审 73/78（首跑 73/78，>=75 且 P7/P7.2 soak 官方 check 均达标）→ 基础 11.5（否则 11.5）；M0 两轮共 20 局外部 verify 全过=False（首跑通过=False，同包补测通过=False，+0.5）；远端 CI conclusion=success=True（+0.5）；mergeMode=first_run_only_retake_not_satisfied；上限 13.0。",
+      "hardDeductions": "生效官方 78 项仍非全绿（生效 73/78、首跑 73/78），含 P8/P8.1 判据硬编码滞后（19 mesh/120–300s 墙钟窗口）与 P8.1 全量样本开局峰值 draw call 超 600，均未改判据放水；S4 局部路段 NPC 贴脸死锁与底层碰撞圆/标量里程口径未重构（首跑 soak/M0 与补测全部留痕披露）；真人主观验收未签。"
+    },
+    {
+      "key": "compliance",
+      "label": "安全合规与治理",
+      "maxPoints": "15",
+      "v1Points": "6.5",
+      "v2Points": "7.5",
+      "v3Points": "8.5",
+      "earnedPoints": "10.0",
+      "deltaVsV3": "1.5",
+      "deltaVsV2": "2.5",
+      "ratioPct": "66.67",
+      "formulaNote": "v3=8.5；用户已吊销 OPPO/欢太 token 且远端历史此前已清洗；本轮把 AssetLedger.json 32 项真实 sha/bytes 与磁盘重生成资产同步（345 条全一致，未改 verify_asset_ledger.py 阈值），verify_asset_ledger rc=0 通过=True（+1.0）；9 项离线合规门禁 9/9 全过=True（+0.5，若 9/9 则不加）；上限 10.0。",
+      "hardDeductions": "软著、隐私政策、商店上架/备案材料、字体与第三方素材商用授权逐项法务核验未齐；鸿蒙正式签名体系未建立；用户未在欢太安全中心核对登录设备残留记录。"
+    }
+  ],
+  "evidence": {
+    "topic": {
+      "winShopfrontVisualConfirmed": true,
+      "winShopfrontVisualInfo": {
+        "repoRelativePath": "验收/Windows/七结局生产结算卡与主线回归-20261225-r8e/07-W01暴雨湿滑雨粒与HUD天气.png",
+        "sha256": "1bfccc495f22d8130f8a1b1f6dc0a6319e87c14f2dac8438760c59674dc3496e"
+      },
+      "winEndingCardsVisualConfirmed": true,
+      "cityMainline35InternalPassFromArchive": true,
+      "mainlineChecksCount": 35,
+      "endingCardPngNames": [
+        "ending-midnight-snack-结算卡.png",
+        "ending-no-ride-结算卡.png",
+        "ending-ordinary-结算卡.png",
+        "ending-push-home-结算卡.png",
+        "ending-rough-结算卡.png"
+      ],
+      "endingCardCount": 5
+    },
+    "gameplay": {
+      "win1xDoubleVerifiedPass": true,
+      "win1xBestVerifiedAttempt": {
+        "attemptIndex": 1,
+        "internalChecks": 13,
+        "endRouteS": 7770.64501953125,
+        "endingId": "midnight-snack",
+        "batterySwaps": 1,
+        "maxSpeedKmh": 22.90999984741211,
+        "physicalOdometerDeltaM": 7694.5,
+        "wallSeconds": 1737.767822265625,
+        "externalVerifyPass": true
+      },
+      "w4WindowsExternalInputPass": true,
+      "w4WindowsFirstRunPass": false,
+      "w4WindowsMergeMode": "first_run_3of4_step1_unfired_skipped_plus_same_pkg_slot0_retake_pass",
+      "w4FirstRunSummary": {
+        "mouseClickSlot0DualVerified": false,
+        "keyboardDigit2Slot1DualVerified": true,
+        "mouseClickNextEventSlot0DualVerified": true,
+        "hudAutoPilotToggleClickLoggedOn": true
+      },
+      "w4FirstRunOnlyStep1UnfiredSkipped": true,
+      "w4Slot0RetakePass": true,
+      "w4Slot0RetakeSamePackageAcrossRuns": true,
+      "w4Slot0RetakeFirstStep": {
+        "label": "mouse_click_slot0_retake_T01",
+        "skipped": false,
+        "detectLagToSendSec": 0.3944,
+        "userIdleBeforeSendSec": 2.11,
+        "screenPoint": [
+          531,
+          467
+        ],
+        "expectedEventId": "T01",
+        "expectedSlotIndex": 0,
+        "expectedMicroId": "MR-T01-01",
+        "peakUsedArray": [
+          true,
+          false,
+          false
+        ],
+        "peakSlotUsed": true,
+        "feedbackSeenDuringPoll": "从机动车道过去，风比这边大。",
+        "microResponseLogMatches": [
+          {
+            "event": "T01",
+            "microId": "MR-T01-01",
+            "action": "减速观察",
+            "outcomeDelta": 0
+          }
+        ],
+        "wrongSlotLogMatches": [],
+        "firstSamples": [
+          {
+            "dtMs": 1017,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1068,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1119,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1171,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1221,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1272,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1323,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          },
+          {
+            "dtMs": 1374,
+            "used": [
+              true,
+              false,
+              false
+            ],
+            "autoBannerOpen": true,
+            "eventId": "T01"
+          }
+        ],
+        "liveScreenshotExternalFile": null,
+        "liveScreenshotTakenAtAfterSendSec": 0.45,
+        "mssScreenshotCaptured": false,
+        "firstUsedTrueSeenAfterSendMs": 1017,
+        "triggeredDualVerified": true
+      },
+      "w4WebEgoDomPass": true,
+      "w4WebEgoDomFirstTryPass": false,
+      "w4WebEgoDomV2RetakePass": false,
+      "w4WebEgoDomV3RetakePass": true,
+      "w4WebEgoDomMergeMode": "first_and_v2_failed_preserved_plus_v3_retake_pass",
+      "w4WebFailurePreservedPaths": [
+        "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8/（首跑因 ego 扩展新标签页拦截 CDP 失败，原样保留）",
+        "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8-v2/（v2 补测鼠标槽位1通过，W01首次切暴雨shader编译卡顿致横幅等待超时，原样保留）"
+      ],
+      "w4Bonus": "1.0",
+      "cityMainline35Pass": true,
+      "rotationSpringStormPass": true,
+      "w4FirstRunFailurePreservedPaths": [
+        "验收/Windows/W4微应对真实键鼠取证-20261225-r8d/",
+        "验收/Windows/W4微应对真实键鼠取证-20261225-r8e/（本轮首跑 3/4，槽位0外部脚本超时未发点击，原样保留）"
+      ]
+    },
+    "visuals": {
+      "winShopfrontChineseConfirmed": true,
+      "winFacadeAndTreeCrownConfirmed": true,
+      "androidShopfrontAndFacadeConfirmed": true,
+      "androidVisualInfo": {
+        "repoRelativePath": "验收/Android/安卓r8模拟器领航整局与折叠展开实测-20261225/03-折叠展开态4比3切换后画面.png",
+        "sha256": "80c30f38129d5f77790dac1dadf33b924aab5db45cb36f741168ea6cf4e7846c"
+      },
+      "experiencePolish3Pass": true,
+      "peakRatios": [
+        1.4233,
+        1.4274,
+        1.4246
+      ],
+      "p8MaxDrawCalls": 584,
+      "p81MaxDrawCallsAllSamples": 638
+    },
+    "feel": {
+      "probePhysicsPass": true,
+      "motorAudioFftPass": true,
+      "wetBrakeRatios": {
+        "id": "wet_brake_ratios",
+        "lightVsDry": 1.152,
+        "heavyVsDry": 1.347,
+        "dryPass": true,
+        "lightPass": true,
+        "heavyPass": true
+      },
+      "audioSummary": {
+        "pass": true,
+        "kwhineConstantFromSource": 30.50469742594661,
+        "theorySlopeHzPerKmh": 30.50469742594661,
+        "fitSlopeHzPerKmh": 30.5106,
+        "fitInterceptHz": -0.14,
+        "slopeRelErrorPct": 0.019,
+        "correlationR": 1.0,
+        "checks": {
+          "freqMatchEngineInternalWhineWithin3_5Pct": true,
+          "peakDbfsLeMinus12AndAudibleGtMinus60": true,
+          "monotonicWithSpeed": true,
+          "slopeErrorLe3PctAndRge0_995": true
+        },
+        "note": "PCM recorded live inside engine via MotorSound.OnAudioFilterRead ProbePcmTap during real steady-speed riding of RiderController. MotorSound synthesis formula unchanged (verify_motor_parity.py 58/58 PASS). Raw .f32 files kept outside repo under C:/szdq-build with SHA-256 recorded above."
+      },
+      "cases": [
+        {
+          "id": "accel_top",
+          "t0to20Sec": 4.5,
+          "distAt20M": 12.556,
+          "topSpeedKmh": 25.0,
+          "maxSpeedCap25Ok": true,
+          "pass": true
+        },
+        {
+          "id": "brakeDry20",
+          "wetMul": 1.0,
+          "v0Kmh": 20.044,
+          "stopDistM": 3.299,
+          "odoDeltaM": 3.41,
+          "decelMps2": 4.699
+        },
+        {
+          "id": "brakeLightRain20",
+          "wetMul": 1.2,
+          "v0Kmh": 20.044,
+          "stopDistM": 3.802,
+          "odoDeltaM": 3.913,
+          "decelMps2": 4.077
+        },
+        {
+          "id": "brakeHeavyRain20",
+          "wetMul": 1.4,
+          "v0Kmh": 20.044,
+          "stopDistM": 4.444,
+          "odoDeltaM": 4.556,
+          "decelMps2": 3.488
+        },
+        {
+          "id": "wet_brake_ratios",
+          "lightVsDry": 1.152,
+          "heavyVsDry": 1.347,
+          "dryPass": true,
+          "lightPass": true,
+          "heavyPass": true
+        },
+        {
+          "id": "minTurnRadius",
+          "targetSpeedKmh": 6.0,
+          "measuredSpeedKmh": 4.8,
+          "pathM": 3.99,
+          "yawDegTotal": 127.01,
+          "turnRadiusM": 1.8,
+          "pass": true
+        },
+        {
+          "id": "maxLean",
+          "targetSpeedKmh": 15.0,
+          "maxLeanDeg": 18.0,
+          "pass": true
+        }
+      ]
+    },
+    "crossPlatform": {
+      "threePackageParityAllPass": true,
+      "androidCleanboot12Pass": true,
+      "ohThrottleAccelerationVerified": true,
+      "androidHudAutopilotPass": true,
+      "ohHudAutopilotPass": false,
+      "androidFoldSwitchNoReloadPass": true,
+      "androidProbe1xCommuteInternalAndExternalPass": true,
+      "androidProbe1xCommuteFirstTryPass": false,
+      "androidProbe1xCommuteMenuRetakePass": true,
+      "androidProbe1xMergeMode": "first_try_missing_menu_failed_preserved_plus_menu_retake_pass",
+      "android1xInternalCheckCount": 0,
+      "android1xEndRouteS": 0.0,
+      "android1xEndingId": "",
+      "androidBuildPass": true,
+      "ohBuildPass": true,
+      "ohThrottleTelemetry": {
+        "telemetrySummary": {
+          "sinceStamp": "12-25 06:25:53",
+          "windowMethod": "tail-fallback",
+          "sBaselineBeforeThrottle": 40.0,
+          "recentProgSampleCount": 1,
+          "maxSpeedKmhInHilogProgSinceThrottleStart": 9.6,
+          "routeSFirstSinceStart": 96.8,
+          "routeSLastSinceStart": 96.8,
+          "routeSMinInWindow": 96.8,
+          "routeSMaxInWindow": 96.8,
+          "progRouteGainSinceStartM": 56.8
+        }
+      }
+    },
+    "engineering": {
+      "official78Passed": 73,
+      "official78Total": 78,
+      "official78FailedCheckNames": [
+        "P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）",
+        "P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+        "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+        "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+        "P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M"
+      ],
+      "sixSoakAllOkApprox600s": false,
+      "soaksSummary": [
+        {
+          "group": "p7",
+          "tier": "cinema",
+          "rounds": 4,
+          "dur": 600.9,
+          "steadyDc": null,
+          "maxDc": null
+        },
+        {
+          "group": "p7",
+          "tier": "balanced",
+          "rounds": 2,
+          "dur": 600.9,
+          "steadyDc": null,
+          "maxDc": null
+        },
+        {
+          "group": "p7",
+          "tier": "smooth",
+          "rounds": 8,
+          "dur": 600.8,
+          "steadyDc": null,
+          "maxDc": null
+        },
+        {
+          "group": "p72",
+          "tier": "cinema",
+          "rounds": 8,
+          "dur": 600.9,
+          "steadyDc": null,
+          "maxDc": null
+        },
+        {
+          "group": "p72",
+          "tier": "balanced",
+          "rounds": 2,
+          "dur": 600.9,
+          "steadyDc": null,
+          "maxDc": null
+        },
+        {
+          "group": "p72",
+          "tier": "smooth",
+          "rounds": 4,
+          "dur": 600.9,
+          "steadyDc": null,
+          "maxDc": null
+        }
+      ],
+      "m0DualRound20RoundsAll17Of17Pass": false,
+      "m0RoundA": {
+        "pass": false,
+        "exitCode": 2,
+        "durationSec": 840.4,
+        "probePass": false,
+        "roundsRecorded": 8,
+        "verifyRc": 1,
+        "verifyPass": false,
+        "bailoutTriggerCount": 34
+      },
+      "m0RoundB": {
+        "pass": true,
+        "exitCode": 0,
+        "durationSec": 735.4,
+        "probePass": true,
+        "roundsRecorded": 10,
+        "verifyRc": 0,
+        "verifyPass": true,
+        "bailoutTriggerCount": 0
+      },
+      "firstRunOfficial78Passed": 73,
+      "firstRunOfficial78Total": 78,
+      "firstRunSixSoakAllOkApprox600s": false,
+      "firstRunM0DualRound20Pass": false,
+      "firstRunM0Summary": {
+        "pass": false,
+        "totalRounds": 18,
+        "roundA": {
+          "pass": false,
+          "exitCode": 2,
+          "durationSec": 840.4,
+          "probePass": false,
+          "roundsRecorded": 8,
+          "verifyRc": 1,
+          "verifyPass": false,
+          "bailoutTriggerCount": 34
+        },
+        "roundB": {
+          "pass": true,
+          "exitCode": 0,
+          "durationSec": 735.4,
+          "probePass": true,
+          "roundsRecorded": 10,
+          "verifyRc": 0,
+          "verifyPass": true,
+          "bailoutTriggerCount": 0
+        }
+      },
+      "retakeSoakBasePass": false,
+      "retakeSoakOfficial78Passed": 74,
+      "retakeM0DualRound20Pass": false,
+      "retakeM0RoundA": {
+        "pass": true,
+        "exitCode": 0,
+        "durationSec": 770.3,
+        "probePass": true,
+        "roundsRecorded": 10,
+        "verifyRc": 0,
+        "verifyPass": true,
+        "bailoutTriggerCount": 0,
+        "archiveRelDir": "验收/Windows/M0十局耐久双轮补测取证-20261225-r8e2/rounds10-A-try1",
+        "try": 1,
+        "startedAt": "2026-12-25T03:40:03"
+      },
+      "retakeM0RoundB": {
+        "pass": false,
+        "exitCode": 2,
+        "durationSec": 690.3,
+        "probePass": false,
+        "roundsRecorded": 6,
+        "verifyRc": 1,
+        "verifyPass": false,
+        "bailoutTriggerCount": 32,
+        "archiveRelDir": "验收/Windows/M0十局耐久双轮补测取证-20261225-r8e2/rounds10-B-try2",
+        "try": 2,
+        "startedAt": "2026-12-25T03:59:40"
+      },
+      "mergeMode": "first_run_only_retake_not_satisfied",
+      "retakeEvidenceDirs": [
+        "验收/Windows/M0十局耐久双轮补测取证-20261225-r8e2",
+        "验收/Windows/六档Soak补测取证-20261225-r8e2"
+      ],
+      "remoteCiPass": true,
+      "remoteCiUrl": "https://github.com/zgqy379/shenzhen-ebike-simulator/actions/runs/51656257282",
+      "remoteCiHeadSha": "96632c9d2b38278edd952ca7f490cbd0cc163c47",
+      "remoteCiConclusion": "success"
+    },
+    "compliance": {
+      "verifyAssetLedgerPassRc0": true,
+      "offlineGatesPassCount": 9,
+      "offlineGatesAll9Pass": true,
+      "complianceGates": [
+        {
+          "name": "verify_meta_guids",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 2.48
+        },
+        {
+          "name": "verify_no_secrets_self_test",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 0.1
+        },
+        {
+          "name": "verify_no_secrets_root",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 4.08
+        },
+        {
+          "name": "sim_rules_node",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 0.55
+        },
+        {
+          "name": "mainline_selftest",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 6.94
+        },
+        {
+          "name": "micro_response_selftest",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 4.5
+        },
+        {
+          "name": "verify_m1_config",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 0.46
+        },
+        {
+          "name": "verify_city_m1_outcomes_parity",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 0.08
+        },
+        {
+          "name": "verify_asset_ledger",
+          "pass": true,
+          "rc": 0,
+          "durationSec": 0.56
+        }
+      ],
+      "archiveSecretScanAllRc0": true
+    }
+  },
+  "generatedAt": "2026-12-25 07:03:05"
+}

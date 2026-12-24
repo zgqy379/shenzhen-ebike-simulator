@@ -1,0 +1,216 @@
+{
+  "done": true,
+  "startedAt": "2026-12-25T06:29:16",
+  "retakeReason": "首跑 run_r8_android_emu_suite.py 在 unity_args 中漏传官方 -menu，-city-commute-evidence 被 GameMenuController.HasAutomationFlag 的 -city 前缀吞掉主菜单，60s 报 main_menu_not_visible_before_start_city 主动退出；本补测在同一未改 APK 上补传官方 -menu 并原样保留首跑全部失败证据。",
+  "apkSha256": "2478eecb161bf6ad5a53c8ef9c17d50ff62a3e8c1ba9a5b8d977483ee82c32b3",
+  "firstRunFileSha256Before": {
+    "suiteSummary": "805ef2e1fbd3c51aa69ce8b9e3600386ff546760ef23927dde187dfa52c1446b",
+    "firstB2Evidence": "e525103a8b5575c859e737cdb5193cbdc832be41c94889d924e456053f64c595",
+    "firstB2Verify": "95cbd11f161c8ac675c55a7d4b79a055a9134440572efedc6eb43a21fd83b162"
+  },
+  "emuBoot": {
+    "bootCompleted": true,
+    "bootWaitSec": 56.1,
+    "emulatorPid": 39616
+  },
+  "apkInstall": {
+    "rc": 0,
+    "out": "Performing Streamed Install\r\nSuccess\r\n",
+    "err": ""
+  },
+  "partB2Launch": {
+    "rc": 0,
+    "stdoutTail": "Starting: Intent { cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity (has extras) }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 1836\r\nWaitTime: 1858\r\nComplete\r\n",
+    "stderrTail": "",
+    "amCmd": "am start -W -n com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity --es unity '-menu -city-commute-evidence=/sdcard/Android/data/com.szdq.shenzhenebike/files/r8-commute -city-commute-timescale=1 -city-commute-max-wall-sec=3300'",
+    "includesMenuFlag": true
+  },
+  "partB2Bootstrap": {
+    "bootstrapConfirmed": true,
+    "bootstrapWaitSec": 27.0,
+    "enteredCityLogSeen": true,
+    "menuNotVisibleFailureSeen": false,
+    "externalEarlyShots": [
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-01-启动后约8秒画面.png",
+        "w": 1280,
+        "h": 720,
+        "size": 4321,
+        "sha256": "aa83111cd4a764d19aa8a46d5655b0365bac92e9451d6da2bd0cb4f1ac1763d3"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-02-ENTERED_CITY确认后画面.png",
+        "w": 1280,
+        "h": 720,
+        "size": 772152,
+        "sha256": "954060360c51471e79aba5813b012a8735bd829d1f898dfd424c9543b7159c9a"
+      }
+    ]
+  },
+  "partB2GamePid": "3173",
+  "liveProgress": {
+    "elapsedSec": 1766.0,
+    "maxRouteS": 7741.8,
+    "maxBatterySwapsSeenInLog": 1,
+    "doneLogSeen": false,
+    "failLogSeen": false,
+    "lastJsonl": {
+      "wallSec": 1751.5,
+      "gameSec": 1744.9000244140625,
+      "routeS": 7709.10009765625,
+      "remainingM": 64.5999984741211,
+      "speedKmh": 9.399999618530273,
+      "odometerM": 7633.2001953125,
+      "battery": 76.4000015258789,
+      "wallet": 54,
+      "mood": 95,
+      "crashes": 0,
+      "fines": 0,
+      "clockSec": 69504.203125,
+      "zoneId": "C6",
+      "eventsPresented": 42,
+      "eventsResolved": 42,
+      "batterySwaps": 1,
+      "modalOpen": false
+    }
+  },
+  "observationSummary": {
+    "doneLogSeen": true,
+    "failLogSeen": false,
+    "reportFileSeenOnDevice": true,
+    "maxRouteS": 7761.2,
+    "maxBatterySwapsSeenInLog": 1,
+    "lastJsonl": {
+      "wallSec": 1751.5,
+      "gameSec": 1744.9000244140625,
+      "routeS": 7709.10009765625,
+      "remainingM": 64.5999984741211,
+      "speedKmh": 9.399999618530273,
+      "odometerM": 7633.2001953125,
+      "battery": 76.4000015258789,
+      "wallet": 54,
+      "mood": 95,
+      "crashes": 0,
+      "fines": 0,
+      "clockSec": 69504.203125,
+      "zoneId": "C6",
+      "eventsPresented": 42,
+      "eventsResolved": 42,
+      "batterySwaps": 1,
+      "modalOpen": false
+    },
+    "externalObsShots": [
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-03-182s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 713789,
+        "sha256": "19194790e36f2e24d80e66a0e3fac06b5b19bd0bcfa1eb01ae78b9674c94c24e"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-04-367s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 724407,
+        "sha256": "8678883c542695ed033305abb58bda5e7ea7c5d2ae9fb5b204b222e53325004e"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-05-551s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 673940,
+        "sha256": "88253560db866057ba0d452aae83144dd8accbe63a5d702807cecc370e0fea35"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-06-735s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 759017,
+        "sha256": "897dc1f7826d2761a8bf915a5a5011667edab18273c9a60e227f04242f1c25ef"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-07-919s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 813445,
+        "sha256": "48ca4aa3722eb51ed969ba68adb4dbb496dc69df3b65a99559dc7fbe9901dcc6"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-08-1103s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 734810,
+        "sha256": "b340251c1ab2d3d6f5a9ca586fc4c50697b374aeeea5aa112e7c50da8c94425e"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-09-1287s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 728506,
+        "sha256": "2b79d208870745d65b0549c730aba79f3425e4e11d9922f2802086dd1ec46870"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-10-1472s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 731641,
+        "sha256": "a51ad8586f0c8d8e772839bd8c30ca02b7aee03d1bbde0e54468b5d853b2de05"
+      },
+      {
+        "ok": true,
+        "file": "C:\\szdq-build\\r8-android-b2-menu-retake\\ext-observe-11-1656s.png",
+        "w": 1280,
+        "h": 720,
+        "size": 806662,
+        "sha256": "ba99f3b40f9845698125ebd3fafae2203d76a202b037e10dea259dded61bdf3d"
+      }
+    ]
+  },
+  "pull": {
+    "rc": 0,
+    "outTail": "",
+    "foundJsonCount": 1
+  },
+  "partB2Result": {
+    "probeBootstrapWorked": true,
+    "enteredCityViaMenuConfirmed": true,
+    "menuNotVisibleFailureSeen": false,
+    "doneLogSeen": true,
+    "failLogSeen": false,
+    "reportPulled": true,
+    "internal13Pass": true,
+    "internalChecksOk": 13,
+    "internalChecksTotal": 13,
+    "externalVerifyRc": 0,
+    "externalVerifyPass": true,
+    "maxRouteSFromLiveLog": 7761.2,
+    "maxSwapsFromLiveLog": 1,
+    "runtimeLogLinesKept": 10795,
+    "copiedProbePngCount": 4,
+    "commuteCompletionVerified": true,
+    "commuteCompletionDefinition": "官方未改 CityFullCommuteEvidence 内部 13/13 PASS 且未改 tools/verify_city_full_commute.py --swap-cost 8 外部全部 PASS（rc=0）；唯一差异为启动时补传官方 -menu 参数"
+  },
+  "pass": true,
+  "androidEmuProcessGone": true,
+  "firstRunFileSha256After": {
+    "suiteSummary": "805ef2e1fbd3c51aa69ce8b9e3600386ff546760ef23927dde187dfa52c1446b",
+    "firstB2Evidence": "e525103a8b5575c859e737cdb5193cbdc832be41c94889d924e456053f64c595",
+    "firstB2Verify": "95cbd11f161c8ac675c55a7d4b79a055a9134440572efedc6eb43a21fd83b162"
+  },
+  "firstRunPreservedSha256Unchanged": true,
+  "apkSha256After": "2478eecb161bf6ad5a53c8ef9c17d50ff62a3e8c1ba9a5b8d977483ee82c32b3",
+  "apkShaUnchangedDuringRetake": true,
+  "finishedAt": "2026-12-25T07:00:41",
+  "secretScanRc": 0,
+  "secretScanTail": "PASS：扫描 5 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）\r\n"
+}

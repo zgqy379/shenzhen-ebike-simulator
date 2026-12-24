@@ -1,0 +1,62 @@
+{
+    "schema": "szdq-m0-endurance-v1",
+    "pass": false,
+    "failReason": "round_3_wall_timeout_240.0_z=184.96_sec=S5",
+    "targetRounds": 10,
+    "completedRounds": 2,
+    "firstRunIndex": 1,
+    "lastRunIndex": 2,
+    "sceneNameAtStart": "M0Demo",
+    "sceneBuildIndexAtStart": 0,
+    "sceneNameAtEnd": "M0Demo",
+    "sceneBuildIndexAtEnd": 0,
+    "sceneReloadCountAfterStart": 0,
+    "sameSceneAndBridgeInstance": true,
+    "totalWallSec": 388.989990234375,
+    "totalGameSec": 389.010009765625,
+    "exceptionCount": 0,
+    "errorCount": 0,
+    "assertCount": 0,
+    "errorSamples": [],
+    "screenshots": [
+        "m0-endurance-round01-summary.png"
+    ],
+    "rounds": [
+        {
+            "roundNo": 1,
+            "runIndex": 1,
+            "durationWallSec": 77.08000183105469,
+            "durationGameSec": 77.08999633789063,
+            "odometerAtSummaryM": 194.60000610351563,
+            "maxSpeedKmh": 25.0,
+            "maxStallSec": 1.0199999809265137,
+            "sectionsCsv": "S1->S2->S3->S4->S5",
+            "sectionOrderOk": true,
+            "runIndexSequential": true,
+            "distanceInFinishBand": true,
+            "durationInBand": true,
+            "speedCapOk": true,
+            "stallWithinBound": true
+        },
+        {
+            "roundNo": 2,
+            "runIndex": 2,
+            "durationWallSec": 66.56999969482422,
+            "durationGameSec": 66.56999969482422,
+            "odometerAtSummaryM": 194.63999938964845,
+            "maxSpeedKmh": 25.0,
+            "maxStallSec": 0.0,
+            "sectionsCsv": "S1->S2->S3->S4->S5",
+            "sectionOrderOk": true,
+            "runIndexSequential": true,
+            "distanceInFinishBand": true,
+            "durationInBand": true,
+            "speedCapOk": true,
+            "stallWithinBound": true
+        }
+    ],
+    "unityVersion": "2022.3.62t20",
+    "deviceModel": "HP ProBook 465 16 inch G11 Notebook PC (HP)",
+    "graphicsDevice": "AMD Radeon(TM) Graphics",
+    "generatedAtLocal": ""
+}

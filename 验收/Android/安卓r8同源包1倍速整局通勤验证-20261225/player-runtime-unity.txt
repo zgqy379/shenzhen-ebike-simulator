@@ -1,0 +1,484 @@
+12-24 22:21:59.332  4554  4554 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10226/pid_4554
+12-24 22:21:59.346  4554  4554 I Zygote  : Process 4554 created for com.szdq.shenzhenebike
+12-24 22:21:59.346  4554  4554 I q.shenzhenebike: Using generational CollectorTypeCMC GC.
+12-24 22:21:59.347  4554  4554 W q.shenzhenebike: Unexpected CPU variant for x86: x86_64.
+12-24 22:21:59.347  4554  4554 W q.shenzhenebike: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-24 22:21:59.361  4554  4554 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-24 22:21:59.397  4554  4554 D nativeloader: Configuring clns-9 for other apk /data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/lib/x86_64:/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.szdq.shenzhenebike
+12-24 22:21:59.398  4554  4554 D CompatChangeReporter: Compat change id reported: 202956589; UID 10226; state: ENABLED
+12-24 22:21:59.420  4554  4554 V GraphicsEnvironment: Currently set values for:
+12-24 22:21:59.421  4554  4554 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-24 22:21:59.421  4554  4554 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-24 22:21:59.421  4554  4554 V GraphicsEnvironment: com.szdq.shenzhenebike is not listed in per-application setting
+12-24 22:21:59.421  4554  4554 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-24 22:21:59.422  4554  4554 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-24 22:21:59.461  4554  4554 D DesktopExperienceFlags: Toggle override initialized to: false
+12-24 22:21:59.485  4554  4554 D CompatChangeReporter: Compat change id reported: 309578419; UID 10226; state: ENABLED
+12-24 22:21:59.491  4554  4554 D nativeloader: Load /data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/lib/x86_64/libmain.so using class loader ns clns-9 (caller=/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk): ok
+12-24 22:21:59.524  4554  4554 I IL2CPP  : JNI_OnLoad
+12-24 22:21:59.562  4554  4554 D CompatChangeReporter: Compat change id reported: 349153669; UID 10226; state: ENABLED
+12-24 22:21:59.564  4554  4554 D InsetsController: Setting requestedVisibleTypes to 496 (was 503)
+12-24 22:21:59.581  4554  4554 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@daef386
+12-24 22:21:59.581  4554  4554 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): com.unity3d.player.d@5e89474
+12-24 22:21:59.583  4554  4554 D VRI[UnityPlayerActivity]: WindowInsets changed: 1280x720 statusBars:[0,48,0,0] mandatorySystemGestures:[0,48,0,0] 
+12-24 22:21:59.598  4554  4572 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:21:59.600  4554  4554 I Surface : Creating surface for consumer unnamed-4554-0 with slotExpansion=1 for 64 slots
+12-24 22:21:59.603  4554  4554 I Surface : Creating surface for consumer VRI[UnityPlayerActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-24 22:21:59.605  4554  4554 D VRI[UnityPlayerActivity]: WindowInsets changed: statusBars:null 
+12-24 22:21:59.608  4554  4554 I Surface : Creating surface for consumer unnamed-4554-1 with slotExpansion=1 for 64 slots
+12-24 22:21:59.609  4554  4554 I Surface : Creating surface for consumer 6fabd9d SurfaceView[com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-24 22:21:59.683  4554  4554 D InsetsController: hide(ime())
+12-24 22:21:59.684  4554  4554 I ImeTracker: com.szdq.shenzhenebike:540a9e3e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-24 22:21:59.689  4554  4569 I Tuanjie : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-24 22:22:00.018  4554  4575 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.szdq.shenzhenebike
+12-24 22:22:00.148  4554  4569 D CompatChangeReporter: Compat change id reported: 312399441; UID 10226; state: ENABLED
+12-24 22:22:00.214  4554  4569 I Tuanjie : SystemInfo CPU = x86-64, Cores = 4, Memory = 3914mb
+12-24 22:22:00.216  4554  4569 I Tuanjie : ApplicationInfo com.szdq.shenzhenebike version 0.1.0
+12-24 22:22:00.216  4554  4569 I Tuanjie : Built from 'tuanjie/1.11/staging' branch, Version '2022.3.62t20 (cb1d03ff0a43)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'x86_64', Stripping 'Disabled'
+12-24 22:22:00.470  4554  4569 I DisplayManager: Implicitly registering for refresh rate
+12-24 22:22:00.476  4554  4569 I Tuanjie : License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-24 22:22:00.476  4554  4569 I Tuanjie : Company Name: SZDQ Studio
+12-24 22:22:00.476  4554  4569 I Tuanjie : Product Name: 深圳电鸡模拟器
+12-24 22:22:00.482  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.482  4554  4569 W libc    : Access denied finding property "vendor.mesa.log"
+12-24 22:22:00.482  4554  4569 W libc    : Access denied finding property "vendor.mesa.log.level"
+12-24 22:22:00.482  4554  4569 W libc    : Access denied finding property "vendor.mesa.log.prefix"
+12-24 22:22:00.482  4554  4569 W libc    : Access denied finding property "vendor.mesa.gallium.print.options"
+12-24 22:22:00.483  4554  4569 W libc    : Access denied finding property "vendor.mesa.log.file.auto"
+12-24 22:22:00.483  4554  4569 W libc    : Access denied finding property "vendor.mesa.log.file"
+12-24 22:22:00.483  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.484  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.485  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.486  4554  4569 D vulkan  : searching for layers in '/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/lib/x86_64'
+12-24 22:22:00.487  4554  4569 D vulkan  : searching for layers in '/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk!/lib/x86_64'
+12-24 22:22:00.487  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.488  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.489  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.490  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.490  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.490  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.490  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.490  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.491  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.491  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.492  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.492  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.492  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.493  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.494  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.494  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.494  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.494  4554  4569 E MESA    : Failed to open rendernode: No such file or directory
+12-24 22:22:00.519  4554  4569 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-24 22:22:00.519  4554  4569 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-24 22:22:00.520  4554  4569 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.527  4554  4569 E GFXSTREAM: [egl.cpp(1800)] EGL_BAD_CONFIG: no ES 3.2 support
+12-24 22:22:00.527  4554  4569 E GFXSTREAM: [egl.cpp(1801)] tid 4569: error 0x3005 (EGL_BAD_CONFIG)
+12-24 22:22:00.528  4554  4569 E GFXSTREAM: [egl.cpp(1794)] EGL_BAD_CONFIG: no ES 3.1 support
+12-24 22:22:00.528  4554  4569 E GFXSTREAM: [egl.cpp(1795)] tid 4569: error 0x3005 (EGL_BAD_CONFIG)
+12-24 22:22:00.529  4554  4569 E GFXSTREAM: [eglDisplay.cpp(453)] Bad attribute idx.
+12-24 22:22:00.530  4554  4569 E GFXSTREAM: [egl.cpp(1220)] tid 4569: error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-24 22:22:00.549  4554  4569 D Tuanjie :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROI
+12-24 22:22:00.549  4554  4569 D Tuanjie : D_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-24 22:22:00.555  4554  4607 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:00.571  4554  4610 D AChoreographer: Attaching thread to JVM for AChoreographer
+12-24 22:22:00.584  4554  4569 D AudioSystem: onNewServiceWithAdapter: media.audio_flinger service obtained 0x7dcef2c59810
+12-24 22:22:00.587  4554  4569 D AudioSystem: getService: IAudioFlingerService retrieved: 0x7dcfb2d86010  IAudioFlinger cached: 0x7dcef2c59810
+12-24 22:22:00.590  4554  4569 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 22:22:00.590  4554  4569 I AudioStreamBuilder: rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+12-24 22:22:00.590  4554  4569 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-24 22:22:00.590  4554  4569 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-24 22:22:00.590  4554  4569 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-24 22:22:00.591  4554  4569 D AudioStreamBuilder: build, global mmap policy is 0
+12-24 22:22:00.592  4554  4569 D AudioSystem: onNewService: media.audio_policy service obtained 0x7dcfb2d86ba0
+12-24 22:22:00.595  4554  4569 D AudioSystem: getService: IAudioPolicyService retrieved: 0x7dcfb2d86ba0  cached: 0x7dcfb2d86ba0
+12-24 22:22:00.596  4554  4569 D AudioStreamBuilder: build, system mmap policy is 1
+12-24 22:22:00.597  4554  4569 D AudioStreamBuilder: build, final mmap policy is 1
+12-24 22:22:00.597  4554  4569 D AudioStreamBuilder: build, system mmap exclusive policy is 1
+12-24 22:22:00.597  4554  4569 D AudioStreamBuilder: build, final mmap exclusive policy is 1
+12-24 22:22:00.597  4554  4569 D q.shenzhenebike: PlayerBase::PlayerBase()
+12-24 22:22:00.598  4554  4569 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+12-24 22:22:00.612  4554  4569 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-24 22:22:00.613  4554  4569 D AudioStreamTrack: open() perfMode changed from 12 to 10
+12-24 22:22:00.613  4554  4569 D AAudioStream: setState(s#1) from 0 to 2
+12-24 22:22:00.615  4554  4569 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [2], perf = NO, burst = 960
+12-24 22:22:00.615  4554  4569 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-24 22:22:00.615  4554  4569 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-24 22:22:00.615  4554  4569 D AAudioStream: setState(s#1) from 2 to 3
+12-24 22:22:00.623  4554  4574 D AudioStreamLegacy: onAudioDeviceUpdate() devices 2 => 2
+12-24 22:22:00.623  4554  4574 D AudioStreamLegacy: onAudioDeviceUpdate, ignore device update as it is the same as the old one
+12-24 22:22:00.623  4554  4615 D AAudioStream: setState(s#1) from 3 to 4
+12-24 22:22:00.625  4554  4569 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-24 22:22:00.775  4554  4569 I IL2CPP  : Locale en-US
+12-24 22:22:00.791  4554  4569 D nativeloader: Load /data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/lib/x86_64/lib_burst_generated.so using class loader ns clns-9 (caller=/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk): ok
+12-24 22:22:00.793  4554  4569 D nativeloader: Load liblib_burst_0_0.so using class loader ns clns-9 (caller=/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk): dlopen failed: library "liblib_burst_0_0.so" not found
+12-24 22:22:00.794  4554  4569 D nativeloader: Load lib_burst_0_0.so using class loader ns clns-9 (caller=/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/base.apk): dlopen failed: library "lib_burst_0_0.so" not found
+12-24 22:22:00.813  4554  4569 I Tuanjie : License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-24 22:22:00.848  4554  4569 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-24 22:22:00.850  4554  4569 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=true, BT route=null
+12-24 22:22:01.399  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.399  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.399  4554  4569 I Tuanjie : 
+12-24 22:22:01.399  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.399  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.399  4554  4569 I Tuanjie : 
+12-24 22:22:01.400  4554  4569 I Tuanjie : [M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+12-24 22:22:01.400  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.400  4554  4569 I Tuanjie : 
+12-24 22:22:01.401  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.401  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.401  4554  4569 I Tuanjie : 
+12-24 22:22:01.402  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.402  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.402  4554  4569 I Tuanjie : 
+12-24 22:22:01.402  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.402  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.402  4554  4569 I Tuanjie : 
+12-24 22:22:01.403  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.403  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.403  4554  4569 I Tuanjie : 
+12-24 22:22:01.404  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.404  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.404  4554  4569 I Tuanjie : 
+12-24 22:22:01.404  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.404  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.404  4554  4569 I Tuanjie : 
+12-24 22:22:01.406  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.406  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.406  4554  4569 I Tuanjie : 
+12-24 22:22:01.406  4554  4569 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-24 22:22:01.406  4554  4569 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-24 22:22:01.406  4554  4569 I Tuanjie : 
+12-24 22:22:01.409  4554  4569 I Tuanjie : [RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-24 22:22:01.409  4554  4569 I Tuanjie : SZDQ.Characters.RiderRig:Bind()
+12-24 22:22:01.409  4554  4569 I Tuanjie : 
+12-24 22:22:02.222  4554  4569 I Tuanjie : [Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+12-24 22:22:02.222  4554  4569 I Tuanjie : AudioDirector:Initialize()
+12-24 22:22:02.222  4554  4569 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-24 22:22:02.222  4554  4569 I Tuanjie : AudioDirector:Ensure()
+12-24 22:22:02.222  4554  4569 I Tuanjie : 
+12-24 22:22:02.223  4554  4569 I Tuanjie : [Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+12-24 22:22:02.223  4554  4569 I Tuanjie : AudioDirector:Initialize()
+12-24 22:22:02.223  4554  4569 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-24 22:22:02.223  4554  4569 I Tuanjie : AudioDirector:Ensure()
+12-24 22:22:02.223  4554  4569 I Tuanjie : 
+12-24 22:22:02.223  4554  4569 I Tuanjie : [Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+12-24 22:22:02.223  4554  4569 I Tuanjie : AudioDirector:Initialize()
+12-24 22:22:02.223  4554  4569 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-24 22:22:02.223  4554  4569 I Tuanjie : AudioDirector:Ensure()
+12-24 22:22:02.223  4554  4569 I Tuanjie : 
+12-24 22:22:02.224  4554  4569 I Tuanjie : [Audio] takeover ambient (old AmbientSoundscape suppressed)
+12-24 22:22:02.224  4554  4569 I Tuanjie : AudioDirector:Ensure()
+12-24 22:22:02.224  4554  4569 I Tuanjie : 
+12-24 22:22:02.305  4554  4615 D AudioTrackShared: obtainBuffer: benign status 'Try again' (recheck)
+12-24 22:22:02.696  4554  4569 I Tuanjie : [CinematicLook] W3 instancing disabled by GpuInstancingPolicy for 70 materials, extraCleaned=0 (api=OpenGLES3, using SRP Batcher)
+12-24 22:22:02.696  4554  4569 I Tuanjie : CinematicLook:Apply()
+12-24 22:22:02.696  4554  4569 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-24 22:22:02.696  4554  4569 I Tuanjie : 
+12-24 22:22:02.702  4554  4569 I Tuanjie : [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-24 22:22:02.702  4554  4569 I Tuanjie : CinematicLook:Apply()
+12-24 22:22:02.702  4554  4569 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-24 22:22:02.702  4554  4569 I Tuanjie : 
+12-24 22:22:02.706  4554  4569 I Tuanjie : [WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+12-24 22:22:02.708  4554  4569 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=bootstrap changedMaterials=0 api=OpenGLES3 srpBatcher=False instancingArraySizeAvoided
+12-24 22:22:02.711  4554  4569 I Tuanjie : [Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+12-24 22:22:02.711  4554  4569 I Tuanjie : GraphicsQualityDirector:LoadCatalog()
+12-24 22:22:02.711  4554  4569 I Tuanjie : GraphicsQualityDirector:InitFromArgs(String)
+12-24 22:22:02.711  4554  4569 I Tuanjie : GraphicsQualityDirector:Bootstrap()
+12-24 22:22:02.711  4554  4569 I Tuanjie : 
+12-24 22:22:02.717  4554  4569 I Tuanjie : [Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (Google SwiftShader),vramMB=1024,integrated=True)) pipeline=URP_Balanced
+12-24 22:22:02.717  4554  4569 I Tuanjie : GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-24 22:22:02.717  4554  4569 I Tuanjie : GraphicsQualityDirector:InitFromArgs(String)
+12-24 22:22:02.717  4554  4569 I Tuanjie : GraphicsQualityDirector:Bootstrap()
+12-24 22:22:02.717  4554  4569 I Tuanjie : 
+12-24 22:22:02.720  4554  4569 I Tuanjie : [M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+12-24 22:22:03.503  4554  4569 I Tuanjie : [Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+12-24 22:22:03.503  4554  4569 I Tuanjie : M0Pedestrians:Build()
+12-24 22:22:03.503  4554  4569 I Tuanjie : M0Pedestrians:Ensure()
+12-24 22:22:03.503  4554  4569 I Tuanjie : 
+12-24 22:22:03.510  4554  4569 I Tuanjie : [Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)
+12-24 22:22:03.510  4554  4569 I Tuanjie : M0Pedestrians:Build()
+12-24 22:22:03.510  4554  4569 I Tuanjie : M0Pedestrians:Ensure()
+12-24 22:22:03.510  4554  4569 I Tuanjie : 
+12-24 22:22:03.519  4554  4569 I Tuanjie : [TouchControls] created IMGUI top touch layer isMobile=True screen=1280x720 dpi=320
+12-24 22:22:03.519  4554  4569 I Tuanjie : M0TouchControls:Awake()
+12-24 22:22:03.519  4554  4569 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-24 22:22:03.519  4554  4569 I Tuanjie : 
+12-24 22:22:03.521  4554  4569 I Tuanjie : [MenuP11] bootstrap dir= argc=3 env=
+12-24 22:22:03.552  4554  4569 I Tuanjie : [Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+12-24 22:22:03.552  4554  4569 I Tuanjie : SectionDirector:UpdateSection(Boolean)
+12-24 22:22:03.552  4554  4569 I Tuanjie : SectionDirector:Init(RiderController)
+12-24 22:22:03.552  4554  4569 I Tuanjie : SectionDirector:Ensure(RiderController)
+12-24 22:22:03.552  4554  4569 I Tuanjie : 
+12-24 22:22:03.553  4554  4569 I Tuanjie : [Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+12-24 22:22:03.553  4554  4569 I Tuanjie : SectionDirector:Init(RiderController)
+12-24 22:22:03.553  4554  4569 I Tuanjie : SectionDirector:Ensure(RiderController)
+12-24 22:22:03.553  4554  4569 I Tuanjie : 
+12-24 22:22:03.573  4554  4569 I Tuanjie : [M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+12-24 22:22:03.573  4554  4569 I Tuanjie : M0RoadPolish:Apply()
+12-24 22:22:03.573  4554  4569 I Tuanjie : 
+12-24 22:22:03.638  4554  4569 I Tuanjie : [Events] 事件系统就绪：1 个事件，配置错误 0 条
+12-24 22:22:03.638  4554  4569 I Tuanjie : SZDQ.Events.EventDirectorModule:Initialize(GameContext)
+12-24 22:22:03.638  4554  4569 I Tuanjie : SZDQ.Game.GameBootstrap:InitializeModules()
+12-24 22:22:03.638  4554  4569 I Tuanjie : SZDQ.Game.GameBootstrap:CompleteInitialization(ConfigCatalog)
+12-24 22:22:03.638  4554  4569 I Tuanjie : M0EventRideBridge:CreateDirector()
+12-24 22:22:03.638  4554  4569 I Tuanjie : M0EventRideBridge:Start()
+12-24 22:22:03.638  4554  4569 I Tuanjie : 
+12-24 22:22:03.638  4554  4569 I Tuanjie : [M0Loop] GameBootstrap 状态 Running，配置文档 41 / 条目 251 / 错误 0，事件目录 1 个（过滤器 R01）
+12-24 22:22:03.679  4554  4569 I Tuanjie : [M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+12-24 22:22:03.686  4554  4569 I Tuanjie : [Quality] first-frame realtime=2.83s tier=balanced mode=auto
+12-24 22:22:03.686  4554  4569 I Tuanjie : GraphicsQualityDirector:Update()
+12-24 22:22:03.686  4554  4569 I Tuanjie : 
+12-24 22:22:03.687  4554  4569 I Tuanjie : [Quality] auto-benchmark hitch frameMs=2704 skipped
+12-24 22:22:03.687  4554  4569 I Tuanjie : GraphicsQualityDirector:Update()
+12-24 22:22:03.687  4554  4569 I Tuanjie : 
+12-24 22:22:03.689  4554  4569 I Tuanjie : [Audio] masterGuardProcessing(frames=70656, sampleRate=48000, peakReductionDb=0.00)
+12-24 22:22:03.689  4554  4569 I Tuanjie : AudioDirector:Update()
+12-24 22:22:03.689  4554  4569 I Tuanjie : 
+12-24 22:22:03.691  4554  4569 I Tuanjie : [TouchControls] rects guiPx screen=(1280,720) throttleRect=(1116,558,1262,704) brakeRect=(978,580,1102,704) leftRect=(516,588,632,704) rightRect=(644,588,760,704) shopRect=(1147,478,1231,546) | throttleCenter=(1189,631) brakeCenter=(1040,642) leftCenter=(574,646) rightCenter=(702,646) shopCenter=(1189,512)
+12-24 22:22:03.691  4554  4569 I Tuanjie : M0TouchControls:Update()
+12-24 22:22:03.691  4554  4569 I Tuanjie : 
+12-24 22:22:03.703  4554  4569 I Tuanjie : [AILod] tier=1 fullCars=0 proxyCars=10 proxyMeshTris=296 allProxy
+12-24 22:22:03.703  4554  4569 I Tuanjie : NpcVisualLod:ApplyCars(Boolean, Single)
+12-24 22:22:03.703  4554  4569 I Tuanjie : 
+12-24 22:22:03.704  4554  4569 I Tuanjie : [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+12-24 22:22:03.704  4554  4569 I Tuanjie : SZDQ.Characters.RiderRig:LateUpdate()
+12-24 22:22:03.704  4554  4569 I Tuanjie : 
+12-24 22:22:03.840  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=1 size=1024x32 post=True hdr=True pipe=URP_Balanced
+12-24 22:22:03.840  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:03.840  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:03.840  4554  4569 I Tuanjie : 
+12-24 22:22:12.607  4554  4569 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 22:22:12.608  4554  4569 I AudioStreamBuilder: rate   =      0, channels  = 0, channelMask = 0, format   = 0, sharing = SH, dir = OUTPUT
+12-24 22:22:12.608  4554  4569 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: OFF with frames = 0
+12-24 22:22:12.608  4554  4569 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-24 22:22:12.610  4554  4569 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-24 22:22:12.610  4554  4569 D AudioStreamBuilder: build, global mmap policy is 0
+12-24 22:22:12.612  4554  4569 D AudioStreamBuilder: build, system mmap policy is 1
+12-24 22:22:12.613  4554  4569 D AudioStreamBuilder: build, final mmap policy is 1
+12-24 22:22:12.614  4554  4569 D AudioStreamBuilder: build, system mmap exclusive policy is 1
+12-24 22:22:12.614  4554  4569 D AudioStreamBuilder: build, final mmap exclusive policy is 1
+12-24 22:22:12.615  4554  4569 D q.shenzhenebike: PlayerBase::PlayerBase()
+12-24 22:22:12.615  4554  4569 D AudioStreamTrack: open(), request notificationFrames = 0, frameCount = 0
+12-24 22:22:12.616  4554  4569 W AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST denied by client, not shared buffer and transfer = TRANSFER_SYNC
+12-24 22:22:12.629  4554  4569 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-24 22:22:12.629  4554  4569 D AudioStreamTrack: open() perfMode changed from 12 to 10
+12-24 22:22:12.629  4554  4569 D AAudioStream: setState(s#2) from 0 to 2
+12-24 22:22:12.632  4554  4569 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [2], perf = NO, burst = 2180
+12-24 22:22:12.632  4554  4569 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-24 22:22:12.632  4554  4569 D AAudio  : AAudioStream_close(s#2) called ---------------
+12-24 22:22:12.632  4554  4569 D AAudioStream: setState(s#2) from 2 to 11
+12-24 22:22:12.636  4554  4569 D AAudioStream: setState(s#2) from 11 to 12
+12-24 22:22:12.637  4554  4569 D AAudioStream: ~AudioStream(s#2) mPlayerBase strongCount = 2
+12-24 22:22:12.637  4554  4569 D AAudio  : AAudioStream_close(s#2) returned 0 ---------
+12-24 22:22:12.645  4554  4569 I Tuanjie : [M0-FPS] 0.0 fps
+12-24 22:22:12.645  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:12.645  4554  4569 I Tuanjie : 
+12-24 22:22:12.964  4554  4611 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-24 22:22:13.046  4554  4615 D AudioTrackShared: obtainBuffer: benign status 'Try again' (recheck)
+12-24 22:22:13.873  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=7 size=1024x32 post=True hdr=True pipe=URP_Balanced
+12-24 22:22:13.873  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:13.873  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:13.873  4554  4569 I Tuanjie : 
+12-24 22:22:15.627  4554  4569 I Tuanjie : [Quality] auto-benchmark fps=5.6 seconds=3.02 frames=17 picked=smooth
+12-24 22:22:15.627  4554  4569 I Tuanjie : GraphicsQualityDirector:Update()
+12-24 22:22:15.627  4554  4569 I Tuanjie : 
+12-24 22:22:15.630  4554  4569 I Tuanjie : [Quality] apply tier=smooth display=流畅 mode=auto target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (Google SwiftShader),vramMB=1024,integrated=True)) pipeline=URP_Smooth
+12-24 22:22:15.630  4554  4569 I Tuanjie : GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-24 22:22:15.630  4554  4569 I Tuanjie : GraphicsQualityDirector:Update()
+12-24 22:22:15.630  4554  4569 I Tuanjie : 
+12-24 22:22:15.631  4554  4569 I Tuanjie : [M0-FPS] 0.0 fps
+12-24 22:22:15.631  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:15.631  4554  4569 I Tuanjie : 
+12-24 22:22:15.633  4554  4569 I Tuanjie : [M1-PERF] fps=5.6 frameMs=177.45 drawCalls=251 triangles=718098 p99Ms=450.00 low1Fps=2.2 maxMs=450.0
+12-24 22:22:15.636  4554  4569 I Tuanjie : [Quality] M0_QualityBlobShadows active targets=25 mergedDrawCalls=1
+12-24 22:22:15.641  4554  4569 I Tuanjie : [AILod] tier=2 fullCars=0 proxyCars=10 proxyMeshTris=296 allProxy
+12-24 22:22:15.641  4554  4569 I Tuanjie : NpcVisualLod:ApplyCars(Boolean, Single)
+12-24 22:22:15.641  4554  4569 I Tuanjie : 
+12-24 22:22:15.776  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=2 totalTargetWrites=2 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-24 22:22:15.776  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:15.776  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:15.776  4554  4569 I Tuanjie : 
+12-24 22:22:23.318  4554  4569 I Tuanjie : [M0-FPS] 0.0 fps
+12-24 22:22:23.318  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:23.318  4554  4569 I Tuanjie : 
+12-24 22:22:25.777  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=29 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-24 22:22:25.777  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:25.777  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:25.777  4554  4569 I Tuanjie : 
+12-24 22:22:26.381  4554  4569 I Tuanjie : [M0-FPS] 1.3 fps
+12-24 22:22:26.381  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:26.381  4554  4569 I Tuanjie : 
+12-24 22:22:26.381  4554  4569 I Tuanjie : [M1-PERF] fps=10.1 frameMs=98.92 drawCalls=170 triangles=311188 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:29.410  4554  4569 I Tuanjie : [M0-FPS] 10.1 fps
+12-24 22:22:29.410  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:29.410  4554  4569 I Tuanjie : 
+12-24 22:22:29.410  4554  4569 I Tuanjie : [M1-PERF] fps=9.9 frameMs=101.11 drawCalls=172 triangles=316284 p99Ms=166.67 low1Fps=6.0 maxMs=166.7
+12-24 22:22:32.418  4554  4569 I Tuanjie : [M1-PERF] fps=9.7 frameMs=103.45 drawCalls=172 triangles=316284 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:32.418  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:32.418  4554  4569 I Tuanjie : 
+12-24 22:22:32.522  4554  4569 I Tuanjie : [M0-FPS] 10.0 fps
+12-24 22:22:32.522  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:32.522  4554  4569 I Tuanjie : 
+12-24 22:22:35.478  4554  4569 I Tuanjie : [M1-PERF] fps=10.1 frameMs=98.92 drawCalls=172 triangles=316282 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:35.478  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:35.478  4554  4569 I Tuanjie : 
+12-24 22:22:35.586  4554  4569 I Tuanjie : [M0-FPS] 9.7 fps
+12-24 22:22:35.586  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:35.586  4554  4569 I Tuanjie : 
+12-24 22:22:35.719  4554  4574 D q.shenzhenebike: PlayerBase::~PlayerBase()
+12-24 22:22:35.870  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=129 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-24 22:22:35.870  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:35.870  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:35.870  4554  4569 I Tuanjie : 
+12-24 22:22:38.481  4554  4569 I Tuanjie : [M1-PERF] fps=10.0 frameMs=100.00 drawCalls=168 triangles=315988 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:38.481  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:38.481  4554  4569 I Tuanjie : 
+12-24 22:22:38.681  4554  4569 I Tuanjie : [M0-FPS] 10.0 fps
+12-24 22:22:38.681  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:38.681  4554  4569 I Tuanjie : 
+12-24 22:22:41.499  4554  4569 I Tuanjie : [M1-PERF] fps=9.9 frameMs=101.11 drawCalls=167 triangles=313616 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:41.499  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:41.499  4554  4569 I Tuanjie : 
+12-24 22:22:41.715  4554  4569 I Tuanjie : [M0-FPS] 10.0 fps
+12-24 22:22:41.715  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:41.715  4554  4569 I Tuanjie : 
+12-24 22:22:44.486  4554  4569 I Tuanjie : [M1-PERF] fps=10.0 frameMs=100.00 drawCalls=167 triangles=313614 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:44.486  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:44.486  4554  4569 I Tuanjie : 
+12-24 22:22:44.765  4554  4569 I Tuanjie : [M0-FPS] 9.7 fps
+12-24 22:22:44.765  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:44.765  4554  4569 I Tuanjie : 
+12-24 22:22:45.923  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=230 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-24 22:22:45.923  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:45.923  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:45.923  4554  4569 I Tuanjie : 
+12-24 22:22:47.583  4554  4569 I Tuanjie : [M1-PERF] fps=10.3 frameMs=96.87 drawCalls=163 triangles=313320 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:22:47.583  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:47.583  4554  4569 I Tuanjie : 
+12-24 22:22:47.793  4554  4569 I Tuanjie : [M0-FPS] 10.5 fps
+12-24 22:22:47.793  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:47.793  4554  4569 I Tuanjie : 
+12-24 22:22:50.673  4554  4569 I Tuanjie : [M1-PERF] fps=10.4 frameMs=95.83 drawCalls=155 triangles=312728 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-24 22:22:50.673  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:50.673  4554  4569 I Tuanjie : 
+12-24 22:22:50.874  4554  4569 I Tuanjie : [M0-FPS] 10.2 fps
+12-24 22:22:50.874  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:50.874  4554  4569 I Tuanjie : 
+12-24 22:22:53.715  4554  4569 I Tuanjie : [M1-PERF] fps=10.2 frameMs=97.85 drawCalls=163 triangles=313320 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-24 22:22:53.715  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:53.715  4554  4569 I Tuanjie : 
+12-24 22:22:53.913  4554  4569 I Tuanjie : [M0-FPS] 10.2 fps
+12-24 22:22:53.913  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:53.913  4554  4569 I Tuanjie : 
+12-24 22:22:55.975  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=333 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-24 22:22:55.975  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:22:55.975  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:22:55.975  4554  4569 I Tuanjie : 
+12-24 22:22:56.787  4554  4569 I Tuanjie : [M1-PERF] fps=9.7 frameMs=103.33 drawCalls=163 triangles=313320 p99Ms=166.67 low1Fps=6.0 maxMs=166.7
+12-24 22:22:56.787  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:56.787  4554  4569 I Tuanjie : 
+12-24 22:22:56.999  4554  4569 I Tuanjie : [M0-FPS] 9.7 fps
+12-24 22:22:56.999  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:22:56.999  4554  4569 I Tuanjie : 
+12-24 22:22:59.834  4554  4569 I Tuanjie : [M1-PERF] fps=10.2 frameMs=97.85 drawCalls=163 triangles=313318 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-24 22:22:59.834  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:22:59.834  4554  4569 I Tuanjie : 
+12-24 22:23:00.043  4554  4569 I Tuanjie : [M0-FPS] 10.2 fps
+12-24 22:23:00.043  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:23:00.043  4554  4569 I Tuanjie : 
+12-24 22:23:02.873  4554  4569 I Tuanjie : [M1-PERF] fps=9.9 frameMs=101.11 drawCalls=162 triangles=310500 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:23:02.873  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:23:02.873  4554  4569 I Tuanjie : 
+12-24 22:23:03.069  4554  4569 I Tuanjie : [M0-FPS] 9.9 fps
+12-24 22:23:03.069  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:23:03.069  4554  4569 I Tuanjie : 
+12-24 22:23:05.902  4554  4569 I Tuanjie : [M1-PERF] fps=10.2 frameMs=97.85 drawCalls=154 triangles=309906 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:23:05.902  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:23:05.902  4554  4569 I Tuanjie : 
+12-24 22:23:05.980  4554  4569 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=433 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-24 22:23:05.980  4554  4569 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-24 22:23:05.980  4554  4569 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-24 22:23:05.980  4554  4569 I Tuanjie : 
+12-24 22:23:06.098  4554  4569 I Tuanjie : [M0-FPS] 10.2 fps
+12-24 22:23:06.098  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:23:06.098  4554  4569 I Tuanjie : 
+12-24 22:23:08.930  4554  4569 I Tuanjie : [M1-PERF] fps=10.2 frameMs=97.85 drawCalls=142 triangles=309020 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:23:08.930  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:23:08.930  4554  4569 I Tuanjie : 
+12-24 22:23:09.134  4554  4569 I Tuanjie : [M0-FPS] 10.2 fps
+12-24 22:23:09.134  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:23:09.134  4554  4569 I Tuanjie : 
+12-24 22:23:11.983  4554  4569 I Tuanjie : [M1-PERF] fps=9.9 frameMs=101.11 drawCalls=150 triangles=309612 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-24 22:23:11.983  4554  4569 I Tuanjie : M1PerfStats:Update()
+12-24 22:23:11.983  4554  4569 I Tuanjie : 
+12-24 22:23:12.197  4554  4569 I Tuanjie : [M0-FPS] 9.9 fps
+12-24 22:23:12.197  4554  4569 I Tuanjie : M0Hud:Update()
+12-24 22:23:12.197  4554  4569 I Tuanjie : 
+12-24 22:23:13.302  4554  4569 E Tuanjie : [CityCommute] FAILED reason=main_menu_not_visible_before_start_city s=-1
+12-24 22:23:13.302  4554  4569 E Tuanjie : <FailReportAndQuit>d__60:MoveNext()
+12-24 22:23:13.302  4554  4569 E Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-24 22:23:13.302  4554  4569 E Tuanjie : 
+12-24 22:23:13.314  4554  4554 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@daef386
+12-24 22:23:13.339  4554  4569 I Tuanjie : [Audio] master guard(ChaseCamera, frames=3414016, peakReductionDb=0.00)
+12-24 22:23:13.342  4554  4569 W Tuanjie : [Events] 写证据失败（不影响结算）：Access to the path '/data/app/~~l9tMjGHrSxkwh4yjSfqdPA==/com.szdq.shenzhenebike-ebfg_lokHimCTh3CZ1bXuA==/Logs' is denied.
+12-24 22:23:13.342  4554  4569 W Tuanjie : SZDQ.Game.GameBootstrap:OnDestroy()
+12-24 22:23:13.342  4554  4569 W Tuanjie : 
+12-24 22:23:13.363  4554  4569 D AAudio  : AAudioStream_close(s#1) called ---------------
+12-24 22:23:13.363  4554  4569 D AAudioStream: setState(s#1) from 4 to 11
+12-24 22:23:13.364  4554  4569 D AudioTrack: stop(19): called with 3498240 frames delivered
+12-24 22:23:13.369  4554  4569 D AAudioStream: setState(s#1) from 11 to 12
+12-24 22:23:13.369  4554  4569 D AAudioStream: ~AudioStream(s#1) mPlayerBase strongCount = 2
+12-24 22:23:13.369  4554  4569 D AAudio  : AAudioStream_close(s#1) returned 0 ---------
+12-24 22:23:14.581  4554  4554 D VRI[UnityPlayerActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-24 22:23:14.595  4554  4744 W HWUI    : Surface doesn't have any previously queued frames, nothing to readback from
+12-24 22:23:14.831  4554  4554 D ViewRootImpl: Skipping stats log for color mode
+12-24 22:23:14.833  4554  4554 I Process : Sending signal. PID: 4554 SIG: 9

@@ -1,0 +1,248 @@
+{
+  "generatedBy": "tools/win_p7_evidence.py",
+  "tier": "balanced",
+  "targetFps": 45,
+  "plannedSeconds": 600,
+  "durationSeconds": 600.9,
+  "startedAt": "2026-12-25T02:18:51+08:00",
+  "endedAt": "2026-12-25T02:28:52+08:00",
+  "exitReason": "killed-after-soak",
+  "command": "C:\\szdq-build\\win-r8e-dist\\ShenzhenEbikeSim.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -quality=balanced -logFile E:\\深圳电鸡模拟器\\.build-logs\\win-iter\\p7\\run-p7-balanced.log -climate=summer,day,storm -m0-event-autochoice -m0-event-autodrive -m0-event-autorestart-loop",
+  "logPath": ".build-logs\\win-iter\\p7\\run-p7-balanced.log",
+  "qualityApplyPinned": true,
+  "qualityLines": [
+    "[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%",
+    "[Quality] apply tier=balanced display=均衡 mode=pinned target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced",
+    "[Quality] first-frame realtime=1.84s tier=balanced mode=pinned"
+  ],
+  "autoDowngradeCount": 0,
+  "m1Perf": {
+    "samples": 198,
+    "steadySamples": 196,
+    "fpsAvg": 44.99,
+    "fpsMedian": 45.0,
+    "fpsMin": 44.7,
+    "fpsMax": 45.0,
+    "steadyFpsMedian": 45.0,
+    "steadyFpsMin": 44.9,
+    "drawCallsMedian": 202,
+    "drawCallsMax": 251,
+    "steadyDrawCallsMedian": 202,
+    "steadyDrawCallsMax": 235,
+    "trianglesMedian": 696513,
+    "trianglesMax": 723158,
+    "steadyTrianglesMedian": 696502,
+    "steadyTrianglesMax": 723158
+  },
+  "roundsCompleted": 2,
+  "memory": {
+    "samples": [
+      {
+        "t": 0.0,
+        "workingSetMB": 7.9,
+        "privateMB": 4.9,
+        "peakWorkingSetMB": 7.9
+      },
+      {
+        "t": 20.0,
+        "workingSetMB": 608.6,
+        "privateMB": 797.6,
+        "peakWorkingSetMB": 618.9
+      },
+      {
+        "t": 40.0,
+        "workingSetMB": 611.4,
+        "privateMB": 798.4,
+        "peakWorkingSetMB": 618.9
+      },
+      {
+        "t": 60.0,
+        "workingSetMB": 612.6,
+        "privateMB": 800.4,
+        "peakWorkingSetMB": 618.9
+      },
+      {
+        "t": 80.0,
+        "workingSetMB": 617.0,
+        "privateMB": 804.1,
+        "peakWorkingSetMB": 618.9
+      },
+      {
+        "t": 100.0,
+        "workingSetMB": 622.5,
+        "privateMB": 812.6,
+        "peakWorkingSetMB": 622.5
+      },
+      {
+        "t": 120.1,
+        "workingSetMB": 610.0,
+        "privateMB": 809.0,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 140.1,
+        "workingSetMB": 613.5,
+        "privateMB": 812.5,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 160.1,
+        "workingSetMB": 614.7,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 180.1,
+        "workingSetMB": 618.2,
+        "privateMB": 818.9,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 200.1,
+        "workingSetMB": 614.7,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 220.1,
+        "workingSetMB": 614.7,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 240.1,
+        "workingSetMB": 614.7,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 260.1,
+        "workingSetMB": 616.0,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 280.1,
+        "workingSetMB": 616.0,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 300.1,
+        "workingSetMB": 616.2,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 320.1,
+        "workingSetMB": 616.2,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 340.1,
+        "workingSetMB": 616.2,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 360.1,
+        "workingSetMB": 616.2,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 380.1,
+        "workingSetMB": 617.8,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 400.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.4,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 420.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 440.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 460.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 480.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 500.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 520.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 540.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 560.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 580.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      },
+      {
+        "t": 600.2,
+        "workingSetMB": 617.8,
+        "privateMB": 815.3,
+        "peakWorkingSetMB": 626.5
+      }
+    ],
+    "stableStartWorkingSetMB": 608.6,
+    "endWorkingSetMB": 617.8,
+    "growthWorkingSetMB": 9.2,
+    "stableStartPrivateMB": 797.6,
+    "endPrivateMB": 815.3,
+    "growthPrivateMB": 17.7,
+    "peakWorkingSetMB": 622.5,
+    "peakPrivateMB": 818.9
+  },
+  "errorLines": [],
+  "shots": [
+    {
+      "file": "tier-balanced-01-开局-HUD.png",
+      "bytes": 1159659
+    },
+    {
+      "file": "tier-balanced-02-结算.png",
+      "bytes": 553900
+    }
+  ],
+  "ok": false
+}

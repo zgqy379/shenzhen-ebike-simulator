@@ -1,0 +1,99 @@
+{
+  "finishedAt": "2026-12-25T06:23:31",
+  "stageGatePass_cleanboot12": true,
+  "partB1Pass": true,
+  "autopilotTapPass": true,
+  "foldPass": true,
+  "foldDetail": {
+    "triggerS": 70.4,
+    "routeSAtUnfold4x3": 115.3,
+    "routeSAtFolded21x9": 159.3,
+    "worldGeneratedCountBefore": 1,
+    "worldGeneratedCountAfter": 1,
+    "zeroSceneReload": true,
+    "continuousProgress": true,
+    "switchWallSec": 34.2,
+    "shots": [
+      "C:\\szdq-build\\r8-android-emu-commute\\03-折叠展开态4比3切换后画面.png",
+      "C:\\szdq-build\\r8-android-emu-commute\\04-折叠态21比9切换后画面.png",
+      "C:\\szdq-build\\r8-android-emu-commute\\05-恢复默认横屏尺寸继续领航.png"
+    ],
+    "foldPass": true
+  },
+  "hudAutopilotTap": {
+    "plannedLogicalCenter": [
+      1144,
+      591
+    ],
+    "scaleFor": 1.0,
+    "autopilotOnLogConfirmed": true,
+    "attempts": [
+      {
+        "phase": "direct_ap_candidate",
+        "logical": [
+          1144,
+          591
+        ],
+        "screen": [
+          1144,
+          591
+        ],
+        "hits": [
+          "12-24 22:21:11.514  4128  4143 I Tuanjie : [City] HUD AutoPilot toggle -> ON"
+        ]
+      }
+    ],
+    "shot02": {
+      "ok": true,
+      "file": "C:\\szdq-build\\r8-android-emu-commute\\02-安卓点击HUD自动领航开启后画面.png",
+      "w": 1280,
+      "h": 720,
+      "size": 778158
+    }
+  },
+  "partB2Bootstrap": {
+    "bootstrapConfirmed": true,
+    "bootstrapWaitSec": 6.1,
+    "outDirCreatedByProbe": true,
+    "cityCommuteLogSeen": false,
+    "unityExtraArgsWorked": true
+  },
+  "partB2CommuteCompletionVerified": false,
+  "partB2ExternalVerifyRc": 1,
+  "partB2Summary": {
+    "probeBootstrapWorked": true,
+    "doneLogSeen": false,
+    "reportPulled": true,
+    "pullRc": 0,
+    "pullOutTail": "/sdcard/Android/data/com.szdq.shenzhenebike/files/r8-commute/: 2 files pulled, 0 skipped. 22.8 MB/s (1279355 bytes in 0.054s)\r\n",
+    "internal13Pass": false,
+    "internalChecksOk": 0,
+    "internalChecksTotal": 0,
+    "externalVerifyRc": 1,
+    "externalVerifyPass": false,
+    "externalVerifyChecks": {
+      "evidence_json_exists": true,
+      "internal_13_checks_all_pass": false,
+      "natural_finish_near_endpoint": false,
+      "physical_odometer_over_7000m": false,
+      "no_teleport_frame_jump": true,
+      "progress_series_continuous_no_jumps": false,
+      "hard_speed_cap_25": true,
+      "six_zones_visited_ordered": false,
+      "push_zone_speed_limited": true,
+      "money_conservation_independent_recalc": true,
+      "battery_swapped_at_real_midroute_shop": false,
+      "encounters_enabled_and_answered_no_timeout": false,
+      "no_exception_or_error": true,
+      "screenshots_valid_png": false,
+      "player_log_clean_of_unhandled_exceptions": true
+    },
+    "maxRouteSFromLiveLog": 0.0,
+    "maxSwapsFromLiveLog": 0,
+    "runtimeLogLinesKept": 484,
+    "copiedProbePngCount": 1,
+    "commuteCompletionVerified": false,
+    "commuteCompletionDefinition": "官方未改 CityFullCommuteEvidence 内部 13/13 PASS 且未改 tools/verify_city_full_commute.py --swap-cost 8 外部全部 PASS（rc=0）",
+    "partB2Pass": false
+  }
+}

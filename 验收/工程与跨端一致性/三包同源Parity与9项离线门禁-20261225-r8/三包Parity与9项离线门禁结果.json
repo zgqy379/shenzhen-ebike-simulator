@@ -1,0 +1,431 @@
+{
+  "generatedAt": "2026-12-25 06:27:59",
+  "nonEditorCsParity": {
+    "mainCount": 127,
+    "androidMirrorCount": 127,
+    "androidDiffFiles": [],
+    "mainAndAndroidIdentical": true
+  },
+  "allCsParityMainVsOh": {
+    "mainCount": 174,
+    "ohMirrorCount": 174,
+    "ohDiffFiles": [],
+    "identical": true
+  },
+  "cityModeDirectorSha256ThreeWay": {
+    "main": "6ad569851cd6f3356d04c66dc1dc8a7dfc60c90de9ee4d134bc0a9f59ef8a067",
+    "androidMirror": "6ad569851cd6f3356d04c66dc1dc8a7dfc60c90de9ee4d134bc0a9f59ef8a067",
+    "ohMirror": "6ad569851cd6f3356d04c66dc1dc8a7dfc60c90de9ee4d134bc0a9f59ef8a067",
+    "frozenExpected": "6ad569851cd6f3356d04c66dc1dc8a7dfc60c90de9ee4d134bc0a9f59ef8a067"
+  },
+  "cityModeDirectorThreeWayFrozen": true,
+  "binaries": {
+    "winExePath": "win-r8e-dist/ShenzhenEbikeSim.exe",
+    "winExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+    "winExeBytes": 464384,
+    "winDllSha256": "8f587cf14303dd19b93a968af4ae51329eecca8b028fdcae7572681c12ce8d69",
+    "androidApkSha256": "2478eecb161bf6ad5a53c8ef9c17d50ff62a3e8c1ba9a5b8d977483ee82c32b3",
+    "androidApkBytes": 102046611,
+    "androidApkArchivedSha256": "2478eecb161bf6ad5a53c8ef9c17d50ff62a3e8c1ba9a5b8d977483ee82c32b3",
+    "androidApkTwoCopiesIdentical": true,
+    "ohHapSha256": "fbf35a31ef3163990af20dd18d481ce6db1554098554ae5857373f9d901e0cfe",
+    "ohHapBytes": 256048058
+  },
+  "mainOpenHarmonyTargetArchitectures": "2",
+  "complianceGates": [
+    {
+      "name": "verify_meta_guids",
+      "argv": [
+        "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+        "tools/verify_meta_guids.py",
+        "--root",
+        "."
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 2.48,
+      "tail": [
+        "资产 guid 卫生检查：.meta 731 个；非 hex32 0；缺 guid 0；重复 guid 0 组",
+        "  PASS 悬空 guid 引用 0 处（遗留豁免 37 处：AssetChainDemo / EB_主角电鸡.prefab）",
+        "== 结果：全部通过 =="
+      ]
+    },
+    {
+      "name": "verify_no_secrets_self_test",
+      "argv": [
+        "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+        "tools/verify_no_secrets.py",
+        "--self-test"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 0.1,
+      "tail": [
+        "PASS self-test：10 个正反例全部符合预期（检出与放行规则有效）"
+      ]
+    },
+    {
+      "name": "verify_no_secrets_root",
+      "argv": [
+        "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+        "tools/verify_no_secrets.py",
+        "--root",
+        "."
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 4.08,
+      "tail": [
+        "PASS：扫描 3074 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）"
+      ]
+    },
+    {
+      "name": "sim_rules_node",
+      "argv": [
+        "node",
+        "web/checks/sim-rules-node.mjs"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 0.55,
+      "tail": [
+        "[PASS] boundary.legAdvancedWithoutFreeJuice — leg=2 battery=38.0 swaps=0 status=65",
+        "[PASS] boundary.modalSurvivesBoundaryAndNoViolationWipe — activeNow=R02, cooldown=4.28",
+        "[PASS] economy.trafficFineCanCauseNegativeWallet — 罚款后钱包=-42（起始 8）",
+        "[PASS] economy.nonFineSpendCappedAtBalanceZero — P03#0：钱包 8 → 0，实际扣款 -8（原始开销应 >=8 被截断）",
+        "[PASS] longRun.A_noSwapDrainsBatteryAndForcesWalking — 40% 电在 4319 m 耗尽归零；不换电全程用时 37.6 分钟（>35 分钟惩罚成立）",
+        "[PASS] longRun.B_paidSwapEnables20to35minCompletion — 付费换电 1 次后全程 23.01 分钟，到达电量 59.2%，结局=体面的一天",
+        "[PASS] longRun.B_exactPaidMoneyConservation — 起始 ¥50 → 终点 ¥42，换电 1 次×¥8 理论钱包 ¥42（无白送）",
+        "[PASS] longRun.C_autoEventsPacingHumanReadable — 开启自动事件整局共触发/解决 34 次（要求 15–65 次区间，不再 160+ 轰炸），主动作答 34 次",
+        "[PASS] longRun.C_autoEventsFinishesWithValidEndingAndTime — 结局=平凡的一天（ordinary），rideSec=25.21 分钟，换电 1 次，钱包 ¥20，心态 100",
+        "[PASS] longRun.throttleOnlyWoodenDoesNotGetDecentForFree — 木头人（从不做选择/不换电）结局=平凡的一天，电量=0.0%，罚款=1，推车=true",
+        "[PASS] swap.batterySwapEventDeliveredToSubscribers — fired=1 cost=8 r={\"ok\":true,\"cost\":8,\"battery\":100,\"wallet\":42,\"swaps\":1}",
+        "SUMMARY: 25/25 PASS, fail=0 -> E:\\深圳电鸡模拟器\\验收\\Web\\Node规则回归-20261223"
+      ]
+    },
+    {
+      "name": "mainline_selftest",
+      "argv": [
+        "dotnet",
+        "run",
+        "--project",
+        "game/Tools/mainline-selftest"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 6.94,
+      "tail": [
+        "  [PASS] endings.clockPlaceholderAndChronicleExactMatch",
+        "  [PASS] sim.lawful.autoPoolTriggersMany — poolTriggers=36 presentedTotal=37 resolved=37 answered=26 endWallet=62 endBattery=18.0",
+        "  [PASS] sim.lawful.distinctEvents — distinct=33 log0=F01@pool-S1@routeS=113@t=20.0s",
+        "  [PASS] sim.lawful.noFalseViolationsInBikeLane — violationLogCount=0",
+        "  [PASS] sim.lawful.zoneTransitionsAlongRoute — zonesEntered=C1→C2→C3→C4→C5→C6",
+        "  [PASS] sim.lawful.fullRouteDuration20to35Min — simulatedRideMin=24.17",
+        "  [PASS] sim.violation.R01Presented — active=R01 choices=2",
+        "  [PASS] sim.violation.R01FineValues — wallet=-50 fine=1",
+        "  [PASS] sim.violation.R06FineFired — presented=1",
+        "  [PASS] sim.zone.R04ModalShownAndPushZone — zone=C4 active=R04",
+        "  [PASS] sim.timeout.penaltyStillApplied — timeout=True wallet=-50 fine=1",
+        "  [PASS] sim.weather.dirtyFlagsAndBatteryDelta"
+      ]
+    },
+    {
+      "name": "micro_response_selftest",
+      "argv": [
+        "dotnet",
+        "run",
+        "--project",
+        "game/Tools/micro-response-selftest"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 4.5,
+      "tail": [
+        "[PASS] parity.AntiVacuous_microActuallyOfferedManyTimes — microAcceptedB=62 attempts=62",
+        "[PASS] parity.ES005_controlVsHeavyMicro_ResolvedLogIdentical — resolvedA=267 resolvedB=267 firstDiff=-1",
+        "[PASS] parity.ES005_finalWalletMoodBatteryClockWeatherChronicleIdentical — A wallet/mood/bat/chron=102/83/18.0/34 B=102/83/18.0/34",
+        "[PASS] guard.idleOutOfRangeChoiceModalAndDismissedAllRejected — idle=True modal=True choiceAfter=True oob=True dismissed=True",
+        "[PASS] tamper.affectsOutcomeTrueRejectedAtLoad — T01 微应对 affectsOutcome 必须为 false（W4 / ES-005）：MR-T01-01",
+        "[PASS] tamper.ES003_emptyMicroResponsesRejectedAtLoad — F02 M1 事件应对数不足 2（choices=0 microResponses=0，违反 ES-003 / 需求 13.3 W4 口径）",
+        "[PASS] organic.ES004_10PoolM1EventsAllTriggeredByNaturalPoolZeroManual — poolHitCount=10/10 missing=none",
+        "[PASS] organic.R01TriggeredByMotorLaneDrivingViolationSnapshot — tag=violation-motor",
+        "[PASS] organic.R06TriggeredByReverseDrivingViolationSnapshot — tag=violation-reverse",
+        "[PASS] organic.ES004_All12M1OrganicallyTriggerableZeroManualTrigger — 10 pool events + R01(motor) + R06(reverse) = 12/12",
+        "========================================",
+        "[micro-selftest] 通过 15 / 15，失败 0"
+      ]
+    },
+    {
+      "name": "verify_m1_config",
+      "argv": [
+        "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+        "tools/verify_m1_config.py"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 0.46,
+      "tail": [
+        "  PASS  微应对口径正确：T01 R06 W01 F01 F02 各有微应对且不影响事件走向，其余 7 个事件无微应对",
+        "  PASS  每个事件玩家应对数 ≥ 2（需求 13.3 验收事件行）",
+        "  PASS  12 个事件的音频 id 与 manifest 事件层一一对应，资产台账均有 aud_m1_* 记录，无悬空引用",
+        "  PASS  跨文件引用（xxx.json#id、linkedEvents）全部可解析，无悬空",
+        "  PASS  43 条需求锚点与需求文档逐项一致（docPattern 回读 + docToken 命中 + 期望值表双向核对）",
+        "  PASS  18 条假设值全部带「待引擎实测」标记与待测项；Tuning 的 origin 取值合法",
+        "  PASS  扫描 778 个 .meta：guid 合法（32 位十六进制或团结 56 位 Base64）且仓库内唯一；新建目录每个文件与文件夹都有 .meta",
+        "  PASS  web/src/params.js 的 10 个共有锚点与需求文档一致，无冲突；web 独有的实现参数已列为假设值",
+        "",
+        "NOTE  web 独有、需求文档未给值的实现参数（turnRadiusGain / wheelRadius / drag / rainAmount / wetness / fogFar / lampBoost / ambientBoost）在 Tuning 里均标为 pending_engine_calibration。",
+        "",
+        "== 结果：全部通过 =="
+      ]
+    },
+    {
+      "name": "verify_city_m1_outcomes_parity",
+      "argv": [
+        "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+        "tools/verify_city_m1_outcomes_parity.py"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 0.08,
+      "tail": [
+        "PASS：12 个 M1 事件分支 status/wallet/time 与 Web getChoiceOutcomes 完全一致（比对 60 个数值）"
+      ]
+    },
+    {
+      "name": "verify_asset_ledger",
+      "argv": [
+        "C:\\Users\\dqy\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe",
+        "tools/verify_asset_ledger.py"
+      ],
+      "rc": 0,
+      "pass": true,
+      "durationSec": 0.56,
+      "tail": [
+        "  map_data_osm             1",
+        "  model_procedural         27",
+        "  texture_cc0              44",
+        "  texture_generated        9",
+        "  vehicle                  1",
+        "  vehicle_model            35",
+        "进包状态计数：",
+        "  可进包                      230",
+        "  暂不进包                     115",
+        "登记范围扫描到的资产文件：345",
+        "SHA-256 逐条实测一致：345 条",
+        "PASS：源路径全部存在、SHA-256 全部一致、无漏登记、无范围外登记"
+      ]
+    }
+  ],
+  "compliancePassCount": 9,
+  "complianceAll9Pass": true,
+  "allParityPass": true,
+  "official78Formal": {
+    "ranAt": "2026-12-24T21:41:27.757Z",
+    "summary": {
+      "total": 78,
+      "passed": 74,
+      "failed": 4
+    },
+    "passed": null,
+    "failed": null,
+    "total": null,
+    "failedChecks": [
+      {
+        "name": "P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+        "detail": {
+          "soakBad": [
+            "balanced",
+            "smooth"
+          ],
+          "budgetBad": [],
+          "tiers": {
+            "cinema": {
+              "durationSeconds": 600.9,
+              "exitReason": "killed-after-soak",
+              "roundsCompleted": 8,
+              "roundsOk": true,
+              "applyPinned": true,
+              "firstFrameTier": true,
+              "noDowngrade": true,
+              "aiLodLines": 115,
+              "errorLines": 0,
+              "perfLines": 198,
+              "steadyFpsMedian": 60.0,
+              "steadyDrawCallsMedian": 271,
+              "steadyTrianglesMedian": 1310885,
+              "budget": {
+                "dc": 600,
+                "tri": 2500000
+              },
+              "fpsOk": true,
+              "dcOk": true,
+              "triOk": true,
+              "withinBudget": true,
+              "memGrowthWS_MB": 13.3,
+              "memPeakWS_MB": 671.7,
+              "memSamples": 31,
+              "hudShot": 1371478,
+              "ok": true
+            },
+            "balanced": {
+              "durationSeconds": 600.9,
+              "exitReason": "killed-after-soak",
+              "roundsCompleted": 2,
+              "roundsOk": false,
+              "applyPinned": true,
+              "firstFrameTier": true,
+              "noDowngrade": true,
+              "aiLodLines": 1,
+              "errorLines": 0,
+              "perfLines": 198,
+              "steadyFpsMedian": 45.0,
+              "steadyDrawCallsMedian": 184,
+              "steadyTrianglesMedian": 689296,
+              "budget": {
+                "dc": 300,
+                "tri": 800000
+              },
+              "fpsOk": true,
+              "dcOk": true,
+              "triOk": true,
+              "withinBudget": true,
+              "memGrowthWS_MB": -0.3,
+              "memPeakWS_MB": 661.8,
+              "memSamples": 31,
+              "hudShot": 1182396,
+              "ok": false
+            },
+            "smooth": {
+              "durationSeconds": 600.9,
+              "exitReason": "killed-after-soak",
+              "roundsCompleted": 2,
+              "roundsOk": false,
+              "applyPinned": true,
+              "firstFrameTier": true,
+              "noDowngrade": true,
+              "aiLodLines": 1,
+              "errorLines": 0,
+              "perfLines": 198,
+              "steadyFpsMedian": 30.0,
+              "steadyDrawCallsMedian": 106,
+              "steadyTrianglesMedian": 288795,
+              "budget": {
+                "dc": 150,
+                "tri": 300000
+              },
+              "fpsOk": true,
+              "dcOk": true,
+              "triOk": true,
+              "withinBudget": true,
+              "memGrowthWS_MB": 15.1,
+              "memPeakWS_MB": 649.9,
+              "memSamples": 31,
+              "hudShot": 1198965,
+              "ok": false
+            }
+          }
+        }
+      },
+      {
+        "name": "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+        "detail": {
+          "buildResultSucceeded": true,
+          "buildErrorCS": false,
+          "worldOk": false,
+          "finishOk": false,
+          "finish": {
+            "s": 7770.9,
+            "wallSeconds": 315.1,
+            "gameSeconds": 1886.7,
+            "maxAbsLat": 6.29,
+            "meanAbsLat": 5.05,
+            "off": 0,
+            "routeSamples": 13577,
+            "bikeLaneRatio": 0.998
+          },
+          "tier": "balanced",
+          "shots": [
+            {
+              "name": "city-01-开局-车公庙.png",
+              "bytes": 498624
+            },
+            {
+              "name": "city-02-沿途-深南大道.png",
+              "bytes": 432770
+            },
+            {
+              "name": "city-03-沿途-白石洲方向.png",
+              "bytes": 461983
+            },
+            {
+              "name": "city-04-到达-白石洲.png",
+              "bytes": 358064
+            }
+          ],
+          "shotsOk": true,
+          "noException": true
+        }
+      },
+      {
+        "name": "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+        "detail": {
+          "buildResultSucceeded": true,
+          "buildErrorCS": false,
+          "worldOk": true,
+          "finishOk": false,
+          "finish": {
+            "s": 7771.0,
+            "wallSeconds": 315.0,
+            "gameSeconds": 1886.2,
+            "maxAbsLat": 6.27,
+            "meanAbsLat": 5.05,
+            "off": 0,
+            "routeSamples": 13645,
+            "bikeLaneRatio": 0.998
+          },
+          "tier": "balanced",
+          "picked": "balanced",
+          "benchmarkFps": 58.7,
+          "hitchSkipOk": true,
+          "shots": [
+            {
+              "name": "city-01-开局-车公庙.png",
+              "bytes": 820036
+            },
+            {
+              "name": "city-02-沿途-深南大道.png",
+              "bytes": 689296
+            },
+            {
+              "name": "city-03-沿途-白石洲方向.png",
+              "bytes": 715657
+            },
+            {
+              "name": "city-04-到达-白石洲.png",
+              "bytes": 566161
+            }
+          ],
+          "shotsOk": true,
+          "noException": true
+        }
+      },
+      {
+        "name": "P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M",
+        "detail": {
+          "samples": 111,
+          "medianFps": 43.7,
+          "minFps": 38.1,
+          "medianDrawCalls": 481,
+          "maxDrawCalls": 638,
+          "medianTriangles": 574586,
+          "maxTriangles": 1042153,
+          "budgetDrawCalls": 600,
+          "budgetTriangles": 2500000
+        }
+      }
+    ],
+    "sha256": "770d0f42aa687e4f3726267250f80e977238cb607b41e4ba7c678f2f568e3b9e"
+  },
+  "finishedAt": "2026-12-25 06:28:21"
+}

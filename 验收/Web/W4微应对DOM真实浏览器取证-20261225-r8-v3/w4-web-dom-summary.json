@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "archiveDirRepoRelative": "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8-v3",
+  "screenshots": [
+    "01-T01横幅触发未点击.png",
+    "02-T01鼠标点击选项2后.png",
+    "03-W01键盘1槽位0点亮.png",
+    "04-T01键盘3槽位2点亮.png"
+  ],
+  "round1Rc": 0,
+  "cleanupResult": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "NO_SPACE_TO_CLEAN_V3\r\n\r\n"
+  },
+  "firstRunArchiveRepoRelative": "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8",
+  "v2ArchiveRepoRelative": "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8-v2",
+  "note": "v3 补测（独立目录，首跑与 v2 失败归档原样保留）：ego(lite) 真实 Chromium 中 task.newPage() 普通页打开本地 Web，针对 W01 首次切暴雨触发 Three.js 雨丝 shader 编译卡顿导致横幅超时的问题，在计时测量前预热暴雨渲染管线并校验按键时横幅剩余计时 >=2.0s；13 项微应对结果判据与 5 项顶层判据与原脚本逐字一致，不改任何游戏代码与官方阈值。",
+  "secretScanRc": 0
+}

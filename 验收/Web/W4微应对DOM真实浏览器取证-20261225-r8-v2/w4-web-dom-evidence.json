@@ -1,0 +1,447 @@
+{
+  "url": "<local-http>/web/play/index.html?nosw=1",
+  "probeDesign": "v2-task-newPage-aboutblank-navigate-before-cdp + bannerKey-same-instance + non-reset timer + post-screenshot same-instance + real mouse/keyboard",
+  "steps": {
+    "networkAndCache": {
+      "swController": null,
+      "t01HttpStatus": 200
+    },
+    "configEventsCount": 100,
+    "sharedConfigLoaded": true,
+    "beforeBaseline": {
+      "bannerHidden": false,
+      "bannerKey": "T01#1#3",
+      "bannerMicroAttr": "1",
+      "evId": "T01",
+      "timerText": "2.6s",
+      "buttons": [
+        {
+          "domOrder": 0,
+          "attrIdx": "0",
+          "used": false,
+          "cls": "ev-micro",
+          "text": "1减速观察"
+        },
+        {
+          "domOrder": 1,
+          "attrIdx": "1",
+          "used": false,
+          "cls": "ev-micro",
+          "text": "2鸣笛示警"
+        },
+        {
+          "domOrder": 2,
+          "attrIdx": "2",
+          "used": false,
+          "cls": "ev-micro",
+          "text": "3靠边避让"
+        }
+      ],
+      "feedbackHidden": false,
+      "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+      "event": {
+        "kind": "auto",
+        "id": "T01",
+        "timer": 2.583333333333337
+      },
+      "wallet": 50,
+      "status": 70,
+      "battery": 40,
+      "phase": "playing"
+    },
+    "A_mouse_click_slot1_T01": {
+      "pass": true,
+      "finalAttempt": 1,
+      "before": {
+        "bannerHidden": false,
+        "bannerKey": "T01#2#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "3.5s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 3.5000000000000004
+        },
+        "wallet": 50,
+        "status": 70,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "mid": {
+        "bannerHidden": false,
+        "bannerKey": "T01#2#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "3.1s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：按了下喇叭，提醒一声。",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 3.100000000000002
+        },
+        "wallet": 50,
+        "status": 70,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "afterShot": {
+        "bannerHidden": false,
+        "bannerKey": "T01#2#3",
+        "bannerMicroAttr": "1",
+        "evId": "T01",
+        "timerText": "2.2s",
+        "buttons": [
+          {
+            "domOrder": 0,
+            "attrIdx": "0",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "1减速观察"
+          },
+          {
+            "domOrder": 1,
+            "attrIdx": "1",
+            "used": true,
+            "cls": "ev-micro used",
+            "text": "2鸣笛示警"
+          },
+          {
+            "domOrder": 2,
+            "attrIdx": "2",
+            "used": false,
+            "cls": "ev-micro",
+            "text": "3靠边避让"
+          }
+        ],
+        "feedbackHidden": false,
+        "feedbackText": "回应：按了下喇叭，提醒一声。",
+        "event": {
+          "kind": "auto",
+          "id": "T01",
+          "timer": 2.166666666666672
+        },
+        "wallet": 50,
+        "status": 70,
+        "battery": 40,
+        "phase": "playing"
+      },
+      "checks": {
+        "sameBannerInstanceAtMid": true,
+        "sameBannerInstanceAfterScreenshot": true,
+        "bannerVisibleAtMid": true,
+        "expectedEventStillAutoUnresolved": true,
+        "threeButtonsPresent": true,
+        "targetSlotMarkedUsed": true,
+        "otherSlotsNotCrossTriggered": true,
+        "feedbackTextShown": true,
+        "feedbackTextMatchesSameInstance": true,
+        "zeroWalletDelta": true,
+        "zeroStatusDelta": true,
+        "zeroBatteryDelta": true,
+        "timerNotResetByMicro": true
+      },
+      "screenshotPath": "02-T01鼠标点击选项2后.png",
+      "pointerHitTest": {
+        "found": true,
+        "cx": 759.3281478881836,
+        "cy": 764.5416870117188,
+        "width": 182.4479217529297,
+        "height": 48,
+        "hitTag": "SPAN",
+        "hitClass": "",
+        "hitInsideTargetButton": true
+      }
+    },
+    "B_key_Digit1_slot0_W01": {
+      "pass": false,
+      "finalAttempt": 3,
+      "lastRecord": {
+        "attempt": 3,
+        "actionKind": "key",
+        "targetIdx": 0,
+        "keyName": "Digit1",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:205:15"
+      }
+    },
+    "C_key_Digit3_slot2_T01": {
+      "pass": false,
+      "finalAttempt": 3,
+      "lastRecord": {
+        "attempt": 3,
+        "actionKind": "key",
+        "targetIdx": 2,
+        "keyName": "Digit3",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:206:15"
+      }
+    }
+  },
+  "attempts": {
+    "A_mouse_click_slot1_T01": [
+      {
+        "attempt": 1,
+        "actionKind": "mouse",
+        "targetIdx": 1,
+        "keyName": null,
+        "before": {
+          "bannerHidden": false,
+          "bannerKey": "T01#2#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "3.5s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "微应对（按 1–3 或点击，不改事件结果）",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 3.5000000000000004
+          },
+          "wallet": 50,
+          "status": 70,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "pointerHitTest": {
+          "found": true,
+          "cx": 759.3281478881836,
+          "cy": 764.5416870117188,
+          "width": 182.4479217529297,
+          "height": 48,
+          "hitTag": "SPAN",
+          "hitClass": "",
+          "hitInsideTargetButton": true
+        },
+        "usedWaitOk": true,
+        "mid": {
+          "bannerHidden": false,
+          "bannerKey": "T01#2#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "3.1s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：按了下喇叭，提醒一声。",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 3.100000000000002
+          },
+          "wallet": 50,
+          "status": 70,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "screenshotPath": "02-T01鼠标点击选项2后.png",
+        "afterShot": {
+          "bannerHidden": false,
+          "bannerKey": "T01#2#3",
+          "bannerMicroAttr": "1",
+          "evId": "T01",
+          "timerText": "2.2s",
+          "buttons": [
+            {
+              "domOrder": 0,
+              "attrIdx": "0",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "1减速观察"
+            },
+            {
+              "domOrder": 1,
+              "attrIdx": "1",
+              "used": true,
+              "cls": "ev-micro used",
+              "text": "2鸣笛示警"
+            },
+            {
+              "domOrder": 2,
+              "attrIdx": "2",
+              "used": false,
+              "cls": "ev-micro",
+              "text": "3靠边避让"
+            }
+          ],
+          "feedbackHidden": false,
+          "feedbackText": "回应：按了下喇叭，提醒一声。",
+          "event": {
+            "kind": "auto",
+            "id": "T01",
+            "timer": 2.166666666666672
+          },
+          "wallet": 50,
+          "status": 70,
+          "battery": 40,
+          "phase": "playing"
+        },
+        "checks": {
+          "sameBannerInstanceAtMid": true,
+          "sameBannerInstanceAfterScreenshot": true,
+          "bannerVisibleAtMid": true,
+          "expectedEventStillAutoUnresolved": true,
+          "threeButtonsPresent": true,
+          "targetSlotMarkedUsed": true,
+          "otherSlotsNotCrossTriggered": true,
+          "feedbackTextShown": true,
+          "feedbackTextMatchesSameInstance": true,
+          "zeroWalletDelta": true,
+          "zeroStatusDelta": true,
+          "zeroBatteryDelta": true,
+          "timerNotResetByMicro": true
+        },
+        "pass": true
+      }
+    ],
+    "B_key_Digit1_slot0_W01": [
+      {
+        "attempt": 1,
+        "actionKind": "key",
+        "targetIdx": 0,
+        "keyName": "Digit1",
+        "error": "PageEvaluationTimeoutError: page.waitForFunction timed out after 2000ms and the renderer stopped responding. The current execution was stopped and the Page recovered, but work scheduled earlier may still produce late side effects. Reload or close the Page when that would be unsafe.\n    at recoverPageEvaluationTimeout (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22327:16)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21213:35\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:205:15"
+      },
+      {
+        "attempt": 2,
+        "actionKind": "key",
+        "targetIdx": 0,
+        "keyName": "Digit1",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:205:15"
+      },
+      {
+        "attempt": 3,
+        "actionKind": "key",
+        "targetIdx": 0,
+        "keyName": "Digit1",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:205:15"
+      }
+    ],
+    "C_key_Digit3_slot2_T01": [
+      {
+        "attempt": 1,
+        "actionKind": "key",
+        "targetIdx": 2,
+        "keyName": "Digit3",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:206:15"
+      },
+      {
+        "attempt": 2,
+        "actionKind": "key",
+        "targetIdx": 2,
+        "keyName": "Digit3",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:206:15"
+      },
+      {
+        "attempt": 3,
+        "actionKind": "key",
+        "targetIdx": 2,
+        "keyName": "Digit3",
+        "error": "Error: page.waitForFunction timed out after 2000ms on page p2; last URL was \"<local-http>/web/play/index.html?nosw=1\"; last title was \"深圳电鸡模拟器 · 下班回家 800 m / 全程线 5.6 km\".\n    at waitForFunctionTimeoutError (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:22269:12)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:21232:19\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18523:28\n    at async #runInSpace (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:18521:20)\n    at async openFreshBanner (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:50:3)\n    at async runInputStep (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:102:22)\n    at async file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval2]:206:15"
+      }
+    ]
+  },
+  "errors": [],
+  "startedAt": "2026-12-24T21:59:50.217Z",
+  "pageLabel": "p2",
+  "checks": {
+    "sharedJsonLoadedT01W01": true,
+    "baselineBannerBeforeClickHasNoUsed": true,
+    "stepA_mouseClickSlot1Pass": true,
+    "stepB_keyDigit1OnlySlot0Pass": false,
+    "stepC_keyDigit3OnlySlot2Pass": false
+  },
+  "allPass": false,
+  "finishedAt": "2026-12-24T22:00:21.942Z"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": false,
+  "archiveDirRepoRelative": "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8-v2",
+  "screenshots": [
+    "01-T01横幅触发未点击.png",
+    "02-T01鼠标点击选项2后.png"
+  ],
+  "round2FinishRc": 0,
+  "cleanupResult": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "NO_SPACE_TO_CLEAN_V2\r\n\r\n"
+  },
+  "firstRunArchiveRepoRelative": "验收/Web/W4微应对DOM真实浏览器取证-20261225-r8",
+  "note": "v2 补测：通过 ego(lite) 真实 Chromium 浏览器、独立 TaskSpace szdq-w4-web-dom-r8-v2 的 task.newPage() about:blank 先导航至本地 HTTP 普通页后再启用 CDP，对 Web 端 window.__play 与真实 DOM 鼠标/键盘事件取证；首次失败归档 ...-r8 原样保留未覆盖；不改 Web 游戏代码与任何官方判据。",
+  "secretScanRc": 0
+}
