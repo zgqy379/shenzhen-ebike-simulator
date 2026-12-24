@@ -1,0 +1,91 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "evidence_json_exists",
+      "ok": true,
+      "detail": "m0-endurance-evidence.json"
+    },
+    {
+      "name": "completed_target_rounds",
+      "ok": true,
+      "detail": "rounds=10 target=10 completedRounds=10"
+    },
+    {
+      "name": "sequential_run_index",
+      "ok": true,
+      "detail": "runIndices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+    },
+    {
+      "name": "each_round_s1_to_s5_order",
+      "ok": true,
+      "detail": "failedRounds=[] seq=['S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5']"
+    },
+    {
+      "name": "each_round_195m_finish_distance",
+      "ok": true,
+      "detail": "outOfBand=[]"
+    },
+    {
+      "name": "hard_speed_cap_25_all_rounds",
+      "ok": true,
+      "detail": "over25=[]"
+    },
+    {
+      "name": "no_deadlock_stall_per_round",
+      "ok": true,
+      "detail": "stallOver20s=[]"
+    },
+    {
+      "name": "round_wall_durations_positive_bounded",
+      "ok": true,
+      "detail": "min=66.6s max=94.2s mean=73.9s totalWallSec=761.6500244140625"
+    },
+    {
+      "name": "single_scene_no_reload_same_bridge",
+      "ok": true,
+      "detail": "sameSceneAndBridgeInstance=True sceneReloadCountAfterStart=0"
+    },
+    {
+      "name": "no_exception_error_assert_in_probe",
+      "ok": true,
+      "detail": "exc=0 err=0 assert=0 samples=[]"
+    },
+    {
+      "name": "summary_screenshots_present",
+      "ok": true,
+      "detail": "screenshots=['m0-endurance-round01-summary.png', 'm0-endurance-round05-summary.png', 'm0-endurance-round10-summary.png']"
+    },
+    {
+      "name": "internal_report_pass_flag",
+      "ok": true,
+      "detail": "pass=True failReason="
+    },
+    {
+      "name": "production_ledger_has_all_rounds",
+      "ok": true,
+      "detail": "missingRoundInProductionLedger=[] ledgerTotal=10"
+    },
+    {
+      "name": "production_ledger_dist_time_valid",
+      "ok": true,
+      "detail": "badLedgerRows=[]"
+    },
+    {
+      "name": "production_ledger_no_timeouts",
+      "ok": true,
+      "detail": "timeoutRounds=[]"
+    },
+    {
+      "name": "player_log_no_unhandled_or_nullref",
+      "ok": true,
+      "detail": "exceptionTokens=[]"
+    },
+    {
+      "name": "player_log_round_ok_lines",
+      "ok": true,
+      "detail": "roundOkCount=10"
+    }
+  ],
+  "errors": []
+}

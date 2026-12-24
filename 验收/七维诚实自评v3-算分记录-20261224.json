@@ -1,0 +1,88 @@
+{
+  "formula": "sum(earnedPoints) where maxPoints=[10,20,15,10,15,15,15], total max=100 (equivalently sum(earned/max*weight))",
+  "crossCheckWeightedSum": "70.5000",
+  "exactTotal": "70.5",
+  "baselineComparison": {
+    "v1ReportedInOldFile": "63.0",
+    "v1ColumnArithmeticSum": "63.0",
+    "v1ArithmeticNote": "v2 表中所列 v1 各维分数算术和实为 63.5，旧 v1 报告与 MEMORY 标注 63.0 系历史加总笔误；v1/v2 原文件按纪律未改动，v3 以已核验的 v2=65.5 为主对照。",
+    "v2Total": "65.5",
+    "v3MinusV2": "5.0"
+  },
+  "enduranceRecheckPassUsedInScoring": true,
+  "engineeringBranchRule": "engineering = 12.0 if 机器空闲 M0 复测 17/17 pass else 11.5（先定规则后读结果）",
+  "generatedAt": "2026-12-24 22:15:32",
+  "sourceCommit": "4970705a86ed4afc2ab4e3a0019871ea503cf012",
+  "dimensions": [
+    {
+      "key": "topic",
+      "label": "题材与在地真实感",
+      "maxPoints": "10",
+      "v1Points": "8.0",
+      "v2Points": "8.5",
+      "earnedPoints": "8.5",
+      "deltaVsV2": "0.0",
+      "ratioPct": "85.00"
+    },
+    {
+      "key": "gameplay",
+      "label": "玩法循环与事件生态",
+      "maxPoints": "20",
+      "v1Points": "15.5",
+      "v2Points": "14.0",
+      "earnedPoints": "15.5",
+      "deltaVsV2": "1.5",
+      "ratioPct": "77.50"
+    },
+    {
+      "key": "visuals",
+      "label": "画面光影与材质表现",
+      "maxPoints": "15",
+      "v1Points": "9.5",
+      "v2Points": "8.5",
+      "earnedPoints": "9.5",
+      "deltaVsV2": "1.0",
+      "ratioPct": "63.33"
+    },
+    {
+      "key": "feel",
+      "label": "手感、声音与操作反馈",
+      "maxPoints": "10",
+      "v1Points": "6.5",
+      "v2Points": "7.0",
+      "earnedPoints": "7.5",
+      "deltaVsV2": "0.5",
+      "ratioPct": "75.00"
+    },
+    {
+      "key": "crossPlatform",
+      "label": "跨端适配与性能",
+      "maxPoints": "15",
+      "v1Points": "5.0",
+      "v2Points": "8.5",
+      "earnedPoints": "9.0",
+      "deltaVsV2": "0.5",
+      "ratioPct": "60.00"
+    },
+    {
+      "key": "engineering",
+      "label": "工程可信与验证闭环",
+      "maxPoints": "15",
+      "v1Points": "12.0",
+      "v2Points": "11.5",
+      "earnedPoints": "12.0",
+      "deltaVsV2": "0.5",
+      "ratioPct": "80.00"
+    },
+    {
+      "key": "compliance",
+      "label": "安全合规与治理",
+      "maxPoints": "15",
+      "v1Points": "6.5",
+      "v2Points": "7.5",
+      "earnedPoints": "8.5",
+      "deltaVsV2": "1.0",
+      "ratioPct": "56.67"
+    }
+  ]
+}

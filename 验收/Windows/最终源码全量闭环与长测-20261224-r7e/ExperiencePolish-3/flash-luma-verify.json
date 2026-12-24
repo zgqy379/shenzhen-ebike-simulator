@@ -1,0 +1,53 @@
+{
+  "pass": true,
+  "imageSize": [
+    1280,
+    720
+  ],
+  "roiBox": [
+    320,
+    129,
+    960,
+    432
+  ],
+  "baselineFile": "07-雷暴无闪基线.png",
+  "baselineRoiMeanLuma": 134.007,
+  "samples": [
+    {
+      "file": "08-雷暴闪电峰值-f0.png",
+      "roiLuma": 175.965,
+      "ratio": 1.3131,
+      "flashBoost": 1.0,
+      "postExposure": 0.03999999165534973
+    },
+    {
+      "file": "08-雷暴闪电峰值-f1.png",
+      "roiLuma": 160.612,
+      "ratio": 1.1985,
+      "flashBoost": 0.5536800026893616,
+      "postExposure": -0.11621200293302536
+    },
+    {
+      "file": "08-雷暴闪电峰值-f2.png",
+      "roiLuma": 137.888,
+      "ratio": 1.029,
+      "flashBoost": 0.07379283756017685,
+      "postExposure": -0.28417250514030457
+    },
+    {
+      "file": "08-雷暴闪电峰值-f3.png",
+      "roiLuma": 133.519,
+      "ratio": 0.9964,
+      "flashBoost": 0.0,
+      "postExposure": -0.3100000023841858
+    }
+  ],
+  "peakRatio": 1.3131,
+  "peakBrightnessIncreasePct": 31.31,
+  "oldIssueApproxRatio": 2.69,
+  "targetRange": [
+    1.06,
+    1.75
+  ],
+  "criteria": "probe.pass==true, baseline luma>8, burst count match, 1.06 <= peakRatio <= 1.75"
+}

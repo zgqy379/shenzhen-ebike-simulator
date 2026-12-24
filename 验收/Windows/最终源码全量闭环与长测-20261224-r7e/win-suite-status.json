@@ -1,0 +1,315 @@
+{
+  "done": true,
+  "startedAt": "20:26:52",
+  "exe": "C:\\szdq-build\\win-r7e-dist\\ShenzhenEbikeSim.exe",
+  "experiencePolish": {
+    "pass": true,
+    "peakRatios": [
+      1.3167,
+      1.3162,
+      1.3131
+    ],
+    "peakSpread": 0.0036,
+    "rounds": [
+      {
+        "round": 1,
+        "dir": "C:\\szdq-build\\r7e-win-evidence\\ExperiencePolish-1",
+        "exitCode": 0,
+        "durationSec": 38.2,
+        "timedOut": false,
+        "internalPass": true,
+        "checksTotal": 27,
+        "checksPassed": 27,
+        "checksAllOk": true,
+        "flashVerifyExitCode": 0,
+        "flashVerifyPass": true,
+        "peakRatio": 1.3167,
+        "targetRange": [
+          1.06,
+          1.75
+        ],
+        "baselineRoiMeanLuma": 133.173,
+        "samples": [
+          {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "roiLuma": 175.347,
+            "ratio": 1.3167,
+            "flashBoost": 1.0,
+            "postExposure": 0.03999999165534973
+          },
+          {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "roiLuma": 162.793,
+            "ratio": 1.2224,
+            "flashBoost": 0.5699300169944763,
+            "postExposure": -0.1105244979262352
+          },
+          {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "roiLuma": 138.201,
+            "ratio": 1.0378,
+            "flashBoost": 0.08290862292051315,
+            "postExposure": -0.28098198771476746
+          },
+          {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "roiLuma": 133.505,
+            "ratio": 1.0025,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          }
+        ],
+        "failedChecks": [],
+        "pass": true
+      },
+      {
+        "round": 2,
+        "dir": "C:\\szdq-build\\r7e-win-evidence\\ExperiencePolish-2",
+        "exitCode": 0,
+        "durationSec": 28.0,
+        "timedOut": false,
+        "internalPass": true,
+        "checksTotal": 27,
+        "checksPassed": 27,
+        "checksAllOk": true,
+        "flashVerifyExitCode": 0,
+        "flashVerifyPass": true,
+        "peakRatio": 1.3162,
+        "targetRange": [
+          1.06,
+          1.75
+        ],
+        "baselineRoiMeanLuma": 133.387,
+        "samples": [
+          {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "roiLuma": 175.569,
+            "ratio": 1.3162,
+            "flashBoost": 1.0,
+            "postExposure": 0.03999999165534973
+          },
+          {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "roiLuma": 159.803,
+            "ratio": 1.198,
+            "flashBoost": 0.5271571278572083,
+            "postExposure": -0.12549501657485962
+          },
+          {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "roiLuma": 135.4,
+            "ratio": 1.0151,
+            "flashBoost": 0.025304991751909256,
+            "postExposure": -0.30114325881004333
+          },
+          {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "roiLuma": 133.729,
+            "ratio": 1.0026,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          }
+        ],
+        "failedChecks": [],
+        "pass": true
+      },
+      {
+        "round": 3,
+        "dir": "C:\\szdq-build\\r7e-win-evidence\\ExperiencePolish-3",
+        "exitCode": 0,
+        "durationSec": 28.0,
+        "timedOut": false,
+        "internalPass": true,
+        "checksTotal": 27,
+        "checksPassed": 27,
+        "checksAllOk": true,
+        "flashVerifyExitCode": 0,
+        "flashVerifyPass": true,
+        "peakRatio": 1.3131,
+        "targetRange": [
+          1.06,
+          1.75
+        ],
+        "baselineRoiMeanLuma": 134.007,
+        "samples": [
+          {
+            "file": "08-雷暴闪电峰值-f0.png",
+            "roiLuma": 175.965,
+            "ratio": 1.3131,
+            "flashBoost": 1.0,
+            "postExposure": 0.03999999165534973
+          },
+          {
+            "file": "08-雷暴闪电峰值-f1.png",
+            "roiLuma": 160.612,
+            "ratio": 1.1985,
+            "flashBoost": 0.5536800026893616,
+            "postExposure": -0.11621200293302536
+          },
+          {
+            "file": "08-雷暴闪电峰值-f2.png",
+            "roiLuma": 137.888,
+            "ratio": 1.029,
+            "flashBoost": 0.07379283756017685,
+            "postExposure": -0.28417250514030457
+          },
+          {
+            "file": "08-雷暴闪电峰值-f3.png",
+            "roiLuma": 133.519,
+            "ratio": 0.9964,
+            "flashBoost": 0.0,
+            "postExposure": -0.3100000023841858
+          }
+        ],
+        "failedChecks": [],
+        "pass": true
+      }
+    ]
+  },
+  "flashExternalVerify": [
+    {
+      "dir": "C:\\szdq-build\\r7e-win-evidence\\ExperiencePolish-1",
+      "rc": 0,
+      "pass": true,
+      "peakRatio": 1.3167
+    },
+    {
+      "dir": "C:\\szdq-build\\r7e-win-evidence\\ExperiencePolish-2",
+      "rc": 0,
+      "pass": true,
+      "peakRatio": 1.3162
+    },
+    {
+      "dir": "C:\\szdq-build\\r7e-win-evidence\\ExperiencePolish-3",
+      "rc": 0,
+      "pass": true,
+      "peakRatio": 1.3131
+    }
+  ],
+  "flashAllPass": true,
+  "cityMainline": {
+    "dir": "C:\\szdq-build\\r7e-win-evidence\\CityMainline",
+    "exitCode": 0,
+    "durationSec": 72.0,
+    "timedOut": false,
+    "passField": true,
+    "checksTotal": 35,
+    "checksPassed": 35,
+    "checksAllOk": true,
+    "failedChecks": [],
+    "pass": true
+  },
+  "scrubIdleAtSuiteSec": 176.8,
+  "rotationSpring": {
+    "tag": "r7e-spring",
+    "climateArg": "-climate=spring,day,clear",
+    "dir": "C:\\szdq-build\\r7e-win-evidence\\rotation-r7e-spring",
+    "logPath": "C:\\szdq-build\\r7e-win-evidence\\rotation-r7e-spring\\run-r7e-spring.log",
+    "sequence": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "hasRoundSummary": true,
+    "durationSec": 88.5,
+    "timedOut": false,
+    "pass": true,
+    "screenshotDirNote": "Screenshots also emitted under dist Logs/ during run; copied below.",
+    "copiedScreenshots": [
+      "m0-auto-sec-S1.png",
+      "m0-auto-sec-S2.png",
+      "m0-auto-sec-S3.png",
+      "m0-auto-sec-S4.png",
+      "m0-auto-sec-S5.png"
+    ]
+  },
+  "rotationStorm": {
+    "tag": "r7e-storm",
+    "climateArg": "-climate=summer,day,storm",
+    "dir": "C:\\szdq-build\\r7e-win-evidence\\rotation-r7e-storm",
+    "logPath": "C:\\szdq-build\\r7e-win-evidence\\rotation-r7e-storm\\run-r7e-storm.log",
+    "sequence": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "hasRoundSummary": true,
+    "durationSec": 88.6,
+    "timedOut": false,
+    "pass": true,
+    "screenshotDirNote": "Screenshots also emitted under dist Logs/ during run; copied below.",
+    "copiedScreenshots": [
+      "m0-auto-sec-S1.png",
+      "m0-auto-sec-S2.png",
+      "m0-auto-sec-S3.png",
+      "m0-auto-sec-S4.png",
+      "m0-auto-sec-S5.png"
+    ]
+  },
+  "r7dBuildLogResultSucceeded": true,
+  "r7dBuildLogErrorCS": false,
+  "p8RunCity": {
+    "durationSec": 347.8,
+    "exitReason": "finish-plus-20s-stop",
+    "perfSamples": 111,
+    "medFpsApprox": 44.5,
+    "minFps": 39.6,
+    "maxDc": 589,
+    "maxTri": 731960,
+    "maxS": 7773.7,
+    "medSpeedKmh": 14.1,
+    "recoveryL1Count": 0,
+    "recoveryL2Count": 0,
+    "finishLines": [
+      "[City] FINISH s=7770.9 wallSeconds=314.9 gameSeconds=1885.7 maxAbsLat=6.18 meanAbsLat=5.05 off=0/13826 bikeLane=13807/13826"
+    ],
+    "hasExceptionWord": false
+  },
+  "p81RunCity": {
+    "durationSec": 347.8,
+    "exitReason": "finish-plus-20s-stop",
+    "perfSamples": 111,
+    "medFpsApprox": 44.4,
+    "minFps": 40.0,
+    "maxDc": 621,
+    "maxTri": 1041793,
+    "maxS": 7773.7,
+    "medSpeedKmh": 14.1,
+    "recoveryL1Count": 0,
+    "recoveryL2Count": 0,
+    "finishLines": [
+      "[City] FINISH s=7771.0 wallSeconds=314.8 gameSeconds=1885.1 maxAbsLat=6.30 meanAbsLat=5.05 off=0/13872 bikeLane=13850/13872"
+    ],
+    "hasExceptionWord": false
+  },
+  "endurance10": {
+    "dir": "C:\\szdq-build\\r7e-win-evidence\\Endurance10",
+    "exitCode": 2,
+    "durationSec": 825.0,
+    "probePass": false,
+    "roundsRecorded": 10,
+    "verifyExitCode": 1,
+    "verifyPass": false,
+    "pass": false,
+    "verifyTail": "S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1\n  [PASS] each_round_195m_finish_distance :: outOfBand=[]\n  [PASS] hard_speed_cap_25_all_rounds :: over25=[]\n  [FAIL] no_deadlock_stall_per_round :: stallOver20s=[(8, 75.26000213623047)]\n  [PASS] round_wall_durations_positive_bounded :: min=66.6s max=141.5s mean=79.2s totalWallSec=815.280029296875\n  [PASS] single_scene_no_reload_same_bridge :: sameSceneAndBridgeInstance=True sceneReloadCountAfterStart=0\n  [PASS] no_exception_error_assert_in_probe :: exc=0 err=0 assert=0 samples=[]\n  [PASS] summary_screenshots_present :: screenshots=['m0-endurance-round01-summary.png', 'm0-endurance-round05-summary.png', 'm0-endurance-round10-summary.png']\n  [FAIL] internal_report_pass_flag :: pass=False failReason=\n  [PASS] production_ledger_has_all_rounds :: missingRoundInProductionLedger=[] ledgerTotal=10\n  [PASS] production_ledger_dist_time_valid :: badLedgerRows=[]\n  [PASS] production_ledger_no_timeouts :: timeoutRounds=[]\n  [PASS] player_log_no_unhandled_or_nullref :: exceptionTokens=[]\n  [PASS] player_log_round_ok_lines :: roundOkCount=10\n"
+  },
+  "previewExitCode": 1,
+  "previewSummaryLine": [
+    "合计 78 项，通过 73，失败 5"
+  ],
+  "previewFails": [
+    "[FAIL] P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）",
+    "[FAIL] P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+    "[FAIL] P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+    "[FAIL] P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在",
+    "[FAIL] P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M"
+  ],
+  "springLogPath": "C:\\szdq-build\\r7e-win-evidence\\rotation-r7e-spring\\run-r7e-spring.log",
+  "stormLogPath": "C:\\szdq-build\\r7e-win-evidence\\rotation-r7e-storm\\run-r7e-storm.log",
+  "totalWallSec": 1876.7,
+  "finishedAt": "20:58:09"
+}

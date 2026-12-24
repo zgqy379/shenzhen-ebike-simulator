@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-24 20:10:40",
+  "apk": "C:\\szdq-build\\r7e-apk\\ShenzhenEbikeSim-r7e-arm64-x86_64.apk",
+  "checks": [
+    {
+      "name": "emulator.bootReady",
+      "ok": true,
+      "detail": "boot_completed=1"
+    },
+    {
+      "name": "apk.installSuccess",
+      "ok": true,
+      "detail": "Performing Streamed Install\r\nSuccess"
+    },
+    {
+      "name": "mainMenu.primaryButtonLocated",
+      "ok": false,
+      "detail": "display=720x1280 tealBtnCenter=(None,None) waitedSec=None"
+    },
+    {
+      "name": "touch.layerBootedOnAndroid",
+      "ok": true,
+      "detail": "TouchControls log lines=1 sample= leftRect=(516,588,632,704) rightRect=(644,588,760,704) shopRect=(1147,478,1231,546) | throttleCenter=(1189,631) brakeCenter=(1040,642) leftCenter=(574,646) rightCenter=(702,646) shopCenter=(1189,512)"
+    },
+    {
+      "name": "touch.throttleRectLogged",
+      "ok": true,
+      "detail": "throttleCenter=(1189,631) brakeCenter=(1040,642) screen=720x1280"
+    },
+    {
+      "name": "touch.throttleProducesPositiveVehicleSpeedTelemetry",
+      "ok": true,
+      "detail": "TouchTelemetry samples=12 peakSpeedKmh=15.00 maxDistM=20.42 tail=[('15.00', '12.51', '39.9'), ('15.00', '15.01', '39.9'), ('15.00', '17.67', '39.9'), ('15.00', '20.42', '39.9')]"
+    },
+    {
+      "name": "touch.buttonVisiblyRenderedInScreenshot",
+      "ok": true,
+      "detail": "throttle pad RGB pressed=[138.1, 214.9, 165.5] before=[82.4, 120.3, 99.9]"
+    },
+    {
+      "name": "render3d.urpLitLinksAndSceneNotWhite",
+      "ok": true,
+      "detail": "uniformExceedLogs=0 viewport3d meanLuma=107.17 std=41.70 meanRGB=[109.0, 106.5, 105.8]（触控子项 pass=True，3D 单独判定不混淆）"
+    }
+  ],
+  "pass": false,
+  "initialDisplay": [
+    720,
+    1280
+  ],
+  "amStart": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.szdq.shenzhenebike/com.unity3d.player.UnityPlayerActivity\r\nTotalTime: 833\r\nWaitTime: 854\r\nComplete\r\n",
+  "landscapeDisplay": [
+    720,
+    1280
+  ],
+  "menuTapMode": "formula-fallback",
+  "formulaMenuBtnCenter": [
+    574,
+    550
+  ],
+  "cityReadyWaitSec": 30,
+  "actualFramebufferSize": [
+    1280,
+    720
+  ],
+  "touchTelemetry": {
+    "samples": 12,
+    "peakSpeedKmh": 15.0,
+    "maxDistM": 20.42,
+    "tail": [
+      [
+        "9.78",
+        "2.96",
+        "40.0"
+      ],
+      [
+        "12.71",
+        "5.01",
+        "40.0"
+      ],
+      [
+        "15.00",
+        "7.34",
+        "40.0"
+      ],
+      [
+        "15.00",
+        "10.01",
+        "39.9"
+      ],
+      [
+        "15.00",
+        "12.51",
+        "39.9"
+      ],
+      [
+        "15.00",
+        "15.01",
+        "39.9"
+      ],
+      [
+        "15.00",
+        "17.67",
+        "39.9"
+      ],
+      [
+        "15.00",
+        "20.42",
+        "39.9"
+      ]
+    ]
+  },
+  "shaderUniformIssuesCount": 0,
+  "shaderUniformSample": [],
+  "viewport3dStats": {
+    "meanRgb": [
+      109.0,
+      106.5,
+      105.8
+    ],
+    "meanLuma": 107.17,
+    "meanStddev": 41.7
+  },
+  "render3dPass": true,
+  "touchLoopPass": true
+}
