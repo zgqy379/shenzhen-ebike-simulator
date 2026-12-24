@@ -1,0 +1,272 @@
+{
+  "startedAt": "2026-12-25 01:25:02",
+  "probeVersion": "v2-birth-synced-external-sendinput",
+  "steps": [
+    {
+      "label": "mouse_click_slot0_T01",
+      "skipped": true,
+      "reason": "timeout waiting for safe banner-birth & idle window",
+      "triggeredDualVerified": false
+    },
+    {
+      "label": "keyboard_digit2_slot1_T01",
+      "skipped": false,
+      "detectLagToSendSec": 0.0008,
+      "userIdleBeforeSendSec": 109.34,
+      "screenPoint": [
+        751,
+        467
+      ],
+      "expectedEventId": "T01",
+      "expectedSlotIndex": 1,
+      "expectedMicroId": "MR-T01-02",
+      "peakUsedArray": [
+        false,
+        true,
+        false
+      ],
+      "peakSlotUsed": true,
+      "feedbackSeenDuringPoll": "按了下喇叭，提醒一声。",
+      "microResponseLogMatches": [
+        {
+          "event": "T01",
+          "microId": "MR-T01-02",
+          "action": "鸣笛示警",
+          "outcomeDelta": 0
+        }
+      ],
+      "wrongSlotLogMatches": [],
+      "firstSamples": [
+        {
+          "dtMs": 532,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 613,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 694,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 775,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 856,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 937,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1017,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1098,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        }
+      ],
+      "triggeredDualVerified": true
+    },
+    {
+      "label": "mouse_click_next_event_slot0_W01",
+      "skipped": false,
+      "detectLagToSendSec": 0.0005,
+      "userIdleBeforeSendSec": 4.98,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "expectedEventId": "W01",
+      "expectedSlotIndex": 0,
+      "expectedMicroId": "MR-W01-01",
+      "peakUsedArray": [
+        true,
+        false,
+        false
+      ],
+      "peakSlotUsed": true,
+      "feedbackSeenDuringPoll": "靠到雨棚下面，等雨小一点。",
+      "microResponseLogMatches": [
+        {
+          "event": "W01",
+          "microId": "MR-W01-01",
+          "action": "靠边避让",
+          "outcomeDelta": 0
+        }
+      ],
+      "wrongSlotLogMatches": [],
+      "firstSamples": [
+        {
+          "dtMs": 599,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 680,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 761,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 842,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 924,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1005,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1086,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1167,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        }
+      ],
+      "triggeredDualVerified": true
+    },
+    {
+      "label": "mouse_click_hud_autopilot_toggle",
+      "screenPoint": [
+        1255,
+        676
+      ],
+      "autopilotOnLogged": true,
+      "sent": true
+    }
+  ],
+  "pass": false,
+  "note": "独立于首跑归档的新目录；不改游戏代码与任何官方判据，仅修正外部取证时间窗与横幅3.6s寿命的竞争。",
+  "initialState": {
+    "ok": true,
+    "phase": "ready",
+    "screenW": 1280,
+    "screenH": 720,
+    "eventId": "T01",
+    "autoBannerOpen": true,
+    "microCount": 3,
+    "buttonCount": 3,
+    "used": [
+      false,
+      false,
+      false
+    ],
+    "feedback": "",
+    "btnCenters": [
+      [
+        420.0,
+        382.0
+      ],
+      [
+        640.0,
+        382.0
+      ],
+      [
+        860.0,
+        382.0
+      ]
+    ]
+  },
+  "summary": {
+    "mouseClickSlot0DualVerified": false,
+    "keyboardDigit2Slot1DualVerified": true,
+    "mouseClickNextEventSlot0DualVerified": true,
+    "hudAutoPilotToggleClickLoggedOn": true
+  },
+  "packageDllSha256": "8f587cf14303dd19b93a968af4ae51329eecca8b028fdcae7572681c12ce8d69",
+  "packageExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+  "archiveDir": "验收/Windows/W4微应对真实键鼠取证-20261225-r8e",
+  "finishedAt": "2026-12-25 01:27:54",
+  "secretScanRc": 0
+}

@@ -1,0 +1,81 @@
+{
+  "pass": true,
+  "probePass": true,
+  "audioFftPass": true,
+  "feelCases": [
+    {
+      "id": "accel_top",
+      "t0to20Sec": 4.5,
+      "distAt20M": 12.556,
+      "topSpeedKmh": 25.0,
+      "maxSpeedCap25Ok": true,
+      "pass": true
+    },
+    {
+      "id": "brakeDry20",
+      "wetMul": 1.0,
+      "v0Kmh": 20.044,
+      "stopDistM": 3.299,
+      "odoDeltaM": 3.41,
+      "decelMps2": 4.699
+    },
+    {
+      "id": "brakeLightRain20",
+      "wetMul": 1.2,
+      "v0Kmh": 20.044,
+      "stopDistM": 3.802,
+      "odoDeltaM": 3.913,
+      "decelMps2": 4.077
+    },
+    {
+      "id": "brakeHeavyRain20",
+      "wetMul": 1.4,
+      "v0Kmh": 20.044,
+      "stopDistM": 4.444,
+      "odoDeltaM": 4.556,
+      "decelMps2": 3.488
+    },
+    {
+      "id": "wet_brake_ratios",
+      "lightVsDry": 1.152,
+      "heavyVsDry": 1.347,
+      "dryPass": true,
+      "lightPass": true,
+      "heavyPass": true
+    },
+    {
+      "id": "minTurnRadius",
+      "targetSpeedKmh": 6.0,
+      "measuredSpeedKmh": 4.8,
+      "pathM": 3.99,
+      "yawDegTotal": 127.01,
+      "turnRadiusM": 1.8,
+      "pass": true
+    },
+    {
+      "id": "maxLean",
+      "targetSpeedKmh": 15.0,
+      "maxLeanDeg": 18.0,
+      "pass": true
+    }
+  ],
+  "audioSummary": {
+    "pass": true,
+    "kwhineConstantFromSource": 30.50469742594661,
+    "theorySlopeHzPerKmh": 30.50469742594661,
+    "fitSlopeHzPerKmh": 30.5106,
+    "fitInterceptHz": -0.14,
+    "slopeRelErrorPct": 0.019,
+    "correlationR": 1.0,
+    "checks": {
+      "freqMatchEngineInternalWhineWithin3_5Pct": true,
+      "peakDbfsLeMinus12AndAudibleGtMinus60": true,
+      "monotonicWithSpeed": true,
+      "slopeErrorLe3PctAndRge0_995": true
+    },
+    "note": "PCM recorded live inside engine via MotorSound.OnAudioFilterRead ProbePcmTap during real steady-speed riding of RiderController. MotorSound synthesis formula unchanged (verify_motor_parity.py 58/58 PASS). Raw .f32 files kept outside repo under C:/szdq-build with SHA-256 recorded above."
+  },
+  "environmentIsolationNote": "During lab calibration only: M0EventRideBridge disabled, AICruiser background traffic hidden; collider disabled only during radius/lean runs (FreezePositionY preserved). All physics formulas execute unmodified RiderController.FixedUpdate.",
+  "requirementRef": "需求 5.3（0→20km/h 4.5s、上限25km/h、干地3.2m刹车、湿滑×1.2/×1.4、最小转弯半径1.8m、最大倾角18°）与验收标准 2.5/2.6（电机声频谱斜率与-12dBFS电平）",
+  "secretScanRc": 0
+}

@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "generatedBy": "FeelMotorProbe (in-package runtime physics & OnAudioFilterRead PCM)",
+  "sampleRate": 48000,
+  "environmentIsolation": "During lab calibration only: M0EventRideBridge disabled, AICruiser background traffic hidden; collider disabled only during radius/lean runs (FreezePositionY preserved). All physics formulas execute unmodified RiderController.FixedUpdate."
+,
+  "cases": [
+    {"id":"accel_top","t0to20Sec":4.500,"distAt20M":12.556,"topSpeedKmh":25.000,"maxSpeedCap25Ok":true,"pass":true},
+    {"id":"brakeDry20","wetMul":1.00,"v0Kmh":20.044,"stopDistM":3.299,"odoDeltaM":3.410,"decelMps2":4.699},
+    {"id":"brakeLightRain20","wetMul":1.20,"v0Kmh":20.044,"stopDistM":3.802,"odoDeltaM":3.913,"decelMps2":4.077},
+    {"id":"brakeHeavyRain20","wetMul":1.40,"v0Kmh":20.044,"stopDistM":4.444,"odoDeltaM":4.556,"decelMps2":3.488},
+    {"id":"wet_brake_ratios","lightVsDry":1.152,"heavyVsDry":1.347,"dryPass":true,"lightPass":true,"heavyPass":true},
+    {"id":"minTurnRadius","targetSpeedKmh":6.0,"measuredSpeedKmh":4.800,"pathM":3.990,"yawDegTotal":127.01,"turnRadiusM":1.800,"pass":true},
+    {"id":"maxLean","targetSpeedKmh":15.0,"maxLeanDeg":18.000,"pass":true}
+  ],
+  "motorPcm": [
+    {"targetKmh":10.0,"avgSpeedKmh":10.447,"avgWhineHz":318.89,"spdMinKmh":10.371,"spdMaxKmh":10.514,"reachedSteadyBeforeRecord":false,"file":"motor-10kmh.f32","floatCount":194560,"channels":2,"sampleRate":48000,"durationSec":2.027},
+    {"targetKmh":15.0,"avgSpeedKmh":15.446,"avgWhineHz":471.36,"spdMinKmh":15.371,"spdMaxKmh":15.514,"reachedSteadyBeforeRecord":false,"file":"motor-15kmh.f32","floatCount":192512,"channels":2,"sampleRate":48000,"durationSec":2.005},
+    {"targetKmh":20.0,"avgSpeedKmh":20.446,"avgWhineHz":623.86,"spdMinKmh":20.371,"spdMaxKmh":20.514,"reachedSteadyBeforeRecord":false,"file":"motor-20kmh.f32","floatCount":192512,"channels":2,"sampleRate":48000,"durationSec":2.005},
+    {"targetKmh":25.0,"avgSpeedKmh":25.000,"avgWhineHz":762.62,"spdMinKmh":25.000,"spdMaxKmh":25.000,"reachedSteadyBeforeRecord":true,"file":"motor-25kmh.f32","floatCount":192512,"channels":2,"sampleRate":48000,"durationSec":2.005}
+  ]
+}

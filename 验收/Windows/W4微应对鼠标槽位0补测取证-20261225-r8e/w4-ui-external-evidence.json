@@ -1,0 +1,164 @@
+{
+  "probeVersion": "v2b-state-edge-synced-external-sendinput",
+  "purpose": "Supplement the single skipped slot (mouse slot 0 on T01) from W4微应对真实键鼠取证-20261225-r8e; first-run pass=false (3/4, step1 skipped=true) preserved untouched.",
+  "firstRunEvidenceRepoPath": "验收/Windows/W4微应对真实键鼠取证-20261225-r8e/w4-ui-external-evidence.json",
+  "firstRunEvidenceSha256": "d80422aaa8dda0e344792c93c07514b91ef4f6d9718c779f23873eb2b07ab401",
+  "steps": [
+    {
+      "label": "mouse_click_slot0_retake_T01",
+      "skipped": false,
+      "detectLagToSendSec": 0.3944,
+      "userIdleBeforeSendSec": 2.11,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "expectedEventId": "T01",
+      "expectedSlotIndex": 0,
+      "expectedMicroId": "MR-T01-01",
+      "peakUsedArray": [
+        true,
+        false,
+        false
+      ],
+      "peakSlotUsed": true,
+      "feedbackSeenDuringPoll": "从机动车道过去，风比这边大。",
+      "microResponseLogMatches": [
+        {
+          "event": "T01",
+          "microId": "MR-T01-01",
+          "action": "减速观察",
+          "outcomeDelta": 0
+        }
+      ],
+      "wrongSlotLogMatches": [],
+      "firstSamples": [
+        {
+          "dtMs": 1017,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1068,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1119,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1171,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1221,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1272,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1323,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        },
+        {
+          "dtMs": 1374,
+          "used": [
+            true,
+            false,
+            false
+          ],
+          "autoBannerOpen": true,
+          "eventId": "T01"
+        }
+      ],
+      "liveScreenshotExternalFile": null,
+      "liveScreenshotTakenAtAfterSendSec": 0.45,
+      "mssScreenshotCaptured": false,
+      "firstUsedTrueSeenAfterSendMs": 1017,
+      "triggeredDualVerified": true
+    }
+  ],
+  "pass": true,
+  "initialState": {
+    "ok": true,
+    "phase": "ready",
+    "screenW": 1280,
+    "screenH": 720,
+    "eventId": "T01",
+    "autoBannerOpen": true,
+    "microCount": 3,
+    "buttonCount": 3,
+    "used": [
+      false,
+      false,
+      false
+    ],
+    "feedback": "",
+    "btnCenters": [
+      [
+        420.0,
+        382.0
+      ],
+      [
+        640.0,
+        382.0
+      ],
+      [
+        860.0,
+        382.0
+      ]
+    ]
+  },
+  "initialEventId": "T01",
+  "mssError": "ModuleNotFoundError(\"No module named 'mss'\")",
+  "mouseSlot0RetakePass": true,
+  "packageDllSha256": "8f587cf14303dd19b93a968af4ae51329eecca8b028fdcae7572681c12ce8d69",
+  "packageExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+  "samePackageAsWinMasterR8e": true,
+  "archiveDir": "验收/Windows/W4微应对鼠标槽位0补测取证-20261225-r8e",
+  "finishedAt": "2026-12-25 03:39:13",
+  "secretScanRc": 0
+}

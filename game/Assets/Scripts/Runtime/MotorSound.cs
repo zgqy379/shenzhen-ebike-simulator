@@ -257,6 +257,9 @@ public class MotorSound : MonoBehaviour
         _motorNoiseHpCoef = 1.0 - Math.Pow(1.0 - MotorNoiseHp, ratio);
     }
 
+    /// <summary>包内自动化音频探针只读 PCM 钩子（默认 null，零额外开销；不修改任何合成参数与随机状态）。参数为交错样本与声道数。</summary>
+    public static System.Action<float[], int> ProbePcmTap;
+
     // OnAudioFilterRead 在音频线程执行，不能碰任何 UnityEngine API（Mathf 除外的手写常量这里一律用 double 常量）。
     private void OnAudioFilterRead(float[] data, int channels)
     {
@@ -354,6 +357,9 @@ public class MotorSound : MonoBehaviour
             _curL += _dl;
             _blockPos++;
         }
+
+        System.Action<float[], int> pcmTap = ProbePcmTap;
+        if (pcmTap != null) pcmTap(data, channels);
     }
 
     private static double Smooth01(double x)

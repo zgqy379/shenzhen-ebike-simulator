@@ -39,7 +39,9 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     private float _noProgressSecs;
     private float _bypassUntil = -1f;
     private float _bypassTargetX = 4.4f;
+    private float _bypassStartX = 4.4f;
     private float _bypassSide = 1f;
+    private float _restartGraceUntil = -1f;
 
     /// <summary>被卡住时打印骑手周围车流的实时状态（位置/状态/车速/目标车速），仅 -m0-event-autodrive 下生效。</summary>
     private void DumpStall(Vector3 rp)
@@ -84,6 +86,7 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
         yield return new WaitForSecondsRealtime(0.6f);
         Shot("m0-auto-01-idle");
         yield return new WaitForSecondsRealtime(0.5f);
+        _restartGraceUntil = Time.unscaledTime + 2.5f;
         _driving = true;
     }
 
@@ -173,9 +176,11 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
             _noProgressSecs = 0f;
             _bypassUntil = -1f;
             _bypassTargetX = 4.4f;
+            _bypassStartX = 4.4f;
+            _restartGraceUntil = Time.unscaledTime + 2.5f;
             _stallSecs = 0f;
             _lastStallLogAt = -10f;
-            if (_rider != null) _rider.SetAutoDrive(true, 1f, 0f, 0f);
+            if (_rider != null) { _rider.SetAutoDrive(true, 1f, 0f, 0f); _rider.SetAutoReverse(0f); }
             Debug.Log("[M0LoopAuto] 已自动触发再来一次，等待第 " + (_autoRestarts + 1) + " 轮"
                 + (loopRestart ? "（soak 循环）" : string.Empty));
             if (!loopRestart) StartCoroutine(AfterRestart());
@@ -189,23 +194,51 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
     /// 2) 正前方 10m 内探测到同车道 AI 慢车时提前收油/轻刹保持安全车距，避免满油盲目追尾；
     /// 3) 纵向位置长时间不前进（前车临停/横挡/卡在障碍角）时，交替选左右横向绕行目标绕开，脱困后回到车道中心。
     /// </summary>
+    /// <summary>
+    /// 沿碰撞体或 AI 车行进方向的净空距离探测（米）：仅作自动领航辅助判断，不改物理碰撞与车速上限。
+    /// </summary>
+    private static float ProbeClearance(Vector3 origin, Vector3 dir, float maxDist, Transform self)
+    {
+        Vector3 d = new Vector3(dir.x, 0f, dir.z);
+        if (d.sqrMagnitude < 1e-4f) d = Vector3.forward;
+        d.Normalize();
+        RaycastHit[] hits = Physics.RaycastAll(origin + Vector3.up * 0.55f, d, maxDist, ~0, QueryTriggerInteraction.Ignore);
+        float best = maxDist;
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider c = hits[i].collider;
+            if (c == null || c.transform.IsChildOf(self)) continue;
+            // 忽略触发器外其它非地面、非低矮标线的实体碰撞面（y 高度过滤已在 origin+0.55m 水平射线上保证）
+            if (hits[i].distance < best) best = hits[i].distance;
+        }
+        return best;
+    }
+
     private void DriveStep(RiderController rider)
     {
         if (rider == null) return;
         float dt = Mathf.Max(0.001f, Time.unscaledDeltaTime);
         Vector3 rp = rider.transform.position;
         float speedMs = rider.SpeedKmh / 3.6f;
+        float now = Time.unscaledTime;
 
         const float laneCenterX = 4.4f; // M0Demo 非机动车道中心（sections.json worlds.m0demo.bikeLaneCenterX）
-        const float minTargetX = -6.6f, maxTargetX = 6.6f;
+        float safeMinX = Mathf.Max(2.0f, rider.lateralClampEnabled ? rider.lateralMinX + 0.35f : 2.0f);
+        float safeMaxX = Mathf.Min(6.3f, rider.lateralClampEnabled ? rider.lateralMaxX - 0.35f : 6.3f);
+        if (safeMaxX < safeMinX) safeMaxX = safeMinX;
 
+        // r8e 修复（针对 r8d 起点振荡根因）：
+        // 1) 正常循迹以「累计净前进 ≥0.45m 刷新基准 _refZ」统计停滞；全程前进绕行不倒车，避免倒车后退吃掉窗口导致永不刷新。
+        // 2) 起步/重开后 2.5s 宽限期不触发脱困，给车正常加速时间。
+        // 3) 触发阈值 4.5s（远小于官方 maxStallSec 20s 红线），脱困时先探测左右两侧净空选更空的一侧，
+        //    脱困未脱离原车道中心 0.9m 前不被跟车刹停拽回零速（保持可转向的最小车速），绕出后再恢复正常安全车距。
         if (float.IsNaN(_refZ))
         {
             _refZ = rp.z;
             _noProgressSecs = 0f;
         }
         float dz = rp.z - _refZ;
-        if (dz >= 1.2f)
+        if (dz >= 0.45f)
         {
             _refZ = rp.z;
             _noProgressSecs = 0f;
@@ -215,37 +248,56 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
             _noProgressSecs += dt;
         }
 
-        bool bypassing = Time.unscaledTime < _bypassUntil;
-        if (!bypassing && _noProgressSecs >= 2.2f)
+        bool bypassing = now < _bypassUntil;
+        if (!bypassing && now >= _restartGraceUntil && _noProgressSecs >= 4.5f)
         {
-            _bypassSide = -_bypassSide; // 每次换一侧，避免反复撞同一侧障碍
-            _bypassTargetX = Mathf.Clamp(laneCenterX + _bypassSide * 2.4f, minTargetX, maxTargetX);
-            _bypassUntil = Time.unscaledTime + 3.5f;
+            float leftX = Mathf.Clamp(laneCenterX - 1.85f, safeMinX, safeMaxX);
+            float rightX = Mathf.Clamp(laneCenterX + 1.85f, safeMinX, safeMaxX);
+            Vector3 dirL = new Vector3(leftX - rp.x, 0f, 7.0f).normalized;
+            Vector3 dirR = new Vector3(rightX - rp.x, 0f, 7.0f).normalized;
+            float clrL = ProbeClearance(rp, dirL, 14f, rider.transform);
+            float clrR = ProbeClearance(rp, dirR, 14f, rider.transform);
+
+            float chosenX;
+            // 两侧净空差距明显时直接选更空侧；接近时换另一侧避免反复挤同一侧
+            if (clrR > clrL + 1.5f) chosenX = rightX;
+            else if (clrL > clrR + 1.5f) chosenX = leftX;
+            else
+            {
+                _bypassSide = -_bypassSide;
+                chosenX = _bypassSide > 0f ? rightX : leftX;
+            }
+
+            _bypassTargetX = chosenX;
+            _bypassStartX = rp.x;
+            _bypassUntil = now + 5.5f;
             _noProgressSecs = 0f;
             _refZ = rp.z;
             bypassing = true;
             Debug.Log(string.Format(CultureInfo.InvariantCulture,
-                "[M0LoopAuto] 纵向受阻超过 2.2s（z={0:F2} x={1:F2}），执行侧向绕行至 x={2:F2}", rp.z, rp.x, _bypassTargetX));
+                "[M0LoopAuto] 纵向受阻超过 4.5s（z={0:F2} x={1:F2}），斜向脱困绕行至 x={2:F2}（左净空 {3:F1}m / 右净空 {4:F1}m）",
+                rp.z, rp.x, _bypassTargetX, clrL, clrR));
         }
-        else if (bypassing && Time.unscaledTime >= _bypassUntil)
+        else if (bypassing && now >= _bypassUntil)
         {
             bypassing = false;
             _refZ = rp.z;
-            _noProgressSecs = -1.5f; // 给足回正与加速时间再判断是否仍受阻，防抖动来回切换
+            _noProgressSecs = -1.5f; // 回正与加速缓冲 1.5s
         }
 
         float targetX = bypassing ? _bypassTargetX : laneCenterX;
         Vector2 here = new Vector2(rp.x, rp.z);
-        Vector2 aim = new Vector2(targetX, rp.z + 8f);
+        Vector2 aim = new Vector2(targetX, rp.z + (bypassing ? 5.5f : 8f));
         Vector2 delta = aim - here;
         float desiredYaw = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float err = Mathf.DeltaAngle(rider.transform.eulerAngles.y, desiredYaw);
-        float steer = Mathf.Clamp(err / 12f, -0.75f, 0.75f);
+        float steer = bypassing ? Mathf.Clamp(err / 8f, -0.85f, 0.85f) : Mathf.Clamp(err / 12f, -0.75f, 0.75f);
 
-        float throttle = bypassing ? 0.65f : 1f;
+        float throttle = bypassing ? 0.9f : 1f;
         float brake = 0f;
 
-        // 前向交通感知：沿车头正前方 10m 找同车道（横向偏移 <1.05m）最近的 AI 车，按净车距平滑跟车/刹停
+        // 前向交通感知：正常行驶时保持 ≥2.0m 净车距平滑跟车，但最低目标车速不低于 1.2m/s（避免 1km/h 龟速丧失转向能力）；
+        // 仅在贴脸 <1.45m 急刹停车时允许刹停，随后由 4.5s 脱困逻辑横向绕行，不让跟车与脱困互相抵消。
         Vector3 fwd = rider.transform.forward;
         fwd.y = 0f;
         if (fwd.sqrMagnitude < 0.001f) fwd = Vector3.forward;
@@ -269,10 +321,28 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
                 nearestAiMs = ai.SpeedKmh / 3.6f;
             }
         }
-        if (nearestGap < float.MaxValue)
+
+        bool stillInsideOriginLane = Mathf.Abs(rp.x - _bypassStartX) < 0.9f;
+        if (bypassing && stillInsideOriginLane)
         {
-            float keepGap = bypassing ? 1.8f : 2.6f;
-            float vWant = Mathf.Min(nearestAiMs + 0.4f, Mathf.Max(0f, (nearestGap - keepGap) * 1.1f));
+            // 脱困变道初期：不被原车道正前方慢车刹停；若正前方贴脸有障碍，收油保持低速可转向（不低于 2.2m/s 目标）
+            float frontClear = ProbeClearance(rp, fwd, 5f, rider.transform);
+            if (frontClear < 1.3f)
+            {
+                throttle = 0.45f; // 轻给油维持转向能力并配合侧向 steer 尽快偏出
+                brake = speedMs > 1.4f ? Mathf.Clamp01((speedMs - 1.4f) * 0.8f) : 0f;
+            }
+            else
+            {
+                throttle = 0.92f;
+                brake = 0f;
+            }
+        }
+        else if (nearestGap < float.MaxValue)
+        {
+            float keepGap = 2.0f;
+            float vWant = Mathf.Min(nearestAiMs + 0.5f, Mathf.Max(1.2f, (nearestGap - keepGap) * 1.2f));
+            if (nearestGap < 1.45f) vWant = 0f;
             if (speedMs > vWant + 0.12f)
             {
                 throttle = 0f;
@@ -284,8 +354,10 @@ public sealed class M0LoopAutoDriver : MonoBehaviour
             }
         }
 
-        if (Mathf.Abs(err) > 25f) throttle = Mathf.Min(throttle, 0.35f);
+        if (!bypassing && Mathf.Abs(err) > 25f) throttle = Mathf.Min(throttle, 0.35f);
         rider.SetAutoDrive(true, throttle, brake, steer);
+        // 统一显式清零倒车量：本版全程前进绕行不倒车，杜绝倒车后退污染 _refZ 与反相转向甩头
+        rider.SetAutoReverse(0f);
     }
 
     private IEnumerator AfterRestart()

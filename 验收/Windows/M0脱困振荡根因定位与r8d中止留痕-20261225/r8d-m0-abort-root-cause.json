@@ -1,0 +1,882 @@
+{
+  "recordType": "r8d-m0-bailout-oscillation-abort-root-cause",
+  "recordedAt": "2026-12-25 01:13:59",
+  "summary": "r8d Windows 包 M0 十局耐久 A 轮在第 1、2 轮正常完成后，第 3 轮起点 S1（z≈4.2→7.06，x≈4.1~4.28）陷入「跟车 1.8km/h→判受阻脱困→倒车 0.8s→跟车刹停」原地振荡。为防止后续同样使用 -m0-event-autodrive 的六档 soak 被污染，总控在 A 轮约 610s 时人工止损终止并保留全部现场，随后修复 M0LoopAutoDriver.cs 重编 win-r8e-dist 干净重跑全套。",
+  "packageWinR8d": {
+    "dllSha256": "9ea1ed2711da1a2bf2e01ffcfb647a6922bf42cfd8ae88ccc1e8fe2896d37441",
+    "exeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628"
+  },
+  "rawPlayerLogSha256": "e8f0accc2fc1dc079c7afea1d3d10fa61e241e57e3d91271292e6d117920c9fd",
+  "rawPlayerLogBytes": 71835,
+  "roundsCompletedBeforeAbort": 2,
+  "r8dMasterStagePassSnapshot": {
+    "feel_motor": true,
+    "city_mainline_35": true,
+    "experience_polish_3": true,
+    "w4_external_input": false,
+    "rotation": true,
+    "p8_p81": true
+  },
+  "rootCauseChain": [
+    "第 1 轮同一路段 z=4.61→9.21 1 秒内从 4.4 加速到 8.9km/h（S1 限速 10），证明 z≈7 无固定静态墙；第 3 轮开局速度恒定 1.8km/h 精确吻合 DriveStep 跟车公式 vWant=(nearestGap-2.6)*1.1（nearestGap≈3.05m, keepGap=2.6），即前方停有 AI 车挡路，第 3 轮在 z=7.06 停在其后约 2.6m 净距处。",
+    "r8 新增的滑动窗口判据（3.0s 净推进不足 0.65m）把「跟车停候慢车」误判为卡死并触发脱困。",
+    "脱困前 0.8s 调用 SetAutoReverse(0.95) 倒车后退约 0.7~1m，但参照里程 _refZ 仍记录倒车前最高点未回退重置，导致车辆随后开回原高度时 dz<0.65m 计时器不清零。",
+    "RiderController.FixedUpdate L544 倒车时转向角速度符号取反（yawRate 乘 -_autoReverseMs），而 DriveStep 倒车时仍传向前循迹 steer，造成倒车时车头向目标反方向甩头。",
+    "脱困期间 L280 原车道跟车刹停（keepGap=1.8m）依然覆盖油门 throttle=0.85 为 0，导致每次仅横移约 0.1m 就被拽停，随后在 x=2.50 与 x=6.30 之间每 4.5~5s 交替振荡，z 始终在 5.5~7.06 之间原地摆动。"
+  ],
+  "fixAppliedInR8e": [
+    "DriveStep 全程前进斜向绕行、倒车恒 0（SetAutoReverse(0f)），彻底消除倒车后退污染 _refZ 与反相甩头；",
+    "触发阈值 4.5s（仍远低于官方 maxStallSec 20s 红线），起步/RestartRun 后 2.5s 宽限期；",
+    "左右两侧候选绕行点做 ProbeClearance 净空探测，优先选更空一侧；",
+    "脱困变道未离开原起点横向 0.9m 前跳过跟车刹停（仅贴脸 <1.3m 收油），保证可转向车速；绕出后恢复 ≥2.0m 安全车距与最低 1.2m/s 跟车目标速度（贴脸 <1.45m 除外），杜绝 1.8km/h 龟速累积停滞。"
+  ],
+  "round1StartDiagSamples": [
+    "[M0LoopAutoDiag] t=3.9 z=4.61 x=4.40 kmh=4.4 odo=0.6 sec=S1",
+    "[M0LoopAutoDiag] t=4.9 z=6.45 x=4.40 kmh=8.9 odo=2.4 sec=S1",
+    "[M0LoopAutoDiag] t=5.9 z=9.21 x=4.40 kmh=10.0 odo=5.2 sec=S1",
+    "[M0LoopAutoDiag] t=6.9 z=11.99 x=4.40 kmh=10.0 odo=8.0 sec=S1",
+    "[M0LoopAutoDiag] t=7.9 z=14.77 x=4.40 kmh=10.0 odo=10.7 sec=S1",
+    "[M0LoopAutoDiag] t=8.9 z=17.55 x=4.40 kmh=10.0 odo=13.5 sec=S1",
+    "[M0LoopAutoDiag] t=9.9 z=20.33 x=4.40 kmh=10.0 odo=16.3 sec=S1",
+    "[M0LoopAutoDiag] t=10.9 z=23.10 x=4.40 kmh=10.0 odo=19.1 sec=S1",
+    "[M0LoopAutoDiag] t=11.9 z=25.88 x=4.40 kmh=10.0 odo=21.8 sec=S1",
+    "[M0LoopAutoDiag] t=12.9 z=29.21 x=4.40 kmh=14.2 odo=25.2 sec=S2"
+  ],
+  "round3DiagSamplesAll": [
+    {
+      "t": 150.0,
+      "z": 4.2,
+      "x": 4.25,
+      "kmh": 1.8,
+      "odo": 0.2,
+      "sec": "S1"
+    },
+    {
+      "t": 151.0,
+      "z": 4.71,
+      "x": 4.25,
+      "kmh": 1.8,
+      "odo": 0.7,
+      "sec": "S1"
+    },
+    {
+      "t": 152.0,
+      "z": 5.22,
+      "x": 4.25,
+      "kmh": 1.9,
+      "odo": 1.2,
+      "sec": "S1"
+    },
+    {
+      "t": 153.0,
+      "z": 5.74,
+      "x": 4.26,
+      "kmh": 1.9,
+      "odo": 1.7,
+      "sec": "S1"
+    },
+    {
+      "t": 154.0,
+      "z": 6.25,
+      "x": 4.27,
+      "kmh": 1.9,
+      "odo": 2.2,
+      "sec": "S1"
+    },
+    {
+      "t": 155.0,
+      "z": 6.77,
+      "x": 4.28,
+      "kmh": 1.9,
+      "odo": 2.8,
+      "sec": "S1"
+    },
+    {
+      "t": 156.0,
+      "z": 7.06,
+      "x": 4.28,
+      "kmh": 1.9,
+      "odo": 3.1,
+      "sec": "S1"
+    },
+    {
+      "t": 157.0,
+      "z": 7.06,
+      "x": 4.28,
+      "kmh": 1.8,
+      "odo": 3.1,
+      "sec": "S1"
+    },
+    {
+      "t": 158.0,
+      "z": 6.81,
+      "x": 4.27,
+      "kmh": 0.0,
+      "odo": 3.1,
+      "sec": "S1"
+    },
+    {
+      "t": 159.0,
+      "z": 6.36,
+      "x": 4.16,
+      "kmh": 0.4,
+      "odo": 3.1,
+      "sec": "S1"
+    },
+    {
+      "t": 160.0,
+      "z": 6.47,
+      "x": 4.2,
+      "kmh": 0.4,
+      "odo": 3.2,
+      "sec": "S1"
+    },
+    {
+      "t": 161.0,
+      "z": 6.58,
+      "x": 4.23,
+      "kmh": 0.4,
+      "odo": 3.3,
+      "sec": "S1"
+    },
+    {
+      "t": 162.0,
+      "z": 6.7,
+      "x": 4.26,
+      "kmh": 0.5,
+      "odo": 3.5,
+      "sec": "S1"
+    },
+    {
+      "t": 163.0,
+      "z": 6.01,
+      "x": 4.18,
+      "kmh": 0.0,
+      "odo": 3.5,
+      "sec": "S1"
+    },
+    {
+      "t": 164.0,
+      "z": 6.08,
+      "x": 4.18,
+      "kmh": 0.5,
+      "odo": 3.6,
+      "sec": "S1"
+    },
+    {
+      "t": 165.0,
+      "z": 6.22,
+      "x": 4.18,
+      "kmh": 1.1,
+      "odo": 3.7,
+      "sec": "S1"
+    },
+    {
+      "t": 166.0,
+      "z": 6.59,
+      "x": 4.24,
+      "kmh": 0.5,
+      "odo": 4.1,
+      "sec": "S1"
+    },
+    {
+      "t": 167.0,
+      "z": 6.44,
+      "x": 4.2,
+      "kmh": 0.0,
+      "odo": 4.2,
+      "sec": "S1"
+    },
+    {
+      "t": 168.0,
+      "z": 5.99,
+      "x": 4.02,
+      "kmh": 0.4,
+      "odo": 4.2,
+      "sec": "S1"
+    },
+    {
+      "t": 169.0,
+      "z": 6.1,
+      "x": 4.07,
+      "kmh": 0.4,
+      "odo": 4.3,
+      "sec": "S1"
+    },
+    {
+      "t": 170.0,
+      "z": 6.2,
+      "x": 4.12,
+      "kmh": 0.4,
+      "odo": 4.5,
+      "sec": "S1"
+    },
+    {
+      "t": 171.0,
+      "z": 6.31,
+      "x": 4.16,
+      "kmh": 0.5,
+      "odo": 4.6,
+      "sec": "S1"
+    },
+    {
+      "t": 172.0,
+      "z": 5.66,
+      "x": 3.97,
+      "kmh": 0.0,
+      "odo": 4.6,
+      "sec": "S1"
+    },
+    {
+      "t": 173.0,
+      "z": 5.71,
+      "x": 3.98,
+      "kmh": 0.4,
+      "odo": 4.7,
+      "sec": "S1"
+    },
+    {
+      "t": 174.0,
+      "z": 5.87,
+      "x": 4.01,
+      "kmh": 1.5,
+      "odo": 4.9,
+      "sec": "S1"
+    },
+    {
+      "t": 175.0,
+      "z": 6.1,
+      "x": 4.08,
+      "kmh": 0.4,
+      "odo": 5.1,
+      "sec": "S1"
+    },
+    {
+      "t": 176.0,
+      "z": 5.98,
+      "x": 4.03,
+      "kmh": 0.0,
+      "odo": 5.2,
+      "sec": "S1"
+    },
+    {
+      "t": 177.0,
+      "z": 5.57,
+      "x": 3.82,
+      "kmh": 1.3,
+      "odo": 5.3,
+      "sec": "S1"
+    },
+    {
+      "t": 178.0,
+      "z": 5.76,
+      "x": 3.94,
+      "kmh": 0.5,
+      "odo": 5.5,
+      "sec": "S1"
+    },
+    {
+      "t": 179.0,
+      "z": 5.87,
+      "x": 3.99,
+      "kmh": 0.4,
+      "odo": 5.6,
+      "sec": "S1"
+    },
+    {
+      "t": 180.0,
+      "z": 5.97,
+      "x": 4.03,
+      "kmh": 0.5,
+      "odo": 5.7,
+      "sec": "S1"
+    },
+    {
+      "t": 181.0,
+      "z": 5.36,
+      "x": 3.84,
+      "kmh": 0.0,
+      "odo": 5.8,
+      "sec": "S1"
+    },
+    {
+      "t": 182.0,
+      "z": 5.55,
+      "x": 3.87,
+      "kmh": 1.7,
+      "odo": 6.0,
+      "sec": "S1"
+    },
+    {
+      "t": 183.0,
+      "z": 5.84,
+      "x": 3.98,
+      "kmh": 0.4,
+      "odo": 6.4,
+      "sec": "S1"
+    },
+    {
+      "t": 184.0,
+      "z": 5.95,
+      "x": 4.03,
+      "kmh": 0.4,
+      "odo": 6.5,
+      "sec": "S1"
+    },
+    {
+      "t": 185.0,
+      "z": 5.85,
+      "x": 3.98,
+      "kmh": 0.0,
+      "odo": 6.6,
+      "sec": "S1"
+    },
+    {
+      "t": 186.0,
+      "z": 5.47,
+      "x": 3.68,
+      "kmh": 1.2,
+      "odo": 6.6,
+      "sec": "S1"
+    },
+    {
+      "t": 187.0,
+      "z": 5.8,
+      "x": 3.95,
+      "kmh": 0.7,
+      "odo": 7.1,
+      "sec": "S1"
+    },
+    {
+      "t": 188.0,
+      "z": 5.91,
+      "x": 4.01,
+      "kmh": 0.4,
+      "odo": 7.2,
+      "sec": "S1"
+    },
+    {
+      "t": 189.0,
+      "z": 6.01,
+      "x": 4.06,
+      "kmh": 0.4,
+      "odo": 7.3,
+      "sec": "S1"
+    },
+    {
+      "t": 190.0,
+      "z": 5.43,
+      "x": 3.82,
+      "kmh": 0.0,
+      "odo": 7.3,
+      "sec": "S1"
+    },
+    {
+      "t": 191.0,
+      "z": 5.65,
+      "x": 3.89,
+      "kmh": 1.6,
+      "odo": 7.7,
+      "sec": "S1"
+    },
+    {
+      "t": 192.0,
+      "z": 5.82,
+      "x": 3.97,
+      "kmh": 0.4,
+      "odo": 7.8,
+      "sec": "S1"
+    },
+    {
+      "t": 193.0,
+      "z": 5.92,
+      "x": 4.02,
+      "kmh": 0.4,
+      "odo": 8.0,
+      "sec": "S1"
+    },
+    {
+      "t": 194.0,
+      "z": 5.84,
+      "x": 3.97,
+      "kmh": 0.0,
+      "odo": 8.1,
+      "sec": "S1"
+    },
+    {
+      "t": 195.0,
+      "z": 5.46,
+      "x": 3.65,
+      "kmh": 1.2,
+      "odo": 8.1,
+      "sec": "S1"
+    },
+    {
+      "t": 196.0,
+      "z": 5.83,
+      "x": 3.97,
+      "kmh": 0.8,
+      "odo": 8.6,
+      "sec": "S1"
+    },
+    {
+      "t": 197.0,
+      "z": 5.94,
+      "x": 4.04,
+      "kmh": 0.4,
+      "odo": 8.7,
+      "sec": "S1"
+    },
+    {
+      "t": 198.0,
+      "z": 6.04,
+      "x": 4.09,
+      "kmh": 0.4,
+      "odo": 8.9,
+      "sec": "S1"
+    },
+    {
+      "t": 199.0,
+      "z": 5.48,
+      "x": 3.85,
+      "kmh": 0.0,
+      "odo": 8.9,
+      "sec": "S1"
+    },
+    {
+      "t": 200.0,
+      "z": 5.68,
+      "x": 3.91,
+      "kmh": 1.5,
+      "odo": 9.2,
+      "sec": "S1"
+    },
+    {
+      "t": 201.0,
+      "z": 5.83,
+      "x": 3.98,
+      "kmh": 0.4,
+      "odo": 9.4,
+      "sec": "S1"
+    },
+    {
+      "t": 202.0,
+      "z": 5.94,
+      "x": 4.04,
+      "kmh": 0.4,
+      "odo": 9.5,
+      "sec": "S1"
+    },
+    {
+      "t": 203.0,
+      "z": 5.89,
+      "x": 4.01,
+      "kmh": 0.0,
+      "odo": 9.6,
+      "sec": "S1"
+    },
+    {
+      "t": 204.0,
+      "z": 5.47,
+      "x": 3.65,
+      "kmh": 1.0,
+      "odo": 9.7,
+      "sec": "S1"
+    },
+    {
+      "t": 205.0,
+      "z": 5.84,
+      "x": 3.98,
+      "kmh": 0.9,
+      "odo": 10.1,
+      "sec": "S1"
+    },
+    {
+      "t": 206.0,
+      "z": 5.95,
+      "x": 4.05,
+      "kmh": 0.4,
+      "odo": 10.3,
+      "sec": "S1"
+    },
+    {
+      "t": 207.0,
+      "z": 6.05,
+      "x": 4.1,
+      "kmh": 0.4,
+      "odo": 10.4,
+      "sec": "S1"
+    },
+    {
+      "t": 208.0,
+      "z": 5.52,
+      "x": 3.86,
+      "kmh": 0.0,
+      "odo": 10.4,
+      "sec": "S1"
+    },
+    {
+      "t": 209.0,
+      "z": 5.68,
+      "x": 3.92,
+      "kmh": 1.4,
+      "odo": 10.7,
+      "sec": "S1"
+    },
+    {
+      "t": 210.0,
+      "z": 5.82,
+      "x": 3.98,
+      "kmh": 0.4,
+      "odo": 10.9,
+      "sec": "S1"
+    },
+    {
+      "t": 211.0,
+      "z": 5.93,
+      "x": 4.04,
+      "kmh": 0.4,
+      "odo": 11.0,
+      "sec": "S1"
+    },
+    {
+      "t": 212.0,
+      "z": 5.9,
+      "x": 4.02,
+      "kmh": 0.0,
+      "odo": 11.1,
+      "sec": "S1"
+    },
+    {
+      "t": 213.0,
+      "z": 5.46,
+      "x": 3.65,
+      "kmh": 1.0,
+      "odo": 11.2,
+      "sec": "S1"
+    },
+    {
+      "t": 214.0,
+      "z": 5.82,
+      "x": 3.98,
+      "kmh": 0.9,
+      "odo": 11.7,
+      "sec": "S1"
+    },
+    {
+      "t": 215.0,
+      "z": 5.94,
+      "x": 4.05,
+      "kmh": 0.4,
+      "odo": 11.8,
+      "sec": "S1"
+    },
+    {
+      "t": 216.0,
+      "z": 6.04,
+      "x": 4.11,
+      "kmh": 0.4,
+      "odo": 11.9,
+      "sec": "S1"
+    },
+    {
+      "t": 217.0,
+      "z": 5.53,
+      "x": 3.87,
+      "kmh": 0.0,
+      "odo": 12.0,
+      "sec": "S1"
+    },
+    {
+      "t": 218.0,
+      "z": 5.66,
+      "x": 3.92,
+      "kmh": 1.3,
+      "odo": 12.3,
+      "sec": "S1"
+    },
+    {
+      "t": 219.0,
+      "z": 5.81,
+      "x": 3.98,
+      "kmh": 0.5,
+      "odo": 12.4,
+      "sec": "S1"
+    },
+    {
+      "t": 220.0,
+      "z": 5.92,
+      "x": 4.04,
+      "kmh": 0.4,
+      "odo": 12.5,
+      "sec": "S1"
+    },
+    {
+      "t": 221.0,
+      "z": 5.9,
+      "x": 4.03,
+      "kmh": 0.0,
+      "odo": 12.6,
+      "sec": "S1"
+    },
+    {
+      "t": 222.0,
+      "z": 5.45,
+      "x": 3.65,
+      "kmh": 1.0,
+      "odo": 12.7,
+      "sec": "S1"
+    },
+    {
+      "t": 223.0,
+      "z": 5.81,
+      "x": 3.98,
+      "kmh": 1.0,
+      "odo": 13.2,
+      "sec": "S1"
+    },
+    {
+      "t": 224.0,
+      "z": 5.93,
+      "x": 4.05,
+      "kmh": 0.5,
+      "odo": 13.3,
+      "sec": "S1"
+    },
+    {
+      "t": 225.0,
+      "z": 6.04,
+      "x": 4.11,
+      "kmh": 0.4,
+      "odo": 13.4,
+      "sec": "S1"
+    },
+    {
+      "t": 226.0,
+      "z": 5.56,
+      "x": 3.9,
+      "kmh": 0.0,
+      "odo": 13.5,
+      "sec": "S1"
+    },
+    {
+      "t": 227.0,
+      "z": 5.65,
+      "x": 3.92,
+      "kmh": 1.7,
+      "odo": 13.8,
+      "sec": "S1"
+    },
+    {
+      "t": 228.0,
+      "z": 5.82,
+      "x": 4.0,
+      "kmh": 0.4,
+      "odo": 14.0,
+      "sec": "S1"
+    },
+    {
+      "t": 229.0,
+      "z": 5.93,
+      "x": 4.05,
+      "kmh": 0.5,
+      "odo": 14.1,
+      "sec": "S1"
+    },
+    {
+      "t": 230.0,
+      "z": 5.93,
+      "x": 4.06,
+      "kmh": 0.0,
+      "odo": 14.2,
+      "sec": "S1"
+    },
+    {
+      "t": 231.0,
+      "z": 5.45,
+      "x": 3.67,
+      "kmh": 0.9,
+      "odo": 14.2,
+      "sec": "S1"
+    },
+    {
+      "t": 232.0,
+      "z": 5.81,
+      "x": 3.98,
+      "kmh": 1.0,
+      "odo": 14.7,
+      "sec": "S1"
+    },
+    {
+      "t": 233.0,
+      "z": 5.93,
+      "x": 4.06,
+      "kmh": 0.5,
+      "odo": 14.8,
+      "sec": "S1"
+    },
+    {
+      "t": 234.0,
+      "z": 6.03,
+      "x": 4.11,
+      "kmh": 0.4,
+      "odo": 15.0,
+      "sec": "S1"
+    },
+    {
+      "t": 235.0,
+      "z": 5.57,
+      "x": 3.9,
+      "kmh": 0.0,
+      "odo": 15.0,
+      "sec": "S1"
+    },
+    {
+      "t": 236.0,
+      "z": 5.64,
+      "x": 3.92,
+      "kmh": 1.7,
+      "odo": 15.3,
+      "sec": "S1"
+    },
+    {
+      "t": 237.0,
+      "z": 5.81,
+      "x": 4.0,
+      "kmh": 0.4,
+      "odo": 15.5,
+      "sec": "S1"
+    },
+    {
+      "t": 238.0,
+      "z": 5.92,
+      "x": 4.05,
+      "kmh": 0.4,
+      "odo": 15.6,
+      "sec": "S1"
+    },
+    {
+      "t": 239.0,
+      "z": 5.94,
+      "x": 4.07,
+      "kmh": 0.0,
+      "odo": 15.7,
+      "sec": "S1"
+    }
+  ],
+  "bailoutLogLinesSample": [
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=7.06 x=4.28 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.74 x=4.27 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.67 x=4.26 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.34 x=4.17 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.19 x=4.12 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.00 x=4.04 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.03 x=4.08 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.04 x=4.08 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.00 x=4.07 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.07 x=4.10 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.02 x=4.09 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.09 x=4.12 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.01 x=4.09 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.08 x=4.12 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.00 x=4.09 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.08 x=4.13 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.02 x=4.11 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.08 x=4.13 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.01 x=4.11 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.08 x=4.14 净推进不足0.65m），执行脱困绕行至 x=6.30"
+  ],
+  "bailoutLogLineTotalCountAtAbort": 52,
+  "round3LogExcerptFirst90Lines": [
+    "[M0Loop] 第 3 轮开始：骑手已复位（里程清零、电量回满），事件模块已重建",
+    "[M0LoopAuto] 已自动触发再来一次，等待第 3 轮（soak 循环）",
+    "[Events] 证据写入 C:\\szdq-build\\win-r8d-dist\\Logs\\m1-events.json",
+    "[Section] enter S1 写字楼园区出口 prev=S5 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.1",
+    "[Audio] section(id=S1, phase=result, event=-, tension=0.000, music=[main=0.220,tension=0.000,rhythm=0.000,release=0.850], ambSum=1.68, duck=1.00)",
+    "[Audio] phase(id=playing, section=S1, music=[0.720,0.030,0.100,0.040])",
+    "[M0LoopAuto] 进入路段 S1 写字楼园区出口，限速 10，计划截图 m0-auto-sec-S1",
+    "[M0LoopAutoDiag] t=150.0 z=4.20 x=4.25 kmh=1.8 odo=0.2 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAuto] 截图 C:\\szdq-build\\win-r8d-dist\\Logs\\m0-auto-sec-S1.png",
+    "[M0LoopAutoDiag] t=151.0 z=4.71 x=4.25 kmh=1.8 odo=0.7 sec=S1",
+    "[M0LoopAutoDiag] t=152.0 z=5.22 x=4.25 kmh=1.9 odo=1.2 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=245 triangles=719262 p99Ms=22.42 low1Fps=44.5 maxMs=22.6",
+    "[M0LoopAutoDiag] t=153.0 z=5.74 x=4.26 kmh=1.9 odo=1.7 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=154.0 z=6.25 x=4.27 kmh=1.9 odo=2.2 sec=S1",
+    "[M0LoopAutoDiag] t=155.0 z=6.77 x=4.28 kmh=1.9 odo=2.8 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=248 triangles=727340 p99Ms=22.30 low1Fps=44.7 maxMs=22.4",
+    "[M0LoopAutoDiag] t=156.0 z=7.06 x=4.28 kmh=1.9 odo=3.1 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=157.0 z=7.06 x=4.28 kmh=1.8 odo=3.1 sec=S1",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=7.06 x=4.28 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAutoDiag] t=158.0 z=6.81 x=4.27 kmh=0.0 odo=3.1 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=250 triangles=729722 p99Ms=22.29 low1Fps=44.5 maxMs=22.6",
+    "[M0LoopAutoDiag] t=159.0 z=6.36 x=4.16 kmh=0.4 odo=3.1 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=160.0 z=6.47 x=4.20 kmh=0.4 odo=3.2 sec=S1",
+    "[M0LoopAutoDiag] t=161.0 z=6.58 x=4.23 kmh=0.4 odo=3.3 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=247 triangles=731800 p99Ms=22.26 low1Fps=44.9 maxMs=22.3",
+    "[M0LoopAutoDiag] t=162.0 z=6.70 x=4.26 kmh=0.5 odo=3.5 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.74 x=4.27 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAutoDiag] t=163.0 z=6.01 x=4.18 kmh=0.0 odo=3.5 sec=S1",
+    "[M0LoopAutoDiag] t=164.0 z=6.08 x=4.18 kmh=0.5 odo=3.6 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=254 triangles=732380 p99Ms=22.33 low1Fps=44.5 maxMs=22.6",
+    "[M0LoopAutoDiag] t=165.0 z=6.22 x=4.18 kmh=1.1 odo=3.7 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=166.0 z=6.59 x=4.24 kmh=0.5 odo=4.1 sec=S1",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.67 x=4.26 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAutoDiag] t=167.0 z=6.44 x=4.20 kmh=0.0 odo=4.2 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=254 triangles=742524 p99Ms=22.24 low1Fps=44.9 maxMs=22.3",
+    "[M0LoopAutoDiag] t=168.0 z=5.99 x=4.02 kmh=0.4 odo=4.2 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=169.0 z=6.10 x=4.07 kmh=0.4 odo=4.3 sec=S1",
+    "[M0LoopAutoDiag] t=170.0 z=6.20 x=4.12 kmh=0.4 odo=4.5 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=261 triangles=750000 p99Ms=22.24 low1Fps=45.0 maxMs=22.2",
+    "[M0LoopAutoDiag] t=171.0 z=6.31 x=4.16 kmh=0.5 odo=4.6 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.34 x=4.17 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAutoDiag] t=172.0 z=5.66 x=3.97 kmh=0.0 odo=4.6 sec=S1",
+    "[M0LoopAutoDiag] t=173.0 z=5.71 x=3.98 kmh=0.4 odo=4.7 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=267 triangles=744816 p99Ms=22.38 low1Fps=43.9 maxMs=23.1",
+    "[M0LoopAutoDiag] t=174.0 z=5.87 x=4.01 kmh=1.5 odo=4.9 sec=S1",
+    "[M0-FPS] 44.9 fps",
+    "[M0LoopAutoDiag] t=175.0 z=6.10 x=4.08 kmh=0.4 odo=5.1 sec=S1",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.19 x=4.12 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAutoDiag] t=176.0 z=5.98 x=4.03 kmh=0.0 odo=5.2 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=257 triangles=737854 p99Ms=22.83 low1Fps=43.2 maxMs=23.5",
+    "[M0LoopAutoDiag] t=177.0 z=5.57 x=3.82 kmh=1.3 odo=5.3 sec=S1",
+    "[M0-FPS] 44.9 fps",
+    "[M0LoopAutoDiag] t=178.0 z=5.76 x=3.94 kmh=0.5 odo=5.5 sec=S1",
+    "[M0LoopAutoDiag] t=179.0 z=5.87 x=3.99 kmh=0.4 odo=5.6 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=249 triangles=717794 p99Ms=22.46 low1Fps=44.4 maxMs=22.6",
+    "[M0LoopAutoDiag] t=180.0 z=5.97 x=4.03 kmh=0.5 odo=5.7 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.00 x=4.04 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAutoDiag] t=181.0 z=5.36 x=3.84 kmh=0.0 odo=5.8 sec=S1",
+    "[M0LoopAutoDiag] t=182.0 z=5.55 x=3.87 kmh=1.7 odo=6.0 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=248 triangles=725466 p99Ms=22.26 low1Fps=44.9 maxMs=22.3",
+    "[M1-PERF60] seconds=60.0 frames=2700 avgFps=45.0 p99Ms=22.33 low1Fps=44.3 maxMs=23.5 minFpsFromMaxFrame=42.6 dcMax=267 triMax=750000",
+    "[M0LoopAutoDiag] t=183.0 z=5.84 x=3.98 kmh=0.4 odo=6.4 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=184.0 z=5.95 x=4.03 kmh=0.4 odo=6.5 sec=S1",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.03 x=4.08 净推进不足0.65m），执行脱困绕行至 x=2.50",
+    "[M0LoopAutoDiag] t=185.0 z=5.85 x=3.98 kmh=0.0 odo=6.6 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=242 triangles=713456 p99Ms=22.28 low1Fps=44.8 maxMs=22.3",
+    "[M0LoopAutoDiag] t=186.0 z=5.47 x=3.68 kmh=1.2 odo=6.6 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=187.0 z=5.80 x=3.95 kmh=0.7 odo=7.1 sec=S1",
+    "[M0LoopAutoDiag] t=188.0 z=5.91 x=4.01 kmh=0.4 odo=7.2 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=240 triangles=708366 p99Ms=22.34 low1Fps=44.7 maxMs=22.4",
+    "[M0LoopAutoDiag] t=189.0 z=6.01 x=4.06 kmh=0.4 odo=7.3 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAuto] 纵向受阻超过 3.0s（z=6.04 x=4.08 净推进不足0.65m），执行脱困绕行至 x=6.30",
+    "[M0LoopAutoDiag] t=190.0 z=5.43 x=3.82 kmh=0.0 odo=7.3 sec=S1",
+    "[M0LoopAutoDiag] t=191.0 z=5.65 x=3.89 kmh=1.6 odo=7.7 sec=S1",
+    "[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=242 triangles=705124 p99Ms=22.24 low1Fps=45.0 maxMs=22.2",
+    "[M0LoopAutoDiag] t=192.0 z=5.82 x=3.97 kmh=0.4 odo=7.8 sec=S1",
+    "[M0-FPS] 45.0 fps",
+    "[M0LoopAutoDiag] t=193.0 z=5.92 x=4.02 kmh=0.4 odo=8.0 sec=S1"
+  ]
+}

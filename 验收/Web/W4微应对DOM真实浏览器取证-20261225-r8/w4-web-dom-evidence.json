@@ -1,0 +1,12 @@
+{
+  "url": "<local-http>/web/play/index.html?nosw=1",
+  "probeDesign": "bannerKey-same-instance + non-reset timer + post-screenshot same-instance + real mouse/keyboard",
+  "steps": {},
+  "attempts": {},
+  "errors": [
+    "Error: ego-browser blocks CDP access to all extensions by default. If an extension replaces your homepage or New Tab page, use `const page = await task.newPage()` to open about:blank, then `await page.goto(url)` to visit a website without changing any flags. For extension development, enable ego://flags/#allow-ego-node-cdp-extension-targets and relaunch the browser.\n    at handleMessage (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:9408:27)\n    at file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:8440:47\n    at guardNativeCallback (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:8428:9)\n    at dispatchCdpMessage (file:///C:/Program%20Files/Citro%20Labs/ego%20lite/Application/0.6.5.39/[eval1]:8440:5)"
+  ],
+  "startedAt": "2026-12-24T19:39:20.977Z",
+  "allPass": false,
+  "finishedAt": "2026-12-24T19:39:21.252Z"
+}

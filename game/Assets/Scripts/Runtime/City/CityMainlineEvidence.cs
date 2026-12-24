@@ -99,6 +99,22 @@ public sealed class CityMainlineEvidence : MonoBehaviour
         Debug.Log("[CityMainlineEv] " + (ok ? "PASS " : "FAIL ") + name + " | " + detail);
     }
 
+    // 纯截图（不新增 Check 项，保持官方 35 项 Check 口径严格不变）：用于其余 5 个结局生产结算卡补充大图取证。
+    private IEnumerator ShotPlain(string fileName)
+    {
+        string path = Path.Combine(_dir, fileName);
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(path);
+        float t = 0f;
+        while (t < 6f)
+        {
+            yield return new WaitForSecondsRealtime(0.25f);
+            t += 0.25f;
+            if (File.Exists(path) && new FileInfo(path).Length > 20000) break;
+        }
+        Debug.Log("[CityMainlineEvidence] ShotPlain saved " + fileName + " exists=" + File.Exists(path));
+    }
+
     private IEnumerator Shot(string fileName, string label)
     {
         string path = Path.Combine(_dir, fileName);
@@ -462,6 +478,11 @@ public sealed class CityMainlineEvidence : MonoBehaviour
             _ev.endingResults.Add(ec[0] + "=>" + it.FinishEndingId + "/" + it.FinishEndingTitle + " sub=" + it.FinishEndingSub);
             if (!ok) allEndingsOk = false;
 
+            // r8 取证增强：为其余 5 个结局各补拍 1 张真实生产 MarkFinished 结算卡（原有 09/10 截图与全部 Check 判据一字不动）。
+            if (ec[0] != "fines" && ec[0] != "decent")
+            {
+                yield return ShotPlain("ending-" + ec[0] + "-结算卡.png");
+            }
             if (ec[0] == "fines")
             {
                 // 负钱包 + 罚款2 的真实 MarkFinished 回归：钱包必须先被两次罚款打成 -50

@@ -1,0 +1,164 @@
+{
+  "startedAt": "2026-12-25 00:42:16",
+  "cmd": [
+    "C:\\szdq-build\\win-r8d-dist\\ShenzhenEbikeSim.exe",
+    "-test-automation-r8",
+    "-w4-ui-probe=C:\\szdq-build\\r8-w4-input-work",
+    "-screen-width",
+    "1280",
+    "-screen-height",
+    "720",
+    "-screen-fullscreen",
+    "0",
+    "-logFile",
+    "C:\\szdq-build\\r8-w4-input-work\\player.log"
+  ],
+  "steps": [
+    {
+      "label": "mouse_click_micro_btn0",
+      "skipped": false,
+      "userIdleBeforeSec": 117.8,
+      "idleAtSendSec": 118.2,
+      "foregroundConfirmed": true,
+      "cursorRestored": true,
+      "prevWindowRestored": true,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "clientPoint": [
+        420.0,
+        382.0
+      ],
+      "usedBefore": [
+        false,
+        false,
+        false
+      ],
+      "usedAfter": [
+        false,
+        false,
+        false
+      ],
+      "feedbackBefore": "",
+      "feedbackAfter": "",
+      "button0UsedTriggered": false,
+      "stateChanged": false
+    },
+    {
+      "label": "keyboard_key_2_scancode_index1",
+      "skipped": false,
+      "userIdleBeforeSec": 25.3,
+      "idleAtSendSec": 25.9,
+      "foregroundConfirmed": true,
+      "cursorRestored": true,
+      "prevWindowRestored": true,
+      "keySent": "digit2 (vk=0x32)",
+      "mode": "scancode_then_vk_retry",
+      "usedBefore": [
+        false,
+        false,
+        false
+      ],
+      "usedAfter": [
+        false,
+        true,
+        false
+      ],
+      "feedbackBefore": "",
+      "feedbackAfter": "按了下喇叭，提醒一声。",
+      "button1UsedTriggered": true
+    },
+    {
+      "label": "mouse_click_next_event_btn0",
+      "skipped": false,
+      "userIdleBeforeSec": 26.9,
+      "idleAtSendSec": 27.5,
+      "foregroundConfirmed": true,
+      "cursorRestored": true,
+      "prevWindowRestored": true,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "eventId": "W01",
+      "usedBefore": [
+        false,
+        false,
+        false
+      ],
+      "usedAfter": [
+        false,
+        false,
+        false
+      ],
+      "button0UsedTriggered": false,
+      "feedbackAfter": ""
+    },
+    {
+      "label": "mouse_click_hud_autopilot_toggle",
+      "skipped": false,
+      "userIdleBeforeSec": 27.0,
+      "idleAtSendSec": 27.6,
+      "foregroundConfirmed": true,
+      "cursorRestored": true,
+      "prevWindowRestored": true,
+      "screenPoint": [
+        1255,
+        676
+      ],
+      "autopilotOnLogged": true,
+      "routeSLastBefore": 40.0,
+      "routeSLastAfter": 45.4,
+      "routeSProgressedAfterClick": true
+    }
+  ],
+  "pass": false,
+  "initialState": {
+    "ok": true,
+    "phase": "ready",
+    "screenW": 1280,
+    "screenH": 720,
+    "eventId": "T01",
+    "autoBannerOpen": true,
+    "microCount": 3,
+    "buttonCount": 3,
+    "used": [
+      false,
+      false,
+      false
+    ],
+    "feedback": "",
+    "btnCenters": [
+      [
+        420.0,
+        382.0
+      ],
+      [
+        640.0,
+        382.0
+      ],
+      [
+        860.0,
+        382.0
+      ]
+    ]
+  },
+  "initialShotOk": true,
+  "nextEventSwitch": {
+    "fromEvent": "T01",
+    "toEvent": "W01",
+    "ok": true
+  },
+  "summary": {
+    "mouseClickTriggeredMicroResponseUsed": false,
+    "keyboardDigitTriggeredMicroResponseUsed": true,
+    "hudAutoPilotToggleClickLoggedOn": true,
+    "skippedAnyForUserActivity": false
+  },
+  "exitCode": 0,
+  "archiveDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-r8d",
+  "secretScanRc": 0,
+  "finishedAt": "2026-12-25 00:47:13",
+  "secretScanRcFinal": 0
+}

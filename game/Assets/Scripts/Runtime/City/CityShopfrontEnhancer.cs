@@ -40,11 +40,14 @@ public sealed class CityShopfrontEnhancer : MonoBehaviour
     private bool _done;
     private float _nextScan;
     private float _deadline;
+    private float _enteredCityAt = -1f;
+    private GameObject _appliedRoot;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
-        if (!CityModeDirector.IsCityRequested) return;
+        // r8 修复：旧逻辑只在启动即带 -city 时挂载，导致玩家从主菜单点「开始骑行」进入 City 时中文店招完全不生效。
+        // 改为全模式常驻轻量监听，仅在 CityModeDirector.Active 时开始扫描与超时计时，非 City 模式零开销直接返回。
         if (Instance != null) return;
         GameObject go = new GameObject("[CityShopfrontEnhancer]");
         DontDestroyOnLoad(go);
@@ -54,7 +57,7 @@ public sealed class CityShopfrontEnhancer : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        _deadline = Time.realtimeSinceStartup + 30f;
+        _deadline = 0f;
     }
 
     private void OnDestroy()
@@ -64,10 +67,31 @@ public sealed class CityShopfrontEnhancer : MonoBehaviour
 
     private void Update()
     {
+        CityModeDirector ci = CityModeDirector.Instance;
+        bool inCity = ci != null && ci.Active && ci.World != null && ci.World.root != null;
+        if (!inCity)
+        {
+            _enteredCityAt = -1f;
+            return;
+        }
+        if (Applied && _appliedRoot != ci.World.root)
+        {
+            // City 世界对象被销毁重建（如返回主菜单后重新开始）时，新世界网格需要重新映射店招 UV。
+            Applied = false;
+            _done = false;
+            QuadsRemapped = 0;
+            MirroredQuads = 0;
+        }
         if (_done) return;
+        if (_enteredCityAt < 0f) _enteredCityAt = Time.realtimeSinceStartup;
+        _deadline = _enteredCityAt + 90f;
         if (Time.unscaledTime < _nextScan) return;
         _nextScan = Time.unscaledTime + 0.25f;
-        if (TryApply()) return;
+        if (TryApply())
+        {
+            _appliedRoot = ci.World.root;
+            return;
+        }
         if (Time.realtimeSinceStartup > _deadline)
         {
             _done = true;

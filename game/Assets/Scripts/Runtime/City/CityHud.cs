@@ -445,6 +445,10 @@ public sealed class CityHud : MonoBehaviour
     // OnGUI
     // ------------------------------------------------------------
 
+    /// <summary>最近一次绘制的微应对按钮屏幕像素中心（左上角原点），供包内 UI 输入取证脚本定位真实按钮。</summary>
+    public static int LastMicroButtonCount;
+    public static readonly Vector2[] LastMicroButtonCenters = new Vector2[3];
+
     private void OnGUI()
     {
         CityModeDirector city = CityModeDirector.Instance;
@@ -486,6 +490,30 @@ public sealed class CityHud : MonoBehaviour
         else if (!it.IsModalOpen && ml != null && ml.Session != null && ml.Session.AutoBannerOpen)
         {
             DrawAutoBanner(ml, w, h, s);
+        }
+
+        if (!it.IsModalOpen && !it.RideComplete && !GameMenuController.IsCityPaused)
+        {
+            DrawAutoPilotToggle(city, w, h, s);
+        }
+    }
+
+    /// <summary>需求 5.1 辅助选项「自动巡航」玩家可点开关（避免挤占设置面板行距，放在右下角提示卡上方或窄屏右上）。</summary>
+    private void DrawAutoPilotToggle(CityModeDirector city, float w, float h, float s)
+    {
+        bool narrow = w < 1240f * s;
+        Rect r = narrow ? new Rect(w - 196f * s, 66f * s, 176f * s, 36f * s) : new Rect(w - 252f * s, h - 150f * s, 232f * s, 42f * s);
+        bool on = city.AutoPilot;
+        bool hover = r.Contains(Event.current.mousePosition);
+        Color bg = on ? (hover ? new Color(0.24f, 0.90f, 0.82f, 1f) : Teal) : new Color(0.05f, 0.065f, 0.08f, 0.88f);
+        DrawRounded(r, bg, on ? new Color(1f, 1f, 1f, 0.35f) : new Color(Teal.r, Teal.g, Teal.b, 0.55f), 10f * s);
+        string label = on ? "自动领航中 · 点击接管" : "自动领航 · 点击开启";
+        Label(r, label, on ? _buttonPrimary : _button);
+        if (GUI.Button(r, GUIContent.none, GUIStyle.none))
+        {
+            bool next = !city.AutoPilot;
+            city.SetAutoPilot(next);
+            Debug.Log("[City] HUD AutoPilot toggle -> " + (next ? "ON" : "OFF"));
         }
     }
 
@@ -1246,9 +1274,11 @@ public sealed class CityHud : MonoBehaviour
         float gap = 8f * s;
         float bw = (r.width - 28f * s - gap * (shown - 1)) / shown;
         float by = r.y + 62f * s;
+        LastMicroButtonCount = shown;
         for (int i = 0; i < shown; i++)
         {
             Rect btn = new Rect(r.x + 14f * s + i * (bw + gap), by, bw, 64f * s);
+            LastMicroButtonCenters[i] = btn.center;
             bool used = se.IsMicroResponseUsed(i);
             bool hover = btn.Contains(Event.current.mousePosition);
             Color fill = used ? new Color(Teal.r, Teal.g, Teal.b, hover ? 0.26f : 0.16f)

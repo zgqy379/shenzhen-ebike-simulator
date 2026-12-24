@@ -38,6 +38,8 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
     private bool _done;
     private float _nextScan;
     private float _deadline;
+    private float _enteredCityAt = -1f;
+    private GameObject _appliedRootGo;
     private float _nextReliefCheck;
     private Vector3 _lastReliefCam;
 
@@ -110,7 +112,8 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
-        if (!CityModeDirector.IsCityRequested) return;
+        // r8 修复：与 CityShopfrontEnhancer 同源——从主菜单进 City 也应享受 1024px 立面贴图与高模行道树；
+        // 仅在 City 激活后开始 150s 超时计时，M0 模式永不触发、对 soak 零影响。
         if (Instance != null) return;
         GameObject go = new GameObject("[CityHighDetailEnhancer]");
         DontDestroyOnLoad(go);
@@ -120,7 +123,7 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        _deadline = Time.realtimeSinceStartup + 30f;
+        _deadline = 0f;
     }
 
     private void OnDestroy()
@@ -133,11 +136,31 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
 
     private void Update()
     {
+        CityModeDirector inst = CityModeDirector.Instance;
+        bool inCity = inst != null && inst.Active && inst.World != null && inst.World.root != null;
+        if (!inCity)
+        {
+            _enteredCityAt = -1f;
+            return;
+        }
+        if (Applied && _appliedRootGo != null && inst.World.root != _appliedRootGo)
+        {
+            Applied = false;
+            _done = false;
+            _blocks.Clear();
+            _reliefBuilds = 0;
+        }
         if (!_done)
         {
+            if (_enteredCityAt < 0f) _enteredCityAt = Time.realtimeSinceStartup;
+            _deadline = _enteredCityAt + 150f;
             if (Time.unscaledTime < _nextScan) return;
             _nextScan = Time.unscaledTime + 0.25f;
-            if (TryApply()) return;
+            if (TryApply())
+            {
+                _appliedRootGo = inst.World.root;
+                return;
+            }
             if (Time.realtimeSinceStartup > _deadline)
             {
                 _done = true;

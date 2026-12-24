@@ -1,0 +1,166 @@
+{
+  "pass": true,
+  "kwhineConstantFromSource": 30.50469742594661,
+  "theorySlopeHzPerKmh": 30.50469742594661,
+  "fitSlopeHzPerKmh": 30.5106,
+  "fitInterceptHz": -0.14,
+  "slopeRelErrorPct": 0.019,
+  "correlationR": 1.0,
+  "checks": {
+    "freqMatchEngineInternalWhineWithin3_5Pct": true,
+    "peakDbfsLeMinus12AndAudibleGtMinus60": true,
+    "monotonicWithSpeed": true,
+    "slopeErrorLe3PctAndRge0_995": true
+  },
+  "note": "PCM recorded live inside engine via MotorSound.OnAudioFilterRead ProbePcmTap during real steady-speed riding of RiderController. MotorSound synthesis formula unchanged (verify_motor_parity.py 58/58 PASS). Raw .f32 files kept outside repo under C:/szdq-build with SHA-256 recorded above.",
+  "samples": [
+    {
+      "targetKmh": 10.0,
+      "avgSpeedKmh": 10.447,
+      "avgWhineHz": 318.89,
+      "theoryWhineHz": 318.68,
+      "fftPeakHz": 318.6,
+      "fftPeakDeltaVsEnginePct": 0.09,
+      "peakDbfs": -24.12,
+      "rmsDbfs": -32.74,
+      "peak6BinDbfs": -31.68,
+      "durationSec": 2.027,
+      "sampleRate": 48000.0,
+      "channels": 2,
+      "pcmSha256": "c72e27056dd2dadafcdd4b5d07bf6f2778dff747b765654563db42b01c322651",
+      "top5SpectralPeaksHzDb": [
+        [
+          106.2,
+          -38.33
+        ],
+        [
+          178.9,
+          -59.38
+        ],
+        [
+          212.6,
+          -47.2
+        ],
+        [
+          318.6,
+          -31.68
+        ],
+        [
+          637.2,
+          -58.43
+        ]
+      ]
+    },
+    {
+      "targetKmh": 15.0,
+      "avgSpeedKmh": 15.446,
+      "avgWhineHz": 471.36,
+      "theoryWhineHz": 471.18,
+      "fftPeakHz": 471.13,
+      "fftPeakDeltaVsEnginePct": 0.049,
+      "peakDbfs": -20.57,
+      "rmsDbfs": -31.75,
+      "peak6BinDbfs": -31.62,
+      "durationSec": 2.005,
+      "sampleRate": 48000.0,
+      "channels": 2,
+      "pcmSha256": "2f14462741363d43e2859ab77832fb312b8e86b9421739d592341b201f1842a9",
+      "top5SpectralPeaksHzDb": [
+        [
+          157.1,
+          -38.98
+        ],
+        [
+          220.8,
+          -53.41
+        ],
+        [
+          267.3,
+          -53.92
+        ],
+        [
+          314.0,
+          -47.38
+        ],
+        [
+          471.1,
+          -31.62
+        ]
+      ]
+    },
+    {
+      "targetKmh": 20.0,
+      "avgSpeedKmh": 20.446,
+      "avgWhineHz": 623.86,
+      "theoryWhineHz": 623.7,
+      "fftPeakHz": 623.66,
+      "fftPeakDeltaVsEnginePct": 0.033,
+      "peakDbfs": -18.82,
+      "rmsDbfs": -30.38,
+      "peak6BinDbfs": -31.51,
+      "durationSec": 2.005,
+      "sampleRate": 48000.0,
+      "channels": 2,
+      "pcmSha256": "25e1eb9110855dfa0cf5d80cc474e6a18fe651107d6bfca7d7f54d6857156c72",
+      "top5SpectralPeaksHzDb": [
+        [
+          164.8,
+          -48.08
+        ],
+        [
+          207.8,
+          -37.78
+        ],
+        [
+          277.8,
+          -50.85
+        ],
+        [
+          415.8,
+          -49.65
+        ],
+        [
+          623.7,
+          -31.51
+        ]
+      ]
+    },
+    {
+      "targetKmh": 25.0,
+      "avgSpeedKmh": 25.0,
+      "avgWhineHz": 762.62,
+      "theoryWhineHz": 762.62,
+      "fftPeakHz": 762.63,
+      "fftPeakDeltaVsEnginePct": 0.002,
+      "peakDbfs": -15.24,
+      "rmsDbfs": -26.52,
+      "peak6BinDbfs": -26.52,
+      "durationSec": 2.005,
+      "sampleRate": 48000.0,
+      "channels": 2,
+      "pcmSha256": "3e154660d5d4acbf0bd69c42fc67e9a97edd7027255dd627127acdb97cc91a4f",
+      "top5SpectralPeaksHzDb": [
+        [
+          127.1,
+          -46.71
+        ],
+        [
+          174.1,
+          -47.38
+        ],
+        [
+          254.2,
+          -32.42
+        ],
+        [
+          508.5,
+          -41.22
+        ],
+        [
+          762.6,
+          -26.52
+        ]
+      ]
+    }
+  ]
+}
