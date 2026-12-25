@@ -1,0 +1,17 @@
+CITY FULL COMMUTE VERIFY pass=True checks=15/15
+  [PASS] evidence_json_exists :: city-full-commute-evidence.json
+  [PASS] internal_13_checks_all_pass :: count=13 failed=[]
+  [PASS] natural_finish_near_endpoint :: endRouteS=7770.6 total=7773.7 ending=midnight-snack (夜宵局)
+  [PASS] physical_odometer_over_7000m :: odometerDelta=7694.5m frameAccumTravel=7694.0m
+  [PASS] no_teleport_frame_jump :: maxSingleFrameJumpM=0.403 (limit 3.6m)
+  [PASS] progress_series_continuous_no_jumps :: progressSamples=216 forwardJumpsOverPhysicalBound=0 count=[]
+  [PASS] hard_speed_cap_25 :: maxSpeedKmh=22.91
+  [PASS] six_zones_visited_ordered :: zoneSequence=C1->C2->C3->C4->C5->C6
+  [PASS] push_zone_speed_limited :: pushZoneMaxSpeedAfterSettleKmh=3.65
+  [PASS] money_conservation_independent_recalc :: endWallet=54 recomputedExpected=54 start=50 sumOutcomeDelta=12 swaps=1*8 resolvedLog=42/42
+  [PASS] battery_swapped_at_real_midroute_shop :: batterySwaps=1 successAttempts=[{'shopId': 'ball', 'shopName': '潮汕牛肉丸', 'shopS': 2843.46630859375, 'routeS': 2828.5, 'batteryBefore': 26.299999237060547, 'batteryAfter': 100.0, 'walletAfter': 42, 'shopOpened': True, 'swa
+  [PASS] encounters_enabled_and_answered_no_timeout :: presented=42 resolved=42 answered=30 timeouts=0 suppress=False autoEvents=True
+  [PASS] no_exception_or_error :: exc=0 err=0 assert=0
+  [PASS] screenshots_valid_png :: validPngScreenshots=['00-整局通勤前主菜单.png', '01-整局通勤起点HUD.png', '03-低电路过真实店铺换电弹窗.png', '04-整局到达白石洲自然收工结局卡.png']
+  [PASS] player_log_clean_of_unhandled_exceptions :: tokens=[]
+

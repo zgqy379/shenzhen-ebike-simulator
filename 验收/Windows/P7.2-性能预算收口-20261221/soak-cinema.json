@@ -1,248 +1,252 @@
 {
-  "generatedBy": "tools/win_p7b_evidence.py",
+  "generatedBy": "run_final9c_master.py (AST-extracted official win_p7b_evidence helpers, no old files unlinked)",
+  "dllSha256": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8",
   "tier": "cinema",
-  "targetFps": 60,
-  "plannedSeconds": 600.0,
-  "durationSeconds": 600.9,
-  "startedAt": "2026-12-21T20:46:53+08:00",
-  "endedAt": "2026-12-21T20:56:54+08:00",
+  "plannedSeconds": 602,
+  "durationSeconds": 605.9,
+  "startedAt": "2026-12-25T20:12:21+08:00",
+  "endedAt": "2026-12-25T20:22:24+08:00",
   "exitReason": "killed-after-soak",
-  "command": "E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\build\\ShenzhenEbikeSim.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -quality=cinema -logFile E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\run-p72-cinema.log -climate=summer,day,storm -m0-event-autochoice -m0-event-autodrive -m0-event-autorestart-loop",
+  "command": "C:\\szdq-build\\win-r9HD_Final9e-dist\\ShenzhenEbikeSim.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -quality=cinema -logFile E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\run-p72-cinema.log -climate=summer,day,storm -m0-event-autochoice -m0-event-autodrive -m0-event-autorestart-loop",
   "logPath": ".build-logs\\win-p72\\run-p72-cinema.log",
+  "logSha256": "26337560779126380d91b6cba292a2968d3c23071ee3d4f96d1c1e4799042541",
   "qualityApplyPinned": true,
   "qualityLines": [
     "[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%",
+    "[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)",
     "[Quality] apply tier=cinema display=电影 mode=pinned target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema",
-    "[Quality] first-frame realtime=1.59s tier=cinema mode=pinned"
+    "[Quality] first-frame realtime=1.79s tier=cinema mode=pinned"
   ],
   "autoDowngradeCount": 0,
   "m1Perf": {
     "samples": 199,
     "steadySamples": 197,
-    "fpsAvg": 59.69,
+    "fpsAvg": 59.96,
     "fpsMedian": 60.0,
-    "fpsMin": 0.4,
+    "fpsMin": 58.0,
     "fpsMax": 60.0,
     "steadyFpsMedian": 60.0,
-    "steadyFpsMin": 59.8,
-    "drawCallsMedian": 280,
-    "drawCallsMax": 565,
-    "steadyDrawCallsMedian": 280,
-    "steadyDrawCallsMax": 561,
-    "trianglesMedian": 1305617,
-    "trianglesMax": 1783547,
-    "steadyTrianglesMedian": 1305617,
-    "steadyTrianglesMax": 1783547
+    "steadyFpsMin": 59.6,
+    "drawCallsMedian": 370,
+    "drawCallsMax": 449,
+    "steadyDrawCallsMedian": 369,
+    "steadyDrawCallsMax": 449,
+    "trianglesMedian": 1313988,
+    "trianglesMax": 1463484,
+    "steadyTrianglesMedian": 1314098,
+    "steadyTrianglesMax": 1463484
   },
-  "roundsCompleted": 10,
+  "roundsCompleted": 7,
   "memory": {
     "samples": [
       {
         "t": 0.0,
-        "workingSetMB": 8.0,
-        "privateMB": 4.8,
-        "peakWorkingSetMB": 8.0
+        "workingSetMB": 7.9,
+        "privateMB": 4.9,
+        "peakWorkingSetMB": 7.9
       },
       {
-        "t": 20.0,
-        "workingSetMB": 673.5,
-        "privateMB": 888.1,
-        "peakWorkingSetMB": 677.2
+        "t": 20.1,
+        "workingSetMB": 711.3,
+        "privateMB": 889.8,
+        "peakWorkingSetMB": 715.1
       },
       {
-        "t": 40.0,
-        "workingSetMB": 672.4,
-        "privateMB": 885.2,
-        "peakWorkingSetMB": 677.2
+        "t": 40.1,
+        "workingSetMB": 707.6,
+        "privateMB": 890.9,
+        "peakWorkingSetMB": 715.1
       },
       {
-        "t": 60.0,
-        "workingSetMB": 666.5,
-        "privateMB": 887.2,
-        "peakWorkingSetMB": 677.2
+        "t": 60.1,
+        "workingSetMB": 705.0,
+        "privateMB": 889.4,
+        "peakWorkingSetMB": 715.1
       },
       {
         "t": 80.1,
-        "workingSetMB": 676.2,
-        "privateMB": 895.6,
-        "peakWorkingSetMB": 677.2
+        "workingSetMB": 715.0,
+        "privateMB": 900.5,
+        "peakWorkingSetMB": 715.1
       },
       {
         "t": 100.1,
-        "workingSetMB": 676.4,
-        "privateMB": 895.6,
-        "peakWorkingSetMB": 677.2
+        "workingSetMB": 715.2,
+        "privateMB": 900.5,
+        "peakWorkingSetMB": 715.4
       },
       {
         "t": 120.1,
-        "workingSetMB": 676.6,
-        "privateMB": 895.8,
-        "peakWorkingSetMB": 677.2
+        "workingSetMB": 711.8,
+        "privateMB": 897.0,
+        "peakWorkingSetMB": 715.4
       },
       {
         "t": 140.1,
-        "workingSetMB": 679.7,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.8
+        "workingSetMB": 711.8,
+        "privateMB": 897.0,
+        "peakWorkingSetMB": 715.4
       },
       {
         "t": 160.1,
-        "workingSetMB": 679.7,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.8
+        "workingSetMB": 714.6,
+        "privateMB": 897.6,
+        "peakWorkingSetMB": 718.1
       },
       {
         "t": 180.1,
-        "workingSetMB": 679.7,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.9
+        "workingSetMB": 714.9,
+        "privateMB": 897.9,
+        "peakWorkingSetMB": 718.5
       },
       {
         "t": 200.1,
-        "workingSetMB": 679.8,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.9
+        "workingSetMB": 715.0,
+        "privateMB": 897.9,
+        "peakWorkingSetMB": 718.6
       },
       {
         "t": 220.1,
-        "workingSetMB": 679.8,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.9
+        "workingSetMB": 718.5,
+        "privateMB": 901.4,
+        "peakWorkingSetMB": 718.6
       },
       {
         "t": 240.1,
-        "workingSetMB": 679.8,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.9
+        "workingSetMB": 718.6,
+        "privateMB": 901.4,
+        "peakWorkingSetMB": 718.7
       },
       {
         "t": 260.1,
-        "workingSetMB": 679.8,
-        "privateMB": 900.2,
-        "peakWorkingSetMB": 679.9
+        "workingSetMB": 715.1,
+        "privateMB": 897.9,
+        "peakWorkingSetMB": 718.7
       },
       {
         "t": 280.1,
-        "workingSetMB": 676.3,
-        "privateMB": 896.7,
-        "peakWorkingSetMB": 679.9
+        "workingSetMB": 715.1,
+        "privateMB": 897.8,
+        "peakWorkingSetMB": 718.7
       },
       {
-        "t": 300.1,
-        "workingSetMB": 676.5,
-        "privateMB": 896.7,
-        "peakWorkingSetMB": 679.9
+        "t": 300.2,
+        "workingSetMB": 715.2,
+        "privateMB": 897.9,
+        "peakWorkingSetMB": 718.7
       },
       {
-        "t": 320.1,
-        "workingSetMB": 680.3,
-        "privateMB": 900.9,
-        "peakWorkingSetMB": 680.4
+        "t": 320.2,
+        "workingSetMB": 722.8,
+        "privateMB": 909.8,
+        "peakWorkingSetMB": 722.9
       },
       {
-        "t": 340.1,
-        "workingSetMB": 676.8,
-        "privateMB": 897.4,
-        "peakWorkingSetMB": 680.4
+        "t": 340.2,
+        "workingSetMB": 719.3,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 723.0
       },
       {
-        "t": 360.1,
-        "workingSetMB": 680.3,
-        "privateMB": 900.9,
-        "peakWorkingSetMB": 680.4
+        "t": 360.2,
+        "workingSetMB": 719.3,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 723.0
       },
       {
         "t": 380.2,
-        "workingSetMB": 680.5,
-        "privateMB": 900.9,
-        "peakWorkingSetMB": 680.6
+        "workingSetMB": 719.4,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 723.1
       },
       {
         "t": 400.2,
-        "workingSetMB": 677.0,
-        "privateMB": 897.3,
-        "peakWorkingSetMB": 680.6
+        "workingSetMB": 724.5,
+        "privateMB": 909.7,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 420.2,
-        "workingSetMB": 680.5,
-        "privateMB": 900.8,
-        "peakWorkingSetMB": 680.6
+        "workingSetMB": 724.4,
+        "privateMB": 909.7,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 440.2,
-        "workingSetMB": 680.5,
-        "privateMB": 900.8,
-        "peakWorkingSetMB": 680.6
+        "workingSetMB": 720.9,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 460.2,
-        "workingSetMB": 677.0,
-        "privateMB": 897.3,
-        "peakWorkingSetMB": 680.7
+        "workingSetMB": 720.9,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 480.2,
-        "workingSetMB": 680.5,
-        "privateMB": 900.8,
-        "peakWorkingSetMB": 680.7
+        "workingSetMB": 724.5,
+        "privateMB": 909.7,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 500.2,
-        "workingSetMB": 680.6,
-        "privateMB": 900.8,
-        "peakWorkingSetMB": 680.7
+        "workingSetMB": 724.5,
+        "privateMB": 909.7,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 520.2,
-        "workingSetMB": 677.0,
-        "privateMB": 897.3,
-        "peakWorkingSetMB": 680.7
+        "workingSetMB": 721.0,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 540.2,
-        "workingSetMB": 680.6,
-        "privateMB": 900.8,
-        "peakWorkingSetMB": 680.7
+        "workingSetMB": 721.0,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 724.6
       },
       {
         "t": 560.2,
-        "workingSetMB": 680.6,
-        "privateMB": 900.8,
-        "peakWorkingSetMB": 680.7
+        "workingSetMB": 724.5,
+        "privateMB": 909.7,
+        "peakWorkingSetMB": 724.6
       },
       {
-        "t": 580.2,
-        "workingSetMB": 677.0,
-        "privateMB": 897.3,
-        "peakWorkingSetMB": 680.7
+        "t": 580.3,
+        "workingSetMB": 724.5,
+        "privateMB": 909.7,
+        "peakWorkingSetMB": 724.6
       },
       {
-        "t": 600.2,
-        "workingSetMB": 680.6,
-        "privateMB": 900.9,
-        "peakWorkingSetMB": 680.7
+        "t": 600.3,
+        "workingSetMB": 721.0,
+        "privateMB": 906.2,
+        "peakWorkingSetMB": 724.6
       }
     ],
-    "stableStartWorkingSetMB": 673.5,
-    "endWorkingSetMB": 680.6,
-    "growthWorkingSetMB": 7.1,
-    "stableStartPrivateMB": 888.1,
-    "endPrivateMB": 900.9,
-    "growthPrivateMB": 12.8,
-    "peakWorkingSetMB": 680.6,
-    "peakPrivateMB": 900.9
+    "stableStartWorkingSetMB": 711.3,
+    "endWorkingSetMB": 721.0,
+    "growthWorkingSetMB": 9.7,
+    "stableStartPrivateMB": 889.8,
+    "endPrivateMB": 906.2,
+    "growthPrivateMB": 16.4,
+    "peakWorkingSetMB": 724.5,
+    "peakPrivateMB": 909.8
   },
   "errorLines": [],
   "shots": [
     {
       "file": "tier-cinema-01-开局-HUD.png",
-      "bytes": 1250173
+      "bytes": 1254222
     },
     {
       "file": "tier-cinema-02-结算.png",
-      "bytes": 653137
+      "bytes": 645363
     }
   ],
+  "withinBudget": true,
+  "fpsTargetOk": true,
   "ok": true
 }

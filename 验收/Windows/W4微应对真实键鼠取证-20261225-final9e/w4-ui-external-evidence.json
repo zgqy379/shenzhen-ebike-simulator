@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-12-25 22:20:13",
+  "probeVersion": "v2-birth-synced-external-sendinput",
+  "steps": [
+    {
+      "label": "mouse_click_slot0_T01",
+      "skipped": true,
+      "reason": "timeout waiting for safe banner-birth & idle window",
+      "triggeredDualVerified": false
+    },
+    {
+      "label": "keyboard_digit2_slot1_T01",
+      "skipped": true,
+      "reason": "timeout waiting for safe banner-birth & idle window",
+      "triggeredDualVerified": false
+    },
+    {
+      "label": "mouse_click_next_event_slot0_T01",
+      "skipped": true,
+      "reason": "timeout waiting for safe banner-birth & idle window",
+      "triggeredDualVerified": false
+    },
+    {
+      "label": "mouse_click_hud_autopilot_toggle",
+      "screenPoint": [
+        1255,
+        676
+      ],
+      "autopilotOnLogged": true,
+      "sent": true
+    }
+  ],
+  "pass": false,
+  "note": "独立于首跑归档的新目录；不改游戏代码与任何官方判据，仅修正外部取证时间窗与横幅3.6s寿命的竞争。",
+  "initialState": null,
+  "summary": {
+    "mouseClickSlot0DualVerified": false,
+    "keyboardDigit2Slot1DualVerified": false,
+    "mouseClickNextEventSlot0DualVerified": false,
+    "hudAutoPilotToggleClickLoggedOn": true
+  },
+  "packageDllSha256": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8",
+  "packageExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+  "archiveDir": "验收/Windows/W4微应对真实键鼠取证-20261225-final9e",
+  "finishedAt": "2026-12-25 22:28:33",
+  "secretScanRc": 0
+}

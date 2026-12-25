@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "checkKey": "feel_steering_feedback",
+  "detail": "smoothRateMax=144.00deg/s, residual=0.000deg, lowPeak=4.09deg(avg=5.00km/h), highPeak=11.97deg(avg=19.00km/h), sameSteer=0.65, uiSfxDelta=3, eventCueDelta=1, playingDuringEvent=18",
+  "lowSpeed": { "targetKmh": 5, "avgSpeedKmh": 5.003, "peakLeanDeg": 4.090, "residualLeanDeg": 0.000, "maxRateDegPerSec": 58.228, "sampleCount": 69, "endZ": 20.03 },
+  "highSpeed": { "targetKmh": 19, "avgSpeedKmh": 19.004, "peakLeanDeg": 11.971, "residualLeanDeg": 0.000, "maxRateDegPerSec": 144.000, "sampleCount": 46, "endZ": 45.75 },
+  "subChecks": { "leanSmooth": true, "leanReturn": true, "leanRange": true, "speedFeedback": true, "uiSfx": true, "eventCueSfx": true },
+  "audio": { "uiClickReturned": true, "uiConfirmReturned": true, "uiBackReturned": true, "uiSfxCountDelta": 3, "lastUiSfx": "uiBack", "playingSourcesDuringUi": [17,18,19], "eventCueR01Returned": true, "cueCountDelta": 1, "eventSfxCountDelta": 2, "lastCueSfx": "evR01Drone+evMegaphone", "playingSourcesDuringEvent": 18 },
+  "leanSamplesDeg": {"low":[1.065,2.098,4.090,4.087,4.084,4.081,4.079,4.077,4.076,4.074,4.073,4.071,4.070,4.069,4.069,4.068,4.067,4.067,4.066,4.065,4.065,4.065,4.064,4.064,2.908,1.744,0.585,-1.734,-2.892,-4.047,-4.063,-4.063,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-4.062,-2.907,-1.750,-0.591,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000],"high":[2.880,6.337,10.272,11.971,11.971,11.971,11.971,11.971,11.971,11.971,11.971,11.971,11.971,11.971,11.971,11.971,9.091,5.212,1.764,-3.996,-8.023,-11.434,-11.971,-11.971,-11.971,-11.971,-11.971,-11.971,-11.971,-11.971,-11.971,-9.091,-5.741,-1.764,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000]}
+}

@@ -1,0 +1,818 @@
+{
+  "generatedAt": "2026-12-25T22:51:08",
+  "lockedDistExeSha256": {
+    "path": "C:\\szdq-build\\win-r9HD_Final9e-dist\\ShenzhenEbikeSim.exe",
+    "exists": true,
+    "bytes": 464384,
+    "sha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628"
+  },
+  "lockedDistAssemblyCSharpDllSha256": {
+    "path": "C:\\szdq-build\\win-r9HD_Final9e-dist\\ShenzhenEbikeSim_Data\\Managed\\Assembly-CSharp.dll",
+    "exists": true,
+    "bytes": 913408,
+    "sha256": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8"
+  },
+  "buildStatusExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+  "buildStatusDllSha256": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8",
+  "lockedDistHashMatchesBuildStatus": true,
+  "officialBackupManifest": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\backup-manifest.json",
+  "officialBackupsCheckedCount": 40,
+  "officialBackupsAllIntact": true,
+  "officialBackupsDetail": [
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\98e70c0f51_build.log",
+      "exists": true,
+      "bytes": 1190684,
+      "sha256": "cbd00b209d8ff3d4e84f4df27aaddecc0849e8d78f941c906059245652d433ef",
+      "expectedSha256": "cbd00b209d8ff3d4e84f4df27aaddecc0849e8d78f941c906059245652d433ef",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\510a43250d_run-city.log",
+      "exists": true,
+      "bytes": 42866,
+      "sha256": "d1606f24eaabf9b327e848d4ba6cfc43d141aabf9ca27962ad19c3ff48c03760",
+      "expectedSha256": "d1606f24eaabf9b327e848d4ba6cfc43d141aabf9ca27962ad19c3ff48c03760",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\18041b6ec7_build.log",
+      "exists": true,
+      "bytes": 1190684,
+      "sha256": "cbd00b209d8ff3d4e84f4df27aaddecc0849e8d78f941c906059245652d433ef",
+      "expectedSha256": "cbd00b209d8ff3d4e84f4df27aaddecc0849e8d78f941c906059245652d433ef",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\e4a4cda5f8_run-city2.log",
+      "exists": true,
+      "bytes": 43409,
+      "sha256": "a02fe6c7244500517966fb50371460a8b12a6a03142a33709cd71ebdd61f5049",
+      "expectedSha256": "a02fe6c7244500517966fb50371460a8b12a6a03142a33709cd71ebdd61f5049",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\3c628b2d2e_run-p51-spring.log",
+      "exists": true,
+      "bytes": 19990,
+      "sha256": "c3eb9ef07d79daf8aaf9072ac8567987b8fc40a0263ee77281738e565bad008f",
+      "expectedSha256": "c3eb9ef07d79daf8aaf9072ac8567987b8fc40a0263ee77281738e565bad008f",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\560ba82b70_run-p51-storm.log",
+      "exists": true,
+      "bytes": 21583,
+      "sha256": "61d01350783eb0e7990066bf56c5b7723234366ec528a59fc1f53dcc4f34f218",
+      "expectedSha256": "61d01350783eb0e7990066bf56c5b7723234366ec528a59fc1f53dcc4f34f218",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\745029938d_review-latest.json",
+      "exists": true,
+      "bytes": 84359,
+      "sha256": "770d0f42aa687e4f3726267250f80e977238cb607b41e4ba7c678f2f568e3b9e",
+      "expectedSha256": "770d0f42aa687e4f3726267250f80e977238cb607b41e4ba7c678f2f568e3b9e",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\4cd2585b3a_parity_result.json",
+      "exists": true,
+      "bytes": 6362,
+      "sha256": "3bf5bd4bfc95c5c5f0d98a101465eedc7d6e3aaecfdd5bc9e6905207c2314844",
+      "expectedSha256": "3bf5bd4bfc95c5c5f0d98a101465eedc7d6e3aaecfdd5bc9e6905207c2314844",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\716cf6302e_soak-cinema.json",
+      "exists": true,
+      "bytes": 6085,
+      "sha256": "efd76f818d2440802fd3ca265729c0ecd423da637aade987206bc02678df34eb",
+      "expectedSha256": "efd76f818d2440802fd3ca265729c0ecd423da637aade987206bc02678df34eb",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\836097041f_soak-cinema.json",
+      "exists": true,
+      "bytes": 6079,
+      "sha256": "090ebd33922aeda587487770e42fe8a79fe7aaab766fa3f36bf642231db72c38",
+      "expectedSha256": "090ebd33922aeda587487770e42fe8a79fe7aaab766fa3f36bf642231db72c38",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\4e9d626911_tier-cinema-01-开局-HUD.png",
+      "exists": true,
+      "bytes": 1374212,
+      "sha256": "9a20f6c6740ea7df702dcd9888fa3185a5bd6dbb45631a153ef9f4c2e68f5b36",
+      "expectedSha256": "9a20f6c6740ea7df702dcd9888fa3185a5bd6dbb45631a153ef9f4c2e68f5b36",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\e384dfa83e_tier-cinema-01-开局-HUD.png",
+      "exists": true,
+      "bytes": 1371478,
+      "sha256": "f3ca1bc1939fc5559e59af58bac5f1b0a9e9de58d67761a085182f49738d0760",
+      "expectedSha256": "f3ca1bc1939fc5559e59af58bac5f1b0a9e9de58d67761a085182f49738d0760",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\efdc20e3c9_tier-cinema-02-结算.png",
+      "exists": true,
+      "bytes": 656208,
+      "sha256": "1605da390056920a2bd4e0e73a312b3ef240516e4bd87c2f1e4daf9e62586934",
+      "expectedSha256": "1605da390056920a2bd4e0e73a312b3ef240516e4bd87c2f1e4daf9e62586934",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\4d187ae84b_tier-cinema-02-结算.png",
+      "exists": true,
+      "bytes": 663353,
+      "sha256": "ba880ab6a19fb6363c1272b16dd21f925b855ad84f9c9ee0477a36117daa8984",
+      "expectedSha256": "ba880ab6a19fb6363c1272b16dd21f925b855ad84f9c9ee0477a36117daa8984",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\a038cae86c_run-p7-cinema.log",
+      "exists": true,
+      "bytes": 118709,
+      "sha256": "98ea765ea0c431618cdc61e8bcc4e8d6f2be079c985e4db62c24496343062d6a",
+      "expectedSha256": "98ea765ea0c431618cdc61e8bcc4e8d6f2be079c985e4db62c24496343062d6a",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\9b138bf219_run-p72-cinema.log",
+      "exists": true,
+      "bytes": 120345,
+      "sha256": "c291a268c99f63f4aa2108d8d90bd89254afdb1f6d10701e92f29f99822c3e7f",
+      "expectedSha256": "c291a268c99f63f4aa2108d8d90bd89254afdb1f6d10701e92f29f99822c3e7f",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\d31f26c5cc_soak-balanced.json",
+      "exists": true,
+      "bytes": 6113,
+      "sha256": "4c1bcfa8e990a12def9217ef1530cd331af9b29dab027913d717479456cba88b",
+      "expectedSha256": "4c1bcfa8e990a12def9217ef1530cd331af9b29dab027913d717479456cba88b",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\ca0d57872a_soak-balanced.json",
+      "exists": true,
+      "bytes": 6105,
+      "sha256": "34a707791858b74af15a228408902510d65d4036de3a47f50e105cc79008d10c",
+      "expectedSha256": "34a707791858b74af15a228408902510d65d4036de3a47f50e105cc79008d10c",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\825bd7db8a_tier-balanced-01-开局-HUD.png",
+      "exists": true,
+      "bytes": 1166768,
+      "sha256": "519a232450e728192d1798f094cca811c73738b5db0c3c755b2d4ba7595f81ce",
+      "expectedSha256": "519a232450e728192d1798f094cca811c73738b5db0c3c755b2d4ba7595f81ce",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\9e9ed983f4_tier-balanced-01-开局-HUD.png",
+      "exists": true,
+      "bytes": 1182396,
+      "sha256": "dc8893fa2ca6b3f31d5bcf78e5b5e4d2d2c0a9a40313f116ac6a8c25cc7da354",
+      "expectedSha256": "dc8893fa2ca6b3f31d5bcf78e5b5e4d2d2c0a9a40313f116ac6a8c25cc7da354",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\0ca0638c62_tier-balanced-02-结算.png",
+      "exists": true,
+      "bytes": 555438,
+      "sha256": "389592b1239dab4a26f06dc850cd077601833b0d4012578f3e55896163d10f02",
+      "expectedSha256": "389592b1239dab4a26f06dc850cd077601833b0d4012578f3e55896163d10f02",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\9f00b10a9f_tier-balanced-02-结算.png",
+      "exists": true,
+      "bytes": 553231,
+      "sha256": "9579e2a425883dddd8d83146a87ba4a8c1688aee195994f9d18baae22aa8a3a4",
+      "expectedSha256": "9579e2a425883dddd8d83146a87ba4a8c1688aee195994f9d18baae22aa8a3a4",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\7aa7565098_run-p7-balanced.log",
+      "exists": true,
+      "bytes": 110602,
+      "sha256": "955cdd79983b121eee2aaedde69012de07fb93d461acefdfe1323134000a9aa7",
+      "expectedSha256": "955cdd79983b121eee2aaedde69012de07fb93d461acefdfe1323134000a9aa7",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\a63ba837c7_run-p72-balanced.log",
+      "exists": true,
+      "bytes": 143477,
+      "sha256": "ce53e64836f11e52abcfd00a6a2bd4345c438700d191d200fe4c9d5e8c674547",
+      "expectedSha256": "ce53e64836f11e52abcfd00a6a2bd4345c438700d191d200fe4c9d5e8c674547",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\6605b6a00d_soak-smooth.json",
+      "exists": true,
+      "bytes": 6163,
+      "sha256": "aa046f83096eb6f67d156b1a0274b75739c6a1d60000c43897cc3ef9a376e661",
+      "expectedSha256": "aa046f83096eb6f67d156b1a0274b75739c6a1d60000c43897cc3ef9a376e661",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\2c41f20182_soak-smooth.json",
+      "exists": true,
+      "bytes": 6158,
+      "sha256": "6d2501fc66247e8e33166d833a2dab2bcda63b6bd73cf16aa6f285493d4fba4b",
+      "expectedSha256": "6d2501fc66247e8e33166d833a2dab2bcda63b6bd73cf16aa6f285493d4fba4b",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\59cd12f480_tier-smooth-01-开局-HUD.png",
+      "exists": true,
+      "bytes": 1174268,
+      "sha256": "7ddb1707506844474b9b8bf03381dbc0fad171c8ac09b0ef951ac5cef13e8159",
+      "expectedSha256": "7ddb1707506844474b9b8bf03381dbc0fad171c8ac09b0ef951ac5cef13e8159",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\515fc3229c_tier-smooth-01-开局-HUD.png",
+      "exists": true,
+      "bytes": 1198965,
+      "sha256": "eb717a93e4c1f1ee83e73720bba49a0610617640c455302d044590f4e37a4f2a",
+      "expectedSha256": "eb717a93e4c1f1ee83e73720bba49a0610617640c455302d044590f4e37a4f2a",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\260cd39224_tier-smooth-02-结算.png",
+      "exists": true,
+      "bytes": 544319,
+      "sha256": "1991a9be5a1275a7c9e744e3920c43152146eec6018d019555d179ad3883746e",
+      "expectedSha256": "1991a9be5a1275a7c9e744e3920c43152146eec6018d019555d179ad3883746e",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\4831f334b8_tier-smooth-02-结算.png",
+      "exists": true,
+      "bytes": 547037,
+      "sha256": "ef51463396442f137f421eb3ae23a5d1825ad1ef17642487f3102997264dfc8b",
+      "expectedSha256": "ef51463396442f137f421eb3ae23a5d1825ad1ef17642487f3102997264dfc8b",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\abcb769497_run-p7-smooth.log",
+      "exists": true,
+      "bytes": 110532,
+      "sha256": "c5f25ab90580105b6393582d587f04aabe4849b9b3167a3ca79f5744d7f2c2a9",
+      "expectedSha256": "c5f25ab90580105b6393582d587f04aabe4849b9b3167a3ca79f5744d7f2c2a9",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\7ab97adade_run-p72-smooth.log",
+      "exists": true,
+      "bytes": 143615,
+      "sha256": "dab13a76a553d918918d5c6095b2d6285b4279a068582546b6b478b3153290b0",
+      "expectedSha256": "dab13a76a553d918918d5c6095b2d6285b4279a068582546b6b478b3153290b0",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\57bc901a1d_city-01-开局-车公庙.png",
+      "exists": true,
+      "bytes": 498624,
+      "sha256": "0a6fc86adde385f56c75ea6336f6b1d17fc020248c18ac0f6914c1a4c8438f60",
+      "expectedSha256": "0a6fc86adde385f56c75ea6336f6b1d17fc020248c18ac0f6914c1a4c8438f60",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\8ed7bdb3bd_city-02-沿途-深南大道.png",
+      "exists": true,
+      "bytes": 432770,
+      "sha256": "8a87006ad5bf0b74d3901dac1bbfec21a42baf6128859c5ed200ed22f218d21e",
+      "expectedSha256": "8a87006ad5bf0b74d3901dac1bbfec21a42baf6128859c5ed200ed22f218d21e",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\bb0c40da93_city-03-沿途-白石洲方向.png",
+      "exists": true,
+      "bytes": 461983,
+      "sha256": "d38e9c35912eb96c0228a599abf9c9b6f8ebda290a36cd6668fb804a607d8d01",
+      "expectedSha256": "d38e9c35912eb96c0228a599abf9c9b6f8ebda290a36cd6668fb804a607d8d01",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\77cf865e45_city-04-到达-白石洲.png",
+      "exists": true,
+      "bytes": 358064,
+      "sha256": "0df5807047f2fca7777744d68349742cfb8a9584b3100c7e0fc48439906bb47a",
+      "expectedSha256": "0df5807047f2fca7777744d68349742cfb8a9584b3100c7e0fc48439906bb47a",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\04019a0532_city-01-开局-车公庙.png",
+      "exists": true,
+      "bytes": 820036,
+      "sha256": "8918c44f02a0e6a7ffd41f51cfde8b7ffcf86f0a0af4f80dc8b2bdefe6cdab7d",
+      "expectedSha256": "8918c44f02a0e6a7ffd41f51cfde8b7ffcf86f0a0af4f80dc8b2bdefe6cdab7d",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\85f5db6319_city-02-沿途-深南大道.png",
+      "exists": true,
+      "bytes": 689296,
+      "sha256": "48c63f30b6015b93ce9462b32db9134984bc789643a1e02b4fb9154f5e906d5b",
+      "expectedSha256": "48c63f30b6015b93ce9462b32db9134984bc789643a1e02b4fb9154f5e906d5b",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\b0167f8cff_city-03-沿途-白石洲方向.png",
+      "exists": true,
+      "bytes": 715657,
+      "sha256": "d3700409b8c95159648c94367ca75ea093633d1c624bef0a70f17caf4810cbb1",
+      "expectedSha256": "d3700409b8c95159648c94367ca75ea093633d1c624bef0a70f17caf4810cbb1",
+      "shaMatchesManifest": true
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\51a1186969_city-04-到达-白石洲.png",
+      "exists": true,
+      "bytes": 566161,
+      "sha256": "31b1d73df608de0926491f06fbb299c1e27570e30267ddf41398be6f56f04970",
+      "expectedSha256": "31b1d73df608de0926491f06fbb299c1e27570e30267ddf41398be6f56f04970",
+      "shaMatchesManifest": true
+    }
+  ],
+  "historicalFirstAndFailedEvidencePreserved": [
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Web\\W4微应对DOM真实浏览器取证-20261225-r8",
+      "exists": true,
+      "fileCount": 2,
+      "totalBytes": 1615
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Web\\W4微应对DOM真实浏览器取证-20261225-r8-v2",
+      "exists": true,
+      "fileCount": 4,
+      "totalBytes": 4222386
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Web\\W4微应对DOM真实浏览器取证-20261225-r8-v3",
+      "exists": true,
+      "fileCount": 6,
+      "totalBytes": 5923975
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-r8",
+      "exists": true,
+      "fileCount": 0,
+      "totalBytes": 0
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-r8d",
+      "exists": true,
+      "fileCount": 8,
+      "totalBytes": 4737586
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-r8e",
+      "exists": true,
+      "fileCount": 6,
+      "totalBytes": 3737966
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对鼠标槽位0补测取证-20261225-r8e",
+      "exists": true,
+      "fileCount": 3,
+      "totalBytes": 949355
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\合规\\软著材料包-20261225",
+      "exists": true,
+      "fileCount": 16,
+      "totalBytes": 9387829
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\合规\\软著材料包-final9e-20261225",
+      "exists": true,
+      "fileCount": 15,
+      "totalBytes": 9136355
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Android\\Android最终同源包白屏触控门禁-20261225-r8-cleanboot",
+      "exists": true,
+      "fileCount": 8,
+      "totalBytes": 2623596
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Android\\安卓r8同源包1倍速整局通勤补测带menu-20261225-r8-retake",
+      "exists": true,
+      "fileCount": 9,
+      "totalBytes": 3211319
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Android\\安卓r8同源包1倍速整局通勤验证-20261225",
+      "exists": true,
+      "fileCount": 4,
+      "totalBytes": 1333780
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\Android\\安卓r8模拟器领航整局与折叠展开实测-20261225",
+      "exists": true,
+      "fileCount": 7,
+      "totalBytes": 3802111
+    },
+    {
+      "dir": "E:\\深圳电鸡模拟器\\验收\\HarmonyOS\\鸿蒙r8同源包持续按压油门与领航实测-20261225",
+      "exists": true,
+      "fileCount": 17,
+      "totalBytes": 15875676
+    }
+  ],
+  "coreHistoricalEvidenceAllPreserved": false,
+  "m0Full20OriginalLedgerBackups": [
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\raw-probe-out\\cycle2-10\\m0-loop-rounds-full20-original-backup.json",
+      "exists": true,
+      "bytes": 5400,
+      "sha256": "932846d855ee7e035d973e462e0bd7fd1bccc8b1299343614e76cc8e8e2626a0"
+    }
+  ],
+  "m0CycleSliceMappingNotes": [
+    {
+      "file": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\raw-probe-out\\cycle2-10\\ledger-slice-mapping-note.json",
+      "content": {
+        "note": "仅将原始第11~20轮账本的 round 序号重映射为1..10以适配 verify_m0_endurance 固定1..N接口；所有 distanceM/durationSeconds/isTimeout/runIndex 原值未改，原始全量20局账本见同目录 m0-loop-rounds-full20-original-backup.json。",
+        "originalBackupSha256": "932846d855ee7e035d973e462e0bd7fd1bccc8b1299343614e76cc8e8e2626a0",
+        "slicedLedgerSha256": "824468009dea462bb41a8e15e134ac63927e643cd56a75c4ed8d10620a322009"
+      }
+    }
+  ],
+  "secretScans": {
+    "selfTest": {
+      "args": [
+        "--self-test"
+      ],
+      "rc": 0,
+      "stdoutTail": "PASS self-test：10 个正反例全部符合预期（检出与放行规则有效）\n",
+      "stderrTail": ""
+    },
+    "repoRoot": {
+      "args": [
+        "--root",
+        "."
+      ],
+      "rc": 0,
+      "stdoutTail": "PASS：扫描 3199 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）\n",
+      "stderrTail": ""
+    },
+    "final9eEvidenceRoot": {
+      "args": [
+        "--root",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225"
+      ],
+      "rc": 0,
+      "stdoutTail": "PASS：扫描 89 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）\n",
+      "stderrTail": ""
+    }
+  },
+  "allSecretScansZeroLeak": true,
+  "crossReferenceFileCount": 36,
+  "missingReferencedLogCount": 0,
+  "crossReferenceFiles": [
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\18041b6ec7_build.log",
+      "exists": true,
+      "bytes": 1190684,
+      "sha256": "cbd00b209d8ff3d4e84f4df27aaddecc0849e8d78f941c906059245652d433ef",
+      "referencedBy": [
+        "backup-manifest.json[2].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\3c628b2d2e_run-p51-spring.log",
+      "exists": true,
+      "bytes": 19990,
+      "sha256": "c3eb9ef07d79daf8aaf9072ac8567987b8fc40a0263ee77281738e565bad008f",
+      "referencedBy": [
+        "backup-manifest.json[4].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\510a43250d_run-city.log",
+      "exists": true,
+      "bytes": 42866,
+      "sha256": "d1606f24eaabf9b327e848d4ba6cfc43d141aabf9ca27962ad19c3ff48c03760",
+      "referencedBy": [
+        "backup-manifest.json[1].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\560ba82b70_run-p51-storm.log",
+      "exists": true,
+      "bytes": 21583,
+      "sha256": "61d01350783eb0e7990066bf56c5b7723234366ec528a59fc1f53dcc4f34f218",
+      "referencedBy": [
+        "backup-manifest.json[5].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\7aa7565098_run-p7-balanced.log",
+      "exists": true,
+      "bytes": 110602,
+      "sha256": "955cdd79983b121eee2aaedde69012de07fb93d461acefdfe1323134000a9aa7",
+      "referencedBy": [
+        "backup-manifest.json[22].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\7ab97adade_run-p72-smooth.log",
+      "exists": true,
+      "bytes": 143615,
+      "sha256": "dab13a76a553d918918d5c6095b2d6285b4279a068582546b6b478b3153290b0",
+      "referencedBy": [
+        "backup-manifest.json[31].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\98e70c0f51_build.log",
+      "exists": true,
+      "bytes": 1190684,
+      "sha256": "cbd00b209d8ff3d4e84f4df27aaddecc0849e8d78f941c906059245652d433ef",
+      "referencedBy": [
+        "backup-manifest.json[0].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\9b138bf219_run-p72-cinema.log",
+      "exists": true,
+      "bytes": 120345,
+      "sha256": "c291a268c99f63f4aa2108d8d90bd89254afdb1f6d10701e92f29f99822c3e7f",
+      "referencedBy": [
+        "backup-manifest.json[15].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\a038cae86c_run-p7-cinema.log",
+      "exists": true,
+      "bytes": 118709,
+      "sha256": "98ea765ea0c431618cdc61e8bcc4e8d6f2be079c985e4db62c24496343062d6a",
+      "referencedBy": [
+        "backup-manifest.json[14].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\a63ba837c7_run-p72-balanced.log",
+      "exists": true,
+      "bytes": 143477,
+      "sha256": "ce53e64836f11e52abcfd00a6a2bd4345c438700d191d200fe4c9d5e8c674547",
+      "referencedBy": [
+        "backup-manifest.json[23].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\abcb769497_run-p7-smooth.log",
+      "exists": true,
+      "bytes": 110532,
+      "sha256": "c5f25ab90580105b6393582d587f04aabe4849b9b3167a3ca79f5744d7f2c2a9",
+      "referencedBy": [
+        "backup-manifest.json[30].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\backup-manifest.json",
+      "exists": true,
+      "bytes": 13498,
+      "sha256": "96588d7a01df76bf9f50bb2243da26664e723ba39e42c7e9e8df58fc156ec646",
+      "referencedBy": [
+        "s0_backup.backupManifest"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\e4a4cda5f8_run-city2.log",
+      "exists": true,
+      "bytes": 43409,
+      "sha256": "a02fe6c7244500517966fb50371460a8b12a6a03142a33709cd71ebdd61f5049",
+      "referencedBy": [
+        "backup-manifest.json[3].backup"
+      ]
+    },
+    {
+      "path": "C:\\szdq-build\\win-r9HD_Final9e-build.log",
+      "exists": true,
+      "bytes": 1196459,
+      "sha256": "307132f3f5f81cc04550cf8b5718395ab48c7f6f037f5bf4bcc22ad4223db832",
+      "referencedBy": [
+        "review-latest.json.checks[36].detail.log",
+        "win-r9HD_Final9e-build-status.json.buildLog"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-iter\\p7\\run-p7-balanced.log",
+      "exists": true,
+      "bytes": 110945,
+      "sha256": "765a3630183b78cdc74546b038309700cc52ab0e08932089f1ac49cec9588643",
+      "referencedBy": [
+        "backup-manifest.json[22].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-iter\\p7\\run-p7-cinema.log",
+      "exists": true,
+      "bytes": 117206,
+      "sha256": "82f32fbc742436819a9b04ab2cb509048be02731e216dd6deceb18f92cf261ae",
+      "referencedBy": [
+        "backup-manifest.json[14].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-iter\\p7\\run-p7-smooth.log",
+      "exists": true,
+      "bytes": 110420,
+      "sha256": "858f7f26a21d782d1458ff3013bc0010dfc4b7382476e5c35f4b051d4e68e615",
+      "referencedBy": [
+        "backup-manifest.json[30].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p51\\run-p51-spring.log",
+      "exists": true,
+      "bytes": 21181,
+      "sha256": "9cf051d672442debd2a27e0d149c0646def4e471caac092150ee5bfee266ca1a",
+      "referencedBy": [
+        "s7_rotation.runs.spring.deployedTo",
+        "backup-manifest.json[4].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p51\\run-p51-storm.log",
+      "exists": true,
+      "bytes": 21869,
+      "sha256": "f2be0260993c665c5cf5d463e620aa08ff3c962d758585f056771562e9ed31e8",
+      "referencedBy": [
+        "s7_rotation.runs.storm.deployedTo",
+        "backup-manifest.json[5].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\run-p72-balanced.log",
+      "exists": true,
+      "bytes": 110942,
+      "sha256": "3e5893bc7565aa464a2d2a990113a1d31f94fa4bc160e4b74e96cbbf74de7725",
+      "referencedBy": [
+        "backup-manifest.json[23].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\run-p72-cinema.log",
+      "exists": true,
+      "bytes": 117069,
+      "sha256": "26337560779126380d91b6cba292a2968d3c23071ee3d4f96d1c1e4799042541",
+      "referencedBy": [
+        "backup-manifest.json[15].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p72\\run-p72-smooth.log",
+      "exists": true,
+      "bytes": 110609,
+      "sha256": "00e8b72d1ac3895e65803519dfd20a98ef3e08dc5865e074fcc8b7f5bba22f6a",
+      "referencedBy": [
+        "backup-manifest.json[31].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\build.log",
+      "exists": true,
+      "bytes": 1196459,
+      "sha256": "307132f3f5f81cc04550cf8b5718395ab48c7f6f037f5bf4bcc22ad4223db832",
+      "referencedBy": [
+        "backup-manifest.json[2].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\run-city2.log",
+      "exists": true,
+      "bytes": 48873,
+      "sha256": "05c009b1f3fdedaa0df915dcdbb5f9a13f2c2312718360235648750e58d4cd47",
+      "referencedBy": [
+        "s2_p8_p81.p81.proc.logPath",
+        "s2_p8_p81.p81.logPath",
+        "backup-manifest.json[3].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p8\\build.log",
+      "exists": true,
+      "bytes": 1196459,
+      "sha256": "307132f3f5f81cc04550cf8b5718395ab48c7f6f037f5bf4bcc22ad4223db832",
+      "referencedBy": [
+        "backup-manifest.json[0].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\.build-logs\\win-p8\\run-city.log",
+      "exists": true,
+      "bytes": 48827,
+      "sha256": "6abb5d0dd74f4ca6534555d2c6db4427b0ede588cbcd550a35694db131281689",
+      "referencedBy": [
+        "s2_p8_p81.p8.proc.logPath",
+        "s2_p8_p81.p8.logPath",
+        "backup-manifest.json[1].original"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-final9e\\w4-ui-external-evidence.json",
+      "exists": true,
+      "bytes": 1573,
+      "sha256": "e48152c59a4193d29f5197194f83120ffce775c647aeb3436db659c04a374bb8",
+      "referencedBy": [
+        "s11_w4_external.evidencePath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\P8-run-log-archive.log",
+      "exists": true,
+      "bytes": 48827,
+      "sha256": "6abb5d0dd74f4ca6534555d2c6db4427b0ede588cbcd550a35694db131281689",
+      "referencedBy": [
+        "s2_p8_p81.p8.archLogPath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\P8.1-run-log-archive.log",
+      "exists": true,
+      "bytes": 48873,
+      "sha256": "05c009b1f3fdedaa0df915dcdbb5f9a13f2c2312718360235648750e58d4cd47",
+      "referencedBy": [
+        "s2_p8_p81.p81.archLogPath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\m0-20-rounds.log",
+      "exists": true,
+      "bytes": 278458,
+      "sha256": "915c6f04731fa170d0cfa0014d6e584c82471bc66fc9b5f9d3fdd8ff7fe8d63c",
+      "referencedBy": [
+        "s1_m0_20.proc.logPath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s4-City十局耐久\\city-endurance10.log",
+      "exists": true,
+      "bytes": 417879,
+      "sha256": "9a92079a3023cd4691fba6454565c0720bd79a2417d56dafd5ad72e3258c0cbf",
+      "referencedBy": [
+        "s4_city_endurance_10.proc.logPath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s4-City十局耐久\\probe\\city-endurance10-evidence.json",
+      "exists": true,
+      "bytes": 2742,
+      "sha256": "a06a472a494b9da61ad864631a5c49df2a49fe39c57bd9b1ab56a02e01b75c58",
+      "referencedBy": [
+        "s4_city_endurance_10.evidencePath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\spring-attempt-1\\run-spring.log",
+      "exists": true,
+      "bytes": 21181,
+      "sha256": "9cf051d672442debd2a27e0d149c0646def4e471caac092150ee5bfee266ca1a",
+      "referencedBy": [
+        "s7_rotation.runs.spring.log",
+        "s7_rotation.runs.spring.proc.logPath",
+        "s7_rotation.springLog"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\storm-attempt-1\\run-storm.log",
+      "exists": true,
+      "bytes": 21869,
+      "sha256": "f2be0260993c665c5cf5d463e620aa08ff3c962d758585f056771562e9ed31e8",
+      "referencedBy": [
+        "s7_rotation.runs.storm.log",
+        "s7_rotation.runs.storm.proc.logPath",
+        "s7_rotation.stormLog"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s9-手感电机FFT与三元parity\\feel-motor-player.log",
+      "exists": true,
+      "bytes": 27598,
+      "sha256": "3a70a11ef2029fa850f1737f42ccfb5d787b76ab39406efe652322ce56c124d9",
+      "referencedBy": [
+        "s9_feel_fft_parity.proc.logPath"
+      ]
+    },
+    {
+      "path": "E:\\深圳电鸡模拟器\\验收\\Windows\\迭代闭环\\review-latest.json",
+      "exists": true,
+      "bytes": 83750,
+      "sha256": "a297724cdf662223e497bdcccccccffc8a6bcd80f45d0aaf4151129d23e4807b",
+      "referencedBy": [
+        "s12_review_78.reviewLatestPath"
+      ]
+    }
+  ],
+  "pass": false,
+  "missingReferencedLogPathsInMasterResults": []
+}

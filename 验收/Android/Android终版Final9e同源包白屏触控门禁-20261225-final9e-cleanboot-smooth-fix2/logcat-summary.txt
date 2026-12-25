@@ -1,0 +1,1902 @@
+12-25 16:30:45.166  3712  3730 I Tuanjie : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-25 16:30:45.672  3712  3730 I Tuanjie : SystemInfo CPU = x86-64, Cores = 4, Memory = 3914mb
+12-25 16:30:45.673  3712  3730 I Tuanjie : ApplicationInfo com.szdq.shenzhenebike version 0.1.0
+12-25 16:30:45.674  3712  3730 I Tuanjie : Built from 'tuanjie/1.11/staging' branch, Version '2022.3.62t20 (cb1d03ff0a43)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'x86_64', Stripping 'Disabled'
+12-25 16:30:45.862  3712  3730 I Tuanjie : License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-25 16:30:45.862  3712  3730 I Tuanjie : Company Name: SZDQ Studio
+12-25 16:30:45.862  3712  3730 I Tuanjie : Product Name: 深圳电鸡模拟器
+12-25 16:30:45.911  3712  3730 D Tuanjie :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROI
+12-25 16:30:45.911  3712  3730 D Tuanjie : D_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-25 16:30:46.170  3712  3730 I Tuanjie : License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-25 16:30:46.791  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:30:46.791  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:30:46.791  3712  3730 I Tuanjie : 
+12-25 16:30:46.792  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:30:46.792  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:30:46.792  3712  3730 I Tuanjie : 
+12-25 16:30:46.793  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:30:46.793  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:30:46.793  3712  3730 I Tuanjie : 
+12-25 16:30:46.794  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:30:46.794  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:30:46.794  3712  3730 I Tuanjie : 
+12-25 16:30:46.795  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:30:46.795  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:30:46.795  3712  3730 I Tuanjie : 
+12-25 16:30:46.795  3712  3730 I Tuanjie : [M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+12-25 16:30:46.797  3712  3730 I Tuanjie : [RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-25 16:30:46.797  3712  3730 I Tuanjie : SZDQ.Characters.RiderRig:Bind()
+12-25 16:30:46.797  3712  3730 I Tuanjie : 
+12-25 16:30:47.603  3712  3730 I Tuanjie : [Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+12-25 16:30:47.603  3712  3730 I Tuanjie : AudioDirector:Initialize()
+12-25 16:30:47.603  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:30:47.603  3712  3730 I Tuanjie : AudioDirector:Ensure()
+12-25 16:30:47.603  3712  3730 I Tuanjie : 
+12-25 16:30:47.604  3712  3730 I Tuanjie : [Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+12-25 16:30:47.604  3712  3730 I Tuanjie : AudioDirector:Initialize()
+12-25 16:30:47.604  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:30:47.604  3712  3730 I Tuanjie : AudioDirector:Ensure()
+12-25 16:30:47.604  3712  3730 I Tuanjie : 
+12-25 16:30:47.605  3712  3730 I Tuanjie : [Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+12-25 16:30:47.605  3712  3730 I Tuanjie : AudioDirector:Initialize()
+12-25 16:30:47.605  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:30:47.605  3712  3730 I Tuanjie : AudioDirector:Ensure()
+12-25 16:30:47.605  3712  3730 I Tuanjie : 
+12-25 16:30:47.605  3712  3730 I Tuanjie : [Audio] takeover ambient (old AmbientSoundscape suppressed)
+12-25 16:30:48.036  3712  3730 I Tuanjie : [CinematicLook] W3 instancing disabled by GpuInstancingPolicy for 70 materials, extraCleaned=0 (api=OpenGLES3, using SRP Batcher)
+12-25 16:30:48.036  3712  3730 I Tuanjie : CinematicLook:Apply()
+12-25 16:30:48.036  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:30:48.036  3712  3730 I Tuanjie : 
+12-25 16:30:48.043  3712  3730 I Tuanjie : [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-25 16:30:48.043  3712  3730 I Tuanjie : CinematicLook:Apply()
+12-25 16:30:48.043  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:30:48.043  3712  3730 I Tuanjie : 
+12-25 16:30:48.047  3712  3730 I Tuanjie : [WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+12-25 16:30:48.051  3712  3730 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=bootstrap changedMaterials=0 api=OpenGLES3 srpBatcher=False instancingArraySizeAvoided
+12-25 16:30:48.051  3712  3730 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 16:30:48.051  3712  3730 I Tuanjie : 
+12-25 16:30:48.053  3712  3730 I Tuanjie : [Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+12-25 16:30:48.053  3712  3730 I Tuanjie : GraphicsQualityDirector:LoadCatalog()
+12-25 16:30:48.053  3712  3730 I Tuanjie : GraphicsQualityDirector:InitFromArgs(String)
+12-25 16:30:48.053  3712  3730 I Tuanjie : GraphicsQualityDirector:Bootstrap()
+12-25 16:30:48.053  3712  3730 I Tuanjie : 
+12-25 16:30:48.060  3712  3730 I Tuanjie : [Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (Google SwiftShader),vramMB=1024,integrated=True)) pipeline=URP_Balanced
+12-25 16:30:48.060  3712  3730 I Tuanjie : GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-25 16:30:48.060  3712  3730 I Tuanjie : GraphicsQualityDirector:InitFromArgs(String)
+12-25 16:30:48.060  3712  3730 I Tuanjie : GraphicsQualityDirector:Bootstrap()
+12-25 16:30:48.060  3712  3730 I Tuanjie : 
+12-25 16:30:48.065  3712  3730 I Tuanjie : [M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+12-25 16:30:48.871  3712  3730 I Tuanjie : [Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+12-25 16:30:48.871  3712  3730 I Tuanjie : M0Pedestrians:Build()
+12-25 16:30:48.871  3712  3730 I Tuanjie : M0Pedestrians:Ensure()
+12-25 16:30:48.871  3712  3730 I Tuanjie : 
+12-25 16:30:48.874  3712  3730 I Tuanjie : [Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)
+12-25 16:30:48.874  3712  3730 I Tuanjie : M0Pedestrians:Build()
+12-25 16:30:48.874  3712  3730 I Tuanjie : M0Pedestrians:Ensure()
+12-25 16:30:48.874  3712  3730 I Tuanjie : 
+12-25 16:30:48.883  3712  3730 I Tuanjie : [TouchControls] created IMGUI top touch layer isMobile=True screen=1280x720 dpi=320
+12-25 16:30:48.883  3712  3730 I Tuanjie : M0TouchControls:Awake()
+12-25 16:30:48.883  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:30:48.883  3712  3730 I Tuanjie : 
+12-25 16:30:48.884  3712  3730 I Tuanjie : [MenuP11] bootstrap dir= argc=1 env=
+12-25 16:30:48.919  3712  3730 I Tuanjie : [Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+12-25 16:30:48.919  3712  3730 I Tuanjie : SectionDirector:UpdateSection(Boolean)
+12-25 16:30:48.919  3712  3730 I Tuanjie : SectionDirector:Init(RiderController)
+12-25 16:30:48.919  3712  3730 I Tuanjie : SectionDirector:Ensure(RiderController)
+12-25 16:30:48.919  3712  3730 I Tuanjie : 
+12-25 16:30:48.920  3712  3730 I Tuanjie : [Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+12-25 16:30:48.920  3712  3730 I Tuanjie : SectionDirector:Init(RiderController)
+12-25 16:30:48.920  3712  3730 I Tuanjie : SectionDirector:Ensure(RiderController)
+12-25 16:30:48.920  3712  3730 I Tuanjie : 
+12-25 16:30:48.943  3712  3730 I Tuanjie : [M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+12-25 16:30:48.943  3712  3730 I Tuanjie : M0RoadPolish:Apply()
+12-25 16:30:48.943  3712  3730 I Tuanjie : 
+12-25 16:30:48.948  3712  3730 I Tuanjie : [Quality] apply tier=smooth display=流畅 mode=pinned target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (Google SwiftShader),vramMB=1024,integrated=True)) pipeline=URP_Smooth
+12-25 16:30:48.948  3712  3730 I Tuanjie : GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-25 16:30:48.948  3712  3730 I Tuanjie : GraphicsQualityDirector:SetPinnedTier(QualityTier)
+12-25 16:30:48.948  3712  3730 I Tuanjie : GameMenuController:ApplyQualityChoice(Int32, Boolean)
+12-25 16:30:48.948  3712  3730 I Tuanjie : GameMenuController:ApplySavedSettingsOnNormalLaunch()
+12-25 16:30:48.948  3712  3730 I Tuanjie : GameMenuController:Start()
+12-25 16:30:48.948  3712  3730 I Tuanjie : 
+12-25 16:30:48.949  3712  3730 I Tuanjie : [Quality] user-pinned tier=smooth
+12-25 16:30:48.949  3712  3730 I Tuanjie : GameMenuController:ApplyQualityChoice(Int32, Boolean)
+12-25 16:30:48.949  3712  3730 I Tuanjie : GameMenuController:ApplySavedSettingsOnNormalLaunch()
+12-25 16:30:48.949  3712  3730 I Tuanjie : GameMenuController:Start()
+12-25 16:30:48.949  3712  3730 I Tuanjie : 
+12-25 16:30:48.949  3712  3730 I Tuanjie : [MenuP10] main menu ready items=开始骑行 | 角色与载具 | 见闻录与存档码 | 设置 | 退出游戏
+12-25 16:30:49.037  3712  3730 I Tuanjie : [Events] 事件系统就绪：1 个事件，配置错误 0 条
+12-25 16:30:49.037  3712  3730 I Tuanjie : SZDQ.Events.EventDirectorModule:Initialize(GameContext)
+12-25 16:30:49.037  3712  3730 I Tuanjie : SZDQ.Game.GameBootstrap:InitializeModules()
+12-25 16:30:49.037  3712  3730 I Tuanjie : SZDQ.Game.GameBootstrap:CompleteInitialization(ConfigCatalog)
+12-25 16:30:49.037  3712  3730 I Tuanjie : M0EventRideBridge:CreateDirector()
+12-25 16:30:49.037  3712  3730 I Tuanjie : M0EventRideBridge:Start()
+12-25 16:30:49.037  3712  3730 I Tuanjie : 
+12-25 16:30:49.038  3712  3730 I Tuanjie : [M0Loop] GameBootstrap 状态 Running，配置文档 41 / 条目 251 / 错误 0，事件目录 1 个（过滤器 R01）
+12-25 16:30:49.038  3712  3730 I Tuanjie : M0EventRideBridge:CreateDirector()
+12-25 16:30:49.038  3712  3730 I Tuanjie : M0EventRideBridge:Start()
+12-25 16:30:49.038  3712  3730 I Tuanjie : 
+12-25 16:30:49.083  3712  3730 I Tuanjie : [M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+12-25 16:30:49.083  3712  3730 I Tuanjie : M0EventRideBridge:Start()
+12-25 16:30:49.083  3712  3730 I Tuanjie : 
+12-25 16:30:49.092  3712  3730 I Tuanjie : [Quality] first-frame realtime=2.88s tier=smooth mode=pinned
+12-25 16:30:49.092  3712  3730 I Tuanjie : GraphicsQualityDirector:Update()
+12-25 16:30:49.092  3712  3730 I Tuanjie : 
+12-25 16:30:49.092  3712  3730 I Tuanjie : [Audio] masterGuardProcessing(frames=71680, sampleRate=48000, peakReductionDb=0.00)
+12-25 16:30:49.092  3712  3730 I Tuanjie : AudioDirector:Update()
+12-25 16:30:49.145  3712  3730 I Tuanjie : [HDDetail] BoneGlove Left: wrist=(3.737, 1.473, 3.737) f1=(3.641, 1.471, 3.729) f3=(3.581, 1.471, 3.729) fore=(3.986, 1.473, 3.737) jCnt=3
+12-25 16:30:49.145  3712  3730 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 16:30:49.145  3712  3730 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 16:30:49.145  3712  3730 I Tuanjie : 
+12-25 16:30:49.146  3712  3730 I Tuanjie : [HDDetail] BoneGlove Right: wrist=(5.063, 1.471, 3.752) f1=(5.158, 1.469, 3.743) f3=(5.219, 1.469, 3.743) fore=(4.824, 1.472, 3.752) jCnt=3
+12-25 16:30:49.146  3712  3730 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 16:30:49.146  3712  3730 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 16:30:49.146  3712  3730 I Tuanjie : 
+12-25 16:30:49.208  3712  3730 I Tuanjie : [HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3.74, 1.47, 3.74) footL=(4.31, 0.13, 3.76)
+12-25 16:30:49.208  3712  3730 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 16:30:49.208  3712  3730 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 16:30:49.208  3712  3730 I Tuanjie : 
+12-25 16:30:49.212  3712  3730 I Tuanjie : [Quality] M0_QualityBlobShadows active targets=25 mergedDrawCalls=1
+12-25 16:30:49.212  3712  3730 I Tuanjie : QualityBlobShadowRig:LateUpdate()
+12-25 16:30:49.212  3712  3730 I Tuanjie : 
+12-25 16:30:49.213  3712  3730 I Tuanjie : [AILod] tier=2 fullCars=0 proxyCars=10 proxyMeshTris=296 allProxy
+12-25 16:30:49.213  3712  3730 I Tuanjie : NpcVisualLod:ApplyCars(Boolean, Single)
+12-25 16:30:49.213  3712  3730 I Tuanjie : 
+12-25 16:30:49.214  3712  3730 I Tuanjie : [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+12-25 16:30:49.214  3712  3730 I Tuanjie : SZDQ.Characters.RiderRig:LateUpdate()
+12-25 16:30:49.214  3712  3730 I Tuanjie : 
+12-25 16:30:49.330  3712  3730 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=1 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 16:30:49.330  3712  3730 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 16:30:49.330  3712  3730 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 16:30:49.330  3712  3730 I Tuanjie : 
+12-25 16:30:50.591  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:50.591  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:50.591  3712  3769 W Tuanjie : 
+12-25 16:30:51.117  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.117  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.117  3712  3769 W Tuanjie : 
+12-25 16:30:51.127  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.127  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.127  3712  3769 W Tuanjie : 
+12-25 16:30:51.140  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.140  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.140  3712  3769 W Tuanjie : 
+12-25 16:30:51.151  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.151  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.151  3712  3769 W Tuanjie : 
+12-25 16:30:51.162  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.162  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.162  3712  3769 W Tuanjie : 
+12-25 16:30:51.172  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.172  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.172  3712  3769 W Tuanjie : 
+12-25 16:30:51.182  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.182  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.182  3712  3769 W Tuanjie : 
+12-25 16:30:51.191  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.191  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.191  3712  3769 W Tuanjie : 
+12-25 16:30:51.202  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.202  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.202  3712  3769 W Tuanjie : 
+12-25 16:30:51.212  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.212  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.212  3712  3769 W Tuanjie : 
+12-25 16:30:51.222  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.222  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.222  3712  3769 W Tuanjie : 
+12-25 16:30:51.232  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.232  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.232  3712  3769 W Tuanjie : 
+12-25 16:30:51.242  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.242  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.242  3712  3769 W Tuanjie : 
+12-25 16:30:51.253  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.253  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.253  3712  3769 W Tuanjie : 
+12-25 16:30:51.264  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.264  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.264  3712  3769 W Tuanjie : 
+12-25 16:30:51.274  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.274  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.274  3712  3769 W Tuanjie : 
+12-25 16:30:51.284  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.284  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.284  3712  3769 W Tuanjie : 
+12-25 16:30:51.294  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.294  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.294  3712  3769 W Tuanjie : 
+12-25 16:30:51.304  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:51.304  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:51.304  3712  3769 W Tuanjie : 
+12-25 16:30:52.819  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:52.819  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:52.819  3712  3769 W Tuanjie : 
+12-25 16:30:53.523  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.523  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.523  3712  3769 W Tuanjie : 
+12-25 16:30:53.533  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.533  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.533  3712  3769 W Tuanjie : 
+12-25 16:30:53.543  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.543  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.543  3712  3769 W Tuanjie : 
+12-25 16:30:53.553  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.553  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.553  3712  3769 W Tuanjie : 
+12-25 16:30:53.564  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.564  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.564  3712  3769 W Tuanjie : 
+12-25 16:30:53.575  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.575  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.575  3712  3769 W Tuanjie : 
+12-25 16:30:53.585  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:30:53.585  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:30:53.585  3712  3769 W Tuanjie : 
+12-25 16:31:00.496  3712  3730 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=2 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 16:31:00.496  3712  3730 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 16:31:00.496  3712  3730 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 16:31:00.496  3712  3730 I Tuanjie : 
+12-25 16:31:00.526  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.526  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.526  3712  3769 W Tuanjie : 
+12-25 16:31:00.539  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.539  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.539  3712  3769 W Tuanjie : 
+12-25 16:31:00.552  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.552  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.552  3712  3769 W Tuanjie : 
+12-25 16:31:00.565  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.565  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.565  3712  3769 W Tuanjie : 
+12-25 16:31:00.575  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.575  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.575  3712  3769 W Tuanjie : 
+12-25 16:31:00.587  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.587  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.587  3712  3769 W Tuanjie : 
+12-25 16:31:00.599  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.599  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.599  3712  3769 W Tuanjie : 
+12-25 16:31:00.609  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.609  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.609  3712  3769 W Tuanjie : 
+12-25 16:31:00.620  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.620  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.620  3712  3769 W Tuanjie : 
+12-25 16:31:00.631  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.631  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.631  3712  3769 W Tuanjie : 
+12-25 16:31:00.643  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.643  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.643  3712  3769 W Tuanjie : 
+12-25 16:31:00.654  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.654  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.654  3712  3769 W Tuanjie : 
+12-25 16:31:00.663  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.663  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.663  3712  3769 W Tuanjie : 
+12-25 16:31:00.675  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.675  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.675  3712  3769 W Tuanjie : 
+12-25 16:31:00.684  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.684  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.684  3712  3769 W Tuanjie : 
+12-25 16:31:00.696  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.696  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.696  3712  3769 W Tuanjie : 
+12-25 16:31:00.708  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.708  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.708  3712  3769 W Tuanjie : 
+12-25 16:31:00.719  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.719  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.719  3712  3769 W Tuanjie : 
+12-25 16:31:00.728  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.728  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.728  3712  3769 W Tuanjie : 
+12-25 16:31:00.739  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.739  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.739  3712  3769 W Tuanjie : 
+12-25 16:31:00.752  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.752  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.752  3712  3769 W Tuanjie : 
+12-25 16:31:00.762  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.762  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.762  3712  3769 W Tuanjie : 
+12-25 16:31:00.772  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.772  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.772  3712  3769 W Tuanjie : 
+12-25 16:31:00.781  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.781  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.781  3712  3769 W Tuanjie : 
+12-25 16:31:00.793  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.793  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.793  3712  3769 W Tuanjie : 
+12-25 16:31:00.804  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.804  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.804  3712  3769 W Tuanjie : 
+12-25 16:31:00.815  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.815  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.815  3712  3769 W Tuanjie : 
+12-25 16:31:00.826  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:00.826  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:00.826  3712  3769 W Tuanjie : 
+12-25 16:31:01.049  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.049  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.049  3712  3769 W Tuanjie : 
+12-25 16:31:01.062  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.062  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.062  3712  3769 W Tuanjie : 
+12-25 16:31:01.075  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.075  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.075  3712  3769 W Tuanjie : 
+12-25 16:31:01.087  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.087  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.087  3712  3769 W Tuanjie : 
+12-25 16:31:01.099  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.099  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.099  3712  3769 W Tuanjie : 
+12-25 16:31:01.111  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.111  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.111  3712  3769 W Tuanjie : 
+12-25 16:31:01.123  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.123  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.123  3712  3769 W Tuanjie : 
+12-25 16:31:01.135  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.135  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.135  3712  3769 W Tuanjie : 
+12-25 16:31:01.148  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.148  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.148  3712  3769 W Tuanjie : 
+12-25 16:31:01.160  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.160  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.160  3712  3769 W Tuanjie : 
+12-25 16:31:01.172  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.172  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.172  3712  3769 W Tuanjie : 
+12-25 16:31:01.187  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.187  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.187  3712  3769 W Tuanjie : 
+12-25 16:31:01.198  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.198  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.198  3712  3769 W Tuanjie : 
+12-25 16:31:01.209  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.209  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.209  3712  3769 W Tuanjie : 
+12-25 16:31:01.221  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.221  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.221  3712  3769 W Tuanjie : 
+12-25 16:31:01.231  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.231  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.231  3712  3769 W Tuanjie : 
+12-25 16:31:01.241  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.241  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.241  3712  3769 W Tuanjie : 
+12-25 16:31:01.250  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.250  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.250  3712  3769 W Tuanjie : 
+12-25 16:31:01.260  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.260  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.260  3712  3769 W Tuanjie : 
+12-25 16:31:01.271  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.271  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.271  3712  3769 W Tuanjie : 
+12-25 16:31:01.285  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.285  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.285  3712  3769 W Tuanjie : 
+12-25 16:31:01.299  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.299  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.299  3712  3769 W Tuanjie : 
+12-25 16:31:01.311  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.311  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.311  3712  3769 W Tuanjie : 
+12-25 16:31:01.322  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.322  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.322  3712  3769 W Tuanjie : 
+12-25 16:31:01.332  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.332  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.332  3712  3769 W Tuanjie : 
+12-25 16:31:01.342  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.342  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.342  3712  3769 W Tuanjie : 
+12-25 16:31:01.354  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.354  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.354  3712  3769 W Tuanjie : 
+12-25 16:31:01.364  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.364  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.364  3712  3769 W Tuanjie : 
+12-25 16:31:01.501  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.501  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.501  3712  3769 W Tuanjie : 
+12-25 16:31:01.515  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.515  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.515  3712  3769 W Tuanjie : 
+12-25 16:31:01.528  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.528  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.528  3712  3769 W Tuanjie : 
+12-25 16:31:01.543  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.543  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.543  3712  3769 W Tuanjie : 
+12-25 16:31:01.556  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.556  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.556  3712  3769 W Tuanjie : 
+12-25 16:31:01.569  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.569  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.569  3712  3769 W Tuanjie : 
+12-25 16:31:01.583  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.583  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.583  3712  3769 W Tuanjie : 
+12-25 16:31:01.596  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.596  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.596  3712  3769 W Tuanjie : 
+12-25 16:31:01.609  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.609  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.609  3712  3769 W Tuanjie : 
+12-25 16:31:01.624  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.624  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.624  3712  3769 W Tuanjie : 
+12-25 16:31:01.636  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.636  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.636  3712  3769 W Tuanjie : 
+12-25 16:31:01.648  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.648  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.648  3712  3769 W Tuanjie : 
+12-25 16:31:01.661  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.661  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.661  3712  3769 W Tuanjie : 
+12-25 16:31:01.672  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.672  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.672  3712  3769 W Tuanjie : 
+12-25 16:31:01.684  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.684  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.684  3712  3769 W Tuanjie : 
+12-25 16:31:01.695  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.695  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.695  3712  3769 W Tuanjie : 
+12-25 16:31:01.708  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.708  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.708  3712  3769 W Tuanjie : 
+12-25 16:31:01.721  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.721  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.721  3712  3769 W Tuanjie : 
+12-25 16:31:01.734  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.734  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.734  3712  3769 W Tuanjie : 
+12-25 16:31:01.746  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.746  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.746  3712  3769 W Tuanjie : 
+12-25 16:31:01.759  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.759  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.759  3712  3769 W Tuanjie : 
+12-25 16:31:01.772  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.772  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.772  3712  3769 W Tuanjie : 
+12-25 16:31:01.785  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.785  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.785  3712  3769 W Tuanjie : 
+12-25 16:31:01.797  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.797  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.797  3712  3769 W Tuanjie : 
+12-25 16:31:01.809  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.809  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.809  3712  3769 W Tuanjie : 
+12-25 16:31:01.822  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.822  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.822  3712  3769 W Tuanjie : 
+12-25 16:31:01.833  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.833  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.833  3712  3769 W Tuanjie : 
+12-25 16:31:01.845  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.845  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.845  3712  3769 W Tuanjie : 
+12-25 16:31:01.981  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:01.981  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:01.981  3712  3769 W Tuanjie : 
+12-25 16:31:02.004  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.004  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.004  3712  3769 W Tuanjie : 
+12-25 16:31:02.019  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.019  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.019  3712  3769 W Tuanjie : 
+12-25 16:31:02.033  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.033  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.033  3712  3769 W Tuanjie : 
+12-25 16:31:02.046  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.046  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.046  3712  3769 W Tuanjie : 
+12-25 16:31:02.059  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.059  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.059  3712  3769 W Tuanjie : 
+12-25 16:31:02.072  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.072  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.072  3712  3769 W Tuanjie : 
+12-25 16:31:02.085  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.085  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.085  3712  3769 W Tuanjie : 
+12-25 16:31:02.099  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.099  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.099  3712  3769 W Tuanjie : 
+12-25 16:31:02.112  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.112  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.112  3712  3769 W Tuanjie : 
+12-25 16:31:02.126  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.126  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.126  3712  3769 W Tuanjie : 
+12-25 16:31:02.137  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.137  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.137  3712  3769 W Tuanjie : 
+12-25 16:31:02.150  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.150  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.150  3712  3769 W Tuanjie : 
+12-25 16:31:02.161  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.161  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.161  3712  3769 W Tuanjie : 
+12-25 16:31:02.173  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.173  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.173  3712  3769 W Tuanjie : 
+12-25 16:31:02.186  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.186  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.186  3712  3769 W Tuanjie : 
+12-25 16:31:02.199  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.199  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.199  3712  3769 W Tuanjie : 
+12-25 16:31:02.211  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.211  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.211  3712  3769 W Tuanjie : 
+12-25 16:31:02.224  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.224  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.224  3712  3769 W Tuanjie : 
+12-25 16:31:02.237  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.237  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.237  3712  3769 W Tuanjie : 
+12-25 16:31:02.251  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.251  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.251  3712  3769 W Tuanjie : 
+12-25 16:31:02.264  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.264  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.264  3712  3769 W Tuanjie : 
+12-25 16:31:02.276  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.276  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.276  3712  3769 W Tuanjie : 
+12-25 16:31:02.290  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.290  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.290  3712  3769 W Tuanjie : 
+12-25 16:31:02.302  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.302  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.302  3712  3769 W Tuanjie : 
+12-25 16:31:02.314  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.314  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.314  3712  3769 W Tuanjie : 
+12-25 16:31:02.325  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.325  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.325  3712  3769 W Tuanjie : 
+12-25 16:31:02.337  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.337  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.337  3712  3769 W Tuanjie : 
+12-25 16:31:02.449  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.449  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.449  3712  3769 W Tuanjie : 
+12-25 16:31:02.465  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.465  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.465  3712  3769 W Tuanjie : 
+12-25 16:31:02.477  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.477  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.477  3712  3769 W Tuanjie : 
+12-25 16:31:02.490  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.490  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.490  3712  3769 W Tuanjie : 
+12-25 16:31:02.501  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.501  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.501  3712  3769 W Tuanjie : 
+12-25 16:31:02.511  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.511  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.511  3712  3769 W Tuanjie : 
+12-25 16:31:02.520  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.520  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.520  3712  3769 W Tuanjie : 
+12-25 16:31:02.529  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.529  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.529  3712  3769 W Tuanjie : 
+12-25 16:31:02.540  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.540  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.540  3712  3769 W Tuanjie : 
+12-25 16:31:02.551  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.551  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.551  3712  3769 W Tuanjie : 
+12-25 16:31:02.563  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.563  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.563  3712  3769 W Tuanjie : 
+12-25 16:31:02.574  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.574  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.574  3712  3769 W Tuanjie : 
+12-25 16:31:02.584  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.584  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.584  3712  3769 W Tuanjie : 
+12-25 16:31:02.595  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.595  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.595  3712  3769 W Tuanjie : 
+12-25 16:31:02.605  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.605  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.605  3712  3769 W Tuanjie : 
+12-25 16:31:02.616  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.616  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.616  3712  3769 W Tuanjie : 
+12-25 16:31:02.628  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.628  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.628  3712  3769 W Tuanjie : 
+12-25 16:31:02.639  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.639  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.639  3712  3769 W Tuanjie : 
+12-25 16:31:02.648  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.648  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.648  3712  3769 W Tuanjie : 
+12-25 16:31:02.659  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.659  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.659  3712  3769 W Tuanjie : 
+12-25 16:31:02.670  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.670  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.670  3712  3769 W Tuanjie : 
+12-25 16:31:02.682  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.682  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.682  3712  3769 W Tuanjie : 
+12-25 16:31:02.692  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.692  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.692  3712  3769 W Tuanjie : 
+12-25 16:31:02.704  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.704  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.704  3712  3769 W Tuanjie : 
+12-25 16:31:02.715  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.715  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.715  3712  3769 W Tuanjie : 
+12-25 16:31:02.726  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.726  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.726  3712  3769 W Tuanjie : 
+12-25 16:31:02.737  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.737  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.737  3712  3769 W Tuanjie : 
+12-25 16:31:02.749  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.749  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.749  3712  3769 W Tuanjie : 
+12-25 16:31:02.865  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.865  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.865  3712  3769 W Tuanjie : 
+12-25 16:31:02.880  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.880  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.880  3712  3769 W Tuanjie : 
+12-25 16:31:02.893  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.893  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.893  3712  3769 W Tuanjie : 
+12-25 16:31:02.905  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.905  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.905  3712  3769 W Tuanjie : 
+12-25 16:31:02.917  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.917  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.917  3712  3769 W Tuanjie : 
+12-25 16:31:02.928  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.928  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.928  3712  3769 W Tuanjie : 
+12-25 16:31:02.939  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.939  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.939  3712  3769 W Tuanjie : 
+12-25 16:31:02.952  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.952  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.952  3712  3769 W Tuanjie : 
+12-25 16:31:02.963  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.963  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.963  3712  3769 W Tuanjie : 
+12-25 16:31:02.975  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.975  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.975  3712  3769 W Tuanjie : 
+12-25 16:31:02.988  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.988  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.988  3712  3769 W Tuanjie : 
+12-25 16:31:02.999  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:02.999  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:02.999  3712  3769 W Tuanjie : 
+12-25 16:31:03.010  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.010  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.010  3712  3769 W Tuanjie : 
+12-25 16:31:03.020  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.020  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.020  3712  3769 W Tuanjie : 
+12-25 16:31:03.031  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.031  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.031  3712  3769 W Tuanjie : 
+12-25 16:31:03.042  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.042  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.042  3712  3769 W Tuanjie : 
+12-25 16:31:03.053  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.053  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.053  3712  3769 W Tuanjie : 
+12-25 16:31:03.064  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.064  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.064  3712  3769 W Tuanjie : 
+12-25 16:31:03.074  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.074  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.074  3712  3769 W Tuanjie : 
+12-25 16:31:03.084  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.084  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.084  3712  3769 W Tuanjie : 
+12-25 16:31:03.095  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.095  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.095  3712  3769 W Tuanjie : 
+12-25 16:31:03.105  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.105  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.105  3712  3769 W Tuanjie : 
+12-25 16:31:03.117  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.117  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.117  3712  3769 W Tuanjie : 
+12-25 16:31:03.128  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.128  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.128  3712  3769 W Tuanjie : 
+12-25 16:31:03.139  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.139  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.139  3712  3769 W Tuanjie : 
+12-25 16:31:03.149  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.149  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.149  3712  3769 W Tuanjie : 
+12-25 16:31:03.159  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.159  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.159  3712  3769 W Tuanjie : 
+12-25 16:31:03.169  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.169  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.169  3712  3769 W Tuanjie : 
+12-25 16:31:03.280  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.280  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.280  3712  3769 W Tuanjie : 
+12-25 16:31:03.299  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.299  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.299  3712  3769 W Tuanjie : 
+12-25 16:31:03.312  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.312  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.312  3712  3769 W Tuanjie : 
+12-25 16:31:03.325  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.325  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.325  3712  3769 W Tuanjie : 
+12-25 16:31:03.335  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.335  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.335  3712  3769 W Tuanjie : 
+12-25 16:31:03.347  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.347  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.347  3712  3769 W Tuanjie : 
+12-25 16:31:03.358  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.358  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.358  3712  3769 W Tuanjie : 
+12-25 16:31:03.368  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.368  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.368  3712  3769 W Tuanjie : 
+12-25 16:31:03.378  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.378  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.378  3712  3769 W Tuanjie : 
+12-25 16:31:03.388  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.388  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.388  3712  3769 W Tuanjie : 
+12-25 16:31:03.400  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.400  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.400  3712  3769 W Tuanjie : 
+12-25 16:31:03.410  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.410  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.410  3712  3769 W Tuanjie : 
+12-25 16:31:03.422  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.422  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.422  3712  3769 W Tuanjie : 
+12-25 16:31:03.434  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.434  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.434  3712  3769 W Tuanjie : 
+12-25 16:31:03.444  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.444  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.444  3712  3769 W Tuanjie : 
+12-25 16:31:03.454  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.454  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.454  3712  3769 W Tuanjie : 
+12-25 16:31:03.464  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.464  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.464  3712  3769 W Tuanjie : 
+12-25 16:31:03.474  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.474  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.474  3712  3769 W Tuanjie : 
+12-25 16:31:03.484  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.484  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.484  3712  3769 W Tuanjie : 
+12-25 16:31:03.495  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.495  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.495  3712  3769 W Tuanjie : 
+12-25 16:31:03.506  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.506  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.506  3712  3769 W Tuanjie : 
+12-25 16:31:03.517  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.517  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.517  3712  3769 W Tuanjie : 
+12-25 16:31:03.529  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.529  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.529  3712  3769 W Tuanjie : 
+12-25 16:31:03.541  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.541  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.541  3712  3769 W Tuanjie : 
+12-25 16:31:03.551  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.551  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.551  3712  3769 W Tuanjie : 
+12-25 16:31:03.563  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.563  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.563  3712  3769 W Tuanjie : 
+12-25 16:31:03.572  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.572  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.572  3712  3769 W Tuanjie : 
+12-25 16:31:03.583  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.583  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.583  3712  3769 W Tuanjie : 
+12-25 16:31:03.695  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.695  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.695  3712  3769 W Tuanjie : 
+12-25 16:31:03.713  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.713  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.713  3712  3769 W Tuanjie : 
+12-25 16:31:03.725  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.725  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.725  3712  3769 W Tuanjie : 
+12-25 16:31:03.735  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.735  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.735  3712  3769 W Tuanjie : 
+12-25 16:31:03.747  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.747  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.747  3712  3769 W Tuanjie : 
+12-25 16:31:03.759  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.759  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.759  3712  3769 W Tuanjie : 
+12-25 16:31:03.770  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.770  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.770  3712  3769 W Tuanjie : 
+12-25 16:31:03.782  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.782  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.782  3712  3769 W Tuanjie : 
+12-25 16:31:03.795  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.795  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.795  3712  3769 W Tuanjie : 
+12-25 16:31:03.807  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.807  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.807  3712  3769 W Tuanjie : 
+12-25 16:31:03.818  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.818  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.818  3712  3769 W Tuanjie : 
+12-25 16:31:03.830  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.830  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.830  3712  3769 W Tuanjie : 
+12-25 16:31:03.841  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.841  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.841  3712  3769 W Tuanjie : 
+12-25 16:31:03.854  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.854  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.854  3712  3769 W Tuanjie : 
+12-25 16:31:03.865  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.865  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.865  3712  3769 W Tuanjie : 
+12-25 16:31:03.878  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.878  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.878  3712  3769 W Tuanjie : 
+12-25 16:31:03.892  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.892  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.892  3712  3769 W Tuanjie : 
+12-25 16:31:03.905  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.905  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.905  3712  3769 W Tuanjie : 
+12-25 16:31:03.916  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.916  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.916  3712  3769 W Tuanjie : 
+12-25 16:31:03.926  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.926  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.926  3712  3769 W Tuanjie : 
+12-25 16:31:03.938  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.938  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.938  3712  3769 W Tuanjie : 
+12-25 16:31:03.949  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.949  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.949  3712  3769 W Tuanjie : 
+12-25 16:31:03.959  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.959  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.959  3712  3769 W Tuanjie : 
+12-25 16:31:03.969  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.969  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.969  3712  3769 W Tuanjie : 
+12-25 16:31:03.981  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.981  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.981  3712  3769 W Tuanjie : 
+12-25 16:31:03.991  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:03.991  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:03.991  3712  3769 W Tuanjie : 
+12-25 16:31:04.001  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.001  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.001  3712  3769 W Tuanjie : 
+12-25 16:31:04.012  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.012  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.012  3712  3769 W Tuanjie : 
+12-25 16:31:04.121  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.121  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.121  3712  3769 W Tuanjie : 
+12-25 16:31:04.139  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.139  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.139  3712  3769 W Tuanjie : 
+12-25 16:31:04.151  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.151  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.151  3712  3769 W Tuanjie : 
+12-25 16:31:04.163  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.163  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.163  3712  3769 W Tuanjie : 
+12-25 16:31:04.169  3712  3730 I Tuanjie : [M1-PERF] fps=2.3 frameMs=435.71 drawCalls=402 triangles=389404 p99Ms=500.00 low1Fps=2.0 maxMs=500.0
+12-25 16:31:04.169  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:04.169  3712  3730 I Tuanjie : 
+12-25 16:31:04.174  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.174  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.174  3712  3769 W Tuanjie : 
+12-25 16:31:04.184  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.184  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.184  3712  3769 W Tuanjie : 
+12-25 16:31:04.195  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.195  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.195  3712  3769 W Tuanjie : 
+12-25 16:31:04.206  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.206  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.206  3712  3769 W Tuanjie : 
+12-25 16:31:04.217  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.217  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.217  3712  3769 W Tuanjie : 
+12-25 16:31:04.227  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.227  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.227  3712  3769 W Tuanjie : 
+12-25 16:31:04.238  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.238  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.238  3712  3769 W Tuanjie : 
+12-25 16:31:04.248  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.248  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.248  3712  3769 W Tuanjie : 
+12-25 16:31:04.260  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.260  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.260  3712  3769 W Tuanjie : 
+12-25 16:31:04.274  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.274  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.274  3712  3769 W Tuanjie : 
+12-25 16:31:04.285  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.285  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.285  3712  3769 W Tuanjie : 
+12-25 16:31:04.296  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.296  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.296  3712  3769 W Tuanjie : 
+12-25 16:31:04.307  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.307  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.307  3712  3769 W Tuanjie : 
+12-25 16:31:04.317  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.317  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.317  3712  3769 W Tuanjie : 
+12-25 16:31:04.325  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.325  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.325  3712  3769 W Tuanjie : 
+12-25 16:31:04.335  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.335  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.335  3712  3769 W Tuanjie : 
+12-25 16:31:04.347  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.347  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.347  3712  3769 W Tuanjie : 
+12-25 16:31:04.357  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.357  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.357  3712  3769 W Tuanjie : 
+12-25 16:31:04.368  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.368  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.368  3712  3769 W Tuanjie : 
+12-25 16:31:04.380  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.380  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.380  3712  3769 W Tuanjie : 
+12-25 16:31:04.390  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.390  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.390  3712  3769 W Tuanjie : 
+12-25 16:31:04.402  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.402  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.402  3712  3769 W Tuanjie : 
+12-25 16:31:04.412  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.412  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.412  3712  3769 W Tuanjie : 
+12-25 16:31:04.423  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.423  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.423  3712  3769 W Tuanjie : 
+12-25 16:31:04.536  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.536  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.536  3712  3769 W Tuanjie : 
+12-25 16:31:04.549  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.549  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.549  3712  3769 W Tuanjie : 
+12-25 16:31:04.560  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.560  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.560  3712  3769 W Tuanjie : 
+12-25 16:31:04.571  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.571  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.571  3712  3769 W Tuanjie : 
+12-25 16:31:04.583  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.583  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.583  3712  3769 W Tuanjie : 
+12-25 16:31:04.594  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.594  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.594  3712  3769 W Tuanjie : 
+12-25 16:31:04.605  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.605  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.605  3712  3769 W Tuanjie : 
+12-25 16:31:04.617  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.617  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.617  3712  3769 W Tuanjie : 
+12-25 16:31:04.628  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.628  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.628  3712  3769 W Tuanjie : 
+12-25 16:31:04.640  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.640  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.640  3712  3769 W Tuanjie : 
+12-25 16:31:04.651  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.651  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.651  3712  3769 W Tuanjie : 
+12-25 16:31:04.663  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.663  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.663  3712  3769 W Tuanjie : 
+12-25 16:31:04.673  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.673  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.673  3712  3769 W Tuanjie : 
+12-25 16:31:04.683  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.683  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.683  3712  3769 W Tuanjie : 
+12-25 16:31:04.694  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.694  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.694  3712  3769 W Tuanjie : 
+12-25 16:31:04.703  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.703  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.703  3712  3769 W Tuanjie : 
+12-25 16:31:04.715  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.715  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.715  3712  3769 W Tuanjie : 
+12-25 16:31:04.727  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.727  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.727  3712  3769 W Tuanjie : 
+12-25 16:31:04.738  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.738  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.738  3712  3769 W Tuanjie : 
+12-25 16:31:04.748  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.748  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.748  3712  3769 W Tuanjie : 
+12-25 16:31:04.760  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.760  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.760  3712  3769 W Tuanjie : 
+12-25 16:31:04.771  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.771  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.771  3712  3769 W Tuanjie : 
+12-25 16:31:04.781  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.781  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.781  3712  3769 W Tuanjie : 
+12-25 16:31:04.792  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.792  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.792  3712  3769 W Tuanjie : 
+12-25 16:31:04.804  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.804  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.804  3712  3769 W Tuanjie : 
+12-25 16:31:04.815  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.815  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.815  3712  3769 W Tuanjie : 
+12-25 16:31:04.825  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.825  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.825  3712  3769 W Tuanjie : 
+12-25 16:31:04.836  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.836  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.836  3712  3769 W Tuanjie : 
+12-25 16:31:04.946  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.946  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.946  3712  3769 W Tuanjie : 
+12-25 16:31:04.960  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.960  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.960  3712  3769 W Tuanjie : 
+12-25 16:31:04.973  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.973  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.973  3712  3769 W Tuanjie : 
+12-25 16:31:04.984  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.984  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.984  3712  3769 W Tuanjie : 
+12-25 16:31:04.996  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:04.996  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:04.996  3712  3769 W Tuanjie : 
+12-25 16:31:05.005  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.005  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.005  3712  3769 W Tuanjie : 
+12-25 16:31:05.015  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.015  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.015  3712  3769 W Tuanjie : 
+12-25 16:31:05.024  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.024  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.024  3712  3769 W Tuanjie : 
+12-25 16:31:05.035  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.035  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.035  3712  3769 W Tuanjie : 
+12-25 16:31:05.046  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.046  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.046  3712  3769 W Tuanjie : 
+12-25 16:31:05.056  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.056  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.056  3712  3769 W Tuanjie : 
+12-25 16:31:05.065  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.065  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.065  3712  3769 W Tuanjie : 
+12-25 16:31:05.076  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.076  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.076  3712  3769 W Tuanjie : 
+12-25 16:31:05.087  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.087  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.087  3712  3769 W Tuanjie : 
+12-25 16:31:05.097  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.097  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.097  3712  3769 W Tuanjie : 
+12-25 16:31:05.109  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.109  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.109  3712  3769 W Tuanjie : 
+12-25 16:31:05.118  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.118  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.118  3712  3769 W Tuanjie : 
+12-25 16:31:05.129  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.129  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.129  3712  3769 W Tuanjie : 
+12-25 16:31:05.140  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.140  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.140  3712  3769 W Tuanjie : 
+12-25 16:31:05.150  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.150  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.150  3712  3769 W Tuanjie : 
+12-25 16:31:05.162  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.162  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.162  3712  3769 W Tuanjie : 
+12-25 16:31:05.172  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.172  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.172  3712  3769 W Tuanjie : 
+12-25 16:31:05.181  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.181  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.181  3712  3769 W Tuanjie : 
+12-25 16:31:05.193  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.193  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.193  3712  3769 W Tuanjie : 
+12-25 16:31:05.204  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.204  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.204  3712  3769 W Tuanjie : 
+12-25 16:31:05.213  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.213  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.213  3712  3769 W Tuanjie : 
+12-25 16:31:05.224  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.224  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.224  3712  3769 W Tuanjie : 
+12-25 16:31:05.235  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.235  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.235  3712  3769 W Tuanjie : 
+12-25 16:31:05.351  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.351  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.351  3712  3769 W Tuanjie : 
+12-25 16:31:05.368  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.368  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.368  3712  3769 W Tuanjie : 
+12-25 16:31:05.383  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.383  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.383  3712  3769 W Tuanjie : 
+12-25 16:31:05.395  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.395  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.395  3712  3769 W Tuanjie : 
+12-25 16:31:05.406  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.406  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.406  3712  3769 W Tuanjie : 
+12-25 16:31:05.416  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.416  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.416  3712  3769 W Tuanjie : 
+12-25 16:31:05.427  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.427  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.427  3712  3769 W Tuanjie : 
+12-25 16:31:05.439  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.439  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.439  3712  3769 W Tuanjie : 
+12-25 16:31:05.450  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.450  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.450  3712  3769 W Tuanjie : 
+12-25 16:31:05.462  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.462  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.462  3712  3769 W Tuanjie : 
+12-25 16:31:05.473  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.473  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.473  3712  3769 W Tuanjie : 
+12-25 16:31:05.485  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.485  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.485  3712  3769 W Tuanjie : 
+12-25 16:31:05.496  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.496  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.496  3712  3769 W Tuanjie : 
+12-25 16:31:05.505  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.505  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.505  3712  3769 W Tuanjie : 
+12-25 16:31:05.516  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.516  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.516  3712  3769 W Tuanjie : 
+12-25 16:31:05.527  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.527  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.527  3712  3769 W Tuanjie : 
+12-25 16:31:05.540  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.540  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.540  3712  3769 W Tuanjie : 
+12-25 16:31:05.553  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.553  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.553  3712  3769 W Tuanjie : 
+12-25 16:31:05.564  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.564  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.564  3712  3769 W Tuanjie : 
+12-25 16:31:05.576  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.576  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.576  3712  3769 W Tuanjie : 
+12-25 16:31:05.589  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.589  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.589  3712  3769 W Tuanjie : 
+12-25 16:31:05.602  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.602  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.602  3712  3769 W Tuanjie : 
+12-25 16:31:05.614  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.614  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.614  3712  3769 W Tuanjie : 
+12-25 16:31:05.625  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.625  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.625  3712  3769 W Tuanjie : 
+12-25 16:31:05.637  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.637  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.637  3712  3769 W Tuanjie : 
+12-25 16:31:05.648  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.648  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.648  3712  3769 W Tuanjie : 
+12-25 16:31:05.660  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.660  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.660  3712  3769 W Tuanjie : 
+12-25 16:31:05.672  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.672  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.672  3712  3769 W Tuanjie : 
+12-25 16:31:05.800  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.800  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.800  3712  3769 W Tuanjie : 
+12-25 16:31:05.814  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.814  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.814  3712  3769 W Tuanjie : 
+12-25 16:31:05.826  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.826  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.826  3712  3769 W Tuanjie : 
+12-25 16:31:05.839  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.839  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.839  3712  3769 W Tuanjie : 
+12-25 16:31:05.850  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.850  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.850  3712  3769 W Tuanjie : 
+12-25 16:31:05.862  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.862  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.862  3712  3769 W Tuanjie : 
+12-25 16:31:05.873  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.873  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.873  3712  3769 W Tuanjie : 
+12-25 16:31:05.884  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.884  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.884  3712  3769 W Tuanjie : 
+12-25 16:31:05.896  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.896  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.896  3712  3769 W Tuanjie : 
+12-25 16:31:05.908  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.908  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.908  3712  3769 W Tuanjie : 
+12-25 16:31:05.922  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.922  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.922  3712  3769 W Tuanjie : 
+12-25 16:31:05.932  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.932  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.932  3712  3769 W Tuanjie : 
+12-25 16:31:05.944  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.944  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.944  3712  3769 W Tuanjie : 
+12-25 16:31:05.955  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.955  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.955  3712  3769 W Tuanjie : 
+12-25 16:31:05.966  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.966  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.966  3712  3769 W Tuanjie : 
+12-25 16:31:05.976  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.976  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.976  3712  3769 W Tuanjie : 
+12-25 16:31:05.987  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.987  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.987  3712  3769 W Tuanjie : 
+12-25 16:31:05.997  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:05.997  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:05.997  3712  3769 W Tuanjie : 
+12-25 16:31:06.007  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.007  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.007  3712  3769 W Tuanjie : 
+12-25 16:31:06.020  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.020  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.020  3712  3769 W Tuanjie : 
+12-25 16:31:06.034  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.034  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.034  3712  3769 W Tuanjie : 
+12-25 16:31:06.047  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.047  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.047  3712  3769 W Tuanjie : 
+12-25 16:31:06.059  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.059  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.059  3712  3769 W Tuanjie : 
+12-25 16:31:06.072  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.072  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.072  3712  3769 W Tuanjie : 
+12-25 16:31:06.083  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.083  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.083  3712  3769 W Tuanjie : 
+12-25 16:31:06.096  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.096  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.096  3712  3769 W Tuanjie : 
+12-25 16:31:06.108  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.108  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.108  3712  3769 W Tuanjie : 
+12-25 16:31:06.120  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.120  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.120  3712  3769 W Tuanjie : 
+12-25 16:31:06.236  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.236  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.236  3712  3769 W Tuanjie : 
+12-25 16:31:06.254  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.254  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.254  3712  3769 W Tuanjie : 
+12-25 16:31:06.267  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.267  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.267  3712  3769 W Tuanjie : 
+12-25 16:31:06.279  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.279  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.279  3712  3769 W Tuanjie : 
+12-25 16:31:06.290  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.290  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.290  3712  3769 W Tuanjie : 
+12-25 16:31:06.301  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.301  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.301  3712  3769 W Tuanjie : 
+12-25 16:31:06.314  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.314  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.314  3712  3769 W Tuanjie : 
+12-25 16:31:06.325  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.325  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.325  3712  3769 W Tuanjie : 
+12-25 16:31:06.335  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.335  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.335  3712  3769 W Tuanjie : 
+12-25 16:31:06.346  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.346  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.346  3712  3769 W Tuanjie : 
+12-25 16:31:06.355  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.355  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.355  3712  3769 W Tuanjie : 
+12-25 16:31:06.366  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.366  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.366  3712  3769 W Tuanjie : 
+12-25 16:31:06.377  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.377  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.377  3712  3769 W Tuanjie : 
+12-25 16:31:06.387  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.387  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.387  3712  3769 W Tuanjie : 
+12-25 16:31:06.398  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.398  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.398  3712  3769 W Tuanjie : 
+12-25 16:31:06.408  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.408  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.408  3712  3769 W Tuanjie : 
+12-25 16:31:06.419  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.419  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.419  3712  3769 W Tuanjie : 
+12-25 16:31:06.431  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.431  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.431  3712  3769 W Tuanjie : 
+12-25 16:31:06.442  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.442  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.442  3712  3769 W Tuanjie : 
+12-25 16:31:06.453  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.453  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.453  3712  3769 W Tuanjie : 
+12-25 16:31:06.465  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.465  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.465  3712  3769 W Tuanjie : 
+12-25 16:31:06.476  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.476  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.476  3712  3769 W Tuanjie : 
+12-25 16:31:06.487  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.487  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.487  3712  3769 W Tuanjie : 
+12-25 16:31:06.498  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.498  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.498  3712  3769 W Tuanjie : 
+12-25 16:31:06.509  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.509  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.509  3712  3769 W Tuanjie : 
+12-25 16:31:06.522  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.522  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.522  3712  3769 W Tuanjie : 
+12-25 16:31:06.534  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.534  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.534  3712  3769 W Tuanjie : 
+12-25 16:31:06.545  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.545  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.545  3712  3769 W Tuanjie : 
+12-25 16:31:06.682  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.682  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.682  3712  3769 W Tuanjie : 
+12-25 16:31:06.708  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.708  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.708  3712  3769 W Tuanjie : 
+12-25 16:31:06.721  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.721  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.721  3712  3769 W Tuanjie : 
+12-25 16:31:06.735  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.735  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.735  3712  3769 W Tuanjie : 
+12-25 16:31:06.747  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.747  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.747  3712  3769 W Tuanjie : 
+12-25 16:31:06.760  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.760  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.760  3712  3769 W Tuanjie : 
+12-25 16:31:06.771  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.771  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.771  3712  3769 W Tuanjie : 
+12-25 16:31:06.782  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.782  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.782  3712  3769 W Tuanjie : 
+12-25 16:31:06.792  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.792  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.792  3712  3769 W Tuanjie : 
+12-25 16:31:06.792  3712  3730 I Tuanjie : [MenuP10] start city
+12-25 16:31:06.804  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.804  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.804  3712  3769 W Tuanjie : 
+12-25 16:31:06.815  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.815  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.815  3712  3769 W Tuanjie : 
+12-25 16:31:06.825  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.825  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.825  3712  3769 W Tuanjie : 
+12-25 16:31:06.835  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.835  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.835  3712  3769 W Tuanjie : 
+12-25 16:31:06.847  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.847  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.847  3712  3769 W Tuanjie : 
+12-25 16:31:06.859  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.859  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.859  3712  3769 W Tuanjie : 
+12-25 16:31:06.872  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.872  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.872  3712  3769 W Tuanjie : 
+12-25 16:31:06.883  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.883  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.883  3712  3769 W Tuanjie : 
+12-25 16:31:06.896  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.896  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.896  3712  3769 W Tuanjie : 
+12-25 16:31:06.909  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.909  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.909  3712  3769 W Tuanjie : 
+12-25 16:31:06.921  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.921  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.921  3712  3769 W Tuanjie : 
+12-25 16:31:06.934  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.934  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.934  3712  3769 W Tuanjie : 
+12-25 16:31:06.946  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.946  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.946  3712  3769 W Tuanjie : 
+12-25 16:31:06.959  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.959  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.959  3712  3769 W Tuanjie : 
+12-25 16:31:06.972  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.972  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.972  3712  3769 W Tuanjie : 
+12-25 16:31:06.985  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.985  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.985  3712  3769 W Tuanjie : 
+12-25 16:31:06.998  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:06.998  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:06.998  3712  3769 W Tuanjie : 
+12-25 16:31:07.009  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.009  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.009  3712  3769 W Tuanjie : 
+12-25 16:31:07.019  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.019  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.019  3712  3769 W Tuanjie : 
+12-25 16:31:07.135  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.135  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.135  3712  3769 W Tuanjie : 
+12-25 16:31:07.153  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.153  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.153  3712  3769 W Tuanjie : 
+12-25 16:31:07.167  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.167  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.167  3712  3769 W Tuanjie : 
+12-25 16:31:07.179  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.179  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.179  3712  3769 W Tuanjie : 
+12-25 16:31:07.191  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.191  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.191  3712  3769 W Tuanjie : 
+12-25 16:31:07.198  3712  3730 W Tuanjie : [Events] 写证据失败（不影响结算）：Access to the path '/data/app/~~IsOGbLjP5FGFzRVTbpTvWg==/com.szdq.shenzhenebike-XxLUGwvAG_4mj6YELO7maA==/Logs' is denied.
+12-25 16:31:07.198  3712  3730 W Tuanjie : SZDQ.Game.GameBootstrap:OnDestroy()
+12-25 16:31:07.198  3712  3730 W Tuanjie : 
+12-25 16:31:07.198  3712  3730 I Tuanjie : [Audio] master guard(ChaseCamera, frames=941056, peakReductionDb=0.00)
+12-25 16:31:07.202  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.202  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.202  3712  3769 W Tuanjie : 
+12-25 16:31:07.206  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.206  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.206  3712  3730 I Tuanjie : 
+12-25 16:31:07.207  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.207  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.207  3712  3730 I Tuanjie : 
+12-25 16:31:07.208  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.208  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.208  3712  3730 I Tuanjie : 
+12-25 16:31:07.209  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.209  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.209  3712  3730 I Tuanjie : 
+12-25 16:31:07.210  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.210  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.210  3712  3730 I Tuanjie : 
+12-25 16:31:07.211  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.211  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.211  3712  3730 I Tuanjie : 
+12-25 16:31:07.212  3712  3730 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 16:31:07.212  3712  3730 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 16:31:07.212  3712  3730 I Tuanjie : 
+12-25 16:31:07.212  3712  3730 I Tuanjie : [M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+12-25 16:31:07.212  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.212  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.212  3712  3769 W Tuanjie : 
+12-25 16:31:07.213  3712  3730 I Tuanjie : [RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-25 16:31:07.213  3712  3730 I Tuanjie : SZDQ.Characters.RiderRig:Bind()
+12-25 16:31:07.213  3712  3730 I Tuanjie : 
+12-25 16:31:07.223  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.223  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.223  3712  3769 W Tuanjie : 
+12-25 16:31:07.235  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.235  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.235  3712  3769 W Tuanjie : 
+12-25 16:31:07.245  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.245  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.245  3712  3769 W Tuanjie : 
+12-25 16:31:07.255  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.255  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.255  3712  3769 W Tuanjie : 
+12-25 16:31:07.266  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.266  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.266  3712  3769 W Tuanjie : 
+12-25 16:31:07.277  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.277  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.277  3712  3769 W Tuanjie : 
+12-25 16:31:07.288  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.288  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.288  3712  3769 W Tuanjie : 
+12-25 16:31:07.298  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.298  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.298  3712  3769 W Tuanjie : 
+12-25 16:31:07.308  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.308  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.308  3712  3769 W Tuanjie : 
+12-25 16:31:07.319  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.319  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.319  3712  3769 W Tuanjie : 
+12-25 16:31:07.330  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.330  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.330  3712  3769 W Tuanjie : 
+12-25 16:31:07.343  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.343  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.343  3712  3769 W Tuanjie : 
+12-25 16:31:07.354  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.354  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.354  3712  3769 W Tuanjie : 
+12-25 16:31:07.366  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.366  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.366  3712  3769 W Tuanjie : 
+12-25 16:31:07.376  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.376  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.376  3712  3769 W Tuanjie : 
+12-25 16:31:07.386  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.386  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.386  3712  3769 W Tuanjie : 
+12-25 16:31:07.396  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.396  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.396  3712  3769 W Tuanjie : 
+12-25 16:31:07.407  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.407  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.407  3712  3769 W Tuanjie : 
+12-25 16:31:07.418  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.418  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.418  3712  3769 W Tuanjie : 
+12-25 16:31:07.429  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.429  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.429  3712  3769 W Tuanjie : 
+12-25 16:31:07.439  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:07.439  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:07.439  3712  3769 W Tuanjie : 
+12-25 16:31:07.539  3712  3730 I Tuanjie : [CinematicLook] W3 instancing disabled by GpuInstancingPolicy for 71 materials, extraCleaned=20 (api=OpenGLES3, using SRP Batcher)
+12-25 16:31:07.539  3712  3730 I Tuanjie : CinematicLook:Apply()
+12-25 16:31:07.539  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:31:07.539  3712  3730 I Tuanjie : 
+12-25 16:31:07.541  3712  3730 I Tuanjie : [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-25 16:31:07.541  3712  3730 I Tuanjie : CinematicLook:Apply()
+12-25 16:31:07.541  3712  3730 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 16:31:07.541  3712  3730 I Tuanjie : 
+12-25 16:31:07.541  3712  3730 I Tuanjie : [MenuP10] city layer reloaded
+12-25 16:31:07.542  3712  3730 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=sceneLoaded:M0Demo changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 16:31:07.568  3712  3730 I Tuanjie : [M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+12-25 16:31:07.568  3712  3730 I Tuanjie : M0RoadPolish:Apply()
+12-25 16:31:07.568  3712  3730 I Tuanjie : 
+12-25 16:31:07.577  3712  3730 I Tuanjie : [City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+12-25 16:31:07.577  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:07.577  3712  3730 I Tuanjie : 
+12-25 16:31:07.628  3712  3730 I Tuanjie : [City] skipped intrusive OSM buildings near corridor: 8
+12-25 16:31:07.628  3712  3730 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 16:31:07.628  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:07.628  3712  3730 I Tuanjie : 
+12-25 16:31:07.665  3712  3730 I Tuanjie : [City] street wall generated: blocks=1271 shopfrontBays=3286
+12-25 16:31:07.665  3712  3730 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 16:31:07.665  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:07.665  3712  3730 I Tuanjie : 
+12-25 16:31:07.694  3712  3730 I Tuanjie : [City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+12-25 16:31:07.694  3712  3730 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 16:31:07.694  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:07.694  3712  3730 I Tuanjie : 
+12-25 16:31:07.833  3712  3730 I Tuanjie : [City] static world colliders created: 5471 root=City_Colliders
+12-25 16:31:07.833  3712  3730 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 16:31:07.833  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:07.833  3712  3730 I Tuanjie : 
+12-25 16:31:07.833  3712  3730 I Tuanjie : [City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+12-25 16:31:08.031  3712  3730 I Tuanjie : [CityP9] shop stalls built=7
+12-25 16:31:08.031  3712  3730 I Tuanjie : CityInteractionDirector:BuildShopStalls()
+12-25 16:31:08.031  3712  3730 I Tuanjie : CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-25 16:31:08.031  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:08.031  3712  3730 I Tuanjie : 
+12-25 16:31:08.667  3712  3730 I Tuanjie : [CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+12-25 16:31:08.667  3712  3730 I Tuanjie : CityStreetLife:Build()
+12-25 16:31:08.667  3712  3730 I Tuanjie : CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-25 16:31:08.667  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:08.667  3712  3730 I Tuanjie : 
+12-25 16:31:08.668  3712  3730 I Tuanjie : [CityP9] interaction ready shops=7 stalls=7 dashboard=True save=/storage/emulated/0/Android/data/com.szdq.shenzhenebike/files/city_best_p9.json tour=False
+12-25 16:31:08.668  3712  3730 I Tuanjie : CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-25 16:31:08.668  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:08.668  3712  3730 I Tuanjie : 
+12-25 16:31:08.714  3712  3730 I Tuanjie : [CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+12-25 16:31:08.714  3712  3730 I Tuanjie : CityMainlineDirector:Init(CityModeDirector, RiderController, CityInteractionDirector)
+12-25 16:31:08.714  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:08.714  3712  3730 I Tuanjie : 
+12-25 16:31:08.720  3712  3730 I Tuanjie : [City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=False timescale=1
+12-25 16:31:08.720  3712  3730 I Tuanjie : CityModeDirector:Build()
+12-25 16:31:08.720  3712  3730 I Tuanjie : 
+12-25 16:31:08.752  3712  3730 I Tuanjie : [CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+12-25 16:31:08.752  3712  3730 I Tuanjie : CityStreetShopExtEnhancer:TryBuild(CityModeDirector, Transform)
+12-25 16:31:08.752  3712  3730 I Tuanjie : 
+12-25 16:31:08.765  3712  3730 I Tuanjie : [HDDetail] BoneGlove Left: wrist=(3062.715, 1.472, 277.242) f1=(3062.704, 1.470, 277.147) f3=(3062.691, 1.470, 277.087) fore=(3062.766, 1.472, 277.486) jCnt=3
+12-25 16:31:08.765  3712  3730 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 16:31:08.765  3712  3730 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 16:31:08.765  3712  3730 I Tuanjie : 
+12-25 16:31:08.766  3712  3730 I Tuanjie : [HDDetail] BoneGlove Right: wrist=(3062.972, 1.472, 278.543) f1=(3063.000, 1.470, 278.635) f3=(3063.013, 1.470, 278.694) fore=(3062.923, 1.472, 278.309) jCnt=3
+12-25 16:31:08.766  3712  3730 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 16:31:08.766  3712  3730 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 16:31:08.766  3712  3730 I Tuanjie : 
+12-25 16:31:08.826  3712  3730 I Tuanjie : [HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.72, 1.47, 277.24) footL=(3062.80, 0.13, 277.81)
+12-25 16:31:08.826  3712  3730 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 16:31:08.826  3712  3730 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 16:31:08.826  3712  3730 I Tuanjie : 
+12-25 16:31:08.826  3712  3730 I Tuanjie : [TouchControls] rects guiPx screen=(1280,720) throttleRect=(1116,558,1262,704) brakeRect=(978,580,1102,704) leftRect=(516,588,632,704) rightRect=(644,588,760,704) shopRect=(1147,478,1231,546) | throttleCenter=(1189,631) brakeCenter=(1040,642) leftCenter=(574,646) rightCenter=(702,646) shopCenter=(1189,512)
+12-25 16:31:08.826  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:08.827  3712  3730 I Tuanjie : [M1-PERF] fps=2.3 frameMs=433.33 drawCalls=402 triangles=389404 p99Ms=466.67 low1Fps=2.1 maxMs=466.7
+12-25 16:31:08.827  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:08.827  3712  3730 I Tuanjie : 
+12-25 16:31:08.852  3712  3730 I Tuanjie : [CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+12-25 16:31:08.852  3712  3730 I Tuanjie : CityShopfrontEnhancer:TryApply()
+12-25 16:31:08.852  3712  3730 I Tuanjie : CityShopfrontEnhancer:Update()
+12-25 16:31:08.852  3712  3730 I Tuanjie : 
+12-25 16:31:09.189  3712  3730 I Tuanjie : [CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)
+12-25 16:31:09.189  3712  3730 I Tuanjie : CityHighDetailEnhancer:BuildTrees(CityModeDirector)
+12-25 16:31:09.189  3712  3730 I Tuanjie : CityHighDetailEnhancer:TryApply()
+12-25 16:31:09.189  3712  3730 I Tuanjie : CityHighDetailEnhancer:Update()
+12-25 16:31:09.189  3712  3730 I Tuanjie : 
+12-25 16:31:09.197  3712  3730 I Tuanjie : [CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+12-25 16:31:09.197  3712  3730 I Tuanjie : CityHighDetailEnhancer:RebuildRelief(Vector3)
+12-25 16:31:09.197  3712  3730 I Tuanjie : CityHighDetailEnhancer:TryApply()
+12-25 16:31:09.197  3712  3730 I Tuanjie : CityHighDetailEnhancer:Update()
+12-25 16:31:09.197  3712  3730 I Tuanjie : 
+12-25 16:31:09.197  3712  3730 I Tuanjie : [CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+12-25 16:31:09.218  3712  3730 I Tuanjie : [CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+12-25 16:31:09.218  3712  3730 I Tuanjie : CityTrafficEnhancer:TryApply(CityModeDirector)
+12-25 16:31:09.218  3712  3730 I Tuanjie : 
+12-25 16:31:09.220  3712  3730 I Tuanjie : [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.028, handErrR=0.014, footErrL=0.000, footErrR=0.000)
+12-25 16:31:09.220  3712  3730 I Tuanjie : SZDQ.Characters.RiderRig:LateUpdate()
+12-25 16:31:09.220  3712  3730 I Tuanjie : 
+12-25 16:31:09.234  3712  3730 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=1 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 16:31:09.234  3712  3730 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 16:31:09.234  3712  3730 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 16:31:09.234  3712  3730 I Tuanjie : 
+12-25 16:31:12.021  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:12.021  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:12.021  3712  3769 W Tuanjie : 
+12-25 16:31:12.786  3712  3769 W Tuanjie : -------- Shader Universal Render Pipeline/Lit
+12-25 16:31:12.786  3712  3769 W Tuanjie : -------- GLSL link error: Vertex shader active uniforms exceed GL_MAX_VERTEX_UNIFORM_VECTORS (256)
+12-25 16:31:12.786  3712  3769 W Tuanjie : 
+12-25 16:31:12.804  3712  3730 I Tuanjie : [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/2 fps=2.3 dc=402 tri=389404
+12-25 16:31:12.804  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:12.804  3712  3730 I Tuanjie : 
+12-25 16:31:12.805  3712  3730 I Tuanjie : [M0-FPS] 0.0 fps
+12-25 16:31:12.805  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:12.805  3712  3730 I Tuanjie : 
+12-25 16:31:12.864  3712  3730 I Tuanjie : [CityHD] 近景立面几何：32 栋 / tris=56232 (trim=21060 frame=33348 ac=1824)
+12-25 16:31:12.864  3712  3730 I Tuanjie : CityHighDetailEnhancer:RebuildRelief(Vector3)
+12-25 16:31:12.864  3712  3730 I Tuanjie : 
+12-25 16:31:12.866  3712  3730 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+1s changedMaterials=2 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 16:31:12.866  3712  3730 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 16:31:12.866  3712  3730 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 16:31:12.866  3712  3730 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 16:31:12.866  3712  3730 I Tuanjie : 
+12-25 16:31:13.167  3712  3730 I Tuanjie : [CityHD] 近景立面几何：13 栋 / tris=26280 (trim=10356 frame=14772 ac=1152)
+12-25 16:31:13.167  3712  3730 I Tuanjie : CityHighDetailEnhancer:RebuildRelief(Vector3)
+12-25 16:31:13.167  3712  3730 I Tuanjie : 
+12-25 16:31:14.977  3712  3730 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+3s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 16:31:14.977  3712  3730 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 16:31:14.977  3712  3730 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 16:31:14.977  3712  3730 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 16:31:14.977  3712  3730 I Tuanjie : 
+12-25 16:31:15.930  3712  3730 I Tuanjie : [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/17 fps=2.3 dc=402 tri=389404
+12-25 16:31:15.930  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:15.930  3712  3730 I Tuanjie : 
+12-25 16:31:15.930  3712  3730 I Tuanjie : [M1-PERF] fps=4.8 frameMs=206.67 drawCalls=394 triangles=429388 p99Ms=333.33 low1Fps=3.0 maxMs=333.3
+12-25 16:31:15.930  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:15.931  3712  3730 I Tuanjie : [M0-FPS] 0.0 fps
+12-25 16:31:15.931  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:15.931  3712  3730 I Tuanjie : 
+12-25 16:31:18.310  3712  3730 I Tuanjie : [TouchButton] throttleEdge down=1 t=5.52 cityActive=True
+12-25 16:31:18.310  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:18.310  3712  3730 I Tuanjie : 
+12-25 16:31:18.311  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=0.00 distM=0.00 battery=40.0 cityActive=True
+12-25 16:31:18.311  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:18.311  3712  3730 I Tuanjie : 
+12-25 16:31:18.873  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=2.40 distM=0.17 battery=40.0 cityActive=True
+12-25 16:31:18.873  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:18.873  3712  3730 I Tuanjie : 
+12-25 16:31:19.034  3712  3730 I Tuanjie : [City] prog s=40.3 rem=7733.4 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=3.3 auto=False finished=False off=0/32 fps=4.8 dc=394 tri=429388
+12-25 16:31:19.034  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:19.034  3712  3730 I Tuanjie : 
+12-25 16:31:19.035  3712  3730 I Tuanjie : [M1-PERF] fps=4.8 frameMs=208.89 drawCalls=383 triangles=410318 p99Ms=266.67 low1Fps=3.8 maxMs=266.7
+12-25 16:31:19.035  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:19.035  3712  3730 I Tuanjie : 
+12-25 16:31:19.036  3712  3730 I Tuanjie : [M0-FPS] 2.5 fps
+12-25 16:31:19.036  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:19.036  3712  3730 I Tuanjie : 
+12-25 16:31:19.376  3712  3730 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=33 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 16:31:19.376  3712  3730 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 16:31:19.376  3712  3730 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 16:31:19.376  3712  3730 I Tuanjie : 
+12-25 16:31:19.403  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=4.80 distM=0.71 battery=40.0 cityActive=True
+12-25 16:31:19.403  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:19.403  3712  3730 I Tuanjie : 
+12-25 16:31:19.977  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=7.29 distM=1.64 battery=40.0 cityActive=True
+12-25 16:31:19.977  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:19.977  3712  3730 I Tuanjie : 
+12-25 16:31:19.979  3712  3730 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+8s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 16:31:19.979  3712  3730 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 16:31:19.979  3712  3730 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 16:31:19.979  3712  3730 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 16:31:19.979  3712  3730 I Tuanjie : 
+12-25 16:31:20.544  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=9.78 distM=2.96 battery=40.0 cityActive=True
+12-25 16:31:20.544  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:20.544  3712  3730 I Tuanjie : 
+12-25 16:31:21.123  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=12.44 distM=4.81 battery=40.0 cityActive=True
+12-25 16:31:21.123  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:21.123  3712  3730 I Tuanjie : 
+12-25 16:31:21.789  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=7.43 battery=40.0 cityActive=True
+12-25 16:31:21.789  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:21.789  3712  3730 I Tuanjie : 
+12-25 16:31:22.231  3712  3730 I Tuanjie : [City] prog s=49.3 rem=7724.4 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=15.0 auto=False finished=False off=0/48 fps=4.8 dc=383 tri=410318
+12-25 16:31:22.231  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:22.231  3712  3730 I Tuanjie : 
+12-25 16:31:22.232  3712  3730 I Tuanjie : [M1-PERF] fps=5.1 frameMs=197.92 drawCalls=431 triangles=427772 p99Ms=233.33 low1Fps=4.3 maxMs=233.3
+12-25 16:31:22.232  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:22.232  3712  3730 I Tuanjie : 
+12-25 16:31:22.233  3712  3730 I Tuanjie : [M0-FPS] 2.5 fps
+12-25 16:31:22.233  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:22.233  3712  3730 I Tuanjie : 
+12-25 16:31:22.434  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=10.01 battery=39.9 cityActive=True
+12-25 16:31:22.434  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:22.434  3712  3730 I Tuanjie : 
+12-25 16:31:23.019  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=12.51 battery=39.9 cityActive=True
+12-25 16:31:23.019  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:23.019  3712  3730 I Tuanjie : 
+12-25 16:31:23.619  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=15.01 battery=39.9 cityActive=True
+12-25 16:31:23.619  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:23.619  3712  3730 I Tuanjie : 
+12-25 16:31:24.203  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=17.42 battery=39.9 cityActive=True
+12-25 16:31:24.203  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:24.203  3712  3730 I Tuanjie : 
+12-25 16:31:24.788  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=19.92 battery=39.9 cityActive=True
+12-25 16:31:24.788  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:24.788  3712  3730 I Tuanjie : 
+12-25 16:31:25.368  3712  3730 I Tuanjie : [City] prog s=62.3 rem=7711.4 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=15.0 auto=False finished=False off=0/64 fps=5.1 dc=431 tri=427772
+12-25 16:31:25.368  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:25.368  3712  3730 I Tuanjie : 
+12-25 16:31:25.369  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=22.26 battery=39.9 cityActive=True
+12-25 16:31:25.369  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:25.369  3712  3730 I Tuanjie : 
+12-25 16:31:25.370  3712  3730 I Tuanjie : [M1-PERF] fps=5.1 frameMs=195.83 drawCalls=446 triangles=431426 p99Ms=200.00 low1Fps=5.0 maxMs=200.0
+12-25 16:31:25.370  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:25.370  3712  3730 I Tuanjie : 
+12-25 16:31:25.370  3712  3730 I Tuanjie : [M0-FPS] 5.1 fps
+12-25 16:31:25.370  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:25.964  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=24.75 battery=39.9 cityActive=True
+12-25 16:31:25.964  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:25.964  3712  3730 I Tuanjie : 
+12-25 16:31:26.559  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=27.25 battery=39.9 cityActive=True
+12-25 16:31:26.559  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:26.559  3712  3730 I Tuanjie : 
+12-25 16:31:27.136  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=29.59 battery=39.9 cityActive=True
+12-25 16:31:27.136  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:27.136  3712  3730 I Tuanjie : 
+12-25 16:31:27.137  3712  3730 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+15s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 16:31:27.137  3712  3730 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 16:31:27.137  3712  3730 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 16:31:27.137  3712  3730 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 16:31:27.137  3712  3730 I Tuanjie : 
+12-25 16:31:27.711  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=32.00 battery=39.8 cityActive=True
+12-25 16:31:27.711  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:27.711  3712  3730 I Tuanjie : 
+12-25 16:31:28.316  3712  3730 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=34.50 battery=39.8 cityActive=True
+12-25 16:31:28.316  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:28.316  3712  3730 I Tuanjie : 
+12-25 16:31:28.539  3712  3730 I Tuanjie : [City] prog s=75.5 rem=7698.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=15.0 auto=False finished=False off=0/80 fps=5.1 dc=446 tri=431426
+12-25 16:31:28.539  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:28.539  3712  3730 I Tuanjie : 
+12-25 16:31:28.543  3712  3730 I Tuanjie : [M1-PERF] fps=5.1 frameMs=197.92 drawCalls=436 triangles=422800 p99Ms=233.33 low1Fps=4.3 maxMs=233.3
+12-25 16:31:28.543  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:28.543  3712  3730 I Tuanjie : 
+12-25 16:31:28.544  3712  3730 I Tuanjie : [M0-FPS] 5.1 fps
+12-25 16:31:28.544  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:28.544  3712  3730 I Tuanjie : 
+12-25 16:31:28.719  3712  3730 I Tuanjie : [TouchButton] throttleEdge down=0 t=15.92 cityActive=True
+12-25 16:31:28.719  3712  3730 I Tuanjie : M0TouchControls:Update()
+12-25 16:31:28.719  3712  3730 I Tuanjie : 
+12-25 16:31:29.527  3712  3730 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=84 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 16:31:29.527  3712  3730 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 16:31:29.527  3712  3730 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 16:31:29.527  3712  3730 I Tuanjie : 
+12-25 16:31:31.614  3712  3730 I Tuanjie : [City] prog s=86.7 rem=7687.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=10.8 auto=False finished=False off=0/96 fps=5.1 dc=436 tri=422800
+12-25 16:31:31.614  3712  3730 I Tuanjie : CityModeDirector:Update()
+12-25 16:31:31.614  3712  3730 I Tuanjie : 
+12-25 16:31:31.615  3712  3730 I Tuanjie : [M1-PERF] fps=5.2 frameMs=192.71 drawCalls=441 triangles=448816 p99Ms=233.34 low1Fps=4.3 maxMs=233.3
+12-25 16:31:31.615  3712  3730 I Tuanjie : M1PerfStats:Update()
+12-25 16:31:31.615  3712  3730 I Tuanjie : 
+12-25 16:31:31.616  3712  3730 I Tuanjie : [M0-FPS] 5.1 fps
+12-25 16:31:31.616  3712  3730 I Tuanjie : M0Hud:Update()
+12-25 16:31:31.616  3712  3730 I Tuanjie : 

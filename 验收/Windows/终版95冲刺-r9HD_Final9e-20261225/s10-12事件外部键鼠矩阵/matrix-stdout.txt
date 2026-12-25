@@ -1,0 +1,19 @@
+
+Traceback (most recent call last):
+  File "C:\szdq-build\run_r9_12event_ui_matrix.py", line 376, in <module>
+    run_matrix(d, a)
+    ~~~~~~~~~~^^^^^^
+  File "C:\szdq-build\run_r9_12event_ui_matrix.py", line 308, in run_matrix
+    save_state(phase="running")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\szdq-build\run_r9_12event_ui_matrix.py", line 128, in save_state
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8", newline="\n")
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dqy\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "C:\Users\dqy\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "C:\Users\dqy\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+ValueError: Circular reference detected

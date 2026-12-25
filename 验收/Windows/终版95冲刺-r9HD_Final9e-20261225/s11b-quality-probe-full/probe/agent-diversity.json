@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "sampleFrames": 64,
+  "categoriesEvaluated": 4,
+  "nonMechanicalCategories": 4,
+  "categoryNotes": "四类城市动态交通参与者群组：同向机动车流、对向机动车流、顺向人行道行人、逆向人行道行人。行为来自跟驰加减速与驻足避让状态机。",
+  "categories": [
+    {"category": "sameDirMotorTraffic", "speedSamples": 320, "speedMean": 7.658, "speedStdDev": 0.971, "speedEntropy": 2.290, "lateralMean": 2.196, "lateralStdDev": 1.009, "lateralEntropy": 0.673, "stateEntropy": 0.128, "distinctStates": 2, "nonMechanical": true},
+    {"category": "oppositeDirMotorTraffic", "speedSamples": 320, "speedMean": 7.472, "speedStdDev": 1.749, "speedEntropy": 1.914, "lateralMean": -2.258, "lateralStdDev": 1.160, "lateralEntropy": 0.673, "stateEntropy": 0.973, "distinctStates": 4, "nonMechanical": true},
+    {"category": "sameDirSidewalkPedestrians", "speedSamples": 384, "speedMean": 0.877, "speedStdDev": 0.560, "speedEntropy": 1.803, "lateralMean": -0.015, "lateralStdDev": 10.777, "lateralEntropy": 0.693, "stateEntropy": 0.623, "distinctStates": 2, "nonMechanical": true},
+    {"category": "oppositeDirSidewalkPedestrians", "speedSamples": 256, "speedMean": 1.108, "speedStdDev": 0.434, "speedEntropy": 1.361, "lateralMean": -0.039, "lateralStdDev": 10.573, "lateralEntropy": 0.693, "stateEntropy": 0.377, "distinctStates": 2, "nonMechanical": true}
+  ]
+}

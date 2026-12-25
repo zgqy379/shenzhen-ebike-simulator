@@ -1,0 +1,36 @@
+{
+  "verifiedPassed": true,
+  "message": "OK",
+  "content": {
+    "version-name": "2.0.0",
+    "version-code": 2,
+    "uuid": "de13bc2a-fc67-4159-a4ef-387ff4ce1a91",
+    "validity": {
+      "not-before": 1798127263,
+      "not-after": 2113573663
+    },
+    "type": "debug",
+    "bundle-info": {
+      "developer-id": "OpenHarmony",
+      "development-certificate": "-----BEGIN CERTIFICATE-----\nMIICIzCCAaqgAwIBAgIJAL20qhL9gxV+MAoGCCqGSM49BAMCMGMxCzAJBgNVBAYT\nAkNOMRQwEgYDVQQKEwtPcGVuSGFybW9ueTEZMBcGA1UECxMQT3Blbkhhcm1vbnkg\nVGVhbTEjMCEGA1UEAxMaT3Blbkhhcm1vbnkgQXBwbGljYXRpb24gQ0EwHhcNMjYx\nMjI1MTU0NzQzWhcNMzYxMjIyMTU0NzQzWjBoMQswCQYDVQQGEwJDTjEUMBIGA1UE\nChMLT3Blbkhhcm1vbnkxGTAXBgNVBAsTEE9wZW5IYXJtb255IFRlYW0xKDAmBgNV\nBAMTH09wZW5IYXJtb255IEFwcGxpY2F0aW9uIFJlbGVhc2UwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAATbYOCQQpW5fdkYHN45v0X3AHax12jPBdEDosFRIZ1eXmxO\nYzSGJwMfsHhUU90E8lI0TXYZnNmgM1sovubeQqATo0IwQDAdBgNVHQ4EFgQU+3Gu\n6GVxEFCwl3Bxmou72g1RWBowHwYDVR0jBBgwFoAU24a3IhbVC6FLt90le7nxBX2i\nLUcwCgYIKoZIzj0EAwIDZwAwZAIwWcEbC2+ZF1seUxXtxGDeKhEvOcLWMGY242Ud\n52yCnbj7TYjf+yehdYc6V39GnJYYAjA309tVKa0fiYDavoHlb6w4rUG2l2wkp/61\nSo0lzIunrXqFHDWaXMXB559r/CiNW00=\n-----END CERTIFICATE-----\n",
+      "bundle-name": "com.szdq.shenzhenebike",
+      "apl": "normal",
+      "app-feature": "hos_normal_app"
+    },
+    "acls": {
+      "allowed-acls": [
+        ""
+      ]
+    },
+    "permissions": {
+      "restricted-permissions": [
+        ""
+      ]
+    },
+    "debug-info": {
+      "device-ids": [],
+      "device-id-type": "udid"
+    },
+    "issuer": "pki_internal"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-25T23:15:11",
+  "done": true,
+  "routeTotalMeters": 7773.7,
+  "timeScaleMode": "native 1x (no -city-commute-timescale or automation args passed)",
+  "assistInterventions": [],
+  "assistModalClickCount": 0,
+  "milestonesCaptured": [],
+  "hapBuildStatusHapInfo": null,
+  "stage1": {
+    "rc": 0,
+    "installed": true,
+    "stage1Done": true
+  },
+  "hdcTargetConnected": true,
+  "menuTealFound": false,
+  "error": "RuntimeError('teal button not found')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\szdq-build\\run_final9e_oh_full_commute_1x.py\", line 317, in main\n    raise RuntimeError(\"teal button not found\")\nRuntimeError: teal button not found\n",
+  "pass": false,
+  "emulatorStoppedCleanly": true
+}

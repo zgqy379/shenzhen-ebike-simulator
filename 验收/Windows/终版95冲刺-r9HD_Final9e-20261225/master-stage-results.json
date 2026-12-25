@@ -1,0 +1,556 @@
+{
+  "tag": "r9HD_Final9e",
+  "dllSha256": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8",
+  "evidRoot": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225",
+  "bkRoot": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258",
+  "pid": 19236,
+  "startedAt": "2026-12-25T19:02:58",
+  "currentStage": "done",
+  "allDone": true,
+  "stages": {
+    "s0_backup": {
+      "pass": true,
+      "wallSec": 0.4,
+      "result": {
+        "pass": true,
+        "backupCount": 40,
+        "distLogsMoved": 0,
+        "backupManifest": "C:\\szdq-build\\r9HD_Final9e-official-backups-20261225-190258\\backup-manifest.json"
+      },
+      "finishedAt": "2026-12-25T19:02:59"
+    },
+    "s1_m0_20": {
+      "pass": true,
+      "wallSec": 1605.6,
+      "result": {
+        "pass": true,
+        "proc": {
+          "exitCode": 0,
+          "wallSec": 1602.8,
+          "timedOut": false,
+          "stopReason": "process_exited",
+          "matchedPattern": false,
+          "logPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\m0-20-rounds.log",
+          "logSha256": "915c6f04731fa170d0cfa0014d6e584c82471bc66fc9b5f9d3fdd8ff7fe8d63c"
+        },
+        "cycles": {
+          "cycle1-10": {
+            "rc": 0,
+            "verifyPass": true,
+            "checksCount": 17,
+            "failedChecks": [],
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\raw-probe-out\\cycle1-10",
+            "evidencePass": true
+          },
+          "cycle2-10": {
+            "rc": 0,
+            "verifyPass": true,
+            "checksCount": 17,
+            "failedChecks": [],
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\raw-probe-out\\cycle2-10",
+            "evidencePass": true
+          }
+        },
+        "mainEvidencePass": true,
+        "outDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局\\raw-probe-out",
+        "stageDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局"
+      },
+      "finishedAt": "2026-12-25T19:29:49"
+    },
+    "s2_p8_p81": {
+      "pass": true,
+      "wallSec": 696.4,
+      "result": {
+        "pass": true,
+        "dcBudgetPass": true,
+        "p8": {
+          "proc": {
+            "exitCode": 1,
+            "wallSec": 344.3,
+            "timedOut": false,
+            "stopReason": "stop_pattern_settled_kill",
+            "matchedPattern": true,
+            "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p8\\run-city.log",
+            "logSha256": "6abb5d0dd74f4ca6534555d2c6db4427b0ede588cbcd550a35694db131281689"
+          },
+          "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p8\\run-city.log",
+          "archLogPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\P8-run-log-archive.log",
+          "buildLogResultSucceeded": true,
+          "buildErrorCS": false,
+          "finishCount": 1,
+          "finishLast": [
+            "7771.0",
+            "315.6",
+            "1887.7",
+            "6.27",
+            "5.05",
+            "0",
+            "13889",
+            "13866",
+            "13889"
+          ],
+          "offZero": true,
+          "bikeLaneRatio": 0.9983,
+          "finalS": 7771.0,
+          "perf": {
+            "samples": 110,
+            "medianFps": 44.45,
+            "minFps": 39.4,
+            "medianDrawCalls": 497.5,
+            "maxDrawCalls": 577,
+            "medianTriangles": 652508.0,
+            "maxTriangles": 843450,
+            "budgetPass": true
+          },
+          "shotSizes": {
+            "city-01-开局-车公庙.png": 1106950,
+            "city-02-沿途-深南大道.png": 997232,
+            "city-03-沿途-白石洲方向.png": 1080919,
+            "city-04-到达-白石洲.png": 644699
+          },
+          "noException": true,
+          "hitchSkip": true,
+          "autoPick": [
+            "58.1",
+            "175",
+            "balanced"
+          ]
+        },
+        "p81": {
+          "proc": {
+            "exitCode": 1,
+            "wallSec": 344.4,
+            "timedOut": false,
+            "stopReason": "stop_pattern_settled_kill",
+            "matchedPattern": true,
+            "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\run-city2.log",
+            "logSha256": "05c009b1f3fdedaa0df915dcdbb5f9a13f2c2312718360235648750e58d4cd47"
+          },
+          "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\run-city2.log",
+          "archLogPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\P8.1-run-log-archive.log",
+          "buildLogResultSucceeded": true,
+          "buildErrorCS": false,
+          "finishCount": 1,
+          "finishLast": [
+            "7770.9",
+            "315.3",
+            "1886.6",
+            "6.29",
+            "5.05",
+            "0",
+            "13870",
+            "13848",
+            "13870"
+          ],
+          "offZero": true,
+          "bikeLaneRatio": 0.9984,
+          "finalS": 7770.9,
+          "perf": {
+            "samples": 110,
+            "medianFps": 44.4,
+            "minFps": 38.8,
+            "medianDrawCalls": 500.0,
+            "maxDrawCalls": 564,
+            "medianTriangles": 652976.5,
+            "maxTriangles": 843450,
+            "budgetPass": true
+          },
+          "shotSizes": {
+            "city-01-开局-车公庙.png": 1109393,
+            "city-02-沿途-深南大道.png": 947755,
+            "city-03-沿途-白石洲方向.png": 1084609,
+            "city-04-到达-白石洲.png": 646529
+          },
+          "noException": true,
+          "hitchSkip": true,
+          "autoPick": [
+            "58.8",
+            "177",
+            "balanced"
+          ]
+        }
+      },
+      "finishedAt": "2026-12-25T19:41:31"
+    },
+    "s3_soak": {
+      "pass": false,
+      "wallSec": 3687.4,
+      "result": {
+        "pass": false,
+        "tiers": {
+          "p7": {
+            "cinema": {
+              "ok": true,
+              "fullReviewPass": true,
+              "roundsCompleted": 7,
+              "steadyFpsMedian": 60.0,
+              "steadyDrawCallsMedian": 391,
+              "withinBudget": true,
+              "memGrowth": 21.4,
+              "durationSeconds": 606.0,
+              "errorCount": 0
+            },
+            "balanced": {
+              "ok": true,
+              "fullReviewPass": true,
+              "roundsCompleted": 7,
+              "steadyFpsMedian": 45.0,
+              "steadyDrawCallsMedian": 214,
+              "withinBudget": true,
+              "memGrowth": 17.3,
+              "durationSeconds": 605.9,
+              "errorCount": 0
+            },
+            "smooth": {
+              "ok": true,
+              "fullReviewPass": false,
+              "roundsCompleted": 7,
+              "steadyFpsMedian": 30.0,
+              "steadyDrawCallsMedian": 137,
+              "withinBudget": false,
+              "memGrowth": 22.3,
+              "durationSeconds": 605.7,
+              "errorCount": 0
+            }
+          },
+          "p72": {
+            "cinema": {
+              "ok": true,
+              "fullReviewPass": true,
+              "roundsCompleted": 7,
+              "steadyFpsMedian": 60.0,
+              "steadyDrawCallsMedian": 369,
+              "withinBudget": true,
+              "memGrowth": 9.7,
+              "durationSeconds": 605.9,
+              "errorCount": 0
+            },
+            "balanced": {
+              "ok": true,
+              "fullReviewPass": true,
+              "roundsCompleted": 7,
+              "steadyFpsMedian": 45.0,
+              "steadyDrawCallsMedian": 215,
+              "withinBudget": true,
+              "memGrowth": 7.5,
+              "durationSeconds": 605.8,
+              "errorCount": 0
+            },
+            "smooth": {
+              "ok": true,
+              "fullReviewPass": false,
+              "roundsCompleted": 7,
+              "steadyFpsMedian": 30.0,
+              "steadyDrawCallsMedian": 136,
+              "withinBudget": false,
+              "memGrowth": 4.7,
+              "durationSeconds": 605.7,
+              "errorCount": 0
+            }
+          }
+        }
+      },
+      "finishedAt": "2026-12-25T20:43:03"
+    },
+    "s4_city_endurance_10": {
+      "pass": true,
+      "wallSec": 3226.3,
+      "result": {
+        "pass": true,
+        "proc": {
+          "exitCode": 0,
+          "wallSec": 3225.6,
+          "timedOut": false,
+          "stopReason": "process_exited",
+          "matchedPattern": false,
+          "logPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s4-City十局耐久\\city-endurance10.log",
+          "logSha256": "9a92079a3023cd4691fba6454565c0720bd79a2417d56dafd5ad72e3258c0cbf"
+        },
+        "evidencePass": true,
+        "completedRounds": 10,
+        "stoppedEarly": false,
+        "failReason": "",
+        "roundCountJson": 10,
+        "roundDoneLogCount": 10,
+        "sceneReloadCount": 9,
+        "wallSec": 3208.79,
+        "evidencePath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s4-City十局耐久\\probe\\city-endurance10-evidence.json",
+        "stalledOrTimeoutRounds": []
+      },
+      "finishedAt": "2026-12-25T21:36:55"
+    },
+    "s5_city_1x": {
+      "pass": true,
+      "wallSec": 1752.0,
+      "result": {
+        "pass": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s5-City1倍速真实整局\\attempt-1",
+            "exitCode": 0,
+            "wallSec": 1750.5,
+            "timedOut": false,
+            "stopReason": "process_exited",
+            "probePass": true,
+            "verifyPass": true,
+            "verifyRc": 0,
+            "failedInternal": [],
+            "failedExternal": [],
+            "rideGameMinutes": 28.959999084472656,
+            "withinDesign20To35GameMin": true,
+            "pass": true
+          }
+        ]
+      },
+      "finishedAt": "2026-12-25T22:06:12"
+    },
+    "s6_mainline": {
+      "pass": true,
+      "wallSec": 76.9,
+      "result": {
+        "pass": true,
+        "exitCode": 0,
+        "wallSec": 76.2,
+        "checksTotal": 35,
+        "checksPassed": 35,
+        "failedChecks": [],
+        "endingCardCount": 7,
+        "endingCards": [
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\09-结局罚款单结算卡.png",
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\10-结局体面的一天结算卡.png",
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-midnight-snack-结算卡.png",
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-no-ride-结算卡.png",
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-ordinary-结算卡.png",
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-push-home-结算卡.png",
+          "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-rough-结算卡.png"
+        ],
+        "outDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe"
+      },
+      "finishedAt": "2026-12-25T22:07:34"
+    },
+    "s7_rotation": {
+      "pass": true,
+      "wallSec": 192.8,
+      "result": {
+        "pass": true,
+        "runs": {
+          "spring": {
+            "attempt": 1,
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\spring-attempt-1",
+            "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\spring-attempt-1\\run-spring.log",
+            "proc": {
+              "exitCode": 1,
+              "wallSec": 92.8,
+              "timedOut": false,
+              "stopReason": "stop_pattern_settled_kill",
+              "matchedPattern": true,
+              "logPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\spring-attempt-1\\run-spring.log",
+              "logSha256": "9cf051d672442debd2a27e0d149c0646def4e471caac092150ee5bfee266ca1a"
+            },
+            "p51RuntimeOk": true,
+            "seq": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "stormThunder": 0,
+            "stormStrike": 0,
+            "guard": true,
+            "inst48": true,
+            "secOk": true,
+            "deployedTo": "E:\\深圳电鸡模拟器\\.build-logs\\win-p51\\run-p51-spring.log"
+          },
+          "storm": {
+            "attempt": 1,
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\storm-attempt-1",
+            "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\storm-attempt-1\\run-storm.log",
+            "proc": {
+              "exitCode": 1,
+              "wallSec": 90.7,
+              "timedOut": false,
+              "stopReason": "stop_pattern_settled_kill",
+              "matchedPattern": true,
+              "logPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\storm-attempt-1\\run-storm.log",
+              "logSha256": "f2be0260993c665c5cf5d463e620aa08ff3c962d758585f056771562e9ed31e8"
+            },
+            "p51RuntimeOk": true,
+            "seq": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "stormThunder": 3,
+            "stormStrike": 14,
+            "guard": true,
+            "inst48": true,
+            "secOk": true,
+            "deployedTo": "E:\\深圳电鸡模拟器\\.build-logs\\win-p51\\run-p51-storm.log"
+          }
+        },
+        "springLog": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\spring-attempt-1\\run-spring.log",
+        "stormLog": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\storm-attempt-1\\run-storm.log"
+      },
+      "finishedAt": "2026-12-25T22:10:51"
+    },
+    "s8_flash_3": {
+      "pass": true,
+      "wallSec": 106.8,
+      "result": {
+        "pass": true,
+        "peakRatios": [
+          1.406,
+          1.4225,
+          1.4155
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-1",
+            "pass": true,
+            "peakRatio": 1.406,
+            "internalPass": true,
+            "flashVerifyPass": true,
+            "exitCode": 0
+          },
+          {
+            "round": 2,
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-2",
+            "pass": true,
+            "peakRatio": 1.4225,
+            "internalPass": true,
+            "flashVerifyPass": true,
+            "exitCode": 0
+          },
+          {
+            "round": 3,
+            "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-3",
+            "pass": true,
+            "peakRatio": 1.4155,
+            "internalPass": true,
+            "flashVerifyPass": true,
+            "exitCode": 0
+          }
+        ]
+      },
+      "finishedAt": "2026-12-25T22:12:43"
+    },
+    "s9_feel_fft_parity": {
+      "pass": true,
+      "wallSec": 158.5,
+      "result": {
+        "pass": true,
+        "steerAudioPass": true,
+        "steerAudioSubChecks": {
+          "leanSmooth": true,
+          "leanReturn": true,
+          "leanRange": true,
+          "speedFeedback": true,
+          "uiSfx": true,
+          "eventCueSfx": true
+        },
+        "steerAudioDetail": "smoothRateMax=144.00deg/s, residual=0.000deg, lowPeak=4.09deg(avg=5.00km/h), highPeak=11.97deg(avg=19.00km/h), sameSteer=0.65, uiSfxDelta=3, eventCueDelta=1, playingDuringEvent=18",
+        "steerAudioDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s9-手感电机FFT与三元parity\\steer-audio",
+        "proc": {
+          "exitCode": 0,
+          "wallSec": 120.2,
+          "timedOut": false,
+          "stopReason": "process_exited",
+          "matchedPattern": false,
+          "logPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s9-手感电机FFT与三元parity\\feel-motor-player.log",
+          "logSha256": "3a70a11ef2029fa850f1737f42ccfb5d787b76ab39406efe652322ce56c124d9"
+        },
+        "fftAnalyzePass": true,
+        "fftJsonPass": true,
+        "fftSummary": {
+          "pass": true,
+          "correlationR": 1.0
+        },
+        "parityOk": true,
+        "parityPassCount": 58,
+        "parityFailCount": 0
+      },
+      "finishedAt": "2026-12-25T22:15:27"
+    },
+    "s10_12event_matrix": {
+      "pass": false,
+      "wallSec": 273.9,
+      "result": {
+        "pass": false,
+        "rc": 1,
+        "archiveDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\12事件UI全矩阵外部真实键鼠取证-20261225-r9hd_final9e",
+        "evPass": null,
+        "bothVerified": null,
+        "passedInteractions": null
+      },
+      "finishedAt": "2026-12-25T22:20:06"
+    },
+    "s11_w4_external": {
+      "pass": false,
+      "wallSec": 502.4,
+      "result": {
+        "pass": false,
+        "rc": 0,
+        "evPass": false,
+        "donePass": false,
+        "secretScanRc": 0,
+        "stepCount": 4,
+        "evidencePath": "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-final9e\\w4-ui-external-evidence.json",
+        "dualFlags": [
+          false,
+          false,
+          false
+        ],
+        "autopilotOn": true
+      },
+      "finishedAt": "2026-12-25T22:28:33"
+    },
+    "s11b_quality_probe": {
+      "pass": true,
+      "wallSec": 212.9,
+      "result": {
+        "pass": true,
+        "checkCount": 79,
+        "passCount": 79,
+        "failedKeys": [],
+        "probeDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe",
+        "exitCode": 0,
+        "wallSec": 212.2
+      },
+      "finishedAt": "2026-12-25T22:32:11"
+    },
+    "s12_review_78": {
+      "pass": false,
+      "wallSec": 4.9,
+      "result": {
+        "pass": false,
+        "passed": 75,
+        "total": 78,
+        "failed": 3,
+        "passedGe75": true,
+        "isoPassed": 75,
+        "failedChecks": [
+          "P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）",
+          "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+          "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在"
+        ],
+        "nonExemptFailures": [
+          "P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）"
+        ],
+        "exemptFailures": [
+          "P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在",
+          "P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在"
+        ],
+        "reviewLatestPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\迭代闭环\\review-latest.json",
+        "reviewLatestSha256": "a297724cdf662223e497bdcccccccffc8a6bcd80f45d0aaf4151129d23e4807b",
+        "dllSha256InStage": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8"
+      },
+      "finishedAt": "2026-12-25T22:32:21"
+    }
+  },
+  "finishedAt": "2026-12-25T22:32:26"
+}

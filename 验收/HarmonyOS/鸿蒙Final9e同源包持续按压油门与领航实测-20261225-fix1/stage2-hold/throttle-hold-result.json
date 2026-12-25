@@ -1,0 +1,98 @@
+{
+  "startedAt": "2026-12-25T23:33:08",
+  "done": true,
+  "emulatorStoppedCleanly": true,
+  "idleGateWaitSec": 0.5,
+  "stage1": {
+    "rc": 0,
+    "installed": true,
+    "stage1Done": true,
+    "failStage": null,
+    "pidAfter30s": "",
+    "signAttempts": [
+      {
+        "ok": true,
+        "stage": "done"
+      }
+    ]
+  },
+  "target": true,
+  "uitestUsageRaw": "Missing parameter. \r\n\r\nUSAGE : \r\nhelp                                                                                  print uiInput usage\r\ndircFling <direction> [velocity] [stepLength] [displayId]                fling in the specified direction\r\n                                                    direction ranges from 0,1,2,3 (left, right, up, down)\r\n                                                           velocity ranges from 200 to 40000, default 600\r\n                                  stepLength defaults to the width or height of the screen divided by 200\r\n                                                             displayId defaults to the default display id\r\nclick/doubleClick/longClick <x> <y> [displayId]                           click on the target coordinates\r\n                                                             displayId defaults to the default display id\r\nswipe/drag <from_x> <from_y> <to_x> <to_y> [velocity] [displayId]                                        \r\n                                                           velocity ranges from 200 to 40000, default 600\r\n                                                             displayId defaults to the default display id\r\nfling <from_x> <from_y> <to_x> <to_y> [velocity] [stepLength] [displayId]                                \r\n                                                           velocity ranges from 200 to 40000, default 600\r\n                                                        stepLength defaults ",
+  "pidAfterStage1BeforeMenu": "",
+  "menuPollLog": [
+    {
+      "elapsedSec": 1.5,
+      "found": true,
+      "tealSmallPx": 39019,
+      "shotSize": 811307
+    }
+  ],
+  "tealMenu": {
+    "w": 2832,
+    "h": 1280,
+    "tealSmallPx": 39019,
+    "found": true,
+    "x": 180,
+    "y": 346
+  },
+  "menuPollElapsedSec": 1.5,
+  "cityPollLog": [
+    {
+      "elapsedSec": 0.9,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 9.0,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 17.3,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 25.4,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 33.6,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 41.8,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 50.0,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 58.1,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "elapsedSec": 66.2,
+      "pillFound": false,
+      "goodPill": false
+    }
+  ],
+  "goodPillVerifiedBeforeThrottle": false,
+  "shotBeforeThrottle": {
+    "file": "C:\\szdq-build\\oh-hold-throttle-final9e-fix1\\stage2-hold\\21-进入City后未按油门.png",
+    "ok": true,
+    "size": 543285
+  },
+  "error": "throttle_pill_not_verified_after_entering_city",
+  "throttleAccelerationVerified": false,
+  "exception": "RuntimeError('throttle_pill_not_verified_after_entering_city')",
+  "huaweiPidsBeforeStop": [
+    19880
+  ]
+}

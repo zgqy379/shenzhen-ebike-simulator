@@ -1,0 +1,377 @@
+{
+  "startedAt": "2026-12-25 23:06:55",
+  "probeVersion": "v3-explicit-open-state-poll-external-sendinput",
+  "steps": [
+    {
+      "label": "mouse_click_slot0_T01",
+      "skipped": false,
+      "detectLagToSendSec": 0.159,
+      "birthCueToSendSec": 0.159,
+      "userIdleBeforeSendSec": 3.91,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "expectedEventId": "T01",
+      "expectedSlotIndex": 0,
+      "expectedMicroId": "MR-T01-01",
+      "peakUsedArray": [
+        false,
+        false,
+        false
+      ],
+      "peakSlotUsed": false,
+      "feedbackSeenDuringPoll": "",
+      "microResponseLogMatches": [],
+      "wrongSlotLogMatches": [],
+      "firstSamples": [
+        {
+          "dtMs": 592,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 664,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 735,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 806,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 877,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 948,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1019,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1090,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        }
+      ],
+      "triggeredDualVerified": false
+    },
+    {
+      "label": "keyboard_digit2_slot1_T01",
+      "skipped": false,
+      "detectLagToSendSec": 0.0797,
+      "birthCueToSendSec": 0.0797,
+      "userIdleBeforeSendSec": 3.91,
+      "screenPoint": [
+        751,
+        467
+      ],
+      "expectedEventId": "T01",
+      "expectedSlotIndex": 1,
+      "expectedMicroId": "MR-T01-02",
+      "peakUsedArray": [
+        false,
+        true,
+        false
+      ],
+      "peakSlotUsed": true,
+      "feedbackSeenDuringPoll": "按了下喇叭，提醒一声。",
+      "microResponseLogMatches": [
+        {
+          "event": "T01",
+          "microId": "MR-T01-02",
+          "action": "鸣笛示警",
+          "outcomeDelta": 0
+        }
+      ],
+      "wrongSlotLogMatches": [],
+      "firstSamples": [
+        {
+          "dtMs": 532,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 603,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 674,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 745,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 817,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 887,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 958,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1029,
+          "used": [
+            false,
+            true,
+            false
+          ],
+          "autoBannerOpen": true
+        }
+      ],
+      "triggeredDualVerified": true
+    },
+    {
+      "label": "mouse_click_next_event_slot0_W01",
+      "skipped": false,
+      "detectLagToSendSec": 0.7971,
+      "birthCueToSendSec": 0.7971,
+      "userIdleBeforeSendSec": 4.56,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "expectedEventId": "W01",
+      "expectedSlotIndex": 0,
+      "expectedMicroId": "MR-W01-01",
+      "peakUsedArray": [
+        false,
+        false,
+        false
+      ],
+      "peakSlotUsed": false,
+      "feedbackSeenDuringPoll": "",
+      "microResponseLogMatches": [],
+      "wrongSlotLogMatches": [],
+      "firstSamples": [
+        {
+          "dtMs": 1031,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1102,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1173,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1244,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1315,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1386,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1457,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        },
+        {
+          "dtMs": 1528,
+          "used": [
+            false,
+            false,
+            false
+          ],
+          "autoBannerOpen": true
+        }
+      ],
+      "triggeredDualVerified": false
+    },
+    {
+      "label": "mouse_click_hud_autopilot_toggle",
+      "screenPoint": [
+        1255,
+        676
+      ],
+      "autopilotOnLogged": false,
+      "sent": true
+    }
+  ],
+  "pass": false,
+  "note": "独立 -fix4 全新目录；不改游戏包与任何通过判据；外部触发为监听新横幅诞生 cue 后轮询状态文件同步并真实 SendInput。",
+  "initialState": {
+    "ok": true,
+    "phase": "ready",
+    "screenW": 1280,
+    "screenH": 720,
+    "eventId": "T01",
+    "autoBannerOpen": true,
+    "microCount": 3,
+    "buttonCount": 3,
+    "used": [
+      false,
+      false,
+      false
+    ],
+    "feedback": "",
+    "btnCenters": [
+      [
+        420.0,
+        382.0
+      ],
+      [
+        640.0,
+        382.0
+      ],
+      [
+        860.0,
+        382.0
+      ]
+    ],
+    "choiceModalOpen": false,
+    "choiceCount": 0,
+    "choicesLeftSec": 3.6,
+    "choiceButtonCount": 0,
+    "choiceBtnCenters": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "summary": {
+    "mouseClickSlot0DualVerified": false,
+    "keyboardDigit2Slot1DualVerified": true,
+    "mouseClickNextEventSlot0DualVerified": false,
+    "hudAutoPilotToggleClickLoggedOn": false
+  },
+  "packageDllSha256": "aaf9b308b7ed0c8ccacd9103457e387701df048a9386ff629548b78926c8e4b8",
+  "packageExeSha256": "8545959283c2394ee85a7b5cc03b5bfea4ac1f8877f1024b4291a80d148ea628",
+  "archiveDir": "验收/Windows/W4微应对真实键鼠取证-20261225-final9e-fix4",
+  "finishedAt": "2026-12-25 23:10:20",
+  "secretScanRc": 0
+}

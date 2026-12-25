@@ -1,0 +1,72 @@
+{
+  "p7": {
+    "cinema": {
+      "ok": true,
+      "fullReviewPass": true,
+      "roundsCompleted": 7,
+      "steadyFpsMedian": 60.0,
+      "steadyDrawCallsMedian": 391,
+      "withinBudget": true,
+      "memGrowth": 21.4,
+      "durationSeconds": 606.0,
+      "errorCount": 0
+    },
+    "balanced": {
+      "ok": true,
+      "fullReviewPass": true,
+      "roundsCompleted": 7,
+      "steadyFpsMedian": 45.0,
+      "steadyDrawCallsMedian": 214,
+      "withinBudget": true,
+      "memGrowth": 17.3,
+      "durationSeconds": 605.9,
+      "errorCount": 0
+    },
+    "smooth": {
+      "ok": true,
+      "fullReviewPass": false,
+      "roundsCompleted": 7,
+      "steadyFpsMedian": 30.0,
+      "steadyDrawCallsMedian": 137,
+      "withinBudget": false,
+      "memGrowth": 22.3,
+      "durationSeconds": 605.7,
+      "errorCount": 0
+    }
+  },
+  "p72": {
+    "cinema": {
+      "ok": true,
+      "fullReviewPass": true,
+      "roundsCompleted": 7,
+      "steadyFpsMedian": 60.0,
+      "steadyDrawCallsMedian": 369,
+      "withinBudget": true,
+      "memGrowth": 9.7,
+      "durationSeconds": 605.9,
+      "errorCount": 0
+    },
+    "balanced": {
+      "ok": true,
+      "fullReviewPass": true,
+      "roundsCompleted": 7,
+      "steadyFpsMedian": 45.0,
+      "steadyDrawCallsMedian": 215,
+      "withinBudget": true,
+      "memGrowth": 7.5,
+      "durationSeconds": 605.8,
+      "errorCount": 0
+    },
+    "smooth": {
+      "ok": true,
+      "fullReviewPass": false,
+      "roundsCompleted": 7,
+      "steadyFpsMedian": 30.0,
+      "steadyDrawCallsMedian": 136,
+      "withinBudget": false,
+      "memGrowth": 4.7,
+      "durationSeconds": 605.7,
+      "errorCount": 0
+    }
+  }
+}

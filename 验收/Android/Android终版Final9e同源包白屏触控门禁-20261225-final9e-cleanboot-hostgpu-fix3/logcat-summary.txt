@@ -1,0 +1,448 @@
+12-25 17:13:15.575  3475  3492 I Tuanjie : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-25 17:13:15.904  3475  3492 I Tuanjie : SystemInfo CPU = x86-64, Cores = 4, Memory = 3914mb
+12-25 17:13:15.904  3475  3492 I Tuanjie : ApplicationInfo com.szdq.shenzhenebike version 0.1.0
+12-25 17:13:15.904  3475  3492 I Tuanjie : Built from 'tuanjie/1.11/staging' branch, Version '2022.3.62t20 (cb1d03ff0a43)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'x86_64', Stripping 'Disabled'
+12-25 17:13:16.264  3475  3492 I Tuanjie : License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-25 17:13:16.265  3475  3492 I Tuanjie : Company Name: SZDQ Studio
+12-25 17:13:16.265  3475  3492 I Tuanjie : Product Name: 深圳电鸡模拟器
+12-25 17:13:16.388  3475  3492 D Tuanjie :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored
+12-25 17:13:16.388  3475  3492 D Tuanjie : _handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-25 17:13:16.654  3475  3492 I Tuanjie : License hash: '1c933b14d8fb920b49ed355ca038c743755c7bf53e9d1c2abacaad66aecb568037cc7d274823ad55'
+12-25 17:13:17.471  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:17.471  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.471  3475  3492 I Tuanjie : 
+12-25 17:13:17.472  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:17.472  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.472  3475  3492 I Tuanjie : 
+12-25 17:13:17.473  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:17.473  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.473  3475  3492 I Tuanjie : 
+12-25 17:13:17.474  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:17.474  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.474  3475  3492 I Tuanjie : 
+12-25 17:13:17.475  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:17.475  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.475  3475  3492 I Tuanjie : 
+12-25 17:13:17.476  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:17.476  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.476  3475  3492 I Tuanjie : 
+12-25 17:13:17.477  3475  3492 I Tuanjie : [M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+12-25 17:13:17.477  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:17.477  3475  3492 I Tuanjie : 
+12-25 17:13:17.480  3475  3492 I Tuanjie : [RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-25 17:13:17.480  3475  3492 I Tuanjie : SZDQ.Characters.RiderRig:Bind()
+12-25 17:13:17.480  3475  3492 I Tuanjie : 
+12-25 17:13:18.314  3475  3492 I Tuanjie : [Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+12-25 17:13:18.314  3475  3492 I Tuanjie : AudioDirector:Initialize()
+12-25 17:13:18.314  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:18.314  3475  3492 I Tuanjie : AudioDirector:Ensure()
+12-25 17:13:18.314  3475  3492 I Tuanjie : 
+12-25 17:13:18.315  3475  3492 I Tuanjie : [Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+12-25 17:13:18.315  3475  3492 I Tuanjie : AudioDirector:Initialize()
+12-25 17:13:18.315  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:18.315  3475  3492 I Tuanjie : AudioDirector:Ensure()
+12-25 17:13:18.315  3475  3492 I Tuanjie : 
+12-25 17:13:18.316  3475  3492 I Tuanjie : [Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+12-25 17:13:18.316  3475  3492 I Tuanjie : AudioDirector:Initialize()
+12-25 17:13:18.316  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:18.316  3475  3492 I Tuanjie : AudioDirector:Ensure()
+12-25 17:13:18.316  3475  3492 I Tuanjie : 
+12-25 17:13:18.316  3475  3492 I Tuanjie : [Audio] takeover ambient (old AmbientSoundscape suppressed)
+12-25 17:13:18.753  3475  3492 I Tuanjie : [CinematicLook] W3 instancing disabled by GpuInstancingPolicy for 70 materials, extraCleaned=0 (api=OpenGLES3, using SRP Batcher)
+12-25 17:13:18.753  3475  3492 I Tuanjie : CinematicLook:Apply()
+12-25 17:13:18.753  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:18.753  3475  3492 I Tuanjie : 
+12-25 17:13:18.758  3475  3492 I Tuanjie : [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-25 17:13:18.758  3475  3492 I Tuanjie : CinematicLook:Apply()
+12-25 17:13:18.758  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:18.758  3475  3492 I Tuanjie : 
+12-25 17:13:18.762  3475  3492 I Tuanjie : [WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+12-25 17:13:18.763  3475  3492 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=bootstrap changedMaterials=0 api=OpenGLES3 srpBatcher=False instancingArraySizeAvoided
+12-25 17:13:18.763  3475  3492 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 17:13:18.763  3475  3492 I Tuanjie : 
+12-25 17:13:18.765  3475  3492 I Tuanjie : [Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+12-25 17:13:18.765  3475  3492 I Tuanjie : GraphicsQualityDirector:LoadCatalog()
+12-25 17:13:18.765  3475  3492 I Tuanjie : GraphicsQualityDirector:InitFromArgs(String)
+12-25 17:13:18.765  3475  3492 I Tuanjie : GraphicsQualityDirector:Bootstrap()
+12-25 17:13:18.765  3475  3492 I Tuanjie : 
+12-25 17:13:18.768  3475  3492 I Tuanjie : [Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics),vramMB=1024,integrated=True)) pipeline=URP_Balanced
+12-25 17:13:18.768  3475  3492 I Tuanjie : GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-25 17:13:18.768  3475  3492 I Tuanjie : GraphicsQualityDirector:InitFromArgs(String)
+12-25 17:13:18.768  3475  3492 I Tuanjie : GraphicsQualityDirector:Bootstrap()
+12-25 17:13:18.768  3475  3492 I Tuanjie : 
+12-25 17:13:18.773  3475  3492 I Tuanjie : [M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+12-25 17:13:19.491  3475  3492 I Tuanjie : [Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+12-25 17:13:19.491  3475  3492 I Tuanjie : M0Pedestrians:Build()
+12-25 17:13:19.491  3475  3492 I Tuanjie : M0Pedestrians:Ensure()
+12-25 17:13:19.491  3475  3492 I Tuanjie : 
+12-25 17:13:19.497  3475  3492 I Tuanjie : [Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)
+12-25 17:13:19.497  3475  3492 I Tuanjie : M0Pedestrians:Build()
+12-25 17:13:19.497  3475  3492 I Tuanjie : M0Pedestrians:Ensure()
+12-25 17:13:19.497  3475  3492 I Tuanjie : 
+12-25 17:13:19.504  3475  3492 I Tuanjie : [TouchControls] created IMGUI top touch layer isMobile=True screen=1280x720 dpi=320
+12-25 17:13:19.504  3475  3492 I Tuanjie : M0TouchControls:Awake()
+12-25 17:13:19.504  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:19.504  3475  3492 I Tuanjie : 
+12-25 17:13:19.505  3475  3492 I Tuanjie : [MenuP11] bootstrap dir= argc=1 env=
+12-25 17:13:19.534  3475  3492 I Tuanjie : [Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+12-25 17:13:19.534  3475  3492 I Tuanjie : SectionDirector:UpdateSection(Boolean)
+12-25 17:13:19.534  3475  3492 I Tuanjie : SectionDirector:Init(RiderController)
+12-25 17:13:19.534  3475  3492 I Tuanjie : SectionDirector:Ensure(RiderController)
+12-25 17:13:19.534  3475  3492 I Tuanjie : 
+12-25 17:13:19.534  3475  3492 I Tuanjie : [Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+12-25 17:13:19.568  3475  3492 I Tuanjie : [M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+12-25 17:13:19.568  3475  3492 I Tuanjie : M0RoadPolish:Apply()
+12-25 17:13:19.568  3475  3492 I Tuanjie : 
+12-25 17:13:19.571  3475  3492 I Tuanjie : [MenuP10] main menu ready items=开始骑行 | 角色与载具 | 见闻录与存档码 | 设置 | 退出游戏
+12-25 17:13:19.571  3475  3492 I Tuanjie : GameMenuController:Start()
+12-25 17:13:19.571  3475  3492 I Tuanjie : 
+12-25 17:13:19.677  3475  3492 I Tuanjie : [Events] 事件系统就绪：1 个事件，配置错误 0 条
+12-25 17:13:19.677  3475  3492 I Tuanjie : SZDQ.Events.EventDirectorModule:Initialize(GameContext)
+12-25 17:13:19.677  3475  3492 I Tuanjie : SZDQ.Game.GameBootstrap:InitializeModules()
+12-25 17:13:19.677  3475  3492 I Tuanjie : SZDQ.Game.GameBootstrap:CompleteInitialization(ConfigCatalog)
+12-25 17:13:19.677  3475  3492 I Tuanjie : M0EventRideBridge:CreateDirector()
+12-25 17:13:19.677  3475  3492 I Tuanjie : M0EventRideBridge:Start()
+12-25 17:13:19.677  3475  3492 I Tuanjie : 
+12-25 17:13:19.677  3475  3492 I Tuanjie : [M0Loop] GameBootstrap 状态 Running，配置文档 41 / 条目 251 / 错误 0，事件目录 1 个（过滤器 R01）
+12-25 17:13:19.707  3475  3492 I Tuanjie : [M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+12-25 17:13:19.710  3475  3492 I Tuanjie : [Quality] first-frame realtime=3.00s tier=balanced mode=auto
+12-25 17:13:19.710  3475  3492 I Tuanjie : GraphicsQualityDirector:Update()
+12-25 17:13:19.710  3475  3492 I Tuanjie : 
+12-25 17:13:19.710  3475  3492 I Tuanjie : [Quality] auto-benchmark hitch frameMs=2852 skipped
+12-25 17:13:19.711  3475  3492 I Tuanjie : [Audio] masterGuardProcessing(frames=67584, sampleRate=48000, peakReductionDb=0.00)
+12-25 17:13:19.711  3475  3492 I Tuanjie : AudioDirector:Update()
+12-25 17:13:19.711  3475  3492 I Tuanjie : 
+12-25 17:13:19.752  3475  3492 I Tuanjie : [HDDetail] BoneGlove Left: wrist=(3.737, 1.473, 3.737) f1=(3.641, 1.471, 3.729) f3=(3.581, 1.471, 3.729) fore=(3.986, 1.473, 3.737) jCnt=3
+12-25 17:13:19.752  3475  3492 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 17:13:19.752  3475  3492 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 17:13:19.752  3475  3492 I Tuanjie : 
+12-25 17:13:19.753  3475  3492 I Tuanjie : [HDDetail] BoneGlove Right: wrist=(5.063, 1.471, 3.752) f1=(5.158, 1.469, 3.743) f3=(5.219, 1.469, 3.743) fore=(4.824, 1.472, 3.752) jCnt=3
+12-25 17:13:19.753  3475  3492 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 17:13:19.753  3475  3492 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 17:13:19.753  3475  3492 I Tuanjie : 
+12-25 17:13:19.824  3475  3492 I Tuanjie : [HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3.74, 1.47, 3.74) footL=(4.31, 0.13, 3.76)
+12-25 17:13:19.824  3475  3492 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 17:13:19.824  3475  3492 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 17:13:19.824  3475  3492 I Tuanjie : 
+12-25 17:13:19.834  3475  3492 I Tuanjie : [AILod] tier=1 fullCars=0 proxyCars=10 proxyMeshTris=296 allProxy
+12-25 17:13:19.834  3475  3492 I Tuanjie : NpcVisualLod:ApplyCars(Boolean, Single)
+12-25 17:13:19.834  3475  3492 I Tuanjie : 
+12-25 17:13:19.835  3475  3492 I Tuanjie : [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+12-25 17:13:19.835  3475  3492 I Tuanjie : SZDQ.Characters.RiderRig:LateUpdate()
+12-25 17:13:19.835  3475  3492 I Tuanjie : 
+12-25 17:13:20.147  3475  3492 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=1 size=1024x32 post=True hdr=True pipe=URP_Balanced
+12-25 17:13:20.147  3475  3492 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 17:13:20.147  3475  3492 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 17:13:20.147  3475  3492 I Tuanjie : 
+12-25 17:13:24.547  3475  3492 I Tuanjie : [Quality] auto-benchmark fps=9.9 seconds=3.02 frames=30 picked=smooth
+12-25 17:13:24.549  3475  3492 I Tuanjie : [Quality] apply tier=smooth display=流畅 mode=auto target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics),vramMB=1024,integrated=True)) pipeline=URP_Smooth
+12-25 17:13:24.549  3475  3492 I Tuanjie : GraphicsQualityDirector:ApplyTier(QualityTier, Boolean)
+12-25 17:13:24.549  3475  3492 I Tuanjie : GraphicsQualityDirector:Update()
+12-25 17:13:24.549  3475  3492 I Tuanjie : 
+12-25 17:13:24.551  3475  3492 I Tuanjie : [M1-PERF] fps=9.9 frameMs=100.56 drawCalls=491 triangles=799782 p99Ms=233.33 low1Fps=4.3 maxMs=233.3
+12-25 17:13:24.551  3475  3492 I Tuanjie : M1PerfStats:Update()
+12-25 17:13:24.551  3475  3492 I Tuanjie : 
+12-25 17:13:24.553  3475  3492 I Tuanjie : [Quality] M0_QualityBlobShadows active targets=25 mergedDrawCalls=1
+12-25 17:13:24.553  3475  3492 I Tuanjie : QualityBlobShadowRig:LateUpdate()
+12-25 17:13:24.553  3475  3492 I Tuanjie : 
+12-25 17:13:24.554  3475  3492 I Tuanjie : [AILod] tier=2 fullCars=0 proxyCars=10 proxyMeshTris=296 allProxy
+12-25 17:13:24.554  3475  3492 I Tuanjie : NpcVisualLod:ApplyCars(Boolean, Single)
+12-25 17:13:24.554  3475  3492 I Tuanjie : 
+12-25 17:13:24.585  3475  3492 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=2 totalTargetWrites=2 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 17:13:24.585  3475  3492 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 17:13:24.585  3475  3492 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 17:13:24.585  3475  3492 I Tuanjie : 
+12-25 17:13:27.574  3475  3492 I Tuanjie : [M1-PERF] fps=11.5 frameMs=86.67 drawCalls=402 triangles=389404 p99Ms=233.33 low1Fps=4.3 maxMs=233.3
+12-25 17:13:30.573  3475  3492 I Tuanjie : [M1-PERF] fps=12.0 frameMs=83.33 drawCalls=402 triangles=389404 p99Ms=166.67 low1Fps=6.0 maxMs=166.7
+12-25 17:13:31.895  3475  3492 I Tuanjie : [MenuP10] start city
+12-25 17:13:32.029  3475  3492 I Tuanjie : [Audio] master guard(ChaseCamera, frames=659456, peakReductionDb=0.00)
+12-25 17:13:32.037  3475  3492 W Tuanjie : [Events] 写证据失败（不影响结算）：Access to the path '/data/app/~~YAVPuy8r_dJGE_gDvJ0KQA==/com.szdq.shenzhenebike-qtUMVG5DQicIseXgLWjCjQ==/Logs' is denied.
+12-25 17:13:32.037  3475  3492 W Tuanjie : SZDQ.Game.GameBootstrap:OnDestroy()
+12-25 17:13:32.037  3475  3492 W Tuanjie : 
+12-25 17:13:32.042  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:32.042  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.042  3475  3492 I Tuanjie : 
+12-25 17:13:32.043  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:32.043  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.043  3475  3492 I Tuanjie : 
+12-25 17:13:32.044  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:32.044  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.044  3475  3492 I Tuanjie : 
+12-25 17:13:32.045  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:32.045  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.045  3475  3492 I Tuanjie : 
+12-25 17:13:32.046  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:32.046  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.046  3475  3492 I Tuanjie : 
+12-25 17:13:32.047  3475  3492 I Tuanjie : [M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+12-25 17:13:32.047  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.047  3475  3492 I Tuanjie : 
+12-25 17:13:32.048  3475  3492 I Tuanjie : [M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+12-25 17:13:32.048  3475  3492 I Tuanjie : M0ScooterAnimator:Bind(RiderController, AICruiser)
+12-25 17:13:32.048  3475  3492 I Tuanjie : 
+12-25 17:13:32.049  3475  3492 I Tuanjie : [RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+12-25 17:13:32.049  3475  3492 I Tuanjie : SZDQ.Characters.RiderRig:Bind()
+12-25 17:13:32.049  3475  3492 I Tuanjie : 
+12-25 17:13:32.072  3475  3492 I Tuanjie : [CinematicLook] W3 instancing disabled by GpuInstancingPolicy for 71 materials, extraCleaned=20 (api=OpenGLES3, using SRP Batcher)
+12-25 17:13:32.072  3475  3492 I Tuanjie : CinematicLook:Apply()
+12-25 17:13:32.072  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:32.072  3475  3492 I Tuanjie : 
+12-25 17:13:32.074  3475  3492 I Tuanjie : [CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+12-25 17:13:32.074  3475  3492 I Tuanjie : CinematicLook:Apply()
+12-25 17:13:32.074  3475  3492 I Tuanjie : UnityEngine.GameObject:AddComponent()
+12-25 17:13:32.074  3475  3492 I Tuanjie : 
+12-25 17:13:32.075  3475  3492 I Tuanjie : [MenuP10] city layer reloaded
+12-25 17:13:32.075  3475  3492 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=sceneLoaded:M0Demo changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 17:13:32.091  3475  3492 I Tuanjie : [M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+12-25 17:13:32.091  3475  3492 I Tuanjie : M0RoadPolish:Apply()
+12-25 17:13:32.091  3475  3492 I Tuanjie : 
+12-25 17:13:32.097  3475  3492 I Tuanjie : [City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+12-25 17:13:32.097  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.097  3475  3492 I Tuanjie : 
+12-25 17:13:32.154  3475  3492 I Tuanjie : [City] skipped intrusive OSM buildings near corridor: 8
+12-25 17:13:32.154  3475  3492 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 17:13:32.154  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.154  3475  3492 I Tuanjie : 
+12-25 17:13:32.196  3475  3492 I Tuanjie : [City] street wall generated: blocks=1271 shopfrontBays=3286
+12-25 17:13:32.196  3475  3492 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 17:13:32.196  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.196  3475  3492 I Tuanjie : 
+12-25 17:13:32.225  3475  3492 I Tuanjie : [City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+12-25 17:13:32.225  3475  3492 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 17:13:32.225  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.225  3475  3492 I Tuanjie : 
+12-25 17:13:32.338  3475  3492 I Tuanjie : [City] static world colliders created: 5471 root=City_Colliders
+12-25 17:13:32.338  3475  3492 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 17:13:32.338  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.338  3475  3492 I Tuanjie : 
+12-25 17:13:32.339  3475  3492 I Tuanjie : [City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+12-25 17:13:32.339  3475  3492 I Tuanjie : CitySceneGenerator:Generate(Transform, CityRouteData)
+12-25 17:13:32.339  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.339  3475  3492 I Tuanjie : 
+12-25 17:13:32.522  3475  3492 I Tuanjie : [CityP9] shop stalls built=7
+12-25 17:13:32.522  3475  3492 I Tuanjie : CityInteractionDirector:BuildShopStalls()
+12-25 17:13:32.522  3475  3492 I Tuanjie : CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-25 17:13:32.522  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:32.522  3475  3492 I Tuanjie : 
+12-25 17:13:33.187  3475  3492 I Tuanjie : [CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+12-25 17:13:33.187  3475  3492 I Tuanjie : CityStreetLife:Build()
+12-25 17:13:33.187  3475  3492 I Tuanjie : CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-25 17:13:33.187  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:33.187  3475  3492 I Tuanjie : 
+12-25 17:13:33.188  3475  3492 I Tuanjie : [CityP9] interaction ready shops=7 stalls=7 dashboard=True save=/storage/emulated/0/Android/data/com.szdq.shenzhenebike/files/city_best_p9.json tour=False
+12-25 17:13:33.188  3475  3492 I Tuanjie : CityInteractionDirector:Init(CityModeDirector, RiderController)
+12-25 17:13:33.188  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:33.188  3475  3492 I Tuanjie : 
+12-25 17:13:33.236  3475  3492 I Tuanjie : [CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+12-25 17:13:33.236  3475  3492 I Tuanjie : CityMainlineDirector:Init(CityModeDirector, RiderController, CityInteractionDirector)
+12-25 17:13:33.236  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:33.236  3475  3492 I Tuanjie : 
+12-25 17:13:33.252  3475  3492 I Tuanjie : [City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=False timescale=1
+12-25 17:13:33.252  3475  3492 I Tuanjie : CityModeDirector:Build()
+12-25 17:13:33.252  3475  3492 I Tuanjie : 
+12-25 17:13:33.270  3475  3492 I Tuanjie : [CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+12-25 17:13:33.270  3475  3492 I Tuanjie : CityStreetShopExtEnhancer:TryBuild(CityModeDirector, Transform)
+12-25 17:13:33.270  3475  3492 I Tuanjie : 
+12-25 17:13:33.283  3475  3492 I Tuanjie : [HDDetail] BoneGlove Left: wrist=(3062.715, 1.472, 277.242) f1=(3062.704, 1.470, 277.147) f3=(3062.691, 1.470, 277.087) fore=(3062.766, 1.472, 277.486) jCnt=3
+12-25 17:13:33.283  3475  3492 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 17:13:33.283  3475  3492 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 17:13:33.283  3475  3492 I Tuanjie : 
+12-25 17:13:33.284  3475  3492 I Tuanjie : [HDDetail] BoneGlove Right: wrist=(3062.972, 1.472, 278.543) f1=(3063.000, 1.470, 278.635) f3=(3063.013, 1.470, 278.694) fore=(3062.923, 1.472, 278.309) jCnt=3
+12-25 17:13:33.284  3475  3492 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 17:13:33.284  3475  3492 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 17:13:33.284  3475  3492 I Tuanjie : 
+12-25 17:13:33.349  3475  3492 I Tuanjie : [HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.72, 1.47, 277.24) footL=(3062.80, 0.13, 277.81)
+12-25 17:13:33.349  3475  3492 I Tuanjie : HeroModelDetailEnhancer:ApplyToVisualRoot(Transform)
+12-25 17:13:33.349  3475  3492 I Tuanjie : HeroModelDetailEnhancer:Update()
+12-25 17:13:33.349  3475  3492 I Tuanjie : 
+12-25 17:13:33.350  3475  3492 I Tuanjie : [TouchControls] rects guiPx screen=(1280,720) throttleRect=(1116,558,1262,704) brakeRect=(978,580,1102,704) leftRect=(516,588,632,704) rightRect=(644,588,760,704) shopRect=(1147,478,1231,546) | throttleCenter=(1189,631) brakeCenter=(1040,642) leftCenter=(574,646) rightCenter=(702,646) shopCenter=(1189,512)
+12-25 17:13:33.350  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:33.350  3475  3492 I Tuanjie : 
+12-25 17:13:33.376  3475  3492 I Tuanjie : [CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+12-25 17:13:33.376  3475  3492 I Tuanjie : CityShopfrontEnhancer:TryApply()
+12-25 17:13:33.376  3475  3492 I Tuanjie : CityShopfrontEnhancer:Update()
+12-25 17:13:33.376  3475  3492 I Tuanjie : 
+12-25 17:13:33.761  3475  3492 I Tuanjie : [CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)
+12-25 17:13:33.761  3475  3492 I Tuanjie : CityHighDetailEnhancer:BuildTrees(CityModeDirector)
+12-25 17:13:33.761  3475  3492 I Tuanjie : CityHighDetailEnhancer:TryApply()
+12-25 17:13:33.761  3475  3492 I Tuanjie : CityHighDetailEnhancer:Update()
+12-25 17:13:33.761  3475  3492 I Tuanjie : 
+12-25 17:13:33.771  3475  3492 I Tuanjie : [CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+12-25 17:13:33.771  3475  3492 I Tuanjie : CityHighDetailEnhancer:RebuildRelief(Vector3)
+12-25 17:13:33.771  3475  3492 I Tuanjie : CityHighDetailEnhancer:TryApply()
+12-25 17:13:33.771  3475  3492 I Tuanjie : CityHighDetailEnhancer:Update()
+12-25 17:13:33.771  3475  3492 I Tuanjie : 
+12-25 17:13:33.771  3475  3492 I Tuanjie : [CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+12-25 17:13:33.790  3475  3492 I Tuanjie : [CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+12-25 17:13:33.790  3475  3492 I Tuanjie : CityTrafficEnhancer:TryApply(CityModeDirector)
+12-25 17:13:33.790  3475  3492 I Tuanjie : 
+12-25 17:13:33.792  3475  3492 I Tuanjie : [RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.028, handErrR=0.014, footErrL=0.000, footErrR=0.000)
+12-25 17:13:33.792  3475  3492 I Tuanjie : SZDQ.Characters.RiderRig:LateUpdate()
+12-25 17:13:33.792  3475  3492 I Tuanjie : 
+12-25 17:13:33.806  3475  3492 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=1 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 17:13:33.806  3475  3492 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 17:13:33.806  3475  3492 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 17:13:33.806  3475  3492 I Tuanjie : 
+12-25 17:13:34.043  3475  3492 I Tuanjie : [CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+12-25 17:13:34.043  3475  3492 I Tuanjie : CityHighDetailEnhancer:RebuildRelief(Vector3)
+12-25 17:13:34.043  3475  3492 I Tuanjie : 
+12-25 17:13:34.045  3475  3492 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+1s changedMaterials=2 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 17:13:34.045  3475  3492 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 17:13:34.045  3475  3492 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 17:13:34.045  3475  3492 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 17:13:34.045  3475  3492 I Tuanjie : 
+12-25 17:13:34.322  3475  3492 I Tuanjie : [CityHD] 近景立面几何：17 栋 / tris=30612 (trim=11892 frame=17436 ac=1284)
+12-25 17:13:34.322  3475  3492 I Tuanjie : CityHighDetailEnhancer:RebuildRelief(Vector3)
+12-25 17:13:34.322  3475  3492 I Tuanjie : 
+12-25 17:13:34.909  3475  3492 I Tuanjie : [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/14 fps=12.0 dc=402 tri=389404
+12-25 17:13:34.909  3475  3492 I Tuanjie : CityModeDirector:Update()
+12-25 17:13:34.909  3475  3492 I Tuanjie : 
+12-25 17:13:34.910  3475  3492 I Tuanjie : [M0-FPS] 0.0 fps
+12-25 17:13:34.910  3475  3492 I Tuanjie : M0Hud:Update()
+12-25 17:13:34.910  3475  3492 I Tuanjie : 
+12-25 17:13:36.060  3475  3492 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+3s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 17:13:36.060  3475  3492 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 17:13:36.060  3475  3492 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 17:13:36.060  3475  3492 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 17:13:36.060  3475  3492 I Tuanjie : 
+12-25 17:13:37.086  3475  3492 I Tuanjie : [M1-PERF] fps=15.5 frameMs=64.54 drawCalls=394 triangles=429388 p99Ms=133.33 low1Fps=7.5 maxMs=133.3
+12-25 17:13:37.086  3475  3492 I Tuanjie : M1PerfStats:Update()
+12-25 17:13:37.086  3475  3492 I Tuanjie : 
+12-25 17:13:37.973  3475  3492 I Tuanjie : [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/62 fps=15.5 dc=394 tri=429388
+12-25 17:13:37.973  3475  3492 I Tuanjie : CityModeDirector:Update()
+12-25 17:13:37.973  3475  3492 I Tuanjie : 
+12-25 17:13:37.974  3475  3492 I Tuanjie : [M0-FPS] 15.3 fps
+12-25 17:13:37.974  3475  3492 I Tuanjie : M0Hud:Update()
+12-25 17:13:37.974  3475  3492 I Tuanjie : 
+12-25 17:13:39.866  3475  3492 I Tuanjie : [TouchButton] throttleEdge down=1 t=5.95 cityActive=True
+12-25 17:13:39.866  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:39.866  3475  3492 I Tuanjie : 
+12-25 17:13:39.867  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=0.00 distM=0.00 battery=40.0 cityActive=True
+12-25 17:13:39.867  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:39.867  3475  3492 I Tuanjie : 
+12-25 17:13:40.105  3475  3492 I Tuanjie : [M1-PERF] fps=14.5 frameMs=68.94 drawCalls=378 triangles=403760 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-25 17:13:40.105  3475  3492 I Tuanjie : M1PerfStats:Update()
+12-25 17:13:40.105  3475  3492 I Tuanjie : 
+12-25 17:13:40.408  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=2.40 distM=0.17 battery=40.0 cityActive=True
+12-25 17:13:40.408  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:40.408  3475  3492 I Tuanjie : 
+12-25 17:13:40.914  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=4.62 distM=0.65 battery=40.0 cityActive=True
+12-25 17:13:40.914  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:40.914  3475  3492 I Tuanjie : 
+12-25 17:13:41.056  3475  3492 I Tuanjie : [City] prog s=40.8 rem=7732.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=5.2 auto=False finished=False off=0/108 fps=14.5 dc=378 tri=403760
+12-25 17:13:41.056  3475  3492 I Tuanjie : CityModeDirector:Update()
+12-25 17:13:41.056  3475  3492 I Tuanjie : 
+12-25 17:13:41.056  3475  3492 I Tuanjie : [M0-FPS] 14.3 fps
+12-25 17:13:41.056  3475  3492 I Tuanjie : M0Hud:Update()
+12-25 17:13:41.065  3475  3492 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+8s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 17:13:41.065  3475  3492 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 17:13:41.065  3475  3492 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 17:13:41.065  3475  3492 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 17:13:41.065  3475  3492 I Tuanjie : 
+12-25 17:13:41.392  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=6.84 distM=1.45 battery=40.0 cityActive=True
+12-25 17:13:41.392  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:41.392  3475  3492 I Tuanjie : 
+12-25 17:13:41.940  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=9.16 distM=2.59 battery=40.0 cityActive=True
+12-25 17:13:41.940  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:41.940  3475  3492 I Tuanjie : 
+12-25 17:13:42.469  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=11.56 distM=4.14 battery=40.0 cityActive=True
+12-25 17:13:42.469  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:42.469  3475  3492 I Tuanjie : 
+12-25 17:13:43.001  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=13.96 distM=6.05 battery=40.0 cityActive=True
+12-25 17:13:43.001  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:43.001  3475  3492 I Tuanjie : 
+12-25 17:13:43.143  3475  3492 I Tuanjie : [M1-PERF] fps=14.2 frameMs=70.54 drawCalls=434 triangles=436306 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-25 17:13:43.143  3475  3492 I Tuanjie : M1PerfStats:Update()
+12-25 17:13:43.143  3475  3492 I Tuanjie : 
+12-25 17:13:43.538  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=8.18 battery=40.0 cityActive=True
+12-25 17:13:43.538  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:43.538  3475  3492 I Tuanjie : 
+12-25 17:13:43.836  3475  3492 I Tuanjie : [GlesLutSafe] production cpuLut active drawnTargets=1 totalTargetWrites=144 size=1024x32 post=True hdr=True pipe=URP_Smooth
+12-25 17:13:43.836  3475  3492 I Tuanjie : GlesLutSafeGradingPass:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteRenderPass(ScriptableRenderContext, ScriptableRenderPass, RenderingData&)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:ExecuteBlock(Int32, RenderBlocks&, ScriptableRenderContext, RenderingData&, Boolean)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.ScriptableRenderer:Execute(ScriptableRenderContext, RenderingData&)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera(ScriptableRenderContext, CameraData&, List`1)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack(ScriptableRenderContext, Camera, List`1)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render(ScriptableRenderContext, List`1)
+12-25 17:13:43.836  3475  3492 I Tuanjie : UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal(RenderPipelineAsset, IntPtr, Object)
+12-25 17:13:43.836  3475  3492 I Tuanjie : 
+12-25 17:13:44.066  3475  3492 I Tuanjie : [City] prog s=50.5 rem=7723.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=15.0 auto=False finished=False off=0/148 fps=14.2 dc=434 tri=436306
+12-25 17:13:44.066  3475  3492 I Tuanjie : CityModeDirector:Update()
+12-25 17:13:44.066  3475  3492 I Tuanjie : 
+12-25 17:13:44.068  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=10.43 battery=39.9 cityActive=True
+12-25 17:13:44.068  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:44.068  3475  3492 I Tuanjie : 
+12-25 17:13:44.069  3475  3492 I Tuanjie : [M0-FPS] 15.5 fps
+12-25 17:13:44.069  3475  3492 I Tuanjie : M0Hud:Update()
+12-25 17:13:44.069  3475  3492 I Tuanjie : 
+12-25 17:13:44.570  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=12.51 battery=39.9 cityActive=True
+12-25 17:13:44.570  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:44.570  3475  3492 I Tuanjie : 
+12-25 17:13:45.091  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=14.76 battery=39.9 cityActive=True
+12-25 17:13:45.091  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:45.091  3475  3492 I Tuanjie : 
+12-25 17:13:45.594  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=16.84 battery=39.9 cityActive=True
+12-25 17:13:45.594  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:45.594  3475  3492 I Tuanjie : 
+12-25 17:13:46.090  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=18.92 battery=39.9 cityActive=True
+12-25 17:13:46.090  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:46.090  3475  3492 I Tuanjie : 
+12-25 17:13:46.161  3475  3492 I Tuanjie : [M1-PERF] fps=13.5 frameMs=73.98 drawCalls=445 triangles=430994 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-25 17:13:46.161  3475  3492 I Tuanjie : M1PerfStats:Update()
+12-25 17:13:46.161  3475  3492 I Tuanjie : 
+12-25 17:13:46.594  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=21.01 battery=39.9 cityActive=True
+12-25 17:13:46.594  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:46.594  3475  3492 I Tuanjie : 
+12-25 17:13:47.144  3475  3492 I Tuanjie : [City] prog s=63.2 rem=7710.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=15.0 auto=False finished=False off=0/190 fps=13.5 dc=445 tri=430994
+12-25 17:13:47.144  3475  3492 I Tuanjie : CityModeDirector:Update()
+12-25 17:13:47.144  3475  3492 I Tuanjie : 
+12-25 17:13:47.145  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=23.17 battery=39.9 cityActive=True
+12-25 17:13:47.145  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:47.145  3475  3492 I Tuanjie : 
+12-25 17:13:47.145  3475  3492 I Tuanjie : [M0-FPS] 14.1 fps
+12-25 17:13:47.145  3475  3492 I Tuanjie : M0Hud:Update()
+12-25 17:13:47.670  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=25.42 battery=39.9 cityActive=True
+12-25 17:13:47.670  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:47.670  3475  3492 I Tuanjie : 
+12-25 17:13:48.125  3475  3492 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+15s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided
+12-25 17:13:48.125  3475  3492 I Tuanjie : GpuInstancingPolicyRuntime:Sweep(String)
+12-25 17:13:48.125  3475  3492 I Tuanjie : <DeferredSweeps>d__6:MoveNext()
+12-25 17:13:48.125  3475  3492 I Tuanjie : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-25 17:13:48.125  3475  3492 I Tuanjie : 
+12-25 17:13:48.192  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=27.50 battery=39.9 cityActive=True
+12-25 17:13:48.192  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:48.192  3475  3492 I Tuanjie : 
+12-25 17:13:48.724  3475  3492 I Tuanjie : [TouchTelemetry] throttle=1 speedKmh=15.00 distM=29.75 battery=39.9 cityActive=True
+12-25 17:13:48.724  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:48.724  3475  3492 I Tuanjie : 
+12-25 17:13:48.806  3475  3492 I Tuanjie : [TouchButton] throttleEdge down=0 t=14.89 cityActive=True
+12-25 17:13:48.806  3475  3492 I Tuanjie : M0TouchControls:Update()
+12-25 17:13:48.806  3475  3492 I Tuanjie : 
+12-25 17:13:49.193  3475  3492 I Tuanjie : [M1-PERF] fps=13.2 frameMs=75.83 drawCalls=436 triangles=422834 p99Ms=100.00 low1Fps=10.0 maxMs=100.0
+12-25 17:13:49.193  3475  3492 I Tuanjie : M1PerfStats:Update()
+12-25 17:13:49.193  3475  3492 I Tuanjie : 
+12-25 17:13:50.162  3475  3492 I Tuanjie : [City] prog s=75.5 rem=7698.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=13.0 auto=False finished=False off=0/230 fps=13.2 dc=436 tri=422834
+12-25 17:13:50.162  3475  3492 I Tuanjie : CityModeDirector:Update()
+12-25 17:13:50.162  3475  3492 I Tuanjie : 
+12-25 17:13:50.163  3475  3492 I Tuanjie : [M0-FPS] 13.2 fps
+12-25 17:13:50.163  3475  3492 I Tuanjie : M0Hud:Update()
+12-25 17:13:50.163  3475  3492 I Tuanjie : 

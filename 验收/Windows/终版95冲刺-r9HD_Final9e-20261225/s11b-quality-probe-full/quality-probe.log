@@ -1,0 +1,957 @@
+Mono path[0] = 'C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'C:/szdq-build/win-r9HD_Final9e-dist/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.209 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.718600 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[MenuP11] bootstrap dir= argc=12 env=
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] static world colliders created: 5471 root=City_Colliders
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[City] autopilot on s=40.0 timescale=1
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=True timescale=1
+[QualityProbe] START dir=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s11b-quality-probe-full\probe
+[MenuP10] city pause layer ready
+[Quality] first-frame realtime=3.52s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=1702 skipped
+[Audio] masterGuardProcessing(frames=95232, sampleRate=48000, peakReductionDb=0.00)
+[CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+[HDDetail] BoneGlove Left: wrist=(3062.713, 1.473, 277.243) f1=(3062.702, 1.471, 277.148) f3=(3062.689, 1.471, 277.088) fore=(3062.764, 1.473, 277.487) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(3062.970, 1.471, 278.544) f1=(3062.998, 1.469, 278.635) f3=(3063.011, 1.469, 278.695) fore=(3062.921, 1.472, 278.310) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.71, 1.47, 277.24) footL=(3062.81, 0.13, 277.81)
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+[AILod] tier=0 fullCars=0 proxyCars=0 proxyMeshTris=0 distanceLod=32m
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.1 auto=True finished=False off=0/2 fps=0.0 dc=0 tri=0
+[M0-FPS] 0.0 fps
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 近景立面几何：2 栋 / tris=5004 (trim=1800 frame=2916 ac=288)
+[MenuP10] pause open s=45.5
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/181 fps=0.0 dc=0 tri=0
+[Quality] auto-benchmark fps=59.4 seconds=3.01 frames=179 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[M0-FPS] 60.0 fps
+[M1-PERF] fps=59.4 frameMs=16.83 drawCalls=703 triangles=823774 p99Ms=29.32 low1Fps=29.4 maxMs=38.7
+[AILod] tier=1 fullCars=0 proxyCars=0 proxyMeshTris=0 allProxy
+[M0Art] 动画绑定 PlayerVisual(Clone)：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[RiderRig] 骑手材质已转 URP/Lit：mats=14 shader=Universal Render Pipeline/Lit tex0=null
+[MenuP11] panel=Loadout outfit=0 vehicle=standard
+[QualityProbe] SHOT loadout-10vehicles_16x9_1920x1080.png actualRes=1920x1080 bytes=689356
+[QualityProbe] CHECK ui_loadout-10vehicles_16x9 pass=True pauseOpen=True mainOpen=False panel=角色与载具 | 骑手装扮 | 10 款载具 | 白衬衫 · 下班装 | 石墨灰 · 新国标通勤版 actualAspect=1.7778 bytes=689356 shot=loadout-10vehicles_16x9_1920x1080.png
+[MenuP11] panel=Loadout outfit=0 vehicle=standard
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/314 fps=59.4 dc=703 tri=823774
+[M0-FPS] 42.5 fps
+[M1-PERF] fps=44.1 frameMs=22.67 drawCalls=1353 triangles=543283 p99Ms=44.69 low1Fps=20.5 maxMs=52.7
+[QualityProbe] SHOT loadout-10vehicles_21x9_2560x1080.png actualRes=2560x1080 bytes=1013650
+[QualityProbe] CHECK ui_loadout-10vehicles_21x9 pass=True pauseOpen=True mainOpen=False panel=角色与载具 | 骑手装扮 | 10 款载具 | 白衬衫 · 下班装 | 石墨灰 · 新国标通勤版 actualAspect=2.3704 bytes=1013650 shot=loadout-10vehicles_21x9_2560x1080.png
+[MenuP11] panel=Loadout outfit=0 vehicle=standard
+[QualityProbe] SHOT loadout-10vehicles_16x10_1920x1200.png actualRes=1920x1200 bytes=780789
+[QualityProbe] CHECK ui_loadout-10vehicles_16x10 pass=True pauseOpen=True mainOpen=False panel=角色与载具 | 骑手装扮 | 10 款载具 | 白衬衫 · 下班装 | 石墨灰 · 新国标通勤版 actualAspect=1.6000 bytes=780789 shot=loadout-10vehicles_16x10_1920x1200.png
+[MenuP11] panel=Loadout outfit=0 vehicle=standard
+[QualityProbe] SHOT loadout-10vehicles_4x3_1280x960.png actualRes=1280x960 bytes=511755
+[QualityProbe] CHECK ui_loadout-10vehicles_4x3 pass=True pauseOpen=True mainOpen=False panel=角色与载具 | 骑手装扮 | 10 款载具 | 白衬衫 · 下班装 | 石墨灰 · 新国标通勤版 actualAspect=1.3333 bytes=511755 shot=loadout-10vehicles_4x3_1280x960.png
+[MenuP10] panel=Settings quality=自动 muted=False
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/449 fps=44.1 dc=1353 tri=543283
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.24 drawCalls=781 triangles=445568 p99Ms=22.27 low1Fps=37.4 maxMs=31.3
+[QualityProbe] SHOT settings_16x9_1920x1080.png actualRes=1920x1080 bytes=819356
+[QualityProbe] CHECK ui_settings_16x9 pass=True pauseOpen=True mainOpen=False panel=设置 | 画质 自动 | 声音 开启 | 显示 窗口 actualAspect=1.7778 bytes=819356 shot=settings_16x9_1920x1080.png
+[MenuP10] panel=Settings quality=自动 muted=False
+[QualityProbe] SHOT settings_21x9_2560x1080.png actualRes=2560x1080 bytes=1198739
+[QualityProbe] CHECK ui_settings_21x9 pass=True pauseOpen=True mainOpen=False panel=设置 | 画质 自动 | 声音 开启 | 显示 窗口 actualAspect=2.3704 bytes=1198739 shot=settings_21x9_2560x1080.png
+[MenuP10] panel=Settings quality=自动 muted=False
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/584 fps=45.0 dc=781 tri=445568
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=773 triangles=430476 p99Ms=22.29 low1Fps=44.8 maxMs=22.4
+[QualityProbe] SHOT settings_16x10_1920x1200.png actualRes=1920x1200 bytes=936662
+[QualityProbe] CHECK ui_settings_16x10 pass=True pauseOpen=True mainOpen=False panel=设置 | 画质 自动 | 声音 开启 | 显示 窗口 actualAspect=1.6000 bytes=936662 shot=settings_16x10_1920x1200.png
+[MenuP10] panel=Settings quality=自动 muted=False
+[QualityProbe] SHOT settings_4x3_1280x960.png actualRes=1280x960 bytes=597011
+[QualityProbe] CHECK ui_settings_4x3 pass=True pauseOpen=True mainOpen=False panel=设置 | 画质 自动 | 声音 开启 | 显示 窗口 actualAspect=1.3333 bytes=597011 shot=settings_4x3_1280x960.png
+[MenuP10] panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/719 fps=45.0 dc=773 tri=430476
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=1044 triangles=445592 p99Ms=22.26 low1Fps=44.7 maxMs=22.4
+[QualityProbe] SHOT audio-mix_16x9_1920x1080.png actualRes=1920x1080 bytes=688378
+[QualityProbe] CHECK ui_audio-mix_16x9 pass=True pauseOpen=True mainOpen=False panel=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100% actualAspect=1.7778 bytes=688378 shot=audio-mix_16x9_1920x1080.png
+[MenuP10] panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%
+[QualityProbe] SHOT audio-mix_21x9_2560x1080.png actualRes=2560x1080 bytes=1046207
+[QualityProbe] CHECK ui_audio-mix_21x9 pass=True pauseOpen=True mainOpen=False panel=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100% actualAspect=2.3704 bytes=1046207 shot=audio-mix_21x9_2560x1080.png
+[MenuP10] panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/854 fps=45.0 dc=1044 tri=445592
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.9 frameMs=22.26 drawCalls=1036 triangles=430500 p99Ms=22.23 low1Fps=38.3 maxMs=30.0
+[QualityProbe] SHOT audio-mix_16x10_1920x1200.png actualRes=1920x1200 bytes=795387
+[QualityProbe] CHECK ui_audio-mix_16x10 pass=True pauseOpen=True mainOpen=False panel=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100% actualAspect=1.6000 bytes=795387 shot=audio-mix_16x10_1920x1200.png
+[MenuP10] panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%
+[QualityProbe] SHOT audio-mix_4x3_1280x960.png actualRes=1280x960 bytes=524950
+[QualityProbe] CHECK ui_audio-mix_4x3 pass=True pauseOpen=True mainOpen=False panel=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100% actualAspect=1.3333 bytes=524950 shot=audio-mix_4x3_1280x960.png
+[MenuP10] panel=Save summary=已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条
+[QualityProbe] SHOT save-code_16x9_1920x1080.png actualRes=1920x1080 bytes=772653
+[QualityProbe] CHECK ui_save-code_16x9 pass=True pauseOpen=True mainOpen=False panel=见闻录与存档码 | SZDQ1 | 已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条 actualAspect=1.7778 bytes=772653 shot=save-code_16x9_1920x1080.png
+[MenuP10] panel=Save summary=已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/989 fps=44.9 dc=1036 tri=430500
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.7 frameMs=22.38 drawCalls=877 triangles=464142 p99Ms=31.00 low1Fps=29.7 maxMs=36.4
+[QualityProbe] SHOT save-code_21x9_2560x1080.png actualRes=2560x1080 bytes=1129057
+[QualityProbe] CHECK ui_save-code_21x9 pass=True pauseOpen=True mainOpen=False panel=见闻录与存档码 | SZDQ1 | 已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条 actualAspect=2.3704 bytes=1129057 shot=save-code_21x9_2560x1080.png
+[MenuP10] panel=Save summary=已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条
+[QualityProbe] SHOT save-code_16x10_1920x1200.png actualRes=1920x1200 bytes=876828
+[QualityProbe] CHECK ui_save-code_16x10 pass=True pauseOpen=True mainOpen=False panel=见闻录与存档码 | SZDQ1 | 已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条 actualAspect=1.6000 bytes=876828 shot=save-code_16x10_1920x1200.png
+[MenuP10] panel=Save summary=已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/1124 fps=44.7 dc=877 tri=464142
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=848 triangles=429926 p99Ms=22.23 low1Fps=44.8 maxMs=22.4
+[QualityProbe] SHOT save-code_4x3_1280x960.png actualRes=1280x960 bytes=568540
+[QualityProbe] CHECK ui_save-code_4x3 pass=True pauseOpen=True mainOpen=False panel=见闻录与存档码 | SZDQ1 | 已收工 42 次 · 最佳 19:14 · 平凡的一天 · 见闻 37 条 actualAspect=1.3333 bytes=568540 shot=save-code_4x3_1280x960.png
+[QualityProbe] SHOT pause-menu_16x9_1920x1080.png actualRes=1920x1080 bytes=1153984
+[QualityProbe] CHECK ui_pause-menu_16x9 pass=True pauseOpen=True mainOpen=False panel= actualAspect=1.7778 bytes=1153984 shot=pause-menu_16x9_1920x1080.png
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/1259 fps=45.0 dc=848 tri=429926
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=646 triangles=456894 p99Ms=22.42 low1Fps=44.5 maxMs=22.5
+[QualityProbe] SHOT pause-menu_21x9_2560x1080.png actualRes=2560x1080 bytes=1643422
+[QualityProbe] CHECK ui_pause-menu_21x9 pass=True pauseOpen=True mainOpen=False panel= actualAspect=2.3704 bytes=1643422 shot=pause-menu_21x9_2560x1080.png
+[QualityProbe] SHOT pause-menu_16x10_1920x1200.png actualRes=1920x1200 bytes=1301605
+[QualityProbe] CHECK ui_pause-menu_16x10 pass=True pauseOpen=True mainOpen=False panel= actualAspect=1.6000 bytes=1301605 shot=pause-menu_16x10_1920x1200.png
+[City] prog s=45.5 rem=7728.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.7 auto=True finished=False off=0/1392 fps=45.0 dc=646 tri=456894
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.3 frameMs=22.56 drawCalls=617 triangles=422678 p99Ms=34.49 low1Fps=24.9 maxMs=46.0
+[QualityProbe] SHOT pause-menu_4x3_1280x960.png actualRes=1280x960 bytes=803791
+[QualityProbe] CHECK ui_pause-menu_4x3 pass=True pauseOpen=True mainOpen=False panel= actualAspect=1.3333 bytes=803791 shot=pause-menu_4x3_1280x960.png
+[MenuP10] return to menu
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[Audio] master guard(ChaseCamera, frames=1585152, peakReductionDb=0.00)
+UnloadTime: 12.316000 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[CinematicLook] W3 instancing enabled for 91 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=16, probes=4, pools=18)
+[MenuP10] main menu reloaded items=开始骑行 | 角色与载具 | 见闻录与存档码 | 设置 | 退出游戏
+Unloading 852 unused Assets to reduce memory usage. Loaded Objects now: 4515.
+Total: 2.777700 ms (FindLiveObjects: 0.275400 ms CreateObjectMapping: 0.102400 ms MarkObjects: 1.152900 ms  DeleteObjects: 1.245800 ms)
+
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[HDDetail] BoneGlove Left: wrist=(4.117, 1.097, 4.359) f1=(4.096, 1.042, 4.435) f3=(4.088, 1.009, 4.485) fore=(4.151, 1.234, 4.154) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(4.687, 1.088, 4.369) f1=(4.708, 1.034, 4.444) f3=(4.717, 1.000, 4.495) fore=(4.652, 1.220, 4.172) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(4.12, 1.10, 4.36) footL=(4.19, 0.47, 4.00)
+[M1-PERF] fps=28.7 frameMs=34.81 drawCalls=553 triangles=752238 p99Ms=158.78 low1Fps=6.3 maxMs=158.8
+[QualityProbe] SHOT main-menu_16x9_1920x1080.png actualRes=1920x1080 bytes=204453
+[QualityProbe] CHECK ui_main-menu_16x9 pass=True mainOpen=True actualAspect=1.7778 bytes=204453 shot=main-menu_16x9_1920x1080.png
+[Quality] auto-downgrade 画质已自动降档：balanced → smooth（实测 35.0 fps 低于 balanced 目标 45 fps 的 80%）
+[Quality] M0_QualityBlobShadows active targets=11 mergedDrawCalls=1
+[M1-PERF] fps=30.1 frameMs=33.23 drawCalls=538 triangles=752244 p99Ms=48.52 low1Fps=20.6 maxMs=48.5
+[QualityProbe] SHOT main-menu_21x9_2560x1080.png actualRes=2560x1080 bytes=217228
+[QualityProbe] CHECK ui_main-menu_21x9 pass=True mainOpen=True actualAspect=2.3704 bytes=217228 shot=main-menu_21x9_2560x1080.png
+[QualityProbe] SHOT main-menu_16x10_1920x1200.png actualRes=1920x1200 bytes=208590
+[QualityProbe] CHECK ui_main-menu_16x10 pass=True mainOpen=True actualAspect=1.6000 bytes=208590 shot=main-menu_16x10_1920x1200.png
+[M1-PERF] fps=29.8 frameMs=33.58 drawCalls=538 triangles=752244 p99Ms=42.45 low1Fps=23.6 maxMs=42.5
+[QualityProbe] SHOT main-menu_4x3_1280x960.png actualRes=1280x960 bytes=123858
+[QualityProbe] CHECK ui_main-menu_4x3 pass=True mainOpen=True actualAspect=1.3333 bytes=123858 shot=main-menu_4x3_1280x960.png
+[QualityProbe] CHECK privacy_ofl_package_audit pass=True okCount=4/4 detail=privacy-and-ofl-audit.json
+[MenuP10] restart city
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.169200 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[CinematicLook] W3 instancing enabled for 92 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=16, probes=4, pools=18)
+[MenuP10] city layer reloaded
+Unloading 66 unused Assets to reduce memory usage. Loaded Objects now: 4517.
+Total: 1.696600 ms (FindLiveObjects: 0.210000 ms CreateObjectMapping: 0.089000 ms MarkObjects: 0.880300 ms  DeleteObjects: 0.516400 ms)
+
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] static world colliders created: 5471 root=City_Colliders
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[City] autopilot on s=40.0 timescale=1
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=True timescale=1
+[HDDetail] BoneGlove Left: wrist=(3062.715, 1.472, 277.242) f1=(3062.704, 1.470, 277.147) f3=(3062.691, 1.470, 277.087) fore=(3062.766, 1.472, 277.486) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(3062.972, 1.472, 278.543) f1=(3063.000, 1.470, 278.635) f3=(3063.013, 1.470, 278.694) fore=(3062.923, 1.472, 278.309) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.72, 1.47, 277.24) footL=(3062.80, 0.13, 277.81)
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.028, handErrR=0.014, footErrL=0.000, footErrR=0.000)
+[CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+[City] prog s=41.0 rem=7732.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=5.8 auto=True finished=False off=0/42 fps=29.8 dc=538 tri=752244
+[M0-FPS] 11.4 fps
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=427 triangles=412394 p99Ms=59.14 low1Fps=16.9 maxMs=59.1
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=1/18 routeS=183.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=2/18 routeS=603.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=3/18 routeS=1023.0
+[City] prog s=1023.1 rem=6750.6 road=香蜜湖路辅路 → 深南大道辅路 支路口 lat=5.05 speed=1.8 auto=True finished=False off=0/132 fps=30.0 dc=427 tri=412394
+[M0-FPS] 30.0 fps
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=4/18 routeS=1443.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=5/18 routeS=1863.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=6/18 routeS=2283.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=7/18 routeS=2703.0
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=360 triangles=381208 p99Ms=33.38 low1Fps=30.0 maxMs=33.4
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=8/18 routeS=3123.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=9/18 routeS=3543.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=10/18 routeS=3963.0
+[City] prog s=3963.0 rem=3810.7 road=深南大道 lat=5.05 speed=0.6 auto=True finished=False off=0/222 fps=30.0 dc=360 tri=381208
+[M0-FPS] 30.0 fps
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=11/18 routeS=4383.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=12/18 routeS=4803.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=13/18 routeS=5223.0
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=346 triangles=372452 p99Ms=33.98 low1Fps=29.4 maxMs=34.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=14/18 routeS=5643.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=15/18 routeS=6063.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=16/18 routeS=6483.0
+[City] prog s=6483.1 rem=1290.6 road=深南大道 lat=5.05 speed=1.5 auto=True finished=False off=0/312 fps=30.0 dc=346 tri=372452
+[M0-FPS] 30.0 fps
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=17/18 routeS=6903.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=18/18 routeS=7323.0
+[QualityProbe] CHECK urban_lore_natural_unlock pass=True unlocked=18/18 via route milestones Update()
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=369 triangles=395530 p99Ms=33.37 low1Fps=30.0 maxMs=33.4
+[City] prog s=13.0 rem=7760.7 road=泰然三路 lat=5.37 speed=4.0 auto=True finished=False off=0/402 fps=30.0 dc=369 tri=395530
+[M0-FPS] 29.9 fps
+[QualityProbe] SHOT ride-hud_16x9_1920x1080.png actualRes=1920x1080 bytes=1243000
+[QualityProbe] CHECK ui_city_ride-hud_16x9 pass=True  aspect=1.7778
+[M1-PERF] fps=30.0 frameMs=33.36 drawCalls=430 triangles=414542 p99Ms=35.71 low1Fps=28.0 maxMs=35.7
+[QualityProbe] SHOT ride-hud_21x9_2560x1080.png actualRes=2560x1080 bytes=1624513
+[QualityProbe] CHECK ui_city_ride-hud_21x9 pass=True  aspect=2.3704
+[City] prog s=32.2 rem=7741.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=13.7 auto=True finished=False off=0/492 fps=30.0 dc=430 tri=414542
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT ride-hud_16x10_1920x1200.png actualRes=1920x1200 bytes=1329109
+[QualityProbe] CHECK ui_city_ride-hud_16x10 pass=True  aspect=1.6000
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=419 triangles=396938 p99Ms=33.41 low1Fps=29.9 maxMs=33.4
+[City] prog s=43.9 rem=7729.8 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/582 fps=30.0 dc=419 tri=396938
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT ride-hud_4x3_1280x960.png actualRes=1280x960 bytes=833838
+[QualityProbe] CHECK ui_city_ride-hud_4x3 pass=True  aspect=1.3333
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=624 triangles=406242 p99Ms=33.56 low1Fps=29.8 maxMs=33.6
+[M1-PERF60] seconds=68.0 frames=2346 avgFps=34.5 p99Ms=42.45 low1Fps=3.4 maxMs=2600.7 minFpsFromMaxFrame=0.4 dcMax=1353 triMax=823774
+[QualityProbe] SHOT phone-tab0-nav_16x9_1920x1080.png actualRes=1920x1080 bytes=720937
+[QualityProbe] CHECK ui_city_phone-tab0-nav_16x9 pass=True  aspect=1.7778
+[City] prog s=55.5 rem=7718.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/672 fps=30.0 dc=624 tri=406242
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT phone-tab0-nav_21x9_2560x1080.png actualRes=2560x1080 bytes=978559
+[QualityProbe] CHECK ui_city_phone-tab0-nav_21x9 pass=True  aspect=2.3704
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=639 triangles=414880 p99Ms=33.44 low1Fps=29.9 maxMs=33.4
+[QualityProbe] SHOT phone-tab0-nav_16x10_1920x1200.png actualRes=1920x1200 bytes=708855
+[QualityProbe] CHECK ui_city_phone-tab0-nav_16x10 pass=True  aspect=1.6000
+[City] prog s=67.2 rem=7706.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/762 fps=30.0 dc=639 tri=414880
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT phone-tab0-nav_4x3_1280x960.png actualRes=1280x960 bytes=404454
+[QualityProbe] CHECK ui_city_phone-tab0-nav_4x3 pass=True  aspect=1.3333
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=440 triangles=414106 p99Ms=33.55 low1Fps=29.8 maxMs=33.5
+[City] prog s=78.9 rem=7694.8 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/852 fps=30.0 dc=440 tri=414106
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT phone-tab1-msg_16x9_1920x1080.png actualRes=1920x1080 bytes=587210
+[QualityProbe] CHECK ui_city_phone-tab1-msg_16x9 pass=True  aspect=1.7778
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=607 triangles=409864 p99Ms=33.72 low1Fps=29.7 maxMs=33.7
+[QualityProbe] SHOT phone-tab1-msg_21x9_2560x1080.png actualRes=2560x1080 bytes=903244
+[QualityProbe] CHECK ui_city_phone-tab1-msg_21x9 pass=True  aspect=2.3704
+[City] prog s=90.6 rem=7683.1 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/942 fps=30.0 dc=607 tri=409864
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT phone-tab1-msg_16x10_1920x1200.png actualRes=1920x1200 bytes=804321
+[QualityProbe] CHECK ui_city_phone-tab1-msg_16x10 pass=True  aspect=1.6000
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=597 triangles=402314 p99Ms=33.60 low1Fps=29.8 maxMs=33.6
+[QualityProbe] SHOT phone-tab1-msg_4x3_1280x960.png actualRes=1280x960 bytes=499773
+[QualityProbe] CHECK ui_city_phone-tab1-msg_4x3 pass=True  aspect=1.3333
+[City] prog s=102.3 rem=7671.4 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/1032 fps=30.0 dc=597 tri=402314
+[M0-FPS] 30.0 fps
+[M1-PERF] fps=30.0 frameMs=33.37 drawCalls=617 triangles=399782 p99Ms=36.29 low1Fps=27.6 maxMs=36.3
+[QualityProbe] SHOT phone-tab2-lore_16x9_1920x1080.png actualRes=1920x1080 bytes=702541
+[QualityProbe] CHECK ui_city_phone-tab2-lore_16x9 pass=True loreUnlocked=18 journalOpen=True tab=2 aspect=1.7778
+[City] prog s=114.1 rem=7659.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/1122 fps=30.0 dc=617 tri=399782
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT phone-tab2-lore_21x9_2560x1080.png actualRes=2560x1080 bytes=994373
+[QualityProbe] CHECK ui_city_phone-tab2-lore_21x9 pass=True loreUnlocked=18 journalOpen=True tab=2 aspect=2.3704
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=613 triangles=399714 p99Ms=33.55 low1Fps=29.8 maxMs=33.6
+[QualityProbe] SHOT phone-tab2-lore_16x10_1920x1200.png actualRes=1920x1200 bytes=822711
+[QualityProbe] CHECK ui_city_phone-tab2-lore_16x10 pass=True loreUnlocked=18 journalOpen=True tab=2 aspect=1.6000
+[City] prog s=125.7 rem=7648.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/1212 fps=30.0 dc=613 tri=399714
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT phone-tab2-lore_4x3_1280x960.png actualRes=1280x960 bytes=518533
+[QualityProbe] CHECK ui_city_phone-tab2-lore_4x3 pass=True loreUnlocked=18 journalOpen=True tab=2 aspect=1.3333
+[Audio] cue(id=F01, items=1, names=evF01Sunset, sfxCount=1)
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=409 triangles=376016 p99Ms=33.52 low1Fps=29.8 maxMs=33.5
+[City] prog s=134.1 rem=7639.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=4.3 auto=True finished=False off=0/1302 fps=30.0 dc=409 tri=376016
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT shop-swap-modal_16x9_1920x1080.png actualRes=1920x1080 bytes=725521
+[QualityProbe] CHECK ui_city_shop-swap-modal_16x9 pass=True shopOpen=True id=tea aspect=1.7778
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=492 triangles=376364 p99Ms=33.34 low1Fps=30.0 maxMs=33.3
+[QualityProbe] SHOT shop-swap-modal_21x9_2560x1080.png actualRes=2560x1080 bytes=1084150
+[QualityProbe] CHECK ui_city_shop-swap-modal_21x9 pass=True shopOpen=True id=tea aspect=2.3704
+[City] prog s=137.7 rem=7636.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=1.3 auto=True finished=False off=0/1392 fps=30.0 dc=492 tri=376364
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT shop-swap-modal_16x10_1920x1200.png actualRes=1920x1200 bytes=851336
+[QualityProbe] CHECK ui_city_shop-swap-modal_16x10 pass=True shopOpen=True id=tea aspect=1.6000
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=470 triangles=364854 p99Ms=33.39 low1Fps=30.0 maxMs=33.4
+[QualityProbe] SHOT shop-swap-modal_4x3_1280x960.png actualRes=1280x960 bytes=578831
+[QualityProbe] CHECK ui_city_shop-swap-modal_4x3 pass=True shopOpen=True id=tea aspect=1.3333
+[City] prog s=141.0 rem=7632.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=6.5 auto=True finished=False off=0/1482 fps=30.0 dc=470 tri=364854
+[M0-FPS] 30.0 fps
+[Audio] cue(id=T01, items=1, names=evT01RiderPass, sfxCount=3)
+[QualityProbe] SHOT micro-banner-T01_16x9_1920x1080.png actualRes=1920x1080 bytes=1231841
+[QualityProbe] CHECK ui_city_micro-banner-T01_16x9 pass=True activeEvent=T01 aspect=1.7778
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=487 triangles=375268 p99Ms=33.43 low1Fps=29.9 maxMs=33.4
+[Audio] cue(id=T01, items=1, names=evT01RiderPass, sfxCount=5)
+[QualityProbe] SHOT micro-banner-T01_21x9_2560x1080.png actualRes=2560x1080 bytes=1559634
+[QualityProbe] CHECK ui_city_micro-banner-T01_21x9 pass=True activeEvent=T01 aspect=2.3704
+[City] prog s=150.7 rem=7623.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/1572 fps=30.0 dc=487 tri=375268
+[M0-FPS] 30.0 fps
+[Audio] cue(id=T01, items=1, names=evT01RiderPass, sfxCount=7)
+[QualityProbe] SHOT micro-banner-T01_16x10_1920x1200.png actualRes=1920x1200 bytes=1220208
+[QualityProbe] CHECK ui_city_micro-banner-T01_16x10 pass=True activeEvent=T01 aspect=1.6000
+[M1-PERF] fps=30.0 frameMs=33.37 drawCalls=488 triangles=375238 p99Ms=36.17 low1Fps=27.6 maxMs=36.2
+[Audio] cue(id=T01, items=1, names=evT01RiderPass, sfxCount=9)
+[City] prog s=162.5 rem=7611.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/1662 fps=30.0 dc=488 tri=375238
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT micro-banner-T01_4x3_1280x960.png actualRes=1280x960 bytes=784074
+[QualityProbe] CHECK ui_city_micro-banner-T01_4x3 pass=True activeEvent=T01 aspect=1.3333
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=12)
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=439 triangles=383630 p99Ms=33.34 low1Fps=30.0 maxMs=33.3
+[QualityProbe] SHOT choice-modal-R01_16x9_1920x1080.png actualRes=1920x1080 bytes=791111
+[QualityProbe] CHECK ui_city_choice-modal-R01_16x9 pass=True modalOpen=True activeEvent=R01 buttons=2 aspect=1.7778
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=14)
+[City] prog s=167.1 rem=7606.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=True finished=False off=0/1752 fps=30.0 dc=439 tri=383630
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT choice-modal-R01_21x9_2560x1080.png actualRes=2560x1080 bytes=1124702
+[QualityProbe] CHECK ui_city_choice-modal-R01_21x9 pass=True modalOpen=True activeEvent=R01 buttons=2 aspect=2.3704
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=459 triangles=392248 p99Ms=33.43 low1Fps=29.9 maxMs=33.4
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=16)
+[QualityProbe] SHOT choice-modal-R01_16x10_1920x1200.png actualRes=1920x1200 bytes=852605
+[QualityProbe] CHECK ui_city_choice-modal-R01_16x10 pass=True modalOpen=True activeEvent=R01 buttons=2 aspect=1.6000
+[City] prog s=167.1 rem=7606.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=True finished=False off=0/1842 fps=30.0 dc=459 tri=392248
+[M0-FPS] 30.0 fps
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=18)
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=454 triangles=391112 p99Ms=33.35 low1Fps=30.0 maxMs=33.4
+[QualityProbe] SHOT choice-modal-R01_4x3_1280x960.png actualRes=1280x960 bytes=537919
+[QualityProbe] CHECK ui_city_choice-modal-R01_4x3 pass=True modalOpen=True activeEvent=R01 buttons=2 aspect=1.3333
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[City] prog s=167.4 rem=7606.3 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=1.5 auto=True finished=False off=0/1932 fps=30.0 dc=454 tri=391112
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT photo-mode_16x9_1920x1080.png actualRes=1920x1080 bytes=1324946
+[QualityProbe] CHECK ui_city_photo-mode_16x9 pass=True  aspect=1.7778
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=166 triangles=381166 p99Ms=33.87 low1Fps=29.5 maxMs=33.9
+[QualityProbe] SHOT photo-mode_21x9_2560x1080.png actualRes=2560x1080 bytes=1664282
+[QualityProbe] CHECK ui_city_photo-mode_21x9 pass=True  aspect=2.3704
+[City] prog s=169.3 rem=7604.4 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=3.3 auto=True finished=False off=0/2022 fps=30.0 dc=166 tri=381166
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT photo-mode_16x10_1920x1200.png actualRes=1920x1200 bytes=1386773
+[QualityProbe] CHECK ui_city_photo-mode_16x10 pass=True  aspect=1.6000
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=144 triangles=378486 p99Ms=33.56 low1Fps=29.8 maxMs=33.6
+[City] prog s=170.9 rem=7602.8 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=2.5 auto=True finished=False off=0/2112 fps=30.0 dc=144 tri=378486
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT photo-mode_4x3_1280x960.png actualRes=1280x960 bytes=832981
+[QualityProbe] CHECK ui_city_photo-mode_4x3 pass=True  aspect=1.3333
+[M1-PERF] fps=29.9 frameMs=33.45 drawCalls=475 triangles=382832 p99Ms=42.73 low1Fps=23.4 maxMs=42.7
+[QualityProbe] SHOT ending-card_16x9_1920x1080.png actualRes=1920x1080 bytes=828636
+[QualityProbe] CHECK ui_city_ending-card_16x9 pass=True  aspect=1.7778
+[City] prog s=173.7 rem=7600.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=3.5 auto=True finished=False off=0/2202 fps=29.9 dc=475 tri=382832
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT ending-card_21x9_2560x1080.png actualRes=2560x1080 bytes=1154029
+[QualityProbe] CHECK ui_city_ending-card_21x9 pass=True  aspect=2.3704
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=469 triangles=374778 p99Ms=33.45 low1Fps=29.9 maxMs=33.5
+[QualityProbe] SHOT ending-card_16x10_1920x1200.png actualRes=1920x1200 bytes=801677
+[QualityProbe] CHECK ui_city_ending-card_16x10 pass=True  aspect=1.6000
+[City] prog s=176.7 rem=7597.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=3.5 auto=True finished=False off=0/2292 fps=30.0 dc=469 tri=374778
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT ending-card_4x3_1280x960.png actualRes=1280x960 bytes=502614
+[QualityProbe] CHECK ui_city_ending-card_4x3 pass=True  aspect=1.3333
+[MenuP10] restart city
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 10.830900 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[CinematicLook] W3 instancing enabled for 92 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=16, probes=4, pools=18)
+[MenuP10] city layer reloaded
+Unloading 709 unused Assets to reduce memory usage. Loaded Objects now: 4566.
+Total: 1.524100 ms (FindLiveObjects: 0.272100 ms CreateObjectMapping: 0.096900 ms MarkObjects: 0.864000 ms  DeleteObjects: 0.290800 ms)
+
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] static world colliders created: 5471 root=City_Colliders
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[City] autopilot on s=40.0 timescale=1
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=True timescale=1
+[HDDetail] BoneGlove Left: wrist=(3062.715, 1.472, 277.242) f1=(3062.704, 1.470, 277.147) f3=(3062.691, 1.470, 277.087) fore=(3062.766, 1.472, 277.486) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(3062.972, 1.472, 278.543) f1=(3063.000, 1.470, 278.635) f3=(3063.013, 1.470, 278.694) fore=(3062.923, 1.472, 278.309) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.72, 1.47, 277.24) footL=(3062.80, 0.13, 277.81)
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+[City] prog s=41.2 rem=7732.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=6.1 auto=True finished=False off=0/44 fps=30.0 dc=469 tri=374778
+[M0-FPS] 11.8 fps
+[TimeOfDay] applied(keyframes=5, hour=16.00)
+[Climate] rain system ready; shader=Sprites/Default
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=421 triangles=403888 p99Ms=40.36 low1Fps=24.8 maxMs=40.4
+[City] prog s=50.8 rem=7722.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/134 fps=30.0 dc=421 tri=403888
+[M0-FPS] 30.0 fps
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=446 triangles=421090 p99Ms=33.93 low1Fps=29.5 maxMs=33.9
+[M1-PERF60] seconds=64.3 frames=1882 avgFps=29.3 p99Ms=33.50 low1Fps=8.6 maxMs=1583.8 minFpsFromMaxFrame=0.6 dcMax=639 triMax=421090
+[QualityProbe] SHOT vehicle_01.png actualRes=1920x1080 bytes=1134401
+[City] prog s=62.5 rem=7711.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/224 fps=30.0 dc=446 tri=421090
+[M0-FPS] 30.0 fps
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=433 triangles=397014 p99Ms=33.57 low1Fps=29.8 maxMs=33.6
+[QualityProbe] SHOT vehicle_02.png actualRes=1920x1080 bytes=1079104
+[City] prog s=74.2 rem=7699.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/314 fps=30.0 dc=433 tri=397014
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT vehicle_03.png actualRes=1920x1080 bytes=1024644
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=425 triangles=388436 p99Ms=33.34 low1Fps=30.0 maxMs=33.3
+[City] prog s=85.9 rem=7687.8 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/404 fps=30.0 dc=425 tri=388436
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT vehicle_04.png actualRes=1920x1080 bytes=1203428
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=428 triangles=406490 p99Ms=33.38 low1Fps=30.0 maxMs=33.4
+[QualityProbe] SHOT vehicle_05.png actualRes=1920x1080 bytes=1260757
+[City] prog s=97.7 rem=7676.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/494 fps=30.0 dc=428 tri=406490
+[M0-FPS] 30.0 fps
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=442 triangles=406234 p99Ms=33.41 low1Fps=29.9 maxMs=33.4
+[QualityProbe] SHOT vehicle_06.png actualRes=1920x1080 bytes=1197437
+[City] prog s=109.4 rem=7664.3 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/584 fps=30.0 dc=442 tri=406234
+[M0-FPS] 30.0 fps
+[Audio] cue(id=F01, items=1, names=evF01Sunset, sfxCount=19)
+[QualityProbe] SHOT vehicle_07.png actualRes=1920x1080 bytes=1159650
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=502 triangles=414256 p99Ms=33.42 low1Fps=29.9 maxMs=33.4
+[City] prog s=121.1 rem=7652.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/674 fps=30.0 dc=502 tri=414256
+[M0-FPS] 30.0 fps
+[QualityProbe] SHOT vehicle_08.png actualRes=1920x1080 bytes=1188795
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=437 triangles=406494 p99Ms=33.55 low1Fps=29.8 maxMs=33.6
+[QualityProbe] SHOT vehicle_09.png actualRes=1920x1080 bytes=1148535
+[City] prog s=132.8 rem=7640.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/764 fps=30.0 dc=437 tri=406494
+[M0-FPS] 30.0 fps
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=424 triangles=389514 p99Ms=33.36 low1Fps=30.0 maxMs=33.4
+[QualityProbe] SHOT vehicle_10.png actualRes=1920x1080 bytes=1180606
+[QualityProbe] CHECK vehicle_closeup_1 pass=True file=vehicle_closeup_01.png bytes=980515
+[City] prog s=144.5 rem=7629.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/851 fps=30.0 dc=424 tri=389514
+[M0-FPS] 29.8 fps
+[QualityProbe] CHECK vehicle_closeup_2 pass=True file=vehicle_closeup_02.png bytes=990539
+[QualityProbe] CHECK vehicle_closeup_3 pass=True file=vehicle_closeup_03.png bytes=978201
+[M1-PERF] fps=27.5 frameMs=36.36 drawCalls=45 triangles=289020 p99Ms=133.16 low1Fps=7.5 maxMs=133.2
+[QualityProbe] CHECK vehicle_closeup_4 pass=True file=vehicle_closeup_04.png bytes=1018074
+[QualityProbe] CHECK vehicle_closeup_5 pass=True file=vehicle_closeup_05.png bytes=1011151
+[City] prog s=156.2 rem=7617.5 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/932 fps=27.5 dc=45 tri=289020
+[M0-FPS] 27.6 fps
+[QualityProbe] CHECK vehicle_closeup_6 pass=True file=vehicle_closeup_06.png bytes=1072989
+[QualityProbe] CHECK vehicle_closeup_7 pass=True file=vehicle_closeup_07.png bytes=972450
+[QualityProbe] CHECK vehicle_closeup_8 pass=True file=vehicle_closeup_08.png bytes=982025
+[M1-PERF] fps=25.9 frameMs=38.59 drawCalls=85 triangles=355285 p99Ms=121.66 low1Fps=8.2 maxMs=121.7
+[QualityProbe] CHECK vehicle_closeup_9 pass=True file=vehicle_closeup_09.png bytes=999861
+[QualityProbe] CHECK vehicle_closeup_10 pass=True file=vehicle_closeup_10.png bytes=963043
+[QualityProbe] car_hd_sedan_detail cam=(2943.38, 1.80, 299.30) carPos=(2947.83, 0.00, 301.89) visPixels=7055 dipLoss=0 dist=5.1 camY=1.80 fov=33.0 score=6951 eval=28
+[QualityProbe] CHECK car_hd_sedan_detail pass=True propMesh=City_Traffic_SedanMesh visPixels=7055 dipLoss=0 camY=1.80 score=6951 bytes=831068
+[QualityProbe] car_hd_van_detail cam=(2942.89, 1.82, 298.00) carPos=(2947.83, 0.00, 301.89) visPixels=9220 dipLoss=31 dist=6.3 camY=1.82 fov=33.0 score=9071 eval=28
+[QualityProbe] CHECK car_hd_van_detail pass=True propMesh=City_Traffic_VanMesh visPixels=9220 dipLoss=31 camY=1.82 score=9071 bytes=619368
+[QualityProbe] car_hd_bus_detail cam=(2943.15, 2.42, 310.62) carPos=(2947.83, 0.00, 301.89) visPixels=9083 dipLoss=261 dist=9.9 camY=2.42 fov=34.0 score=8240 eval=28
+[QualityProbe] CHECK car_hd_bus_detail pass=True propMesh=City_Traffic_BusMesh visPixels=9083 dipLoss=261 camY=2.42 score=8240 bytes=549306
+[QualityProbe] closeups vehiclesOk=10/10 carDetailsOk=3/3
+[QualityProbe] CHECK vehicles_10_switch pass=True catalogCount=10
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[City] prog s=168.5 rem=7605.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=13.6 auto=True finished=False off=0/1007 fps=25.9 dc=85 tri=355285
+[M0-FPS] 26.1 fps
+[Climate] applied(season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨)
+[ClimateFx] fx(season=summer, time=day, weather=storm, wind=0.24, petals=0, leaves=0, debris=18, motes=0, visible=True)
+[Audio] strike(name=thunder2, pan=-0.37, strikeCount=1)
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=1/18 routeS=180.0
+[City] prog s=180.1 rem=7593.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/1097 fps=25.9 dc=85 tri=355285
+[M1-PERF] fps=30.0 frameMs=33.35 drawCalls=447 triangles=423496 p99Ms=34.01 low1Fps=29.4 maxMs=34.0
+[M0-FPS] 30.0 fps
+[Climate] applied(season=summer, time=night, weather=storm, hour=19.50, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 入夜 · 暴雨)
+[ClimateFx] fx(season=summer, time=night, weather=storm, wind=0.24, petals=0, leaves=0, debris=18, motes=0, visible=True)
+[NightGlow] 烘焙光晕池已生成 pools=596 mergedMeshes=1 addedLights=0 activePointSpotLights=0
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[City] prog s=189.8 rem=7583.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/1187 fps=30.0 dc=447 tri=423496
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=349 triangles=271019 p99Ms=33.38 low1Fps=30.0 maxMs=33.4
+[M0-FPS] 30.0 fps
+[Climate] applied(season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨)
+[ClimateFx] fx(season=summer, time=day, weather=storm, wind=0.24, petals=0, leaves=0, debris=18, motes=0, visible=True)
+[City] prog s=189.8 rem=7583.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/1275 fps=30.0 dc=349 tri=271019
+[M1-PERF] fps=29.3 frameMs=34.12 drawCalls=349 triangles=271021 p99Ms=102.79 low1Fps=9.7 maxMs=102.8
+[M0-FPS] 28.1 fps
+[Climate] applied(season=summer, time=night, weather=storm, hour=19.50, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 入夜 · 暴雨)
+[ClimateFx] fx(season=summer, time=night, weather=storm, wind=0.24, petals=0, leaves=0, debris=18, motes=0, visible=True)
+[Climate] applied(season=summer, time=night, weather=storm, hour=19.50, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 入夜 · 暴雨)
+[ClimateFx] fx(season=summer, time=night, weather=storm, wind=0.24, petals=0, leaves=0, debris=18, motes=0, visible=True)
+[City] prog s=189.8 rem=7583.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/1362 fps=29.3 dc=349 tri=271021
+[M1-PERF] fps=28.9 frameMs=34.56 drawCalls=348 triangles=256717 p99Ms=96.85 low1Fps=10.3 maxMs=96.8
+[M0-FPS] 30.0 fps
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[City] prog s=191.9 rem=7581.8 road=泰然三路 → 泰然五路 支路口 lat=5.06 speed=13.9 auto=True finished=False off=0/1449 fps=28.9 dc=348 tri=256717
+[M1-PERF] fps=28.9 frameMs=34.65 drawCalls=432 triangles=394266 p99Ms=95.14 low1Fps=10.5 maxMs=95.1
+[M0-FPS] 28.5 fps
+[City] prog s=212.5 rem=7561.2 road=泰然五路 lat=5.13 speed=11.6 auto=True finished=False off=0/1539 fps=28.9 dc=432 tri=394266
+[M1-PERF] fps=29.9 frameMs=33.39 drawCalls=441 triangles=397440 p99Ms=38.32 low1Fps=26.1 maxMs=38.3
+[M0-FPS] 30.0 fps
+[City] prog s=223.9 rem=7549.8 road=泰然五路 lat=5.05 speed=14.1 auto=True finished=False off=0/1629 fps=29.9 dc=441 tri=397440
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=430 triangles=391500 p99Ms=33.75 low1Fps=29.6 maxMs=33.7
+[M0-FPS] 30.0 fps
+[City] prog s=235.7 rem=7538.0 road=泰然五路 lat=5.05 speed=14.1 auto=True finished=False off=0/1716 fps=30.0 dc=430 tri=391500
+[M1-PERF] fps=28.8 frameMs=34.78 drawCalls=443 triangles=411412 p99Ms=158.43 low1Fps=6.3 maxMs=158.4
+[M0-FPS] 30.0 fps
+[City] prog s=247.5 rem=7526.2 road=泰然五路 lat=5.05 speed=14.0 auto=True finished=False off=0/1806 fps=28.8 dc=443 tri=411412
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=454 triangles=427340 p99Ms=33.69 low1Fps=29.7 maxMs=33.7
+[M0-FPS] 30.0 fps
+[City] prog s=259.2 rem=7514.5 road=泰然五路 lat=5.05 speed=14.0 auto=True finished=False off=0/1896 fps=30.0 dc=454 tri=427340
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=448 triangles=418800 p99Ms=33.34 low1Fps=30.0 maxMs=33.3
+[M0-FPS] 30.0 fps
+[QualityProbe] CHECK agent_diversity_4categories pass=True valid=4 nonMech=4 sampleFrames=64
+[City] autopilot on s=261.6 timescale=1
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=449 triangles=418800 p99Ms=33.40 low1Fps=29.9 maxMs=33.4
+[M1-PERF60] seconds=62.0 frames=1804 avgFps=29.1 p99Ms=38.32 low1Fps=7.5 maxMs=768.1 minFpsFromMaxFrame=1.3 dcMax=502 triMax=427340
+[M0-FPS] 30.0 fps
+[City] prog s=273.4 rem=7500.3 road=泰然五路 lat=5.05 speed=14.1 auto=True finished=False off=0/90 fps=30.0 dc=449 tri=418800
+[Climate] applied(season=summer, time=day, weather=storm, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 暴雨)
+[ClimateFx] fx(season=summer, time=day, weather=storm, wind=0.24, petals=0, leaves=0, debris=18, motes=0, visible=True)
+[Audio] strike(name=thunder1, pan=-0.15, strikeCount=2)
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=439 triangles=405906 p99Ms=34.07 low1Fps=29.4 maxMs=34.1
+[M0-FPS] 30.0 fps
+[City] prog s=285.1 rem=7488.6 road=泰然五路 lat=5.05 speed=14.1 auto=True finished=False off=0/180 fps=30.0 dc=439 tri=405906
+[Audio] thunder(name=thunder2, pan=0.08, rain=0.88, next=18.6s, count=1)
+[M1-PERF] fps=30.0 frameMs=33.35 drawCalls=445 triangles=420024 p99Ms=34.36 low1Fps=29.1 maxMs=34.4
+[M0-FPS] 30.0 fps
+[City] prog s=296.8 rem=7476.9 road=泰然五路 lat=5.05 speed=14.0 auto=True finished=False off=0/270 fps=30.0 dc=445 tri=420024
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=445 triangles=418964 p99Ms=33.57 low1Fps=29.8 maxMs=33.6
+[M0-FPS] 30.0 fps
+[City] prog s=308.5 rem=7465.2 road=泰然五路 lat=5.05 speed=14.0 auto=True finished=False off=0/360 fps=30.0 dc=445 tri=418964
+[QualityProbe] CHECK feel_pcm_seamless pass=True buffers=613 seam/internalRMS=0.942
+[QualityProbe] CHECK feel_rain_mix_switch pass=True clearRain=0.000 stormRain=0.880 maxWeightDelta=0.644
+[Climate] applied(season=summer, time=day, weather=clear, hour=16.00, wetness=0.03, brakeMul=1.00, lightning=False, label=夏 · 白天 · 晴)
+[ClimateFx] fx(season=summer, time=day, weather=clear, wind=0.08, petals=0, leaves=0, debris=0, motes=32, visible=True)
+[QualityProbe] ALL_DONE shots=88
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 6340 frames, [256.0 KB-0.5 MB]: 4 frames, [0.5 MB-1.0 MB]: 12 frames, [1.0 MB-2.0 MB]: 13 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 1.6 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 267 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 148.5 KB
+      Overflow Count 13
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 6.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 6.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 5.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 7.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 70
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 2
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 7.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 10.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 9.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_TuanjieGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 31.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CloudJob.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 3.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 8478
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 23870
+        32B: 43 Subsections = 22016 buckets. Failed count: 804
+        48B: 60 Subsections = 20480 buckets. Failed count: 29748
+        64B: 46 Subsections = 11776 buckets. Failed count: 2704
+        80B: 24 Subsections = 4915 buckets. Failed count: 581
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 19 Subsections = 2432 buckets. Failed count: 2479
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 306 frames, [128.0 MB-256.0 MB]: 6063 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 10
+      Peak Allocated memory 146.5 MB
+      Peak Large allocation bytes 10.6 MB
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 6220 frames, [32.0 MB-64.0 MB]: 149 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 35.4 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 202
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 23870
+        32B: 43 Subsections = 22016 buckets. Failed count: 804
+        48B: 60 Subsections = 20480 buckets. Failed count: 29748
+        64B: 46 Subsections = 11776 buckets. Failed count: 2704
+        80B: 24 Subsections = 4915 buckets. Failed count: 581
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 19 Subsections = 2432 buckets. Failed count: 2479
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 314 frames, [16.0 MB-32.0 MB]: 3492 frames, [32.0 MB-64.0 MB]: 2563 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 59.0 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 6369 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 25.9 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 5566
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 23870
+        32B: 43 Subsections = 22016 buckets. Failed count: 804
+        48B: 60 Subsections = 20480 buckets. Failed count: 29748
+        64B: 46 Subsections = 11776 buckets. Failed count: 2704
+        80B: 24 Subsections = 4915 buckets. Failed count: 581
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 19 Subsections = 2432 buckets. Failed count: 2479
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 6368 frames, [16.0 MB-32.0 MB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 4
+      Peak Allocated memory 28.5 MB
+      Peak Large allocation bytes 17.1 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 6355 frames, [8.0 MB-16.0 MB]: 14 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 3
+      Peak Allocated memory 14.4 MB
+      Peak Large allocation bytes 6.5 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 23870
+        32B: 43 Subsections = 22016 buckets. Failed count: 804
+        48B: 60 Subsections = 20480 buckets. Failed count: 29748
+        64B: 46 Subsections = 11776 buckets. Failed count: 2704
+        80B: 24 Subsections = 4915 buckets. Failed count: 581
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 19 Subsections = 2432 buckets. Failed count: 2479
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [8.0 KB-16.0 KB]: 6369 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 14.6 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 6369 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B
+[ALLOC_RENDERING_THREAD]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0

@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-12-25T22:56:57",
+  "apkPermissionAudit": {
+    "apkPath": "C:\\szdq-build\\final9e-apk\\ShenzhenEbikeSim-final9e-arm64-x86_64.apk",
+    "apkSha256": "3c8c077d1f390f929f8186571d740db18b55421fcf115eb8b899b4e4675c72ce",
+    "declaredPermissions": [
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+    ],
+    "permissionCount": 2,
+    "dangerousPermissionsFound": [],
+    "dangerousPermissionCount": 0,
+    "usesFeatures": [
+      "",
+      "android.hardware.vulkan.version",
+      "android.hardware.touchscreen",
+      "android.hardware.touchscreen.multitouch",
+      "android.hardware.touchscreen.multitouch.distinct"
+    ],
+    "appAttrs": {
+      "label": "2130968581"
+    },
+    "passNoDangerousPermissions": true
+  },
+  "codePrivacyAudit": {
+    "networkCallSitesCount": 0,
+    "networkCallSites": [],
+    "uploadMethodsPostOrPutCount": 0,
+    "sensitiveSensorOrDeviceIdApiSitesCount": 0,
+    "sensitiveSensorOrDeviceIdApiSites": [],
+    "customAndroidManifestsInAssets": [],
+    "localStorageStatementSource": "GameMenuController.cs line ~1436: 隐私说明：纯单机运行，不收集或上传个人身份信息、通讯录或精确位置；存档仅保存在本机。"
+  },
+  "fontAndAssetLicenseAudit": {
+    "bundledLicenseFilesInRepo": [
+      {
+        "rel": "LICENSE.txt",
+        "exists": true,
+        "bytes": 1447,
+        "sha256": "3da7b65a2b50e273c6a8a3db0c80c7593369fe74c9c39faca1e99f86d3a45e91",
+        "mentionsOflOrLicenseOrNotice": true
+      },
+      {
+        "rel": "THIRD_PARTY_NOTICES.txt",
+        "exists": true,
+        "bytes": 6450,
+        "sha256": "b8df4f1499f4a6d27b59667339bfb470d8d35931db4a03c05bafb297dbd43d5c",
+        "mentionsOflOrLicenseOrNotice": true
+      },
+      {
+        "rel": "LICENSE_stability_community.txt",
+        "exists": true,
+        "bytes": 11716,
+        "sha256": "7f5c6984fbbaa7f56690c39284f0d50f886b19bf76f2994309c3282dfe71257f",
+        "mentionsOflOrLicenseOrNotice": true
+      },
+      {
+        "rel": "Fonts/SmileySans-OFL.txt",
+        "exists": true,
+        "bytes": 4690,
+        "sha256": "7a4d8d4ff44bd416d449705973728be5cadf37016a22bf472dbea7f5169d2d57",
+        "mentionsOflOrLicenseOrNotice": true
+      },
+      {
+        "rel": "Fonts/Barlow-OFL.txt",
+        "exists": true,
+        "bytes": 4377,
+        "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+        "mentionsOflOrLicenseOrNotice": true
+      },
+      {
+        "rel": "Fonts/NotoSansSC-LICENSE.txt",
+        "exists": true,
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "mentionsOflOrLicenseOrNotice": true
+      }
+    ],
+    "thirdPartyNoticesMarkersFound": {
+      "Antony": true,
+      "Stability AI": true,
+      "OpenStreetMap": true,
+      "SmileySans": true,
+      "Barlow": true,
+      "Noto": true
+    },
+    "ccByAttributionSentencePresent": true,
+    "assetLedgerTotalItems": 347,
+    "assetLedgerLicenseDistribution": {
+      "CC0 1.0 (Public Domain Dedication)": 48,
+      "自制（原创程序化生成，可商用，免署名；无第三方素材、无 AI 生成素材、无附加限制）": 203,
+      "自制（原创程序化合成，可商用，免署名）": 36,
+      "本仓库自有授权，可商用；无第三方素材、无 AI 生成素材、无附加限制": 40,
+      "Stability AI Community License（年收入 < 100 万美元免费商用；须随分发附协议副本与 Notice，并在产品文档标注 Powered by Stability AI）": 4,
+      "含 Stability AI Community License 衍生资产（外卖箱）；其余分件自制可商用免署名": 1,
+      "本仓库自有授权，可商用；无第三方素材、无 AI 生成素材、无地域限制": 1,
+      "CC0 1.0 Universal (Public Domain Dedication) (Public Domain Dedication)": 9,
+      "CC BY 4.0（须署名：见 originalFilePath 与 notes）": 1,
+      "得意黑 Smiley Sans（OFL 1.1 项目开源字体），可商用可嵌入随包": 1,
+      "Barlow（Jeremy Tribby，OFL 1.1），可商用可嵌入随包": 1,
+      "Noto Sans SC（Google / Adobe，OFL 1.1），可商用可嵌入随包": 1,
+      "Open Database License (ODbL) 1.0": 1
+    },
+    "emptyLicenseCount": 0,
+    "emptyLicenseIds": [],
+    "emptySourceCount": 0,
+    "placeholderLicenseRiskCount": 0,
+    "nonCommercialAssetCount": 0,
+    "nonCommercialIds": [],
+    "inPackageShaCrossCheck": {
+      "checked": true,
+      "probePass": true,
+      "allInPackageMatchesRepoSha256": true,
+      "pairs": [
+        {
+          "file": "Fonts/SmileySans-OFL.txt",
+          "inPackageSha256": "7a4d8d4ff44bd416d449705973728be5cadf37016a22bf472dbea7f5169d2d57",
+          "repoSourceSha256": "7a4d8d4ff44bd416d449705973728be5cadf37016a22bf472dbea7f5169d2d57",
+          "shaMatch": true
+        },
+        {
+          "file": "Fonts/NotoSansSC-LICENSE.txt",
+          "inPackageSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "repoSourceSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "shaMatch": true
+        },
+        {
+          "file": "Fonts/Barlow-OFL.txt",
+          "inPackageSha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+          "repoSourceSha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+          "shaMatch": true
+        },
+        {
+          "file": "THIRD_PARTY_NOTICES.txt",
+          "inPackageSha256": "b8df4f1499f4a6d27b59667339bfb470d8d35931db4a03c05bafb297dbd43d5c",
+          "repoSourceSha256": "b8df4f1499f4a6d27b59667339bfb470d8d35931db4a03c05bafb297dbd43d5c",
+          "shaMatch": true
+        }
+      ]
+    },
+    "passFontOfLAndIpAudit": true
+  },
+  "privacyAuditPass": true,
+  "allPass": true
+}

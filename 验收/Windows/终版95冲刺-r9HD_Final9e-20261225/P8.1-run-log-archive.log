@@ -1,0 +1,586 @@
+Mono path[0] = 'C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'C:/szdq-build/win-r9HD_Final9e-dist/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.213 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.698200 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[MenuP11] bootstrap dir= argc=7 env=
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] static world colliders created: 5471 root=City_Colliders
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[City] autopilot on s=40.0 timescale=6
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=True timescale=6
+[MenuP10] city pause layer ready
+[Quality] first-frame realtime=3.38s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=1603 skipped
+[Audio] masterGuardProcessing(frames=93184, sampleRate=48000, peakReductionDb=0.00)
+[CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+[HDDetail] BoneGlove Left: wrist=(3062.713, 1.473, 277.243) f1=(3062.702, 1.471, 277.148) f3=(3062.689, 1.471, 277.088) fore=(3062.764, 1.473, 277.487) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(3062.970, 1.471, 278.544) f1=(3062.998, 1.469, 278.635) f3=(3063.011, 1.469, 278.695) fore=(3062.921, 1.472, 278.310) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.71, 1.47, 277.24) footL=(3062.81, 0.13, 277.81)
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+[AILod] tier=0 fullCars=0 proxyCars=0 proxyMeshTris=0 distanceLod=32m
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.5 auto=True finished=False off=0/2 fps=0.0 dc=0 tri=0
+[M0-FPS] 0.0 fps
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 近景立面几何：12 栋 / tris=25152 (trim=10032 frame=13968 ac=1152)
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\city-01-开局-车公庙.png
+[City] prog s=104.6 rem=7669.1 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.0 auto=True finished=False off=0/179 fps=0.0 dc=0 tri=0
+[Quality] auto-benchmark fps=58.8 seconds=3.01 frames=177 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[M0-FPS] 58.8 fps
+[M1-PERF] fps=58.8 frameMs=17.01 drawCalls=547 triangles=843450 p99Ms=29.71 low1Fps=28.8 maxMs=39.8
+[AILod] tier=1 fullCars=0 proxyCars=0 proxyMeshTris=0 allProxy
+[Audio] cue(id=F01, items=1, names=evF01Sunset, sfxCount=1)
+[City] prog s=175.1 rem=7598.6 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=14.1 auto=True finished=False off=0/313 fps=58.8 dc=547 tri=843450
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.5 frameMs=22.48 drawCalls=510 triangles=675604 p99Ms=26.54 low1Fps=36.1 maxMs=28.9
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=1/18 routeS=180.3
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s192.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s206.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s212.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s218.png
+[CityHD] 近景立面几何：26 栋 / tris=44136 (trim=16632 frame=26088 ac=1416)
+[City] prog s=253.8 rem=7519.9 road=泰然五路 lat=5.05 speed=14.2 auto=True finished=False off=0/446 fps=44.5 dc=510 tri=675604
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.1 frameMs=22.66 drawCalls=506 triangles=668380 p99Ms=28.94 low1Fps=27.4 maxMs=43.9
+[City] prog s=324.3 rem=7449.4 road=泰然五路 lat=5.05 speed=13.9 auto=True finished=False off=0/580 fps=44.1 dc=506 tri=668380
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.5 frameMs=22.49 drawCalls=536 triangles=704754 p99Ms=27.09 low1Fps=36.2 maxMs=28.2
+[Audio] cue(id=P02, items=1, names=uiConfirm, sfxCount=3)
+[MainlineChoice] event=P02 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P02
+[City] prog s=382.3 rem=7391.4 road=泰然四路 lat=4.75 speed=10.8 auto=True finished=False off=0/715 fps=44.5 dc=536 tri=704754
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.8 frameMs=22.34 drawCalls=448 triangles=561308 p99Ms=25.78 low1Fps=37.4 maxMs=27.7
+[CityHD] 近景立面几何：25 栋 / tris=42864 (trim=17076 frame=23388 ac=2400)
+[City] prog s=443.4 rem=7330.3 road=泰然四路 lat=5.05 speed=13.9 auto=True finished=False off=0/850 fps=44.8 dc=448 tri=561308
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.6 frameMs=22.40 drawCalls=510 triangles=670962 p99Ms=25.11 low1Fps=39.7 maxMs=25.3
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s452.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s466.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s474.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s482.png
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\diag-s492.png
+[City] prog s=521.5 rem=7252.2 road=香蜜湖路辅路 lat=5.04 speed=14.1 auto=True finished=False off=0/982 fps=44.6 dc=510 tri=670962
+[M0-FPS] 44.2 fps
+[M1-PERF] fps=43.8 frameMs=22.81 drawCalls=511 triangles=677958 p99Ms=30.90 low1Fps=27.1 maxMs=42.8
+[Audio] cue(id=R07, items=1, names=evR02Stop, sfxCount=5)
+[City] prog s=584.7 rem=7189.0 road=香蜜湖路辅路 lat=5.05 speed=14.0 auto=True finished=False off=0/1115 fps=43.8 dc=511 tri=677958
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.3 frameMs=22.57 drawCalls=506 triangles=638114 p99Ms=30.50 low1Fps=32.3 maxMs=31.4
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=2/18 routeS=600.4
+[CityHD] 近景立面几何：24 栋 / tris=43824 (trim=17160 frame=24564 ac=2100)
+[City] prog s=654.9 rem=7118.8 road=香蜜湖路辅路 lat=5.05 speed=13.9 auto=True finished=False off=0/1247 fps=44.3 dc=506 tri=638114
+[M0-FPS] 43.5 fps
+[M1-PERF] fps=43.8 frameMs=22.84 drawCalls=525 triangles=683594 p99Ms=31.24 low1Fps=31.4 maxMs=32.4
+[City] prog s=725.5 rem=7048.2 road=香蜜湖路辅路 lat=5.05 speed=14.2 auto=True finished=False off=0/1381 fps=43.8 dc=525 tri=683594
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.4 frameMs=22.53 drawCalls=452 triangles=596868 p99Ms=26.59 low1Fps=36.5 maxMs=28.3
+[CityHD] 近景立面几何：49 栋 / tris=83556 (trim=34104 frame=44784 ac=4668)
+[City] prog s=796.4 rem=6977.3 road=香蜜湖路辅路 lat=5.05 speed=13.9 auto=True finished=False off=0/1510 fps=44.4 dc=452 tri=596868
+[M0-FPS] 42.1 fps
+[M1-PERF] fps=42.9 frameMs=23.33 drawCalls=453 triangles=638002 p99Ms=35.92 low1Fps=26.7 maxMs=38.9
+[Audio] cue(id=T05, items=1, names=evT01RiderPass, sfxCount=7)
+[MainlineChoice] event=T05 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/3 ok=True event=T05
+[City] prog s=864.0 rem=6909.7 road=香蜜湖路辅路 → 深南大道辅路 支路口 lat=5.40 speed=13.6 auto=True finished=False off=0/1639 fps=42.9 dc=453 tri=638002
+[M0-FPS] 43.2 fps
+[M1-PERF] fps=43.0 frameMs=23.27 drawCalls=464 triangles=630006 p99Ms=40.06 low1Fps=24.7 maxMs=40.8
+[City] prog s=966.2 rem=6807.5 road=香蜜湖路辅路 → 深南大道辅路 支路口 lat=5.02 speed=18.5 auto=True finished=False off=0/1769 fps=43.0 dc=464 tri=630006
+[M0-FPS] 43.4 fps
+[M1-PERF] fps=43.2 frameMs=23.15 drawCalls=506 triangles=650732 p99Ms=32.19 low1Fps=24.4 maxMs=49.8
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=3/18 routeS=1020.1
+[CityHD] 近景立面几何：47 栋 / tris=79992 (trim=32904 frame=42516 ac=4572)
+[City] prog s=1068.1 rem=6705.6 road=深南大道辅路 lat=5.05 speed=18.8 auto=True finished=False off=0/1900 fps=43.2 dc=506 tri=650732
+[M0-FPS] 43.0 fps
+[M1-PERF] fps=43.5 frameMs=22.97 drawCalls=476 triangles=661400 p99Ms=34.45 low1Fps=28.4 maxMs=35.9
+[Audio] cue(id=T06, items=1, names=evT04ParkedBlock, sfxCount=9)
+[MainlineChoice] event=T06 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T06
+[City] prog s=1146.6 rem=6627.1 road=深南大道辅路 lat=5.05 speed=18.7 auto=True finished=False off=0/2029 fps=43.5 dc=476 tri=661400
+[M0-FPS] 43.1 fps
+[M1-PERF] fps=43.0 frameMs=23.26 drawCalls=504 triangles=649376 p99Ms=39.00 low1Fps=25.6 maxMs=39.0
+[City] prog s=1241.0 rem=6532.7 road=深南大道辅路 lat=5.05 speed=18.6 auto=True finished=False off=0/2164 fps=43.0 dc=504 tri=649376
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.8 frameMs=22.33 drawCalls=475 triangles=614668 p99Ms=25.64 low1Fps=38.9 maxMs=25.7
+[CityHD] 近景立面几何：27 栋 / tris=44112 (trim=17124 frame=24684 ac=2304)
+[Audio] cue(id=T07, items=1, names=evT04ParkedBlock, sfxCount=11)
+[City] prog s=1333.7 rem=6440.0 road=深南大道辅路 lat=5.05 speed=0.0 auto=True finished=False off=0/2298 fps=44.8 dc=475 tri=614668
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.6 frameMs=22.40 drawCalls=493 triangles=613784 p99Ms=25.58 low1Fps=39.0 maxMs=25.6
+[MainlineChoice] event=T07 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T07
+[City] prog s=1413.6 rem=6360.1 road=深南大道辅路 lat=5.05 speed=18.9 auto=True finished=False off=0/2433 fps=44.6 dc=493 tri=613784
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.7 frameMs=22.38 drawCalls=504 triangles=637526 p99Ms=26.39 low1Fps=37.5 maxMs=26.9
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=4/18 routeS=1440.3
+[City] prog s=1508.2 rem=6265.5 road=深南大道辅路 lat=5.05 speed=18.8 auto=True finished=False off=0/2568 fps=44.7 dc=504 tri=637526
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.7 frameMs=22.37 drawCalls=507 triangles=663362 p99Ms=26.00 low1Fps=38.3 maxMs=26.2
+[Audio] cue(id=T10, items=1, names=evT01RiderPass, sfxCount=13)
+[MainlineChoice] event=T10 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T10
+[CityHD] 近景立面几何：25 栋 / tris=37680 (trim=14940 frame=20856 ac=1884)
+[City] prog s=1590.0 rem=6183.7 road=深南大道辅路 → 深南大道 支路口 lat=5.16 speed=20.8 auto=True finished=False off=0/2703 fps=44.7 dc=507 tri=663362
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.9 frameMs=22.25 drawCalls=486 triangles=624756 p99Ms=23.31 low1Fps=41.6 maxMs=24.7
+[M1-PERF60] seconds=64.4 frames=2703 avgFps=42.0 p99Ms=32.80 low1Fps=5.4 maxMs=2590.1 minFpsFromMaxFrame=0.4 dcMax=547 triMax=843450
+[City] prog s=1704.1 rem=6069.6 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/2837 fps=44.9 dc=486 tri=624756
+[M0-FPS] 44.2 fps
+[M1-PERF] fps=44.6 frameMs=22.43 drawCalls=464 triangles=609894 p99Ms=26.02 low1Fps=37.9 maxMs=26.8
+[City] prog s=1818.4 rem=5955.3 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/2971 fps=44.6 dc=464 tri=609894
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.6 frameMs=22.43 drawCalls=475 triangles=658366 p99Ms=25.17 low1Fps=39.7 maxMs=25.3
+[Audio] cue(id=T03, items=1, names=evT03Headon, sfxCount=15)
+[MainlineChoice] event=T03 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/3 ok=True event=T03
+[CityHD] 近景立面几何：29 栋 / tris=53892 (trim=20880 frame=30360 ac=2652)
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=5/18 routeS=1860.0
+[City] prog s=1911.1 rem=5862.6 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/3104 fps=44.6 dc=475 tri=658366
+[M0-FPS] 43.7 fps
+[M1-PERF] fps=44.3 frameMs=22.57 drawCalls=522 triangles=711278 p99Ms=31.43 low1Fps=31.1 maxMs=33.0
+[City] prog s=2025.3 rem=5748.4 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/3235 fps=44.3 dc=522 tri=711278
+[M0-FPS] 43.9 fps
+[M1-PERF] fps=43.7 frameMs=22.90 drawCalls=501 triangles=682068 p99Ms=31.90 low1Fps=31.3 maxMs=31.9
+[Audio] cue(id=T02, items=1, names=evT02GroupStart, sfxCount=17)
+[MainlineChoice] event=T02 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/3 ok=True event=T02
+[City] prog s=2118.5 rem=5655.2 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/3369 fps=43.7 dc=501 tri=682068
+[M0-FPS] 44.3 fps
+[M1-PERF] fps=44.5 frameMs=22.49 drawCalls=485 triangles=638744 p99Ms=27.06 low1Fps=36.4 maxMs=27.9
+[CityHD] 近景立面几何：26 栋 / tris=42252 (trim=17772 frame=22128 ac=2352)
+[City] prog s=2233.3 rem=5540.4 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/3504 fps=44.5 dc=485 tri=638744
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.7 frameMs=22.35 drawCalls=464 triangles=626064 p99Ms=24.76 low1Fps=39.3 maxMs=26.1
+[Audio] cue(id=W01, items=1, names=evW01RainSurge, sfxCount=19)
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=6/18 routeS=2280.4
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\city-02-沿途-深南大道.png
+[City] prog s=2348.1 rem=5425.6 road=深南大道 lat=5.05 speed=23.0 auto=True finished=False off=0/3638 fps=44.7 dc=464 tri=626064
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.4 frameMs=22.52 drawCalls=510 triangles=693104 p99Ms=27.61 low1Fps=35.8 maxMs=28.2
+[CityHD] 近景立面几何：29 栋 / tris=49608 (trim=19152 frame=27648 ac=2808)
+[City] prog s=2462.9 rem=5310.8 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/3771 fps=44.4 dc=510 tri=693104
+[M0-FPS] 44.3 fps
+[M1-PERF] fps=44.1 frameMs=22.70 drawCalls=475 triangles=637764 p99Ms=29.87 low1Fps=31.5 maxMs=33.6
+[Audio] cue(id=T04, items=1, names=evT04ParkedBlock, sfxCount=20)
+[MainlineChoice] event=T04 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/3 ok=True event=T04
+[City] prog s=2555.7 rem=5218.0 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/3905 fps=44.1 dc=475 tri=637764
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.5 frameMs=22.46 drawCalls=478 triangles=618852 p99Ms=26.06 low1Fps=36.0 maxMs=29.5
+[City] prog s=2670.4 rem=5103.3 road=深南大道 lat=5.05 speed=23.0 auto=True finished=False off=0/4040 fps=44.5 dc=478 tri=618852
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.8 frameMs=22.34 drawCalls=465 triangles=616572 p99Ms=24.60 low1Fps=40.4 maxMs=24.9
+[MainlineChoice] event=A05 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=A05
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=7/18 routeS=2700.2
+[CityHD] 近景立面几何：26 栋 / tris=47340 (trim=17844 frame=27420 ac=2076)
+[City] prog s=2763.1 rem=5010.6 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/4174 fps=44.8 dc=465 tri=616572
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.7 frameMs=22.40 drawCalls=532 triangles=705964 p99Ms=25.49 low1Fps=38.8 maxMs=26.0
+[City] prog s=2877.8 rem=4895.9 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/4308 fps=44.7 dc=532 tri=705964
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.4 frameMs=22.50 drawCalls=503 triangles=693110 p99Ms=25.49 low1Fps=38.2 maxMs=26.8
+[Audio] cue(id=F02, items=1, names=evF02LightsShow, sfxCount=23)
+[City] prog s=2992.3 rem=4781.4 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/4443 fps=44.4 dc=503 tri=693110
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.9 frameMs=22.29 drawCalls=491 triangles=672888 p99Ms=24.16 low1Fps=41.3 maxMs=24.3
+[CityHD] 近景立面几何：22 栋 / tris=33624 (trim=12468 frame=20328 ac=828)
+[City] prog s=3106.4 rem=4667.3 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/4578 fps=44.9 dc=491 tri=672888
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=492 triangles=649250 p99Ms=22.38 low1Fps=44.2 maxMs=22.8
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=8/18 routeS=3120.8
+[Audio] cue(id=T01, items=1, names=evT01RiderPass, sfxCount=25)
+[City] prog s=3220.9 rem=4552.8 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/4712 fps=45.0 dc=492 tri=649250
+[M0-FPS] 44.0 fps
+[M1-PERF] fps=44.5 frameMs=22.46 drawCalls=562 triangles=649170 p99Ms=25.43 low1Fps=36.1 maxMs=29.9
+[City] prog s=3335.6 rem=4438.1 road=深南大道 lat=5.05 speed=23.0 auto=True finished=False off=0/4844 fps=44.5 dc=562 tri=649170
+[M0-FPS] 43.3 fps
+[M1-PERF] fps=43.8 frameMs=22.84 drawCalls=464 triangles=635788 p99Ms=32.40 low1Fps=30.6 maxMs=33.0
+[CityHD] 近景立面几何：28 栋 / tris=51828 (trim=20160 frame=29424 ac=2244)
+[City] prog s=3450.0 rem=4323.7 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/4976 fps=43.8 dc=464 tri=635788
+[M0-FPS] 43.4 fps
+[M1-PERF] fps=43.9 frameMs=22.79 drawCalls=475 triangles=648092 p99Ms=31.51 low1Fps=31.5 maxMs=32.0
+[Audio] cue(id=R02, items=1, names=evR02Stop, sfxCount=27)
+[MainlineChoice] event=R02 index=1 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=1/3 ok=True event=R02
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=9/18 routeS=3540.4
+[City] prog s=3542.1 rem=4231.7 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/5109 fps=43.9 dc=475 tri=648092
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.2 frameMs=22.60 drawCalls=514 triangles=668684 p99Ms=30.28 low1Fps=32.9 maxMs=30.6
+[City] prog s=3656.7 rem=4117.0 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/5243 fps=44.2 dc=514 tri=668684
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.4 frameMs=22.50 drawCalls=477 triangles=644070 p99Ms=27.27 low1Fps=36.2 maxMs=28.0
+[Audio] cue(id=R05, items=1, names=evR05WrongLane, sfxCount=28)
+[MainlineChoice] event=R05 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=R05
+[CityHD] 近景立面几何：27 栋 / tris=50940 (trim=19776 frame=28776 ac=2388)
+[City] prog s=3748.6 rem=4025.1 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/5376 fps=44.4 dc=477 tri=644070
+[M0-FPS] 44.0 fps
+[M1-PERF] fps=44.3 frameMs=22.58 drawCalls=496 triangles=657062 p99Ms=28.33 low1Fps=35.2 maxMs=28.5
+[M1-PERF60] seconds=60.2 frames=2673 avgFps=44.4 p99Ms=29.10 low1Fps=32.3 maxMs=33.6 minFpsFromMaxFrame=29.7 dcMax=562 triMax=711278
+[Audio] cue(id=R04, items=1, names=evR05WrongLane, sfxCount=30)
+[MainlineChoice] event=R04 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=R04
+[City] prog s=3807.9 rem=3965.8 road=深南大道 lat=5.05 speed=3.3 auto=True finished=False off=0/5510 fps=44.3 dc=496 tri=657062
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.5 frameMs=22.48 drawCalls=509 triangles=658954 p99Ms=28.05 low1Fps=34.7 maxMs=29.6
+[Audio] cue(id=T10, items=1, names=evT01RiderPass, sfxCount=32)
+[MainlineChoice] event=T10 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T10
+[City] prog s=3823.3 rem=3950.5 road=深南大道 lat=5.05 speed=3.4 auto=True finished=False off=0/5645 fps=44.5 dc=509 tri=658954
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.7 frameMs=22.35 drawCalls=526 triangles=689396 p99Ms=27.08 low1Fps=36.8 maxMs=27.2
+[City] prog s=3839.9 rem=3933.8 road=深南大道 lat=5.05 speed=3.3 auto=True finished=False off=0/5779 fps=44.7 dc=526 tri=689396
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.6 frameMs=22.42 drawCalls=511 triangles=687190 p99Ms=28.70 low1Fps=33.8 maxMs=30.4
+[Audio] cue(id=T06, items=1, names=evT04ParkedBlock, sfxCount=34)
+[MainlineChoice] event=T06 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T06
+[City] prog s=3855.4 rem=3918.3 road=深南大道 lat=5.05 speed=3.3 auto=True finished=False off=0/5913 fps=44.6 dc=511 tri=687190
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.6 frameMs=22.41 drawCalls=533 triangles=690724 p99Ms=28.34 low1Fps=34.9 maxMs=28.9
+[City] prog s=3872.1 rem=3901.6 road=深南大道 lat=5.05 speed=3.2 auto=True finished=False off=0/6048 fps=44.6 dc=533 tri=690724
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.8 frameMs=22.31 drawCalls=474 triangles=621204 p99Ms=24.79 low1Fps=39.3 maxMs=26.0
+[CityHD] 近景立面几何：28 栋 / tris=50652 (trim=19344 frame=28908 ac=2400)
+[Audio] cue(id=P07, items=1, names=uiClick, sfxCount=36)
+[MainlineChoice] event=P07 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P07
+[City] prog s=3887.3 rem=3886.4 road=深南大道 lat=5.05 speed=3.5 auto=True finished=False off=0/6183 fps=44.8 dc=474 tri=621204
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.8 frameMs=22.30 drawCalls=491 triangles=633492 p99Ms=24.67 low1Fps=39.7 maxMs=25.7
+[City] prog s=3904.0 rem=3869.7 road=深南大道 lat=5.05 speed=3.0 auto=True finished=False off=0/6318 fps=44.8 dc=491 tri=633492
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.8 frameMs=22.30 drawCalls=503 triangles=665380 p99Ms=25.00 low1Fps=39.9 maxMs=25.1
+[Audio] cue(id=P06, items=1, names=uiClick, sfxCount=38)
+[MainlineChoice] event=P06 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P06
+[City] prog s=3919.3 rem=3854.4 road=深南大道 lat=5.05 speed=3.7 auto=True finished=False off=0/6453 fps=44.8 dc=503 tri=665380
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.8 frameMs=22.31 drawCalls=490 triangles=611710 p99Ms=25.41 low1Fps=39.1 maxMs=25.7
+[City] prog s=3936.2 rem=3837.5 road=深南大道 lat=5.05 speed=3.4 auto=True finished=False off=0/6588 fps=44.8 dc=490 tri=611710
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.9 frameMs=22.25 drawCalls=505 triangles=654902 p99Ms=23.04 low1Fps=42.8 maxMs=23.6
+[City] prog s=3952.9 rem=3820.8 road=深南大道 lat=5.05 speed=3.7 auto=True finished=False off=0/6723 fps=44.9 dc=505 tri=654902
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.8 frameMs=22.31 drawCalls=487 triangles=629166 p99Ms=24.78 low1Fps=40.1 maxMs=25.2
+[Audio] cue(id=A06, items=1, names=evGuardrail, sfxCount=40)
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=10/18 routeS=3960.0
+[City] prog s=4008.9 rem=3764.8 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/6858 fps=44.8 dc=487 tri=629166
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.8 frameMs=22.34 drawCalls=482 triangles=670758 p99Ms=24.72 low1Fps=38.4 maxMs=27.4
+[CityHD] 近景立面几何：29 栋 / tris=45804 (trim=17304 frame=26784 ac=1716)
+[City] prog s=4124.1 rem=3649.6 road=深南大道 lat=5.05 speed=23.0 auto=True finished=False off=0/6992 fps=44.8 dc=482 tri=670758
+[M0-FPS] 44.2 fps
+[M1-PERF] fps=44.4 frameMs=22.52 drawCalls=455 triangles=633620 p99Ms=27.53 low1Fps=36.2 maxMs=27.7
+[Audio] cue(id=R07, items=1, names=evR02Stop, sfxCount=42)
+[City] prog s=4224.6 rem=3549.1 road=深南大道 lat=5.05 speed=14.5 auto=True finished=False off=0/7126 fps=44.4 dc=455 tri=633620
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.4 frameMs=22.53 drawCalls=508 triangles=681856 p99Ms=26.94 low1Fps=35.6 maxMs=29.2
+[City] prog s=4337.1 rem=3436.6 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/7259 fps=44.4 dc=508 tri=681856
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.3 frameMs=22.58 drawCalls=474 triangles=643266 p99Ms=26.40 low1Fps=37.1 maxMs=27.5
+[CityHD] 近景立面几何：29 栋 / tris=54972 (trim=20724 frame=31728 ac=2520)
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=11/18 routeS=4380.1
+[City] prog s=4452.1 rem=3321.6 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/7393 fps=44.3 dc=474 tri=643266
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.4 frameMs=22.51 drawCalls=493 triangles=662432 p99Ms=26.30 low1Fps=37.9 maxMs=26.5
+[Audio] cue(id=W03, items=1, names=evW01RainSurge, sfxCount=44)
+[City] prog s=4549.9 rem=3223.8 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/7527 fps=44.4 dc=493 tri=662432
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.4 frameMs=22.53 drawCalls=462 triangles=623660 p99Ms=27.32 low1Fps=35.9 maxMs=28.3
+[City] prog s=4664.6 rem=3109.1 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/7661 fps=44.4 dc=462 tri=623660
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.4 frameMs=22.50 drawCalls=456 triangles=609328 p99Ms=25.60 low1Fps=36.7 maxMs=28.9
+[CityHD] 近景立面几何：27 栋 / tris=42744 (trim=17316 frame=23532 ac=1896)
+[Audio] cue(id=W06, items=1, names=thunder1, sfxCount=46)
+[Audio] masterGuardActive(frames=8434688, peakReductionDb=0.07, currentReductionDb=0.07)
+[City] prog s=4761.5 rem=3012.2 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/7794 fps=44.4 dc=456 tri=609328
+[M0-FPS] 44.2 fps
+[M1-PERF] fps=44.3 frameMs=22.57 drawCalls=485 triangles=664670 p99Ms=29.92 low1Fps=33.4 maxMs=30.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=12/18 routeS=4800.7
+[City] prog s=4875.3 rem=2898.4 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/7928 fps=44.3 dc=485 tri=664670
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.4 frameMs=22.54 drawCalls=496 triangles=668622 p99Ms=26.06 low1Fps=36.2 maxMs=29.2
+[Audio] cue(id=P06, items=1, names=uiClick, sfxCount=48)
+[MainlineChoice] event=P06 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P06
+[CityHD] 近景立面几何：27 栋 / tris=49812 (trim=18852 frame=28260 ac=2700)
+[City] prog s=4967.7 rem=2806.0 road=深南大道 lat=5.05 speed=20.9 auto=True finished=False off=0/8062 fps=44.4 dc=496 tri=668622
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.5 frameMs=22.48 drawCalls=507 triangles=670058 p99Ms=26.38 low1Fps=37.4 maxMs=27.1
+[M1-PERF60] seconds=60.2 frames=2686 avgFps=44.6 p99Ms=26.93 low1Fps=35.5 maxMs=30.4 minFpsFromMaxFrame=32.9 dcMax=533 triMax=690724
+[City] prog s=5082.3 rem=2691.4 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/8196 fps=44.5 dc=507 tri=670058
+[M0-FPS] 43.8 fps
+[M1-PERF] fps=44.4 frameMs=22.52 drawCalls=467 triangles=649596 p99Ms=28.92 low1Fps=34.1 maxMs=29.7
+[Audio] cue(id=F03, items=1, names=evF01Sunset, sfxCount=50)
+[City] prog s=5196.9 rem=2576.8 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/8330 fps=44.4 dc=467 tri=649596
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.5 frameMs=22.48 drawCalls=469 triangles=608510 p99Ms=26.20 low1Fps=37.5 maxMs=27.1
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\city-03-沿途-白石洲方向.png
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=13/18 routeS=5220.8
+[CityHD] 近景立面几何：24 栋 / tris=44892 (trim=18216 frame=24168 ac=2508)
+[City] prog s=5283.6 rem=2490.1 road=深南大道 lat=5.05 speed=14.2 auto=True finished=False off=0/8463 fps=44.5 dc=469 tri=608510
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.3 frameMs=22.59 drawCalls=476 triangles=611866 p99Ms=28.25 low1Fps=35.4 maxMs=28.3
+[City] prog s=5353.8 rem=2419.9 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/8597 fps=44.3 dc=476 tri=611866
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.7 frameMs=22.39 drawCalls=513 triangles=664100 p99Ms=25.39 low1Fps=38.6 maxMs=26.4
+[Audio] cue(id=F06, items=1, names=evF01Sunset, sfxCount=51)
+[City] prog s=5424.2 rem=2349.5 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/8731 fps=44.7 dc=513 tri=664100
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.5 frameMs=22.47 drawCalls=506 triangles=654824 p99Ms=26.35 low1Fps=36.4 maxMs=28.6
+[CityHD] 近景立面几何：27 栋 / tris=42888 (trim=16932 frame=23856 ac=2100)
+[City] prog s=5494.8 rem=2278.9 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/8865 fps=44.5 dc=506 tri=654824
+[M0-FPS] 44.3 fps
+[M1-PERF] fps=44.4 frameMs=22.54 drawCalls=508 triangles=662546 p99Ms=26.12 low1Fps=35.1 maxMs=30.9
+[City] prog s=5565.3 rem=2208.4 road=深南大道 lat=5.05 speed=14.1 auto=True finished=False off=0/8996 fps=44.4 dc=508 tri=662546
+[M0-FPS] 43.1 fps
+[M1-PERF] fps=43.5 frameMs=23.00 drawCalls=479 triangles=632620 p99Ms=30.37 low1Fps=32.7 maxMs=30.9
+[Audio] cue(id=T10, items=1, names=evT01RiderPass, sfxCount=52)
+[MainlineChoice] event=T10 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T10
+[City] prog s=5625.9 rem=2147.8 road=深南大道 lat=5.05 speed=14.2 auto=True finished=False off=0/9128 fps=43.5 dc=479 tri=632620
+[M0-FPS] 43.9 fps
+[M1-PERF] fps=43.7 frameMs=22.88 drawCalls=515 triangles=658008 p99Ms=33.35 low1Fps=30.0 maxMs=33.4
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=14/18 routeS=5640.4
+[CityHD] 近景立面几何：27 栋 / tris=54264 (trim=21432 frame=29928 ac=2904)
+[City] prog s=5696.1 rem=2077.6 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/9261 fps=43.7 dc=515 tri=658008
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.3 frameMs=22.56 drawCalls=483 triangles=627976 p99Ms=27.88 low1Fps=35.2 maxMs=28.9
+[Audio] cue(id=P01, items=1, names=uiClick, sfxCount=54)
+[MainlineChoice] event=P01 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P01
+[City] prog s=5756.5 rem=2017.2 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/9395 fps=44.3 dc=483 tri=627976
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.6 frameMs=22.43 drawCalls=482 triangles=601138 p99Ms=26.19 low1Fps=38.0 maxMs=26.4
+[City] prog s=5827.2 rem=1946.5 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/9529 fps=44.6 dc=482 tri=601138
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.6 frameMs=22.43 drawCalls=535 triangles=692166 p99Ms=26.73 low1Fps=36.6 maxMs=28.0
+[CityHD] 近景立面几何：26 栋 / tris=40848 (trim=15696 frame=23340 ac=1812)
+[Audio] cue(id=A02, items=1, names=evLostNavigation, sfxCount=56)
+[City] prog s=5891.4 rem=1882.3 road=深南大道 lat=5.10 speed=13.9 auto=True finished=False off=0/9663 fps=44.6 dc=535 tri=692166
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.7 frameMs=22.39 drawCalls=475 triangles=608750 p99Ms=26.14 low1Fps=37.9 maxMs=26.6
+[City] prog s=5955.6 rem=1818.1 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/9798 fps=44.7 dc=475 tri=608750
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.7 frameMs=22.35 drawCalls=496 triangles=641744 p99Ms=25.30 low1Fps=38.7 maxMs=26.3
+[CityHD] 近景立面几何：27 栋 / tris=44820 (trim=16560 frame=26184 ac=2076)
+[City] prog s=6026.7 rem=1747.0 road=深南大道 lat=5.06 speed=14.0 auto=True finished=False off=0/9931 fps=44.7 dc=496 tri=641744
+[M0-FPS] 44.5 fps
+[M1-PERF] fps=44.1 frameMs=22.67 drawCalls=501 triangles=650986 p99Ms=33.05 low1Fps=29.5 maxMs=34.7
+[MainlineChoice] event=A07 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=A07
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=15/18 routeS=6060.1
+[City] prog s=6087.5 rem=1686.2 road=深南大道 lat=5.05 speed=14.1 auto=True finished=False off=0/10066 fps=44.1 dc=501 tri=650986
+[M0-FPS] 44.1 fps
+[M1-PERF] fps=44.7 frameMs=22.38 drawCalls=505 triangles=636304 p99Ms=25.98 low1Fps=36.2 maxMs=29.2
+[City] prog s=6157.7 rem=1616.0 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/10199 fps=44.7 dc=505 tri=636304
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.3 frameMs=22.56 drawCalls=515 triangles=665890 p99Ms=26.51 low1Fps=37.1 maxMs=27.4
+[MainlineChoice] event=T13 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/3 ok=True event=T13
+[CityHD] 近景立面几何：27 栋 / tris=56280 (trim=21948 frame=31080 ac=3252)
+[City] prog s=6218.1 rem=1555.6 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/10330 fps=44.3 dc=515 tri=665890
+[M0-FPS] 43.2 fps
+[M1-PERF] fps=43.5 frameMs=22.98 drawCalls=522 triangles=652244 p99Ms=32.52 low1Fps=29.6 maxMs=35.0
+[City] prog s=6288.7 rem=1485.0 road=深南大道 lat=5.05 speed=14.2 auto=True finished=False off=0/10464 fps=43.5 dc=522 tri=652244
+[M0-FPS] 44.9 fps
+[M1-PERF] fps=44.4 frameMs=22.51 drawCalls=525 triangles=693818 p99Ms=28.26 low1Fps=34.7 maxMs=29.4
+[MainlineChoice] event=T14 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T14
+[City] prog s=6349.1 rem=1424.6 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/10598 fps=44.4 dc=525 tri=693818
+[M0-FPS] 44.4 fps
+[M1-PERF] fps=44.6 frameMs=22.42 drawCalls=511 triangles=655832 p99Ms=26.58 low1Fps=37.4 maxMs=26.9
+[CityHD] 近景立面几何：24 栋 / tris=39240 (trim=15468 frame=21420 ac=2352)
+[City] prog s=6419.7 rem=1354.0 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/10733 fps=44.6 dc=511 tri=655832
+[M0-FPS] 44.8 fps
+[M1-PERF] fps=44.7 frameMs=22.37 drawCalls=524 triangles=679776 p99Ms=25.39 low1Fps=38.8 maxMs=26.1
+[M1-PERF60] seconds=60.2 frames=2671 avgFps=44.4 p99Ms=29.35 low1Fps=32.3 maxMs=35.0 minFpsFromMaxFrame=28.6 dcMax=535 triMax=693818
+[MainlineChoice] event=T15 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T15
+[City] prog s=6479.7 rem=1294.0 road=深南大道 lat=5.05 speed=14.2 auto=True finished=False off=0/10865 fps=44.7 dc=524 tri=679776
+[M0-FPS] 42.4 fps
+[M1-PERF] fps=43.8 frameMs=22.82 drawCalls=520 triangles=652150 p99Ms=33.08 low1Fps=29.4 maxMs=35.0
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=16/18 routeS=6480.2
+[City] prog s=6550.4 rem=1223.3 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/10996 fps=43.8 dc=520 tri=652150
+[M0-FPS] 43.4 fps
+[M1-PERF] fps=43.4 frameMs=23.06 drawCalls=518 triangles=678350 p99Ms=31.08 low1Fps=31.2 maxMs=33.1
+[CityHD] 近景立面几何：27 栋 / tris=63108 (trim=24108 frame=35808 ac=3192)
+[City] prog s=6614.2 rem=1159.5 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/11126 fps=43.4 dc=518 tri=678350
+[M0-FPS] 43.1 fps
+[M1-PERF] fps=43.1 frameMs=23.22 drawCalls=563 triangles=730114 p99Ms=33.78 low1Fps=29.1 maxMs=34.9
+[City] prog s=6684.6 rem=1089.1 road=深南大道 lat=5.05 speed=14.1 auto=True finished=False off=0/11259 fps=43.1 dc=563 tri=730114
+[M0-FPS] 44.6 fps
+[M1-PERF] fps=44.2 frameMs=22.62 drawCalls=538 triangles=688180 p99Ms=28.70 low1Fps=34.0 maxMs=30.1
+[MainlineChoice] event=R11 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=R11
+[City] prog s=6745.5 rem=1028.2 road=深南大道 lat=5.05 speed=11.8 auto=True finished=False off=0/11393 fps=44.2 dc=538 tri=688180
+[M0-FPS] 44.3 fps
+[M1-PERF] fps=44.4 frameMs=22.52 drawCalls=533 triangles=666270 p99Ms=26.58 low1Fps=37.5 maxMs=26.7
+[CityHD] 近景立面几何：30 栋 / tris=56460 (trim=22164 frame=31608 ac=2688)
+[City] prog s=6815.8 rem=957.9 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/11525 fps=44.4 dc=533 tri=666270
+[M0-FPS] 43.3 fps
+[M1-PERF] fps=43.7 frameMs=22.86 drawCalls=526 triangles=672590 p99Ms=31.11 low1Fps=31.7 maxMs=31.9
+[MainlineChoice] event=A09 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=A09
+[City] prog s=6877.2 rem=896.5 road=深南大道 lat=5.05 speed=13.4 auto=True finished=False off=0/11655 fps=43.7 dc=526 tri=672590
+[M0-FPS] 43.8 fps
+[M1-PERF] fps=43.0 frameMs=23.23 drawCalls=494 triangles=619382 p99Ms=33.23 low1Fps=29.7 maxMs=34.1
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=17/18 routeS=6900.4
+[City] prog s=6947.5 rem=826.2 road=深南大道 lat=5.05 speed=13.9 auto=True finished=False off=0/11783 fps=43.0 dc=494 tri=619382
+[M0-FPS] 43.0 fps
+[M1-PERF] fps=42.6 frameMs=23.50 drawCalls=509 triangles=684153 p99Ms=38.40 low1Fps=25.8 maxMs=39.1
+[CityHD] 近景立面几何：49 栋 / tris=110676 (trim=46392 frame=56628 ac=7656)
+[City] prog s=7017.8 rem=755.9 road=深南大道 lat=5.05 speed=14.2 auto=True finished=False off=0/11902 fps=42.6 dc=509 tri=684153
+[M0-FPS] 37.6 fps
+[M1-PERF] fps=39.5 frameMs=25.34 drawCalls=516 triangles=727341 p99Ms=57.55 low1Fps=17.0 maxMs=60.0
+[City] prog s=7088.6 rem=685.1 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/12022 fps=39.5 dc=516 tri=727341
+[M0-FPS] 41.1 fps
+[M1-PERF] fps=39.7 frameMs=25.18 drawCalls=479 triangles=653709 p99Ms=49.25 low1Fps=19.9 maxMs=51.0
+[MainlineChoice] event=T17 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T17
+[City] prog s=7149.6 rem=624.1 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/12151 fps=39.7 dc=479 tri=653709
+[M0-FPS] 43.8 fps
+[M1-PERF] fps=42.7 frameMs=23.42 drawCalls=472 triangles=594439 p99Ms=41.42 low1Fps=23.6 maxMs=43.2
+[CityHD] 近景立面几何：30 栋 / tris=60612 (trim=25860 frame=30888 ac=3864)
+[City] prog s=7220.0 rem=553.7 road=深南大道 lat=5.05 speed=14.0 auto=True finished=False off=0/12281 fps=42.7 dc=472 tri=594439
+[M0-FPS] 43.6 fps
+[M1-PERF] fps=43.2 frameMs=23.15 drawCalls=488 triangles=609419 p99Ms=32.01 low1Fps=31.2 maxMs=32.2
+[Audio] cue(id=T08, items=1, names=evT04ParkedBlock, sfxCount=68)
+[MainlineChoice] event=T08 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/3 ok=True event=T08
+[City] prog s=7272.4 rem=501.3 road=深南大道 lat=5.05 speed=9.2 auto=True finished=False off=0/12412 fps=43.2 dc=488 tri=609419
+[M0-FPS] 44.0 fps
+[M1-PERF] fps=43.6 frameMs=22.95 drawCalls=487 triangles=612221 p99Ms=32.58 low1Fps=30.5 maxMs=33.0
+[City] prog s=7319.0 rem=454.7 road=深南大道 lat=5.05 speed=9.2 auto=True finished=False off=0/12543 fps=43.6 dc=487 tri=612221
+[M0-FPS] 43.7 fps
+[M1-PERF] fps=43.5 frameMs=22.99 drawCalls=438 triangles=557529 p99Ms=31.87 low1Fps=30.9 maxMs=32.9
+[UrbanLore] 路线里程自然解锁见闻 +1 当前累计=18/18 routeS=7320.1
+[CityHD] 近景立面几何：20 栋 / tris=44196 (trim=18444 frame=22920 ac=2832)
+[Audio] cue(id=T09, items=1, names=evT01RiderPass, sfxCount=70)
+[City] prog s=7351.6 rem=422.1 road=深南大道 lat=5.19 speed=0.0 auto=True finished=False off=0/12678 fps=43.5 dc=438 tri=557529
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.8 frameMs=22.34 drawCalls=564 triangles=704978 p99Ms=24.73 low1Fps=39.4 maxMs=26.0
+[MainlineChoice] event=T09 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=T09
+[City] prog s=7389.9 rem=383.8 road=深南大道 lat=5.05 speed=9.3 auto=True finished=False off=0/12813 fps=44.8 dc=564 tri=704978
+[M0-FPS] 44.7 fps
+[M1-PERF] fps=44.8 frameMs=22.34 drawCalls=509 triangles=641014 p99Ms=24.85 low1Fps=40.2 maxMs=24.9
+[City] prog s=7436.5 rem=337.2 road=深南大道 lat=5.05 speed=9.1 auto=True finished=False off=0/12942 fps=44.8 dc=509 tri=641014
+[M0-FPS] 43.4 fps
+[M1-PERF] fps=42.9 frameMs=23.33 drawCalls=533 triangles=715022 p99Ms=37.17 low1Fps=26.2 maxMs=39.1
+[CityHD] 近景立面几何：31 栋 / tris=64428 (trim=27312 frame=33012 ac=4104)
+[Audio] cue(id=P04, items=1, names=uiConfirm, sfxCount=72)
+[MainlineChoice] event=P04 index=1 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=1/2 ok=True event=P04
+[City] prog s=7478.2 rem=295.5 road=深南大道 lat=5.05 speed=9.4 auto=True finished=False off=0/13072 fps=42.9 dc=533 tri=715022
+[M0-FPS] 42.6 fps
+[M1-PERF] fps=43.3 frameMs=23.11 drawCalls=503 triangles=657574 p99Ms=34.86 low1Fps=26.5 maxMs=40.8
+[City] prog s=7524.7 rem=249.0 road=深南大道 lat=5.05 speed=9.2 auto=True finished=False off=0/13201 fps=43.3 dc=503 tri=657574
+[M0-FPS] 43.6 fps
+[M1-PERF] fps=42.9 frameMs=23.29 drawCalls=518 triangles=695740 p99Ms=34.08 low1Fps=29.2 maxMs=34.3
+[Audio] cue(id=P05, items=1, names=evBatterySwap, sfxCount=74)
+[MainlineChoice] event=P05 index=2 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=2/3 ok=True event=P05
+[City] prog s=7566.0 rem=207.7 road=深南大道 lat=5.05 speed=9.4 auto=True finished=False off=0/13331 fps=42.9 dc=518 tri=695740
+[M0-FPS] 42.4 fps
+[M1-PERF] fps=43.2 frameMs=23.15 drawCalls=505 triangles=672668 p99Ms=33.11 low1Fps=29.6 maxMs=34.5
+[M1-PERF60] seconds=60.3 frames=2598 avgFps=43.1 p99Ms=42.53 low1Fps=20.9 maxMs=60.0 minFpsFromMaxFrame=16.7 dcMax=564 triMax=730114
+[CityHD] 近景立面几何：36 栋 / tris=78984 (trim=32784 frame=40920 ac=5280)
+[City] prog s=7613.6 rem=160.1 road=深南大道 lat=5.05 speed=9.3 auto=True finished=False off=0/13456 fps=43.2 dc=505 tri=672668
+[M0-FPS] 41.3 fps
+[M1-PERF] fps=41.4 frameMs=24.17 drawCalls=538 triangles=749628 p99Ms=43.60 low1Fps=22.8 maxMs=44.3
+[Audio] cue(id=P09, items=1, names=uiBack, sfxCount=76)
+[MainlineChoice] event=P09 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P09
+[City] prog s=7655.3 rem=118.4 road=深南大道辅路支路口 lat=5.05 speed=9.2 auto=True finished=False off=0/13577 fps=41.4 dc=538 tri=749628
+[M0-FPS] 41.8 fps
+[M1-PERF] fps=40.3 frameMs=24.83 drawCalls=546 triangles=759672 p99Ms=50.41 low1Fps=19.8 maxMs=50.7
+[City] prog s=7710.7 rem=63.0 road=深南大道辅路支路口 lat=5.05 speed=9.3 auto=True finished=False off=0/13694 fps=40.3 dc=546 tri=759672
+[M0-FPS] 40.3 fps
+[M1-PERF] fps=38.8 frameMs=25.75 drawCalls=499 triangles=694936 p99Ms=55.52 low1Fps=18.0 maxMs=55.7
+[CityHD] 近景立面几何：51 栋 / tris=116520 (trim=48900 frame=59604 ac=8016)
+[Audio] cue(id=P10, items=1, names=uiClick, sfxCount=78)
+[MainlineChoice] event=P10 index=0 ok=1 modalAfter=0
+[CityMainline] auto-choice answered idx=0/2 ok=True event=P10
+[City] prog s=7752.2 rem=21.5 road=深南大道辅路支路口 lat=5.05 speed=9.4 auto=True finished=False off=0/13818 fps=38.8 dc=499 tri=694936
+[M0-FPS] 42.4 fps
+[M1-PERF] fps=41.1 frameMs=24.34 drawCalls=493 triangles=627564 p99Ms=47.99 low1Fps=20.6 maxMs=49.1
+[City] screenshot requested E:\深圳电鸡模拟器\验收\Windows\P8.1-城市视觉返工-20261219\包内实跑\city-04-到达-白石洲.png
+[City] FINISH s=7770.9 wallSeconds=315.3 gameSeconds=1886.6 maxAbsLat=6.29 meanAbsLat=5.05 off=0/13870 bikeLane=13848/13870
+[City] prog s=7773.7 rem=0.0 road=深南大道辅路支路口 lat=5.05 speed=0.0 auto=True finished=True off=0/13951 fps=41.1 dc=493 tri=627564
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=44.1 frameMs=22.68 drawCalls=455 triangles=564458 p99Ms=32.16 low1Fps=28.0 maxMs=39.3
+[Audio] cue(id=P03, items=1, names=uiClick, sfxCount=80)
+[City] prog s=7773.7 rem=0.0 road=深南大道辅路支路口 lat=5.05 speed=0.0 auto=True finished=True off=0/14086 fps=44.1 dc=455 tri=564458
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=455 triangles=564458 p99Ms=22.25 low1Fps=44.9 maxMs=22.3
+[City] prog s=7773.7 rem=0.0 road=深南大道辅路支路口 lat=5.05 speed=0.0 auto=True finished=True off=0/14221 fps=45.0 dc=455 tri=564458
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=455 triangles=564458 p99Ms=22.30 low1Fps=44.8 maxMs=22.3
+[City] prog s=7773.7 rem=0.0 road=深南大道辅路支路口 lat=5.05 speed=0.0 auto=True finished=True off=0/14356 fps=45.0 dc=455 tri=564458
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=455 triangles=564458 p99Ms=22.29 low1Fps=44.4 maxMs=22.8
+[Audio] cue(id=F04, items=1, names=uiClick, sfxCount=82)
+[City] prog s=7773.7 rem=0.0 road=深南大道辅路支路口 lat=5.05 speed=0.0 auto=True finished=True off=0/14491 fps=45.0 dc=455 tri=564458
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=455 triangles=564458 p99Ms=22.28 low1Fps=44.6 maxMs=22.5
+[City] prog s=7773.7 rem=0.0 road=深南大道辅路支路口 lat=5.05 speed=0.0 auto=True finished=True off=0/14626 fps=45.0 dc=455 tri=564458
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=455 triangles=564458 p99Ms=22.35 low1Fps=44.6 maxMs=22.4
+[Audio] cue(id=F05, items=1, names=uiConfirm, sfxCount=84)

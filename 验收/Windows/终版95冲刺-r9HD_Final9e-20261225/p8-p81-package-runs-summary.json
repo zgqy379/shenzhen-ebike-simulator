@@ -1,0 +1,110 @@
+{
+  "pass": true,
+  "dcBudgetPass": true,
+  "p8": {
+    "proc": {
+      "exitCode": 1,
+      "wallSec": 344.3,
+      "timedOut": false,
+      "stopReason": "stop_pattern_settled_kill",
+      "matchedPattern": true,
+      "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p8\\run-city.log",
+      "logSha256": "6abb5d0dd74f4ca6534555d2c6db4427b0ede588cbcd550a35694db131281689"
+    },
+    "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p8\\run-city.log",
+    "archLogPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\P8-run-log-archive.log",
+    "buildLogResultSucceeded": true,
+    "buildErrorCS": false,
+    "finishCount": 1,
+    "finishLast": [
+      "7771.0",
+      "315.6",
+      "1887.7",
+      "6.27",
+      "5.05",
+      "0",
+      "13889",
+      "13866",
+      "13889"
+    ],
+    "offZero": true,
+    "bikeLaneRatio": 0.9983,
+    "finalS": 7771.0,
+    "perf": {
+      "samples": 110,
+      "medianFps": 44.45,
+      "minFps": 39.4,
+      "medianDrawCalls": 497.5,
+      "maxDrawCalls": 577,
+      "medianTriangles": 652508.0,
+      "maxTriangles": 843450,
+      "budgetPass": true
+    },
+    "shotSizes": {
+      "city-01-开局-车公庙.png": 1106950,
+      "city-02-沿途-深南大道.png": 997232,
+      "city-03-沿途-白石洲方向.png": 1080919,
+      "city-04-到达-白石洲.png": 644699
+    },
+    "noException": true,
+    "hitchSkip": true,
+    "autoPick": [
+      "58.1",
+      "175",
+      "balanced"
+    ]
+  },
+  "p81": {
+    "proc": {
+      "exitCode": 1,
+      "wallSec": 344.4,
+      "timedOut": false,
+      "stopReason": "stop_pattern_settled_kill",
+      "matchedPattern": true,
+      "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\run-city2.log",
+      "logSha256": "05c009b1f3fdedaa0df915dcdbb5f9a13f2c2312718360235648750e58d4cd47"
+    },
+    "logPath": "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\run-city2.log",
+    "archLogPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\P8.1-run-log-archive.log",
+    "buildLogResultSucceeded": true,
+    "buildErrorCS": false,
+    "finishCount": 1,
+    "finishLast": [
+      "7770.9",
+      "315.3",
+      "1886.6",
+      "6.29",
+      "5.05",
+      "0",
+      "13870",
+      "13848",
+      "13870"
+    ],
+    "offZero": true,
+    "bikeLaneRatio": 0.9984,
+    "finalS": 7770.9,
+    "perf": {
+      "samples": 110,
+      "medianFps": 44.4,
+      "minFps": 38.8,
+      "medianDrawCalls": 500.0,
+      "maxDrawCalls": 564,
+      "medianTriangles": 652976.5,
+      "maxTriangles": 843450,
+      "budgetPass": true
+    },
+    "shotSizes": {
+      "city-01-开局-车公庙.png": 1109393,
+      "city-02-沿途-深南大道.png": 947755,
+      "city-03-沿途-白石洲方向.png": 1084609,
+      "city-04-到达-白石洲.png": 646529
+    },
+    "noException": true,
+    "hitchSkip": true,
+    "autoPick": [
+      "58.8",
+      "177",
+      "balanced"
+    ]
+  }
+}

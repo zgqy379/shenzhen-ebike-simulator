@@ -1,0 +1,247 @@
+{
+  "startedAt": "2026-12-25T23:42:37",
+  "done": true,
+  "emulatorStoppedCleanly": true,
+  "idleGateWaitSec": 0.5,
+  "stage1": {
+    "rc": 0,
+    "installed": true,
+    "stage1Done": true,
+    "failStage": null,
+    "pidAfter30s": "3226",
+    "signAttempts": [
+      {
+        "ok": true,
+        "stage": "done"
+      }
+    ]
+  },
+  "target": true,
+  "uitestUsageRaw": "Missing parameter. \r\n\r\nUSAGE : \r\nhelp                                                                                  print uiInput usage\r\ndircFling <direction> [velocity] [stepLength] [displayId]                fling in the specified direction\r\n                                                    direction ranges from 0,1,2,3 (left, right, up, down)\r\n                                                           velocity ranges from 200 to 40000, default 600\r\n                                  stepLength defaults to the width or height of the screen divided by 200\r\n                                                             displayId defaults to the default display id\r\nclick/doubleClick/longClick <x> <y> [displayId]                           click on the target coordinates\r\n                                                             displayId defaults to the default display id\r\nswipe/drag <from_x> <from_y> <to_x> <to_y> [velocity] [displayId]                                        \r\n                                                           velocity ranges from 200 to 40000, default 600\r\n                                                             displayId defaults to the default display id\r\nfling <from_x> <from_y> <to_x> <to_y> [velocity] [stepLength] [displayId]                                \r\n                                                           velocity ranges from 200 to 40000, default 600\r\n                                                        stepLength defaults ",
+  "pidAfterStage1BeforeMenu": "3226",
+  "menuPollLog": [
+    {
+      "round": 0,
+      "elapsedSec": 1.4,
+      "found": true,
+      "x": 2391,
+      "y": 357,
+      "mintPx": 5423
+    }
+  ],
+  "tealMenu": {
+    "w": 2832,
+    "h": 1280,
+    "found": true,
+    "x": 2391,
+    "y": 357,
+    "mintPx": 5423,
+    "brightMintSamples": 9
+  },
+  "menuPollElapsedSec": 1.4,
+  "cityPollLog": [
+    {
+      "outerRound": 0,
+      "elapsedSec": 0.9,
+      "pillFound": false,
+      "goodPill": false
+    },
+    {
+      "outerRound": 0,
+      "elapsedSec": 8.4,
+      "pillFound": true,
+      "goodPill": true
+    }
+  ],
+  "goodPillVerifiedBeforeThrottle": true,
+  "shotBeforeThrottle": {
+    "file": "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\21-进入City后未按油门.png",
+    "ok": true,
+    "size": 3016498
+  },
+  "throttlePill": {
+    "found": true,
+    "w": 2832,
+    "h": 1280,
+    "count": 15525,
+    "bbox": [
+      2547,
+      999,
+      2791,
+      1243
+    ],
+    "cx": 2669,
+    "cy": 1121,
+    "halfSpanX": 48
+  },
+  "progBeforeThrottle": [
+    {
+      "s": 40.0,
+      "speed": 0.0,
+      "finished": "False",
+      "line": "12-25 23:44:34.404  3226  3359 I A00001/Tuanjie: [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/4 fps=13.3 dc=413 tri=389426"
+    },
+    {
+      "s": 40.0,
+      "speed": 0.0,
+      "finished": "False",
+      "line": "12-25 23:44:37.480  3226  3359 I A00001/Tuanjie: [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/59 fps=13.3 dc=413 tri=389426"
+    }
+  ],
+  "shotDuringThrottle": {
+    "file": "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\22-油门持续按压过程中同步截图.png",
+    "ok": true,
+    "size": 3060152
+  },
+  "shotAfterThrottle": {
+    "file": "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\23-油门按压结束后1.5秒画面.png",
+    "ok": true,
+    "size": 3085388
+  },
+  "progAfterFirstBatch": [
+    {
+      "s": 92.8,
+      "speed": 11.7,
+      "finished": "False",
+      "line": "12-25 23:44:55.681  3226  3359 I A00001/Tuanjie: [City] prog s=92.8 rem=7680.9 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=11.7 auto=False finished=False off=0/380 fps=18.9 dc=446 tri=444196"
+    },
+    {
+      "s": 100.7,
+      "speed": 7.3,
+      "finished": "False",
+      "line": "12-25 23:44:58.704  3226  3359 I A00001/Tuanjie: [City] prog s=100.7 rem=7673.0 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=7.3 auto=False finished=False off=0/444 fps=18.7 dc=502 tri=452220"
+    }
+  ],
+  "hilogAnchorMatched": false,
+  "swipeActionsCount": 12,
+  "swipeActionsSample": [
+    {
+      "pass": 1,
+      "from": [
+        2621,
+        1121
+      ],
+      "to": [
+        2717,
+        1121
+      ],
+      "speed": "200",
+      "rc": 0
+    },
+    {
+      "pass": 2,
+      "from": [
+        2717,
+        1121
+      ],
+      "to": [
+        2621,
+        1121
+      ],
+      "speed": "200",
+      "rc": 0
+    },
+    {
+      "pass": 3,
+      "from": [
+        2621,
+        1121
+      ],
+      "to": [
+        2717,
+        1121
+      ],
+      "speed": "200",
+      "rc": 0
+    },
+    {
+      "pass": 11,
+      "from": [
+        2621,
+        1121
+      ],
+      "to": [
+        2717,
+        1121
+      ],
+      "speed": "200",
+      "rc": 0
+    },
+    {
+      "pass": 12,
+      "from": [
+        2717,
+        1121
+      ],
+      "to": [
+        2621,
+        1121
+      ],
+      "speed": "200",
+      "rc": 0
+    }
+  ],
+  "shotEnd": {
+    "file": "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\25-结束时存活与里程画面.png",
+    "ok": true,
+    "size": 3000716
+  },
+  "pidAtEnd": "3226",
+  "telemetrySummary": {
+    "sinceStamp": "12-25 23:44:38",
+    "windowMethod": "tail-fallback",
+    "sBaselineBeforeThrottle": 40.0,
+    "recentProgSampleCount": 2,
+    "maxSpeedKmhInHilogProgSinceThrottleStart": 11.7,
+    "routeSFirstSinceStart": 92.8,
+    "routeSLastSinceStart": 100.7,
+    "routeSMinInWindow": 92.8,
+    "routeSMaxInWindow": 100.7,
+    "progRouteGainSinceStartM": 60.7
+  },
+  "hilogFatalOrCrashCount": 0,
+  "hilogFatalOrCrashLines": [],
+  "throttleAccelerationVerified": true,
+  "autopilotHudVerification": {
+    "assistModalClicksBeforeToggle": 0,
+    "assistModalClicksDuringCruise": 0,
+    "plannedCenter": [
+      2590,
+      1050
+    ],
+    "scaleFor": 1.7778,
+    "hudAutopilotToggleLogDetected": true,
+    "candidatesTried": [
+      {
+        "x": 2590,
+        "y": 1036,
+        "toggleLines": [
+          "12-25 23:45:01.566  3226  3359 I A00001/Tuanjie: [City] HUD AutoPilot toggle -> ON"
+        ],
+        "lockedOn": true
+      }
+    ],
+    "shotAfterToggle": {
+      "file": "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\26-HUD点击自动领航开启后画面.png",
+      "ok": true,
+      "size": 3265096
+    },
+    "handsFreeWindowSec": 63.7,
+    "handsFreeProgCount": 21,
+    "handsFreeSMin": 136.7,
+    "handsFreeSMax": 336.8,
+    "handsFreeMaxSpeedKmh": 14.1,
+    "handsFreeRouteGainM": 211.9,
+    "handsFreeFinishedSeen": false,
+    "sRefAtCruiseStart": 124.9,
+    "assistEvents": [],
+    "hudAutopilotVerified": true,
+    "cruiseModeDescription": "外部模拟真人玩家：点击 HUD 自动领航胶囊开启巡航（单发点击+静默确认，避免触控队列延迟重复切换），观察窗内若被二选一弹窗拦停则由外部点击选项协助关闭，点击次数与轨迹已如实记录"
+  },
+  "hudAutopilotVerified": true,
+  "pass": true,
+  "wallSec": 215.7,
+  "huaweiPidsBeforeStop": [
+    18632
+  ]
+}

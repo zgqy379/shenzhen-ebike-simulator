@@ -1,0 +1,5 @@
+{
+  "note": "仅将原始第11~20轮账本的 round 序号重映射为1..10以适配 verify_m0_endurance 固定1..N接口；所有 distanceM/durationSeconds/isTimeout/runIndex 原值未改，原始全量20局账本见同目录 m0-loop-rounds-full20-original-backup.json。",
+  "originalBackupSha256": "932846d855ee7e035d973e462e0bd7fd1bccc8b1299343614e76cc8e8e2626a0",
+  "slicedLedgerSha256": "824468009dea462bb41a8e15e134ac63927e643cd56a75c4ed8d10620a322009"
+}

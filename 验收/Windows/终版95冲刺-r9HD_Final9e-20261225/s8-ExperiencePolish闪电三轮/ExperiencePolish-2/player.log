@@ -1,0 +1,543 @@
+Mono path[0] = 'C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'C:/szdq-build/win-r9HD_Final9e-dist/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.214 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.716600 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+[Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)
+[MenuP11] bootstrap dir= argc=4 env=
+[Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[MenuP10] main menu ready items=开始骑行 | 角色与载具 | 见闻录与存档码 | 设置 | 退出游戏
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 41 / 条目 251 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+[Quality] first-frame realtime=1.81s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=1641 skipped
+[Audio] masterGuardProcessing(frames=21504, sampleRate=48000, peakReductionDb=0.00)
+[HDDetail] BoneGlove Left: wrist=(3.737, 1.473, 3.737) f1=(3.641, 1.471, 3.729) f3=(3.581, 1.471, 3.729) fore=(3.986, 1.473, 3.737) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(5.063, 1.471, 3.752) f1=(5.158, 1.469, 3.743) f3=(5.219, 1.469, 3.743) fore=(4.824, 1.472, 3.752) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3.74, 1.47, 3.74) footL=(4.31, 0.13, 3.76)
+[AILod] tier=0 fullCars=6 proxyCars=4 proxyMeshTris=296 distanceLod=32m
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[ExpPolishEv] PASS entry.mainMenuReady | gm=True mainVisible=True
+[Audio] busGain bus=music userGain=1.00 effectiveBusLevel=0.820
+[Audio] busGain bus=amb userGain=1.00 effectiveBusLevel=0.900
+[Audio] busGain bus=veh userGain=1.00 effectiveBusLevel=0.920
+[Audio] busGain bus=sfx userGain=1.00 effectiveBusLevel=0.950
+[Audio] busGain bus=ui userGain=1.00 effectiveBusLevel=0.900
+[MenuP10] panel=Settings quality=自动 muted=False
+[ExpPolishEv] PASS mixer.settingsOpened | panel=Settings
+[ExpPolishEv] PASS shot.01-设置页-含五总线调音入口.png | 设置页新增五总线调音入口且保留许可署名 bytes=165011
+[MenuP10] panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%
+[ExpPolishEv] PASS mixer.audioMixPanelOpened | panel=AudioMix summary=五总线调音 | 音乐 100% · 环境 100% · 电机 100% · 音效 100% · 界面 100%
+[ExpPolishEv] PASS shot.02-五总线调音面板-默认100.png | 五总线调音面板默认 100% bytes=161720
+[Audio] busGain bus=music userGain=0.40 effectiveBusLevel=0.328
+[MenuP10] busVol bus=music percent=40 busLevel=0.328
+[Audio] busGain bus=amb userGain=0.70 effectiveBusLevel=0.630
+[MenuP10] busVol bus=amb percent=70 busLevel=0.630
+[Audio] busGain bus=veh userGain=0.50 effectiveBusLevel=0.460
+[MenuP10] busVol bus=veh percent=50 busLevel=0.460
+[Audio] busGain bus=sfx userGain=0.85 effectiveBusLevel=0.808
+[MenuP10] busVol bus=sfx percent=85 busLevel=0.808
+[Audio] busGain bus=ui userGain=0.60 effectiveBusLevel=0.540
+[MenuP10] busVol bus=ui percent=60 busLevel=0.540
+[ExpPolishEv] PASS mixer.busLevelReflectsUserMultiplier | BusLevel 按用户倍率缩放（0.82 -> 0.33 等五条）
+[ExpPolishEv] PASS mixer.busGainPersistedToPlayerPrefs | PlayerPrefs szdq_busgain_* 已写入对应倍率
+[Audio] busGain bus=veh userGain=0.60 effectiveBusLevel=0.552
+[MenuP10] busVol bus=veh percent=60 busLevel=0.552
+[ExpPolishEv] PASS mixer.adjustBusDeltaWorks | veh percent=60 busLevel=0.552
+[Quality] auto-benchmark fps=31.0 seconds=3.00 frames=93 picked=smooth
+[Quality] apply tier=smooth display=流畅 mode=auto target=30 renderScale=0.70 msaa=1 shadows=off post=fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Smooth
+[M1-PERF] fps=31.0 frameMs=32.29 drawCalls=1112 triangles=1480788 p99Ms=54.36 low1Fps=18.4 maxMs=54.4
+[Quality] M0_QualityBlobShadows active targets=25 mergedDrawCalls=1
+[AILod] tier=2 fullCars=0 proxyCars=10 proxyMeshTris=296 allProxy
+[ExpPolishEv] PASS mixer.previewWorksForAllFiveBuses | previewOk=5/5
+[ExpPolishEv] PASS shot.03-五总线调音面板-调节后比例.png | 五总线各自不同档位（40/70/60/85/60）可视化与文字 bytes=167921
+[Audio] busGain bus=music userGain=1.00 effectiveBusLevel=0.820
+[Audio] busGain bus=amb userGain=1.00 effectiveBusLevel=0.900
+[Audio] busGain bus=veh userGain=1.00 effectiveBusLevel=0.920
+[Audio] busGain bus=sfx userGain=1.00 effectiveBusLevel=0.950
+[Audio] busGain bus=ui userGain=1.00 effectiveBusLevel=0.900
+[MenuP10] start city
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[Events] 证据写入 C:\szdq-build\win-r9HD_Final9e-dist\Logs\m1-events.json
+[Audio] master guard(ChaseCamera, frames=250880, peakReductionDb=0.00)
+UnloadTime: 9.889500 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[CinematicLook] W3 instancing enabled for 71 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[MenuP10] city layer reloaded
+Unloading 658 unused Assets to reduce memory usage. Loaded Objects now: 4010.
+Total: 6.306300 ms (FindLiveObjects: 0.238200 ms CreateObjectMapping: 0.128800 ms MarkObjects: 4.720200 ms  DeleteObjects: 1.217400 ms)
+
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] static world colliders created: 5471 root=City_Colliders
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=False timescale=1
+[HDDetail] BoneGlove Left: wrist=(3062.715, 1.472, 277.242) f1=(3062.704, 1.470, 277.147) f3=(3062.691, 1.470, 277.087) fore=(3062.766, 1.472, 277.486) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(3062.972, 1.472, 278.543) f1=(3063.000, 1.470, 278.635) f3=(3063.013, 1.470, 278.694) fore=(3062.923, 1.472, 278.309) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.72, 1.47, 277.24) footL=(3062.80, 0.13, 277.81)
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+[ExpPolishEv] PASS city.enteredProductionMainline | waitSec=0.3
+[ExpPolishEv] PASS bundle.pureBundleWithoutEditorDisk | src=bundle
+[ExpPolishEv] PASS events.fullWeb100LoadedFromBundle | S1:13,S2:35,S3:56,S4:29,S5:50 context=56 events=100
+[ExpPolishEv] PASS events.poolReachableCoverage99 | poolUnion=99（原 58 版池并集仅 57）
+[ExpPolishEv] PASS events.weatherContextDifferentiatesClearVsStorm | contextDiffCount=17
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+[CityHD] 近景立面几何：2 栋 / tris=1848 (trim=528 frame=1320 ac=0)
+[CityHD] 近景立面几何：1 栋 / tris=3720 (trim=1416 frame=2016 ac=288)
+[City] autopilot on s=40.0 timescale=1
+[M0-FPS] 0.0 fps
+[Audio] busGain bus=veh userGain=1.00 effectiveBusLevel=0.920
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=447 triangles=442636 p99Ms=33.68 low1Fps=29.7 maxMs=33.7
+[City] prog s=45.4 rem=7728.3 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=12.6 auto=True finished=False off=0/90 fps=30.0 dc=447 tri=442636
+[Audio] busGain bus=veh userGain=0.25 effectiveBusLevel=0.230
+[M0-FPS] 30.0 fps
+[Audio] busGain bus=veh userGain=1.00 effectiveBusLevel=0.920
+[City] autopilot off s=50.4
+[ExpPolishEv] PASS mixer.liveMotorLoopSourceVolumeFollowsBusGain | chainLoop rawVol 100%=0.01105 sm=0.0141 -> 25% rawVol=0.00307 impliedGain 100%=0.920 25%=0.230 speedKmh=14.0
+[Audio] cue(id=P06, items=1, names=uiClick, sfxCount=1)
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=484 triangles=430970 p99Ms=33.87 low1Fps=29.5 maxMs=33.9
+[ExpPolishEv] PASS extHud.nonR01ChoiceModalShown | id=P06 active=P06 modalOpen=True
+[ExpPolishEv] PASS shot.04-扩展事件选择弹窗-生产HUD.png | 非 R01 扩展事件（P06）生产选择卡片 bytes=633585
+[MainlineChoice] event=P06 index=0 ok=1 modalAfter=0
+[City] prog s=52.5 rem=7721.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/180 fps=30.0 dc=484 tri=430970
+[M0-FPS] 30.0 fps
+[ExpPolishEv] PASS extHud.nonR01ChoiceResolvedWithOutcome | id=P06 options=2 text=你给他指了地铁口的方向，他连说“谢谢谢谢”。 wallet 50->50 mood 74->77
+[ExpPolishEv] PASS shot.05-扩展事件选择后后果反馈.png | 选择后结算文本/Toast 反馈 bytes=945372
+[Audio] cue(id=A01, items=1, names=evGuardrail, sfxCount=3)
+[ExpPolishEv] PASS extHud.nonR01AutoBannerShown | id=A01 autoBannerOpen=True text=后轮彻底瘪了。你推着车找到修车铺，花了 8 块钱。
+[ExpPolishEv] PASS shot.06-扩展事件自动横幅-生产HUD.png | 非 R01 自动扩展事件（A01）结果横幅卡片 bytes=930951
+[M1-PERF] fps=30.0 frameMs=33.34 drawCalls=434 triangles=406378 p99Ms=33.99 low1Fps=29.4 maxMs=34.0
+[City] prog s=52.5 rem=7721.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/270 fps=30.0 dc=434 tri=406378
+[M0-FPS] 30.0 fps
+[M1-PERF] fps=30.0 frameMs=33.33 drawCalls=432 triangles=423388 p99Ms=33.37 low1Fps=30.0 maxMs=33.4
+[City] prog s=52.5 rem=7721.2 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/360 fps=30.0 dc=432 tri=423388
+[M0-FPS] 30.0 fps
+[City] autopilot off s=850.0
+[UrbanLore] 路线里程自然解锁见闻 +2 当前累计=2/18 routeS=850.0
+[TimeOfDay] applied(keyframes=5, hour=16.00)
+[Climate] rain system ready; shader=Sprites/Default
+[Climate] applied(season=summer, time=day, weather=thunder, hour=16.00, wetness=1.00, brakeMul=1.40, lightning=True, label=夏 · 白天 · 雷暴)
+[ClimateFx] fx(season=summer, time=day, weather=thunder, wind=0.28, petals=0, leaves=0, debris=0, motes=0, visible=True)
+[M1-PERF] fps=29.9 frameMs=33.40 drawCalls=347 triangles=398146 p99Ms=38.48 low1Fps=26.0 maxMs=38.5
+[ExpPolishEv] PASS flash.baselineCleanNoActiveFlash | applied=True lightning=True boost=0.00 sun=0.78 exp=-0.31
+[ExpPolishEv] PASS shot.07-雷暴无闪基线.png | 雷暴天气无闪电帧基线 syncSameFrame bytes=1036003
+[ExpPolishEv] flash sync frame 0 file=08-雷暴闪电峰值-f0.png boost=1.000 postExp=0.040 ok=True bytes=995456
+[Audio] strike(name=thunder2, pan=-0.37, strikeCount=1)
+[ExpPolishEv] flash sync frame 1 file=08-雷暴闪电峰值-f1.png boost=0.421 postExp=-0.163 ok=True bytes=1028053
+[City] prog s=850.0 rem=6923.7 road=香蜜湖路辅路 → 深南大道辅路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/448 fps=29.9 dc=347 tri=398146
+[ExpPolishEv] flash sync frame 2 file=08-雷暴闪电峰值-f2.png boost=0.000 postExp=-0.310 ok=True bytes=1029817
+[ExpPolishEv] flash sync frame 3 file=08-雷暴闪电峰值-f3.png boost=0.000 postExp=-0.310 ok=True bytes=1031928
+[M0-FPS] 30.0 fps
+[ExpPolishEv] PASS flash.burstScreenshotsWritten | validPng=4/4
+[ExpPolishEv] PASS flash.envelopeStillClearlyVisible | peakBoost=1.000 peakFill=0.850
+[ExpPolishEv] PASS flash.exposureBoostBoundedNotOverexposed | baseExp=-0.31 peakExp=0.04 delta=0.350 baseSun=0.78 peakSun=2.23 peakFill=0.850
+[Audio] busGain bus=music userGain=1.00 effectiveBusLevel=0.820
+[Audio] busGain bus=amb userGain=1.00 effectiveBusLevel=0.900
+[Audio] busGain bus=veh userGain=1.00 effectiveBusLevel=0.920
+[Audio] busGain bus=sfx userGain=1.00 effectiveBusLevel=0.950
+[Audio] busGain bus=ui userGain=1.00 effectiveBusLevel=0.900
+[ExpPolishEv] DONE pass=True checks=27 shots=11
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 644 frames, [0.5 MB-1.0 MB]: 1 frames, [1.0 MB-2.0 MB]: 6 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 1.6 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 267 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 148.5 KB
+      Overflow Count 7
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 6
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 3
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 11.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 6.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_TuanjieGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 31.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CloudJob.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 4.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 8478
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 0
+        64B: 45 Subsections = 11520 buckets. Failed count: 207
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 215
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 128 frames, [128.0 MB-256.0 MB]: 523 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 10
+      Peak Allocated memory 138.6 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 651 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 29.8 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 38
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 0
+        64B: 45 Subsections = 11520 buckets. Failed count: 207
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 215
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 128 frames, [32.0 MB-64.0 MB]: 517 frames, [64.0 MB-128.0 MB]: 6 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 5
+      Peak Allocated memory 70.2 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 651 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 30.5 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 5552
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 0
+        64B: 45 Subsections = 11520 buckets. Failed count: 207
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 215
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 649 frames, [16.0 MB-32.0 MB]: 2 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 4
+      Peak Allocated memory 28.7 MB
+      Peak Large allocation bytes 17.1 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 647 frames, [8.0 MB-16.0 MB]: 4 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 3
+      Peak Allocated memory 14.3 MB
+      Peak Large allocation bytes 6.5 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 0
+        64B: 45 Subsections = 11520 buckets. Failed count: 207
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 215
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 127 frames, [8.0 KB-16.0 KB]: 524 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 14.5 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 651 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B
+[ALLOC_RENDERING_THREAD]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0

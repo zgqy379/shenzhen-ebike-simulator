@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-25T23:46:40",
+  "done": true,
+  "routeTotalMeters": 7773.7,
+  "timeScaleMode": "native 1x (no -city-commute-timescale or automation args passed)",
+  "assistInterventions": [],
+  "assistModalClickCount": 0,
+  "milestonesCaptured": [],
+  "hapBuildStatusHapInfo": null,
+  "stage1": {
+    "rc": 0,
+    "installed": true,
+    "stage1Done": true
+  },
+  "hdcTargetConnected": true,
+  "menuTealFound": true,
+  "menuTealStrict": {
+    "w": 2832,
+    "h": 1280,
+    "found": true,
+    "x": 2391,
+    "y": 357,
+    "mintPx": 5423,
+    "brightMintSamples": 9
+  },
+  "menuEnterLog": [
+    {
+      "round": 0,
+      "phase": "findMenu",
+      "found": true,
+      "x": 2391,
+      "y": 357,
+      "mintPx": 5423
+    }
+  ],
+  "cityThrottlePillFound": true,
+  "screenSize": [
+    2832,
+    1280
+  ],
+  "sStartMeters": 40.0,
+  "error": "NameError(\"name 'log_f' is not defined\")",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\szdq-build\\run_final9e_oh_full_commute_1x_fix2.py\", line 488, in main\n    ap_on, ap_cands = _oh_robust_ap_on(target, apx, apy, _s5_feed_poll, _s5_send_tap)\n                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\szdq-build\\run_final9e_oh_full_commute_1x_fix2.py\", line 263, in _oh_robust_ap_on\n    poll_increment_lines()\n    ~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\szdq-build\\run_final9e_oh_full_commute_1x_fix2.py\", line 481, in _s5_feed_poll\n    with open(log_f, \"a\", encoding=\"utf-8\") as _fh_f:\n              ^^^^^\nNameError: name 'log_f' is not defined. Did you mean: 'tg_f'?\n",
+  "pass": false,
+  "emulatorStoppedCleanly": true
+}

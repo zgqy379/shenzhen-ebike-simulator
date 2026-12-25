@@ -1,0 +1,592 @@
+Mono path[0] = 'C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'C:/szdq-build/win-r9HD_Final9e-dist/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.215 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.845600 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+[Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)
+[MenuP11] bootstrap dir= argc=4 env=
+[Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[MenuP10] main menu ready items=开始骑行 | 角色与载具 | 见闻录与存档码 | 设置 | 退出游戏
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 41 / 条目 251 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+[Quality] first-frame realtime=1.73s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=1620 skipped
+[Audio] masterGuardProcessing(frames=15360, sampleRate=48000, peakReductionDb=0.00)
+[HDDetail] BoneGlove Left: wrist=(3.737, 1.473, 3.737) f1=(3.641, 1.471, 3.729) f3=(3.581, 1.471, 3.729) fore=(3.986, 1.473, 3.737) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(5.063, 1.471, 3.752) f1=(5.158, 1.469, 3.743) f3=(5.219, 1.469, 3.743) fore=(4.824, 1.472, 3.752) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3.74, 1.47, 3.74) footL=(4.31, 0.13, 3.76)
+[AILod] tier=0 fullCars=6 proxyCars=4 proxyMeshTris=296 distanceLod=32m
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[CityMainlineEv] PASS entry.mainMenuShownWithoutDashCity | gm=True mainVisible=True
+[CityMainlineEv] PASS shot.01-主菜单.png | 默认主菜单 bytes=117911 pngHeader=True
+[MenuP10] panel=Settings quality=自动 muted=False
+[CityMainlineEv] PASS compliance.settingsPanelOpen | panel=Settings summary=设置 | 画质 自动 | 声音 开启 | 显示 窗口
+[CityMainlineEv] PASS shot.02-设置页许可与署名.png | 设置页含 Antony/Stability/OSM/字体署名与包内许可路径 bytes=165011 pngHeader=True
+[MenuP10] start city
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[Events] 证据写入 C:\szdq-build\win-r9HD_Final9e-dist\Logs\m1-events.json
+[Audio] master guard(ChaseCamera, frames=129024, peakReductionDb=0.00)
+UnloadTime: 10.467300 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[CinematicLook] W3 instancing enabled for 70 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[MenuP10] city layer reloaded
+Unloading 646 unused Assets to reduce memory usage. Loaded Objects now: 4035.
+Total: 9.743900 ms (FindLiveObjects: 0.243200 ms CreateObjectMapping: 0.127000 ms MarkObjects: 3.986100 ms  DeleteObjects: 5.386000 ms)
+
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[City] loaded route=车公庙地铁站-B口 → 白石洲地铁站-B口 total=7773.7m points=57 buildings=368 roads=547 greens=76 waters=17
+[City] skipped intrusive OSM buildings near corridor: 8
+[City] street wall generated: blocks=1271 shopfrontBays=3286
+[City] route trees=546 skippedAtCorner=75 skippedInSideRoad=25
+[City] static world colliders created: 5471 root=City_Colliders
+[City] meshes built: City_Mesh_ground,City_Mesh_road,City_Mesh_bike,City_Mesh_walk,City_Mesh_curb,City_Mesh_paintWhite,City_Mesh_paintYellow,City_Mesh_guardrail,City_Mesh_green,City_Mesh_water,City_Mesh_roof,City_Mesh_facadeTower,City_Mesh_facadeRes,City_Mesh_facadeComm,City_Mesh_shopfront,City_Mesh_neonWarm,City_Mesh_neonCyan,City_Mesh_neonRed,City_Mesh_paifang,City_Mesh_foliage,City_Mesh_trunk,City_Mesh_metal,City_Mesh_lampHead,City_Mesh_shelter,City_Mesh_bench
+[CityP9] shop stalls built=7
+[CityP9] streetLife(peds=10, skeletal=10, walkAnims=10, props=63, shader=URP/Lit)
+[CityP9] interaction ready shops=7 stalls=7 dashboard=True save=C:/Users/dqy/AppData/LocalLow/SZDQ Studio/深圳电鸡模拟器\city_best_p9.json tour=False
+[CityMainline] ready configLoaded=True status=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle autoEvents=True suppressTriggers=False battery=40
+[City] world generated: meshes=25 buildingMeshes=3 buildings=368 roads=547 greens=76 waters=17 trees=546 lamps=259 signs=17 landmarks=12 guardrailSegments=1111 hiddenLegacyRoots=32 auto=False timescale=1
+[HDDetail] BoneGlove Left: wrist=(3062.715, 1.472, 277.242) f1=(3062.704, 1.470, 277.147) f3=(3062.691, 1.470, 277.087) fore=(3062.766, 1.472, 277.486) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(3062.972, 1.472, 278.543) f1=(3063.000, 1.470, 278.635) f3=(3063.013, 1.470, 278.694) fore=(3062.923, 1.472, 278.309) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3062.72, 1.47, 277.24) footL=(3062.80, 0.13, 277.81)
+[CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512
+[CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0
+[CityTraffic] 城市车流已启用：cars=10 lanes=4 meshTris=31962 sceneTris=83202 speedKmh=32-27
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[CityShopExt] 扩展城中村店招与门牌已应用：新增竖式灯箱图集列数=32（合计可见词条 16+32=48） 侧招块数=473 门牌与横幅块数=757 新增DC=2 点光新增=0
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)
+[City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/46 fps=0.0 dc=0 tri=0
+[M0-FPS] 10.9 fps
+[CityMainlineEv] PASS mainline.StartCityEnteredCityWithRules | city=True mainline=True cfg=events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle
+[CityMainlineEv] PASS mainline.configLoadedFromBuildBundleOnly | src=bundle events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 src=bundle
+[CityMainlineEv] PASS mainline.defaultPlayerModeNotSuppressed | suppress=False auto=True
+[CityMainlineEv] PASS mainline.startOnBikeLaneZone15AndBatteryStart | zoneLimit=15 effMax=15.0 battery=40.0
+[CityMainlineEv] PASS shot.03-城市主线开局HUD.png | 开局路段限速15/电量起步/钱包50/心态/天气HUD bytes=741901 pngHeader=True
+[CityMainlineEv] PASS collision.staticWorldBoxesGenerated | staticBoxColliders=5471
+[CityMainlineEv] PASS collision.colliderComponentsActiveInScene | activeBoxColliders=5471
+[CityMainlineEv] PASS collision.bikeLaneCenterClearOfStaticBoxes | laneSamples=240 blockedSamples=0
+[Quality] auto-benchmark fps=58.9 seconds=3.01 frames=177 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[M1-PERF] fps=58.9 frameMs=16.98 drawCalls=412 triangles=692132 p99Ms=41.39 low1Fps=20.1 maxMs=58.0
+[City] prog s=20.0 rem=7753.7 road=泰然三路 lat=-13.35 speed=0.2 auto=False finished=False off=152/214 fps=58.9 dc=412 tri=692132
+[M0-FPS] 45.0 fps
+[CityMainlineEv] PASS collision.cannotDriveThroughWall | towardWallM=1.76 allowedMax=3.25 (不穿墙则停在墙前)
+[UrbanLore] 路线里程自然解锁见闻 +9 当前累计=9/18 routeS=3775.0
+[City] autopilot on s=3775.0 timescale=1
+[M1-PERF] fps=44.5 frameMs=22.48 drawCalls=417 triangles=606018 p99Ms=31.10 low1Fps=29.8 maxMs=36.0
+[M0-FPS] 45.0 fps
+[City] prog s=3780.5 rem=3993.2 road=深南大道 lat=5.05 speed=13.3 auto=True finished=False off=0/134 fps=44.5 dc=417 tri=606018
+[M1-PERF] fps=44.8 frameMs=22.31 drawCalls=441 triangles=604388 p99Ms=26.26 low1Fps=37.9 maxMs=26.4
+[M0-FPS] 44.5 fps
+[City] prog s=3796.7 rem=3977.0 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/269 fps=44.8 dc=441 tri=604388
+[Audio] cue(id=R04, items=1, names=evR05WrongLane, sfxCount=1)
+[City] autopilot off s=3800.1
+[CityMainlineEv] PASS push.highSpeedEntryTriggersR04Modal | triggered=True active=R04 choices=2 routeS=3800.1 trace=[0.25s:s=3775,v=1.1,z=C3,act= ; 1.25s:s=3776,v=5.8,z=C3,act= ; 2.25s:s=3778,v=10.5,z=C3,act= ; 3.25s:s=3782,v=15.3,z=C3,act= ; 4.25s:s=3788,v=20.0,z=C3,act= ; 5.25s:s=3794,v=22.6,z=C3,act= ; 6.25s:s=3800,v=0.0,z=C4,act=R04]
+[CityMainlineEv] PASS shot.04-R04禁行推行选择弹窗.png | 物理冲入严管区触发 R04 二选一弹窗 bytes=698707 pngHeader=True
+[MainlineChoice] event=R04 index=1 ok=1 modalAfter=0
+[M1-PERF] fps=44.8 frameMs=22.33 drawCalls=444 triangles=623360 p99Ms=26.45 low1Fps=37.6 maxMs=26.8
+[M0-FPS] 45.0 fps
+[City] prog s=3800.1 rem=3973.6 road=深南大道 lat=5.05 speed=0.0 auto=False finished=False off=0/404 fps=44.8 dc=444 tri=623360
+[CityMainlineEv] PASS push.R04ChoosePushClosesModal | modal=False locked=False
+[M1-PERF] fps=44.9 frameMs=22.27 drawCalls=419 triangles=602950 p99Ms=23.73 low1Fps=39.2 maxMs=27.4
+[M0-FPS] 45.0 fps
+[CityMainlineEv] PASS push.zoneActiveAndZeroInputDoesNotSelfPropel | zone=C4 idleSpeedKmh=0.000 effMax=4.0
+[City] prog s=3880.1 rem=3893.6 road=深南大道 lat=5.05 speed=1.7 auto=False finished=False off=0/539 fps=44.9 dc=419 tri=602950
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=464 triangles=603040 p99Ms=22.65 low1Fps=44.0 maxMs=22.8
+[CityMainlineEv] PASS push.holdingThrottleWalksAtPushSpeedNotMotor | walkSpeedKmh=4.00 driveLoad=0.00 effMax=4.0
+[CityMainlineEv] PASS shot.05-严管推行段HUD与徽标.png | 严管区下车推行徽标与限速/电机负载0 bytes=1110334 pngHeader=True
+[M0-FPS] 44.9 fps
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=4)
+[CityMainlineEv] PASS event.R01ModalLocksInputAndHasChoices | modal=True choices=2 inputLocked=True
+[City] prog s=2000.0 rem=5773.7 road=深南大道 lat=5.05 speed=0.0 auto=False finished=False off=0/674 fps=45.0 dc=464 tri=603040
+[CityMainlineEv] PASS shot.06-R01无人机喊话事件弹窗.png | R01 事件卡片、选项后果提示与超时进度条 bytes=795066 pngHeader=True
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[M1-PERF] fps=44.7 frameMs=22.37 drawCalls=419 triangles=609042 p99Ms=27.94 low1Fps=35.4 maxMs=28.5
+[CityMainlineEv] PASS event.R01ChoiceAppliesFineWalletAndUnlocks | wallet 50→0 fines 0→1 mood 76→76 stunLock=True unlockedAfterStun=True
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=6)
+[MainlineChoice] event=R01 index=1 ok=1 modalAfter=0
+[M0-FPS] 45.0 fps
+[City] prog s=2000.1 rem=5773.6 road=深南大道 lat=5.05 speed=1.5 auto=False finished=False off=0/809 fps=44.7 dc=419 tri=609042
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=477 triangles=609210 p99Ms=22.24 low1Fps=45.0 maxMs=22.2
+[CityMainlineEv] PASS event.walletNegativeForcesPushAndClearsFinesForLaterCases | wallet=-30 debtPush=True throttleSpeedKmh=4.00
+[Audio] cue(id=W01, items=1, names=evW01RainSurge, sfxCount=7)
+[M0-FPS] 45.0 fps
+[City] prog s=2003.0 rem=5770.7 road=深南大道 lat=5.05 speed=2.6 auto=False finished=False off=0/944 fps=45.0 dc=477 tri=609210
+[CityMainlineEv] PASS event.W01StormWetness14AndRainParticles | weather=storm effectiveWetness=1.40 baseVehicleWetnessPreserved=1.00 baseVehicleMaxKmh=25.00 hudWeather=暴雨 · 23°C rainInfo=ps=True,playing=True,count=1785,shader=Sprites/Default
+[CityMainlineEv] PASS shot.07-W01暴雨湿滑雨粒与HUD天气.png | W01 突降暴雨后的雨粒、雾效与雨天 HUD bytes=942552 pngHeader=True
+[CityMainlineEv] PASS event.weatherClearsBackToDry | weather=clear effectiveWetness=1.00
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=425 triangles=336040 p99Ms=22.45 low1Fps=44.4 maxMs=22.6
+[CityMainlineEv] PASS shop.paidBatterySwapRestores100AndDeductsWallet | opened=True wallet 50→42 battery=100 swaps=1
+[M0-FPS] 43.4 fps
+[CityMainlineEv] PASS shot.08-店铺弹窗含换电行.png | 店铺弹窗中的换电柜（B 键 / 点击）商品与离开 bytes=635407 pngHeader=True
+[City] autopilot on s=1700.0 timescale=1
+[M1-PERF] fps=44.1 frameMs=22.69 drawCalls=444 triangles=583848 p99Ms=32.97 low1Fps=25.9 maxMs=44.2
+[CityHD] 近景立面几何：25 栋 / tris=43596 (trim=17124 frame=24276 ac=2196)
+[M0-FPS] 44.4 fps
+[City] prog s=1759.3 rem=6014.4 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/133 fps=44.1 dc=444 tri=583848
+[M1-PERF] fps=44.4 frameMs=22.54 drawCalls=431 triangles=589054 p99Ms=26.87 low1Fps=37.2 maxMs=26.9
+[Audio] cue(id=T03, items=1, names=evT03Headon, sfxCount=9)
+[MainlineChoice] event=T03 index=0 ok=1 modalAfter=0
+[M0-FPS] 44.9 fps
+[City] prog s=1819.3 rem=5954.4 road=深南大道 lat=5.05 speed=14.8 auto=True finished=False off=0/267 fps=44.4 dc=431 tri=589054
+[M1-PERF] fps=44.6 frameMs=22.44 drawCalls=445 triangles=595908 p99Ms=26.19 low1Fps=37.9 maxMs=26.5
+[M0-FPS] 44.1 fps
+[City] prog s=1893.5 rem=5880.2 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/400 fps=44.6 dc=445 tri=595908
+[M1-PERF] fps=43.4 frameMs=23.02 drawCalls=433 triangles=598430 p99Ms=32.40 low1Fps=30.7 maxMs=32.7
+[CityHD] 近景立面几何：30 栋 / tris=57324 (trim=21900 frame=33000 ac=2424)
+[M0-FPS] 43.7 fps
+[City] prog s=1970.0 rem=5803.7 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/531 fps=43.4 dc=433 tri=598430
+[Audio] cue(id=T02, items=1, names=evT02GroupStart, sfxCount=11)
+[MainlineChoice] event=T02 index=1 ok=1 modalAfter=0
+[M1-PERF] fps=44.2 frameMs=22.64 drawCalls=441 triangles=610128 p99Ms=32.05 low1Fps=31.2 maxMs=32.1
+[M0-FPS] 43.2 fps
+[City] prog s=2026.8 rem=5746.9 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/664 fps=44.2 dc=441 tri=610128
+[M1-PERF] fps=44.3 frameMs=22.56 drawCalls=445 triangles=591130 p99Ms=30.00 low1Fps=32.1 maxMs=32.3
+[M0-FPS] 44.7 fps
+[City] prog s=2103.0 rem=5670.7 road=深南大道 lat=5.05 speed=22.7 auto=True finished=False off=0/798 fps=44.3 dc=445 tri=591130
+[CityHD] 近景立面几何：26 栋 / tris=43476 (trim=18192 frame=22836 ac=2448)
+[M1-PERF] fps=44.6 frameMs=22.43 drawCalls=448 triangles=597216 p99Ms=26.22 low1Fps=35.9 maxMs=29.4
+[M0-FPS] 44.9 fps
+[City] prog s=2179.2 rem=5594.5 road=深南大道 lat=5.05 speed=22.8 auto=True finished=False off=0/932 fps=44.6 dc=448 tri=597216
+[Audio] cue(id=W01, items=1, names=evW01RainSurge, sfxCount=13)
+[M1-PERF] fps=44.7 frameMs=22.37 drawCalls=528 triangles=603768 p99Ms=25.70 low1Fps=38.7 maxMs=26.0
+[M0-FPS] 44.4 fps
+[City] prog s=2255.5 rem=5518.2 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/1065 fps=44.7 dc=528 tri=603768
+[M1-PERF] fps=44.0 frameMs=22.73 drawCalls=446 triangles=594506 p99Ms=36.00 low1Fps=27.7 maxMs=36.3
+[M0-FPS] 44.0 fps
+[City] prog s=2331.9 rem=5441.8 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/1198 fps=44.0 dc=446 tri=594506
+[CityHD] 近景立面几何：28 栋 / tris=53304 (trim=20688 frame=29844 ac=2772)
+[M1-PERF] fps=43.9 frameMs=22.76 drawCalls=446 triangles=600728 p99Ms=31.01 low1Fps=30.3 maxMs=35.1
+[M0-FPS] 44.3 fps
+[City] prog s=2408.6 rem=5365.1 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/1331 fps=43.9 dc=446 tri=600728
+[M1-PERF] fps=44.4 frameMs=22.54 drawCalls=443 triangles=591342 p99Ms=26.13 low1Fps=37.0 maxMs=27.9
+[M1-PERF60] seconds=66.5 frames=2780 avgFps=41.8 p99Ms=33.03 low1Fps=5.2 maxMs=2221.4 minFpsFromMaxFrame=0.5 dcMax=528 triMax=692132
+[M0-FPS] 44.5 fps
+[City] prog s=2485.2 rem=5288.5 road=深南大道 lat=5.05 speed=22.9 auto=True finished=False off=0/1465 fps=44.4 dc=443 tri=591342
+[Audio] cue(id=T04, items=1, names=evT04ParkedBlock, sfxCount=14)
+[MainlineChoice] event=T04 index=1 ok=1 modalAfter=0
+[City] autopilot off s=2506.3
+[CityMainlineEv] PASS organic.schedulerPresentsEventsDuringRealRiding | poolTotal=4 distinctPoolIds=4 autoOffRoute=0/1505
+[CityMainlineEv] PASS ecology.noFalseCarCollisionDuringBikeLaneCruise | bike-lane cruise trafficHits=0 pedHits=0 activeCarsFound=True
+[CityMainlineEv] PASS ecology.physicalOverlapWithVisibleCarDetected | trafficCollisions 0→1 crashes=0
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityMainlineEvidence] ShotPlain saved ending-no-ride-结算卡.png exists=True
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[M1-PERF] fps=44.2 frameMs=22.62 drawCalls=403 triangles=570704 p99Ms=27.66 low1Fps=28.7 maxMs=42.1
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[Audio] cue(id=R01, items=2, names=evR01Drone+evMegaphone, sfxCount=17)
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[MainlineChoice] event=R01 index=0 ok=1 modalAfter=0
+[CityMainlineEv] PASS shot.09-结局罚款单结算卡.png | 罚款≥2（含钱包负）真实 MarkFinished 结算卡 bytes=810912 pngHeader=True
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[M0-FPS] 44.9 fps
+[CityMainlineEvidence] ShotPlain saved ending-push-home-结算卡.png exists=True
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[City] prog s=120.0 rem=7653.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/1599 fps=44.2 dc=403 tri=570704
+[CityMainlineEvidence] ShotPlain saved ending-rough-结算卡.png exists=True
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityMainlineEvidence] ShotPlain saved ending-midnight-snack-结算卡.png exists=True
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityMainlineEv] PASS shot.10-结局体面的一天结算卡.png | 准点无罚心态达标真实结局结算卡 bytes=810645 pngHeader=True
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityMainlineEvidence] ShotPlain saved ending-ordinary-结算卡.png exists=True
+[CityMainlineEv] PASS endings.allSevenThroughProductionMarkFinished | no-ride=>no-ride/今天不宜骑车 sub=18:21 到家，车筐歪着，裤子破了两个洞。今天先这样吧。车停好，明天再骑慢一点。 | fines=>fines/罚款单 sub=一路被罚了 2 次。把车停好，你盯着手机里的扣款短信看了很久。明天还是老老实实靠右骑吧。 | fines-neg-wallet=>wallet=-50 id=fines | push-home=>push-home/推车回家 sub=电动车电量耗尽。你推着车走完最后一段，楼道灯一闪一闪。推车的几百米比想象中长。 | rough=>rough/狼狈的一天 sub=湿透的鞋、发麻的手、满脑子嗡嗡声。到家只想倒头就睡。热水器要等一会儿，先坐吧。 | midnight-snack=>midnight-snack/夜宵局 sub=18:21 到家。同事已经在村口烧烤摊占好位子，这一天的疲惫有地方放了。 | decent=>decent/体面的一天 sub=18:21 到家。没被罚，心态还在。把车推进楼道，充电器插上，今天也算体面收工。 | ordinary=>ordinary/平凡的一天 sub=18:21 到家。普通的下班路，普通的深圳夜晚。路灯把影子拉得很长，楼下便利店的灯还亮着。
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityP9] reset for test save=E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s6-主线35项与七结局结算卡\probe\tmp_case_best.json
+[CityMainlineEv] PASS endings.saveCodeRoundTripWithRealEnding | codePrefix=SZDQ1-eyJ2Ij
+[CityMainlineEv] DONE pass=True checks=35 shots=10
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 3033 frames, [256.0 KB-0.5 MB]: 2 frames, [0.5 MB-1.0 MB]: 1 frames, [1.0 MB-2.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 1.6 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 267 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 148.5 KB
+      Overflow Count 7
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 4
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 0.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 11.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 5.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_TuanjieGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 31.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CloudJob.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 3.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 8480
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 17676
+        64B: 45 Subsections = 11520 buckets. Failed count: 191
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 996
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 56 frames, [128.0 MB-256.0 MB]: 2981 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 10
+      Peak Allocated memory 139.5 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 3037 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 30.3 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 38
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 17676
+        64B: 45 Subsections = 11520 buckets. Failed count: 191
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 996
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 56 frames, [32.0 MB-64.0 MB]: 2981 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 5
+      Peak Allocated memory 61.8 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 3037 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 30.5 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 5531
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 17676
+        64B: 45 Subsections = 11520 buckets. Failed count: 191
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 996
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 3035 frames, [16.0 MB-32.0 MB]: 2 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 4
+      Peak Allocated memory 28.7 MB
+      Peak Large allocation bytes 17.1 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 3032 frames, [8.0 MB-16.0 MB]: 5 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 3
+      Peak Allocated memory 14.3 MB
+      Peak Large allocation bytes 6.5 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 11 Subsections = 11264 buckets. Failed count: 0
+        32B: 43 Subsections = 22016 buckets. Failed count: 0
+        48B: 60 Subsections = 20480 buckets. Failed count: 17676
+        64B: 45 Subsections = 11520 buckets. Failed count: 191
+        80B: 26 Subsections = 5324 buckets. Failed count: 0
+        96B: 33 Subsections = 5632 buckets. Failed count: 0
+        112B: 20 Subsections = 2925 buckets. Failed count: 0
+        128B: 18 Subsections = 2304 buckets. Failed count: 996
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 55 frames, [8.0 KB-16.0 KB]: 2982 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 11.1 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 3037 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B
+[ALLOC_RENDERING_THREAD]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0

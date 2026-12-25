@@ -1,0 +1,295 @@
+12-25 23:46:56.978     0     0 I I00000/HiLog: ========Zeroth log of type: init
+12-25 23:47:00.151   376   376 I I02c01/CustCarrierMount: UpdateCotaOpkeyLink start
+12-25 23:47:00.151   376   376 W I02c01/CustCarrierMount: not exsit CUST_GLOBAL_CARRIER_DIR or COTA_PARAM_CARRIER_DIR
+12-25 23:47:00.863   376   376 I I02c01/CustCarrierMount: success to update cota carrier
+12-25 23:49:11.261   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.261   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.265   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.266   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.266   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.268   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.268   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.268   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.298   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.298   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.313   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.313   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.331   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.331   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.346   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.347   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.369   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.369   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.369   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.369   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.370   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.370   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.381   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.382   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.399   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.399   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.434   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.434   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.445  4134  4134 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4134 2000 2000] failed
+12-25 23:49:11.445  4134  4134 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4134 2000 2000] failed
+12-25 23:49:11.445  4134  4134 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:11.450   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.451   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.453  4136  4136 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4136 2000 2000] failed
+12-25 23:49:11.454  4136  4136 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4136 2000 2000] failed
+12-25 23:49:11.454  4136  4136 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:11.461  4138  4138 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4138 2000 2000] failed
+12-25 23:49:11.461  4138  4138 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4138 2000 2000] failed
+12-25 23:49:11.461  4138  4138 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:11.467   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.467   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.472   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.472   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.472   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.473   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.473   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.473   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.484   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.484   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.519   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.520   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.535   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.535   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.555   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.556   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.570   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.571   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.575   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.575   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.575   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.575   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.575   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.575   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.605   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.605   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.620   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.620   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.625   130   142 I C01800/SAMGR: NF SA:65962,931_246
+12-25 23:49:11.657   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.657   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.673   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.673   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.677   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.677   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.677   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.678   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.678   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.678   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.708   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.709   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.723   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.724   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.737  3466  3771 E C02515/DGLES: [d_eglSwapBuffers_special@egl_gpu.cpp:733] thread output size 12312461 speed 11642k/s API_num 109064
+12-25 23:49:11.743   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.743   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.757   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.758   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.780   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.780   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.780   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.781   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.781   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.781   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.792   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.792   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.811   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.811   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.824  3466  3776 W C02b86/FutexTool: [FutexWait]result:-1, sysErr[4]:Interrupted system call
+12-25 23:49:11.827   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.828   130   142 I C01800/SAMGR: NF SA:65962,931_247
+12-25 23:49:11.828   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.829  3466  3776 W C02b86/FutexTool: [FutexWait]result:-1, sysErr[4]:Interrupted system call
+12-25 23:49:11.833   135   535 E C02510/devsvc_manager_stub: StubGetService service hmi_service not found
+12-25 23:49:11.833   132   505 E C02510/hdi_servmgr_client: get hdi service hmi_service failed, -1
+12-25 23:49:11.833   132   505 E C02510/hmi_interface_proxy: Get:get remote object failed!
+12-25 23:49:11.833   132   505 I C02d19/CHR_SERVICE: [HmiClient][modem_log_client]GetService: hmiInterface is nullptr.
+12-25 23:49:11.833   132   505 I C02d19/CHR_SERVICE: [HmiClient][modem_log_client]TryGetServiceDelayed: retryCount=32, delayed=4000.
+12-25 23:49:11.833  1306  1306 W A01c06/ICON: PageDesktopOneShotManager: initWeatherListener, retryTimes: 4
+12-25 23:49:11.833   135   535 E C02510/devsvc_manager_stub: StubGetService service ril_ext not found
+12-25 23:49:11.834   132   499 E C02510/hdi_servmgr_client: get hdi service ril_ext failed, -1
+12-25 23:49:11.834   132   499 I C02d19/CHR_SERVICE: RilRadioRadarTunnel, ConnectRilAdapterService chrRadio_ is nullptr!
+12-25 23:49:11.834   135   535 E C02510/devsvc_manager_stub: StubGetService service hmi_service not found
+12-25 23:49:11.834   132   499 E C02510/hdi_servmgr_client: get hdi service hmi_service failed, -1
+12-25 23:49:11.834   132   499 E C02510/hmi_interface_proxy: Get:get remote object failed!
+12-25 23:49:11.834   132   499 I C02d19/CHR_SERVICE: [HmiClient][chr_client]GetService: hmiInterface is nullptr.
+12-25 23:49:11.834   132   499 I C02d19/CHR_SERVICE: [HmiClient][chr_client]TryGetServiceDelayed: retryCount=30, delayed=4000.
+12-25 23:49:11.839   452  1490 E C01707/CONCUR: [Interface] task 1490 apply qos failed, errno = 4
+12-25 23:49:11.839   452  1490 E C01611/QosManager: QosManager: Failed to set thread QoS to QOS_USER_INTERACTIVE, ret: -1
+12-25 23:49:11.840   774   790 W C01123/BMSCommon: bundle not exist -n com.huawei.hmsapp.totemweather -u 100 -i 0 -f 32
+12-25 23:49:11.841   774   790 W C01121/BMSQuery: GetBundleInfo failed -n com.huawei.hmsapp.totemweather -u 100
+12-25 23:49:11.841   774   790 I C01120/BMS: EXT GetBundleInfo
+12-25 23:49:11.841   774   790 E C01121/BMSQuery: query bundle_ext code 8521480
+12-25 23:49:11.841   452  1490 E C01651/BundleMgrProxy: GetBundleInfoFromBMS: GetBundleInfo failed!bundleName is com.huawei.hmsapp.totemweather, userId is 100
+12-25 23:49:11.841   452  1490 E C01651/DataProviderConfig: GetFromProxyData: Get bundleInfo failed! bundleName:com.huawei.hmsapp.totemweather, userId:100, visitedId:100, uri:******clockForms
+12-25 23:49:11.841   452  1490 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x20094d8c,ret:1001,uri:******clockForms
+12-25 23:49:11.841   452  1490 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x20094d8c, uri:******clockForms
+12-25 23:49:11.841  1306  1306 E A01c06/ICON: PageDesktopOneShotManager: get weather info failed, code: 15700010, message: The DataShareHelper is not initialized successfully.
+12-25 23:49:11.843   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.843   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.878   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.878   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.884   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:11.884   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.884   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:11.884   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.884   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.884   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.894   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.895   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.914   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.914   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.928   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.929   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.963   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.963   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:11.981   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:11.981   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:11.986   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 100 ms! overTime!
+12-25 23:49:11.986   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:11.986   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [100]ms
+12-25 23:49:11.986   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.986   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:11.986   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:11.999   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:11.999   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.015   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.015   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.030   130   142 I C01800/SAMGR: NF SA:65962,931_248
+12-25 23:49:12.050   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.051   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.066   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.067   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.089   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:12.089   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:12.089   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:12.090   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.090   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.090   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:12.101   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.101   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.118   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.118   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.135   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.135   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.137   758   817 E C02515/DGLES: [d_eglSwapBuffers_special@egl_gpu.cpp:733] thread output size 18492 speed 17k/s API_num 437
+12-25 23:49:12.141  4141  4141 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4141 2000 2000] failed
+12-25 23:49:12.141  4141  4141 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4141 2000 2000] failed
+12-25 23:49:12.141  4141  4141 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.148  4141  4141 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4141 2000 2000] failed
+12-25 23:49:12.148  4141  4141 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4141 2000 2000] failed
+12-25 23:49:12.148  4141  4141 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.151   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.151   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.185   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.186   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.192   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 100 ms! overTime!
+12-25 23:49:12.192   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:12.192   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [100]ms
+12-25 23:49:12.193   195   585 I C02b82/AudioLogUtils: [IncSoundData][[100002]RendererInServer] channel: 2, L=954, R=1097, counts: 600
+12-25 23:49:12.193   195   585 I C02b82/AudioLogUtils: [IncSoundData][AudioSinkprimary] channel: 2, L=137, R=141, counts: 600
+12-25 23:49:12.193   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.193   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.193   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:12.202   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.203   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.220   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.220   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.231   130   142 I C01800/SAMGR: NF SA:65962,931_249
+12-25 23:49:12.237   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.237   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.252  3466  3707 I A00001/Tuanjie: [City] prog s=40.0 rem=7733.7 road=泰然三路 → 泰然五路 支路口 lat=5.05 speed=0.0 auto=False finished=False off=0/96 fps=19.3 dc=441 tri=647912
+12-25 23:49:12.252  3466  3707 I A00001/Tuanjie: CityModeDirector:Update()
+12-25 23:49:12.254   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.254   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.255  3466  3707 I A00001/Tuanjie: [M0-FPS] 21.6 fps
+12-25 23:49:12.255  3466  3707 I A00001/Tuanjie: M0Hud:Update()
+12-25 23:49:12.271   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.271   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.290   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.291   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.295   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:12.295   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:12.295   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:12.295   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.295   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.295   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:12.305   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.306   591  2028 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.342   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.343   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.356   591  2028 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.357   591  2028 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.391   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.392   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.397   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 100 ms! overTime!
+12-25 23:49:12.397   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:12.397   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [100]ms
+12-25 23:49:12.397   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.397   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.397   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:12.404  4143  4143 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4143 2000 2000] failed
+12-25 23:49:12.404  4143  4143 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4143 2000 2000] failed
+12-25 23:49:12.404  4143  4143 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.407   591  2028 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.408   591  2028 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.411  4143  4143 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4143 2000 2000] failed
+12-25 23:49:12.411  4143  4143 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4143 2000 2000] failed
+12-25 23:49:12.411  4143  4143 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.426   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.426   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.433   130   142 I C01800/SAMGR: NF SA:65962,931_250
+12-25 23:49:12.441   591  2028 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.442   591  2028 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.477   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.478   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.494   591  2028 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.494   591  2028 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.500   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:12.500   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:12.500   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:12.500   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.500   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.500   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:12.529   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.530   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.545   591  2028 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.546   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.550  4147  4147 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4147 2000 2000] failed
+12-25 23:49:12.550  4147  4147 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4147 2000 2000] failed
+12-25 23:49:12.550  4147  4147 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.558  4151  4151 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4151 2000 2000] failed
+12-25 23:49:12.558  4151  4151 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4151 2000 2000] failed
+12-25 23:49:12.558  4151  4151 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.560  4150  4150 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4150 2000 2000] failed
+12-25 23:49:12.560  4150  4150 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4150 2000 2000] failed
+12-25 23:49:12.560  4150  4150 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.562  4149  4149 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4149 2000 2000] failed
+12-25 23:49:12.562  4149  4149 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4149 2000 2000] failed
+12-25 23:49:12.562  4149  4149 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.573  4152  4152 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4152 2000 2000] failed
+12-25 23:49:12.573  4152  4152 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4152 2000 2000] failed
+12-25 23:49:12.573  4152  4152 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.576  4153  4153 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4153 2000 2000] failed
+12-25 23:49:12.577  4153  4153 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4153 2000 2000] failed
+12-25 23:49:12.577  4153  4153 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.579   758   817 E C02515/DGLES: [d_eglCreateImage_special@egl_gpu.cpp:283] createimage with ctx null opengl_context 7f34fdd84ab0
+12-25 23:49:12.580   758   817 E C02515/DGLES: [d_glBindTexture_special@glv3_status.cpp:638] bind external with nullptr gbuffer 0
+12-25 23:49:12.597   591  2027 W C02515/DISP: [SetLayerMaskInfo:495] <private> is not supported
+12-25 23:49:12.597   591  2027 I C02515/DISP: [CommitComposeLayer:67] CommitComposeLayer! 10
+12-25 23:49:12.602   195   585 W C02b83/AudioPerformanceMonitor: [RecordTimeStamp]AdapterType 1, PipeType 1, write time interval 101 ms! overTime!
+12-25 23:49:12.602   195   585 E C02b83/AudioPerformanceMonitor: [ReportEvent]report overtime event too frequent!
+12-25 23:49:12.602   195   585 W C02b89/AudioRenderSink: [RenderFrame]len: [3840], cost: [101]ms
+12-25 23:49:12.603   132  1299 I C02d66/XPERF_SERVICE: [GetEventParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.603   132  1299 W C02d66/XPERF_SERVICE: [DispatchMsgToParser]: NO ParserXperfFunc found for logId:3003
+12-25 23:49:12.603   132  1299 E C02d66/XPERF_SERVICE: [DispatchMsg]: Parser msg failed domainId:3 eventId:3
+12-25 23:49:12.610  4154  4154 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4154 2000 2000] failed
+12-25 23:49:12.610  4154  4154 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4154 2000 2000] failed
+12-25 23:49:12.610  4154  4154 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002
+12-25 23:49:12.616  4154  4154 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4154 2000 2000] failed
+12-25 23:49:12.616  4154  4154 W C02c02/PARAM: Selinux check name persist.init.debug.loglevel in u:object_r:startup_init_param:s0 [4154 2000 2000] failed
+12-25 23:49:12.616  4154  4154 W C02c02/PARAM: SystemReadParam failed!name is:persist.init.debug.loglevel,err:1002

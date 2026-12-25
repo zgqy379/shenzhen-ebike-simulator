@@ -1,0 +1,131 @@
+{
+  "startedAt": "2026-12-26T00:31:57",
+  "done": true,
+  "routeTotalMeters": 7773.7,
+  "timeScaleMode": "native 1x (no -city-commute-timescale or automation args passed)",
+  "assistInterventions": [],
+  "assistModalClickCount": 0,
+  "milestonesCaptured": [
+    {
+      "targetS": 1000,
+      "sNow": 1012.8,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s1000m.png",
+      "ok": true
+    },
+    {
+      "targetS": 2000,
+      "sNow": 1986.7,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s2000m.png",
+      "ok": true
+    },
+    {
+      "targetS": 3000,
+      "sNow": 3000.8,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s3000m.png",
+      "ok": true
+    },
+    {
+      "targetS": 4000,
+      "sNow": 4012.7,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s4000m.png",
+      "ok": true
+    },
+    {
+      "targetS": 5000,
+      "sNow": 5007.7,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s5000m.png",
+      "ok": true
+    },
+    {
+      "targetS": 6000,
+      "sNow": 5983.1,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s6000m.png",
+      "ok": true
+    },
+    {
+      "targetS": 7000,
+      "sNow": 6991.9,
+      "shot": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\沿途-s7000m.png",
+      "ok": true
+    }
+  ],
+  "hapBuildStatusHapInfo": null,
+  "stage1": {
+    "rc": 0,
+    "installed": true,
+    "stage1Done": true
+  },
+  "hdcTargetConnected": true,
+  "menuTealFound": true,
+  "menuTealStrict": {
+    "w": 2832,
+    "h": 1280,
+    "found": true,
+    "x": 2391,
+    "y": 357,
+    "mintPx": 5423,
+    "brightMintSamples": 9
+  },
+  "menuEnterLog": [
+    {
+      "round": 0,
+      "phase": "findMenu",
+      "found": true,
+      "x": 2391,
+      "y": 357,
+      "mintPx": 5423
+    }
+  ],
+  "cityThrottlePillFound": true,
+  "screenSize": [
+    2832,
+    1280
+  ],
+  "sStartMeters": 40.0,
+  "hudAutoPilotTurnedOn": true,
+  "hudAutoPilotCandidates": [
+    {
+      "x": 2590,
+      "y": 1036,
+      "toggleLines": [
+        "12-26 00:34:31.745  3473  3686 I A00001/Tuanjie: [City] HUD AutoPilot toggle -> ON"
+      ],
+      "lockedOn": true
+    }
+  ],
+  "finishCardShots": [
+    {
+      "ok": true,
+      "file": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\终点-01-收工到家白石洲结算卡.png",
+      "size": 2024428,
+      "w": 2832,
+      "h": 1280
+    },
+    {
+      "ok": true,
+      "file": "C:\\szdq-build\\oh-final9e-1x-commute-fix5\\run\\终点-02-收工到家白石洲结算卡.png",
+      "size": 2024067,
+      "w": 2832,
+      "h": 1280
+    }
+  ],
+  "finishedDetected": true,
+  "finishLogLine": "12-26 01:10:47.466  3473  3686 I A00001/Tuanjie: [City] FINISH s=7770.7 wallSeconds=2175.7 gameSeconds=2175.7 maxAbsLat=6.27 meanAbsLat=5.05 off=0/31711 bikeLane=31669/31711",
+  "sMaxMeters": 7771.7,
+  "commuteWallSeconds": 2183.2,
+  "fatalOrCrashLineCount": 0,
+  "fatalOrCrashSample": [],
+  "totalProgSamples": 720,
+  "maxSpeedKmhSeen": 23.0,
+  "maxSFromAllSources": 7773.7,
+  "finishedLogLinesFound": [
+    "12-26 01:10:47.466  3473  3686 I A00001/Tuanjie: [City] FINISH s=7770.7 wallSeconds=2175.7 gameSeconds=2175.7 maxAbsLat=6.27 meanAbsLat=5.05 off=0/31711 bikeLane=31669/31711",
+    "12-26 01:10:47.466  3473  3686 I A00001/Tuanjie: [City] FINISH s=7770.7 wallSeconds=2175.7 gameSeconds=2175.7 maxAbsLat=6.27 meanAbsLat=5.05 off=0/31711 bikeLane=31669/31711"
+  ],
+  "autopilotConfirmed": true,
+  "processDiedDuringCommute": false,
+  "pass": true,
+  "assistanceNote": "外部模拟真人玩家仅在被二选一事件/换电等弹窗拦停（路线进度停滞>=16秒）时点击屏幕中央选项按钮协助关闭，共辅助干预 0 次、点击 0 次；全程自动领航在 HUD 开启，无命令行 timescale 加速，原生 1x 运行；所有辅助前后截图与轨迹时间序列完整归档。",
+  "totalWallSeconds": 2343.7,
+  "emulatorStoppedCleanly": true
+}

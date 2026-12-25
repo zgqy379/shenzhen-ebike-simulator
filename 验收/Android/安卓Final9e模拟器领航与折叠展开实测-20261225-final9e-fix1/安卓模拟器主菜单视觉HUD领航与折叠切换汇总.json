@@ -1,0 +1,111 @@
+{
+  "menuToCity": {
+    "enteredCitySignal": true,
+    "coordModeUsed": 0,
+    "polls": [
+      {
+        "attempt": 0,
+        "elapsedSec": 0.8,
+        "tealFound": false,
+        "coordMode": 0,
+        "citySignal": false
+      },
+      {
+        "attempt": 1,
+        "elapsedSec": 10.3,
+        "tealFound": false,
+        "coordMode": 0,
+        "citySignal": false
+      },
+      {
+        "attempt": 2,
+        "elapsedSec": 19.8,
+        "tealFound": true,
+        "coordMode": 0,
+        "citySignal": false,
+        "tapScreenXY": [
+          1022,
+          200
+        ]
+      },
+      {
+        "attempt": 3,
+        "elapsedSec": 29.9,
+        "tealFound": false,
+        "coordMode": 0,
+        "citySignal": true
+      }
+    ]
+  },
+  "visualEnhancersAndroidMenuFlow": {
+    "shot01": {
+      "ok": true,
+      "file": "C:\\szdq-build\\final9e-android-emu-commute-fix1\\01-安卓模拟器主菜单进City起点与中文店招高模实证.png",
+      "w": 1280,
+      "h": 720,
+      "size": 750194
+    },
+    "shopfrontApplied": true,
+    "cityHdApplied": true,
+    "enhancerLogLines": [
+      "12-25 15:56:22.571  4947  4962 I Tuanjie : [CitySigns] 16 开间中文店招图集已应用：quads=3286 mirrored=1602 bays=16 atlas=4096x512",
+      "12-25 15:56:22.911  4947  4962 I Tuanjie : [CityHD] 高模行道树已替换：trees=554 plazaTrees=6 chunks=64 leaves=124120 tris=389480 (foliageTris=248240 barkTris=141240)",
+      "12-25 15:56:22.920  4947  4962 I Tuanjie : [CityHD] 近景立面几何：0 栋 / tris=0 (trim=0 frame=0 ac=0)",
+      "12-25 15:56:22.920  4947  4962 I Tuanjie : [CityHD] 城市高模增强已应用：textures=5 trees=554 plazaTrees=6 treeChunks=64 leaves=124120 treeTris=389480 plazaProps=17 blocks=1037 reliefTris=0 activeBlocks=0",
+      "12-25 15:56:25.935  4947  4962 I Tuanjie : [CityHD] 近景立面几何：32 栋 / tris=56232 (trim=21060 frame=33348 ac=1824)",
+      "12-25 15:56:26.095  4947  4962 I Tuanjie : [CityHD] 近景立面几何：13 栋 / tris=26280 (trim=10356 frame=14772 ac=1152)"
+    ],
+    "worldGeneratedCountAfterEntry": 1
+  },
+  "hudAutopilotTap": {
+    "plannedLogicalCenter": [
+      1144,
+      591
+    ],
+    "scaleFor": 1.0,
+    "autopilotOnLogConfirmed": true,
+    "attempts": [
+      {
+        "phase": "direct_ap_candidate",
+        "logical": [
+          1144,
+          591
+        ],
+        "screen": [
+          1144,
+          591
+        ],
+        "hits": [
+          "12-25 15:56:39.658  4947  4962 I Tuanjie : [City] HUD AutoPilot toggle -> ON"
+        ]
+      }
+    ],
+    "shot02": {
+      "ok": true,
+      "file": "C:\\szdq-build\\final9e-android-emu-commute-fix1\\02-安卓点击HUD自动领航开启后画面.png",
+      "w": 1280,
+      "h": 720,
+      "size": 783763
+    }
+  },
+  "foldUnfoldSwitch": {
+    "triggerS": 69.9,
+    "routeSAtUnfold4x3": 116.9,
+    "routeSAtFolded21x9": 163.6,
+    "worldGeneratedCountBefore": 1,
+    "worldGeneratedCountAfter": 1,
+    "zeroSceneReload": true,
+    "continuousProgress": true,
+    "switchWallSec": 35.7,
+    "shots": [
+      "C:\\szdq-build\\final9e-android-emu-commute-fix1\\03-折叠展开态4比3切换后画面.png",
+      "C:\\szdq-build\\final9e-android-emu-commute-fix1\\04-折叠态21比9切换后画面.png",
+      "C:\\szdq-build\\final9e-android-emu-commute-fix1\\05-恢复默认横屏尺寸继续领航.png"
+    ],
+    "foldPass": true
+  },
+  "partB1RouteS": 69.9,
+  "partB1ModalGentleTaps": 0,
+  "partB1Pass": true,
+  "note": "本目录为Part B1短测证据（主菜单进City视觉增强+HUD自动领航按钮+4:3/21:9折叠切换零重载），非7.77km整局；7.77km整局见姊妹目录「安卓r8同源包1倍速整局通勤验证-20261225」。"
+}

@@ -1,0 +1,82 @@
+Windows 迭代评审  2026-12-25T14:32:20.149Z
+  [PASS] 探针 W1 时段光照：pass=true 且 9 个子项全过
+  [PASS] 探针 W2 湿路反射：pass=true 且 4 个子项全过
+  [PASS] 探针 W3 城区亮度与日景：pass=true 且 9 个子项全过
+  [PASS] 探针 P1 气候系统：pass=true 且 11 个子项全过
+  [PASS] 探针 P2 五段章节与规则：pass=true 且 32 个子项全过
+  [PASS] 探针 P3 事件库与结局：pass=true 且 25 个子项全过
+  [PASS] 探针 P4 气候特效与街景生命：pass=true 且 18 个子项全过
+  [PASS] P4 探针：9 锚点季节粒子/风速/雨伞与 Web 规则独立复核一致
+  [PASS] P4 探针：雷暴闪电峰值（boost>0.75 且补光>1.8）与雨后彩虹门控
+  [PASS] P4 探针：行人 14 人/28 部件/16 材质/12 带伞、粒子不出循环盒、draw call 增量 0–70
+  [PASS] 探针 P5 五层音频：pass=true 且 22 个子项全过
+  [PASS] P5 清单与素材：play_audio_manifest.json 与 Web 原清单一致，48 项分层 4/11/23/4/6 且均为 Ogg Vorbis 实体文件
+  [PASS] P5 探针：12 态配乐/环境权重按 Web 公式独立复核（期望表/目标值/实测 AudioSource.volume 三层一致）
+  [PASS] P5 探针：4 轨配乐同步/11 路环境错峰、duck 日志 4 条、cue 表 43 条、雷声与 strike 各 1 次、R01/UI/载具/outcome 子项全过
+  [PASS] P5.1 主总线保护：AudioMasterGuard 已挂 AudioListener 并处理最终混音帧，雷声 gain 0.42/0.45 且 strike 最小间隔 2.5 s
+  [PASS] 探针 P6 角色与动画：pass=true 且 15 个子项全过
+  [PASS] P6 许可台账：characters_manifest PASS（9 行人 CC0 + 骑手 CC BY 4.0 署名 Egunoff）且 CREDITS.md 齐全
+  [PASS] P6 骑手：Antony ≤30k tris/68 关节，Ride/Push/Walk 姿态切换与 IK 误差达标（ride≤0.035、push≤0.06）
+  [PASS] P6 行人/车壳/证据：14 骨骼行人(28 部件/16 材质)行走+投影、暴雨 12 伞、车壳曲面网格、6 张截图实体
+  [PASS] 探针 P7 三档画质与性能：pass=true 且 9 个子项全过
+  [PASS] P7 三档矩阵：电影/均衡/流畅 的管线、渲染缩放、MSAA、阴影、HDR、后处理与 HUD 行独立复核一致
+  [PASS] P7 SSR 门控：本机核显电影档自动关；强制独显能力时电影档开湿路平面反射且 _SZDQPlanarReflection 有纹理；均衡/流畅始终关
+  [PASS] P7 自动选档/降档：3 秒基准 55fps 档实测选均衡；自动档 20fps 压力下 电影→均衡→流畅 两级降档并出 HUD 提示；切档内存无泄漏
+  [PASS] P7 证据截图：三档 1600x900 截图 + SSR 强制开启截图存在，电影 vs 流畅像素差 >0.008
+  [PASS] 探针 P8 真实地图街区：pass=true 且 12 个子项全过
+  [PASS] 探针 P8.1 城市视觉返工：pass=true 且 12 个子项全过
+  [PASS] 探针 P9 界面与交互补齐：pass=true 且 10 个子项全过
+  [PASS] 探针 P10 全界面入口补齐：pass=true 且 8 个子项全过
+  [PASS] 探针 P7.2 性能预算收口：pass=true 且 9 个子项全过
+  [PASS] P7.2 渲染器拆档探针：电影档渲染器带 WinSSAO+WinPlanar(2 特性)；均衡/流畅档渲染器无特性(0)；SSR 门控、自动选档降档、内存与截图复核
+  [PASS] P5.1 舒适化母带：48 项 Windows Ogg 无削波（旧 thunder 真峰值 +1.3/+1.1 已回落到 ≤ −1.5），R01 ≤ −3 dBFS（旧峰值 −1.4），峰值/时长/实体 OggS 合规
+  [PASS] P5.1 混音审计：S1–S5 稳态骑行 −27…−24 LUFS 且真峰值 ≤ −10 dBFS（旧实测 −17.7…−17.3 / −5.6…−5.0），电机 25 km/h 独立 −27…−24 LUFS，极端叠加峰值 ≤ −1 dBFS
+  [PASS] P5.1 电机声：三元参数（JSON/Python/C#）58 项 parity PASS；25 km/h 频谱跟踪 r≥0.999；ride 峰值 ≤ −10 dBFS / RMS ≤ −23 dBFS（旧 −3.3 / −25.5 中的峰值已收敛）
+  [PASS] P5.1 包内实跑：新包暴雨/春晴均 masterGuard attached+processing、48 项 bundle 安装、五段齐全、正常结算；春晴 0 雷 0 strike，暴雨雷声/闪电受门控且 strike ≤16/88s（旧 12/64.5s）
+  [PASS] shader LightPool 已列入 GraphicsSettings 的 Always Included Shaders
+  [PASS] shader WetRoadOverlay 已列入 GraphicsSettings 的 Always Included Shaders
+  [PASS] 构建日志：result=Succeeded 且 error CS 行数为 0
+  [PASS] 包内运行 run-p51-spring.log：CinematicLook applied 且 pools>=18
+  [PASS] 包内运行 run-p51-spring.log：五段章节加载（bundle）并依次进入 S1–S5
+  [PASS] 包内运行 run-p51-spring.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）
+  [PASS] 包内运行 run-p51-spring.log：事件库从 bundle 加载非空事件（events=100）
+  [PASS] 包内运行 run-p51-spring.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过
+  [PASS] 包内运行 run-p51-spring.log：气候特效计数/风速按 Web 规则复核且 visible=True
+  [PASS] 包内运行 run-p51-spring.log：街景行人 14 人/28 部件/16 材质/12 带伞/14 骨骼/14 步态
+  [PASS] 包内运行 run-p51-spring.log：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声
+  [PASS] 包内运行 run-p51-spring.log：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核
+  [PASS] 包内运行 run-p51-spring.log：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内
+  [PASS] 包内运行 run-p51-spring.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）
+  [PASS] 包内运行 run-p51-storm.log：CinematicLook applied 且 pools>=18
+  [PASS] 包内运行 run-p51-storm.log：气候已应用（[Climate] applied(...)）
+  [PASS] 包内运行 run-p51-storm.log：五段章节加载（bundle）并依次进入 S1–S5
+  [PASS] 包内运行 run-p51-storm.log：切段序列严格为 S1→S2→S3→S4→S5（无边界抖动回跳）
+  [PASS] 包内运行 run-p51-storm.log：事件库从 bundle 加载非空事件（events=100）
+  [PASS] 包内运行 run-p51-storm.log：事件轮换 picks≥4、覆盖≥3 段、池/上下文/去重独立复核通过
+  [PASS] 包内运行 run-p51-storm.log：气候特效计数/风速按 Web 规则复核且 visible=True
+  [PASS] 包内运行 run-p51-storm.log：街景行人 14 人/28 部件/16 材质/12 带伞/14 骨骼/14 步态
+  [PASS] 包内运行 run-p51-storm.log：五层音频从 bundle 安装 48 项（[Audio] installed(clips=48 ... source=bundle)）并接管旧环境声
+  [PASS] 包内运行 run-p51-storm.log：五段 [Audio] section(...) 全覆盖且各段配乐权重按 Web 公式独立复核
+  [PASS] 包内运行 run-p51-storm.log：[Audio] cue(...) 事件音至少 1 条且条目名均在 48 项清单内
+  [PASS] 包内运行 run-p51-storm.log：雷声/闪电 strike 随气候门控（雨量>0.55 才 thunder、lightning=True 才 strike）
+  [PASS] 至少一份包内运行日志带 -p3-event-rotation 的证据（含 [EventLib] 行）
+  [PASS] 至少一份包内运行日志同时带 [ClimateFx] 与 [Pedestrians] 证据行
+  [PASS] 至少一份包内运行日志带完整 P5 五层音频证据链（installed 48 项 + 五段 section + cue 事件音）
+  [PASS] P7 冷启动取证：三档各 5 轮（进程启动→[Quality] first-frame 落盘），中位数记录齐全并对照 5s/8s/12s 预算（本机无独显，属指示性实测，偏差记 W-PERF-03）
+  [PASS] P7 三档 soak：各 10min 循环跑测（≥6 轮结算，持续骑行负载）不崩不降档、无异常日志；稳态 fps 达目标档位；内存增长 ≤40MB；HUD 截图存在；draw call/三角形按 11.6 预算记录（超预算项记 W-PERF-04）
+  [PASS] P7.2 冷启动：三档各 5 轮（进程启动→[Quality] first-frame 落盘）+ 电影档中位数 ≤5s（W-PERF-03；本机核显属指示性实测）
+  [FAIL] P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）
+  [PASS] P8 真实地图数据与探针独立复核：city_route.json 重算路线 7773.7 m/57 点/368 楼/547 路/76 绿地/17 水系，OSM+OSRM 来源；探针 12/12，起点车道/世界隔离/HUD/全程自动骑行 0 出界/4 图存在
+  [FAIL] P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在
+  [PASS] P8 包内帧预算：[City] 世界生成后的真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M（11.6 电影档预算）
+  [PASS] P8.1 探针独立复核：世界 25 mesh/12 地标/368 楼/554 树/1292 护栏，4 张 1600x900 截图 luma 0.03–0.6，全程自动骑行 0 出界、非机动车道 ≥90%，12/12 子项通过
+  [FAIL] P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在
+  [PASS] P8.1 包内帧预算：[City] 世界生成后真实 [M1-PERF] 样本 ≥20；中位 fps ≥28 且最低 ≥20；dc 中位/峰值 ≤600、三角形中位/峰值 ≤2.5M
+  [PASS] P9 探针独立复核：得意黑+Barlow 字体/三分辨率布局自检、第一人称 3D 仪表可见、10 骨骼行人、5 机位+电影镜头自动回落、7 店 16 商品、拍照、SZDQ1 导入导出合并、收工结算、7 张 RT 图，10/10 子项通过
+  [PASS] P9 包内实跑：新包 result=Succeeded / error CS 0；25 mesh 世界、7 店 7 摊位、仪表就绪；P9 巡览 TOUR BEGIN/FINISH 产出 8 张 1280x720 正式 HUD 截图（>300KB/张）、无异常
+  [PASS] P10 探针独立复核：主菜单 5 项/冻结锁输入、4 装扮 5 车漆实时换色与持久化、画质/静音/全屏设置、SZDQ1 导入落盘、开始骑行重载套用、手机三 Tab、暂停冻结/暂停内设置与换装/恢复、返回主菜单与再次开始，8/8 子项通过
+  [PASS] P10 包内实跑：新包 result=Succeeded / error CS 0；1280x720 与 1024x700 两轮巡览各出 10 张截图（主菜单/角色载具/设置/存档码/暂停/暂停内设置/暂停内角色载具/手机三 Tab，均 >200KB），主菜单→城市重载链路正常、无异常
+  [PASS] 事件库与 Web 运行时源 events46.js 实时一致且包内 WinEventProbe 报告同步刷新
+合计 78 项，通过 75，失败 3
+已写：E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\review-iso\review-latest.json
+

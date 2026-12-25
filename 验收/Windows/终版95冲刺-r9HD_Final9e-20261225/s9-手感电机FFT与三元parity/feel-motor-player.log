@@ -1,0 +1,496 @@
+Mono path[0] = 'C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/Managed'
+Mono config path = 'C:/szdq-build/win-r9HD_Final9e-dist/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+InitScreenManager.Initialize engine version: 2022.3.62t20 (cb1d03ff0a43)
+[Subsystems] Discovering subsystems at path C:/szdq-build/win-r9HD_Final9e-dist/ShenzhenEbikeSim_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+CreateRealGfxDevice: 2
+=== NVIDIA Nsight Aftermath crash handler FAILED to initialize ===
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1681)
+    Vendor:   ATI
+    VRAM:     16014 MB
+    Driver:   32.0.21032.10001
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.210 seconds
+- Finished resetting the current domain, in  0.001 seconds
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.654500 ms
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[M0Art] 动画绑定 PlayerVisual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=玩家
+[M0Art] 动画绑定 Visual：body=True steer=True wheelF=True wheelR=True rider=True head=True 来源=AI
+[RiderRig] 骑手材质已转 URP/Lit：mats=5 shader=Universal Render Pipeline/Lit tex0=image_0 1024x1024
+[Audio] masterGuard(attached=True, listener=ChaseCamera, thresholdDb=-6.0, ratio=2.5, ceilingDb=-1.0)
+[Audio] installed(clips=48, missing=0, music=4, ambience=11, event=23, ui=4, vehicle=6, source=bundle, master=0.85, phase=playing, section=S1)
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[Audio] takeover ambient (old AmbientSoundscape suppressed)
+[CinematicLook] W3 instancing enabled for 70 materials (api=Direct3D11)
+[CinematicLook] applied(skybox=True, volume=True, post=True, mats=2, windows=1, tails=15, probes=4, pools=18)
+[WIR] 场景 M0Demo 属遗留演示场景，保留 M0 老逻辑，跳过装配
+[Quality] catalog loaded tiers=3 benchmarkSeconds=3.0 downgrade=8.0s/80%
+[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)
+[Quality] apply tier=cinema display=电影 mode=auto target=60 renderScale=1.00 msaa=2 shadows=on post=full ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Cinema
+[M0Loop] 骑行场景检测到 RiderController，已挂载事件闭环切片（PR-1~PR-3）
+[Pedestrians] 角色材质已转 URP/Lit：OfficeLady mats=1 shader=Universal Render Pipeline/Lit tex=Texture 512x2048
+[Pedestrians] peds(count=14, umbrellaCarriers=12, parts=28, sharedMaterials=16, skeletal=14, walkAnims=14, shader=Universal Render Pipeline/Lit, sidewalkX=[-7.85,-6.9]&[6.9,7.85] 靠商铺分向双线, cameraClear=3.0)
+[MenuP11] bootstrap dir= argc=11 env=
+[Section] enter S1 写字楼园区出口 prev=- limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Section] loaded(sections=5, routeLengthM=800, hardMaxSpeedKmh=25, world=m0demo, routeScale=4.016, pushAccel=0.90, pushDecel=4.50, narrowInset=0.10, narrowCapMps=1.50, hysteresisRouteM=1.0); source=bundle,sections=5
+[M0RoadPolish] 路面材质 CC0_Asphalt (Instance)：Smoothness=0.84 BumpScale=0.36 Metallic=0.04
+[Quality] first-frame realtime=1.66s tier=cinema mode=auto
+[Quality] auto-benchmark hitch frameMs=1643 skipped
+[Audio] masterGuardProcessing(frames=11264, sampleRate=48000, peakReductionDb=0.00)
+[HDDetail] BoneGlove Left: wrist=(3.737, 1.473, 3.737) f1=(3.641, 1.471, 3.729) f3=(3.581, 1.471, 3.729) fore=(3.986, 1.473, 3.737) jCnt=3
+[HDDetail] BoneGlove Right: wrist=(5.063, 1.471, 3.752) f1=(5.158, 1.469, 3.743) f3=(5.219, 1.469, 3.743) fore=(4.824, 1.472, 3.752) jCnt=3
+[HDDetail] Applied r9e bone-anchored HD parts: meshes=29 tris=80500 riderBones=ok handL=(3.74, 1.47, 3.74) footL=(4.31, 0.13, 3.76)
+[AILod] tier=0 fullCars=0 proxyCars=0 proxyMeshTris=0 distanceLod=32m
+[RiderRig] riderRig(bound=True, bones=20/20, pose=Ride, handErrL=0.029, handErrR=0.015, footErrL=0.000, footErrR=0.000)
+[FeelMotorProbe] RIDER READY pos=(4.40, 0.00, 4.00) baseY=0 motor=True
+[M0-FPS] 10.7 fps
+[Quality] auto-benchmark fps=58.7 seconds=3.01 frames=177 picked=balanced
+[Quality] apply tier=balanced display=均衡 mode=auto target=45 renderScale=0.85 msaa=1 shadows=on post=bloom+fog+grading ssr=off(unsupported(gpu=AMD Radeon(TM) Graphics,vramMB=16014,integrated=True)) pipeline=URP_Balanced
+[M1-PERF] fps=58.7 frameMs=17.03 drawCalls=251 triangles=1114030 p99Ms=45.91 low1Fps=21.1 maxMs=48.9
+[AILod] tier=1 fullCars=0 proxyCars=0 proxyMeshTris=0 allProxy
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] shot E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s9-手感电机FFT与三元parity\feel-motor-work\feel-01-加速20kmh.png
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=205 triangles=796272 p99Ms=22.32 low1Fps=44.8 maxMs=22.3
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.12 entrySpeedKmh=25.0
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=205 triangles=802972 p99Ms=22.63 low1Fps=44.2 maxMs=22.6
+[M0-FPS] 45.0 fps
+[Section] enter S3 主干道三分离 prev=S2 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=262.0..562.0 worldZ=65.95 entrySpeedKmh=25.0
+[Audio] section(id=S3, phase=playing, event=-, tension=0.000, music=[main=0.680,tension=0.100,rhythm=0.340,release=0.020], ambSum=2.67, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=190 triangles=774300 p99Ms=22.27 low1Fps=44.9 maxMs=22.3
+[FeelMotorProbe] ACCEL t20=4.500s top=25.000km/h ok=True
+[Section] enter S1 写字楼园区出口 prev=S3 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=8.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=211 triangles=800148 p99Ms=22.29 low1Fps=44.7 maxMs=22.4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=216 triangles=814462 p99Ms=22.23 low1Fps=45.0 maxMs=22.2
+[M0-FPS] 45.0 fps
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.11 entrySpeedKmh=10.0
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=211 triangles=813814 p99Ms=22.27 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] BRAKE brakeDry20 v0=20.044 dist=3.159m decel=4.907
+[Section] enter S1 写字楼园区出口 prev=S2 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=8.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=202 triangles=793188 p99Ms=22.48 low1Fps=44.5 maxMs=22.5
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=216 triangles=814522 p99Ms=22.48 low1Fps=44.4 maxMs=22.6
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=214 triangles=808906 p99Ms=22.25 low1Fps=44.8 maxMs=22.4
+[M0-FPS] 45.0 fps
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.06 entrySpeedKmh=10.0
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=206 triangles=801236 p99Ms=22.49 low1Fps=44.3 maxMs=22.6
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] BRAKE brakeLightRain20 v0=20.044 dist=3.802m decel=4.077
+[Section] enter S1 写字楼园区出口 prev=S2 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=8.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M1-PERF] fps=44.9 frameMs=22.26 drawCalls=166 triangles=726500 p99Ms=22.25 low1Fps=40.3 maxMs=27.4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=211 triangles=799108 p99Ms=22.61 low1Fps=44.0 maxMs=22.8
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=208 triangles=795766 p99Ms=22.23 low1Fps=45.0 maxMs=22.2
+[M0-FPS] 45.0 fps
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.11 entrySpeedKmh=10.0
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=200 triangles=786834 p99Ms=22.28 low1Fps=44.8 maxMs=22.4
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] shot E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s9-手感电机FFT与三元parity\feel-motor-work\feel-02-湿滑系数1.4制动中.png
+[FeelMotorProbe] BRAKE brakeHeavyRain20 v0=20.044 dist=4.596m decel=3.373
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=201 triangles=789650 p99Ms=22.25 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=156 triangles=754240 p99Ms=22.35 low1Fps=44.7 maxMs=22.4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=176 triangles=787816 p99Ms=22.23 low1Fps=44.8 maxMs=22.4
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] TURN R=1.800m path=5.289 yawDeg=168.3
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=198 triangles=780930 p99Ms=22.37 low1Fps=44.7 maxMs=22.4
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=162 triangles=749190 p99Ms=22.40 low1Fps=44.3 maxMs=22.7
+[M1-PERF60] seconds=62.3 frames=2744 avgFps=44.0 p99Ms=22.36 low1Fps=9.6 maxMs=1643.4 minFpsFromMaxFrame=0.6 dcMax=251 triMax=1114030
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] shot E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s9-手感电机FFT与三元parity\feel-motor-work\feel-03-满舵18度倾角.png
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=155 triangles=743010 p99Ms=22.26 low1Fps=44.9 maxMs=22.3
+[FeelMotorProbe] LEAN maxLean15=18.000
+[FeelMotorProbe] PCM LANE SELECT found=True x=4.40 z=4.00 baseY=0.000
+[Section] enter S1 写字楼园区出口 prev=S2 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=211 triangles=800958 p99Ms=22.38 low1Fps=44.6 maxMs=22.5
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=210 triangles=798102 p99Ms=22.26 low1Fps=44.6 maxMs=22.6
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=201 triangles=788750 p99Ms=22.24 low1Fps=45.0 maxMs=22.2
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.10 entrySpeedKmh=10.5
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=198 triangles=786008 p99Ms=22.24 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] PCM 10km/h avgSpd=10.446 range=[10.371,10.514] steady=False dur=2.03s
+[Section] enter S1 写字楼园区出口 prev=S2 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=212 triangles=803074 p99Ms=22.24 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=212 triangles=803556 p99Ms=22.35 low1Fps=44.7 maxMs=22.4
+[M0-FPS] 45.0 fps
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.09 entrySpeedKmh=15.4
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=207 triangles=804802 p99Ms=22.24 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=203 triangles=796778 p99Ms=22.43 low1Fps=43.7 maxMs=23.3
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] PCM 15km/h avgSpd=15.446 range=[15.371,15.514] steady=False dur=2.01s
+[Section] enter S1 写字楼园区出口 prev=S2 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=143 triangles=732450 p99Ms=22.67 low1Fps=44.0 maxMs=22.8
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=210 triangles=799684 p99Ms=22.32 low1Fps=44.4 maxMs=22.7
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=205 triangles=800040 p99Ms=22.33 low1Fps=44.8 maxMs=22.3
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.15 entrySpeedKmh=20.5
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=211 triangles=817236 p99Ms=22.26 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.22 drawCalls=200 triangles=795688 p99Ms=22.26 low1Fps=44.9 maxMs=22.3
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] PCM 20km/h avgSpd=20.459 range=[20.371,20.515] steady=False dur=2.01s
+[Section] enter S1 写字楼园区出口 prev=S2 limitKmh=10 effectiveLimitKmh=10 push=False narrow=False routeM=0.0..102.0 worldZ=4.00 entrySpeedKmh=0.0
+[Audio] section(id=S1, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.030,rhythm=0.100,release=0.040], ambSum=2.18, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=209 triangles=796278 p99Ms=22.44 low1Fps=44.5 maxMs=22.5
+[M0-FPS] 45.0 fps
+[M1-PERF] fps=45.0 frameMs=22.24 drawCalls=209 triangles=794414 p99Ms=22.63 low1Fps=43.3 maxMs=23.5
+[M0-FPS] 44.9 fps
+[Section] enter S2 商务区辅道 prev=S1 limitKmh=25 effectiveLimitKmh=25 push=False narrow=False routeM=102.0..262.0 worldZ=26.05 entrySpeedKmh=25.0
+[Audio] section(id=S2, phase=playing, event=-, tension=0.000, music=[main=0.720,tension=0.060,rhythm=0.220,release=0.020], ambSum=2.28, duck=1.00)
+[M1-PERF] fps=45.0 frameMs=22.23 drawCalls=205 triangles=801244 p99Ms=22.36 low1Fps=44.2 maxMs=22.9
+[M0-FPS] 45.0 fps
+[FeelMotorProbe] shot E:\深圳电鸡模拟器\验收\Windows\终版95冲刺-r9HD_Final9e-20261225\s9-手感电机FFT与三元parity\feel-motor-work\feel-04-25kmh电机声实测.png
+[FeelMotorProbe] PCM 25km/h avgSpd=25.000 range=[25.000,25.000] steady=True dur=2.01s
+[FeelMotorProbe] DONE pass=True
+[Events] 事件系统就绪：1 个事件，配置错误 0 条
+[M0Loop] GameBootstrap 状态 Running，配置文档 41 / 条目 251 / 错误 0，事件目录 1 个（过滤器 R01）
+[M0Loop] 事件闭环切片就绪：第 1 轮开始，骑手 PlayerDianji，定点触发区间 80–120 m，终点 194.5 m（真实里程，约世界 z=198.5）
+[M0Loop] 结算卡已显示
+[M0Loop] 本轮结算 轮=1 用时=0.1s 里程=361m 最高速=0.0km/h 钱包=0 状态=0 分支=无事件 超时=False
+[M0Loop] 闭环证据写入 C:\szdq-build\win-r9HD_Final9e-dist\Logs\m0-loop-rounds.json（1 轮）
+[Audio] phase(id=result, section=S2, music=[0.220,0.000,0.000,0.850])
+[Events] 证据写入 C:\szdq-build\win-r9HD_Final9e-dist\Logs\m1-events.json
+[Audio] master guard(ChaseCamera, frames=5455872, peakReductionDb=0.00)
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 5113 frames, [1.0 MB-2.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 1.6 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 267 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 148.5 KB
+      Overflow Count 4
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 5.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 4
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 7
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 4.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 5.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 13.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 6.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_TuanjieGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 31.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_CloudJob.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 3.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 5.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 2.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 338
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.4 MB
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 5113 frames, [128.0 MB-256.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 10
+      Peak Allocated memory 128.8 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 5114 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 24.7 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 11
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.4 MB
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 5114 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 6.6 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 5114 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 30.0 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.4 MB
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 5113 frames, [16.0 MB-32.0 MB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 4
+      Peak Allocated memory 28.6 MB
+      Peak Large allocation bytes 17.1 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 5111 frames, [8.0 MB-16.0 MB]: 3 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 3
+      Peak Allocated memory 14.3 MB
+      Peak Large allocation bytes 6.5 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 3.4 MB
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 5113 frames, [8.0 KB-16.0 KB]: 1 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 8.0 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 5114 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B
+[ALLOC_RENDERING_THREAD]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0

@@ -1,0 +1,19 @@
+M0 ENDURANCE VERIFY pass=True checks=17/17
+  [PASS] evidence_json_exists :: m0-endurance-evidence.json
+  [PASS] completed_target_rounds :: rounds=10 target=10 completedRounds=10
+  [PASS] sequential_run_index :: runIndices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  [PASS] each_round_s1_to_s5_order :: failedRounds=[] seq=['S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1->S2->S3->S4->S5', 'S1
+  [PASS] each_round_195m_finish_distance :: outOfBand=[]
+  [PASS] hard_speed_cap_25_all_rounds :: over25=[]
+  [PASS] no_deadlock_stall_per_round :: stallOver20s=[]
+  [PASS] round_wall_durations_positive_bounded :: min=70.6s max=79.0s mean=76.4s totalWallSec=785.1900024414062
+  [PASS] single_scene_no_reload_same_bridge :: sameSceneAndBridgeInstance=True sceneReloadCountAfterStart=0
+  [PASS] no_exception_error_assert_in_probe :: exc=0 err=0 assert=0 samples=[]
+  [PASS] summary_screenshots_present :: screenshots=['m0-endurance-round01-summary.png', 'm0-endurance-round05-summary.png']
+  [PASS] internal_report_pass_flag :: pass=True failReason=
+  [PASS] production_ledger_has_all_rounds :: missingRoundInProductionLedger=[] ledgerTotal=10
+  [PASS] production_ledger_dist_time_valid :: badLedgerRows=[]
+  [PASS] production_ledger_no_timeouts :: timeoutRounds=[]
+  [PASS] player_log_no_unhandled_or_nullref :: exceptionTokens=[]
+  [PASS] player_log_round_ok_lines :: roundOkCount=20
+
