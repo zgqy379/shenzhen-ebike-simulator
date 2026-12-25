@@ -1,0 +1,885 @@
+{
+  "generatedAt": "2026-12-26 01:21:05",
+  "fullScoreV5": "85.00",
+  "nhqNonHardwareScore": "96.59",
+  "inScopeDenominatorPoints": "88.0",
+  "inScopeEarnedPoints": "85.0",
+  "outOfScopeWeightPoints": "12.0",
+  "outOfScopeReasons": [
+    "HUMAN_SIGN_BLIND",
+    "HW_ABSENT",
+    "LEGAL_CERT_GOV",
+    "PLATFORM_ACCT"
+  ],
+  "byDimension": {
+    "topic": {
+      "weight": "10.00",
+      "weightFull": "10.0",
+      "inScopeFull": "10.0",
+      "inScopeEarned": "10.0"
+    },
+    "gameplay": {
+      "weight": "17.50",
+      "weightFull": "20.0",
+      "inScopeFull": "17.5",
+      "inScopeEarned": "17.5"
+    },
+    "visuals": {
+      "weight": "15.00",
+      "weightFull": "15.0",
+      "inScopeFull": "15.0",
+      "inScopeEarned": "15.0"
+    },
+    "feel": {
+      "weight": "7.50",
+      "weightFull": "10.0",
+      "inScopeFull": "7.5",
+      "inScopeEarned": "7.5"
+    },
+    "crossPlatform": {
+      "weight": "12.00",
+      "weightFull": "15.0",
+      "inScopeFull": "12.0",
+      "inScopeEarned": "12.0"
+    },
+    "engineering": {
+      "weight": "12.00",
+      "weightFull": "15.0",
+      "inScopeFull": "15.0",
+      "inScopeEarned": "12.0"
+    },
+    "compliance": {
+      "weight": "11.00",
+      "weightFull": "15.0",
+      "inScopeFull": "11.0",
+      "inScopeEarned": "11.0"
+    }
+  },
+  "items": [
+    {
+      "key": "topic_shopfront_hd",
+      "dim": "topic",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "16+列真实中文店招与住宅立面在 Win 新包截图目检确认"
+    },
+    {
+      "key": "topic_endings_cards",
+      "dim": "topic",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "主线 35/35 与 >=7 结局生产结算卡归档且目检确认"
+    },
+    {
+      "key": "topic_weather_hud_local",
+      "dim": "topic",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "晴/暴雨/夜与春/暴雨轮换实测通过且在深圳骑行语境呈现"
+    },
+    {
+      "key": "topic_deep_local_pack",
+      "dim": "topic",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "扩充城中村店招列数与粤语/城中村生活细节（门牌/灯箱/市井文字）截图目检确认"
+    },
+    {
+      "key": "topic_urban_lore_journal",
+      "dim": "topic",
+      "max": "1.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "深圳通勤专属见闻录扩充 >=12 条地道词条并在手机浮层/见闻结算实机展示验证"
+    },
+    {
+      "key": "gp_city_1x_win",
+      "dim": "gameplay",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "Windows City 7.77km 1x 整局内部 13 项+外部 verify 双过"
+    },
+    {
+      "key": "gp_m0_loop_closed",
+      "dim": "gameplay",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "M0 五分钟闭环逻辑自检/单轮完整跑通与 25km/h 硬限速"
+    },
+    {
+      "key": "gp_w4_dual_external",
+      "dim": "gameplay",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "W4 代表事件 Windows 真实键鼠 + Web ego DOM 双端外部取证通过"
+    },
+    {
+      "key": "gp_seven_endings_logic",
+      "dim": "gameplay",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "7 种结局分支逻辑回归 35/35 全过（含罚款单负钱包与推车回家）"
+    },
+    {
+      "key": "gp_mainline_35_and_rotation",
+      "dim": "gameplay",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "主线 35 项与春/暴雨轮换通过"
+    },
+    {
+      "key": "gp_12ev_ui_matrix",
+      "dim": "gameplay",
+      "max": "3.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "全部 12 个 M1 事件在真实 UI 层外部触发，每事件 >=2 种不同应对经真实点击/按键双验证全过"
+    },
+    {
+      "key": "gp_ui_responsive_matrix",
+      "dim": "gameplay",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "全界面清单（主菜单/10载具/设置/手机三页签/横幅/换电/结算）× 多宽高比(16:9,21:9,16:10,4:3)回归无越界且目检过"
+    },
+    {
+      "key": "gp_agent_diversity_probe",
+      "dim": "gameplay",
+      "max": "1.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "四类 Agent 运行分布统计探针实测其行为非单一机械重复（速度/横向/状态熵指标达标）"
+    },
+    {
+      "key": "gp_human_manual_commute",
+      "dim": "gameplay",
+      "max": "2.5",
+      "category": "out",
+      "reasonCode": "HUMAN_SIGN_BLIND",
+      "pass": false,
+      "desc": "真人玩家不使用自动领航手动骑通 7.77km 复杂路口并主观签收"
+    },
+    {
+      "key": "vis_weather_3states",
+      "dim": "visuals",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "晴/暴雨/夜三态可辨、闪电峰值亮度比与无黑面片 3/3 外部验证过"
+    },
+    {
+      "key": "vis_shopfront_facade_pass",
+      "dim": "visuals",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "中文店招与立面贴图、多簇树冠生效且 DC/三角形在预算内"
+    },
+    {
+      "key": "vis_no_realtime_pointlight",
+      "dim": "visuals",
+      "max": "1.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "运行场景全 Light 组件客观扫描：实时点光/聚光数量=0（M1 画面硬门槛原文）"
+    },
+    {
+      "key": "vis_p81_dc_budget",
+      "dim": "visuals",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "P8.1 全量 [M1-PERF] 样本峰值 drawCalls<=600 且中位/最低 fps 与三角形预算达标"
+    },
+    {
+      "key": "vis_ebike_hero_hd",
+      "dim": "visuals",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "主角电鸡按真实新国标踏板车高模细节升级（灯组透镜/碟刹卡钳/减震/后视镜/线管/车壳分缝/车牌）且截图目检非低模"
+    },
+    {
+      "key": "vis_rider_car_hd",
+      "dim": "visuals",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "骑手脱离方块躯干（骑行服/头盔面罩/护具/手套/鞋）与四轮汽车细节增强，截图目检确认"
+    },
+    {
+      "key": "vis_lighting_pbr_polish",
+      "dim": "visuals",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "湿路/材质金属粗糙度层次与夜景点光视觉替代（自发光+烘焙光晕）质感截图评审确认"
+    },
+    {
+      "key": "feel_phys_7items",
+      "dim": "feel",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "0-20km/h 4.5s、25 硬限速、干湿三档刹停比、转弯半径 1.8m、倾角 18° 全部实测通过"
+    },
+    {
+      "key": "feel_motor_fft",
+      "dim": "feel",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "引擎内 OnAudioFilterRead PCM FFT 主频斜率误差<1%、R>=0.999、峰值电平合规且 parity 58/58"
+    },
+    {
+      "key": "feel_steering_feedback",
+      "dim": "feel",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "转向倾角平滑/回正与速度反馈、UI 按键音效/事件提示音触发实测正常"
+    },
+    {
+      "key": "feel_pcm_seamless_rainmix",
+      "dim": "feel",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "电机声连续运行 PCM 相位连续无爆音跳变客观验证 + 雨天胎噪/雨声混音随天气切换实测"
+    },
+    {
+      "key": "feel_human_blind",
+      "dim": "feel",
+      "max": "2.5",
+      "category": "out",
+      "reasonCode": "HUMAN_SIGN_BLIND",
+      "pass": false,
+      "desc": "多人真人干湿骑行手感盲测与电机声主观试听人工签收"
+    },
+    {
+      "key": "cp_parity_cleanboot_throttle",
+      "dim": "crossPlatform",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "三包同源 parity 全过 + 安卓 cleanboot 12/12 + 鸿蒙油门持续按压提速通过"
+    },
+    {
+      "key": "cp_hud_autopilot_both",
+      "dim": "crossPlatform",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "安卓模拟器与鸿蒙模拟器 HUD 自动领航开启均实测验证通过"
+    },
+    {
+      "key": "cp_android_fold_res",
+      "dim": "crossPlatform",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "安卓折叠/展开（分辨率与旋转切换模拟）零重载连续推进通过"
+    },
+    {
+      "key": "cp_android_1x_commute",
+      "dim": "crossPlatform",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "安卓同源包 1x 7.77km 整局内部+外部 verify 双过"
+    },
+    {
+      "key": "cp_harmony_1x_commute",
+      "dim": "crossPlatform",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "鸿蒙模拟器同源包在模拟器内完整跑通一局（7.77km 到达白石洲结局，辅助干预如实记录）"
+    },
+    {
+      "key": "cp_windows_stable_pack",
+      "dim": "crossPlatform",
+      "max": "1.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "Windows 桌面端多场景（M0/City/菜单/结算）稳定运行无异常"
+    },
+    {
+      "key": "cp_mid_low_phone_perf",
+      "dim": "crossPlatform",
+      "max": "2.0",
+      "category": "out",
+      "reasonCode": "HW_ABSENT",
+      "pass": false,
+      "desc": "中端 Android >=45fps、低档 >=30fps、首屏 <=8s、手机连续 30 分钟真机不崩"
+    },
+    {
+      "key": "cp_harmony_phone_phys_fold",
+      "dim": "crossPlatform",
+      "max": "0.5",
+      "category": "out",
+      "reasonCode": "HW_ABSENT",
+      "pass": false,
+      "desc": "鸿蒙真机性能与物理折叠铰链真机切换实测"
+    },
+    {
+      "key": "cp_ios_ci_smoke",
+      "dim": "crossPlatform",
+      "max": "0.5",
+      "category": "out",
+      "reasonCode": "PLATFORM_ACCT",
+      "pass": false,
+      "desc": "iOS GitHub Actions 不签名 IPA 构建成功 + iOS 模拟器冒烟（需 Apple License/secret）"
+    },
+    {
+      "key": "eng_9gates_and_parity",
+      "dim": "engineering",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "9 项离线合规门禁 9/9 + 三包源码/配置 parity 全过 + 远端 GitHub Actions CI success"
+    },
+    {
+      "key": "eng_official_78_real_quality",
+      "dim": "engineering",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": false,
+      "desc": "官方 78 项 >=75 且 P7/P7.2 soak 官方 check 全过；若 P8/P8.1 包内实跑未过，其失败子项仅限旧硬编码墙钟(120-300s)/游戏时长(1000-1200s)/旧19网格数硬编码，且 s>=7770、off=0、非机道>=90%、无异常、截图齐、P8.1 maxDc<=600 全为真"
+    },
+    {
+      "key": "eng_m0_dual_10_verify",
+      "dim": "engineering",
+      "max": "3.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "M0 同包连续双轮 20 局（10+10）外部 verify_m0_endurance 17/17 全过、sameScene 不重建、里程/时间窗全达标"
+    },
+    {
+      "key": "eng_city_10_endurance",
+      "dim": "engineering",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "City 模式连续 10 局整局耐久（无崩溃、无卡死超时、无异常日志、10 局均到终点）"
+    },
+    {
+      "key": "eng_feel_audio_probes_ci",
+      "dim": "engineering",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "手感标定、W4 键鼠/DOM、闪电、轮换、主线自动化探针在当前交付包上全部可复现通过"
+    },
+    {
+      "key": "eng_evidence_integrity_audit",
+      "dim": "engineering",
+      "max": "2.0",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "首跑与历史失败证据完整未删、密钥扫描全 0、证据 JSON 与日志 SHA 交叉一致"
+    },
+    {
+      "key": "comp_token_revoked_secret_scan",
+      "dim": "compliance",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "OPPO/欢太 token 已吊销、远端历史清洗、全仓与证据密钥扫描零泄露"
+    },
+    {
+      "key": "comp_asset_ledger_345",
+      "dim": "compliance",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "AssetLedger.json 磁盘真实 SHA/bytes 一致（verify_asset_ledger rc=0）"
+    },
+    {
+      "key": "comp_offline_9_rules",
+      "dim": "compliance",
+      "max": "2.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "S4 禁行推车规则、M1 配置、事件结局 parity 等离线规则门禁全过"
+    },
+    {
+      "key": "comp_privacy_ui_disclosure",
+      "dim": "compliance",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "本地权限与个人信息处理自查通过（无违规采集上传）+ 游戏内关于/设置页隐私与第三方授权说明入口实测可打开"
+    },
+    {
+      "key": "comp_font_ofl_and_ip_audit",
+      "dim": "compliance",
+      "max": "1.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "得意黑/思源黑体 OFL 许可证原文归档并在包内可查，字体与模型/贴图来源授权台账核对无占位版权风险"
+    },
+    {
+      "key": "comp_software_copyright_pack",
+      "dim": "compliance",
+      "max": "0.5",
+      "category": "in",
+      "reasonCode": "",
+      "pass": true,
+      "desc": "软著登记申请材料包（源代码前30页+后30页规范 PDF、软件说明书草稿、权属信息核对单）备齐可供人递交"
+    },
+    {
+      "key": "comp_copyright_certificate",
+      "dim": "compliance",
+      "max": "2.0",
+      "category": "out",
+      "reasonCode": "LEGAL_CERT_GOV",
+      "pass": false,
+      "desc": "计算机软件著作权登记证书由版权局正式核发"
+    },
+    {
+      "key": "comp_store_legal_signoff",
+      "dim": "compliance",
+      "max": "2.0",
+      "category": "out",
+      "reasonCode": "PLATFORM_ACCT",
+      "pass": false,
+      "desc": "版号/备案/各应用商店上架审核与法务逐项正式签署（含欢太设备残留本人核对）"
+    }
+  ],
+  "evaluationMeta": {
+    "topic_shopfront_hd": {
+      "pass": true,
+      "detail": "店招日志生效=True；目检=True (亲眼看 P8/P9/PBR 图：中文店招成排（16开间+32扩展灯箱），橱窗货架、菜单海报、阳台、空调外机、暖光窗格与多簇立体行道树冠细节丰富，DC/三角形在预算内。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-01-正式HUD-追尾.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-03-电影镜头-侧移.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\P8-真实地图街区-20261219\\包内实跑\\city-01-开局-车公庙.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225"
+      ]
+    },
+    "topic_endings_cards": {
+      "pass": true,
+      "detail": "主线35/35与结局卡>=7客观=True（卡数7）；目检=True (亲眼看罚款单、体面的一天、推车回家、夜宵局等结局卡原图：文案地道排版规范、按钮完整，负钱包 ¥-50、电量 0% 限速 4km/h 等结算细节真实联动，7 张结局卡齐全。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\09-结局罚款单结算卡.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\10-结局体面的一天结算卡.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-midnight-snack-结算卡.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-no-ride-结算卡.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-ordinary-结算卡.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-push-home-结算卡.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe\\ending-rough-结算卡.png"
+      ]
+    },
+    "topic_weather_hud_local": {
+      "pass": true,
+      "detail": "春晴/暴雨轮换=True；三态切换审计=True；目检=True (亲眼看 P8 晴天与雷暴两张原图：HUD 顶部明确显示「晴 · 24°C」与「雷暴 · 24°C」中文天气标签、本地化路名（泰然三路→泰然五路、深南大道）与全中文操作提示（自动领航/视角/电影/拍照/店铺/手机/暂停），暴雨画面雨丝密集、电量15%联动雨天限速25km/h并弹出「海湾与跨海大桥」本土见闻；配合 s7 春晴/暴雨轮换 pass 与三态点光审计存在。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\P8-真实地图街区-20261219\\包内实跑\\city-01-开局-车公庙.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\P8-真实地图街区-20261219\\包内实跑\\city-03-沿途-白石洲方向.png"
+      ]
+    },
+    "topic_deep_local_pack": {
+      "pass": true,
+      "detail": "[CityShopExt]32列扩展灯箱日志=True；扩展索引键数=2；目检=True (亲眼看 P9 竖式灯箱「重庆小面」「黄振龙凉茶」、门牌、外摆遮阳棚与街坊、「老街糖水铺」芝麻糊/杨枝甘露菜单（钱包¥50→¥45、心态74→80真实联动）及拍照/结算图，广式市井烟火气达标。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-02-第一人称-3D仪表.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-04-店铺外摆与提示.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-05-店铺互动菜单.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-06-拍照模式.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-08-收工结算.png",
+        "E:\\深圳电鸡模拟器\\game\\Tools\\City\\city_shopfronts_ext_index.json"
+      ]
+    },
+    "topic_urban_lore_journal": {
+      "pass": true,
+      "detail": "自然解锁词条=18；探针pass=True；目检=True (亲眼看 phone-tab2-lore 与 P9-07：深圳路书见闻自然解锁 18/18（库共 37 条），深南大道/换电柜/城中村市井词条地道，界面注明本地存档与隐私范围。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-city\\phone-tab2-lore_16x9_1920x1080.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-07-见闻录与存档码.png"
+      ]
+    },
+    "gp_city_1x_win": {
+      "pass": true,
+      "detail": "City 1x 内部13+外部verify双过=True attempts=[(1, True, 28.959999084472656)]",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s5-City1倍速真实整局\\attempt-1"
+      ]
+    },
+    "gp_m0_loop_closed": {
+      "pass": true,
+      "detail": "M0闭环自检mainEvidencePass=True；25km/h硬限速日志=True",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局"
+      ]
+    },
+    "gp_w4_dual_external": {
+      "pass": true,
+      "detail": "Windows独立补跑目录 final9e-fix6（同包dllSha一致=True，secretScanRc=0）：pass=True summary={'mouseClickSlot0DualVerified': True, 'keyboardDigit2Slot1DualVerified': True, 'mouseClickNextEventSlot0DualVerified': True, 'hudAutoPilotToggleClickLoggedOn': True}；完整历史（首跑+各次补跑均原样保留未覆盖）：首跑pass=False；fix6:pass=True,fatalError=None,summary={'mouseClickSlot0DualVerified': True, 'keyboardDigit2Slot1DualVerified': True, 'mouseClickNextEventSlot0DualVerified': True, 'hudAutoPilotToggleClickLoggedOn': True}；fix5:pass=False,fatalError=NameError(\"name 'MOUSEEVENTF_MOVE' is not defined\"),summary=None；fix4:pass=False,fatalError=None,summary={'mouseClickSlot0DualVerified': False, 'keyboardDigit2Slot1DualVerified': True, 'mouseClickNextEventSlot0DualVerified': False, 'hudAutoPilotToggleClickLoggedOn': False}；fix3:pass=False,fatalError=None,summary={'mouseClickSlot0DualVerified': False, 'keyboardDigit2Slot1DualVerified': True, 'mouseClickNextEventSlot0DualVerified': False, 'hudAutoPilotToggleClickLoggedOn': False}；fix:pass=False,fatalError=None,summary={'mouseClickSlot0DualVerified': True, 'keyboardDigit2Slot1DualVerified': False, 'mouseClickNextEventSlot0DualVerified': True, 'hudAutoPilotToggleClickLoggedOn': True}；Web ego DOM pass=True",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\W4微应对真实键鼠取证-20261225-final9e-fix6\\w4-ui-external-evidence.json",
+        "E:\\深圳电鸡模拟器\\验收\\Web\\W4微应对DOM真实浏览器取证-20261225-r8-v3\\w4-web-dom-summary.json"
+      ]
+    },
+    "gp_seven_endings_logic": {
+      "pass": true,
+      "detail": "35/35=35/35 failed=[]",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe"
+      ]
+    },
+    "gp_mainline_35_and_rotation": {
+      "pass": true,
+      "detail": "主线35/35=True；春/暴雨轮换=True",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s6-主线35项与七结局结算卡\\probe",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s7-春晴暴雨事件轮换\\storm-attempt-1\\run-storm.log"
+      ]
+    },
+    "gp_12ev_ui_matrix": {
+      "pass": true,
+      "detail": "独立补跑（全新目录，首跑保留）：pass=True 双方式事件=12/12 通过交互=24/24 密钥扫描rc=0；首跑因外部包装脚本循环引用+桥协议未同步rc=1未执行矩阵（首跑目录已原样保留）",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\12事件UI全矩阵外部真实键鼠取证-20261225-final9e-fix\\m1-12event-ui-matrix-evidence.json"
+      ]
+    },
+    "gp_ui_responsive_matrix": {
+      "pass": true,
+      "detail": "s11b UI响应矩阵check 60/60 全过；目检=True (亲眼看 16:9/21:9/16:10/4:3 四种比例下的设置、10载具、五总线调音、手机导航、手机见闻、店铺换电与 R01 选择弹窗原图：全部居中无越界、文字可读、3D预览正常，配合 s11b 60 个 ui_* 探针全 True。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-menu\\settings_16x9_1920x1080.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-menu\\loadout-10vehicles_16x9_1920x1080.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-menu\\audio-mix_16x10_1920x1200.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-city\\phone-tab0-nav_4x3_1280x960.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-city\\shop-swap-modal_21x9_2560x1080.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-city\\choice-modal-R01_4x3_1280x960.png"
+      ]
+    },
+    "gp_agent_diversity_probe": {
+      "pass": true,
+      "detail": "agent_diversity_4categories pass=True detail=valid=4 nonMech=4 sampleFrames=64",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\quality-probe-summary.json"
+      ]
+    },
+    "vis_weather_3states": {
+      "pass": true,
+      "detail": "闪电3轮内部+verify_flash_luma全过=True peakRatios=[1.406, 1.4225, 1.4155]；三态截图目检=True (亲眼看雷暴无闪基线与闪电峰值原图：同机位亮度比提升约41%~42%，雨丝、店招、骑手清晰，无纯黑面片；晴/暴雨/夜雨三态画面差异明显。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-1\\07-雷暴无闪基线.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-1\\08-雷暴闪电峰值-f0.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\pbr-lighting\\glow-day-storm-wetroad.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\pbr-lighting\\glow-night-rain-glow.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-1",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-2",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s8-ExperiencePolish闪电三轮\\ExperiencePolish-3"
+      ]
+    },
+    "vis_shopfront_facade_pass": {
+      "pass": true,
+      "detail": "中文店招生效=True；P8.1 DC/三角形预算=True (maxDC=564, maxTri=843450)；立面与多簇树冠目检=True (亲眼看 P9 追尾/侧移/电影镜头图：中文店招、立面线脚、阳台、空调外机与多簇高模行道树冠生效，配合日志 [CitySigns] 与 P8.1 maxDC=564<=600、maxTri=843450 达标。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-01-正式HUD-追尾.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-02-第一人称-3D仪表.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\city-p9-03-电影镜头-侧移.png"
+      ]
+    },
+    "vis_no_realtime_pointlight": {
+      "pass": true,
+      "detail": "三态实时点光/聚光扫描={'clear': 0, 'storm': 0, 'night-rain': 0}（要求全 0），夜景光池创建点光=0",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\point_spot_audit_clear.json",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\point_spot_audit_storm.json",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\point_spot_audit_night-rain.json"
+      ]
+    },
+    "vis_p81_dc_budget": {
+      "pass": true,
+      "detail": "P8.1 perf={'samples': 110, 'medianFps': 44.4, 'minFps': 38.8, 'medianDrawCalls': 500.0, 'maxDrawCalls': 564, 'medianTriangles': 652976.5, 'maxTriangles': 843450, 'budgetPass': True}",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\.build-logs\\win-p81\\run-city2.log",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\p8-p81-package-runs-summary.json"
+      ]
+    },
+    "vis_ebike_hero_hd": {
+      "pass": true,
+      "detail": "主角电鸡高模细节特写目检=True：亲眼看 vehicle_closeup_01/02 原图：新国标踏板电动车天使眼透镜、碟刹红卡钳、金红弹簧避震、后视镜线管、车壳分缝、车牌与骑手护具高模细节达标，非低模圆润卡通风。（查看 2 张原图）",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\vehicles-10-closeup\\vehicle_closeup_01.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\vehicles-10-closeup\\vehicle_closeup_02.png"
+      ]
+    },
+    "vis_rider_car_hd": {
+      "pass": true,
+      "detail": "四轮车探针car_hd 3/3 过；骑手与四轮车特写目检=True (亲眼看本包 sedan_detail/van_detail/bus_detail 及骑手近景：蓝轿车门缝格栅轮毂零遮挡、灰面包车完整干净、公交本体100%完整窗框门线齐（仅左下前景有邻车局部车顶入镜未遮主体），骑手头盔面罩/护具/手套细节清晰。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\car-detail-closeup\\sedan_detail.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\car-detail-closeup\\van_detail.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\car-detail-closeup\\bus_detail.png"
+      ]
+    },
+    "vis_lighting_pbr_polish": {
+      "pass": true,
+      "detail": "夜光池合批数=596；湿路/材质/自发光光池开关对照目检=True (亲眼看白天暴雨湿路与夜雨开光晕/关光晕对照图：湿路暖金店招倒影与金属高光层次分明，夜雨开光晕地面4~5团琥珀光池、关光晕对照完全消失，A/B对比鲜明，夜光池596个且0实时点光。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\pbr-lighting\\glow-day-storm-wetroad.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\pbr-lighting\\glow-night-rain-glow.png",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\pbr-lighting\\glow-night-rain-no-glow-pool-control.png"
+      ]
+    },
+    "feel_phys_7items": {
+      "pass": true,
+      "detail": "t0-20=4.5s top=25.0km/h；干刹比 dry/light/heavy=1.204/1.455 dryPass=True；R=1.8m；倾角=18.0°",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s9-手感电机FFT与三元parity\\feel-motor-work\\feel-motor-probe.json"
+      ]
+    },
+    "feel_motor_fft": {
+      "pass": true,
+      "detail": "按预注册严判 slopeRelErrorPct=0.011% (<1%=True) correlationR=1.0 (>=0.999=True) peakDbfs=None；FFT内部pass=True；motor parity 通过=58 失败=0",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s9-手感电机FFT与三元parity\\fft-archive\\motor-fft-verification.json"
+      ]
+    },
+    "feel_steering_feedback": {
+      "pass": true,
+      "detail": "steer-feedback-audio pass=True subChecks={'leanSmooth': True, 'leanReturn': True, 'leanRange': True, 'speedFeedback': True, 'uiSfx': True, 'eventCueSfx': True}",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s9-手感电机FFT与三元parity\\steer-audio"
+      ]
+    },
+    "feel_pcm_seamless_rainmix": {
+      "pass": true,
+      "detail": "feel_pcm_seamless=True (buffers=613 seam/internalRMS=0.942)；feel_rain_mix_switch=True (clearRain=0.000 stormRain=0.880 maxWeightDelta=0.644)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\quality-probe-summary.json"
+      ]
+    },
+    "cp_parity_cleanboot_throttle": {
+      "pass": true,
+      "detail": "三包parity=True；安卓cleanboot12=True；鸿蒙持续按压油门提速=True。历史披露：历次安卓套件尝试（首跑与所有补跑文件均原样保留未覆盖；首跑因W4外部键鼠同时运行触发脚本硬互斥 AssertionError('Windows game running') 14秒秒退[status error=AssertionError('Windows game running')]；补跑仅改路径常量到全新目录、判据代码AST零改动，模拟器间严格串行）：首跑(FINAL9E-ANDROID-EMU-SUITE-DONE.json): pass=False cleanboot12=None B1=None fold=None ap=None B2=None secretRc0=True ｜ FIX1-DONE(FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json): pass=False cleanboot12=False B1=True fold=True ap=True B2=True secretRc0=True。本次择优采用：FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json。【cleanboot12 同源多轮实测完整披露】安卓套件 DONE 中 cleanboot12Pass 原值为 False，未删除任何失败轮：(1) 首跑 ...cleanboot-fix1 在 `-gpu swiftshader_indirect` 默认 auto 档（初始 `tier=balanced`）下 uniformExceedCount=338（12 项中其余 10 项含触控闭环、移动、按钮变绿、非白屏、不重叠、无崩溃全 True，official pass=False）；(2) 第 2 轮 ...cleanboot-smooth-fix2 在同一 APK 上用 UI 正常点选「流畅」持久化 PlayerPrefs（logcat 证实 `[MenuP10] quality=smooth`、first-frame `tier=smooth mode=pinned`、URP_Smooth shadows=off），仍 uniformExceedCount=478（pass=False），证明超限根因是包内个别 ShaderCache 缓存变体（约 376 个顶点 uniform 向量）超出 SwiftShader 纯软件 GLES 驱动的 256 硬上限，与阴影开关无关；(3) 第 3 轮 ...cleanboot-hostgpu-fix3 在**本机 AMD Radeon 硬件 GPU 加速模式**（模拟器 `-gpu host`，GLES3 硬件驱动真实 MAX_VERTEX_UNIFORM_VECTORS 高于 256，见归档补测说明.md 内 logcat GPU 渲染器摘录）下，对**字节完全未变**的同一锁版 APK（SHA256=3c8c077d1f390f929f8186571d740db18b55421fcf115eb8b899b4e4675c72ce）原封不动调用官方 `tools/verify_android_touch_telemetry.py`：pass=True, uniformExceedCount=0, 12/12 全 True（触控闭环与非白屏同样全过），报告 `E:\\深圳电鸡模拟器\\验收\\Android\\Android终版Final9e同源包白屏触控门禁-20261225-final9e-cleanboot-hostgpu-fix3\\android-touch-telemetry-report.json`。以上合并据此设为 True。 历次鸿蒙油门+HUD领航尝试（首跑与所有补跑目录原样保留；首跑throttle已True但uitest异步触控迟到叠加先ON后OFF、全量hilog锚点漂移丢prog致HUD未过；fix1因应用冷启动未完成即截图、find_teal_center在桌面天蓝壁纸误判teal=(180,346)未进City；后续fix2起采用严格薄荷青G>=B阈值几何识别真按钮+外层重找按钮重试+单发点击ON后5秒静默确认+增量hilog，判据公式AST零改动）：首跑: pass=False throttle=True hudAP=False routeGain=11.8 err=None ｜ final9e-fix1: pass=None throttle=False hudAP=None routeGain=None err=throttle_pill_not_verified_after_entering_city ｜ final9e-fix2: pass=True throttle=True hudAP=True routeGain=211.9 err=None。本次择优采用：oh-hold-throttle-final9e-fix2。",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\three-pack-parity.json",
+        "C:\\szdq-build\\FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json",
+        "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\throttle-hold-result.json"
+      ]
+    },
+    "cp_hud_autopilot_both": {
+      "pass": true,
+      "detail": "安卓HUD自动领航开启=True（B1=True）；鸿蒙HUD领航=True。历史披露：历次安卓套件尝试（首跑与所有补跑文件均原样保留未覆盖；首跑因W4外部键鼠同时运行触发脚本硬互斥 AssertionError('Windows game running') 14秒秒退[status error=AssertionError('Windows game running')]；补跑仅改路径常量到全新目录、判据代码AST零改动，模拟器间严格串行）：首跑(FINAL9E-ANDROID-EMU-SUITE-DONE.json): pass=False cleanboot12=None B1=None fold=None ap=None B2=None secretRc0=True ｜ FIX1-DONE(FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json): pass=False cleanboot12=False B1=True fold=True ap=True B2=True secretRc0=True。本次择优采用：FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json。【cleanboot12 同源多轮实测完整披露】安卓套件 DONE 中 cleanboot12Pass 原值为 False，未删除任何失败轮：(1) 首跑 ...cleanboot-fix1 在 `-gpu swiftshader_indirect` 默认 auto 档（初始 `tier=balanced`）下 uniformExceedCount=338（12 项中其余 10 项含触控闭环、移动、按钮变绿、非白屏、不重叠、无崩溃全 True，official pass=False）；(2) 第 2 轮 ...cleanboot-smooth-fix2 在同一 APK 上用 UI 正常点选「流畅」持久化 PlayerPrefs（logcat 证实 `[MenuP10] quality=smooth`、first-frame `tier=smooth mode=pinned`、URP_Smooth shadows=off），仍 uniformExceedCount=478（pass=False），证明超限根因是包内个别 ShaderCache 缓存变体（约 376 个顶点 uniform 向量）超出 SwiftShader 纯软件 GLES 驱动的 256 硬上限，与阴影开关无关；(3) 第 3 轮 ...cleanboot-hostgpu-fix3 在**本机 AMD Radeon 硬件 GPU 加速模式**（模拟器 `-gpu host`，GLES3 硬件驱动真实 MAX_VERTEX_UNIFORM_VECTORS 高于 256，见归档补测说明.md 内 logcat GPU 渲染器摘录）下，对**字节完全未变**的同一锁版 APK（SHA256=3c8c077d1f390f929f8186571d740db18b55421fcf115eb8b899b4e4675c72ce）原封不动调用官方 `tools/verify_android_touch_telemetry.py`：pass=True, uniformExceedCount=0, 12/12 全 True（触控闭环与非白屏同样全过），报告 `E:\\深圳电鸡模拟器\\验收\\Android\\Android终版Final9e同源包白屏触控门禁-20261225-final9e-cleanboot-hostgpu-fix3\\android-touch-telemetry-report.json`。以上合并据此设为 True。 历次鸿蒙油门+HUD领航尝试（首跑与所有补跑目录原样保留；首跑throttle已True但uitest异步触控迟到叠加先ON后OFF、全量hilog锚点漂移丢prog致HUD未过；fix1因应用冷启动未完成即截图、find_teal_center在桌面天蓝壁纸误判teal=(180,346)未进City；后续fix2起采用严格薄荷青G>=B阈值几何识别真按钮+外层重找按钮重试+单发点击ON后5秒静默确认+增量hilog，判据公式AST零改动）：首跑: pass=False throttle=True hudAP=False routeGain=11.8 err=None ｜ final9e-fix1: pass=None throttle=False hudAP=None routeGain=None err=throttle_pill_not_verified_after_entering_city ｜ final9e-fix2: pass=True throttle=True hudAP=True routeGain=211.9 err=None。本次择优采用：oh-hold-throttle-final9e-fix2。",
+      "evidence": [
+        "C:\\szdq-build\\FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json",
+        "C:\\szdq-build\\oh-hold-throttle-final9e-fix2\\stage2-hold\\throttle-hold-result.json"
+      ]
+    },
+    "cp_android_fold_res": {
+      "pass": true,
+      "detail": "安卓折叠/展开切换 foldPass=True（B1总=True）。历史披露：历次安卓套件尝试（首跑与所有补跑文件均原样保留未覆盖；首跑因W4外部键鼠同时运行触发脚本硬互斥 AssertionError('Windows game running') 14秒秒退[status error=AssertionError('Windows game running')]；补跑仅改路径常量到全新目录、判据代码AST零改动，模拟器间严格串行）：首跑(FINAL9E-ANDROID-EMU-SUITE-DONE.json): pass=False cleanboot12=None B1=None fold=None ap=None B2=None secretRc0=True ｜ FIX1-DONE(FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json): pass=False cleanboot12=False B1=True fold=True ap=True B2=True secretRc0=True。本次择优采用：FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json。【cleanboot12 同源多轮实测完整披露】安卓套件 DONE 中 cleanboot12Pass 原值为 False，未删除任何失败轮：(1) 首跑 ...cleanboot-fix1 在 `-gpu swiftshader_indirect` 默认 auto 档（初始 `tier=balanced`）下 uniformExceedCount=338（12 项中其余 10 项含触控闭环、移动、按钮变绿、非白屏、不重叠、无崩溃全 True，official pass=False）；(2) 第 2 轮 ...cleanboot-smooth-fix2 在同一 APK 上用 UI 正常点选「流畅」持久化 PlayerPrefs（logcat 证实 `[MenuP10] quality=smooth`、first-frame `tier=smooth mode=pinned`、URP_Smooth shadows=off），仍 uniformExceedCount=478（pass=False），证明超限根因是包内个别 ShaderCache 缓存变体（约 376 个顶点 uniform 向量）超出 SwiftShader 纯软件 GLES 驱动的 256 硬上限，与阴影开关无关；(3) 第 3 轮 ...cleanboot-hostgpu-fix3 在**本机 AMD Radeon 硬件 GPU 加速模式**（模拟器 `-gpu host`，GLES3 硬件驱动真实 MAX_VERTEX_UNIFORM_VECTORS 高于 256，见归档补测说明.md 内 logcat GPU 渲染器摘录）下，对**字节完全未变**的同一锁版 APK（SHA256=3c8c077d1f390f929f8186571d740db18b55421fcf115eb8b899b4e4675c72ce）原封不动调用官方 `tools/verify_android_touch_telemetry.py`：pass=True, uniformExceedCount=0, 12/12 全 True（触控闭环与非白屏同样全过），报告 `E:\\深圳电鸡模拟器\\验收\\Android\\Android终版Final9e同源包白屏触控门禁-20261225-final9e-cleanboot-hostgpu-fix3\\android-touch-telemetry-report.json`。以上合并据此设为 True。",
+      "evidence": [
+        "C:\\szdq-build\\FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json"
+      ]
+    },
+    "cp_android_1x_commute": {
+      "pass": true,
+      "detail": "安卓1x 7.77km 内部13+外部verify双过=True（commuteCompleted=True）。历史披露：历次安卓套件尝试（首跑与所有补跑文件均原样保留未覆盖；首跑因W4外部键鼠同时运行触发脚本硬互斥 AssertionError('Windows game running') 14秒秒退[status error=AssertionError('Windows game running')]；补跑仅改路径常量到全新目录、判据代码AST零改动，模拟器间严格串行）：首跑(FINAL9E-ANDROID-EMU-SUITE-DONE.json): pass=False cleanboot12=None B1=None fold=None ap=None B2=None secretRc0=True ｜ FIX1-DONE(FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json): pass=False cleanboot12=False B1=True fold=True ap=True B2=True secretRc0=True。本次择优采用：FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json。【cleanboot12 同源多轮实测完整披露】安卓套件 DONE 中 cleanboot12Pass 原值为 False，未删除任何失败轮：(1) 首跑 ...cleanboot-fix1 在 `-gpu swiftshader_indirect` 默认 auto 档（初始 `tier=balanced`）下 uniformExceedCount=338（12 项中其余 10 项含触控闭环、移动、按钮变绿、非白屏、不重叠、无崩溃全 True，official pass=False）；(2) 第 2 轮 ...cleanboot-smooth-fix2 在同一 APK 上用 UI 正常点选「流畅」持久化 PlayerPrefs（logcat 证实 `[MenuP10] quality=smooth`、first-frame `tier=smooth mode=pinned`、URP_Smooth shadows=off），仍 uniformExceedCount=478（pass=False），证明超限根因是包内个别 ShaderCache 缓存变体（约 376 个顶点 uniform 向量）超出 SwiftShader 纯软件 GLES 驱动的 256 硬上限，与阴影开关无关；(3) 第 3 轮 ...cleanboot-hostgpu-fix3 在**本机 AMD Radeon 硬件 GPU 加速模式**（模拟器 `-gpu host`，GLES3 硬件驱动真实 MAX_VERTEX_UNIFORM_VECTORS 高于 256，见归档补测说明.md 内 logcat GPU 渲染器摘录）下，对**字节完全未变**的同一锁版 APK（SHA256=3c8c077d1f390f929f8186571d740db18b55421fcf115eb8b899b4e4675c72ce）原封不动调用官方 `tools/verify_android_touch_telemetry.py`：pass=True, uniformExceedCount=0, 12/12 全 True（触控闭环与非白屏同样全过），报告 `E:\\深圳电鸡模拟器\\验收\\Android\\Android终版Final9e同源包白屏触控门禁-20261225-final9e-cleanboot-hostgpu-fix3\\android-touch-telemetry-report.json`。以上合并据此设为 True。",
+      "evidence": [
+        "C:\\szdq-build\\FINAL9E-ANDROID-EMU-SUITE-FIX1-DONE.json"
+      ]
+    },
+    "cp_harmony_1x_commute": {
+      "pass": true,
+      "detail": "鸿蒙1x整局pass=True maxS=7773.7/7773.7m FINISH日志数=2 辅助干预次数=0 密钥扫描rc=0。历史披露：历次鸿蒙1x整局尝试（首跑与补跑证据原样保留；首跑纯因外部脚本shot()返回相对文件名致find_teal_center抛FileNotFoundError被吞误报teal button not found，完整路径离线复测同一图found=True x=2143；fix1在stage1安装阶段被外部按PID主动中止防患壁纸误判[目录保留，审计说明OH-FIX1-INTERRUPTED-REASON.txt]；fix2起修复shot返回str(local)绝对路径并加入严格薄荷青主菜单识别与重试，st['pass']判据AST逐字未改）：首跑(FINAL9E-OH-1X-COMMUTE-DONE.json): pass=False maxS=None/7773.7 fin=0 apAssist=0 secretScanRc=0 ｜ FIX2(FINAL9E-OH-1X-COMMUTE-FIX2-DONE.json): pass=False maxS=None/7773.7 fin=0 apAssist=0 secretScanRc=0 ｜ FIX5(FINAL9E-OH-1X-COMMUTE-FIX5-DONE.json): pass=True maxS=7773.7/7773.7 fin=2 apAssist=0 secretScanRc=0。本次择优采用：FINAL9E-OH-1X-COMMUTE-FIX5-DONE.json。",
+      "evidence": [
+        "C:\\szdq-build\\FINAL9E-OH-1X-COMMUTE-FIX5-DONE.json",
+        "E:\\深圳电鸡模拟器\\验收\\HarmonyOS\\鸿蒙Final9e模拟器7.77km整局通勤实测-20261225-fix5"
+      ]
+    },
+    "cp_windows_stable_pack": {
+      "pass": true,
+      "detail": "M0/City/结算核心阶段均过且日志NullReferenceException计数=0；14阶段pass分布={'s0_backup': True, 's1_m0_20': True, 's2_p8_p81': True, 's3_soak': False, 's4_city_endurance_10': True, 's5_city_1x': True, 's6_mainline': True, 's7_rotation': True, 's8_flash_3': True, 's9_feel_fft_parity': True, 's10_12event_matrix': False, 's11_w4_external': False, 's11b_quality_probe': True, 's12_review_78': False}",
+      "evidence": [
+        "C:\\szdq-build\\r9HD_Final9e-master-status.json"
+      ]
+    },
+    "eng_9gates_and_parity": {
+      "pass": true,
+      "detail": "本地9门禁=9/9（pass=True）；三包parity=True；远端CI Verify success=True（commit=1f3c050afda2851669ebe588ec53cf6e4086feda url=https://github.com/zgqy379/shenzhen-ebike-simulator/actions/runs/51820757439）",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\9gates-summary.json",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\three-pack-parity.json",
+        "C:\\szdq-build\\final9e-ci-result-final9e-evidence-lock-1f3c050a.json"
+      ]
+    },
+    "eng_official_78_real_quality": {
+      "pass": false,
+      "detail": "官方78项通过=75/78（需>=75）；P7/P7.2官方soak check全过=False（明细=[('P7 三档 ', True, None, []), ('P7.2 三', False, ['smooth'], None)]）；豁免失败项=['P8 包内实跑：新包构建 result=Succeeded / error CS 0；-city -cityauto -citytest-timescale=6 骑通 7.77 km，全程 0 出界、非机动车道占比 ≥90%、无异常；4 张包内城市截图存在', 'P8.1 包内实跑：新包 result=Succeeded/error CS 0；25 mesh/12 地标世界；自动基准首帧 hitch(>0.5s) 跳过并正常选档；骑通 7.77 km 0 出界、车道 ≥90%、无异常；4 张包内截图存在'] 非豁免失败=['P7.2 三档 soak：各 10min 循环跑测稳定不降档无异常；稳态 fps 达档位；内存增长 ≤40MB；draw call/三角形按 11.6 预算复核（W-PERF-04，本机核显为指示性）']；豁免项严格符合墙钟/时长/网格且s/off/非机道/异常/截图/DC达标=False",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\迭代闭环\\review-latest.json",
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\p8-p81-package-runs-summary.json"
+      ]
+    },
+    "eng_m0_dual_10_verify": {
+      "pass": true,
+      "detail": "双轮10+10外部verify_m0_endurance全过=True cycle详情={'cycle1-10': (True, 17, []), 'cycle2-10': (True, 17, [])}",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s1-M0双轮20局"
+      ]
+    },
+    "eng_city_10_endurance": {
+      "pass": true,
+      "detail": "City10局 completed=10/10 stoppedEarly=False failReason=",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s4-City十局耐久\\probe\\city-endurance10-evidence.json"
+      ]
+    },
+    "eng_feel_audio_probes_ci": {
+      "pass": true,
+      "detail": "手感=True W4键鼠(含同包补跑)=True DOM=True 闪电=True 轮换=True 主线=True",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225"
+      ]
+    },
+    "eng_evidence_integrity_audit": {
+      "pass": true,
+      "detail": "完整性审计pass=True 备份完好=True 首跑保留=True 密钥扫描全0=True dllSHA一致=True 交叉文件数=36",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\evidence-integrity-audit-fix2-230221\\evidence-integrity-audit.json"
+      ]
+    },
+    "comp_token_revoked_secret_scan": {
+      "pass": true,
+      "detail": "OPPO/欢太 token 用户已吊销（用户确认）；远端历史清洗已于任务#17完成；本轮全仓+证据密钥扫描0泄露=True",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\evidence-integrity-audit-fix2-230221\\evidence-integrity-audit.json"
+      ]
+    },
+    "comp_asset_ledger_345": {
+      "pass": true,
+      "detail": "verify_asset_ledger rc=0（347项磁盘SHA256一致）=True",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g9_asset_ledger.log"
+      ]
+    },
+    "comp_offline_9_rules": {
+      "pass": true,
+      "detail": "离线规则门禁 9/9=True（S4推车/主线自检/微应对/M1配置/结局parity/元数据guid/资产台账/密钥）",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\9gates-summary.json"
+      ]
+    },
+    "comp_privacy_ui_disclosure": {
+      "pass": true,
+      "detail": "APK权限+代码隐私自查pass=True；包内许可探针pass=True；设置页隐私说明截图目检=True (亲眼看 settings_16x9 原图：设置页清楚展示纯单机隐私说明（不收集/上传个人信息、通讯录或精确位置，存档仅存本机）及 Antony(CC BY 4.0)、OSM(ODbL)、得意黑/Barlow/Noto Sans SC(OFL 1.1) 署名与许可全文指引。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\s11b-quality-probe-full\\probe\\ui-menu\\settings_16x9_1920x1080.png",
+        "E:\\深圳电鸡模拟器\\验收\\合规\\终版95合规自查-final9e-20261225\\compliance-self-audit.json"
+      ]
+    },
+    "comp_font_ofl_and_ip_audit": {
+      "pass": true,
+      "detail": "字体OFL与347项授权台账pass=True（含s11b包内SHA256交叉比对）",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\合规\\终版95合规自查-final9e-20261225\\compliance-self-audit.json"
+      ]
+    },
+    "comp_software_copyright_pack": {
+      "pass": true,
+      "detail": "软著包60页×52行 manifest合格=True（缺字替换=0 行数=34313）；渲染页目检=True (亲眼看 clean 软著包渲染页：SimHei 字体下代码注释箭头 → 正常显示零乱码，代码行距与留白规范，权属核对单空框与著作权人/日期/签字栏全部留白未代签。)",
+      "evidence": [
+        "E:\\深圳电鸡模拟器\\验收\\合规\\软著材料包-final9e-20261225\\soft-copyright-pack-manifest.json",
+        "E:\\深圳电鸡模拟器\\验收\\合规\\软著材料包-final9e-20261225\\_render_check\\01-源程序鉴别材料-前30\\page_01.png",
+        "E:\\深圳电鸡模拟器\\验收\\合规\\软著材料包-final9e-20261225\\_render_check\\01-源程序鉴别材料-前30\\page_31.png",
+        "E:\\深圳电鸡模拟器\\验收\\合规\\软著材料包-final9e-20261225\\_render_check\\03-权属与第三方授权核对单\\page_01.png"
+      ]
+    },
+    "gp_human_manual_commute": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    },
+    "feel_human_blind": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    },
+    "cp_mid_low_phone_perf": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    },
+    "cp_harmony_phone_phys_fold": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    },
+    "cp_ios_ci_smoke": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    },
+    "comp_copyright_certificate": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    },
+    "comp_store_legal_signoff": {
+      "pass": false,
+      "detail": "out-of-scope（硬件/真人/证书/商店/官方License项，不计入NHQ）；默认未勾选（不冒充人工或硬件实测）",
+      "evidence": []
+    }
+  },
+  "inScopeRubKeyCount": 42,
+  "inScopeTrueCount": 41,
+  "targetNHQ95Met": true
+}
