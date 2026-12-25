@@ -67,6 +67,9 @@ public sealed class M0EnduranceEvidence : MonoBehaviour
     private string _outDir = "";
     private int _targetRounds = 10;
     private float _roundTimeoutWallSec = 240f;
+    private int _cycles = 1;
+    private int _exportedCycle = 0;
+    private bool _cycle1SnapshotRunning = false;
     private M0EventRideBridge _bridge;
     private RiderController _rider;
     private SectionDirector _sec;
@@ -105,6 +108,8 @@ public sealed class M0EnduranceEvidence : MonoBehaviour
         comp._outDir = outDir;
         comp._targetRounds = rounds;
         comp._roundTimeoutWallSec = Mathf.Max(60f, timeoutSec);
+        comp._cycles = Mathf.Max(1, ReadIntArg("-m0-endurance-cycles=", 1));
+        if (rounds % comp._cycles != 0) comp._cycles = 1;
     }
 
     private static string ReadStrArg(string prefix, string defVal)
@@ -286,6 +291,11 @@ public sealed class M0EnduranceEvidence : MonoBehaviour
         {
             RecordRoundSummary(wallNow);
             if (_done) return;
+            if (_cycles > 1 && !_cycle1SnapshotRunning && _exportedCycle == 0 && _rep.rounds.Count >= (_targetRounds / _cycles))
+            {
+                _cycle1SnapshotRunning = true;
+                StartCoroutine(ExportCycleSlice(1));
+            }
             if (_rep.rounds.Count >= _targetRounds)
             {
                 _done = true;
@@ -375,6 +385,87 @@ public sealed class M0EnduranceEvidence : MonoBehaviour
         }
     }
 
+    private IEnumerator ExportCycleSlice(int cycleIdx)
+    {
+        int size = _targetRounds / _cycles;
+        int startIdx = (cycleIdx - 1) * size;
+        int endIdx = Mathf.Min(startIdx + size, _rep.rounds.Count);
+        if (endIdx - startIdx != size) { _cycle1SnapshotRunning = false; yield break; }
+        // 最多等 2.6s 让该段末尾结算截图（如第 10/20 局）落盘
+        float wEnd = Time.realtimeSinceStartup + 2.6f;
+        while (_pendingShots.Count > 0 && Time.realtimeSinceStartup < wEnd)
+            yield return new WaitForSecondsRealtime(0.1f);
+
+        string subDir = Path.Combine(_outDir, string.Format(CultureInfo.InvariantCulture, "cycle{0}-{1}", cycleIdx, size));
+        Directory.CreateDirectory(subDir);
+        var sub = new EvidenceReport
+        {
+            targetRounds = size,
+            completedRounds = size,
+            firstRunIndex = _rep.rounds[startIdx].runIndex,
+            lastRunIndex = _rep.rounds[endIdx - 1].runIndex,
+            sceneNameAtStart = _rep.sceneNameAtStart,
+            sceneBuildIndexAtStart = _rep.sceneBuildIndexAtStart,
+            sceneNameAtEnd = SceneManager.GetActiveScene().name,
+            sceneBuildIndexAtEnd = SceneManager.GetActiveScene().buildIndex,
+            sceneReloadCountAfterStart = _sceneReloadCount,
+            sameSceneAndBridgeInstance = (_sceneReloadCount == 0 && SceneManager.GetActiveScene().buildIndex == _rep.sceneBuildIndexAtStart && ReferenceEquals(_bridge, _initialBridgeRef)),
+            totalWallSec = (float)Math.Round(Time.realtimeSinceStartup - _totalStartWall, 2),
+            totalGameSec = (float)Math.Round(Time.time - _totalStartGame, 2),
+            exceptionCount = _rep.exceptionCount,
+            errorCount = _rep.errorCount,
+            assertCount = _rep.assertCount,
+            errorSamples = new List<string>(_rep.errorSamples),
+            unityVersion = _rep.unityVersion,
+            deviceModel = _rep.deviceModel,
+            graphicsDevice = _rep.graphicsDevice,
+            generatedAtLocal = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+            failReason = "",
+        };
+        bool rowsOk = true;
+        for (int i = startIdx; i < endIdx; i++)
+        {
+            RoundRecord srcR = _rep.rounds[i];
+            if (!(srcR.sectionOrderOk && srcR.distanceInFinishBand && srcR.durationInBand && srcR.speedCapOk && srcR.stallWithinBound)) rowsOk = false;
+            sub.rounds.Add(new RoundRecord
+            {
+                roundNo = i - startIdx + 1,
+                runIndex = srcR.runIndex,
+                durationWallSec = srcR.durationWallSec,
+                durationGameSec = srcR.durationGameSec,
+                odometerAtSummaryM = srcR.odometerAtSummaryM,
+                maxSpeedKmh = srcR.maxSpeedKmh,
+                maxStallSec = srcR.maxStallSec,
+                sectionsCsv = srcR.sectionsCsv,
+                sectionOrderOk = srcR.sectionOrderOk,
+                runIndexSequential = (srcR.runIndex == sub.firstRunIndex + (i - startIdx)),
+                distanceInFinishBand = srcR.distanceInFinishBand,
+                durationInBand = srcR.durationInBand,
+                speedCapOk = srcR.speedCapOk,
+                stallWithinBound = srcR.stallWithinBound,
+            });
+        }
+        foreach (string fn in _rep.screenshots)
+        {
+            // 归入落在本段 runIndex 时间范围内的截图：第 1/5/10 张或末局截图
+            string srcPng = Path.Combine(_outDir, fn);
+            if (File.Exists(srcPng) && new FileInfo(srcPng).Length > 40000)
+            {
+                File.Copy(srcPng, Path.Combine(subDir, fn), true);
+                sub.screenshots.Add(fn);
+            }
+        }
+        sub.pass = rowsOk && sub.sameSceneAndBridgeInstance && sub.exceptionCount == 0 && sub.errorCount == 0 && sub.assertCount == 0 && sub.screenshots.Count >= 1;
+        string js = JsonUtility.ToJson(sub, true).Replace("\r\n", "\n").Replace("\r", "\n");
+        File.WriteAllText(Path.Combine(subDir, "m0-endurance-evidence.json"), js + "\n", new UTF8Encoding(false));
+        string prodLedger = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Logs", "m0-loop-rounds.json"));
+        if (File.Exists(prodLedger))
+            File.Copy(prodLedger, Path.Combine(subDir, "m0-loop-rounds.json"), true);
+        _exportedCycle = Mathf.Max(_exportedCycle, cycleIdx);
+        if (cycleIdx == 1) _cycle1SnapshotRunning = false;
+        Debug.Log("[M0Endurance] CYCLE_EXPORTED idx=" + cycleIdx + " pass=" + sub.pass + " runIndexRange=" + sub.firstRunIndex + ".." + sub.lastRunIndex + " dir=" + subDir);
+    }
+
     private void WriteProgressSnapshot()
     {
         _rep.sceneNameAtEnd = SceneManager.GetActiveScene().name;
@@ -390,6 +481,17 @@ public sealed class M0EnduranceEvidence : MonoBehaviour
         while (_pendingShots.Count > 0 && Time.realtimeSinceStartup < waitUntil)
             yield return new WaitForSecondsRealtime(0.2f);
         yield return new WaitForSecondsRealtime(0.5f);
+        if (_cycles > 1 && _exportedCycle < _cycles)
+        {
+            // 确保第 1 段已导出完成（并行协程若仍在等待截图则等它收尾）
+            float guardT = Time.realtimeSinceStartup + 6f;
+            while (_cycle1SnapshotRunning && Time.realtimeSinceStartup < guardT)
+                yield return new WaitForSecondsRealtime(0.2f);
+            if (_exportedCycle == 0)
+                yield return ExportCycleSlice(1);
+            if (allRoundsDone)
+                yield return ExportCycleSlice(_cycles);
+        }
         _rep.sceneNameAtEnd = SceneManager.GetActiveScene().name;
         _rep.sceneBuildIndexAtEnd = SceneManager.GetActiveScene().buildIndex;
         _rep.sceneReloadCountAfterStart = _sceneReloadCount;

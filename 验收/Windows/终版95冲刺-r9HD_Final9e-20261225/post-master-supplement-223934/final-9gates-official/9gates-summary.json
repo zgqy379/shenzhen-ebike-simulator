@@ -1,0 +1,53 @@
+{
+  "passedCount": 9,
+  "total": 9,
+  "pass": true,
+  "results": {
+    "g1_meta_guids": {
+      "rc": 0,
+      "wallSec": 73.7,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g1_meta_guids.log"
+    },
+    "g2_no_secrets_selftest": {
+      "rc": 0,
+      "wallSec": 1.2,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g2_no_secrets_selftest.log"
+    },
+    "g3_no_secrets_root": {
+      "rc": 0,
+      "wallSec": 26.3,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g3_no_secrets_root.log"
+    },
+    "g4_sim_rules_node": {
+      "rc": 0,
+      "wallSec": 1.6,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g4_sim_rules_node.log"
+    },
+    "g5_mainline_selftest": {
+      "rc": 0,
+      "wallSec": 4.2,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g5_mainline_selftest.log"
+    },
+    "g6_micro_response_selftest": {
+      "rc": 0,
+      "wallSec": 4.1,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g6_micro_response_selftest.log"
+    },
+    "g7_m1_config": {
+      "rc": 0,
+      "wallSec": 0.6,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g7_m1_config.log"
+    },
+    "g8_outcomes_parity": {
+      "rc": 0,
+      "wallSec": 1.2,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g8_outcomes_parity.log"
+    },
+    "g9_asset_ledger": {
+      "rc": 0,
+      "wallSec": 2.3,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\g9_asset_ledger.log"
+    }
+  },
+  "runConditions": "all 9 gates run AFTER Windows Master allDone=True with zero ShenzhenEbikeSim.exe running"
+}

@@ -91,6 +91,7 @@ public sealed class PlanarReflectionFeature : ScriptableRendererFeature
             float h = _owner.settings.planeHeight;
 
             refl.CopyFrom(main);
+            refl.farClipPlane = Mathf.Min(main.farClipPlane, 90f); // 湿路反射远裁剪 90m：远景倒影在 512px 模糊反射中不可辨，省去远景碎物件 draw calls
             refl.enabled = false;
             refl.targetTexture = rt;
             refl.clearFlags = CameraClearFlags.Skybox;
@@ -144,13 +145,8 @@ public sealed class PlanarReflectionFeature : ScriptableRendererFeature
             drawOpaque.enableInstancing = GpuInstancingPolicy.Enabled;
             context.DrawRenderers(cullResults, ref drawOpaque, ref filterOpaque);
 
-            FilteringSettings filterTrans = new FilteringSettings(RenderQueueRange.transparent, refl.cullingMask);
-            SortingSettings sortTrans = new SortingSettings(refl) { criteria = SortingCriteria.CommonTransparent };
-            DrawingSettings drawTrans = new DrawingSettings(new ShaderTagId("UniversalForward"), sortTrans);
-            drawTrans.SetShaderPassName(1, new ShaderTagId("UniversalForwardOnly"));
-            drawTrans.perObjectData = PerObjectData.Lightmaps | PerObjectData.ReflectionProbes | PerObjectData.LightProbe;
-            drawTrans.enableInstancing = GpuInstancingPolicy.Enabled;
-            context.DrawRenderers(cullResults, ref drawTrans, ref filterTrans);
+            // r9HD_Final7e：湿路平面反射仅绘 opaque 实体几何（建筑/店招/车灯实体/灯杆），不绘透明粒子/雨雾片/光晕 sprite——
+            // 既消除粒子透明 pass 的额外 draw calls（电影档单帧降 ~90~120 DC），又避免雨雾透明片在倒影中糊成灰团，倒影主体完全不变。
 
             cmd.SetInvertCulling(false);
             for (int i = 0; i < shadowKws.Length; i++)

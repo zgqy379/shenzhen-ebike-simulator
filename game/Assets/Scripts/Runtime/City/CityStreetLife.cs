@@ -31,6 +31,8 @@ public sealed class CityStreetLife : MonoBehaviour
         public Animation anim;
         public float offsetS, lateral, dir, speed, phase, height, sway;
         public string modelName;
+        public float curSpeed, yieldOffset;
+        public int stateCode; // 0=行走, 1=驻足停留, 2=遇车避让
     }
 
     private readonly List<Ped> _peds = new List<Ped>();
@@ -39,6 +41,8 @@ public sealed class CityStreetLife : MonoBehaviour
     private Transform _root;
     private Material _woodMat, _stoneMat, _metalMat, _leafMat, _bikeMat, _tailMat, _warmMat;
     private float _t;
+    private sealed class PropBox { public Vector3 pos, scale; public Quaternion rot; public Material mat; }
+    private readonly List<PropBox> _propBoxes = new List<PropBox>();
     private static uint _rng = 20261219u;
 
     public void Init(CityModeDirector city, RiderController rider)
@@ -94,6 +98,9 @@ public sealed class CityStreetLife : MonoBehaviour
             p.lateral = left ? -(10.1f + Rng() * 1.1f) : (10.1f + Rng() * 1.1f);
             p.dir = (i % 3 == 0) ? -1f : 1f;
             p.speed = 1.05f + Rng() * 0.55f;
+            p.curSpeed = p.speed;
+            p.yieldOffset = 0f;
+            p.stateCode = 0;
             p.phase = Rng() * 6.2831853f;
             p.height = 0.80f + Rng() * 0.10f;
             p.sway = Rng() * 0.4f;
@@ -214,20 +221,93 @@ public sealed class CityStreetLife : MonoBehaviour
                 PropCount += 5;
             }
         }
+        FlushMergedPropMeshes();
     }
 
     private void AddBox(Vector3 pos, Vector3 scale, Quaternion rot, Material mat)
     {
-        GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        Collider col = go.GetComponent<Collider>();
-        if (col != null) Destroy(col);
-        go.transform.SetParent(_root, false);
-        go.transform.position = pos;
-        go.transform.rotation = rot;
-        go.transform.localScale = scale;
-        MeshRenderer mr = go.GetComponent<MeshRenderer>();
-        mr.sharedMaterial = mat;
-        mr.shadowCastingMode = ShadowCastingMode.On;
+        // r9：先登记盒子，BuildProps 末尾按共享材质合并为少量静态网格（材质/位置/尺寸/旋转/阴影完全一致，PropCount 不变）。
+        PropBox b = new PropBox { pos = pos, scale = scale, rot = rot, mat = mat };
+        _propBoxes.Add(b);
+    }
+
+    private void FlushMergedPropMeshes()
+    {
+        if (_propBoxes.Count == 0) return;
+        Mesh cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        if (cube == null)
+        {
+            // 兜底：找不到内置网格时退回原始 CreatePrimitive 路径
+            foreach (PropBox b in _propBoxes)
+            {
+                GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                Collider col = go.GetComponent<Collider>();
+                if (col != null) Destroy(col);
+                go.transform.SetParent(_root, false);
+                go.transform.position = b.pos;
+                go.transform.rotation = b.rot;
+                go.transform.localScale = b.scale;
+                MeshRenderer mr0 = go.GetComponent<MeshRenderer>();
+                mr0.sharedMaterial = b.mat;
+                mr0.shadowCastingMode = ShadowCastingMode.On;
+            }
+            _propBoxes.Clear();
+            return;
+        }
+
+        Vector3[] baseV = cube.vertices;
+        Vector3[] baseN = cube.normals;
+        Vector2[] baseUv = cube.uv;
+        int[] baseT = cube.triangles;
+
+        Dictionary<Material, List<PropBox>> groups = new Dictionary<Material, List<PropBox>>();
+        foreach (PropBox b in _propBoxes)
+        {
+            List<PropBox> lst;
+            if (!groups.TryGetValue(b.mat, out lst)) { lst = new List<PropBox>(); groups[b.mat] = lst; }
+            lst.Add(b);
+        }
+
+        foreach (KeyValuePair<Material, List<PropBox>> kv in groups)
+        {
+            List<Vector3> vs = new List<Vector3>();
+            List<Vector3> ns = new List<Vector3>();
+            List<Vector2> uvs = new List<Vector2>();
+            List<int> ts = new List<int>();
+            foreach (PropBox b in kv.Value)
+            {
+                Matrix4x4 m = Matrix4x4.TRS(b.pos, b.rot, b.scale);
+                int baseIdx = vs.Count;
+                for (int i = 0; i < baseV.Length; i++)
+                {
+                    vs.Add(m.MultiplyPoint3x4(baseV[i]));
+                    Vector3 n = m.MultiplyVector(baseN[i]);
+                    ns.Add(n.sqrMagnitude > 1e-6f ? n.normalized : Vector3.up);
+                    uvs.Add(i < baseUv.Length ? baseUv[i] : Vector2.zero);
+                }
+                for (int i = 0; i < baseT.Length; i++) ts.Add(baseIdx + baseT[i]);
+            }
+            Mesh merged = new Mesh();
+            merged.name = "CityP9_Merged_" + (kv.Key != null ? kv.Key.name : "prop");
+            merged.indexFormat = vs.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+            merged.SetVertices(vs);
+            merged.SetNormals(ns);
+            merged.SetUVs(0, uvs);
+            merged.SetTriangles(ts, 0);
+            merged.RecalculateBounds();
+
+            GameObject go = new GameObject("PropMerged_" + (kv.Key != null ? kv.Key.name : "Mat"));
+            go.transform.SetParent(_root, false);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+            go.AddComponent<MeshFilter>().sharedMesh = merged;
+            MeshRenderer mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = kv.Key;
+            mr.shadowCastingMode = ShadowCastingMode.On;
+            mr.receiveShadows = true;
+        }
+        _propBoxes.Clear();
     }
 
     private static Material MakeMat(Shader sh, string name, Color color, float smoothness, float metallic, Color? emission = null)
@@ -255,19 +335,74 @@ public sealed class CityStreetLife : MonoBehaviour
         for (int i = 0; i < _peds.Count; i++) UpdatePed(_peds[i], dt);
     }
 
+    private float _pedPlayerScan;
+
+    /// <summary>供探针读取行人个体运动快照：[dir, curSpeed, lateralTotal, stateCode]。</summary>
+    public int SnapshotPedestrians(List<Vector4> output)
+    {
+        if (output == null) return 0;
+        for (int i = 0; i < _peds.Count; i++)
+        {
+            Ped p = _peds[i];
+            if (p == null || p.holder == null || !p.holder.gameObject.activeInHierarchy) continue;
+            output.Add(new Vector4(p.dir, p.curSpeed, p.lateral + p.yieldOffset, p.stateCode));
+        }
+        return output.Count;
+    }
+
     private void UpdatePed(Ped p, float dt)
     {
-        if (dt > 0f)
+        // 非机械仿生行为：低频 Perlin 噪声驱动的「行走→驻足看手机/买东西→再起步」，叠加玩家接近时的外侧退让
+        float curDt = dt;
+        if (curDt < 0f) curDt = 0f;
+        float wave = Mathf.PerlinNoise(p.phase * 11.3f + 3.7f, _t * 0.21f);
+        float targetSpeed = p.speed;
+        int st = 0;
+        if (wave < 0.30f)
         {
-            p.offsetS += p.dir * p.speed * dt;
+            targetSpeed = p.speed * 0.05f;
+            st = 1;
+        }
+        else if (wave < 0.37f)
+        {
+            targetSpeed = p.speed * 0.62f;
+            st = 0;
+        }
+
+        float yieldTarget = 0f;
+        if (dt > 0f && _rider != null)
+        {
+            Vector3 rp = _rider.transform.position;
+            Vector3 hp = p.holder.position;
+            float dx = hp.x - rp.x, dz = hp.z - rp.z;
+            float d2 = dx * dx + dz * dz;
+            if (d2 < 20f)
+            {
+                // 玩家车辆靠近 4.5m 内，向人行道外侧避让并放缓脚步
+                float outSign = p.lateral >= 0f ? 1f : -1f;
+                yieldTarget = outSign * 0.42f;
+                if (targetSpeed > p.speed * 0.4f) targetSpeed = p.speed * 0.55f;
+                st = 2;
+            }
+        }
+        p.yieldOffset = Mathf.MoveTowards(p.yieldOffset, yieldTarget, Mathf.Max(0.01f, dt) * 0.9f);
+        if (curDt > 0f)
+        {
+            p.curSpeed = Mathf.MoveTowards(p.curSpeed, targetSpeed, curDt * 1.4f);
+            p.offsetS += p.dir * p.curSpeed * curDt;
             if (p.offsetS > 95f) p.offsetS = -95f;
             if (p.offsetS < -95f) p.offsetS = 95f;
         }
+        p.stateCode = st;
+        if (p.anim != null && p.anim["Walk"] != null)
+            p.anim["Walk"].speed = Mathf.Clamp(p.curSpeed / Mathf.Max(0.25f, p.speed), 0.12f, 1.45f);
+
         CityRouteData data = _city.Data;
         float s = Mathf.Clamp(_city.RouteS + p.offsetS, 8f, data.Total - 12f);
         CitySample sm = data.Sample(s);
-        Vector2 p2 = sm.pos + sm.right * p.lateral;
-        float bob = Mathf.Abs(Mathf.Cos(_t * p.speed * 4.2f + p.phase)) * 0.012f;
+        float latTotal = p.lateral + p.yieldOffset;
+        Vector2 p2 = sm.pos + sm.right * latTotal;
+        float bob = Mathf.Abs(Mathf.Cos(_t * Mathf.Max(0.4f, p.curSpeed) * 4.2f + p.phase)) * 0.012f * Mathf.Clamp01(p.curSpeed / 0.6f);
         float sway = p.sway * 1.6f * Mathf.Sin(_t * 1.1f + p.phase);
         Vector3 dirVec = new Vector3(sm.tangent.x, 0f, sm.tangent.y) * p.dir;
         Quaternion rot = Quaternion.LookRotation(dirVec, Vector3.up) * Quaternion.Euler(0f, 0f, sway);

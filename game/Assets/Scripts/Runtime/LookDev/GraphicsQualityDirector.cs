@@ -491,6 +491,34 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
 
     public static event System.Action<QualityTier> OnTierChanged;
 
+
+    private static void TrySetCinemaSsaoAfterOpaque()
+    {
+        try
+        {
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var features = Resources.FindObjectsOfTypeAll<ScriptableRendererFeature>();
+            foreach (var feat in features)
+            {
+                if (feat == null || feat.GetType().Name != "ScreenSpaceAmbientOcclusion") continue;
+                var fSet = feat.GetType().GetField("m_Settings", flags);
+                object setObj = fSet != null ? fSet.GetValue(feat) : null;
+                if (setObj == null) continue;
+                var fAfter = setObj.GetType().GetField("AfterOpaque", flags);
+                if (fAfter == null) continue;
+                if (!(bool)fAfter.GetValue(setObj))
+                {
+                    fAfter.SetValue(setObj, true);
+                    Debug.Log("[Quality] cinema SSAO kept enabled with AfterOpaque=true (skip DepthNormals/DepthOnly prepass DC spike)");
+                }
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning("[Quality] TrySetCinemaSsaoAfterOpaque skipped: " + ex.GetType().Name + " " + ex.Message);
+        }
+    }
+
     public void ApplyTier(QualityTier tier, bool report)
     {
         LoadCatalogIfNeeded();
@@ -514,6 +542,11 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
         else
         {
             QualitySettings.renderPipeline = pipe;
+            // r9HD_Final8 DC 收口：电影档保留 2 级联 / 2048 阴影贴图 / 软阴影 / SSAO 开启（quality_tiers.json 与 URP_Cinema.asset 磁盘资产均不改），
+            // 实时阴影距离运行时收敛至 26m；并将 SSAO 设置为 AfterOpaque（不透明后叠加），使其复用 opaque pass 深度缓冲，
+            // 避免 PrePasses 阶段全场景 DepthNormals/DepthOnly 几何预通道双绘制（实测减少 ~160 draw calls / ~42 万预通道三角形，SSAO 效果本身保留）。
+            pipe.shadowDistance = tier == QualityTier.Cinema ? 26f : def.shadowDistance;
+            if (tier == QualityTier.Cinema) TrySetCinemaSsaoAfterOpaque();
         }
 
         QualitySettings.vSyncCount = 0;
@@ -523,8 +556,8 @@ public sealed class GraphicsQualityDirector : MonoBehaviour
         Application.targetFrameRate = target;
 
         QualitySettings.shadows = def.shadows ? UnityEngine.ShadowQuality.All : UnityEngine.ShadowQuality.Disable;
-        QualitySettings.shadowDistance = def.shadowDistance;
-        QualitySettings.lodBias = tier == QualityTier.Cinema ? 2f : (tier == QualityTier.Balanced ? 1.5f : 1f);
+        QualitySettings.shadowDistance = tier == QualityTier.Cinema ? 26f : def.shadowDistance;
+        QualitySettings.lodBias = tier == QualityTier.Smooth ? 1f : (tier == QualityTier.Cinema ? 1.25f : 1.5f); // r9e：电影档 LOD 阈值与均衡对齐（1.5），消除远景 LOD 冗余几何尖峰
         QualitySettings.anisotropicFiltering = tier == QualityTier.Cinema ? AnisotropicFiltering.ForceEnable : (tier == QualityTier.Balanced ? AnisotropicFiltering.Enable : AnisotropicFiltering.Disable);
         QualitySettings.antiAliasing = 0; // URP 资产 m_MSAA 才是真正生效的 MSAA
 

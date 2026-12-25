@@ -1,0 +1,17 @@
+[PASS] content.load
+[PASS] content.all12M1IdsMergedWithIsM1Flag — isM1Count=12 allPresent=True
+[PASS] content.ES003_everyM1HasAtLeast2Responses — T01:0+3=3, T02:3+0=3, T03:3+0=3, T04:3+0=3, R01:2+0=2, R02:3+0=3, R05:2+0=2, R06:0+2=2, W01:0+3=3, A05:2+0=2, F01:0+2=2, F02:0+2=2
+[PASS] content.W4_fiveAutoEventsHaveMicroAndOthersKeepChoices — fiveAutoMicroShapeOk=True otherSevenChoicesOnlyOk=True
+[PASS] micro.eachOfAllMicroIndicesRepeatableAndZeroSideEffect — cases=12 failures=0
+[PASS] parity.AntiVacuous_microActuallyOfferedManyTimes — microAcceptedB=62 attempts=62
+[PASS] parity.ES005_controlVsHeavyMicro_ResolvedLogIdentical — resolvedA=267 resolvedB=267 firstDiff=-1
+[PASS] parity.ES005_finalWalletMoodBatteryClockWeatherChronicleIdentical — A wallet/mood/bat/chron=102/83/18.0/34 B=102/83/18.0/34
+[PASS] guard.idleOutOfRangeChoiceModalAndDismissedAllRejected — idle=True modal=True choiceAfter=True oob=True dismissed=True
+[PASS] tamper.affectsOutcomeTrueRejectedAtLoad — T01 微应对 affectsOutcome 必须为 false（W4 / ES-005）：MR-T01-01
+[PASS] tamper.ES003_emptyMicroResponsesRejectedAtLoad — F02 M1 事件应对数不足 2（choices=0 microResponses=0，违反 ES-003 / 需求 13.3 W4 口径）
+[PASS] organic.ES004_10PoolM1EventsAllTriggeredByNaturalPoolZeroManual — poolHitCount=10/10 missing=none
+[PASS] organic.R01TriggeredByMotorLaneDrivingViolationSnapshot — tag=violation-motor
+[PASS] organic.R06TriggeredByReverseDrivingViolationSnapshot — tag=violation-reverse
+[PASS] organic.ES004_All12M1OrganicallyTriggerableZeroManualTrigger — 10 pool events + R01(motor) + R06(reverse) = 12/12
+========================================
+[micro-selftest] 通过 15 / 15，失败 0

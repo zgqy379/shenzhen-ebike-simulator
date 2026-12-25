@@ -20,6 +20,10 @@ public sealed class W4UiProbeBridge : MonoBehaviour
     private string _cmdPath;
     private string _logPath;
     private string _lastCmd = "";
+    private bool _manualOpenMode;
+    private string _requestedEventId = "";
+    private bool _openingCmd;
+    private string _activeSpecificId = "";
     private readonly List<string> _eventsLog = new List<string>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -134,7 +138,8 @@ public sealed class W4UiProbeBridge : MonoBehaviour
             }
 
             // 防止非模态横幅自然超期关闭导致取证中断：若横幅关闭且当前没有在处理指令，自动重新触发当前事件。
-            if (!ml.Session.AutoBannerOpen)
+            // r9：外部显式发送 open <eventId> 后进入手动模式，不再由桥自动重触发或代关旧弹窗，保证外部键鼠干净控制。
+            if (!_manualOpenMode && !ml.Session.AutoBannerOpen)
             {
                 nudgeGuard++;
                 if (nudgeGuard % 15 == 1)
@@ -172,6 +177,14 @@ public sealed class W4UiProbeBridge : MonoBehaviour
                         File.WriteAllText(_logPath, "{\n  \"shots\": [\n    " + string.Join(",\n    ", _eventsLog.ToArray()) + "\n  ]\n}\n", new UTF8Encoding(false));
                         Log("SHOT " + name + " used=" + usedCsv + " fb=" + fb);
                         yield return new WaitForSecondsRealtime(0.65f);
+                    }
+                    else if (parts[0] == "open" && parts.Length >= 2)
+                    {
+                        string targetId = parts[1].Trim();
+                        _manualOpenMode = true;
+                        _requestedEventId = targetId;
+                        if (!_openingCmd)
+                            StartCoroutine(OpenSpecificClean(ml, targetId));
                     }
                     else if (parts[0] == "next")
                     {
@@ -232,6 +245,36 @@ public sealed class W4UiProbeBridge : MonoBehaviour
         done(false, "", startIdx);
     }
 
+    private IEnumerator OpenSpecificClean(CityMainlineDirector ml, string targetId)
+    {
+        _openingCmd = true;
+        // 绝不调用 ChooseActiveOption / OfferMicroResponse：只等待旧横幅/弹窗自然消失（最多 12s），或由外部真实输入关闭。
+        float wt = 0f;
+        while ((ml.Session.AutoBannerOpen || ml.Session.ChoiceModalOpen) && wt < 12f)
+        {
+            WriteState(true, "waiting-clean", ml.Session.ActiveEventId);
+            yield return new WaitForSecondsRealtime(0.2f);
+            wt += 0.2f;
+        }
+        if (ml.Session.AutoBannerOpen || ml.Session.ChoiceModalOpen)
+        {
+            Log("OPEN-SPECIFIC FAIL still busy target=" + targetId);
+            WriteState(false, "busy-timeout", ml.Session.ActiveEventId);
+            _openingCmd = false;
+            yield break;
+        }
+        bool trig = ml.TriggerEvent(targetId);
+        _activeSpecificId = targetId;
+        Log("OPEN-SPECIFIC requested=" + targetId + " trig=" + trig);
+        float t0 = Time.realtimeSinceStartup;
+        while (Time.realtimeSinceStartup - t0 < 0.35f)
+        {
+            yield return null;
+        }
+        WriteState(trig, "opened-specific", ml.Session.ActiveEventId);
+        _openingCmd = false;
+    }
+
     private void WriteState(bool ok, string phase, string eventId)
     {
         CityMainlineDirector ml = CityMainlineDirector.Instance;
@@ -265,6 +308,18 @@ public sealed class W4UiProbeBridge : MonoBehaviour
             + "  \"feedback\": " + Q(fb) + ",\n"
             + "  \"btnCenters\": [[" + F(c0.x) + "," + F(c0.y) + "],[" + F(c1.x) + "," + F(c1.y) + "],[" + F(c2.x) + "," + F(c2.y) + "]]\n"
             + "}\n";
+        if (ml != null && ml.Session != null)
+        {
+            string cJson = "  \"choiceModalOpen\": " + (ml.Session.ChoiceModalOpen ? "true" : "false")
+                + ",\n  \"choiceCount\": " + ml.Session.ActiveChoiceCount
+                + ",\n  \"choicesLeftSec\": " + F(ml.Session.ChoicesLeftSec)
+                + ",\n  \"choiceButtonCount\": " + CityHud.LastChoiceButtonCount
+                + ",\n  \"choiceBtnCenters\": [[" + F(CityHud.LastChoiceButtonCenters[0].x) + "," + F(CityHud.LastChoiceButtonCenters[0].y) + "], ["
+                + F(CityHud.LastChoiceButtonCenters[1].x) + "," + F(CityHud.LastChoiceButtonCenters[1].y) + "], ["
+                + F(CityHud.LastChoiceButtonCenters[2].x) + "," + F(CityHud.LastChoiceButtonCenters[2].y) + "]]\n}\n";
+            int closeIdx = s.LastIndexOf('}');
+            if (closeIdx >= 0) s = s.Substring(0, closeIdx) + cJson;
+        }
         try
         {
             string tmp = _statePath + ".tmp";

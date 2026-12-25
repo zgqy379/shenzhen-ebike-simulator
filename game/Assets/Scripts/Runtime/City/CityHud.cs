@@ -448,6 +448,8 @@ public sealed class CityHud : MonoBehaviour
     /// <summary>最近一次绘制的微应对按钮屏幕像素中心（左上角原点），供包内 UI 输入取证脚本定位真实按钮。</summary>
     public static int LastMicroButtonCount;
     public static readonly Vector2[] LastMicroButtonCenters = new Vector2[3];
+    public static readonly Vector2[] LastChoiceButtonCenters = new Vector2[4];
+    public static int LastChoiceButtonCount;
 
     private void OnGUI()
     {
@@ -828,7 +830,7 @@ public sealed class CityHud : MonoBehaviour
         DrawStat(lx, ly + 50f * s, statW, "照片", it.PhotoCount.ToString(CultureInfo.InvariantCulture), _digitMid);
         DrawStat(lx + statW + 12f * s, ly + 50f * s, statW, "心态", it.Mood.ToString(CultureInfo.InvariantCulture), _digitMid);
         float listY = ly + 112f * s;
-        LabelColored(new Rect(lx, listY, 160f * s, 20f * s), "见闻条目", _smallMuted, Teal);
+        LabelColored(new Rect(lx, listY, 220f * s, 20f * s), "深圳路书见闻 " + it.UnlockedUrbanLoreCount + "/" + it.UrbanLoreCatalogCount, _smallMuted, Teal);
         listY += 24f * s;
         IList<string> chron = it.Chronicle;
         if (chron.Count == 0)
@@ -1069,7 +1071,9 @@ public sealed class CityHud : MonoBehaviour
     {
         float x = c.x, y = c.y, cw = c.width;
         LabelColored(new Rect(x, y, cw, 18f * s), "见闻录 · JOURNAL / SZDQ1", _smallMuted, Teal);
-        Label(new Rect(x, y + 18f * s, cw, 28f * s), "收工路上的七家店", _optionTitle);
+        int urbanLoreUnlocked = 0;
+        if (it != null) urbanLoreUnlocked = it.UnlockedUrbanLoreCount;
+        Label(new Rect(x, y + 18f * s, cw, 28f * s), "深圳路书见闻 " + urbanLoreUnlocked.ToString(CultureInfo.InvariantCulture) + "/18", _optionTitle);
         y += 50f * s;
         float sw = (cw - 18f * s) / 4f;
         DrawPhoneStat(new Rect(x, y, sw, 44f * s), "里程", (_cityKm()) + " km", s);
@@ -1078,7 +1082,7 @@ public sealed class CityHud : MonoBehaviour
         DrawPhoneStat(new Rect(x + (sw + 6f * s) * 3f, y, sw, 44f * s), "心态", it.Mood.ToString(CultureInfo.InvariantCulture), s);
         y += 52f * s;
 
-        LabelColored(new Rect(x, y, 160f * s, 18f * s), "见闻条目", _smallMuted, Teal);
+        LabelColored(new Rect(x, y, 230f * s, 18f * s), "最新路书词条（里程碑自动解锁）", _smallMuted, Teal);
         IList<string> chron = it.Chronicle;
         if (chron.Count > 0)
             Label(new Rect(x + cw - 120f * s, y, 120f * s, 18f * s), "共 " + chron.Count + " 条", _smallMuted);
@@ -1090,23 +1094,25 @@ public sealed class CityHud : MonoBehaviour
         }
         else
         {
-            int start = Mathf.Max(0, chron.Count - 4);
+            // 仅展示最新 2 条（比原 4 条少 2 行，净省 46s 高度补给下方存档码框，按钮绝不后移越界）
+            int showN = Mathf.Min(2, chron.Count);
+            int start = chron.Count - showN;
             for (int i = start; i < chron.Count; i++)
             {
                 float rowY = y + (i - start) * 23f * s;
                 DrawCircle(new Vector2(x + 5f * s, rowY + 11f * s), 3f * s, i == chron.Count - 1 ? Amber : Teal);
                 Label(new Rect(x + 15f * s, rowY, cw - 20f * s, 22f * s), FitText(_small, chron[i], cw - 20f * s), _small);
             }
-            y += Mathf.Min(4, chron.Count) * 23f * s + 6f * s;
+            y += showN * 23f * s + 6f * s;
         }
 
         LabelColored(new Rect(x, y, cw, 18f * s), "存档码 SZDQ1", _smallMuted, Teal);
         y += 20f * s;
         string code = it.ExportSaveCode();
-        Rect codeRect = new Rect(x, y, cw, 108f * s);
+        Rect codeRect = new Rect(x, y, cw, 148f * s);
         DrawRounded(codeRect, new Color(0f, 0f, 0f, 0.32f), new Color(1f, 1f, 1f, 0.10f), 8f * s);
         Label(new Rect(codeRect.x + 10f * s, codeRect.y + 7f * s, codeRect.width - 20f * s, codeRect.height - 12f * s), code, _journalCode);
-        y += 114f * s;
+        y += 154f * s;
 
         float bw = (cw - 10f * s) * 0.5f;
         if (Button(new Rect(x, y, bw, 34f * s), "复制存档码", true)) it.CopySaveCodeToClipboard();
@@ -1217,9 +1223,11 @@ public sealed class CityHud : MonoBehaviour
         Label(new Rect(panel.x + 28f * s, panel.y + 88f * s, pw - 56f * s, 46f * s), se.ActiveSubtitle, _wrapBody);
 
         float y = panel.y + 142f * s;
+        LastChoiceButtonCount = Mathf.Min(4, n);
         for (int i = 0; i < n; i++)
         {
             Rect row = new Rect(panel.x + 28f * s, y, pw - 56f * s, rowH);
+            if (i < LastChoiceButtonCenters.Length) LastChoiceButtonCenters[i] = row.center;
             if (row.yMax > panel.yMax - 48f * s) break;
             bool hover = row.Contains(Event.current.mousePosition);
             DrawRounded(row, hover ? new Color(1f, 1f, 1f, 0.11f) : new Color(1f, 1f, 1f, 0.05f),

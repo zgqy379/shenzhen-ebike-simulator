@@ -99,6 +99,7 @@ public class AICruiser : MonoBehaviour
     private float _followTimer;
     private float _stopTimer;
     private float _senseTimer;
+    private float _avoidStuckSecs;
     private int _avoidDir = 1;
     private CruiseState _state = CruiseState.Cruise;
     private System.Random _rng;
@@ -170,6 +171,7 @@ public class AICruiser : MonoBehaviour
         _followTimer = 0f;
         _stopTimer = 0f;
         _senseTimer = 0f;
+        _avoidStuckSecs = 0f;
         _state = CruiseState.Cruise;
         _rng = new System.Random(seed);
         _baseRotation = Quaternion.Euler(0f, 0f, 0f);
@@ -220,7 +222,8 @@ public class AICruiser : MonoBehaviour
     private void Sense(float dt)
     {
         Vector3 origin = transform.position + Vector3.up * 0.6f;
-        Vector3 dir = transform.forward;
+        // r9：AI 横移避让时车头带 yaw 偏角，沿 transform.forward 斜射会误锁相邻车道的车；车道感知统一用车道正前方 +Z。
+        Vector3 dir = Vector3.forward;
 
         int count = Physics.SphereCastNonAlloc(origin, 0.35f, dir, HitBuffer, detectDistanceM, ~0, QueryTriggerInteraction.Ignore);
 
@@ -298,7 +301,18 @@ public class AICruiser : MonoBehaviour
                     _avoidHoldTimer = 2.5f;
                 }
 
-                _targetSpeedMs = Mathf.Min(cruiseSpeedKmh / 3.6f, nearestSpeedMs * 1.05f);
+                // r9：原公式 nearestSpeedMs*1.05 在前车停止(0)时把避让车目标速度也锁为 0，多车互看形成永久 0 速死结。
+                // 净距 ≥2.3m 时给主动避让蠕行速度（≥13km/h）让车横移驶离；净距 <2.3m 时平滑减速拉开，不硬顶。
+                if (nearest < 2.3f)
+                {
+                    float tightMs = Mathf.Clamp((nearest - 1.4f) * 1.2f, 0f, 2.0f);
+                    _targetSpeedMs = Mathf.Max(tightMs, Mathf.Min(nearestSpeedMs, 1.2f));
+                }
+                else
+                {
+                    float creepMs = Mathf.Min(cruiseSpeedKmh, 13f) / 3.6f;
+                    _targetSpeedMs = Mathf.Max(nearestSpeedMs * 1.05f, creepMs);
+                }
             }
             else
             {
@@ -377,6 +391,19 @@ public class AICruiser : MonoBehaviour
 
     private void Drive(float dt)
     {
+        // r9：Avoid 静止自愈计时——持续低速 >3.5s 时换向重选横移，彻底消除残余对称互锁
+        if (_state == CruiseState.Avoid && _speedMs < 0.35f) _avoidStuckSecs += dt;
+        else _avoidStuckSecs = 0f;
+        if (_avoidStuckSecs >= 3.5f)
+        {
+            _avoidStuckSecs = 0f;
+            _avoidDir = -_avoidDir;
+            _avoidHoldTimer = 2.0f;
+            _followTimer = 0f;
+            _state = CruiseState.Cruise;
+            _targetSpeedMs = Mathf.Max(_targetSpeedMs, Mathf.Min(cruiseSpeedKmh, 14f) / 3.6f);
+        }
+
         float vMax = 25f / 3.6f;
         _targetSpeedMs = Mathf.Clamp(_targetSpeedMs, 0f, vMax);
 
@@ -390,6 +417,29 @@ public class AICruiser : MonoBehaviour
         Vector3 pos = transform.position;
         float newX = Mathf.MoveTowards(pos.x, targetX, 2.2f * dt);
         float newZ = pos.z + _speedMs * dt;
+
+        // r9 玩家安全包络：AI 为运动学刚体，若与玩家碰撞盒重叠会形成多点接触约束把玩家钉死。
+        // 横向中心距 <1.08m 时强制保持纵向中心距 ≥2.30m（AI 只停/不主动倒退），绝不嵌进玩家车身。
+        if (_player == null) _player = FindObjectOfType<RiderController>();
+        if (_player != null && _player.gameObject.activeInHierarchy)
+        {
+            Vector3 pp = _player.transform.position;
+            if (Mathf.Abs(newX - pp.x) < 1.08f)
+            {
+                if (pos.z <= pp.z)
+                {
+                    newZ = Mathf.Min(newZ, pp.z - 2.30f);
+                    if (newZ < pos.z) newZ = pos.z;
+                }
+                else
+                {
+                    if (newZ < pp.z + 2.30f) newZ = Mathf.Max(pos.z, pp.z + 2.30f);
+                }
+                // 已被包络挡住无法前进时清零内速，避免轮子空转导致后车把 AI 当高速前车误跟
+                if (Mathf.Abs(newZ - pos.z) < 0.0005f && _speedMs > 0.4f) _speedMs = 0f;
+            }
+        }
+
         transform.position = new Vector3(newX, pos.y, newZ);
 
         // 车头朝向随横向移动轻微偏一点，看起来像在变道而不是横着平移。

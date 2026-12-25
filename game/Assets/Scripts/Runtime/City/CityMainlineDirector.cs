@@ -519,7 +519,9 @@ public sealed class CityMainlineDirector : MonoBehaviour
     public bool ChooseActiveOption(int optionIndex)
     {
         if (!ConfigLoaded || Session == null || _it == null) return false;
+        string evBefore = Session.ActiveEventId ?? "";
         bool ok = Session.ChooseActiveOption(optionIndex, BuildSnapshot(true), out MainlineOutcomeResult r, false);
+        Debug.Log("[MainlineChoice] event=" + evBefore + " index=" + optionIndex + " ok=" + (ok ? "1" : "0") + " modalAfter=" + (Session.ChoiceModalOpen ? "1" : "0"));
         if (ok)
         {
             ApplyOutcomeAndAudio(r);

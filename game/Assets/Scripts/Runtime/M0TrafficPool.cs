@@ -33,6 +33,16 @@ public class M0TrafficPool : MonoBehaviour
     private readonly List<AICruiser> _idle = new List<AICruiser>();
     private System.Random _rng;
 
+    private struct InitialPose
+    {
+        public AICruiser Cruiser;
+        public Vector3 Pos;
+        public float LaneX;
+        public bool WasActive;
+    }
+    private readonly List<InitialPose> _initialPoses = new List<InitialPose>();
+    private bool _posesCaptured;
+
     /// <summary>池里注册的全部 AI（含未激活的）。</summary>
     public IReadOnlyList<AICruiser> All
     {
@@ -64,6 +74,7 @@ public class M0TrafficPool : MonoBehaviour
     {
         if (_rng == null) _rng = new System.Random(randomSeed);
         RebuildFromScene();
+        CaptureInitialPoses();
     }
 
     /// <summary>
@@ -130,6 +141,59 @@ public class M0TrafficPool : MonoBehaviour
         {
             if (!SpawnOne()) break;
         }
+    }
+
+    private void CaptureInitialPoses()
+    {
+        _initialPoses.Clear();
+        for (int i = 0; i < _all.Count; i++)
+        {
+            AICruiser c = _all[i];
+            if (c == null) continue;
+            InitialPose ip;
+            ip.Cruiser = c;
+            ip.Pos = c.transform.position;
+            ip.LaneX = c.laneCenterX;
+            ip.WasActive = c.gameObject.activeSelf;
+            _initialPoses.Add(ip);
+        }
+        _posesCaptured = true;
+    }
+
+    /// <summary>
+    /// r9：「再来一次」把 AI 车流恢复到本局开局的初始快照。
+    /// 原实现只复位骑手不整理 AI，前几轮在 S4 慢速推行段尾随的 AI 会越积越多并堵死在终点线前（z=173~194），
+    /// 第 3/7 轮后整排车把车道封死。恢复初始分布后每轮路况与首轮一致，同时保留对象池复用（不 Instantiate/Destroy）。
+    /// </summary>
+    public void ResetToInitial()
+    {
+        if (_rng == null) _rng = new System.Random(randomSeed);
+        if (!_posesCaptured) CaptureInitialPoses();
+
+        for (int i = 0; i < _all.Count; i++)
+        {
+            AICruiser c = _all[i];
+            if (c == null) continue;
+            if (c.gameObject.activeSelf) c.gameObject.SetActive(false);
+            c.enabled = false;
+            if (!_idle.Contains(c)) _idle.Add(c);
+        }
+
+        int restored = 0;
+        for (int i = 0; i < _initialPoses.Count; i++)
+        {
+            InitialPose ip = _initialPoses[i];
+            if (ip.Cruiser == null || !ip.WasActive) continue;
+            AICruiser c = ip.Cruiser;
+            _idle.Remove(c);
+            c.gameObject.SetActive(true);
+            c.enabled = true;
+            c.ResetForSpawn(ip.LaneX, ip.Pos.z, c.cruiseSpeedKmh, randomSeed + i * 977 + restored);
+            c.transform.position = ip.Pos;
+            restored++;
+        }
+        TryFill();
+        Debug.Log("[M0TrafficPool] 再来一次已复位初始车流：恢复初始活跃=" + restored + "，当前场上活跃=" + ActiveCount);
     }
 
     private bool SpawnOne()

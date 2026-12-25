@@ -1,0 +1,152 @@
+{
+  "startedAt": "2026-12-25T22:39:34",
+  "supplementDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934",
+  "pass": false,
+  "p9Tour": {
+    "run": {
+      "rc": 0,
+      "wallSec": 20.4,
+      "log": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour\\p9-tour-stdout.log"
+    },
+    "pass": true,
+    "shots": [
+      {
+        "file": "city-p9-01-正式HUD-追尾.png",
+        "exists": true,
+        "bytes": 1938641
+      },
+      {
+        "file": "city-p9-02-第一人称-3D仪表.png",
+        "exists": true,
+        "bytes": 2133144
+      },
+      {
+        "file": "city-p9-03-电影镜头-侧移.png",
+        "exists": true,
+        "bytes": 1500835
+      },
+      {
+        "file": "city-p9-04-店铺外摆与提示.png",
+        "exists": true,
+        "bytes": 1786378
+      },
+      {
+        "file": "city-p9-05-店铺互动菜单.png",
+        "exists": true,
+        "bytes": 1117859
+      },
+      {
+        "file": "city-p9-06-拍照模式.png",
+        "exists": true,
+        "bytes": 1786752
+      },
+      {
+        "file": "city-p9-07-见闻录与存档码.png",
+        "exists": true,
+        "bytes": 1085269
+      },
+      {
+        "file": "city-p9-08-收工结算.png",
+        "exists": true,
+        "bytes": 1270254
+      }
+    ],
+    "dir": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\p9-shopfront-and-ui-tour"
+  },
+  "gates9": {
+    "passCount": 9,
+    "total": 9,
+    "pass": true,
+    "summaryPath": "E:\\深圳电鸡模拟器\\验收\\Windows\\终版95冲刺-r9HD_Final9e-20261225\\post-master-supplement-223934\\final-9gates-official\\9gates-summary.json"
+  },
+  "threePackParity": {
+    "mainCsCount": 123,
+    "androidMirrorCsCount": 123,
+    "ohMirrorCsCount": 123,
+    "csDiffAndroidVsMainCount": 0,
+    "csDiffAndroidVsMainSample": [],
+    "csDiffOhVsMainCount": 0,
+    "csDiffOhVsMainSample": [],
+    "configJsonFilesCompared": 53,
+    "configJsonDiffAndroidCount": 0,
+    "configJsonDiffOhCount": 0,
+    "pass": true,
+    "note": "cs checked under Assets/Scripts (all runtime/Testing cs); config JSON checked under Assets/Config and Assets/Resources/City"
+  },
+  "masterStagePassSummary": {
+    "s0_backup": {
+      "pass": true,
+      "wallSec": 0.4,
+      "summaryKeys": []
+    },
+    "s1_m0_20": {
+      "pass": true,
+      "wallSec": 1605.6,
+      "summaryKeys": []
+    },
+    "s2_p8_p81": {
+      "pass": true,
+      "wallSec": 696.4,
+      "summaryKeys": []
+    },
+    "s3_soak": {
+      "pass": false,
+      "wallSec": 3687.4,
+      "summaryKeys": []
+    },
+    "s4_city_endurance_10": {
+      "pass": true,
+      "wallSec": 3226.3,
+      "summaryKeys": []
+    },
+    "s5_city_1x": {
+      "pass": true,
+      "wallSec": 1752.0,
+      "summaryKeys": []
+    },
+    "s6_mainline": {
+      "pass": true,
+      "wallSec": 76.9,
+      "summaryKeys": []
+    },
+    "s7_rotation": {
+      "pass": true,
+      "wallSec": 192.8,
+      "summaryKeys": []
+    },
+    "s8_flash_3": {
+      "pass": true,
+      "wallSec": 106.8,
+      "summaryKeys": []
+    },
+    "s9_feel_fft_parity": {
+      "pass": true,
+      "wallSec": 158.5,
+      "summaryKeys": []
+    },
+    "s10_12event_matrix": {
+      "pass": false,
+      "wallSec": 273.9,
+      "summaryKeys": []
+    },
+    "s11_w4_external": {
+      "pass": false,
+      "wallSec": 502.4,
+      "summaryKeys": []
+    },
+    "s11b_quality_probe": {
+      "pass": true,
+      "wallSec": 212.9,
+      "summaryKeys": []
+    },
+    "s12_review_78": {
+      "pass": false,
+      "wallSec": 4.9,
+      "summaryKeys": []
+    }
+  },
+  "masterStagesPassedCount": 10,
+  "masterStagesTotalCount": 14,
+  "done": true,
+  "finishedAt": "2026-12-25T22:41:54"
+}

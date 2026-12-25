@@ -1,0 +1,26 @@
+========================================
+[mainline-selftest] 通过 24 / 24，失败 0
+  [PASS] content.uniqueEventsDeclared — events=100,extension=88,m1=12,choice=59,auto=41,zones=6,pools=5 declared=100
+  [PASS] content.12M1Merged — m1=12
+  [PASS] content.everyPoolIdExists — pools=5
+  [PASS] content.everyChoiceHasDistinctOutcomeRow — choiceEvents=59
+  [PASS] content.zonesContinuousAndLegal — C1:0-840@limit15 | C2:840-1560@limit20 | C3:1560-3800@limit25 | C4:3800-3960@limit6P | C5:3960-7250@limit25 | C6:7250-7774@limit10N
+  [PASS] content.endings7OrderAlignedWithWeb — no-ride,fines,push-home,rough,midnight-snack,decent,ordinary
+  [PASS] speed.hardCap25Everywhere
+  [PASS] speed.eco15AndZeroBatteryWalkAndWalletDebt
+  [PASS] outcomes.m1ChoiceSpecificValues
+  [PASS] economy.nonFineStopsAtZeroButFineCanDebt
+  [PASS] endings.all7ReachableAndNoGhostTitle
+  [PASS] endings.finesReachableWhenWalletNegativeAndPushWhenSingleDebt
+  [PASS] endings.clockPlaceholderAndChronicleExactMatch
+  [PASS] sim.lawful.autoPoolTriggersMany — poolTriggers=36 presentedTotal=37 resolved=37 answered=26 endWallet=62 endBattery=18.0
+  [PASS] sim.lawful.distinctEvents — distinct=33 log0=F01@pool-S1@routeS=113@t=20.0s
+  [PASS] sim.lawful.noFalseViolationsInBikeLane — violationLogCount=0
+  [PASS] sim.lawful.zoneTransitionsAlongRoute — zonesEntered=C1→C2→C3→C4→C5→C6
+  [PASS] sim.lawful.fullRouteDuration20to35Min — simulatedRideMin=24.17
+  [PASS] sim.violation.R01Presented — active=R01 choices=2
+  [PASS] sim.violation.R01FineValues — wallet=-50 fine=1
+  [PASS] sim.violation.R06FineFired — presented=1
+  [PASS] sim.zone.R04ModalShownAndPushZone — zone=C4 active=R04
+  [PASS] sim.timeout.penaltyStillApplied — timeout=True wallet=-50 fine=1
+  [PASS] sim.weather.dirtyFlagsAndBatteryDelta

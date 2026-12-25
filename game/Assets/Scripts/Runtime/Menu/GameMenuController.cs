@@ -1433,7 +1433,7 @@ public sealed class GameMenuController : MonoBehaviour
         Label(new Rect(lx, y, 120f * s, 20f * s), "存档文件", _smallMuted);
         Label(new Rect(lx + 120f * s, y, lw - 120f * s, 20f * s), FitText(_smallMuted, MenuSaveStore.SavePath, lw - 120f * s), _smallMuted);
         y += 24f * s;
-        Label(new Rect(lx, y, lw, 20f * s), FitText(_smallMuted, "提示：自动化取证可用命令行参数临时覆盖画质与声音；手动画质/静音/全屏设置立即生效并落盘。", lw), _smallMuted);
+        Label(new Rect(lx, y, lw, 20f * s), FitText(_smallMuted, "隐私说明：纯单机运行，不收集或上传个人身份信息、通讯录或精确位置；存档仅保存在本机。", lw), _smallMuted);
         y += 24f * s;
 
         // CC BY 4.0 / Stability AI / ODbL 随包内游戏内可见署名（不能只躺在仓库文档里）

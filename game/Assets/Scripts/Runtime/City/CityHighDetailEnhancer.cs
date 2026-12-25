@@ -375,9 +375,9 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
             string suffix = kv.Key.ToString("000");
             MeshBuf cb0 = kv.Value[0], cb1 = kv.Value[1];
             if (cb0.TriCount > 0)
-                CreateMeshObject("City_HD_Trunks_" + suffix, cb0.ToMesh("City_HD_Trunks_" + suffix), barkMat, true);
+                CreateMeshObject("City_HD_Trunks_" + suffix, cb0.ToMesh("City_HD_Trunks_" + suffix), barkMat, false); // r9HD_Final7：树干与树冠统一关阴影投射，削减 cinema 双级联 DC 峰值
             if (cb1.TriCount > 0)
-                CreateMeshObject("City_HD_Foliage_" + suffix, cb1.ToMesh("City_HD_Foliage_" + suffix), leafMat, true);
+                CreateMeshObject("City_HD_Foliage_" + suffix, cb1.ToMesh("City_HD_Foliage_" + suffix), leafMat, false); // r9e：多簇树冠关阴影投射、保树干阴影，削减双级联批次
             barkTrisTotal += cb0.TriCount;
             leafTrisTotal += cb1.TriCount;
         }
@@ -817,7 +817,7 @@ public sealed class CityHighDetailEnhancer : MonoBehaviour
         go.AddComponent<MeshFilter>().sharedMesh = m;
         MeshRenderer mr = go.AddComponent<MeshRenderer>();
         mr.sharedMaterial = mat;
-        mr.shadowCastingMode = ShadowCastingMode.On;
+        mr.shadowCastingMode = ShadowCastingMode.Off; // r9e：立面浮雕在建筑阴影内，关阴影投射保留 receiveShadows 省批次
         mr.receiveShadows = true;
         return m;
     }

@@ -1,0 +1,26 @@
+[PASS] physics.0to20WithinSpecTolerance — 0->20=4.517s（规范 4.5s±15%）
+[PASS] physics.brake20to0WithinSpecTolerance — 20->0 干刹=3.154m（规范 3.2m±15%）
+[PASS] physics.rainBrakeRatio14 — 雨刹/干刹=1.406（规范 ×1.4）
+[PASS] push.zeroInputStopsNotSelfPropels — 10s 零输入后速度=0.000 km/h
+[PASS] push.holdingThrottleWalkSpeed — 推车速度=4.00 km/h，电量不变=true
+[PASS] push.releaseThrottleDeceleratesToStop — 松开油门 3s 后速度=0.000 km/h
+[PASS] rules.zeroBatteryWalletDebtWalkPushOnly — 电量0+欠费满油门速度=4.00 km/h（不得按 15 km/h 骑）
+[PASS] rules.walletNegativeWalkPushOnly — 钱包 -1 时速度=4.00 km/h
+[PASS] rules.ecoBattery15LimitStillRidesAt15 — 电量10%未耗尽速度=15.00 km/h
+[PASS] swap.rejectFarFromCabinet — far={"ok":false,"reason":"no-cabinet"}
+[PASS] swap.paidSwapAtShopCosts8AndRefills100 — res={"ok":true,"cost":8,"battery":100,"wallet":42,"swaps":1}
+[PASS] swap.noChargeWhenFull — {"ok":false,"reason":"full"}
+[PASS] swap.reusableAfterFoodPurchase — {"ok":true,"cost":8,"battery":100,"wallet":34,"swaps":2}
+[PASS] swap.rejectInsufficientFunds — {"ok":false,"reason":"no-money"}
+[PASS] boundary.legAdvancedWithoutFreeJuice — leg=2 battery=38.0 swaps=0 status=65
+[PASS] boundary.modalSurvivesBoundaryAndNoViolationWipe — activeNow=R02, cooldown=4.28
+[PASS] economy.trafficFineCanCauseNegativeWallet — 罚款后钱包=-42（起始 8）
+[PASS] economy.nonFineSpendCappedAtBalanceZero — P03#0：钱包 8 → 0，实际扣款 -8（原始开销应 >=8 被截断）
+[PASS] longRun.A_noSwapDrainsBatteryAndForcesWalking — 40% 电在 4319 m 耗尽归零；不换电全程用时 37.6 分钟（>35 分钟惩罚成立）
+[PASS] longRun.B_paidSwapEnables20to35minCompletion — 付费换电 1 次后全程 23.01 分钟，到达电量 59.2%，结局=体面的一天
+[PASS] longRun.B_exactPaidMoneyConservation — 起始 ¥50 → 终点 ¥42，换电 1 次×¥8 理论钱包 ¥42（无白送）
+[PASS] longRun.C_autoEventsPacingHumanReadable — 开启自动事件整局共触发/解决 34 次（要求 15–65 次区间，不再 160+ 轰炸），主动作答 34 次
+[PASS] longRun.C_autoEventsFinishesWithValidEndingAndTime — 结局=平凡的一天（ordinary），rideSec=25.21 分钟，换电 1 次，钱包 ¥20，心态 100
+[PASS] longRun.throttleOnlyWoodenDoesNotGetDecentForFree — 木头人（从不做选择/不换电）结局=平凡的一天，电量=0.0%，罚款=1，推车=true
+[PASS] swap.batterySwapEventDeliveredToSubscribers — fired=1 cost=8 r={"ok":true,"cost":8,"battery":100,"wallet":42,"swaps":1}
+SUMMARY: 25/25 PASS, fail=0 -> E:\深圳电鸡模拟器\验收\Web\Node规则回归-20261223

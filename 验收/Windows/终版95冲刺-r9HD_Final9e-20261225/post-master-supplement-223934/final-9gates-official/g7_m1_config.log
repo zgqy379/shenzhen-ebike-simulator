@@ -1,0 +1,17 @@
+== M1 配置数据底座校验 ==
+ROOT: E:\深圳电鸡模拟器
+  PASS  全部 41 个 JSON 可解析且带 schemaVersion / 生成说明 / 来源引用
+  PASS  事件数恰为 12，id 名单与需求 13.3 一致：A05 F01 F02 R01 R02 R05 R06 T01 T02 T03 T04 W01
+  PASS  12 个事件字段齐全（触发 / 对象 / 反馈四态 / 音频 / 视觉状态 / 时长 / 可否打断 / 验收项 / 来源）
+  PASS  微应对口径正确：T01 R06 W01 F01 F02 各有微应对且不影响事件走向，其余 7 个事件无微应对
+  PASS  每个事件玩家应对数 ≥ 2（需求 13.3 验收事件行）
+  PASS  12 个事件的音频 id 与 manifest 事件层一一对应，资产台账均有 aud_m1_* 记录，无悬空引用
+  PASS  跨文件引用（xxx.json#id、linkedEvents）全部可解析，无悬空
+  PASS  43 条需求锚点与需求文档逐项一致（docPattern 回读 + docToken 命中 + 期望值表双向核对）
+  PASS  18 条假设值全部带「待引擎实测」标记与待测项；Tuning 的 origin 取值合法
+  PASS  扫描 786 个 .meta：guid 合法（32 位十六进制或团结 56 位 Base64）且仓库内唯一；新建目录每个文件与文件夹都有 .meta
+  PASS  web/src/params.js 的 10 个共有锚点与需求文档一致，无冲突；web 独有的实现参数已列为假设值
+
+NOTE  web 独有、需求文档未给值的实现参数（turnRadiusGain / wheelRadius / drag / rainAmount / wetness / fogFar / lampBoost / ambientBoost）在 Tuning 里均标为 pending_engine_calibration。
+
+== 结果：全部通过 ==

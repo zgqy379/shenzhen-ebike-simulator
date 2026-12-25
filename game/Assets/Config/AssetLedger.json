@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "generatedBy": "tools/build_asset_ledger.py（SHA-256 由脚本对磁盘文件流式实测）",
   "verifier": "tools/verify_asset_ledger.py",
   "assets": [
@@ -6561,6 +6561,44 @@
       "sourceTool": "game/Tools/City/generate_city_shopfronts.py",
       "license": "自制（原创程序化生成，可商用，免署名；无第三方素材、无 AI 生成素材、无附加限制）",
       "notes": "与 city_shopfronts_16.png 配套的 16 开间店名/类型索引，随 Resources/City 进包"
+    },
+    {
+      "sourcePath": "game/Assets/Resources/City/city_shopfronts_ext32.png",
+      "sha256": "b8b83b9e6e0cc5cf481ed735225b98d3a54b2a3d6dc66d38162af2027d600fc6",
+      "bytes": 1188339,
+      "enginePath": "game/Assets/Resources/City/city_shopfronts_ext32.png",
+      "packageStatus": "可进包",
+      "notPackagedReason": "",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "originalFilePath": "game/Assets/Resources/City/city_shopfronts_ext32.png",
+      "generatedAt": "2026-12-25",
+      "id": "city_tex_city_shopfronts_ext32",
+      "name": "city_shopfronts_ext32.png 城中村扩展竖式店招图集",
+      "category": "city_generated_texture",
+      "source": "本项目程序化生成",
+      "sourceTool": "game/Tools/City/generate_city_shopfronts_ext.py（PIL 绘制 + OFL 得意黑字体烘焙 + fontTools cmap 校验）",
+      "license": "自制（原创程序化生成，可商用，免署名；无第三方素材、无 AI 生成素材、无附加限制）",
+      "notes": "32 列新增竖式灯箱店招（猪脚饭/砂锅粥/凉茶/糖水/粿条等 32 个原 16 列外虚构词条，无真实品牌）；字体为 OFL 得意黑，许可随包"
+    },
+    {
+      "sourcePath": "game/Assets/Resources/City/city_plates_banners.png",
+      "sha256": "f4fa5c414ffbbc8509c9f7d174d39719d57a2b9e31bbe4844360dc5b70ea26cf",
+      "bytes": 1064878,
+      "enginePath": "game/Assets/Resources/City/city_plates_banners.png",
+      "packageStatus": "可进包",
+      "notPackagedReason": "",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "originalFilePath": "game/Assets/Resources/City/city_plates_banners.png",
+      "generatedAt": "2026-12-25",
+      "id": "city_tex_city_plates_banners",
+      "name": "city_plates_banners.png 城中村门牌与市井横幅图集",
+      "category": "city_generated_texture",
+      "source": "本项目程序化生成",
+      "sourceTool": "game/Tools/City/generate_city_shopfronts_ext.py（PIL 绘制 + OFL 得意黑字体烘焙）",
+      "license": "自制（原创程序化生成，可商用，免署名；无第三方素材、无 AI 生成素材、无附加限制）",
+      "notes": "32 个虚构深圳城中村门牌号与 32 条市井横幅（无真实个人电话与真实产权信息）；字体为 OFL 得意黑，许可随包"
     }
   ]
 }

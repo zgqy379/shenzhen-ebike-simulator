@@ -1,0 +1,1298 @@
+{
+  "pass": true,
+  "totalEvents": 12,
+  "eventsWithAtLeast2DistinctChoicesVerified": 12,
+  "eventsWithBothMouseAndKeyboardVerified": 12,
+  "passedEventChoiceInteractions": 24,
+  "expectedInteractions": 24,
+  "bridgeNeverCallsOfferOrChooseOnOpen": true,
+  "archiveDir": "E:\\深圳电鸡模拟器\\验收\\Windows\\12事件UI全矩阵外部真实键鼠取证-20261225-final9e-fix",
+  "originalLog": {
+    "path": "C:\\szdq-build\\r9-12ev-work-1798209178\\player.log",
+    "sha256": "09d467ac9243df04ce349304b36b3ae87ddb05b00ea50d62fd66130cef4f69bb",
+    "keptOutsideRepo": true
+  },
+  "perEvent": {
+    "F01": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "F02": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "R06": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "T01": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "W01": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "A05": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "R01": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "R02": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "R05": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "T02": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "T03": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    },
+    "T04": {
+      "passedInteractions": 2,
+      "totalAttemptsRecorded": 2,
+      "all2Pass": true,
+      "mousePass": true,
+      "keyboardPass": true
+    }
+  },
+  "steps": [
+    {
+      "label": "F01_mouse_slot0",
+      "attempt": 1,
+      "eventId": "F01",
+      "mode": "micro",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        586,
+        467
+      ],
+      "userIdleBeforeSendSec": 185.28,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-F01-01",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        false,
+        false
+      ],
+      "feedbackSeen": "抬头看了一眼，晚霞正好。",
+      "allAttempts": [
+        {
+          "label": "F01_mouse_slot0",
+          "attempt": 1,
+          "eventId": "F01",
+          "mode": "micro",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            586,
+            467
+          ],
+          "userIdleBeforeSendSec": 185.28,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-F01-01",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            false,
+            false
+          ],
+          "feedbackSeen": "抬头看了一眼，晚霞正好。"
+        }
+      ]
+    },
+    {
+      "label": "F01_keyboard_slot1",
+      "attempt": 2,
+      "eventId": "F01",
+      "mode": "micro",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        916,
+        467
+      ],
+      "userIdleBeforeSendSec": 4.23,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-F01-02",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        false,
+        true,
+        false
+      ],
+      "feedbackSeen": "停了一会儿。",
+      "allAttempts": [
+        {
+          "label": "F01_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "F01",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": false,
+          "screenPoint": [
+            916,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.27,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-F01-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            false,
+            false,
+            false
+          ],
+          "feedbackSeen": ""
+        },
+        {
+          "label": "F01_keyboard_slot1",
+          "attempt": 2,
+          "eventId": "F01",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            916,
+            467
+          ],
+          "userIdleBeforeSendSec": 4.23,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-F01-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            false,
+            true,
+            false
+          ],
+          "feedbackSeen": "停了一会儿。"
+        }
+      ]
+    },
+    {
+      "label": "F02_mouse_slot0",
+      "attempt": 1,
+      "eventId": "F02",
+      "mode": "micro",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        586,
+        467
+      ],
+      "userIdleBeforeSendSec": 3.58,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-F02-01",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        false,
+        false
+      ],
+      "feedbackSeen": "大厦的灯全亮了。",
+      "allAttempts": [
+        {
+          "label": "F02_mouse_slot0",
+          "attempt": 1,
+          "eventId": "F02",
+          "mode": "micro",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            586,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.58,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-F02-01",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            false,
+            false
+          ],
+          "feedbackSeen": "大厦的灯全亮了。"
+        }
+      ]
+    },
+    {
+      "label": "F02_keyboard_slot1",
+      "attempt": 2,
+      "eventId": "F02",
+      "mode": "micro",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        916,
+        467
+      ],
+      "userIdleBeforeSendSec": 4.22,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-F02-02",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        false,
+        true,
+        false
+      ],
+      "feedbackSeen": "对着一排灯按了下喇叭。",
+      "allAttempts": [
+        {
+          "label": "F02_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "F02",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": false,
+          "screenPoint": [
+            916,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.33,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-F02-02",
+          "slotLogHits": 0,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            false,
+            false,
+            false
+          ],
+          "feedbackSeen": ""
+        },
+        {
+          "label": "F02_keyboard_slot1",
+          "attempt": 2,
+          "eventId": "F02",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            916,
+            467
+          ],
+          "userIdleBeforeSendSec": 4.22,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-F02-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            false,
+            true,
+            false
+          ],
+          "feedbackSeen": "对着一排灯按了下喇叭。"
+        }
+      ]
+    },
+    {
+      "label": "R06_mouse_slot0",
+      "attempt": 1,
+      "eventId": "R06",
+      "mode": "micro",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        586,
+        467
+      ],
+      "userIdleBeforeSendSec": 3.53,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-R06-01",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        false,
+        false
+      ],
+      "feedbackSeen": "先把车停稳。",
+      "allAttempts": [
+        {
+          "label": "R06_mouse_slot0",
+          "attempt": 1,
+          "eventId": "R06",
+          "mode": "micro",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            586,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.53,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-R06-01",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            false,
+            false
+          ],
+          "feedbackSeen": "先把车停稳。"
+        }
+      ]
+    },
+    {
+      "label": "R06_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "R06",
+      "mode": "micro",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        916,
+        467
+      ],
+      "userIdleBeforeSendSec": 1.78,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-R06-02",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        true,
+        false
+      ],
+      "feedbackSeen": "按了下喇叭，提醒后面来车。",
+      "allAttempts": [
+        {
+          "label": "R06_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "R06",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            916,
+            467
+          ],
+          "userIdleBeforeSendSec": 1.78,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-R06-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            true,
+            false
+          ],
+          "feedbackSeen": "按了下喇叭，提醒后面来车。"
+        }
+      ]
+    },
+    {
+      "label": "T01_mouse_slot0",
+      "attempt": 1,
+      "eventId": "T01",
+      "mode": "micro",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "userIdleBeforeSendSec": 1.23,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-T01-01",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        false,
+        false
+      ],
+      "feedbackSeen": "从机动车道过去，风比这边大。",
+      "allAttempts": [
+        {
+          "label": "T01_mouse_slot0",
+          "attempt": 1,
+          "eventId": "T01",
+          "mode": "micro",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            531,
+            467
+          ],
+          "userIdleBeforeSendSec": 1.23,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-T01-01",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            false,
+            false
+          ],
+          "feedbackSeen": "从机动车道过去，风比这边大。"
+        }
+      ]
+    },
+    {
+      "label": "T01_keyboard_slot1",
+      "attempt": 2,
+      "eventId": "T01",
+      "mode": "micro",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        467
+      ],
+      "userIdleBeforeSendSec": 4.22,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-T01-02",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        false,
+        true,
+        false
+      ],
+      "feedbackSeen": "按了下喇叭，提醒一声。",
+      "allAttempts": [
+        {
+          "label": "T01_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "T01",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": false,
+          "screenPoint": [
+            751,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.25,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-T01-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            false,
+            false,
+            false
+          ],
+          "feedbackSeen": ""
+        },
+        {
+          "label": "T01_keyboard_slot1",
+          "attempt": 2,
+          "eventId": "T01",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            467
+          ],
+          "userIdleBeforeSendSec": 4.22,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-T01-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            false,
+            true,
+            false
+          ],
+          "feedbackSeen": "按了下喇叭，提醒一声。"
+        }
+      ]
+    },
+    {
+      "label": "W01_mouse_slot0",
+      "attempt": 1,
+      "eventId": "W01",
+      "mode": "micro",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        531,
+        467
+      ],
+      "userIdleBeforeSendSec": 3.52,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-W01-01",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        false,
+        false
+      ],
+      "feedbackSeen": "靠到雨棚下面，等雨小一点。",
+      "allAttempts": [
+        {
+          "label": "W01_mouse_slot0",
+          "attempt": 1,
+          "eventId": "W01",
+          "mode": "micro",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            531,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.52,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-W01-01",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            false,
+            false
+          ],
+          "feedbackSeen": "靠到雨棚下面，等雨小一点。"
+        }
+      ]
+    },
+    {
+      "label": "W01_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "W01",
+      "mode": "micro",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        467
+      ],
+      "userIdleBeforeSendSec": 3.27,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedMicroId": "MR-W01-02",
+      "slotLogHits": 1,
+      "wrongSlotHits": 0,
+      "peakUsed": [
+        true,
+        true,
+        false
+      ],
+      "feedbackSeen": "看不清积水，先降速。",
+      "allAttempts": [
+        {
+          "label": "W01_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "W01",
+          "mode": "micro",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            467
+          ],
+          "userIdleBeforeSendSec": 3.27,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedMicroId": "MR-W01-02",
+          "slotLogHits": 1,
+          "wrongSlotHits": 0,
+          "peakUsed": [
+            true,
+            true,
+            false
+          ],
+          "feedbackSeen": "看不清积水，先降速。"
+        }
+      ]
+    },
+    {
+      "label": "A05_mouse_slot0",
+      "attempt": 1,
+      "eventId": "A05",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        445
+      ],
+      "userIdleBeforeSendSec": 7.58,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "A05_mouse_slot0",
+          "attempt": 1,
+          "eventId": "A05",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            445
+          ],
+          "userIdleBeforeSendSec": 7.58,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "A05_keyboard_slot1",
+      "attempt": 2,
+      "eventId": "A05",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        519
+      ],
+      "userIdleBeforeSendSec": 2.7,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": false,
+      "allAttempts": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "reason": "user_active_or_foreground_blocked"
+        },
+        {
+          "label": "A05_keyboard_slot1",
+          "attempt": 2,
+          "eventId": "A05",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            519
+          ],
+          "userIdleBeforeSendSec": 2.7,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": false
+        }
+      ]
+    },
+    {
+      "label": "R01_mouse_slot0",
+      "attempt": 1,
+      "eventId": "R01",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        445
+      ],
+      "userIdleBeforeSendSec": 11.2,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "R01_mouse_slot0",
+          "attempt": 1,
+          "eventId": "R01",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            445
+          ],
+          "userIdleBeforeSendSec": 11.2,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "R01_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "R01",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        519
+      ],
+      "userIdleBeforeSendSec": 4.14,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "R01_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "R01",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            519
+          ],
+          "userIdleBeforeSendSec": 4.14,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "R02_mouse_slot0",
+      "attempt": 1,
+      "eventId": "R02",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        408
+      ],
+      "userIdleBeforeSendSec": 4.16,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "R02_mouse_slot0",
+          "attempt": 1,
+          "eventId": "R02",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            408
+          ],
+          "userIdleBeforeSendSec": 4.16,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "R02_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "R02",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        482
+      ],
+      "userIdleBeforeSendSec": 2.77,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "R02_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "R02",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            482
+          ],
+          "userIdleBeforeSendSec": 2.77,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "R05_mouse_slot0",
+      "attempt": 1,
+      "eventId": "R05",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        445
+      ],
+      "userIdleBeforeSendSec": 13.64,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "R05_mouse_slot0",
+          "attempt": 1,
+          "eventId": "R05",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            445
+          ],
+          "userIdleBeforeSendSec": 13.64,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "R05_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "R05",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        519
+      ],
+      "userIdleBeforeSendSec": 3.83,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "R05_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "R05",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            519
+          ],
+          "userIdleBeforeSendSec": 3.83,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "T02_mouse_slot0",
+      "attempt": 2,
+      "eventId": "T02",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        408
+      ],
+      "userIdleBeforeSendSec": 2.72,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": false,
+      "allAttempts": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "reason": "user_active_or_foreground_blocked"
+        },
+        {
+          "label": "T02_mouse_slot0",
+          "attempt": 2,
+          "eventId": "T02",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            408
+          ],
+          "userIdleBeforeSendSec": 2.72,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": false
+        }
+      ]
+    },
+    {
+      "label": "T02_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "T02",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        482
+      ],
+      "userIdleBeforeSendSec": 3.11,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": false,
+      "allAttempts": [
+        {
+          "label": "T02_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "T02",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            482
+          ],
+          "userIdleBeforeSendSec": 3.11,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": false
+        }
+      ]
+    },
+    {
+      "label": "T03_mouse_slot0",
+      "attempt": 1,
+      "eventId": "T03",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        408
+      ],
+      "userIdleBeforeSendSec": 3.42,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "T03_mouse_slot0",
+          "attempt": 1,
+          "eventId": "T03",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            408
+          ],
+          "userIdleBeforeSendSec": 3.42,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "T03_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "T03",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        482
+      ],
+      "userIdleBeforeSendSec": 3.16,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "T03_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "T03",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            482
+          ],
+          "userIdleBeforeSendSec": 3.16,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "T04_mouse_slot0",
+      "attempt": 1,
+      "eventId": "T04",
+      "mode": "choice",
+      "inputKind": "mouse",
+      "slotIndex": 0,
+      "ok": true,
+      "screenPoint": [
+        751,
+        408
+      ],
+      "userIdleBeforeSendSec": 4.11,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 0,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "T04_mouse_slot0",
+          "attempt": 1,
+          "eventId": "T04",
+          "mode": "choice",
+          "inputKind": "mouse",
+          "slotIndex": 0,
+          "ok": true,
+          "screenPoint": [
+            751,
+            408
+          ],
+          "userIdleBeforeSendSec": 4.11,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 0,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    },
+    {
+      "label": "T04_keyboard_slot1",
+      "attempt": 1,
+      "eventId": "T04",
+      "mode": "choice",
+      "inputKind": "keyboard",
+      "slotIndex": 1,
+      "ok": true,
+      "screenPoint": [
+        751,
+        482
+      ],
+      "userIdleBeforeSendSec": 4.14,
+      "stateSamples": 24,
+      "detectToFireSec": 0.0,
+      "expectedChoiceIndex": 1,
+      "choiceLogHits": 1,
+      "wrongChoiceHits": 0,
+      "modalClosedSeen": true,
+      "allAttempts": [
+        {
+          "label": "T04_keyboard_slot1",
+          "attempt": 1,
+          "eventId": "T04",
+          "mode": "choice",
+          "inputKind": "keyboard",
+          "slotIndex": 1,
+          "ok": true,
+          "screenPoint": [
+            751,
+            482
+          ],
+          "userIdleBeforeSendSec": 4.14,
+          "stateSamples": 24,
+          "detectToFireSec": 0.0,
+          "expectedChoiceIndex": 1,
+          "choiceLogHits": 1,
+          "wrongChoiceHits": 0,
+          "modalClosedSeen": true
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-25 22:35:36",
+  "secretScanRc": 0
+}

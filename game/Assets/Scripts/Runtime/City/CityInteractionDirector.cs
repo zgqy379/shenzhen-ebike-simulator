@@ -129,6 +129,85 @@ public sealed class CityInteractionDirector : MonoBehaviour
 
     public int ChronicleCount { get { return _chronicle.Count; } }
     public IList<string> Chronicle { get { return _chronicle; } }
+
+    // r9 深圳城中村/通勤地道见闻路书：18 条原创生活观察词条（每条 ≤45 字），按路线里程自然解锁。
+    private static readonly string[] UrbanLoreCatalog = new string[]
+    {
+        "白石洲东坊的肠粉摊凌晨五点生火，米浆抽屉一拉开整条巷子都是白汽。",
+        "车公庙天桥下换乘的人流像涨潮，穿西装的人把电动车钥匙挂在工牌绳上。",
+        "华强北档口下午三点开始理货，纸箱堆成墙，拖车喇叭按得比导航还急。",
+        "隆江猪脚饭的卤汁要滚够一下午，司机进店只喊一句‘肥瘦拼，加酸菜’。",
+        "城中村握手楼之间的电线像五线谱，晾衣绳上的衬衫总比天气预报晚半天干。",
+        "深南大道辅路的蓝牌限速牌被树荫切得斑驳，非机动车道窄得只够一辆电鸡侧身。",
+        "电动车换电柜绿灯一亮，两块电池‘咔哒’一声就把晚高峰的焦虑续上了。",
+        "大冲的榕树气根垂到一楼招牌上，凉茶铺老板说下火要喝癍痧不能加糖。",
+        "白石洲旧改围挡上的喷绘换了一茬又一茬，猪脚饭的味道倒是从没变过。",
+        "暴雨前的城中村先闻到的是下水道返上来的潮气，阿叔收衣服比雷达还准。",
+        "砂锅粥摊的炭炉在骑楼底下排开，虾蟹一下锅，白粥咕嘟声盖过了车流声。",
+        "科技园写字楼的玻璃幕墙把夕阳折进巷子，外卖箱反光条一闪一闪像信号灯。",
+        "潮汕粿条汤要配芹菜粒和南姜麸，老食客进门不用开口老板就端上来了。",
+        "深圳湾的晚风翻过红树林吹进白石洲，骑到这段路骑行服后背终于凉下来。",
+        "士多店冰柜门上贴着‘扫码自取’，门口两台旧电风扇摇头吹了一整个夏天。",
+        "电动车新国标绿牌在雨里洗得发亮，车牌上的水珠顺着防盗螺丝往下滚。",
+        "糖水铺的杨枝甘露装在透明塑料碗里，西米露在路灯底下晃得像碎金子。",
+        "导航终点跳到‘家’那一秒，楼下的卷闸门哗啦一声，今晚终于收工了。"
+    };
+
+    private readonly bool[] _urbanLoreUnlocked = new bool[18];
+    public int UrbanLoreCatalogCount { get { return UrbanLoreCatalog.Length; } }
+    public int UnlockedUrbanLoreCount
+    {
+        get { int n = 0; for (int i = 0; i < _urbanLoreUnlocked.Length; i++) if (_urbanLoreUnlocked[i]) n++; return n; }
+    }
+    public int UrbanLoreTargetCount { get { return UrbanLoreCatalog.Length; } }
+
+    public static int UrbanLoreThresholdFor(int idx)
+    {
+        // 180m 起约每 420m 一条，第 17 条落在 ~6900m，最晚 ~7480m 内全部可解锁（7.77km 全长内）
+        return 180 + idx * 420;
+    }
+
+    public string GetUrbanLoreAt(int idx)
+    {
+        if (idx < 0 || idx >= UrbanLoreCatalog.Length) return "";
+        return UrbanLoreCatalog[idx];
+    }
+
+    public bool IsUrbanLoreUnlocked(int idx)
+    {
+        if (idx < 0 || idx >= _urbanLoreUnlocked.Length) return false;
+        return _urbanLoreUnlocked[idx];
+    }
+
+    /// <summary>按当前路线里程解锁对应见闻词条（去重，同步进 Chronicle 与 SZDQ1 存档码）。返回本次新增数。</summary>
+    public int UnlockUrbanLoreUpToRouteS(float routeS)
+    {
+        int added = 0;
+        for (int i = 0; i < UrbanLoreCatalog.Length; i++)
+        {
+            if (_urbanLoreUnlocked[i]) continue;
+            if (routeS + 0.01f < UrbanLoreThresholdFor(i)) continue;
+            _urbanLoreUnlocked[i] = true;
+            string txt = UrbanLoreCatalog[i];
+            if (!_chronicle.Contains(txt))
+            {
+                _chronicle.Add(txt);
+                if (_chronicle.Count > 200) _chronicle.RemoveAt(0);
+            }
+            added++;
+        }
+        if (added > 0)
+        {
+            Debug.Log("[UrbanLore] 路线里程自然解锁见闻 +" + added + " 当前累计=" + UnlockedUrbanLoreCount + "/" + UrbanLoreCatalog.Length
+                + " routeS=" + routeS.ToString("0.0"));
+        }
+        return added;
+    }
+
+    public void ClearUrbanLoreFlags()
+    {
+        for (int i = 0; i < _urbanLoreUnlocked.Length; i++) _urbanLoreUnlocked[i] = false;
+    }
     public int VisitedCount { get { return _visited.Count; } }
     public int StallCount { get; private set; }
     public CityDashboard Dashboard { get; private set; }
@@ -215,7 +294,7 @@ public sealed class CityInteractionDirector : MonoBehaviour
             try { File.Delete(SavePath); } catch { /* ignore */ }
         }
         Wallet = 50; Mood = 74; Purchased = 0; PurchasedMinutes = 0; PhotoCount = 0;
-        _visited.Clear(); _chronicle.Clear();
+        _visited.Clear(); _chronicle.Clear(); ClearUrbanLoreFlags();
         _bestEnding = ""; _bestTime = ""; _bestTimeSec = 0; _bestRuns = 0;
         RideComplete = false; FinishEndingTitle = "";
         FinishEndingId = ""; FinishEndingSub = "";
@@ -318,6 +397,8 @@ public sealed class CityInteractionDirector : MonoBehaviour
     private void Update()
     {
         if (!Initialized) return;
+        if (_city != null && _city.Data != null && !RideComplete)
+            UnlockUrbanLoreUpToRouteS(_city.RouteS);
         float dt = Time.deltaTime;
         float udt = Time.unscaledDeltaTime;
         UpdateClock();

@@ -225,6 +225,10 @@ public sealed class M0EventRideBridge : MonoBehaviour
         _rider.Teleport(_startPos, _startRot);
         _rider.ResetTrip();
 
+        // r9：重开一轮同步复位 AI 车流池到初始快照（不切换场景、不替换 Bridge 实例，sameSceneAndBridgeInstance 保持不变）。
+        M0TrafficPool trafficPool = FindObjectOfType<M0TrafficPool>();
+        if (trafficPool != null) trafficPool.ResetToInitial();
+
         _runIndex++;
         _violationArmed = false;
         _violationSeconds = 0f;
