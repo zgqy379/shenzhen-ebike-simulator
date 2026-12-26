@@ -1179,8 +1179,9 @@ public sealed class CityRouteData
 public static class CitySceneGenerator
 {
     private static readonly Color GroundColor = new Color(0.26f, 0.25f, 0.235f);
-    private static readonly Color RoadColor = new Color(0.25f, 0.265f, 0.30f);
-    private static readonly Color BikeColor = new Color(0.34f, 0.225f, 0.175f);
+    // 线性空间真实沥青反照率（旧 0.25/0.34 在线性光照下被晒成浅灰与粉橙跑道）
+    private static readonly Color RoadColor = new Color(0.145f, 0.155f, 0.170f);
+    private static readonly Color BikeColor = new Color(0.20f, 0.13f, 0.105f); // 深圳耐候红棕沥青，哑光、低饱和
     private static readonly Color WalkColor = new Color(0.325f, 0.305f, 0.280f);
     private static readonly Color CurbColor = new Color(0.55f, 0.53f, 0.49f);
     private static readonly Color PaintWhite = new Color(0.86f, 0.86f, 0.82f);
@@ -1352,6 +1353,77 @@ public static class CitySceneGenerator
             }
             prevPost = p;
             hasPrev = true;
+        }
+
+        // ---- 2026-12-26 白领通勤断面层次（纯视觉合并进既有 bucket，0 新 DC、0 新碰撞体，不碰走廊与 s 里程） ----
+        // 旧两侧人行道各宽 10.4m 像广场：在路缘外 6.40–7.30m 加矮绿带树池，8.2m 外点缀果皮箱/电箱/共享单车停放架，把宽广场切回真实街廓。
+        {
+            int segIdx = 0;
+            for (float s = 22f; s < data.Total - 34f; s += 11f, segIdx++)
+            {
+                bool nearVert = false;
+                for (int vi = 1; vi + 1 < data.Points.Count; vi++)
+                    if (Mathf.Abs(s - data.Cum[vi]) < 10f) { nearVert = true; break; }
+                if (nearVert || segIdx % 6 == 5) continue; // 转角留口、每隔一段留单位车辆出入口
+                CitySample sm = data.Sample(s);
+                Vector3 tan3 = new Vector3(sm.tangent.x, 0f, sm.tangent.y);
+                if (tan3.sqrMagnitude < 1e-4f) tan3 = Vector3.forward;
+                tan3.Normalize();
+                Quaternion rot = Quaternion.LookRotation(tan3, Vector3.up);
+                for (int side = 1; side >= -1; side -= 2)
+                {
+                    // 用 sm.right（路线自带右向）计算横向偏移，保持与 bike/walk 丝带同一侧向基准
+                    float latIn = side > 0 ? 6.40f : -6.55f;
+                    float latOut = side > 0 ? 7.28f : -7.40f;
+                    Vector2 pA2 = sm.pos + sm.right * latIn;
+                    Vector2 pB2 = sm.pos + sm.right * latOut;
+                    Vector3 cIn = new Vector3(pA2.x, 0.085f, pA2.y);
+                    Vector3 cOut = new Vector3(pB2.x, 0.085f, pB2.y);
+                    Vector2 mid2 = sm.pos + sm.right * ((latIn + latOut) * 0.5f);
+                    Vector3 cMid = new Vector3(mid2.x, 0.16f, mid2.y);
+                    float widthOff = Mathf.Abs(latOut - latIn);
+                    AddBox(B("curb"), cIn, new Vector3(0.09f, 0.17f, 8.6f), rot);
+                    AddBox(B("curb"), cOut, new Vector3(0.09f, 0.17f, 8.6f), rot);
+                    float hedgeH = 0.25f + 0.08f * Mathf.Abs(Mathf.Sin(s * 0.17f));
+                    Vector3 fwdDir = rot * Vector3.forward;
+                    // 两簇错落灌木拼块 + 树冠材质（比整条亮绿长方体更像街边绿篱，不突兀）
+                    AddBox(B("foliage"), new Vector3(cMid.x, 0.04f + hedgeH * 0.5f, cMid.z) - fwdDir * 2.05f, new Vector3(widthOff - 0.20f, hedgeH, 4.1f), rot);
+                    AddBox(B("foliage"), new Vector3(cMid.x, 0.04f + hedgeH * 0.42f, cMid.z) + fwdDir * 2.05f, new Vector3(widthOff - 0.28f, hedgeH * 0.84f, 4.0f), rot);
+                }
+            }
+            int furnIdx = 0;
+            for (float s = 34f; s < data.Total - 40f; s += 34f, furnIdx++)
+            {
+                bool nearVert = false;
+                for (int vi = 1; vi + 1 < data.Points.Count; vi++)
+                    if (Mathf.Abs(s - data.Cum[vi]) < 11f) { nearVert = true; break; }
+                if (nearVert) continue;
+                CitySample sm = data.Sample(s);
+                Vector3 tan3 = new Vector3(sm.tangent.x, 0f, sm.tangent.y).normalized;
+                Quaternion rot = Quaternion.LookRotation(tan3, Vector3.up);
+                Vector2 p2 = sm.pos + sm.right * (8.45f + (furnIdx % 3) * 0.9f); // 离车道边 2m 开外，绝不蹭车
+                Vector3 basePos = new Vector3(p2.x, 0f, p2.y);
+                int kind = furnIdx % 3;
+                if (kind == 0)
+                {
+                    // 分类果皮箱 + 烟灰缸盖
+                    AddBox(B("metal"), basePos + Vector3.up * 0.40f, new Vector3(0.40f, 0.80f, 0.36f), rot);
+                    AddBox(B("curb"), basePos + Vector3.up * 0.83f, new Vector3(0.42f, 0.06f, 0.38f), rot);
+                }
+                else if (kind == 1)
+                {
+                    // 路边电箱/通信柜
+                    AddBox(B("metal"), basePos + Vector3.up * 0.62f, new Vector3(0.95f, 1.24f, 0.42f), rot);
+                    AddBox(B("curb"), basePos + Vector3.up * 0.06f, new Vector3(1.08f, 0.12f, 0.54f), rot);
+                }
+                else
+                {
+                    // 共享单车停放架 3 个低位锁桩
+                    for (int k = -1; k <= 1; k++)
+                        AddBox(B("metal"), basePos + tan3 * (k * 0.72f) + Vector3.up * 0.34f, new Vector3(0.09f, 0.68f, 0.09f), rot);
+                    AddBox(B("metal"), basePos + Vector3.up * 0.62f, new Vector3(0.06f, 0.06f, 1.68f), rot);
+                }
+            }
         }
 
         // ---- OSM side roads ----
@@ -1734,9 +1806,13 @@ public static class CitySceneGenerator
         Texture2D texWalk = MakePavementTexture("walk", 3779);
         Texture2D texShop = MakeShopfrontTexture();
         Material matGround = MakeLit("City_Ground", Color.white, 0.10f, 0f, Color.black, texGround);
-        Material matRoad = MakeLit("City_Road", RoadColor, 0.34f, 0f, Color.black, null);
-        Material matBike = MakeLit("City_BikeLane", BikeColor, 0.32f, 0f, Color.black, null);
-        Material matWalk = MakeLit("City_Sidewalk", Color.white, 0.16f, 0f, Color.black, texWalk);
+        Texture2D texRoadGrain = MakeAsphaltGrainTexture("road", 5197);
+        Texture2D texBikeGrain = MakeAsphaltGrainTexture("bike", 6823);
+        Material matRoad = MakeLit("City_Road", RoadColor, 0.22f, 0f, Color.black, texRoadGrain);
+        matRoad.mainTextureScale = new Vector2(2.4f, 1f);
+        Material matBike = MakeLit("City_BikeLane", BikeColor, 0.18f, 0f, Color.black, texBikeGrain);
+        matBike.mainTextureScale = new Vector2(1.2f, 1f);
+        Material matWalk = MakeLit("City_Sidewalk", new Color(0.66f, 0.66f, 0.64f, 1f), 0.16f, 0f, Color.black, texWalk);
         Material matCurb = MakeLit("City_Curb", CurbColor, 0.18f, 0f, Color.black, null);
         Material matWhite = MakeLit("City_PaintWhite", PaintWhite, 0.22f, 0f, Color.black, null);
         Material matYellow = MakeLit("City_PaintYellow", PaintYellow, 0.22f, 0f, Color.black, null);
@@ -1865,10 +1941,26 @@ public static class CitySceneGenerator
         return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
     }
 
+    private static Vector2 RightOfDir(Vector2 dir)
+    {
+        float l = dir.magnitude;
+        return l > 0.00001f ? new Vector2(-dir.y / l, dir.x / l) : new Vector2(1f, 0f);
+    }
+
+    private static float Cross2(Vector2 a, Vector2 b) { return a.x * b.y - a.y * b.x; }
+
     private static void AddRibbon(MB b, IList<Vector2> pts, float offA, float offB, float y, float uvScale)
     {
         if (pts == null || pts.Count < 2) return;
         int n = pts.Count;
+        // 2026-12-26 根因修复（实包射线 + 路线 JSON 8000 点重心坐标验证）：
+        // 旧版用相邻段平均法线做 miter 偏移，在 OSM 57 点折线的急折角上平均法线与该段切线法线夹角达 135°，
+        // 导致 98% 骑行车道点掉出丝带、直接露出底层灰砖地坪（骑手像骑在人行道上）。
+        // 现每段严格用该段自身法线 nn = RightOf(seg)（与 CityRouteData.Sample(s).right 逐字相同），
+        // 保证段内所有里程 s 的点 pts[i]+seg*t+nn*off 100% 落在本段四边形内；
+        // 折角处用凸扇形四边形 (prevA, prevB, curB, curA) 补缝（四边叉积同号才发，防极端 U 形折翻自交）。
+        Vector2 prevA = Vector2.zero, prevB = Vector2.zero;
+        bool hasPrev = false;
         float along = 0f;
         for (int i = 0; i < n - 1; i++)
         {
@@ -1876,34 +1968,59 @@ public static class CitySceneGenerator
             Vector2 seg = p1 - p0;
             float len = seg.magnitude;
             if (len < 0.0001f) continue;
-            Vector2 nn = RightOf(seg);
+            Vector2 nn = RightOfDir(seg);
+            Vector2 a0 = p0 + nn * offA, b0 = p0 + nn * offB;
+            Vector2 a1 = p1 + nn * offA, b1 = p1 + nn * offB;
             float u0 = along / uvScale, u1 = (along + len) / uvScale;
-            Vector2 a0 = p0 + nn * offA, b0 = p0 + nn * offB, a1 = p1 + nn * offA, b1 = p1 + nn * offB;
-            b.Quad(new Vector3(a0.x, y, a0.y), new Vector3(b0.x, y, b0.y), new Vector3(a1.x, y, a1.y), new Vector3(b1.x, y, b1.y),
+            // MB.Quad 内部三角为 (0,1,2)=(a0,b0,a1) 与 (0,2,3)=(a0,a1,b1)，正是本段法线铺砖两块三角形
+            b.Quad(new Vector3(a0.x, y, a0.y), new Vector3(b0.x, y, b0.y),
+                new Vector3(a1.x, y, a1.y), new Vector3(b1.x, y, b1.y),
                 new Vector2(u0, 0f), new Vector2(u0, 1f), new Vector2(u1, 0f), new Vector2(u1, 1f), Vector3.up);
-            // 2026-12-19 录屏审查 X-02：旧版在折点用前后法线平均做斜接——路线 57 点折线在路口转角处带宽被「斜切」收窄甚至翻折，
-            // 非机动车道/路缘带在转角处戛然而止、露出黑色缺口。现改为每段用自身法线，折点处沿转向角做扇形圆弧接头，
-            // 带宽恒定、转角连续，不再有斜切断头。
-            if (i + 1 < n - 1)
+            if (hasPrev)
             {
-                Vector2 seg2 = pts[i + 2] - p1;
-                if (seg2.sqrMagnitude < 0.00000001f) { along += len; continue; }
-                Vector2 n2 = RightOf(seg2);
-                float ang = Mathf.Atan2(nn.x * n2.y - nn.y * n2.x, Vector2.Dot(nn, n2));
-                if (Mathf.Abs(ang) > 0.008f)
+                // 接缝凸四边形周界顺序 prevA -> prevB -> curB -> curA（四边形不发内部交叠蝴蝶形）
+                Vector2 curB = b0, curA = a0;
+                Vector2 q0 = prevA, q1 = prevB, q2 = curB, q3 = curA;
+                float c0 = Cross2(q1 - q0, q2 - q1), c1 = Cross2(q2 - q1, q3 - q2);
+                float c2 = Cross2(q3 - q2, q0 - q3), c3 = Cross2(q0 - q3, q1 - q0);
+                bool convex = (c0 >= -1e-4f && c1 >= -1e-4f && c2 >= -1e-4f && c3 >= -1e-4f)
+                    || (c0 <= 1e-4f && c1 <= 1e-4f && c2 <= 1e-4f && c3 <= 1e-4f);
+                if (convex)
                 {
-                    int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(ang) / 0.22f));
-                    for (int k = 0; k < steps; k++)
-                    {
-                        Vector2 r0 = Rot2(nn, ang * k / steps), r1 = Rot2(nn, ang * (k + 1) / steps);
-                        Vector2 qa0 = p1 + r0 * offA, qb0 = p1 + r0 * offB, qa1 = p1 + r1 * offA, qb1 = p1 + r1 * offB;
-                        b.Quad(new Vector3(qa0.x, y, qa0.y), new Vector3(qb0.x, y, qb0.y), new Vector3(qa1.x, y, qa1.y), new Vector3(qb1.x, y, qb1.y),
-                            new Vector2(u1, 0f), new Vector2(u1, 1f), new Vector2(u1, 0f), new Vector2(u1, 1f), Vector3.up);
-                    }
+                    b.Quad(new Vector3(q0.x, y, q0.y), new Vector3(q1.x, y, q1.y),
+                        new Vector3(q2.x, y, q2.y), new Vector3(q3.x, y, q3.y),
+                        new Vector2(u0, 0f), new Vector2(u0, 1f), new Vector2(u0, 1f), new Vector2(u0, 0f), Vector3.up);
                 }
             }
+            prevA = a1; prevB = b1; hasPrev = true;
             along += len;
         }
+    }
+
+    private static Texture2D MakeAsphaltGrainTexture(string kind, int seed)
+    {
+        const int size = 256;
+        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
+        tex.name = "CityAsphaltGrain_" + kind;
+        tex.wrapMode = TextureWrapMode.Repeat;
+        tex.filterMode = FilterMode.Trilinear;
+        tex.anisoLevel = 8;
+        Color32[] px = new Color32[size * size];
+        uint state = (uint)seed * 2246822519u + 19u;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float fine = Hash01(state + (uint)(x * 374761393 + y * 668265263));
+                float coarse = Hash01(state + (uint)((x / 4) * 982451653 + (y / 4) * 4124567));
+                float wear = Mathf.Sin(y * 0.049f) * 0.03f;
+                int v = Mathf.Clamp(204 + Mathf.RoundToInt((fine - 0.5f) * 34f + (coarse - 0.5f) * 22f + wear * 100f), 150, 244);
+                px[y * size + x] = new Color32((byte)v, (byte)v, (byte)Mathf.Clamp(v + 2, 0, 255), 255);
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply(true, true);
+        return tex;
     }
 
     private static void AddDashes(MB b, CityRouteData data, float lateral, float width, float dashLen, float step, float y)

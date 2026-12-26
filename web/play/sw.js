@@ -2,7 +2,7 @@
 // 首包瘦身（2026-12-18）：安装阶段只预缓存「核心壳」（HTML / JS / JSON / 字体 / wasm，约 6 MB），
 // 激活并接管页面后在后台分批预热大体积素材（贴图 jpg / 模型 glb / 音频 ogg，precache-manifest-assets.json）。
 // 策略：缓存优先、运行时同源 GET 回填；导航请求离线回退 index.html；Range 请求走网络。
-const CACHE = 'szdq-web-play-v17';
+const CACHE = 'szdq-web-play-v18';
 const CORE = [
   './',
   './index.html',
@@ -97,9 +97,26 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // Range 请求（音频拖拽等）走网络，不进缓存
   if (req.headers.has('range')) return;
+  // network-first-v18-core：HTML/JS/JSON 核心壳联网优先，在线立即拿到新版本；离线回退缓存。媒体/模型仍缓存优先省流量。
+  const isCoreCode = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.json');
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (url.pathname.endsWith('/__assets_warm__')) return new Response('ok');
+    if (isCoreCode) {
+      try {
+        const net = await fetch(new Request(req, { cache: 'no-cache' }));
+        if (net && net.ok && net.type === 'basic') cache.put(req, net.clone()).catch(() => {});
+        return net;
+      } catch (e) {
+        const hitCore = await cache.match(req, { ignoreSearch: true });
+        if (hitCore) return hitCore;
+        if (req.mode === 'navigate') {
+          const shell = await cache.match('./index.html');
+          if (shell) return shell;
+        }
+        throw e;
+      }
+    }
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) return hit;
     try {

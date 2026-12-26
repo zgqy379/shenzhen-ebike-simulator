@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-12-27T01:54:16",
+  "apk": "D:\\szdq-work-build\\android-mirror\\Build\\AndroidMultiArch\\ShenzhenEbikeSim-arm64-x86_64.apk",
+  "serial": "emulator-5554",
+  "outDir": "E:\\深圳电鸡模拟器\\验收\\Android\\Android-realism终版-白屏触控门禁-20261227-hostgpu",
+  "checks": {
+    "reachedCityWithTouchLayer": true,
+    "cityPreHoldFrameConfirmed": true,
+    "touchDownEdgeLogged": true,
+    "touchUpEdgeLoggedAfterRelease": true,
+    "vehicleMovedFromTouchThrottle": true,
+    "buttonVisiblyGreenRendered": true,
+    "noUniformExceedErrors": true,
+    "noShaderLinkErrors": true,
+    "cityViewport02NonWhite": true,
+    "cityViewport03NonWhite": true,
+    "rectsNonOverlapAndClearOfSpeedo": true,
+    "noFatalException": true
+  },
+  "pass": true,
+  "touchLoopPass": true,
+  "render3dPass": true,
+  "fatal": null,
+  "installResult": "Performing Streamed Install\r\nSuccess",
+  "inputMotionEventSupported": true,
+  "menuAttempts": [
+    {
+      "type": "tap-teal-600ms",
+      "xy": [
+        1020,
+        200
+      ],
+      "clusterPx": 1686,
+      "atSec": 26.6
+    }
+  ],
+  "menuReadyElapsedSec": 20.1,
+  "elapsedToCityRectsSec": 31.6,
+  "cityFrameReady": {
+    "confirmed": true,
+    "attempts": 2,
+    "waitSec": 3.0
+  },
+  "screenshotSize": [
+    1280,
+    720
+  ],
+  "csharpScreenSize": [
+    1280,
+    720
+  ],
+  "rectsAdbPx": {
+    "throttle": [
+      1120.0,
+      562.0,
+      1262.0,
+      704.0
+    ],
+    "brake": [
+      996.0,
+      592.0,
+      1108.0,
+      704.0
+    ],
+    "left": [
+      358.0,
+      602.0,
+      460.0,
+      704.0
+    ],
+    "right": [
+      472.0,
+      602.0,
+      574.0,
+      704.0
+    ],
+    "shop": [
+      1139.0,
+      510.0,
+      1243.0,
+      550.0
+    ]
+  },
+  "overlapPairs": [],
+  "steerBandOk": true,
+  "rectsNonOverlap": true,
+  "viewport02": {
+    "goodPatchCount": 6,
+    "totalPatches": 6,
+    "pass": true,
+    "patches": [
+      {
+        "center": [
+          0.5,
+          0.16
+        ],
+        "meanLuma": 137.26,
+        "stdLuma": 41.81,
+        "nonWhite": true
+      },
+      {
+        "center": [
+          0.5,
+          0.3
+        ],
+        "meanLuma": 40.35,
+        "stdLuma": 16.86,
+        "nonWhite": true
+      },
+      {
+        "center": [
+          0.38,
+          0.24
+        ],
+        "meanLuma": 75.73,
+        "stdLuma": 35.53,
+        "nonWhite": true
+      },
+      {
+        "center": [
+          0.62,
+          0.24
+        ],
+        "meanLuma": 94.71,
+        "stdLuma": 49.04,
+        "nonWhite": true
+      },
+      {
+        "center": [
+          0.33,
+          0.38
+        ],
+        "meanLuma": 144.46,
+        "stdLuma": 9.37,
+        "nonWhite": true
+      },
+      {
+        "center": [
+          0.67,
+          0.38
+        ],
+        "meanLuma": 47.3,
+        "stdLuma": 21.42,
+        "nonWhite": true
+      }
+    ]
+  },
+  "throttleTapXY": [
+    1191,
+    633
+  ],
+  "motionDownOutput": "",
+  "touchMode": "motionevent",
+  "touchPadColorRGB": {
+    "before": [
+      109.21,
+      131.92,
+      132.88
+    ],
+    "duringHold": [
+      155.99,
+      237.7,
+      230.03
+    ]
+  },
+  "buttonVisiblyGreenRendered": true,
+  "gpuInstancingPolicyLinesSample": [
+    "12-26 17:54:31.679  3243  3285 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=bootstrap changedMaterials=0 api=OpenGLES3 srpBatcher=False instancingArraySizeAvoided",
+    "12-26 17:54:42.538  3243  3285 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=sceneLoaded:M0Demo changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-26 17:54:43.900  3243  3285 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+1s changedMaterials=2 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-26 17:54:45.914  3243  3285 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+3s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided",
+    "12-26 17:54:50.919  3243  3285 I Tuanjie : [GpuInstancingPolicy] active mode=SRP_BATCHER_ONLY reason=deferred:M0Demo:+8s changedMaterials=0 api=OpenGLES3 srpBatcher=True instancingArraySizeAvoided"
+  ],
+  "uniformExceedCount": 0,
+  "shaderLinkErrorCount": 0,
+  "noFatalException": true,
+  "holdTelemetryCityCount": 16,
+  "holdTelemetryNonCityCount": 0,
+  "maxSpeedKmhDuringHold": 15.0,
+  "distGainMDuringHold": 24.67,
+  "touchDownEdgeSeen": true,
+  "touchUpEdgeSeen": true,
+  "summaryLogInfo": "logcat-summary.txt lines=454 droppedBySecretScan=0",
+  "logcatTotalLines": 3702,
+  "totalElapsedSec": 49.5
+}

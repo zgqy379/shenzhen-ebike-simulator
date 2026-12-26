@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "label": "landscape-4:3",
+      "naturalWmSize": "1320x1760",
+      "occ": {
+        "imgSize": [
+          1760,
+          1320
+        ],
+        "fillRatio": 0.9977,
+        "darkRowFrac": 0.0
+      },
+      "restartBubble": false,
+      "pidSame": true,
+      "file": "fold-final-1320x1760-natural.png"
+    },
+    {
+      "label": "landscape-21:9",
+      "naturalWmSize": "1080x2200",
+      "occ": {
+        "imgSize": [
+          2200,
+          1080
+        ],
+        "fillRatio": 0.9982,
+        "darkRowFrac": 0.0
+      },
+      "restartBubble": false,
+      "pidSame": true,
+      "file": "fold-final-1080x2200-natural.png"
+    }
+  ],
+  "foldOk": true
+}

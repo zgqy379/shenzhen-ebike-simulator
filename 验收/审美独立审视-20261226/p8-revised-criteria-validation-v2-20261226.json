@@ -1,0 +1,28 @@
+{
+  "method": "exec exact dedented source block from win_iteration_review.py on Final9e real run logs (read-only)",
+  "results": {
+    "P8": {
+      "meshCount": 25,
+      "worldOkRevised": true,
+      "timescaleRatio": 5.981,
+      "avgSpeedKmh": 14.82,
+      "finOkRevised": true,
+      "negativeTeleportRejected": true,
+      "negativeOffRouteRejected": true,
+      "negativeLowBikeLaneRejected": true,
+      "pass": true
+    },
+    "P8.1": {
+      "meshCount": 25,
+      "worldOkRevised": true,
+      "timescaleRatio": 5.984,
+      "avgSpeedKmh": 14.83,
+      "finOkRevised": true,
+      "negativeTeleportRejected": true,
+      "negativeOffRouteRejected": true,
+      "negativeLowBikeLaneRejected": true,
+      "pass": true
+    }
+  },
+  "allPass": true
+}

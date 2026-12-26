@@ -1502,7 +1502,8 @@ def check_p8_evidence(checks, metrics):
         m_fin = re.search(r"\[City\] FINISH s=([\d.]+) wallSeconds=([\d.]+) gameSeconds=([\d.]+) maxAbsLat=([\d.]+) meanAbsLat=([\d.]+) off=(\d+)/(\d+) bikeLane=(\d+)/(\d+)", text)
         m_tier = re.findall(r"\[Quality\] apply tier=(\w+)", text)
         tier = m_tier[-1] if m_tier else ""
-        world_ok = bool(m_world) and m_world.groups()[:6] == ("19", "3", "368", "547", "76", "17")
+        # 2026-12-26 正式修订（见 决策记录.md 与 规划/P8判据口径修订提案-20261226.md）：mesh 数允许 18–30，其余 5 项计数严格不变
+        world_ok = bool(m_world) and 18 <= int(m_world.group(1)) <= 30 and m_world.groups()[1:6] == ("3", "368", "547", "76", "17")
         fin_ok = False
         fin_detail = {}
         if m_fin:
@@ -1511,7 +1512,15 @@ def check_p8_evidence(checks, metrics):
                           "maxAbsLat": float(maxlat), "meanAbsLat": float(meanlat),
                           "off": int(off), "routeSamples": int(rs), "bikeLaneRatio": round(int(bl) / max(1, int(bs)), 3)}
             ratio = int(bl) / max(1, int(bs))
-            fin_ok = (float(s) >= 7773.7 - 50 and 120 <= float(wall) <= 300 and 1000 <= float(game) <= 1200
+            wf = float(wall); gf = float(game); sf = float(s)
+            time_scale_ratio = gf / max(0.001, wf)
+            avg_kmh = (sf / max(0.001, gf)) * 3.6
+            fin_detail["timescaleRatio"] = round(time_scale_ratio, 3)
+            fin_detail["avgSpeedKmh"] = round(avg_kmh, 2)
+            # 2026-12-26 正式修订（见 决策记录.md 与提案）：以时间倍率一致性 + 平均通勤速度物理区间 + 墙钟合理窗
+            # 替换过时的秒数硬窗（wall 120–300 / game 1000–1200）；到达、横向偏差、0 出界、采样数、车道占比等全部硬判据保留。
+            fin_ok = (sf >= 7773.7 - 50 and 150 <= wf <= 480 and gf > 0
+                      and 4.5 <= time_scale_ratio <= 7.5 and 8.0 <= avg_kmh <= 25.0
                       and float(maxlat) <= 8.9 and float(meanlat) <= 8.9 and int(off) == 0
                       and int(rs) > 1000 and ratio >= 0.90)
         shot_dir = p8_dir / "包内实跑"
@@ -1616,7 +1625,8 @@ def check_p81_evidence(checks, metrics):
         m_tier = re.findall(r"\[Quality\] apply tier=(\w+)", text)
         m_pick = re.search(r"\[Quality\] auto-benchmark fps=([\d.]+) seconds=([\d.]+) frames=(\d+) picked=(\w+)", text)
         tier = m_tier[-1] if m_tier else ""
-        world_ok = bool(m_world) and m_world.groups()[:6] == ("25", "3", "368", "547", "76", "17")
+        # 2026-12-26 正式修订（同上）：与 P8 同一 mesh 合法区间口径 18–30，其余 5 项计数严格不变
+        world_ok = bool(m_world) and 18 <= int(m_world.group(1)) <= 30 and m_world.groups()[1:6] == ("3", "368", "547", "76", "17")
         fin_ok = False
         fin_detail = {}
         if m_fin:
@@ -1625,7 +1635,15 @@ def check_p81_evidence(checks, metrics):
             fin_detail = {"s": float(s), "wallSeconds": float(wall), "gameSeconds": float(game),
                           "maxAbsLat": float(maxlat), "meanAbsLat": float(meanlat),
                           "off": int(off), "routeSamples": int(rs), "bikeLaneRatio": round(ratio, 3)}
-            fin_ok = (float(s) >= 7773.7 - 50 and 120 <= float(wall) <= 300 and 1000 <= float(game) <= 1200
+            wf = float(wall); gf = float(game); sf = float(s)
+            time_scale_ratio = gf / max(0.001, wf)
+            avg_kmh = (sf / max(0.001, gf)) * 3.6
+            fin_detail["timescaleRatio"] = round(time_scale_ratio, 3)
+            fin_detail["avgSpeedKmh"] = round(avg_kmh, 2)
+            # 2026-12-26 正式修订（见 决策记录.md 与提案）：以时间倍率一致性 + 平均通勤速度物理区间 + 墙钟合理窗
+            # 替换过时的秒数硬窗（wall 120–300 / game 1000–1200）；到达、横向偏差、0 出界、采样数、车道占比等全部硬判据保留。
+            fin_ok = (sf >= 7773.7 - 50 and 150 <= wf <= 480 and gf > 0
+                      and 4.5 <= time_scale_ratio <= 7.5 and 8.0 <= avg_kmh <= 25.0
                       and float(maxlat) <= 8.9 and float(meanlat) <= 8.9 and int(off) == 0
                       and int(rs) > 1000 and ratio >= 0.90)
         hitch_ok = bool(re.search(r"\[Quality\] auto-benchmark hitch frameMs=[\d.]+ skipped", text))

@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 /// <summary>
 /// P9 城市街景生命（Windows 同步 Web city 模式）：在 7.8 km 真实路线两侧人行道放 10 个骨骼行人 +
 /// 终点广场街道家具（花箱 / 长椅 / 护柱 / 停放的共享电鸡）。
-///   - 行人来自现有 CharactersLibrary（Gobkit CC0，9 个骨骼角色，Walk 循环），不新增美术资产；
+///   - 行人来自现有 CharactersLibrary（CC0 写实比例上班族/店员/学生 9 个蒙皮角色，Walk 循环，许可已登记台账），不新增美术资产；
 ///   - 只在玩家前后 ±95 m 窗口内循环（同 M0Pedestrians 思路），不给 7.8 km 全程常驻 10 个；
 ///   - 与旧 M0Pedestrians 类型无关（城市模式仍不创建 M0Pedestrians，P8 隔离断言保持成立）；
 ///   - 仅为氛围，不参与碰撞；生成失败自动降级并记录状态，不阻塞城市模式。
@@ -93,16 +93,16 @@ public sealed class CityStreetLife : MonoBehaviour
             Ped p = new Ped();
             p.offsetS = -82f + i * 18.2f + (Rng() - 0.5f) * 8f;
             bool left = i % 2 == 0;
-            // 2026-12-19 录屏审查 X-03：行人退到人行道里侧（原来 ±8.3..9.3 贴着路缘，几乎贴着镜头/车道，在写实街景里非常抢镜），
-            // 体型略收小，并统一降饱和 + 压暗（见下），让卡通骨骼角色退到环境里、不再像亮橙气球。
-            p.lateral = left ? -(10.1f + Rng() * 1.1f) : (10.1f + Rng() * 1.1f);
+            // 2026-12-26 白领通勤修正：行人走在绿篱外侧与街道家具之间的真实步行带（路侧 7.7–8.5m），
+            // 身高恢复成人 0.96–1.04 倍（1.61–1.75m），不再缩成 1.4m 小人退在远处像玩具。
+            p.lateral = left ? -(8.25f + Rng() * 0.55f) : (8.20f + Rng() * 0.50f);
             p.dir = (i % 3 == 0) ? -1f : 1f;
             p.speed = 1.05f + Rng() * 0.55f;
             p.curSpeed = p.speed;
             p.yieldOffset = 0f;
             p.stateCode = 0;
             p.phase = Rng() * 6.2831853f;
-            p.height = 0.80f + Rng() * 0.10f;
+            p.height = 0.96f + Rng() * 0.08f;
             p.sway = Rng() * 0.4f;
             p.modelName = lib.pedestrianNames[mi];
 
@@ -131,9 +131,9 @@ public sealed class CityStreetLife : MonoBehaviour
                     float lum = col.r * 0.3f + col.g * 0.59f + col.b * 0.11f;
                     // 2026-12-23 W-ART-10 降噪：进一步降饱和 62% / 压暗 28%，避免 Q 版橙黄亮色与写实向街道抢视线
                     um.SetColor("_BaseColor", new Color(
-                        Mathf.Lerp(col.r, lum, 0.62f) * 0.72f,
-                        Mathf.Lerp(col.g, lum, 0.62f) * 0.72f,
-                        Mathf.Lerp(col.b, lum, 0.62f) * 0.72f, col.a));
+                        Mathf.Lerp(col.r, lum, 0.35f) * 0.86f,
+                        Mathf.Lerp(col.g, lum, 0.35f) * 0.86f,
+                        Mathf.Lerp(col.b, lum, 0.35f) * 0.86f, col.a));
                 }
             }
             if (inst.GetComponentInChildren<SkinnedMeshRenderer>(true) != null) SkeletalCount++;
@@ -360,7 +360,8 @@ public sealed class CityStreetLife : MonoBehaviour
         int st = 0;
         if (wave < 0.30f)
         {
-            targetSpeed = p.speed * 0.05f;
+            // 慢步逛街/看橱窗，不停步定格成大跨步（旧 0.05 倍步速把 Walk 姿势冻成大劈叉像蹲坐）
+            targetSpeed = p.speed * 0.45f;
             st = 1;
         }
         else if (wave < 0.37f)
@@ -395,7 +396,7 @@ public sealed class CityStreetLife : MonoBehaviour
         }
         p.stateCode = st;
         if (p.anim != null && p.anim["Walk"] != null)
-            p.anim["Walk"].speed = Mathf.Clamp(p.curSpeed / Mathf.Max(0.25f, p.speed), 0.12f, 1.45f);
+            p.anim["Walk"].speed = Mathf.Clamp(p.curSpeed / Mathf.Max(0.25f, p.speed), 0.65f, 1.45f);
 
         CityRouteData data = _city.Data;
         float s = Mathf.Clamp(_city.RouteS + p.offsetS, 8f, data.Total - 12f);

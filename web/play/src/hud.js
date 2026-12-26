@@ -1,4 +1,4 @@
-import { formatClock, ROUTE, sectionAt, LONG_LEGS } from './sim.js';
+import { formatClock, ROUTE, sectionAt, LONG_LEGS, LONG_ROUTE_SEGMENTS } from './sim.js';
 import { WEATHER_LABELS } from './config.js';
 import { LEGACY_META } from './climate.js';
 
@@ -11,7 +11,7 @@ export function createHud(cfg) {
     speed: $('speed'), batteryBar: $('battery-bar'), batteryVal: $('battery-val'),
     statusBar: $('status-bar'), statusVal: $('status-val'), wallet: $('wallet'),
     clock: $('clock'), weatherName: $('weather-name'), routeFill: $('route-fill'),
-    routePos: $('route-pos'), routeDest: $('route-dest'), routeZone: $('route-zone'), routeHint: $('route-hint'), routeTitle: $('route-title'), pushBadge: $('push-badge'), eco: $('eco-badge'),
+    routePos: $('route-pos'), routeDest: $('route-dest'), routeZone: $('route-zone'), routeChapterPrefix: $('route-chapter-prefix'), routeHint: $('route-hint'), routeTitle: $('route-title'), pushBadge: $('push-badge'), eco: $('eco-badge'),
     banner: $('event-banner'), evCat: $('event-cat'), evName: $('event-name'), evTimer: $('event-timer'),
     evTitle: $('event-title'), evDesc: $('event-desc'), evChoices: $('event-choices'), evMicroFeedback: $('event-micro-feedback'),
     toast: $('toast'), flash: $('flash'),
@@ -171,9 +171,11 @@ export function createHud(cfg) {
       if (!el.shopPrompt) return;
       if (!spot) { el.shopPrompt.classList.add('hidden'); return; }
       el.shopPrompt.classList.remove('hidden');
-      if (el.shopPrompt.dataset.spot !== spot.id) {
-        el.shopPrompt.dataset.spot = spot.id;
-        el.shopPrompt.innerHTML = `<kbd>E</kbd><span>进店看看 ${spot.name} · ${spot.item} ¥${spot.cost} 起（心态 +${spot.status}）</span>`;
+      const isTouchP = document.body.classList.contains('touch');
+      const cacheKey = spot.id + (isTouchP ? '|t' : '|k');
+      if (el.shopPrompt.dataset.spot !== cacheKey) {
+        el.shopPrompt.dataset.spot = cacheKey;
+        el.shopPrompt.innerHTML = `<kbd>${isTouchP ? '点' : 'E'}</kbd><span>进店看看 ${spot.name} · ${spot.item} ¥${spot.cost} 起（心态 +${spot.status}）</span>`;
       }
       if (pos) {
         // 迭代 4：气泡锚定门头（bottom 由箭头指向投影点，不再贴在路中央/车尾）
@@ -195,7 +197,10 @@ export function createHud(cfg) {
       const shopBatteryNow = arguments.length > 1 && typeof arguments[1] === 'number' ? arguments[1] : 0;
       const s = choice.shop;
       el.shopName.textContent = s.name;
-      el.shopDesc.textContent = `${choice.options.length - 1} 种可选 · 可买吃食也可在下方换电柜付费换电（¥8 回满，按 B 键）。停车慢慢选。`;
+      const isTouchS = document.body.classList.contains('touch');
+      el.shopDesc.textContent = isTouchS
+        ? `${choice.options.length - 1} 种可选 · 可买吃食也可在下方换电柜付费换电（¥8 回满，点下方换电按钮）。停车慢慢选。`
+        : `${choice.options.length - 1} 种可选 · 可买吃食也可在下方换电柜付费换电（¥8 回满，按 B 键）。停车慢慢选。`;
       el.shopChoices.innerHTML = choice.options.map((o, i) => `<button class="shop-choice" data-shop-choice="${i}"><span><strong>${o.label}</strong><small>${o.desc}</small></span><b>${o.cost ? '¥' + o.cost : '不买'}</b></button>`).join('');
       el.shopChoices.querySelectorAll('[data-shop-choice]').forEach(b => b.addEventListener('click', () => fire('shopChoose', Number(b.dataset.shopChoice))));
       // 店铺换电柜按钮放在 #shop-choices 容器外，避免改变商品选项数量选择器；支持键盘 B 键或点击
@@ -209,7 +214,9 @@ export function createHud(cfg) {
         el.shopChoices.insertAdjacentElement('afterend', sb);
       }
       const sbEl = el.shopScreen ? el.shopScreen.querySelector('#btn-shop-swap') : null;
-      if (sbEl) sbEl.textContent = `换电柜换电（回满 100% · ¥8 · 按 B 键） · 当前电量 ${Math.round(shopBatteryNow)}%`;
+      if (sbEl) sbEl.textContent = document.body.classList.contains('touch')
+        ? `换电柜换电（点这里回满 100% · ¥8） · 当前电量 ${Math.round(shopBatteryNow)}%`
+        : `换电柜换电（回满 100% · ¥8 · 按 B 键） · 当前电量 ${Math.round(shopBatteryNow)}%`;
       const wasHidden = el.shopScreen.classList.contains('hidden');
       el.shopScreen.classList.remove('hidden');
       if (wasHidden) { try { const f = el.shopChoices.querySelector('button'); if (f) f.focus({ preventScroll: true }); } catch (e) {} }
@@ -265,14 +272,20 @@ export function createHud(cfg) {
       const totalDist = Math.max(1, st.totalDistance || ROUTE.length);
       const pct = Math.max(0, Math.min(100, (st.distance / totalDist) * 100));
       el.routeFill.style.width = `${pct}%`;
-      el.routePos.textContent = `${Math.round(st.distance)} m`;
+      el.routePos.textContent = st.long ? `${(st.distance / 1000).toFixed(2)} km` : `${Math.round(st.distance)} m`;
       if (el.routeDest) {
-        const destText = `${Math.round(totalDist)} m`;
+        const destText = st.long ? `距白石洲 ${(Math.max(0, totalDist - st.distance) / 1000).toFixed(2)} km` : `${Math.round(totalDist)} m`;
         if (el.routeDest.textContent !== destText) el.routeDest.textContent = destText;
       }
       const sec = sectionAt(st.z, st.long);
-      if (el.routeZone) el.routeZone.textContent = st.long ? `第 ${st.leg}/${st.totalLegs} 段 · ${sec.id} ${sec.name}` : `${sec.id} ${sec.name}`;
-      if (el.routeTitle) el.routeTitle.textContent = st.long ? '车公庙 → 白石洲城中村' : '科苑路 → 白石洲城中村';
+      const legIdx = Math.max(0, Math.min((LONG_ROUTE_SEGMENTS || []).length - 1, (st.leg || 1) - 1));
+      const seg = LONG_ROUTE_SEGMENTS && LONG_ROUTE_SEGMENTS[legIdx];
+      if (el.routeChapterPrefix) el.routeChapterPrefix.textContent = st.long ? `第 ${st.leg}/${st.totalLegs || 6} 段` : '第一章 · 下班回家';
+      if (el.routeZone) el.routeZone.textContent = st.long ? `${sec.id} ${sec.name}` : `${sec.id} ${sec.name}`;
+      if (el.routeTitle) {
+        const segName = seg && seg.segName ? seg.segName.replace(/\s*·\s*/g, ' · ') : (sec.name || '下班回家');
+        el.routeTitle.textContent = st.long ? segName : '科苑路 → 白石洲城中村';
+      }
       if (el.routeHint) el.routeHint.textContent = sec.hint || '';
       if (el.pushBadge) el.pushBadge.classList.toggle('on', !!st.pushing);
       if (weatherRule && weatherRule.combo) {
@@ -349,7 +362,7 @@ export function createHud(cfg) {
         el.evMicroFeedback.hidden = !show;
         if (show) el.evMicroFeedback.textContent = banner.microFeedback
           ? `回应：${banner.microFeedback}`
-          : `微应对（按 1–${mrs.length} 或点击，不改事件结果）`;
+          : (document.body.classList.contains('touch') ? '点击上方按钮回应 · 不改事件结果' : `微应对（按 1–${mrs.length} 或点击，不改事件结果）`);
       }
     },
     hideEvent() {

@@ -6,7 +6,8 @@ export function createRouteMap({ districts, shops, totalLength, endZ }) {
   const LANDMARKS = ['彩田立交', '人行天桥', '华强北牌坊', '积水涵洞·高基', '夜市牌坊', '村口大榕树'];
   const nodeShopDist = (shop) => Math.max(0, Math.min(totalLength, 42 - shop.z));
   let visible = false;
-  let collapsed = false;
+  // 触屏默认收起小地图卡片（仍计 visible=true 兼容路线契约），用户点「地图」或 T 再展开悬浮查看。
+  let collapsed = document.body.classList.contains('touch');
   let lastInfo = null;
 
   const el = document.createElement('aside');
@@ -18,7 +19,7 @@ export function createRouteMap({ districts, shops, totalLength, endZ }) {
       <div><b>全程地图</b><span class="rm-sub">5.6 km · 6 街区连续路线</span></div>
       <button type="button" id="rm-toggle" class="rm-toggle" title="收起/展开地图 (T)" aria-label="收起或展开地图">收起</button>
     </div>
-    <canvas id="rm-canvas" width="640" height="336"></canvas>
+    <canvas id="rm-canvas" width="504" height="140"></canvas>
     <div class="rm-foot"><span id="rm-pos">0.00 / 5.62 km</span><span id="rm-landmark">—</span></div>
     <div class="rm-legend"><span><i class="rm-dot done"></i>已过</span><span><i class="rm-dot cur"></i>当前</span><span><i class="rm-dot next"></i>前方</span><span><i class="rm-dot shop"></i>店铺</span></div>`;
   document.body.appendChild(el);
@@ -36,17 +37,37 @@ export function createRouteMap({ districts, shops, totalLength, endZ }) {
   };
   btn.addEventListener('click', (e) => { e.stopPropagation(); setCollapsed(!collapsed); });
   const hudMapBtn = document.getElementById('btn-map');
-  if (hudMapBtn) hudMapBtn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+  if (hudMapBtn) hudMapBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (document.body.classList.contains('touch')) {
+      // 触屏按钮「地图」：直接切换悬浮地图可见（与骑行暂停无关，避免改变玩法状态）
+      el.classList.toggle('rm-touch-open');
+      const on = el.classList.contains('rm-touch-open');
+      btn.textContent = on ? '收起' : '展开';
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      hudMapBtn.classList.toggle('active', on);
+      if (on && lastInfo) draw(lastInfo);
+      return;
+    }
+    toggle();
+  });
   window.addEventListener('keydown', (ev) => {
     if (ev.code !== 'KeyT' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const t = ev.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
-    if (visible) toggle();
+    if (!visible) return;
+    if (document.body.classList.contains('touch')) {
+      const on = !el.classList.contains('rm-touch-open');
+      el.classList.toggle('rm-touch-open', on);
+      if (on && lastInfo) draw(lastInfo);
+      return;
+    }
+    toggle();
   });
 
-  // 一条横贯 560×150 视野的连续 S 形路带（左上车公庙 → 右下白石洲），上下留足标签空间不重叠
+  // 真实东西向走廊走向：近似一路向西的缓弧线（左车公庙 → 右白石洲），不再画成与实际直路割裂的假 S 弯。
   const ctrl = [
-    [58, 238], [126, 214], [194, 146], [262, 170], [330, 126], [398, 150], [462, 118], [530, 140], [594, 116]
+    [44, 74], [122, 70], [200, 66], [282, 66], [364, 62], [428, 60], [486, 56]
   ];
   const ctrlPts = new Float32Array(ctrl.length * 2);
   ctrl.forEach((p, i) => { ctrlPts[i * 2] = p[0]; ctrlPts[i * 2 + 1] = p[1]; });
@@ -109,64 +130,41 @@ export function createRouteMap({ districts, shops, totalLength, endZ }) {
     lastInfo = info;
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    // 底板与经纬网
-    ctx.fillStyle = 'rgba(10,10,9,0.94)'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(255,255,255,0.045)'; ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    // 路带底
-    drawPolyline(0, 1, 30, 'rgba(0,0,0,0.55)');
-    drawPolyline(0, 1, 22, '#2b2925');
-    // 6 个街区各自着色（未走灰色 → 已走亮色）
+    ctx.fillStyle = '#10100e'; ctx.fillRect(0, 0, W, H);
+    // 道路主线（单条缓弧走廊，按 6 段真实里程比例着色）
+    drawPolyline(0, 1, 18, '#262521');
     for (let i = 0; i < 6; i++) {
       const a = i / 6, b = (i + 1) / 6;
-      const passed = info.progress >= a;
-      drawPolyline(a + 0.004, b - 0.004, 10, passed ? COLORS[i] : hexA(COLORS[i], 0.28));
+      drawPolyline(a + 0.004, b - 0.004, 8, info.progress >= a ? COLORS[i] : hexA(COLORS[i], 0.30));
     }
-    drawPolyline(0, info.progress, 3, '#fff7e6', [8, 10]);
-    // 起点/终点圆点（文字并入节点标签，避免和 1/6 节点重叠）
-    const p0 = pointAt(0), p1 = pointAt(1);
-    ctx.fillStyle = '#f6b51d'; ctx.beginPath(); ctx.arc(p0.x, p0.y, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(p1.x, p1.y, 8, 0, Math.PI * 2); ctx.fill();
-    // 7 家店铺标记（沿路带的垂直偏移）
+    // 店铺小方标（沿路带法线偏移）
     for (const s of info.shops || []) {
-      const t = s.dist / totalLength;
-      const p = pointAt(t);
+      const p = pointAt(s.dist / totalLength);
       const nx = -Math.sin(p.ang), ny = Math.cos(p.ang);
       const side = s.shop.side === 'L' ? -1 : 1;
-      const sx = p.x + nx * 17 * side, sy = p.y + ny * 17 * side;
+      const sx = p.x + nx * 12 * side, sy = p.y + ny * 12 * side;
       ctx.fillStyle = s.visited ? 'rgba(255,255,255,0.22)' : '#fbbf24';
-      ctx.strokeStyle = 'rgba(8,8,7,0.9)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(sx - 5.5, sy - 5.5, 11, 11, 3) : ctx.rect(sx - 5.5, sy - 5.5, 11, 11); ctx.fill(); ctx.stroke();
+      ctx.fillRect(sx - 3.5, sy - 3.5, 7, 7);
     }
-    // 6 个街区节点 + 名称 / 地标（上下交错，字号收紧，避免相邻节点挤在一起）
+    // 6 个站点：全部标签放线上方，2–3 字短标签保证在 504 宽下零重叠且清晰可读
+    const SHORT = ['车公庙', '农林路', '华强北', '侨城东', '沙尾', '白石洲'];
     for (let i = 0; i < 6; i++) {
-      const t = i / 6;
-      const p = pointAt(t);
-      const passed = info.progress >= t;
-      const current = info.leg === i + 1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, current ? 11 : 8, 0, Math.PI * 2);
+      const p = pointAt(i / 6);
+      const passed = info.progress >= i / 6, current = info.leg === i + 1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, current ? 8 : 6, 0, Math.PI * 2);
       ctx.fillStyle = current ? '#fff7e6' : (passed ? COLORS[i] : '#171614');
       ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = current ? COLORS[i] : hexA(COLORS[i], passed ? 1 : 0.65); ctx.stroke();
-      const above = (i % 2 === 0);
-      const name = i === 0 ? '起点 车公庙' : (i === 5 ? '到家 白石洲' : `${i + 1} ${LABELS[i]}`);
-      const ly = p.y + (above ? -31 : 30);
-      label(ctx, name, p.x, ly, current ? COLORS[i] : (passed ? '#e7e0d2' : 'rgba(231,224,210,0.62)'), 'center', current ? 19 : 17);
-      label(ctx, LANDMARKS[i], p.x, ly + (above ? -19 : 18), passed ? 'rgba(231,224,210,0.72)' : 'rgba(231,224,210,0.4)', 'center', 13);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = current ? COLORS[i] : hexA(COLORS[i], passed ? 1 : 0.7); ctx.stroke();
+      label(ctx, SHORT[i], p.x, p.y - 26, current ? COLORS[i] : (passed ? '#efe8da' : 'rgba(231,224,210,0.72)'), 'center', current ? 22 : 20);
+      label(ctx, String(i + 1), p.x, H - 18, current ? COLORS[i] : 'rgba(231,224,210,0.55)', 'center', 18);
     }
-    // 玩家位置：按全程连续里程插值，不吸回节点
+    // 玩家指针
     const pp = pointAt(info.progress);
     ctx.save();
     ctx.translate(pp.x, pp.y); ctx.rotate(pp.ang);
-    ctx.fillStyle = '#fff7e6'; ctx.strokeStyle = '#0c0b0a'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, -8); ctx.lineTo(-4, 0); ctx.lineTo(-8, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff7e6'; ctx.strokeStyle = '#0c0b0a'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(-7, -7); ctx.lineTo(-3, 0); ctx.lineTo(-7, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
-    ctx.beginPath(); ctx.arc(pp.x, pp.y, 18 + (info.pulse || 0) * 8, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(246,181,29,${0.45 - (info.pulse || 0) * 0.3})`; ctx.lineWidth = 3; ctx.stroke();
-    // 顶部信息条
-    const cur = info.leg || 1;
-    label(ctx, `${cur}/6 · ${LABELS[cur - 1]} → ${LANDMARKS[cur - 1]}`, W / 2, 23, '#f2ece0', 'center', 18);
   }
   function hexA(hex, a) {
     const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');

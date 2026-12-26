@@ -243,7 +243,8 @@ function botChooseIndex(sim) {
 {
   const sw = fs.readFileSync(path.join(ROOT, 'web/play/sw.js'), 'utf8');
   const html = fs.readFileSync(path.join(ROOT, 'web/play/index.html'), 'utf8');
-  ck('pwa.cacheVersionBumpedToV17AndCoreIncludesScripts', sw.includes("szdq-web-play-v17") && sw.includes('./src/sim.js') && sw.includes('./src/hud.js'), 'cache=szdq-web-play-v17');
+  // 2026-12-26 正式更新：v17 cache-first 使老访客无法收到新代码，升 v18 且核心壳改 network-first（见 决策记录.md）
+  ck('pwa.cacheVersionBumpedToV18AndNetworkFirstCore', sw.includes("szdq-web-play-v18") && sw.includes('./src/sim.js') && sw.includes('./src/hud.js') && sw.includes("req.mode === 'navigate'") && sw.includes('network-first-v18-core'), 'cache=szdq-web-play-v18');
   ck('dom.microFeedbackElementAnd48pxTouchTargetPresent', html.includes('id="event-micro-feedback"') && html.includes('.ev-micro') && html.includes('min-height: 48px'), 'ev-micro-feedback & min-height:48px');
 }
 

@@ -1,0 +1,52 @@
+{
+  "summary": "Web 端白领通勤审美与触控修复 · ego 实机验证汇总",
+  "finalPass": true,
+  "combinedFinalChecks": {
+    "passed": 14,
+    "total": 14
+  },
+  "preservedHistory": [
+    {
+      "file": "Web-R1-ego-report.json",
+      "pass": false,
+      "passed": 10,
+      "total": 11,
+      "note": "首跑保留原样：city 底栏 11.6px 重叠失败（后修）+ T01 微应对空数组 every 误过项（后改为非空按钮计数复测过）"
+    },
+    {
+      "file": "Web-R1-final-extra.json",
+      "pass": false,
+      "note": "补样式时 CSS 插在 </style> 标签外被浏览器忽略导致首跑失败，证据原样保留"
+    },
+    {
+      "file": "Web-R1-ego-report-v2.json",
+      "pass": true,
+      "passed": 12,
+      "total": 12,
+      "note": "修 city 底栏与非空按钮判据后的合并验证"
+    },
+    {
+      "file": "Web-R1-final-extra-fix2.json",
+      "pass": true,
+      "note": "正确包裹 <style> 后章节卡/toast 与竖屏紧凑事件卡复验通过"
+    }
+  ],
+  "browser": "ego-browser (AMD Radeon 硬件 GPU, 非 lite, autoq=0)",
+  "screenshotsDir": "Web-R1/",
+  "keyChecks": [
+    "web_rain_fx_active",
+    "web_desktop_event_card_right_side_not_covering_center",
+    "web_long_dialogue_portrait_rendered",
+    "web_long_hud_real_district_and_left_compact_map",
+    "web_touch_menu_no_pedals_clickable",
+    "web_touch_play_pedals_visible",
+    "web_touch_pause_hides_pedals",
+    "web_touch_portrait_menu_pedals_hidden_credits_reachable",
+    "web_touch_portrait_hud_zero_overlap_and_44px_buttons",
+    "web_city_hint_clear_of_actions_and_speed_nonvacuous",
+    "web_touch_landscape_micro_event_buttons_nonvacuous",
+    "web_touch_landscape_choice_event_nonvacuous_choices",
+    "web_chapter_card_and_toast_no_overlap",
+    "web_portrait_event_compact_buttons_nonvacuous"
+  ]
+}

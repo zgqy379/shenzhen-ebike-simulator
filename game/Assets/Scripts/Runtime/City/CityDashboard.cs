@@ -28,6 +28,7 @@ public sealed class CityDashboard : MonoBehaviour
     private Renderer _renderer;
     private Transform _plane;
     private Transform _housing;
+    private Transform _stem;
     private Material _mat;
     private Mesh _mesh;
     private float _speedShown = -1f;
@@ -76,10 +77,11 @@ public sealed class CityDashboard : MonoBehaviour
         GameObject planeGo = new GameObject("DashPlane");
         _plane = planeGo.transform;
         _plane.SetParent(transform, false);
-        _plane.localPosition = new Vector3(0f, 1.255f, 0.60f);
-        _plane.localRotation = Quaternion.Euler(18f, 0f, 0f);
+        _plane.localPosition = Vector3.zero;
+        _plane.localRotation = Quaternion.identity;
         _plane.localScale = Vector3.one;
-        _mesh = BuildQuad(0.205f, 0.1025f);
+        // 尺寸贴合原车把仪表壳（原壳宽 0.170m），旧版 0.205m 宽 + 放到 y=1.255 像一块插杆大广告牌。
+        _mesh = BuildQuad(0.138f, 0.069f);
         planeGo.AddComponent<MeshFilter>().sharedMesh = _mesh;
         MeshRenderer mr = planeGo.AddComponent<MeshRenderer>();
         mr.sharedMaterial = _mat;
@@ -94,9 +96,9 @@ public sealed class CityDashboard : MonoBehaviour
         if (col != null) Destroy(col);
         _housing = housingGo.transform;
         _housing.SetParent(transform, false);
-        _housing.localPosition = new Vector3(0f, 1.247f, 0.626f);
-        _housing.localRotation = Quaternion.Euler(18f, 0f, 0f);
-        _housing.localScale = new Vector3(0.222f, 0.114f, 0.032f);
+        _housing.localPosition = Vector3.zero;
+        _housing.localRotation = Quaternion.identity;
+        _housing.localScale = new Vector3(0.150f, 0.081f, 0.012f);
         MeshRenderer hr = housingGo.GetComponent<MeshRenderer>();
         Shader lit = Shader.Find("Universal Render Pipeline/Lit");
         if (lit == null) lit = Shader.Find("Standard");
@@ -115,9 +117,10 @@ public sealed class CityDashboard : MonoBehaviour
         Collider scol = stemGo.GetComponent<Collider>();
         if (scol != null) Destroy(scol);
         stemGo.transform.SetParent(transform, false);
-        stemGo.transform.localPosition = new Vector3(0f, 1.12f, 0.635f);
-        stemGo.transform.localRotation = Quaternion.Euler(12f, 0f, 0f);
-        stemGo.transform.localScale = new Vector3(0.036f, 0.17f, 0.036f);
+        _stem = stemGo.transform;
+        stemGo.transform.localPosition = Vector3.zero;
+        stemGo.transform.localRotation = Quaternion.identity;
+        stemGo.transform.localScale = new Vector3(0.030f, 0.042f, 0.030f);
         stemGo.GetComponent<MeshRenderer>().sharedMaterial = hm;
 
         DrawDisplay(0f, 68f, 18 * 3600 + 20 * 60, false);
@@ -145,8 +148,71 @@ public sealed class CityDashboard : MonoBehaviour
     }
 
     /// <summary>Interaction 每帧调用；只有量化后的读数变了才重绘贴图。</summary>
+    /// <summary>第一人称专属显隐：追尾/电影机位隐藏仪表，避免车把上多一块屏幕。</summary>
+    public void SetVisible3D(bool on)
+    {
+        if (_plane != null && _plane.gameObject.activeSelf != on) _plane.gameObject.SetActive(on);
+        if (_housing != null && _housing.gameObject.activeSelf != on) _housing.gameObject.SetActive(on);
+        if (_stem != null && _stem.gameObject.activeSelf != on) _stem.gameObject.SetActive(on);
+    }
+
+    /// <summary>贴到电鸡原仪表壳表面（模型局部约 (0,1.055,0.46)），朝向骑手眼睛，挂在车把上不悬空。</summary>
+    public void AlignToHandlebar()
+    {
+        if (_plane == null) return;
+        RiderController rc = GetComponentInParent<RiderController>();
+        if (rc == null) rc = FindObjectOfType<RiderController>();
+        Transform vr = rc != null ? rc.visualRoot : null;
+        Vector3 mountW;
+        Quaternion rot;
+        if (vr != null)
+        {
+            Transform steer = FindDeep(vr, "Bone_Steer");
+            Transform mRoot = (steer != null && steer.parent != null) ? steer.parent : vr;
+            mountW = mRoot.TransformPoint(new Vector3(0f, 1.056f, 0.456f));
+            Quaternion rref = Quaternion.LookRotation(FlatDir(vr.forward, Vector3.forward), Vector3.up);
+            rot = rref * Quaternion.Euler(22f, 0f, 0f);
+        }
+        else
+        {
+            mountW = transform.TransformPoint(new Vector3(0f, 1.056f, 0.456f));
+            rot = transform.rotation * Quaternion.Euler(22f, 0f, 0f);
+        }
+        _plane.position = mountW;
+        _plane.rotation = rot;
+        if (_housing != null)
+        {
+            _housing.position = mountW + rot * new Vector3(0f, 0f, 0.0095f);
+            _housing.rotation = rot;
+        }
+        if (_stem != null)
+        {
+            _stem.position = mountW + rot * new Vector3(0f, -0.040f, 0.026f);
+            _stem.rotation = rot * Quaternion.Euler(10f, 0f, 0f);
+        }
+    }
+
+    private static Vector3 FlatDir(Vector3 v, Vector3 fallback)
+    {
+        v.y = 0f;
+        return v.sqrMagnitude > 0.0001f ? v.normalized : fallback;
+    }
+
+    private static Transform FindDeep(Transform root, string name)
+    {
+        if (root == null) return null;
+        foreach (Transform ch in root)
+        {
+            if (ch.name == name) return ch;
+            Transform r = FindDeep(ch, name);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
     public void DrawDisplay(float speedKmh, float batteryPct, int clockSec, bool eco)
     {
+        if (_plane != null && _plane.gameObject.activeSelf) AlignToHandlebar();
         int speedInt = Mathf.Clamp(Mathf.RoundToInt(speedKmh), 0, 99);
         int batInt = Mathf.Clamp(Mathf.RoundToInt(batteryPct), 0, 100);
         int minuteOfDay = ((clockSec % 86400) + 86400) % 86400 / 60;

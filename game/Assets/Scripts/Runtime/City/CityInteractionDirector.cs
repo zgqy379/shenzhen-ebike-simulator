@@ -460,8 +460,15 @@ public sealed class CityInteractionDirector : MonoBehaviour
         if (Dashboard != null && _rider != null)
         {
             float battery = _rider.BatteryPercent;
+            bool fp = _chase != null && _chase.ViewMode == ChaseCamera.ModeFirst && !PhotoMode && !itModalsBlockDash();
+            Dashboard.SetVisible3D(fp);
             Dashboard.DrawDisplay(_rider.SpeedKmh, battery, Mathf.RoundToInt(ClockSec), battery <= 20f);
         }
+    }
+
+    private bool itModalsBlockDash()
+    {
+        return ShopOpen || EncounterModalOpen || JournalOpen || RideComplete;
     }
 
     private void LateUpdate()

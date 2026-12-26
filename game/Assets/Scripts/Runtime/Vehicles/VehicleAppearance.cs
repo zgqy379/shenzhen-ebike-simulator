@@ -15,6 +15,24 @@ public static class VehicleAppearance
 
     private static Material _glass;
     private static Material _ground;
+    public static bool LastAppliedDeliveryBox { get; private set; } = false;
+    public static bool LastDeliveryBoxApplied { get; private set; } = false;
+
+    /// <summary>外层骨骼与内层网格同名 Delivery_Box 双层嵌套：统一处理全部匹配节点，杜绝只关一层或漏掉内层。</summary>
+    public static void SetDeliveryBoxActive(Transform root, bool on)
+    {
+        LastAppliedDeliveryBox = on;
+        LastDeliveryBoxApplied = true;
+        if (root == null) return;
+        Transform[] all = root.GetComponentsInChildren<Transform>(true);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (all[i] == null) continue;
+            string n = all[i].name;
+            if (n == "Delivery_Box" || n == "Delivery_Box_SF3D")
+                if (all[i].gameObject.activeSelf != on) all[i].gameObject.SetActive(on);
+        }
+    }
 
     public static int Apply(Transform visualRoot, VehicleEntry spec)
     {
@@ -47,8 +65,7 @@ public static class VehicleAppearance
         }
 
         // 餐箱：复用 prefab 自带 Delivery_Box 节点。
-        Transform box = FindDeep(visualRoot, "Delivery_Box");
-        if (box != null) box.gameObject.SetActive(spec.deliveryBox);
+        SetDeliveryBoxActive(visualRoot, spec.deliveryBox);
 
         Material paintMat = bodyRenderer != null ? bodyRenderer.sharedMaterial : null;
         Material darkMat = darkRenderer != null ? darkRenderer.sharedMaterial : paintMat;

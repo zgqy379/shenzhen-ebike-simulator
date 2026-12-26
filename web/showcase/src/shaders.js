@@ -192,8 +192,8 @@ export const ROAD_SHADER = {
       float wx2 = (vWorldPos.x - 4.1) / 0.85;
       float wheelTrack = exp(-wx * wx) + exp(-wx2 * wx2);
       float puddleRaw = n1 * 0.82 + n2 * 0.28 + gutter * 0.34 + wheelTrack * 0.08;
-      float puddle = smoothstep(0.50, 0.67, puddleRaw) * smoothstep(0.12, 0.72, wet);
-      puddle = clamp(puddle + gutter * 0.42 * smoothstep(0.25, 0.8, wet), 0.0, 1.0);
+      float puddle = smoothstep(0.58, 0.75, puddleRaw) * smoothstep(0.14, 0.76, wet);
+      puddle = clamp(puddle + gutter * 0.36 * smoothstep(0.30, 0.85, wet), 0.0, 1.0);
 
       // ---- 法线与粗糙度 ----
       vec3 nm1 = texture2D(tNormal, uvN).xyz * 2.0 - 1.0;
@@ -272,10 +272,11 @@ export const ROAD_SHADER = {
       }
 
       vec3 col = albedo * (uAmbient + diff * 0.62);
-      col += spec * (0.025 + wet * (0.30 + 0.52 * puddle)) * 0.5;
+      // 非水洼区域保持湿沥青颗粒的哑光散射，只有低洼积水与车辙处形成清晰镜面：破「整条街泡成镜子湖」
+      col += spec * (0.02 + wet * (0.12 + 0.62 * puddle)) * 0.5;
 
-      float reflWeight = wet * mix(0.20, 1.0, puddle) * mix(0.42, 1.0, fres) * uReflectStrength;
-      col += refl * reflWeight * 1.12;
+      float reflWeight = wet * mix(0.035, 1.0, puddle) * mix(0.28, 1.0, fres) * uReflectStrength;
+      col += refl * reflWeight * 1.06;
 
       // 极轻微水膜散射（让深处不是死黑）
       col += uAmbient * wet * 0.035 * (0.4 + puddle);

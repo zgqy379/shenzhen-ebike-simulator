@@ -1,0 +1,26 @@
+{
+  "windows": {
+    "dir": "D:/szdq-work-build/win-final-dist",
+    "dllSha256": "5ac39ddbddb2e0003773b234242f72c176d71587714bd7aecb5f84f1945dc31f",
+    "touchProbe": "11/11",
+    "pcProbe": "10/10",
+    "formalGateStatic": "13/13"
+  },
+  "android": {
+    "apk": "D:/szdq-work-build/final-apk/ShenzhenEbikeSim-final-arm64-x86_64.apk",
+    "apkSha256": "a3ae7d67c28e16bdcf7d32570a6e7d4151097bf26df99c989fe0331ee19d0d52",
+    "officialTouchGate": "12/12 PASS",
+    "inAppProbe": "11/11 PASS",
+    "foldLandscape4x3": "fill 0.9977",
+    "foldLandscape21x9": "fill 0.9982",
+    "restartBubble": false
+  },
+  "harmonyOS": {
+    "unsignedHapSha256": "81e125a442df70e042d554722c11f7a0cf6ef28189293703d04e18de2e7ccd69",
+    "signedHapSha256": "912cd0b09cf97caf907ff61a299f8a8bffe3f47137033c532fdcaa5bc2ff48db",
+    "offlineVerifyApp": "verify-app success (hap-sign-tool)",
+    "install": "install bundle successfully",
+    "emulatorTouchVerify": "PASS (geo overlaps=[], edgeDown1=16, maxSpeedKmh=15.0, pidAlive=true)"
+  },
+  "flagshipUsbBat": "D:\\szdq-work-build\\旗舰真机USB门禁-双击运行.cmd"
+}

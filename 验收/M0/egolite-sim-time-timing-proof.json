@@ -1,0 +1,22 @@
+{
+  "s3MaxSpeedSimTime": {
+    "speedKmh": 25,
+    "section": "S3",
+    "pass": true
+  },
+  "r01MotorLaneSimTime": {
+    "ev": {
+      "id": "R01",
+      "kind": "choice"
+    },
+    "pass": true
+  },
+  "cityReturnRoute": {
+    "midReturning": true,
+    "midLateral": 37.72,
+    "finalLateral": 6.9,
+    "finalOffRoute": false,
+    "finalReturning": false,
+    "pass": true
+  }
+}

@@ -1333,10 +1333,10 @@ function buildScooter(aniso) {
     metal: new THREE.MeshStandardMaterial({ color: 0x7f8893, roughness: 0.3, metalness: 0.9, envMapIntensity: 1.4 }),
     darkMetal: new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.36, metalness: 0.88, envMapIntensity: 1.3 }),
     skin: new THREE.MeshStandardMaterial({ color: 0xc58f6c, roughness: 0.68 }),
-    jacket: new THREE.MeshStandardMaterial({ color: 0x2a4258, roughness: 0.74 }),
+    jacket: new THREE.MeshStandardMaterial({ color: 0xebe8df, roughness: 0.80 }), // 兜底骑手也统一白衬衫
     jacketDark: new THREE.MeshStandardMaterial({ color: 0x1c2a38, roughness: 0.78 }),
     pants: new THREE.MeshStandardMaterial({ color: 0x222730, roughness: 0.82 }),
-    helmet: new THREE.MeshPhysicalMaterial({ color: 0x252d37, roughness: 0.36, metalness: 0.28, clearcoat: 0.55, clearcoatRoughness: 0.22, envMapIntensity: 1.5 }),
+    helmet: new THREE.MeshPhysicalMaterial({ color: 0xd3d6d8, roughness: 0.48, metalness: 0.08, clearcoat: 0.22, clearcoatRoughness: 0.30, envMapIntensity: 1.0 }), // 主角设定浅灰头盔
     visor: new THREE.MeshPhysicalMaterial({ color: 0x05080c, roughness: 0.05, metalness: 0.75, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 2.4 }),
     reflect: new THREE.MeshStandardMaterial({ color: 0xd7ef45, roughness: 0.44, metalness: 0.05, emissive: 0x2f3a08, emissiveIntensity: 0.7 }),
     mirror: new THREE.MeshStandardMaterial({ color: 0x8b98a6, roughness: 0.08, metalness: 1.0, envMapIntensity: 1.8 }),
@@ -1539,6 +1539,30 @@ function buildScooter(aniso) {
 
   group.userData = { wheels: [wf, wr], boxAnchor, mats, shield, screen, rider, walker, walkParts: { armL, legL, legR }, mirrors, helmetRig };
   return group;
+}
+
+function attachCommuterBag(anchor) {
+  if (!anchor) return null;
+  const g = new THREE.Group(); g.name = 'commuter-office-tailbag';
+  const fabric = new THREE.MeshStandardMaterial({ color: 0x2b313a, roughness: 0.88, metalness: 0.02 });
+  const trim = new THREE.MeshStandardMaterial({ color: 0x171a1f, roughness: 0.65, metalness: 0.05 });
+  const refl = new THREE.MeshStandardMaterial({ color: 0xc9d1d6, roughness: 0.35, metalness: 0.25 });
+  // 小号商务通勤尾包（约 30×22×22 cm，比外卖方箱小一圈，柔和倒角观感用分层盒实现）
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.21, 0.23), fabric); body.position.set(0, 0.115, 0); body.castShadow = true; body.receiveShadow = true; g.add(body);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.035, 0.20), fabric); top.position.set(0, 0.232, -0.005); g.add(top);
+  const bottom = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.018, 0.22), trim); bottom.position.set(0, 0.012, 0); g.add(bottom);
+  // 手提带 + 两侧织带 + 反光细条
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.016, 0.024), trim); handle.position.set(0, 0.262, 0); g.add(handle);
+  for (const s of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.028, 0.022), trim); post.position.set(s * 0.055, 0.25, 0); g.add(post);
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.20, 0.006), trim); strap.position.set(s * 0.095, 0.115, 0.117); g.add(strap);
+  }
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.016, 0.006), refl); stripe.position.set(0, 0.15, 0.118); g.add(stripe);
+  anchor.add(g);
+  anchor.userData.loaded = true;
+  anchor.userData.kind = 'commuter-top-bag';
+  anchor.userData.size = new THREE.Vector3(0.30, 0.26, 0.23);
+  return g;
 }
 
 async function attachDeliveryBox(anchor, aniso) {
@@ -1756,15 +1780,15 @@ function buildRain(scene) {
     off[i * 3 + 1] = rnd() * 26;
     off[i * 3 + 2] = (rnd() - 0.5) * 46;
     spd[i] = 16 + rnd() * 12;
-    size[i * 2] = 0.011 + rnd() * 0.017;
-    size[i * 2 + 1] = 0.32 + rnd() * 0.55;
+    size[i * 2] = 0.008 + rnd() * 0.009; // 雨丝更细（0.8–1.7cm）
+    size[i * 2 + 1] = 0.16 + rnd() * 0.20; // 长度收到 16–36cm，去掉超光速白棍感（实例数与 draw call 不变）
   }
   g.setAttribute('aOffset', new THREE.InstancedBufferAttribute(off, 3));
   g.setAttribute('aSpeed', new THREE.InstancedBufferAttribute(spd, 1));
   g.setAttribute('aSize', new THREE.InstancedBufferAttribute(size, 2));
   g.instanceCount = N;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uHeight: { value: 26 }, uWind: { value: 0.11 }, uColor: { value: new THREE.Color(0x9fb6d6) }, uOpacity: { value: 0.5 } },
+    uniforms: { uTime: { value: 0 }, uHeight: { value: 26 }, uWind: { value: 0.11 }, uColor: { value: new THREE.Color(0x8fa4bc) }, uOpacity: { value: 0.5 } },
     vertexShader: RAIN_VERT, fragmentShader: RAIN_FRAG, transparent: true, depthWrite: false,
     blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, fog: false
   });
@@ -1871,7 +1895,7 @@ export async function buildWorld(scene, renderer, { aniso = 4, street = 'showcas
   hero.position.set(-7.15, 0.0, -5.2);
   hero.rotation.y = 0.025;
   scene.add(hero);
-  await attachDeliveryBox(hero.userData.boxAnchor, aniso);
+  attachCommuterBag(hero.userData.boxAnchor); // 主角是下班白领：车尾挂小巧深色通勤包，不背外卖方餐箱（SF3D 外卖箱仍保留给停放外卖车/外卖员）
 
   // 大灯光晕
   const headHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe4b8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
@@ -1963,15 +1987,15 @@ export async function buildWorld(scene, renderer, { aniso = 4, street = 'showcas
     hemi.color.set(preset.hemi.sky); hemi.groundColor.set(preset.hemi.ground); hemi.intensity = preset.hemi.intensity;
     skyline.mat.color.setScalar(preset.skylineTint);
     // 窗 / 店内 / 招牌
-    buildings.windowMat.emissiveIntensity = preset.windowGlow;
+    buildings.windowMat.emissiveIntensity = preset.windowGlow * 0.44; // 抑制窗户整格过曝成纯白灯箱，保留室内层次
     buildings.windowMat.color.setScalar(preset.windowBase);
     for (const k of SHOP_KINDS) {
       const m = buildings.shopMats[k];
-      const s = preset.shopGlow * (k === 'shutter' ? 0.24 : 1.0);
+      const s = preset.shopGlow * (k === 'shutter' ? 0.24 : 1.0) * 0.76;
       m.color.setScalar(s);
     }
     for (const m of buildings.signMats) {
-      m.uniforms.uIntensity.value = m.userData.baseIntensity * preset.neon;
+      m.uniforms.uIntensity.value = m.userData.baseIntensity * preset.neon * 0.78; // 收住霓虹字笔画，不再被 bloom 糊成白条
       m.uniforms.uFogColor.value.set(preset.fog.color);
       m.uniforms.uFogDensity.value = preset.fog.density;
     }
@@ -2008,7 +2032,7 @@ export async function buildWorld(scene, renderer, { aniso = 4, street = 'showcas
     // 主角大灯材质亮度
     hero.userData.mats.head.color.setRGB(preset.hero.lampR, preset.hero.lampG, preset.hero.lampB);
     // 雨 / 雾 / 水面
-    rain.mat.uniforms.uOpacity.value = preset.rain * 0.46;
+    rain.mat.uniforms.uOpacity.value = preset.rain * 0.25; // 收敛雨丝亮度，不靠加色高光抢视线
     rain.mesh.visible = preset.rain > 0.01;
     rain.mat.uniforms.uWind.value = preset.wind ?? 0.11;
     ripples.mat.uniforms.uOpacity.value = preset.rain * 0.34;

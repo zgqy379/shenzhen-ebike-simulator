@@ -267,7 +267,7 @@ public sealed class CityMainlineDirector : MonoBehaviour
     }
 
     // 可见车流 / 行人碰撞判定（修复旧 CityTrafficEnhancer「不参与碰撞与判定」的穿模生态）：
-    // 机动车道在 lateral<=3.0，行人道在 lateral≈±10.1，循迹车走非机动车道中心 lateral≈5.05 正常不会撞；
+    // 机动车道在 lateral<=3.0，行人道在 lateral≈±8.2–8.8，循迹车走非机动车道中心 lateral≈5.05 正常不会撞；
     // 玩家主动骑进机动车道或冲上人行道撞车/撞人会被真实拦停、记摔车、扣心态。
     private void CheckDynamicEntityCollisions()
     {

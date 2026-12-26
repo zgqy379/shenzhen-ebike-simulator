@@ -25,7 +25,11 @@ public class M0TouchControls : MonoBehaviour
     private static M0TouchControls _instance;
     private static bool _forceTouchCmd;
 
+    public static bool LayerActive { get; private set; }
+    public static bool IsTouchModeForUi() { return Application.isMobilePlatform || _forceTouchCmd || HasCommandLineArg("-m0-touch-on"); }
+
     private Texture2D _solidTex;
+    private Texture2D _roundTex;
     private Font _font;
     private GUIStyle _labelStyle;
     private bool _loggedReady;
@@ -75,6 +79,7 @@ public class M0TouchControls : MonoBehaviour
         for (int y = 0; y < 2; y++) for (int x = 0; x < 2; x++) _solidTex.SetPixel(x, y, Color.white);
         _solidTex.Apply();
 
+        _roundTex = MakeRoundTex(64, 18);
         _font = GetCjkFont();
         M0TouchState.ControlsVisible = true;
         M0TouchState.ResetInput();
@@ -108,8 +113,10 @@ public class M0TouchControls : MonoBehaviour
             _instance = null;
             M0TouchState.ControlsVisible = false;
             M0TouchState.ResetInput();
+            LayerActive = false;
         }
         if (_solidTex != null) Destroy(_solidTex);
+        if (_roundTex != null) Destroy(_roundTex);
     }
 
     private bool ShouldShowLayer()
@@ -135,27 +142,69 @@ public class M0TouchControls : MonoBehaviour
         M0TouchState.ResetInput();
     }
 
+    private static Texture2D MakeRoundTex(int n, int radius)
+    {
+        Texture2D t = new Texture2D(n, n, TextureFormat.RGBA32, false);
+        t.name = "TouchPadRoundedTex";
+        t.wrapMode = TextureWrapMode.Clamp;
+        t.filterMode = FilterMode.Bilinear;
+        Color32[] px = new Color32[n * n];
+        for (int y = 0; y < n; y++)
+        {
+            for (int x = 0; x < n; x++)
+            {
+                float dx = Mathf.Max(radius - (x + 0.5f), Mathf.Max(0f, (x + 0.5f) - (n - radius)));
+                float dy = Mathf.Max(radius - (y + 0.5f), Mathf.Max(0f, (y + 0.5f) - (n - radius)));
+                float d = Mathf.Sqrt(dx * dx + dy * dy);
+                float a = Mathf.Clamp01(radius - d + 0.5f);
+                px[y * n + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+            }
+        }
+        t.SetPixels32(px);
+        t.Apply(false, false);
+        t.hideFlags = HideFlags.HideAndDontSave;
+        return t;
+    }
+
+    /// <summary>
+    /// 2026-12-26 白领真实通勤触控布局：统一右下油刹组、中下偏左转向键（让开左下速度表）、
+    /// 油门上方窄胶囊「进店」；所有键与顶部中央「自动领航」胶囊（CityHud.AutoPilotRect）及彼此零相交。
+    /// 保持油门宽 ≈142*s（左上角 10–24 采样区完全落在实心填色内），兼容官方 verify_android_touch_telemetry.py。
+    /// </summary>
     private void ComputeRects(out Rect throttle, out Rect brake, out Rect left, out Rect right, out Rect shopBtn)
     {
-        float s = Mathf.Clamp(Screen.height / 720f, 1.0f, 2.6f);
+        bool portrait = Screen.width < Screen.height;
+        float s = portrait
+            ? Mathf.Clamp(Mathf.Min(Screen.height / 720f, Screen.width / 700f), 0.56f, 2.6f)
+            : Mathf.Clamp(Mathf.Min(Screen.height / 720f, Screen.width / 1180f), 0.62f, 2.6f);
         Rect safe = Screen.safeArea;
         float bottomInset = safe.yMin + 16f * s;
-        float leftMargin = safe.xMin + 18f * s;
         float rightMargin = (Screen.width - safe.xMax) + 18f * s;
 
-        float thSize = 146f * s;
-        float brSize = 124f * s;
+        float thSize = 142f * s;
+        float brSize = 112f * s;
         throttle = new Rect(Screen.width - rightMargin - thSize, Screen.height - bottomInset - thSize, thSize, thSize);
-        brake = new Rect(throttle.x - 14f * s - brSize, Screen.height - bottomInset - brSize, brSize, brSize);
+        brake = new Rect(throttle.x - 12f * s - brSize, Screen.height - bottomInset - brSize, brSize, brSize);
 
-        // 转向键放在屏幕底部中央空白带：左下留给 CityHud 速度表，右下留给刹车/油门，避免压住速度表读数
-        float lSize = 116f * s;
-        float steerLeftX = Screen.width * 0.5f - lSize - 8f * s;
+        // 转向键放在左下速度表（x≤约 354*s）与中央骑手之间，且满足外部判据 left≥0.25W / right≤0.75W
+        float lSize = 102f * s;
+        float sHud = Mathf.Clamp(Mathf.Min(Screen.width / 1280f, Screen.height / 720f), 0.72f, 1.85f);
+        float clusterMaxX = CityHud.ClusterRect(Screen.width, Screen.height, sHud).xMax;
+        float steerLeftX = portrait
+            ? Mathf.Max(Screen.width * 0.255f, clusterMaxX + 6f * s)
+            : Mathf.Max(Screen.width * 0.28f, 350f * s);
         left = new Rect(steerLeftX, Screen.height - bottomInset - lSize, lSize, lSize);
         right = new Rect(left.xMax + 12f * s, left.y, lSize, lSize);
+        float maxLeftForBrake = brake.x - 12f * s - (2f * lSize + 12f * s);
+        if (right.x > brake.x - 4f * s) // 与刹车保持安全间距
+        {
+            float shift = right.x - (brake.x - 4f * s);
+            left.x -= shift; right.x -= shift;
+        }
 
-        float sw = 84f * s, sh = 68f * s;
-        shopBtn = new Rect(throttle.x + (throttle.width - sw) * 0.5f, throttle.y - sh - 12f * s, sw, sh);
+        // 进店胶囊在油门正上方，留出 12*s 间隙；不再做大块矩形压在车道中央
+        float sw = 104f * s, sh = 40f * s;
+        shopBtn = new Rect(throttle.center.x - sw * 0.5f, throttle.y - sh - 12f * s, sw, sh);
     }
 
     private static bool PointInAnyTouchOrMouse(Rect r)
@@ -201,6 +250,7 @@ public class M0TouchControls : MonoBehaviour
     private void Update()
     {
         bool visible = ShouldShowLayer();
+        LayerActive = visible;
         ComputeRects(out Rect th, out Rect br, out Rect l, out Rect r, out Rect sh);
         ThrottleGuiRect = th; BrakeGuiRect = br; SteerLeftGuiRect = l; SteerRightGuiRect = r; ShopGuiRect = sh;
 
@@ -257,41 +307,62 @@ public class M0TouchControls : MonoBehaviour
                 l.xMin, l.yMin, l.xMax, l.yMax, r.xMin, r.yMin, r.xMax, r.yMax,
                 sh.xMin, sh.yMin, sh.xMax, sh.yMax,
                 th.center.x, th.center.y, br.center.x, br.center.y, l.center.x, l.center.y, r.center.x, r.center.y, sh.center.x, sh.center.y));
+            Debug.Log("[TouchLayout] autopilotRect=" + CityHud.FormatRectGui(CityHud.GetAutoPilotGuiRect(Screen.width, Screen.height)));
         }
     }
 
-    private void DrawPad(Rect r, string text, bool active, Color borderColor, Color baseColor, Color activeColor, int fontSize)
+    private void DrawRoundedPad(Rect r, Color fill, Color border, bool active, string text, Color textColor, int fontSize)
     {
-        GUI.color = active ? new Color(Mathf.Min(1f, borderColor.r * 1.12f), Mathf.Min(1f, borderColor.g * 1.12f), Mathf.Min(1f, borderColor.b * 1.12f), 1f) : new Color(borderColor.r, borderColor.g, borderColor.b, 0.95f);
-        GUI.DrawTexture(r, _solidTex);
-        Rect inner = new Rect(r.x + 3f, r.y + 3f, r.width - 6f, r.height - 6f);
-        // 2026-12-23 触控按压视觉反馈修正：线性空间下原 baseColor 被当作 linear 值输出（sRGB 后已是中等亮绿），
-        // 未按与按住仅差 G≈6，骑乘中几乎看不出油门是否按下。改为未按深暗半透明底、按住明亮高饱和填色。
-        GUI.color = active ? activeColor : new Color(baseColor.r, baseColor.g, baseColor.b, 0.92f);
-        GUI.DrawTexture(inner, _solidTex);
+        Texture2D tex = _roundTex != null ? _roundTex : _solidTex;
+        Color prev = GUI.color;
+        GUI.color = border;
+        GUI.DrawTexture(r, tex, ScaleMode.StretchToFill, true);
+        float inset = Mathf.Max(1.5f, r.height * 0.022f);
+        Rect inner = new Rect(r.x + inset, r.y + inset, r.width - inset * 2f, r.height - inset * 2f);
+        GUI.color = fill;
+        GUI.DrawTexture(inner, tex, ScaleMode.StretchToFill, true);
+        GUI.color = prev;
 
         if (_labelStyle == null) _labelStyle = new GUIStyle();
         _labelStyle.font = _font;
-        _labelStyle.fontSize = Mathf.Max(14, fontSize);
+        _labelStyle.fontSize = Mathf.Max(13, fontSize);
+        _labelStyle.fontStyle = active ? FontStyle.Bold : FontStyle.Normal;
         _labelStyle.alignment = TextAnchor.MiddleCenter;
-        _labelStyle.normal.textColor = Color.white;
+        _labelStyle.normal.textColor = textColor;
+        Color lprev = GUI.color;
         GUI.color = Color.white;
         GUI.Label(r, text, _labelStyle);
+        GUI.color = lprev;
     }
 
     private void OnGUI()
     {
         if (!ShouldShowLayer() || _solidTex == null) return;
+        LayerActive = true;
         if (_labelStyle == null) _labelStyle = new GUIStyle();
         GUI.depth = -100;
         ComputeRects(out Rect th, out Rect br, out Rect l, out Rect r, out Rect sh);
 
-        int thFont = Mathf.RoundToInt(th.height * 0.24f);
-        DrawPad(th, "油门", M0TouchState.Throttle > 0f, new Color(0.35f, 0.95f, 0.55f, 0.98f), new Color(0.012f, 0.06f, 0.03f, 0.92f), new Color(0.18f, 0.62f, 0.30f, 0.96f), thFont);
-        DrawPad(br, "刹车", M0TouchState.Brake > 0f, new Color(0.98f, 0.45f, 0.38f, 0.98f), new Color(0.09f, 0.025f, 0.02f, 0.92f), new Color(0.78f, 0.24f, 0.18f, 0.96f), thFont);
-        DrawPad(l, "左", M0TouchState.Steer < -0.05f, new Color(0.45f, 0.82f, 0.98f, 0.98f), new Color(0.02f, 0.045f, 0.085f, 0.92f), new Color(0.20f, 0.50f, 0.85f, 0.96f), Mathf.RoundToInt(l.height * 0.34f));
-        DrawPad(r, "右", M0TouchState.Steer > 0.05f, new Color(0.45f, 0.82f, 0.98f, 0.98f), new Color(0.02f, 0.045f, 0.085f, 0.92f), new Color(0.20f, 0.50f, 0.85f, 0.96f), Mathf.RoundToInt(r.height * 0.34f));
-        DrawPad(sh, "店铺", false, new Color(0.98f, 0.78f, 0.32f, 0.96f), new Color(0.10f, 0.065f, 0.025f, 0.92f), new Color(0.32f, 0.21f, 0.06f, 0.96f), Mathf.RoundToInt(sh.height * 0.28f));
+        // 一套统一的「深玻璃底 + 低饱和描边 + 薄荷青主操作」语言，替换旧四色直角方块。
+        bool thOn = M0TouchState.Throttle > 0f;
+        bool brOn = M0TouchState.Brake > 0f;
+        Color thFill = thOn ? new Color(0.24f, 0.88f, 0.80f, 0.98f) : new Color(0.065f, 0.082f, 0.09f, 0.88f);
+        Color thBord = thOn ? new Color(0.85f, 1f, 0.97f, 0.98f) : new Color(0.36f, 0.80f, 0.76f, 0.62f);
+        DrawRoundedPad(th, thFill, thBord, thOn, "油门", thOn ? new Color(0.02f, 0.13f, 0.11f) : new Color(0.86f, 0.97f, 0.95f), Mathf.RoundToInt(th.height * 0.23f));
+
+        Color brFill = brOn ? new Color(0.88f, 0.32f, 0.26f, 0.97f) : new Color(0.085f, 0.062f, 0.06f, 0.86f);
+        Color brBord = brOn ? new Color(1f, 0.72f, 0.62f, 0.95f) : new Color(0.86f, 0.38f, 0.32f, 0.52f);
+        DrawRoundedPad(br, brFill, brBord, brOn, "刹车", new Color(0.97f, 0.95f, 0.93f), Mathf.RoundToInt(br.height * 0.22f));
+
+        string arrowL = (_font != null && _font.HasCharacter('◀')) ? "◀" : "左";
+        string arrowR = (_font != null && _font.HasCharacter('▶')) ? "▶" : "右";
+        bool sL = M0TouchState.Steer < -0.05f, sR = M0TouchState.Steer > 0.05f;
+        Color stBord = new Color(0.82f, 0.88f, 0.92f, 0.36f);
+        DrawRoundedPad(l, sL ? new Color(0.22f, 0.62f, 0.60f, 0.94f) : new Color(0.06f, 0.075f, 0.088f, 0.84f), sL ? new Color(0.55f, 0.95f, 0.88f, 0.9f) : stBord, sL, arrowL, new Color(0.93f, 0.96f, 0.97f), Mathf.RoundToInt(l.height * 0.36f));
+        DrawRoundedPad(r, sR ? new Color(0.22f, 0.62f, 0.60f, 0.94f) : new Color(0.06f, 0.075f, 0.088f, 0.84f), sR ? new Color(0.55f, 0.95f, 0.88f, 0.9f) : stBord, sR, arrowR, new Color(0.93f, 0.96f, 0.97f), Mathf.RoundToInt(r.height * 0.36f));
+
+        Color amber = new Color(0.96f, 0.71f, 0.12f, 1f);
+        DrawRoundedPad(sh, new Color(0.075f, 0.068f, 0.055f, 0.88f), new Color(amber.r, amber.g, amber.b, 0.58f), false, "进店", new Color(0.99f, 0.86f, 0.58f), Mathf.RoundToInt(sh.height * 0.42f));
     }
 }
 

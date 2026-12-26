@@ -965,70 +965,227 @@ public sealed class GameMenuController : MonoBehaviour
         DrawRounded(r, new Color(0.065f, 0.078f, 0.09f, 0.97f), new Color(1f, 1f, 1f, 0.18f), radius);
     }
 
-    private Texture2D MakeMenuBgTex()
+    private static void PxBlend(Color32[] px, int w, int h, int x, int y, Color c)
     {
-        const int hgt = 256;
-        Texture2D t = new Texture2D(2, hgt, TextureFormat.RGBA32, false);
-        t.name = "MenuKeyVisualBg";
-        t.filterMode = FilterMode.Bilinear;
-        t.wrapMode = TextureWrapMode.Clamp;
-        Color top = new Color(0.016f, 0.032f, 0.045f, 1f);
-        Color mid = new Color(0.040f, 0.105f, 0.108f, 1f);
-        Color bot = new Color(0.012f, 0.016f, 0.022f, 1f);
-        for (int y = 0; y < hgt; y++)
-        {
-            float t01 = 1f - (y / (float)(hgt - 1)); // y=0 顶部
-            Color c = t01 < 0.58f ? Color.Lerp(top, mid, t01 / 0.58f) : Color.Lerp(mid, bot, (t01 - 0.58f) / 0.42f);
-            t.SetPixel(0, y, c);
-            t.SetPixel(1, y, c);
-        }
-        t.Apply(false, false);
-        t.hideFlags = HideFlags.HideAndDontSave;
-        return t;
+        if (x < 0 || y < 0 || x >= w || y >= h) return;
+        Color dst = px[y * w + x];
+        Color o = Color.Lerp(dst, new Color(c.r, c.g, c.b, 1f), Mathf.Clamp01(c.a));
+        o.a = 1f;
+        px[y * w + x] = o;
     }
 
-    /// <summary>主菜单专用主视觉：黄昏天光渐变 + 深圳天际线剪影 + 下班路线示意（不透出 M0Demo 场景里的 Q 版行人/棚子）。</summary>
+    private static void PxRect(Color32[] px, int w, int h, float x0, float y0, float rw, float rh, Color c)
+    {
+        int ix0 = Mathf.RoundToInt(x0), iy0 = Mathf.RoundToInt(y0);
+        int ix1 = Mathf.RoundToInt(x0 + rw), iy1 = Mathf.RoundToInt(y0 + rh);
+        for (int y = Mathf.Max(0, iy0); y < Mathf.Min(h, iy1); y++)
+            for (int x = Mathf.Max(0, ix0); x < Mathf.Min(w, ix1); x++)
+                PxBlend(px, w, h, x, y, c);
+    }
+
+    private static void PxGlow(Color32[] px, int w, int h, float cx, float cy, float r, Color c)
+    {
+        int x0 = Mathf.Max(0, (int)(cx - r)), x1 = Mathf.Min(w - 1, (int)(cx + r));
+        int y0 = Mathf.Max(0, (int)(cy - r)), y1 = Mathf.Min(h - 1, (int)(cy + r));
+        for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                float dx = (x - cx) / Mathf.Max(1f, r), dy = (y - cy) / Mathf.Max(1f, r);
+                float d2 = dx * dx + dy * dy;
+                if (d2 > 1f) continue;
+                Color cc = c; cc.a = c.a * Mathf.Pow(1f - d2, 2f);
+                PxBlend(px, w, h, x, y, cc);
+            }
+    }
+
+    private static Texture2D MakeMenuBgTex()
+    {
+        const int W = 640, H = 360;
+        Color32[] px = new Color32[W * H];
+        int horizon = Mathf.RoundToInt(H * 0.36f); // y=0 底部，地平线位于从下往上 36%
+        // 1) 深圳黄昏湿热天空：底部暖橙落霞 -> 中段粉金雾霭 -> 顶部深青蓝（青橙基准）
+        for (int y = 0; y < H; y++)
+        {
+            float skyT = Mathf.Clamp01((y - horizon * 0.6f) / Mathf.Max(1f, (H - horizon * 0.6f)));
+            Color c = skyT < 0.35f ? Color.Lerp(new Color(0.88f, 0.49f, 0.25f), new Color(0.62f, 0.36f, 0.34f), skyT / 0.35f)
+                : Color.Lerp(new Color(0.62f, 0.36f, 0.34f), new Color(0.075f, 0.15f, 0.22f), (skyT - 0.35f) / 0.65f);
+            for (int x = 0; x < W; x++)
+            {
+                float vign = 1f - 0.22f * Mathf.Abs(x / (float)W - 0.44f);
+                Color cc = c * vign; cc.a = 1f;
+                px[y * W + x] = cc;
+            }
+        }
+        float vx = W * 0.43f; // 灭点略偏左，左侧留给标题、右侧菜单外露出街道
+        // 2) 远景天际线楼群剪影（非真实地标通用轮廓，窗灯稀疏克制）
+        for (int i = 0; i < 34; i++)
+        {
+            float bx = i * (W / 33f) - 8f;
+            float bw = 15f + (i * 17 % 14);
+            float bh = 22f + Mathf.Abs(Mathf.Sin(i * 1.71f)) * 62f + Mathf.Abs(Mathf.Cos(i * 0.63f)) * 18f;
+            Color bc = new Color(0.16f, 0.19f, 0.26f, 0.86f);
+            PxRect(px, W, H, bx, horizon - 1, bw, bh, bc);
+            if (i % 6 == 3) PxRect(px, W, H, bx + bw * 0.45f, horizon + bh, 2f, 10f, new Color(0.16f, 0.19f, 0.26f, 0.8f));
+            for (int wy = (int)(horizon + 5); wy < horizon + (int)bh - 5; wy += 8)
+                for (int wx = (int)(bx + 3); wx < bx + bw - 3; wx += 6)
+                    if (((wx * 13 + wy * 7 + i * 11) % 19) < 3)
+                        PxRect(px, W, H, wx, wy, 2f, 3f, new Color(1.0f, 0.74f, 0.42f, 0.36f));
+        }
+
+        // 3) 湿沥青路面与非机动车道透视（先画路，再画路外侧街墙，从几何上杜绝街墙压到路中心）
+        for (int y = 0; y < horizon; y++)
+        {
+            float depth = (horizon - y) / (float)horizon;
+            float halfRoad = 22f + depth * depth * 390f;
+            for (int x = 0; x < W; x++)
+            {
+                float dx = x - vx;
+                float adx = Mathf.Abs(dx);
+                if (adx <= halfRoad)
+                {
+                    bool bikeSide = dx > halfRoad * 0.48f && dx < halfRoad * 0.86f;
+                    Color baseAsp = bikeSide ? new Color(0.22f, 0.14f, 0.12f) : new Color(0.12f, 0.13f, 0.16f);
+                    float grain = (((x * 73 + y * 151) % 19) - 9) * 0.0022f;
+                    Color c = baseAsp + new Color(grain, grain, grain, 0f);
+                    float refl = Mathf.Max(0f, 1f - Mathf.Abs(dx - halfRoad * 0.62f) / 18f) * (1f - depth * 0.4f);
+                    c = Color.Lerp(c, new Color(0.68f, 0.44f, 0.22f), refl * 0.22f);
+                    c.a = 1f;
+                    px[y * W + x] = c;
+                }
+                else if (adx < halfRoad + 5f + depth * 22f)
+                {
+                    px[y * W + x] = new Color(0.26f, 0.26f, 0.27f, 1f); // 路缘与人行道窄带
+                }
+            }
+            PxBlend(px, W, H, Mathf.RoundToInt(vx + halfRoad * 0.48f), y, new Color(0.85f, 0.82f, 0.74f, 0.55f));
+            PxBlend(px, W, H, Mathf.RoundToInt(vx + halfRoad * 0.86f), y, new Color(0.85f, 0.82f, 0.74f, 0.45f));
+        }
+
+        // 4) 两侧中景街墙：梯形立面底边严格落在路缘外侧（innerOff 恒大于 halfRoad），不越界到路面中心
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (int k = 0; k < 10; k++)
+            {
+                float t0 = k / 10f, t1 = (k + 1) / 10f;
+                float off0 = 32f + t0 * t0 * 405f, off1 = 32f + t1 * t1 * 405f; // road half=22+390t² -> 恒在路外 ≥10px
+                float x0 = Mathf.Min(vx + side * off0, vx + side * off1);
+                float x1 = Mathf.Max(vx + side * off0, vx + side * off1);
+                float g0 = horizon - t0 * t0 * (horizon - 8f), g1 = horizon - t1 * t1 * (horizon - 8f);
+                float r0 = g0 + 24f + t0 * t0 * 130f, r1 = g1 + 24f + t1 * t1 * 130f;
+                Color wall = (k % 2 == 0) ? new Color(0.11f, 0.12f, 0.145f, 1f) : new Color(0.15f, 0.13f, 0.125f, 1f);
+                int ix0 = Mathf.Max(0, (int)x0), ix1 = Mathf.Min(W - 1, (int)Mathf.Ceil(x1));
+                for (int x = ix0; x <= ix1; x++)
+                {
+                    float f = (x1 - x0) > 0.5f ? Mathf.Clamp01((x - x0) / (x1 - x0)) : 0f;
+                    int yb = Mathf.RoundToInt(Mathf.Lerp(g0, g1, f));
+                    int yt = Mathf.RoundToInt(Mathf.Lerp(r0, r1, f));
+                    if (yt <= yb + 2) continue;
+                    int yShopTop = Mathf.Min(yt - 2, yb + Mathf.Max(5, Mathf.RoundToInt((yt - yb) * 0.20f)));
+                    // 店招/橱窗玻璃：带深色窗棂分格，不是一整块橙色实心板
+                    for (int y = Mathf.Max(0, yb + 1); y <= yShopTop && y < H; y++)
+                    {
+                        bool mullion = ((x - ix0) % 7 == 0) || (y == yShopTop);
+                        PxBlend(px, W, H, x, y, mullion ? new Color(0.08f, 0.08f, 0.09f, 1f) : new Color(0.86f, 0.58f, 0.30f, 0.76f));
+                    }
+                    // 上部住宅窗格
+                    for (int y = Mathf.Max(0, yShopTop + 4); y <= Mathf.Min(H - 1, yt - 3); y++)
+                    {
+                        bool winY = ((y - yShopTop) % 9) < 4;
+                        bool winX = ((x - ix0) % 6) < 3;
+                        if (winY && winX)
+                        {
+                            float lit = ((x * 5 + y * 3 + k * 7) % 5 == 0) ? 0.42f : 0.10f;
+                            PxBlend(px, W, H, x, y, new Color(1f, 0.76f, 0.44f, lit));
+                        }
+                    }
+                    // 墙面其余区域
+                    for (int y = Mathf.Max(0, yb); y <= Mathf.Min(H - 1, yt); y++)
+                    {
+                        if (y <= yShopTop) continue;
+                        bool winY = ((y - yShopTop) % 9) < 4 && ((x - ix0) % 6) < 3 && y >= yShopTop + 4;
+                        if (!winY) PxBlend(px, W, H, x, y, wall);
+                    }
+                }
+            }
+        }
+        // 极克制的地平线暖雾（单遍衰减，不做上百次 alpha 叠加）
+        for (int y = Mathf.Max(0, horizon - 18); y < Mathf.Min(H, horizon + 24); y++)
+        {
+            float wgt = 1f - Mathf.Abs(y - (horizon + 3f)) / 24f;
+            if (wgt <= 0f) continue;
+            for (int x = 0; x < W; x += 2)
+                PxBlend(px, W, H, x, y, new Color(1f, 0.64f, 0.32f, wgt * 0.08f));
+        }
+
+        // 5) 过街天桥剪影（跨越街道中上部，增强深圳深南大道识别感）
+        int bridgeY = horizon + 42;
+        PxRect(px, W, H, vx - 190, bridgeY, 380, 9, new Color(0.09f, 0.11f, 0.14f, 0.96f));
+        PxRect(px, W, H, vx - 190, bridgeY + 9, 380, 2, new Color(0.22f, 0.26f, 0.30f, 0.8f));
+        PxRect(px, W, H, vx - 122, horizon - 6, 6, bridgeY - horizon + 8, new Color(0.09f, 0.11f, 0.14f, 0.96f));
+        PxRect(px, W, H, vx + 116, horizon - 6, 6, bridgeY - horizon + 8, new Color(0.09f, 0.11f, 0.14f, 0.96f));
+        for (int bx = (int)vx - 178; bx < vx + 180; bx += 18)
+            PxRect(px, W, H, bx, bridgeY + 3, 5, 3, new Color(1f, 0.74f, 0.38f, 0.42f));
+
+        // 6) 路灯暖光池与灯杆
+        for (int k = 0; k < 6; k++)
+        {
+            float t = (k + 1) / 7f;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float lx = vx + side * (26f + t * t * 250f);
+                float ly = horizon - t * t * 118f;
+                float poleH = 22f + t * 44f;
+                PxRect(px, W, H, lx, ly, Mathf.Max(1.5f, 3f * t + 1f), poleH, new Color(0.09f, 0.10f, 0.12f, 0.95f));
+                PxGlow(px, W, H, lx, ly + poleH, 16f + t * 18f, new Color(1f, 0.72f, 0.32f, 0.62f));
+                PxGlow(px, W, H, lx - side * 12f, ly - 2f, 20f + t * 20f, new Color(1f, 0.62f, 0.26f, 0.22f));
+            }
+        }
+
+        // 7) 白领主角小车剪影（白衬衫、浅灰头盔、哑光灰电鸡、红尾灯）在灭点右侧车道往家骑
+        float hx = vx + 22f, hy = horizon - 34f;
+        PxGlow(px, W, H, hx, hy + 7f, 22f, new Color(0.95f, 0.18f, 0.12f, 0.32f)); // 尾灯红光晕
+        PxRect(px, W, H, hx - 6, hy + 2, 12, 11, new Color(0.26f, 0.28f, 0.31f, 1f)); // 电鸡车身
+        PxRect(px, W, H, hx - 5, hy - 5, 10, 7, new Color(0.07f, 0.075f, 0.085f, 1f)); // 后轮
+        PxRect(px, W, H, hx - 7, hy + 3, 14, 3, new Color(0.90f, 0.18f, 0.12f, 0.98f)); // 红色尾灯条
+        PxRect(px, W, H, hx - 6, hy + 12, 12, 14, new Color(0.90f, 0.89f, 0.85f, 1f)); // 白衬衫后背
+        PxRect(px, W, H, hx - 5, hy + 26, 10, 4, new Color(0.76f, 0.78f, 0.80f, 1f)); // 浅灰头盔下沿
+        PxRect(px, W, H, hx - 4, hy + 29, 8, 7, new Color(0.80f, 0.82f, 0.84f, 1f)); // 浅灰头盔顶
+
+        Texture2D texOut = new Texture2D(W, H, TextureFormat.RGBA32, false, false);
+        texOut.name = "MenuDuskCommuteKeyVisual";
+        texOut.filterMode = FilterMode.Bilinear;
+        texOut.wrapMode = TextureWrapMode.Clamp;
+        texOut.SetPixels32(px);
+        texOut.Apply(false, false);
+        texOut.hideFlags = HideFlags.HideAndDontSave;
+        return texOut;
+    }
+
+    /// <summary>主菜单专用主视觉：黄昏天光渐变 + 深圳天际线/店招/天桥/湿路灯光 + 白衬衫骑手下班剪影。</summary>
     private void DrawMenuKeyVisual()
     {
         float w = Screen.width, h = Screen.height, s = _scale;
         if (_menuBgTex == null) _menuBgTex = MakeMenuBgTex();
         GUI.DrawTexture(new Rect(0f, 0f, w, h), _menuBgTex, ScaleMode.StretchToFill, false);
 
-        float horizon = h * 0.665f;
-        DrawRect(new Rect(0f, horizon - 150f * s, w, 150f * s), new Color(0.10f, 0.42f, 0.40f, 0.10f));
-        DrawRect(new Rect(0f, horizon - 72f * s, w, 72f * s), new Color(0.16f, 0.54f, 0.48f, 0.10f));
-        DrawRect(new Rect(0f, horizon - 36f * s, w, 36f * s), new Color(1.00f, 0.62f, 0.30f, 0.08f));
-        DrawRect(new Rect(0f, horizon - 2f * s, w, 2f * s), new Color(0.30f, 0.86f, 0.76f, 0.30f));
+        // 顶部与底部轻微压暗，让左侧文字与右侧菜单卡有干净阅读场，同时保留黄昏与街灯氛围。
+        DrawRect(new Rect(0f, 0f, w, 52f * s), new Color(0f, 0f, 0f, 0.22f));
+        DrawRect(new Rect(0f, h - 118f * s, w, 118f * s), new Color(0.02f, 0.03f, 0.04f, 0.48f));
 
-        // 天际线剪影（确定性公式，不引入随机数）
-        int n = 38;
-        float bw = w / n;
-        for (int i = 0; i < n; i++)
-        {
-            float hn = 0.050f + 0.080f * Mathf.Abs(Mathf.Sin(i * 1.73f)) + 0.032f * Mathf.Abs(Mathf.Sin(i * 0.41f + 1.2f));
-            float bh = hn * h;
-            Color c = (i % 3 == 0) ? new Color(0.016f, 0.030f, 0.038f, 0.97f) : new Color(0.025f, 0.045f, 0.052f, 0.93f);
-            DrawRect(new Rect(i * bw + 1f, h - bh, bw - 2f, bh), c);
-            if (i % 4 == 1)
-                DrawRect(new Rect(i * bw + 5f * s, h - bh + 8f * s, Mathf.Max(2f, 3f * s), Mathf.Max(4f, bh * 0.38f)), new Color(1.00f, 0.72f, 0.34f, 0.10f));
-        }
-        DrawRect(new Rect(0f, h - 2f * s, w, 2f * s), new Color(0.18f, 0.77f, 0.71f, 0.35f));
-
-        // 下班路线：车公庙 → 深南大道 → 白石洲
-        float ry = h * 0.715f;
-        float x0 = w * 0.055f, x1 = w * 0.52f;
-        DrawRect(new Rect(x0, ry, x1 - x0, 2f * s), new Color(0.18f, 0.77f, 0.71f, 0.35f));
-        DrawRect(new Rect(x0, ry, (x1 - x0) * 0.86f, 2f * s), new Color(1.00f, 0.69f, 0.13f, 0.85f));
-        float[] xs = { 0.055f, 0.265f, 0.435f };
+        // 下班路线小路线尺（放在底部信息上方，文字提亮，不压在暗处）
+        float ry = h - 128f * s;
+        float x0 = 68f * s, x1 = Mathf.Min(w * 0.44f, 430f * s);
+        DrawRect(new Rect(x0, ry, x1 - x0, 2f * s), new Color(0.30f, 0.86f, 0.76f, 0.45f));
+        DrawRect(new Rect(x0, ry, (x1 - x0) * 0.62f, 2f * s), new Color(0.96f, 0.71f, 0.12f, 0.88f));
+        float[] xs = { x0, (x0 + x1) * 0.5f, x1 };
         string[] names = { "车公庙", "深南大道", "白石洲" };
         for (int i = 0; i < xs.Length; i++)
         {
-            float dx = w * xs[i];
-            Color dot = i == 0 ? Teal : (i == 1 ? new Color(0.18f, 0.77f, 0.71f, 0.9f) : Amber);
-            DrawRounded(new Rect(dx - 5f * s, ry - 4f * s, 10f * s, 10f * s), dot, new Color(0f, 0f, 0f, 0.4f), 5f * s);
-            Label(new Rect(dx - 18f * s, ry + 14f * s, 150f * s, 20f * s), names[i], _smallMuted);
+            float dx = xs[i];
+            Color dot = i == 0 ? Teal : (i == 1 ? new Color(0.18f, 0.77f, 0.71f, 0.95f) : Amber);
+            DrawRounded(new Rect(dx - 4f * s, ry - 3f * s, 8f * s, 8f * s), dot, new Color(0f, 0f, 0f, 0.5f), 4f * s);
+            Label(new Rect(dx - 8f * s, ry - 25f * s, 100f * s, 20f * s), names[i], _small);
         }
-        DrawRect(new Rect(0f, 0f, w, 44f * s), new Color(0f, 0f, 0f, 0.22f));
     }
 
     // ------------------------------------------------------------
@@ -1041,7 +1198,7 @@ public sealed class GameMenuController : MonoBehaviour
         DrawMenuKeyVisual();
         // 左侧品牌区深色渐变块（近似实色 + 细线分隔）
         Rect left = new Rect(0f, 0f, Mathf.Min(w * 0.56f, 760f * s), h);
-        DrawRect(left, new Color(0.018f, 0.028f, 0.034f, 0.58f));
+        DrawRect(left, new Color(0.018f, 0.028f, 0.034f, 0.48f));
         DrawRect(new Rect(left.xMax - Mathf.Max(1f, s), 0f, Mathf.Max(1f, s), h), new Color(1f, 1f, 1f, 0.08f));
 
         float lx = 68f * s;
@@ -1056,7 +1213,7 @@ public sealed class GameMenuController : MonoBehaviour
         // 左下角：存档摘要 + 操作提示
         P9BestFile save = SaveData;
         Label(new Rect(lx, h - 96f * s, 560f * s, 22f * s), "收工记录：" + MenuSaveStore.SummaryLine(save), _smallMuted);
-        Label(new Rect(lx, h - 66f * s, 560f * s, 22f * s), "鼠标点击 或 数字键 1–5 选择 · Enter 确认 · Esc 返回", _smallMuted);
+        Label(new Rect(lx, h - 66f * s, 560f * s, 22f * s), Application.isMobilePlatform ? "点按右侧条目进入 · 直接点选卡片与按钮" : "鼠标点击 或 数字键 1–5 选择 · Enter 确认 · Esc 返回", _smallMuted);
         Label(new Rect(lx, h - 40f * s, 560f * s, 20f * s), (Application.isMobilePlatform ? "深圳电鸡模拟器 · 触控操作" : "深圳电鸡模拟器 · Windows · 键鼠操作"), _smallMuted);
 
         // 右侧菜单面板
@@ -1112,7 +1269,7 @@ public sealed class GameMenuController : MonoBehaviour
     private void DrawPause()
     {
         float w = Screen.width, h = Screen.height, s = _scale;
-        DrawScrim(0.72f);
+        DrawScrim(0.82f);
         float pw = 560f * s;
         float ph = 548f * s;
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
@@ -1138,7 +1295,7 @@ public sealed class GameMenuController : MonoBehaviour
         float ih = 58f * s;
         float gap = 8f * s;
         float bx = panel.x + 24f * s, bw = pw - 48f * s;
-        DrawPauseItem(new Rect(bx, iy, bw, ih), "01", "继续骑行", "回到路上（Esc）", true, ClosePause);
+        DrawPauseItem(new Rect(bx, iy, bw, ih), "01", "继续骑行", Application.isMobilePlatform ? "继续下班通勤" : "回到路上（Esc）", true, ClosePause);
         iy += ih + gap;
         DrawPauseItem(new Rect(bx, iy, bw, ih), "02", "角色与载具", "4 套装扮 + 10 款载具（内嵌 3D 预览）", false, OpenLoadoutPanel);
         iy += ih + gap;
@@ -1192,7 +1349,7 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void DrawPanel()
     {
-        DrawScrim(0.58f);
+        DrawScrim(0.84f);
         float w = Screen.width, h = Screen.height, s = _scale;
         if (_panel == PanelKind.Loadout) { DrawLoadoutPanel(w, h, s); return; }
         if (_panel == PanelKind.Settings) { DrawSettingsPanel(w, h, s); return; }
@@ -1249,8 +1406,8 @@ public sealed class GameMenuController : MonoBehaviour
             bool hover = r.Contains(Event.current.mousePosition);
             DrawRounded(r, sel ? new Color(0.10f, 0.28f, 0.27f, 0.96f) : (hover ? new Color(1f, 1f, 1f, 0.10f) : new Color(1f, 1f, 1f, 0.035f)),
                 sel ? Teal : new Color(1f, 1f, 1f, 0.10f), 10f * s);
-            DrawRounded(new Rect(r.x + 10f * s, r.y + 10f * s, 30f * s, 30f * s), def.top, new Color(1f, 1f, 1f, 0.24f), 7f * s);
-            DrawRounded(new Rect(r.x + 30f * s, r.y + 30f * s, 19f * s, 17f * s), def.bottom, new Color(1f, 1f, 1f, 0.20f), 5f * s);
+            DrawRounded(new Rect(r.x + 12f * s, r.y + 9f * s, 32f * s, 20f * s), def.top, new Color(1f, 1f, 1f, 0.28f), 4f * s);
+            DrawRounded(new Rect(r.x + 12f * s, r.y + 31f * s, 32f * s, 13f * s), def.bottom, new Color(1f, 1f, 1f, 0.22f), 3f * s);
             float tx = r.x + 58f * s;
             Label(new Rect(tx, r.y + 6f * s, r.width - 112f * s, 22f * s), FitText(_rowTitle, def.name, r.width - 112f * s), _rowTitle);
             LabelColored(new Rect(r.xMax - 54f * s, r.y + 8f * s, 44f * s, 18f * s), sel ? "已选" : def.tag, _rowTag, sel ? Teal : Muted);
@@ -1406,8 +1563,10 @@ public sealed class GameMenuController : MonoBehaviour
         DrawRect(new Rect(lx, y, lw, Mathf.Max(1f, s)), new Color(1f, 1f, 1f, 0.09f));
         y += 16f * s;
         Label(new Rect(lx, y, 180f * s, 22f * s), "声音", _body);
-        Label(new Rect(lx + 120f * s, y, lw - 452f * s, 22f * s), FitText(_smallMuted, "全局静音（M 键同效）· 右侧可调五条总线", lw - 452f * s), _smallMuted);
         Rect mixBtn = new Rect(panel.xMax - 32f * s - 320f * s, y - 4f * s, 116f * s, 36f * s);
+        float soundTxtW = Mathf.Max(80f * s, mixBtn.x - (lx + 120f * s) - 14f * s);
+        string soundDesc = Application.isMobilePlatform ? "点右侧按钮调音与静音" : "按 M 静音 · 右侧调五条总线";
+        Label(new Rect(lx + 120f * s, y, soundTxtW, 22f * s), FitText(_smallMuted, soundDesc, soundTxtW), _smallMuted);
         if (ActionButton(mixBtn, "五总线调音", false))
             OpenAudioMixPanel();
         Rect mb = new Rect(panel.xMax - 32f * s - 190f * s, y - 4f * s, 190f * s, 36f * s);
@@ -1659,6 +1818,9 @@ public sealed class GameMenuController : MonoBehaviour
         RiderLoadout.SetPaint(2);
         yield return new WaitForSecondsRealtime(0.55f);
         yield return ShotRoutine("p10-02-角色与载具.png");
+        // 巡览测完换装即还原默认 0（白衬衫/石墨灰），避免 PlayerPrefs 残留污染后续 City/P9 巡览与新玩家观感。
+        RiderLoadout.SetOutfit(0);
+        RiderLoadout.SetPaint(0);
         ClosePanel();
         yield return new WaitForSecondsRealtime(0.25f);
 

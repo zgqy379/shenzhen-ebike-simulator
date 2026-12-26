@@ -1,0 +1,133 @@
+{
+  "allPass": true,
+  "passed": 18,
+  "total": 18,
+  "steps": [
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 0.5,
+      "tail": "hub/workflows/web-play.yml 有 runs-on\r\n[OK]   .github/workflows/web-play.yml 无发布/外部副作用动作\r\n[OK]   .github/workflows/web-play.yml 含缓存步骤\r\n[OK]   .github/workflows/webgl.yml 有 runs-on\r\n[OK]   .github/workflows/webgl.yml 无发布/外部副作用动作\r\n[OK]   .github/workflows/webgl.yml 含缓存步骤\r\n\r\n汇总：OK 28 / WARN 0 / FAIL 0\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 2.1,
+      "tail": "位十六进制或团结 56 位 Base64）且仓库内唯一；新建目录每个文件与文件夹都有 .meta\r\n  PASS  web/src/params.js 的 10 个共有锚点与需求文档一致，无冲突；web 独有的实现参数已列为假设值\r\n\r\nNOTE  web 独有、需求文档未给值的实现参数（turnRadiusGain / wheelRadius / drag / rainAmount / wetness / fogFar / lampBoost / ambientBoost）在 Tuning 里均标为 pending_engine_calibration。\r\n\r\n== 结果：全部通过 ==\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 5.3,
+      "tail": "资产 guid 卫生检查：.meta 744 个；非 hex32 0；缺 guid 0；重复 guid 0 组\r\n  PASS 悬空 guid 引用 0 处（遗留豁免 37 处：AssetChainDemo / EB_主角电鸡.prefab）\r\n== 结果：全部通过 ==\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 5.5,
+      "tail": "el_procedural         27\r\n  texture_cc0              44\r\n  texture_generated        9\r\n  vehicle                  1\r\n  vehicle_model            35\r\n进包状态计数：\r\n  可进包                      232\r\n  暂不进包                     115\r\n登记范围扫描到的资产文件：347\r\nSHA-256 逐条实测一致：347 条\r\nPASS：源路径全部存在、SHA-256 全部一致、无漏登记、无范围外登记\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 1.6,
+      "tail": "PASS：12 个 M1 事件分支 status/wallet/time 与 Web getChoiceOutcomes 完全一致（比对 60 个数值）\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 1.6,
+      "tail": "PASS：Unity 48 项 Vorbis（bytes/sha256/duration_s）与 Web 全量 82 项实体自洽，48 个核心逻辑键跨端 layer+时长一致\r\n"
+    },
+    {
+      "name": "node web/checks/sim-rules-node.mjs",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 0.9,
+      "tail": "00\n[PASS] longRun.throttleOnlyWoodenDoesNotGetDecentForFree — 木头人（从不做选择/不换电）结局=平凡的一天，电量=0.0%，罚款=1，推车=true\n[PASS] swap.batterySwapEventDeliveredToSubscribers — fired=1 cost=8 r={\"ok\":true,\"cost\":8,\"battery\":100,\"wallet\":42,\"swaps\":1}\nSUMMARY: 25/25 PASS, fail=0 -> e:\\深圳电鸡模拟器\\验收\\Web\\Node规则回归-20261223\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 1.2,
+      "tail": "ts/Shaders/LightPoolBatch.shader.meta；?? game/Assets/Shaders/SmoothProxyLit.shader.meta）\r\nNOTE  说明：这条只是提示，本轮没有在 Config/Audio 之外新建 .meta；上面的数量含其它 agent 早先新建的文件。\r\nSTAT  路由 36 条；分层 {'底噪': 3, '环境': 5, '载具': 5, '事件': 21, '配乐': 2}；循环 10 / 一次性 26；2D 18 / 3D 18；事件 12 个；伴随挂载 12 条；待实测项 15 条\r\n\r\n== 结果：全部通过 ==\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 1.3,
+      "tail": "-03] Web 交付口径四处不一，且决策记录缺 W2 拍板条目\r\n         需求文档内 Web 口径并存：13.1 写「Web 可跑」、13.3 写「Web 延后到 M3」；验收标准 5.1 平台矩阵 Web 为「延后」\r\n  KNOWN  [SCOPE-04] 发行地区搁置理由已消失（0.4 已校正为全球），决策记录仍按旧理由挂着搁置\r\n         决策记录 43 行的发行地区搁置理由（0.3 全球 / 0.4 国内优先）已失效——0.4 已于 2026-12-13 校正为全球，搁置是否解除需用户确认\r\n  合计 19 类已知冲突命中\r\n\r\n== 结果：无新增不一致 ==\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 0.4,
+      "tail": "PASS self-test：10 个正反例全部符合预期（检出与放行规则有效）\r\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 27.0,
+      "tail": "PASS：扫描 3352 个文本文件，未发现凭据/私钥/JWT/设备账号 PII（占位符 <REDACTED> 已放行）\r\n"
+    },
+    {
+      "name": "node web/checks/micro-responses-node.mjs",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 0.3,
+      "tail": "longRun.ES005_computeEndingIdentical — ending=ordinary\n[PASS] pwa.cacheVersionBumpedToV18AndNetworkFirstCore — cache=szdq-web-play-v18\n[PASS] dom.microFeedbackElementAnd48pxTouchTargetPresent — ev-micro-feedback & min-height:48px\n========================================\n[micro-node] 通过 24 / 24，失败 0\n"
+    },
+    {
+      "name": "utf8",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 0.9,
+      "tail": "ticPassed\": \"12/12\",\r\n  \"failedStatic\": [],\r\n  \"probeErrors\": [],\r\n  \"selfTest\": {\r\n    \"negativeOverlapDetected\": true,\r\n    \"fakePassRejectedErrors\": [\r\n      \"探针失败项: allTouchPadsAndAutopilotNoOverlap\",\r\n      \"触控与领航重叠探针失败\"\r\n    ],\r\n    \"normalLayoutFalsePositives\": [],\r\n    \"pass\": true\r\n  }\r\n}\r\n"
+    },
+    {
+      "name": "run --project game/Tools/selfcheck/SelfCheck.csproj",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 9.9,
+      "tail": "[自检] game 目录：e:\\深圳电鸡模拟器\\game\r\n[自检] 通过 266 项，失败 0 项。\r\n"
+    },
+    {
+      "name": "run --project game/Tools/mainline-selftest",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 2.6,
+      "tail": "2\r\n  [PASS] sim.violation.R01FineValues — wallet=-50 fine=1\r\n  [PASS] sim.violation.R06FineFired — presented=1\r\n  [PASS] sim.zone.R04ModalShownAndPushZone — zone=C4 active=R04\r\n  [PASS] sim.timeout.penaltyStillApplied — timeout=True wallet=-50 fine=1\r\n  [PASS] sim.weather.dirtyFlagsAndBatteryDelta\r\n"
+    },
+    {
+      "name": "run --project game/Tools/events-selftest",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 5.6,
+      "tail": "[事件自检] game 目录：e:\\深圳电鸡模拟器\\game\r\n[事件自检] 配置来源：e:\\深圳电鸡模拟器\\game\\Assets\\Config\r\n[事件自检] 通过 386 项，失败 0 项。\r\n[事件自检] 上游配置诊断 0 条（数据侧待收敛，不计入框架失败）：\r\n[事件自检] 证据写入 e:\\深圳电鸡模拟器\\game\\Logs\\m1-events.json\r\n"
+    },
+    {
+      "name": "run --project game/Tools/agents-selftest",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 6.3,
+      "tail": "[Agent 自检] game 目录：e:\\深圳电鸡模拟器\\game\r\n[Agent 自检] 配置来源：e:\\深圳电鸡模拟器\\game\\Assets\\Config\r\n[Agent 自检] 通过 82 项，失败 0 项。\r\n[Agent 自检] 上游配置诊断 0 条（数据侧待收敛，不计入框架失败）。\r\n[Agent 自检] 证据写入 e:\\深圳电鸡模拟器\\game\\Logs\\m1-agents.json\r\n"
+    },
+    {
+      "name": "run --project game/Tools/micro-response-selftest",
+      "rc": 0,
+      "ok": true,
+      "wallSec": 5.7,
+      "tail": "iolation-motor\r\n[PASS] organic.R06TriggeredByReverseDrivingViolationSnapshot — tag=violation-reverse\r\n[PASS] organic.ES004_All12M1OrganicallyTriggerableZeroManualTrigger — 10 pool events + R01(motor) + R06(reverse) = 12/12\r\n========================================\r\n[micro-selftest] 通过 15 / 15，失败 0\r\n"
+    }
+  ]
+}

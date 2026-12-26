@@ -186,9 +186,60 @@ public sealed class CityHud : MonoBehaviour
     public static Rect RouteRect(float w, float h, float s) { return new Rect(18f * s, 18f * s, 348f * s, 104f * s); }
     public static Rect ClockRect(float w, float h, float s) { return new Rect(w * 0.5f - 132f * s, 18f * s, 264f * s, 38f * s); }
     public static Rect ChipsRect(float w, float h, float s) { return new Rect(w - 18f * s - 430f * s, 18f * s, 430f * s, 42f * s); }
-    public static Rect ClusterRect(float w, float h, float s) { return new Rect(18f * s, h - 18f * s - 156f * s, 336f * s, 156f * s); }
+    public static Rect ClusterRect(float w, float h, float s)
+    {
+        if (IsTouchLayoutForMath() && w < h) return new Rect(14f * s, h - 14f * s - 108f * s, 112f * s, 108f * s);
+        return new Rect(18f * s, h - 18f * s - 156f * s, 336f * s, 156f * s);
+    }
     public static Rect KeysRect(float w, float h, float s) { return new Rect(w - 18f * s - 266f * s, h - 18f * s - 76f * s, 266f * s, 76f * s); }
-    public static Rect CalloutRect(float w, float h, float s) { return new Rect(w * 0.5f - 175f * s, h - 242f * s, 350f * s, 42f * s); }
+    public static Rect CalloutRect(float w, float h, float s)
+    {
+        if (IsTouchLayoutForMath())
+        {
+            float cwT = Mathf.Min(380f * s, w * 0.54f);
+            return new Rect(w * 0.5f - cwT * 0.5f, 182f * s, cwT, 36f * s);
+        }
+        // PC 非触屏：放在车尾后轮下方的底部安全条，不横穿车体与轮胎
+        return new Rect(w * 0.5f - 175f * s, h - 104f * s, 350f * s, 38f * s);
+    }
+    // 领航开关统一放顶部中央时钟正下方，远离右下油门/刹车与下方所有弹层按钮；窄竖屏放右侧空带。
+    public static Rect AutoPilotRect(float w, float h, float s)
+    {
+        float topSafeY = Mathf.Max(RouteRect(w, h, s).yMax, ChipsRect(w, h, s).yMax) + 8f * s;
+        return (w >= 760f * s) ? new Rect(w * 0.5f - 96f * s, 64f * s, 192f * s, 32f * s)
+            : new Rect(w - 18f * s - 156f * s, topSafeY, 156f * s, 32f * s);
+    }
+    public static Rect GetAutoPilotGuiRect(int w, int h) { return AutoPilotRect(w, h, ScaleFor(w, h)); }
+    public static string FormatRectGui(Rect r)
+    {
+        return "(" + Mathf.RoundToInt(r.xMin) + "," + Mathf.RoundToInt(r.yMin) + "," + Mathf.RoundToInt(r.xMax) + "," + Mathf.RoundToInt(r.yMax) + ")";
+    }
+    public static Rect LastShopPanelRect;
+    public static float LastShopContentBottomY;
+    public static Rect LastEventPanelRect;
+    public static int LastEventExpectedCount;
+    public static int LastEventOptionRowsDrawn;
+    public static bool LastShopTouchMode;
+    public static bool LastKeysCardDrawn;
+
+    // 事件卡内行高与外框高度共用同一套公式：保证 1..4 个选项全部画出，绝不因 break 保护静默丢选项。
+    public static float EventRowHeight(float w, float h, float s, int n)
+    {
+        float routeBottom = RouteRect(w, h, s).yMax;
+        float clusterTop = ClusterRect(w, h, s).yMin;
+        float availH = Mathf.Max(220f * s, (clusterTop - routeBottom) - 16f * s);
+        float maxRowH = (availH / s - 142f - 10f * Mathf.Max(0, n - 1) - 60f) / Mathf.Max(1, n);
+        return Mathf.Max(40f, Mathf.Min(62f, maxRowH));
+    }
+
+    public static Rect EventPanelRect(float w, float h, float s, int n)
+    {
+        float rowHBase = EventRowHeight(w, h, s, n);
+        float routeBottom = RouteRect(w, h, s).yMax;
+        float ph = (142f + n * rowHBase + 10f * Mathf.Max(0, n - 1) + 60f) * s;
+        float pw = Mathf.Clamp(w * 0.33f, 260f * s, 396f * s);
+        return new Rect(18f * s, routeBottom + 8f * s, Mathf.Min(pw, w - 36f * s), ph);
+    }
 
     public static bool ValidateLayout(int w, int h, out string detail)
     {
@@ -209,12 +260,25 @@ public sealed class CityHud : MonoBehaviour
             if (!inside) ok = false;
             parts.Add(names[i] + "=" + F(r.x) + "," + F(r.y) + "," + F(r.width) + "," + F(r.height) + (inside ? "" : "!" ));
         }
-        // 顶部三块互不重叠；底部仪表与键位互不重叠
+        // 顶部三块互不重叠；领航开关与时钟/路线卡/状态胶囊互不重叠；底部仪表与键位互不重叠
+        Rect ap = AutoPilotRect(w, h, s);
         if (RouteRect(w, h, s).Overlaps(ClockRect(w, h, s))) ok = false;
         if (ClockRect(w, h, s).Overlaps(ChipsRect(w, h, s))) ok = false;
-        if (ClusterRect(w, h, s).Overlaps(KeysRect(w, h, s))) ok = false;
+        if (ap.Overlaps(RouteRect(w, h, s)) || ap.Overlaps(ClockRect(w, h, s)) || ap.Overlaps(ChipsRect(w, h, s))) ok = false;
+        if (!IsTouchLayoutForMath() && ClusterRect(w, h, s).Overlaps(KeysRect(w, h, s))) ok = false;
         detail = "scale=" + F(s) + " " + string.Join(" ", parts.ToArray());
         return ok;
+    }
+
+    private static bool IsTouchLayoutForMath() { return M0TouchControls.IsTouchModeForUi(); }
+    private GUIStyle _badgeDigit, _badgeCjk, _centerDigitTiny, _centerDigitBig;
+
+    private void EnsureExtraCenterStyles()
+    {
+        if (_badgeDigit == null) { _badgeDigit = new GUIStyle(_digitSmall); _badgeDigit.alignment = TextAnchor.MiddleCenter; }
+        if (_badgeCjk == null) { _badgeCjk = new GUIStyle(_small); _badgeCjk.alignment = TextAnchor.MiddleCenter; }
+        if (_centerDigitTiny == null) { _centerDigitTiny = new GUIStyle(_digitTiny); _centerDigitTiny.alignment = TextAnchor.MiddleCenter; }
+        if (_centerDigitBig == null) { _centerDigitBig = new GUIStyle(_digitBig); _centerDigitBig.alignment = TextAnchor.MiddleCenter; }
     }
 
     private static string F(float v) { return v.ToString("0.##", CultureInfo.InvariantCulture); }
@@ -448,6 +512,18 @@ public sealed class CityHud : MonoBehaviour
     /// <summary>最近一次绘制的微应对按钮屏幕像素中心（左上角原点），供包内 UI 输入取证脚本定位真实按钮。</summary>
     public static int LastMicroButtonCount;
     public static readonly Vector2[] LastMicroButtonCenters = new Vector2[3];
+    public static bool LastMicroTouchMode;
+    public static Rect MicroBannerRect(float w, float h, float s, bool touch)
+    {
+        if (touch)
+        {
+            float mw = w < h ? (w - 36f * s) : Mathf.Min(340f * s, w * 0.30f);
+            float my = w < h ? 226f * s : 182f * s;
+            return new Rect(18f * s, my, mw, 156f * s);
+        }
+        float pw0 = Mathf.Min(w - 80f * s, 680f * s);
+        return new Rect(w * 0.5f - pw0 * 0.5f, (h - 260f * s) - 172f * s, pw0, 172f * s);
+    }
     public static readonly Vector2[] LastChoiceButtonCenters = new Vector2[4];
     public static int LastChoiceButtonCount;
 
@@ -461,6 +537,7 @@ public sealed class CityHud : MonoBehaviour
         if (it.IsCapturingPhoto) return;
 
         EnsureStyles();
+        EnsureExtraCenterStyles();
         float w = Screen.width, h = Screen.height, s = _scale;
         PanelCount = 0;
 
@@ -494,7 +571,8 @@ public sealed class CityHud : MonoBehaviour
             DrawAutoBanner(ml, w, h, s);
         }
 
-        if (!it.IsModalOpen && !it.RideComplete && !GameMenuController.IsCityPaused)
+        if (!it.IsModalOpen && !it.RideComplete && !GameMenuController.IsCityPaused
+            && !(it.CameraRig != null && it.CameraRig.IsCinematic))
         {
             DrawAutoPilotToggle(city, w, h, s);
         }
@@ -503,8 +581,7 @@ public sealed class CityHud : MonoBehaviour
     /// <summary>需求 5.1 辅助选项「自动巡航」玩家可点开关（避免挤占设置面板行距，放在右下角提示卡上方或窄屏右上）。</summary>
     private void DrawAutoPilotToggle(CityModeDirector city, float w, float h, float s)
     {
-        bool narrow = w < 1240f * s;
-        Rect r = narrow ? new Rect(w - 196f * s, 66f * s, 176f * s, 36f * s) : new Rect(w - 252f * s, h - 150f * s, 232f * s, 42f * s);
+        Rect r = AutoPilotRect(w, h, s);
         bool on = city.AutoPilot;
         bool hover = r.Contains(Event.current.mousePosition);
         Color bg = on ? (hover ? new Color(0.24f, 0.90f, 0.82f, 1f) : Teal) : new Color(0.05f, 0.065f, 0.08f, 0.88f);
@@ -567,9 +644,10 @@ public sealed class CityHud : MonoBehaviour
         if (rider != null && (rider.IsWalkPushOnly || rider.IsBatteryEco))
         {
             string badge;
-            if (rider.walletDebtPush) badge = "欠费推车 · 钱包 < 0（换电/避免罚款）";
-            else if (rider.IsBatteryDepleted) badge = "电量耗尽 · 只能推车去换电（B/店内）";
-            else if (rider.pushMode) badge = "下车推行中 · 按住 W 推车，松开即停";
+            bool tUi = IsTouchLayoutForMath();
+            if (rider.walletDebtPush) badge = tUi ? "欠费推车 · 钱包 < 0（换电/避免罚款）" : "欠费推车 · 钱包 < 0（换电/避免罚款）";
+            else if (rider.IsBatteryDepleted) badge = tUi ? "电量耗尽 · 只能推车去换电" : "电量耗尽 · 只能推车去换电（B/店内）";
+            else if (rider.pushMode) badge = tUi ? "下车推行中 · 推行限速" : "下车推行中 · 按住 W 推车，松开即停";
             else badge = "省电模式 · 电量 <15% 限速 15 km/h";
             Rect b = new Rect(w * 0.5f - 165f * s, h - 186f * s, 330f * s, 30f * s);
             DrawRounded(b, new Color(0.09f, 0.07f, 0.03f, 0.90f), new Color(Amber.r, Amber.g, Amber.b, 0.65f), b.height * 0.5f);
@@ -577,8 +655,10 @@ public sealed class CityHud : MonoBehaviour
         }
 
         // ---- 右下：键位卡（移动端不画键盘键位卡，避免 IMGUI 覆盖触控油门/刹车按钮） ----
-        if (!Application.isMobilePlatform)
+        LastKeysCardDrawn = false;
+        if (!IsTouchLayoutForMath())
         {
+            LastKeysCardDrawn = true;
             Rect keys = KeysRect(w, h, s);
             DrawGlass(keys, 12f * s);
             Label(new Rect(keys.x + 14f * s, keys.y + 10f * s, keys.width - 24f * s, 22f * s), "V 视角 · C 电影 · P 拍照", _smallMuted);
@@ -589,12 +669,13 @@ public sealed class CityHud : MonoBehaviour
         ChaseCamera cam = it.CameraRig;
         if (cam != null && cam.IsCinematic)
         {
-            Rect c = new Rect(w * 0.5f - 92f * s, 64f * s, 184f * s, 32f * s);
+            Rect c = new Rect(w * 0.5f - 92f * s, 104f * s, 184f * s, 30f * s);
             DrawRounded(c, new Color(0.08f, 0.07f, 0.05f, 0.72f), new Color(Amber.r, Amber.g, Amber.b, 0.65f), c.height * 0.5f);
             LabelColored(c, "电影镜头 · " + (cam.ViewMode == ChaseCamera.ModeCineFront ? "迎面" : "侧移"), _small, Amber);
         }
 
-        // ---- 底部：店铺提示 / Toast ----
+        // ---- 底部：店铺提示 / Toast（触屏模式移到上方安全区，避开右上进店键与下方转向/油刹） ----
+        bool touchHud = IsTouchLayoutForMath();
         if (it.PromptShop != null && !it.IsModalOpen && !it.RideComplete)
         {
             Rect cr = CalloutRect(w, h, s);
@@ -605,13 +686,13 @@ public sealed class CityHud : MonoBehaviour
         }
 
         float age = Time.unscaledTime - it.LastToastAt;
-        if (age >= 0f && age < 3.0f && !string.IsNullOrEmpty(it.LastToast) && !it.RideComplete)
+        if (age >= 0f && age < 3.0f && !string.IsNullOrEmpty(it.LastToast) && !it.RideComplete && !it.IsModalOpen)
         {
             float alpha = Mathf.Min(1f, Mathf.Min(age / 0.14f, (3.0f - age) / 0.45f));
             Color dot = it.LastToastKind == 1 ? Good : (it.LastToastKind == 2 ? Amber : (it.LastToastKind == 3 ? Bad : Teal));
             Vector2 size = _toast.CalcSize(new GUIContent(it.LastToast));
-            float tw = Mathf.Min(w - 80f * s, size.x + 58f * s);
-            float ty = it.PromptShop != null && !it.IsModalOpen ? h - 294f * s : h - 238f * s;
+            float tw = touchHud ? Mathf.Min(Mathf.Min(w * 0.40f, 460f * s), size.x + 50f * s) : Mathf.Min(w - 80f * s, size.x + 58f * s);
+            float ty = touchHud ? 130f * s : h - 154f * s;
             Rect tr = new Rect(w * 0.5f - tw * 0.5f, ty, tw, 38f * s);
             Color prev = GUI.color;
             DrawRounded(tr, new Color(0.06f, 0.07f, 0.08f, 0.86f * alpha), new Color(1f, 1f, 1f, 0.16f * alpha), tr.height * 0.5f);
@@ -634,11 +715,11 @@ public sealed class CityHud : MonoBehaviour
         {
             Rect r = new Rect(x, chips.y, widths[i], 38f * s);
             DrawRounded(r, new Color(0.055f, 0.067f, 0.078f, 0.86f), GlassLine, 10f * s);
-            Label(new Rect(r.x + 11f * s, r.y, 42f * s, r.height), labels[i], _chipLabel);
+            Label(new Rect(r.x + 10f * s, r.y, 28f * s, r.height), labels[i], _chipLabel);
             if (i == 3)
-                Label(new Rect(r.x + 48f * s, r.y, r.width - 56f * s, r.height), values[i], _chipValueCjk);
+                Label(new Rect(r.x + 40f * s, r.y, r.width - 46f * s, r.height), values[i], _chipValueCjk);
             else
-                LabelColored(new Rect(r.x + 42f * s, r.y, r.width - 52f * s, r.height), values[i], _chipValue, i == 2 ? Teal : Ink);
+                LabelColored(new Rect(r.x + 40f * s, r.y, r.width - 46f * s, r.height), values[i], _chipValue, i == 2 ? Teal : Ink);
             x += widths[i] + gap;
         }
     }
@@ -647,6 +728,15 @@ public sealed class CityHud : MonoBehaviour
     {
         Rect cluster = ClusterRect(w, h, s);
         DrawGlass(cluster, 16f * s);
+        if (cluster.width < 190f * s)
+        {
+            // 竖向触屏紧凑速度卡（窄宽 112*s），只保留大字速度、单位与小号电量，给左下转向键让位
+            EnsureExtraCenterStyles();
+            LabelColored(new Rect(cluster.x, cluster.y + 4f * s, cluster.width, 50f * s), Mathf.RoundToInt(speed).ToString(CultureInfo.InvariantCulture), _centerDigitBig, Ink);
+            LabelColored(new Rect(cluster.x, cluster.y + 48f * s, cluster.width, 20f * s), "km/h", _centerDigitTiny, Muted);
+            LabelColored(new Rect(cluster.x, cluster.yMax - 30f * s, cluster.width, 24f * s), Mathf.RoundToInt(battery) + "%", _centerDigitTiny, battery <= 20f ? Amber : Good);
+            return;
+        }
         Vector2 gc = new Vector2(cluster.x + 82f * s, cluster.y + 80f * s);
         float gr = 56f * s;
         // 表盘底盘
@@ -660,8 +750,9 @@ public sealed class CityHud : MonoBehaviour
         if (frac > 0.001f) DrawArc(gc, gr - 2f * s, 7f * s, 135f, 270f, frac, arcCol);
         // 刻度小点
         int speedInt = Mathf.RoundToInt(speed);
-        LabelColored(new Rect(gc.x - 56f * s, gc.y - 32f * s, 112f * s, 56f * s), speedInt.ToString(CultureInfo.InvariantCulture), _digitBig, Ink);
-        LabelColored(new Rect(gc.x - 42f * s, gc.y + 22f * s, 84f * s, 20f * s), "km/h", _digitTiny, Muted);
+        EnsureExtraCenterStyles();
+        LabelColored(new Rect(gc.x - 58f * s, gc.y - 32f * s, 116f * s, 50f * s), speedInt.ToString(CultureInfo.InvariantCulture), _centerDigitBig, Ink);
+        LabelColored(new Rect(gc.x - 38f * s, gc.y + 20f * s, 76f * s, 18f * s), "km/h", _centerDigitTiny, Muted);
 
         float cx = cluster.x + 164f * s;
         float cy = cluster.y + 16f * s;
@@ -686,11 +777,17 @@ public sealed class CityHud : MonoBehaviour
         DrawScrim(0.56f);
         ShopDef shop = it.ActiveShop;
         int n = shop.goods != null ? shop.goods.Length : 0;
-        float pw = 610f * s;
-        float rowH = 62f * s;
-        // 多一行换电柜（B 键），label 为 B 不占数字键 1–n+1 序号（保持旧数字键契约）
-        float ph = (124f + (n + 2) * (rowH + 8f) + 54f) * s;
+        bool touchShop = IsTouchLayoutForMath();
+        LastShopTouchMode = touchShop;
+        float pw = Mathf.Min(610f * s, w - 28f * s);
+        float rowHBase = 62f;
+        float phBase = 118f + (n + 2) * (rowHBase + 8f) + 52f;
+        if (phBase * s > h - 24f * s) rowHBase = Mathf.Max(40f, (h / s - 24f - 118f - 52f) / (n + 2) - 8f);
+        float rowH = rowHBase * s;
+        // 修正旧版 rowH 已含 s 又在 ph 外层乘一次 s 导致底部空出近 1/4 面板的 bug
+        float ph = (118f + (n + 2) * (rowHBase + 8f) + 52f) * s;
         Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        LastShopPanelRect = panel;
         DrawRounded(new Rect(panel.x + 4f * s, panel.y + 6f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.35f), new Color(0, 0, 0, 0), 18f * s);
         DrawRounded(panel, new Color(0.065f, 0.078f, 0.09f, 0.96f), new Color(1f, 1f, 1f, 0.18f), 18f * s);
         DrawRect(new Rect(panel.x + 24f * s, panel.y + 22f * s, 4f * s, 58f * s), Amber);
@@ -706,8 +803,8 @@ public sealed class CityHud : MonoBehaviour
             Rect row = new Rect(panel.x + 26f * s, y, pw - 52f * s, rowH);
             bool hover = row.Contains(Event.current.mousePosition);
             DrawRounded(row, hover ? new Color(1f, 1f, 1f, 0.10f) : new Color(1f, 1f, 1f, 0.045f), hover ? new Color(Teal.r, Teal.g, Teal.b, 0.55f) : new Color(1f, 1f, 1f, 0.10f), 12f * s);
-            DrawCircle(new Vector2(row.x + 32f * s, row.y + row.height * 0.5f), 15f * s, new Color(1f, 1f, 1f, 0.10f));
-            LabelColored(new Rect(row.x + 16f * s, row.y + row.height * 0.5f - 14f * s, 32f * s, 28f * s), (i + 1).ToString(CultureInfo.InvariantCulture), _digitSmall, Teal);
+            DrawCircle(new Vector2(row.x + 32f * s, row.y + row.height * 0.5f), 15f * s, new Color(Teal.r, Teal.g, Teal.b, 0.22f));
+            LabelColored(new Rect(row.x + 16f * s, row.y + row.height * 0.5f - 14f * s, 32f * s, 28f * s), (i + 1).ToString(CultureInfo.InvariantCulture), _badgeDigit, Ink);
             LabelColored(new Rect(row.x + 60f * s, row.y + 10f * s, 100f * s, 18f * s), g.tier, _smallMuted, Amber);
             Label(new Rect(row.x + 60f * s, row.y + 26f * s, 240f * s, 30f * s), g.item, _optionTitle);
             Label(new Rect(row.x + 270f * s, row.y + 21f * s, 200f * s, 24f * s),
@@ -726,9 +823,9 @@ public sealed class CityHud : MonoBehaviour
         bool sh = swap.Contains(Event.current.mousePosition);
         DrawRounded(swap, sh ? new Color(1f, 1f, 1f, 0.10f) : new Color(0.18f, 0.77f, 0.71f, 0.07f), new Color(Teal.r, Teal.g, Teal.b, 0.35f), 12f * s);
         DrawCircle(new Vector2(swap.x + 32f * s, swap.y + swap.height * 0.5f), 15f * s, new Color(Teal.r, Teal.g, Teal.b, 0.20f));
-        LabelColored(new Rect(swap.x + 24f * s, swap.y + swap.height * 0.5f - 14f * s, 16f * s, 28f * s), "B", _digitSmall, Teal);
+        LabelColored(new Rect(swap.x + 16f * s, swap.y + swap.height * 0.5f - 14f * s, 32f * s, 28f * s), touchShop ? "电" : "B", touchShop ? _badgeCjk : _badgeDigit, Teal);
         Label(new Rect(swap.x + 60f * s, swap.y + 8f * s, 240f * s, 26f * s), "换电柜换电", _optionTitle);
-        Label(new Rect(swap.x + 60f * s, swap.y + 33f * s, 320f * s, 20f * s), "电量回满 100% · 按 B 或点击此栏", _optionDesc);
+        Label(new Rect(swap.x + 60f * s, swap.y + 33f * s, 360f * s, 20f * s), touchShop ? "电量回满 100% · 点击此行换电" : "电量回满 100% · 按 B 或点击此栏", _optionDesc);
         LabelColored(new Rect(swap.xMax - 96f * s, swap.y, 78f * s, swap.height), "¥" + swapCost, _digitSmall, it.Wallet >= swapCost ? Teal : Bad);
         if (GUI.Button(swap, GUIContent.none, GUIStyle.none)) { it.ChooseBatterySwap(); return; }
         y += rowH + 8f * s;
@@ -737,12 +834,15 @@ public sealed class CityHud : MonoBehaviour
         Rect leave = new Rect(panel.x + 26f * s, y, pw - 52f * s, rowH);
         bool lh = leave.Contains(Event.current.mousePosition);
         DrawRounded(leave, lh ? new Color(1f, 1f, 1f, 0.09f) : new Color(1f, 1f, 1f, 0.03f), new Color(1f, 1f, 1f, 0.10f), 12f * s);
-        DrawCircle(new Vector2(leave.x + 32f * s, leave.y + leave.height * 0.5f), 15f * s, new Color(1f, 1f, 1f, 0.08f));
-        LabelColored(new Rect(leave.x + 16f * s, leave.y + leave.height * 0.5f - 14f * s, 32f * s, 28f * s), (n + 1).ToString(CultureInfo.InvariantCulture), _digitSmall, Muted);
+        DrawCircle(new Vector2(leave.x + 32f * s, leave.y + leave.height * 0.5f), 15f * s, new Color(1f, 1f, 1f, 0.13f));
+        LabelColored(new Rect(leave.x + 16f * s, leave.y + leave.height * 0.5f - 14f * s, 32f * s, 28f * s), (n + 1).ToString(CultureInfo.InvariantCulture), _badgeDigit, Ink);
         Label(new Rect(leave.x + 60f * s, leave.y + 10f * s, 260f * s, 28f * s), "只是看看", _optionTitle);
         Label(new Rect(leave.x + 60f * s, leave.y + 34f * s, 360f * s, 20f * s), "不花钱，也不耽误时间", _optionDesc);
-        if (GUI.Button(leave, GUIContent.none, GUIStyle.none)) { it.ChooseShop(n); return; }
-        Label(new Rect(panel.x + 26f * s, panel.yMax - 36f * s, pw - 52f * s, 24f * s), "数字键 1–" + (n + 1) + " 商品/看看 · B 换电 · Esc 离开", _smallMuted);
+        bool leaveClick = GUI.Button(leave, GUIContent.none, GUIStyle.none);
+        LastShopContentBottomY = leave.yMax;
+        Label(new Rect(panel.x + 26f * s, leave.yMax + 8f * s, pw - 52f * s, 24f * s),
+            touchShop ? "点选商品购买 · 点「只是看看」免费离店" : "数字键 1–" + (n + 1) + " 商品/看看 · B 换电 · Esc 离开", _smallMuted);
+        if (leaveClick) { it.ChooseShop(n); return; }
     }
 
     // ------------------------------------------------------------
@@ -812,7 +912,7 @@ public sealed class CityHud : MonoBehaviour
 
         LabelColored(new Rect(panel.x + 28f * s, panel.y + 20f * s, 300f * s, 20f * s), "见闻录 · JOURNAL", _smallMuted, Teal);
         Label(new Rect(panel.x + 28f * s, panel.y + 38f * s, pw - 56f * s, 42f * s), "收工路上的七家店", _modalTitle);
-        Label(new Rect(panel.x + 28f * s, panel.y + 80f * s, pw - 56f * s, 22f * s), "按 Tab / Esc 关闭 · 存档码可在不同设备间导入导出（SZDQ1）", _bodyMuted);
+        Label(new Rect(panel.x + 28f * s, panel.y + 80f * s, pw - 56f * s, 22f * s), IsTouchLayoutForMath() ? "点「关闭」返回骑行 · 存档码可在不同设备间导入导出（SZDQ1）" : "按 Tab / Esc 关闭 · 存档码可在不同设备间导入导出（SZDQ1）", _bodyMuted);
 
         float colW = (pw - 84f * s) * 0.5f;
         float top = panel.y + 116f * s;
@@ -1201,13 +1301,17 @@ public sealed class CityHud : MonoBehaviour
 
     private void DrawEventModal(CityMainlineDirector ml, float w, float h, float s)
     {
-        DrawScrim(0.46f);
+        bool touchEv = IsTouchLayoutForMath();
+        // 移出正前方骑行走廊与车手中心：左栏放在路线卡下方、速度表上方的空带，保证中央车头与前方制动区可见。
+        DrawScrim(touchEv ? 0.30f : 0.20f);
         var se = ml.Session;
         int n = se.ActiveChoiceCount;
-        float pw = Mathf.Min(w - 32f * s, 680f * s);
-        float rowH = 64f * s;
-        float ph = Mathf.Min(h - 20f * s, (152f + n * (rowH + 10f) + 48f) * s);
-        Rect panel = new Rect(w * 0.5f - pw * 0.5f, h * 0.5f - ph * 0.5f, pw, ph);
+        float rowH = EventRowHeight(w, h, s, n) * s;
+        float pw = Mathf.Clamp(w * 0.33f, 260f * s, 396f * s);
+        Rect panel = EventPanelRect(w, h, s, n);
+        LastEventPanelRect = panel;
+        LastEventExpectedCount = Mathf.Min(4, n);
+        LastEventOptionRowsDrawn = 0;
         DrawRounded(new Rect(panel.x + 4f * s, panel.y + 8f * s, panel.width, panel.height), new Color(0f, 0f, 0f, 0.4f), new Color(0, 0, 0, 0), 20f * s);
         DrawRounded(panel, new Color(0.05f, 0.065f, 0.08f, 0.98f), new Color(1f, 1f, 1f, 0.20f), 20f * s);
 
@@ -1232,10 +1336,12 @@ public sealed class CityHud : MonoBehaviour
             bool hover = row.Contains(Event.current.mousePosition);
             DrawRounded(row, hover ? new Color(1f, 1f, 1f, 0.11f) : new Color(1f, 1f, 1f, 0.05f),
                 hover ? new Color(Teal.r, Teal.g, Teal.b, 0.55f) : new Color(1f, 1f, 1f, 0.12f), 12f * s);
-            DrawCircle(new Vector2(row.x + 32f * s, row.y + row.height * 0.5f), 15f * s, new Color(accent.r, accent.g, accent.b, 0.2f));
-            LabelColored(new Rect(row.x + 20f * s, row.y + row.height * 0.5f - 14f * s, 24f * s, 28f * s), (i + 1).ToString(CultureInfo.InvariantCulture), _digitSmall, accent);
-            Label(new Rect(row.x + 58f * s, row.y + 8f * s, row.width - 76f * s, 26f * s), FitText(_optionTitle, se.GetChoiceLabel(i), row.width - 76f * s), _optionTitle);
-            Label(new Rect(row.x + 58f * s, row.y + 35f * s, row.width - 76f * s, 22f * s), FitText(_optionDesc, se.GetChoiceConsequence(i), row.width - 76f * s), _optionDesc);
+            EnsureExtraCenterStyles();
+            LastEventOptionRowsDrawn++;
+            DrawCircle(new Vector2(row.x + 32f * s, row.y + row.height * 0.5f), 15f * s, new Color(0.10f, 0.12f, 0.14f, 0.95f));
+            LabelColored(new Rect(row.x + 16f * s, row.y + row.height * 0.5f - 14f * s, 32f * s, 28f * s), (i + 1).ToString(CultureInfo.InvariantCulture), _badgeDigit, accent);
+            Label(new Rect(row.x + 58f * s, row.y + 6f * s, row.width - 70f * s, 26f * s), FitText(_optionTitle, se.GetChoiceLabel(i), row.width - 70f * s), _optionTitle);
+            LabelColored(new Rect(row.x + 58f * s, row.y + 33f * s, row.width - 70f * s, 22f * s), FitText(_optionDesc, se.GetChoiceConsequence(i), row.width - 70f * s), _optionDesc, new Color(0.80f, 0.83f, 0.85f, 1f));
             if (GUI.Button(row, GUIContent.none, GUIStyle.none))
             {
                 ml.ChooseActiveOption(i);
@@ -1249,8 +1355,9 @@ public sealed class CityHud : MonoBehaviour
         Rect tbg = new Rect(panel.x + 28f * s, panel.yMax - 40f * s, pw - 56f * s, 4f * s);
         DrawRect(tbg, new Color(1f, 1f, 1f, 0.12f));
         DrawRect(new Rect(tbg.x, tbg.y, tbg.width * frac, tbg.height), frac < 0.3f ? Bad : Teal);
-        Label(new Rect(panel.x + 28f * s, panel.yMax - 34f * s, pw - 56f * s, 22f * s),
-            "按 1–" + Mathf.Min(4, n) + " 或点击选择 · 停车思考中 · 超时按稳妥项（剩 " + Mathf.Max(0f, se.ChoicesLeftSec).ToString("0.0", CultureInfo.InvariantCulture) + "s）", _smallMuted);
+        string hintPre = touchEv ? "点击选项作答" : ("按 1–" + Mathf.Min(4, n) + " 或点击选择");
+        Label(new Rect(panel.x + 28f * s, panel.yMax - 32f * s, pw - 56f * s, 22f * s),
+            FitText(_smallMuted, hintPre + " · 停车思考 · 超时走稳妥项（剩 " + Mathf.Max(0f, se.ChoicesLeftSec).ToString("0.0", CultureInfo.InvariantCulture) + "s）", pw - 56f * s), _smallMuted);
     }
 
     private void DrawAutoBanner(CityMainlineDirector ml, float w, float h, float s)
@@ -1268,12 +1375,13 @@ public sealed class CityHud : MonoBehaviour
             return;
         }
 
-        // W4 / ES-003 微应对横幅：底边仍锚在 h-260*s（与 Callout/Toast 间距不变），向上扩展，不遮挡速度表与触控热区
+        // W4 / ES-003 微应对横幅：PC 非触屏保持底部居中；触屏移至左栏安全区（与 Callout/领航/踏板/速度表零重叠，不压正前方车头）
+        bool microTouch = IsTouchLayoutForMath();
+        LastMicroTouchMode = microTouch;
         int shown = Mathf.Min(3, mc);
-        float pw = Mathf.Min(w - 80f * s, 680f * s);
-        float bh = 172f * s;
-        float bottomY = h - 260f * s;
-        Rect r = new Rect(w * 0.5f - pw * 0.5f, bottomY - bh, pw, bh);
+        Rect r = MicroBannerRect(w, h, s, microTouch);
+        float pw = r.width;
+        float bh = r.height;
         DrawRounded(r, new Color(0.05f, 0.065f, 0.08f, 0.94f), new Color(Amber.r, Amber.g, Amber.b, 0.46f), 10f * s);
         LabelColored(new Rect(r.x + 14f * s, r.y + 8f * s, r.width - 224f * s, 20f * s), se.ActiveTitle + "（已生效）", _smallMuted, Amber);
         LabelColored(new Rect(r.xMax - 212f * s, r.y + 8f * s, 198f * s, 20f * s), "微应对不改事件结果", _smallMuted, Teal);
@@ -1292,7 +1400,7 @@ public sealed class CityHud : MonoBehaviour
             Color fill = used ? new Color(Teal.r, Teal.g, Teal.b, hover ? 0.26f : 0.16f)
                 : (hover ? new Color(1f, 1f, 1f, 0.12f) : new Color(1f, 1f, 1f, 0.05f));
             DrawRounded(btn, fill, used ? new Color(Teal.r, Teal.g, Teal.b, 0.7f) : new Color(1f, 1f, 1f, 0.18f), 8f * s);
-            string text = (i + 1).ToString(CultureInfo.InvariantCulture) + " · " + se.GetMicroResponseAction(i);
+            string text = microTouch ? se.GetMicroResponseAction(i) : ((i + 1).ToString(CultureInfo.InvariantCulture) + " · " + se.GetMicroResponseAction(i));
             LabelColored(new Rect(btn.x + 6f * s, btn.y + 18f * s, btn.width - 12f * s, 28f * s),
                 FitText(_button, text, btn.width - 12f * s), _button, used ? Teal : Ink);
             if (GUI.Button(btn, GUIContent.none, GUIStyle.none))
@@ -1305,7 +1413,7 @@ public sealed class CityHud : MonoBehaviour
         bool hasFb = !string.IsNullOrEmpty(se.CurrentBannerMicroFeedback);
         string foot = hasFb
             ? ("回应：" + se.CurrentBannerMicroFeedback)
-            : "按 1–" + shown + " 或点击上方微应对 · 只改即时反馈，不改数值与走向";
+            : (microTouch ? "点击上方按钮微应对 · 只改即时反馈，不改数值与走向" : ("按 1–" + shown + " 或点击上方微应对 · 只改即时反馈，不改数值与走向"));
         LabelColored(new Rect(r.x + 14f * s, r.y + 132f * s, r.width - 28f * s, 28f * s), FitText(_smallMuted, foot, r.width - 28f * s),
             _smallMuted, hasFb ? Teal : Muted);
     }

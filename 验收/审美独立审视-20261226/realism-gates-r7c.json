@@ -1,0 +1,77 @@
+{
+  "pass": true,
+  "staticChecks": [
+    {
+      "name": "unity_touch_hints_guarded",
+      "ok": true,
+      "detail": "未守卫行: "
+    },
+    {
+      "name": "unity_no_duplicate_mirror_heads",
+      "ok": true,
+      "detail": "4a 仅镜杆卡箍且挂转向骨"
+    },
+    {
+      "name": "unity_firstperson_cockpit_logic",
+      "ok": true,
+      "detail": "车把保留/仪表贴车把 (1.056,0.456) 尺寸 0.138"
+    },
+    {
+      "name": "unity_outfit_and_box_binding",
+      "ok": true,
+      "detail": "Rider_Shirt/Pants/Helmet 三槽位 + 双层餐箱同步"
+    },
+    {
+      "name": "meta_yaml_importer_header_wellformed",
+      "ok": true,
+      "detail": "异常meta数=0 []"
+    },
+    {
+      "name": "web_sw_v18_network_first_and_mobile_ao_staging",
+      "ok": true,
+      "detail": "swV18=True noV17=True staging=True"
+    },
+    {
+      "name": "unity_bike_lane_ribbon_math_4000pts",
+      "ok": true,
+      "detail": "C#精确段法线=True 路线点命中 4000/4000（旧 miter 版实测仅 ~0.9%）"
+    },
+    {
+      "name": "unity_layout_math_matrix_8_resolutions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "web_touch_ui_playing_phase_only",
+      "ok": true,
+      "detail": "菜单/暂停/店铺/结算态 CSS 强制隐藏触控踏板"
+    },
+    {
+      "name": "web_long_hud_real_district_title",
+      "ok": true,
+      "detail": "长局标题绑定 segName 与距白石洲剩余里程"
+    },
+    {
+      "name": "web_poncho_no_cone_and_commuter_bag",
+      "ok": true,
+      "detail": "雨披布片网格无圆锥球帽 + 主角深色通勤尾包 + 浅灰头盔"
+    },
+    {
+      "name": "web_route_map_linear_compact",
+      "ok": true,
+      "detail": "缓弧走廊小地图 504×140"
+    }
+  ],
+  "matrixErrors": [],
+  "probeErrors": [],
+  "selfTest": {
+    "negativeOverlapDetected": true,
+    "fakePassRejectedErrors": [
+      "探针失败项: allTouchPadsAndAutopilotNoOverlap",
+      "触控与领航重叠探针失败"
+    ],
+    "normalLayoutFalsePositives": [],
+    "pass": true
+  },
+  "probeSummary": "11/11"
+}

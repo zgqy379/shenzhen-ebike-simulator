@@ -28,6 +28,11 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
     public static int LastTrianglesAdded { get; private set; }
     public static int LastRenderersAdded { get; private set; }
     public static Vector3 LastLampW, LastDiscW, LastPlateW, LastForkGoldMidW, LastBarCenterW;
+    public static int LastMirrorStemCount;
+    public static Vector3 LastMirrorMountL, LastMirrorMountR;
+    public static readonly Vector3 MirrorMountLocalOffsetL = new Vector3(-0.182f, 1.004f, 0.462f);
+    public static readonly Vector3 MirrorMountLocalOffsetR = new Vector3(0.182f, 1.004f, 0.462f);
+    public static int GetDetailPartTris(string key) { return _lastPartTris != null && _lastPartTris.ContainsKey(key) ? _lastPartTris[key] : 0; }
         private static readonly Dictionary<string, Vector3> DiagAnchors = new Dictionary<string, Vector3>();
         private static Vector3 LastKneeRealL, LastKneeRealR;
     private static bool HasVisualCalib = false;
@@ -73,7 +78,7 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
     private static Material _mLensGlass, _mLedWhite, _mTailRed, _mMirrorGlass, _mPlateBg, _mPlateGreen;
     private static Material _mVisor, _mReflective, _mTrimDark, _mSuitAccent, _mShoeSole;
     private static Material _mHelmetPearl;
-    private static Material _mJacketFabric;
+    private static Material _mJacketFabric, _mOfficeShirt;
     private static Font _labelFont;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -189,6 +194,7 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
         _mShoeSole = MakeMat(lit, "HD_SneakerFoamSole", new Color(0.88f, 0.88f, 0.86f), 0.0f, 0.38f, Color.black);
         _mHelmetPearl = MakeMat(lit, "HD_HelmetPearlWhite", new Color(0.91f, 0.92f, 0.94f), 0.24f, 0.90f, Color.black);
         _mJacketFabric = MakeMat(lit, "HD_JacketFabric", new Color(0.13f, 0.145f, 0.17f), 0.02f, 0.34f, Color.black);
+        _mOfficeShirt = MakeMat(lit, "OfficeShirt_Cotton", new Color(0.90f, 0.89f, 0.85f), 0.0f, 0.18f, Color.black);
 
         _labelFont = Resources.Load<Font>("Fonts/SmileySans-Oblique");
         if (_labelFont == null) _labelFont = Resources.Load<Font>("Fonts/NotoSansSC-Regular");
@@ -1505,32 +1511,19 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
         Transform riderSearchRoot = (rc != null ? rc.transform : vr);
         Vector3 wristWL = POf(tLH, baseGround + Vector3.up * 1.08f - R * 0.25f + F * 0.10f);
         Vector3 wristWR = POf(tRH, baseGround + Vector3.up * 1.08f + R * 0.25f + F * 0.10f);
-        Vector3 wL_old = wristWL, wR_old = wristWR;
-
-        // 静态合并身体网格（黑裤/黑鞋/裸手/皮肤在 Rider_Dark_Merged 与 Rider_Pants 中）的真实世界顶点
         List<Vector3> darkBodyPts = GetStaticMeshWorldPoints(riderSearchRoot, new string[] { "Rider_Dark_Merged", "Rider_Pants" });
         if (darkBodyPts.Count < 200) darkBodyPts = GetStaticMeshWorldPoints(vr, new string[] { "Rider_Dark", "Rider_Pants", "Pants", "Dark" });
-
-        // 裸手真实点云：距手腕 1.5~20cm 且高度不高于手腕上方 2.5cm（排除袖子，只留下垂手掌与手指）
         List<Vector3> rawL, rawR;
-        Vector3 palmL = PointsBandFrom(darkBodyPts, wristWL, 0.018f, 0.20f, wristWL + F * 0.04f - Vector3.up * 0.05f, out rawL);
-        Vector3 palmR = PointsBandFrom(darkBodyPts, wristWR, 0.018f, 0.20f, wristWR + F * 0.04f - Vector3.up * 0.05f, out rawR);
-        // 过滤明显偏高（袖子）或离身体中线太远的杂点
-        List<Vector3> handPtsL = new List<Vector3>(), handPtsR = new List<Vector3>();
-        for (int i = 0; i < rawL.Count; i++) if (rawL[i].y < wristWL.y + 0.022f) handPtsL.Add(rawL[i]);
-        for (int i = 0; i < rawR.Count; i++) if (rawR[i].y < wristWR.y + 0.022f) handPtsR.Add(rawR[i]);
-        if (handPtsL.Count >= 15) { Vector3 sL = Vector3.zero; for (int i = 0; i < handPtsL.Count; i++) sL += handPtsL[i]; palmL = sL / handPtsL.Count; }
-        if (handPtsR.Count >= 15) { Vector3 sR = Vector3.zero; for (int i = 0; i < handPtsR.Count; i++) sR += handPtsR[i]; palmR = sR / handPtsR.Count; }
-
-        // 像素闭环标定修正：去除黑裤杂点造成的 4.5cm 下坠与内外偏移，得到真实裸手中心
-        palmL = palmL - R * 0.033f + Vector3.up * 0.045f;
-        palmR = palmR + R * 0.033f + Vector3.up * 0.045f;
-        if (HasVisualCalib)
-        {
-            palmL = CalPalmL;
-            palmR = CalPalmR;
-        }
-        Vector3 barCenterW = (palmL + palmR) * 0.5f - Vector3.up * 0.028f;
+        Vector3 cuffRefL = PointsBandFrom(darkBodyPts, wristWL, 0.018f, 0.20f, wristWL + F * 0.04f - Vector3.up * 0.05f, out rawL);
+        Vector3 cuffRefR = PointsBandFrom(darkBodyPts, wristWR, 0.018f, 0.20f, wristWR + F * 0.04f - Vector3.up * 0.05f, out rawR);
+        List<Vector3> handPtsL = new List<Vector3> { cuffRefL };
+        List<Vector3> handPtsR = new List<Vector3> { cuffRefR };
+        // 2026-12-26 白领通勤修复：袖口/上臂细节保留上述参考点云，但车把本体（后视镜卡箍/牛角油管/手靶中心）
+        // 一律以电鸡 V2 模型精确握把中心（模型局部 x=±0.246, y=0.990, z=0.450）做锚点，不再用点云均值+硬偏移外推。
+        Transform modelRoot4 = (boneSteer != null && boneSteer != vr && boneSteer.parent != null) ? boneSteer.parent : vr;
+        Vector3 palmL = modelRoot4.TransformPoint(new Vector3(-0.246f, 0.990f, 0.450f)) - F * 0.010f;
+        Vector3 palmR = modelRoot4.TransformPoint(new Vector3(0.246f, 0.990f, 0.450f)) - F * 0.010f;
+        Vector3 barCenterW = (palmL + palmR) * 0.5f - Vector3.up * 0.020f;
         Vector3 handleL = palmL - Vector3.up * 0.024f + F * 0.008f;
         Vector3 handleR = palmR - Vector3.up * 0.024f + F * 0.008f;
         Vector3 bAxis = (handleR - handleL); bAxis.y *= 0.25f;
@@ -1540,39 +1533,33 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
         Vector3 potBotL = handleL + bAxis * 0.060f + Vector3.up * 0.010f - F * 0.016f;
 
         {
-            // --- 4a. mirrors：只画左右各一只精致后视镜总成（不叠画贯通大横杆，避免与原车把套重复叠罗汉） ---
+            // --- 4a. mirrors：原车 EB_Steer 已带曲面后视镜壳与镜片，本部件只做镜杆根部金属卡箍（挂在 Bone_Steer 随车把转向），不再叠画第二套悬空镜壳与弯杆 ---
             int _t0 = TotalTrisNow();
-            Builder bBlk = G(vr, _mBlackPlastic);
-            Builder bMir = G(vr, _mMirrorGlass);
-            Builder bAl = G(vr, _mAlloy);
-
+            Builder bBlk = G(boneSteer != null ? boneSteer : vr, _mBlackPlastic);
+            Builder bMir = G(boneSteer != null ? boneSteer : vr, _mMirrorGlass);
+            Builder bAl = G(boneSteer != null ? boneSteer : vr, _mAlloy);
+            _ = bMir;
+            LastMirrorStemCount = 0;
             for (int gi = 0; gi < 2; gi++)
             {
-                Vector3 hC = gi == 0 ? handleL : handleR;
-                Vector3 outD = gi == 0 ? -R : R; // 车外方向
-                // 镜座在手掌外侧略上方，弯杆向外上方伸出，镜壳位于手掌外侧约 10cm、上方约 19cm（左右严格对称）
-                Vector3 mb = hC + outD * 0.035f + Vector3.up * 0.020f;
-                Vector3 mc = hC + outD * 0.155f + Vector3.up * 0.245f - F * 0.010f;
-                bAl.Cyl(mb - Vector3.up * 0.008f, mb + Vector3.up * 0.014f, 0.011f, 0.010f, 8, true);
-                CurveTube(bBlk, new List<Vector3> {
-                    mb, mb + Vector3.up * 0.085f + outD * 0.030f, mb + Vector3.up * 0.175f + outD * 0.085f, mc - Vector3.up * 0.016f
-                }, 0.0065f, 10);
-                Vector3 headEye = POf(tHead, barCenterW + Vector3.up * 0.42f) + Vector3.up * 0.04f;
-                Vector3 mNorm = (headEye - mc).normalized;
-                Quaternion mRot = Quaternion.LookRotation(mNorm, Vector3.up);
-                // 外壳 + 铬银包边圈 + 镜面
-                SmoothEllipsoid(bBlk, mc, new Vector3(0.058f, 0.040f, 0.016f), mRot, 30, 20);
-                bAl.Torus(mc + mNorm * 0.011f, mNorm, 0.042f, 0.0025f, 28, 6);
-                SmoothEllipsoid(bMir, mc + mNorm * 0.012f, new Vector3(0.051f, 0.034f, 0.004f), mRot, 30, 20);
+                float sgn = gi == 0 ? -1f : 1f;
+                Vector3 clampW = modelRoot4.TransformPoint(new Vector3(sgn * 0.182f, 1.004f, 0.462f));
+                Vector3 gasketW = modelRoot4.TransformPoint(new Vector3(sgn * 0.190f, 0.992f, 0.464f));
+                Vector3 upW = (modelRoot4.up).normalized;
+                bAl.Cyl(clampW - upW * 0.007f, clampW + upW * 0.009f, 0.0125f, 0.0115f, 10, true);
+                bBlk.Cyl(gasketW - upW * 0.004f, gasketW + upW * 0.004f, 0.018f, 0.018f, 10, true);
+                DiagAnchors[gi == 0 ? "MirrorMountL" : "MirrorMountR"] = clampW;
+                if (gi == 0) { LastMirrorMountL = clampW; } else { LastMirrorMountR = clampW; }
+                LastMirrorStemCount++;
             }
             _lastPartTris["mirrors"] += TotalTrisNow() - _t0;
         }
         {
             // --- 4b. brakeHoses：牛角手柄、油壶、沿前叉后方下行的制动油管 ---
             int _t0 = TotalTrisNow();
-            Builder bBlk = G(vr, _mBlackPlastic);
-            Builder bChr = G(vr, _mChrome);
-            Builder bAl = G(vr, _mAlloy);
+            Builder bBlk = G(boneSteer != null ? boneSteer : vr, _mBlackPlastic);
+            Builder bChr = G(boneSteer != null ? boneSteer : vr, _mChrome);
+            Builder bAl = G(boneSteer != null ? boneSteer : vr, _mAlloy);
 
             for (int gi = 0; gi < 2; gi++)
             {
@@ -2088,26 +2075,26 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
             if (Vector3.Dot(rightT, shR - shL) < 0f) rightT = -rightT;
             Quaternion tRot = Quaternion.LookRotation(frontT, upT);
 
-            Builder bSuit = G(mountT, _mJacketFabric);
+            // 2026-12-26 白领通勤修正：外层不再套宽 48–60cm、厚 33.5cm 的机车护甲与两道荧光反光条，
+            // 改为贴身棉质白衬衫层（OfficeShirt_Cotton 接入 RiderLoadout 换色），去掉反光条、青蓝嵌条与机车拉链。
+            Builder bSuit = G(mountT, _mOfficeShirt);
             Builder bBlkS = G(mountT, _mBlackPlastic);
-            Builder bRefS = G(mountT, _mReflective);
-            Builder bAccS = G(mountT, _mSuitAccent);
             Builder bChrS = G(mountT, _mChrome);
 
             float torsoH = Vector3.Distance(neckP, hipsP);
-            Vector3 baseC = hipsP - upT * 0.085f - frontT * 0.006f;
-            float loftH = torsoH + 0.095f;
-            float wChest = Mathf.Clamp(Vector3.Distance(shL, shR) * 1.30f, 0.48f, 0.60f);
-            float dChest = 0.335f; // 足够包裹衬衫胸背厚度
-            const float sq = 0.80f; // 超椭圆指数幂（接近圆角矩形）
+            Vector3 baseC = hipsP - upT * 0.075f - frontT * 0.004f;
+            float loftH = torsoH + 0.075f;
+            float wChest = Mathf.Clamp(Vector3.Distance(shL, shR) * 1.14f, 0.40f, 0.49f);
+            float dChest = 0.268f; // 棉衬衫贴身厚度，不是硬壳甲
+            const float sq = 0.72f;
             float[] levels = { 0f, 0.10f, 0.22f, 0.38f, 0.54f, 0.68f, 0.80f, 0.90f, 0.97f, 1.0f };
             float[] su = { 1.00f, 1.03f, 1.04f, 1.06f, 1.08f, 1.06f, 1.00f, 0.88f, 0.62f, 0.54f };
             float[] sv = { 1.00f, 1.02f, 1.05f, 1.08f, 1.10f, 1.08f, 1.02f, 0.92f, 0.74f, 0.64f };
             bSuit.RoundedStack(baseC, tRot, wChest, loftH, dChest, levels, su, sv, sq);
 
-            // 立领（加大包住原格子衬衫领）
-            bSuit.RoundedStack(neckP - upT * 0.028f - frontT * 0.005f, tRot, 0.182f, 0.068f, 0.178f,
-                new float[] { 0f, 0.45f, 1f }, new float[] { 1.04f, 1f, 0.92f }, new float[] { 1.04f, 1f, 0.92f }, 0.80f);
+            // 衬衫翻领（小巧棉领圈，不是机车立领）
+            bSuit.RoundedStack(neckP - upT * 0.022f - frontT * 0.004f, tRot, 0.158f, 0.042f, 0.152f,
+                new float[] { 0f, 0.5f, 1f }, new float[] { 1.02f, 1f, 0.95f }, new float[] { 1.02f, 1f, 0.95f }, 0.72f);
 
             // 精确计算超椭圆某横向偏移 u 处的表面法向偏移距离（使胸甲与反光条严丝合缝贴在马甲壳面上）
             System.Func<float, float, float, float, float> surfDepthAt = (uOff, tH, baseD, dScale) =>
@@ -2119,45 +2106,13 @@ public sealed class HeroModelDetailEnhancer : MonoBehaviour
                 return (baseD * dScale * 0.5f) * Mathf.Pow(inside, 1f / p);
             };
 
-            // 干净中开拉链细齿条 + 左胸上方一枚小巧金属徽标（避开白色反光条，不压条不挡视线）
+            // 只保留前门襟一排极小的衬衫贝壳扣（4 颗），不穿机车反光条、不穿皮夹克拉链
+            for (int bi = 0; bi < 4; bi++)
             {
-                Vector3 zBot = hipsP + frontT * (dChest * 0.50f + 0.003f);
-                Vector3 zTop = neckP - upT * 0.04f + frontT * (dChest * 0.44f + 0.003f);
-                CurveTube(bBlkS, new List<Vector3> { zBot, zTop }, 0.004f, 6);
-                Vector3 tBadge = Vector3.Lerp(hipsP, neckP, 0.80f);
-                Vector3 bPos = tBadge - rightT * (wChest * 0.17f) + frontT * (dChest * 0.49f);
-                RBox(bChrS, bPos, rightT, upT, new Vector3(0.036f, 0.020f, 0.005f));
-            }
-
-            // 两道环绕整圈反光条（贴超椭圆外表面，仅比壳面外扩 4mm）
-            float[] bandT = { 0.20f, 0.66f };
-            for (int bi = 0; bi < bandT.Length; bi++)
-            {
-                float tB = bandT[bi];
-                bRefS.RoundedStack(baseC + upT * (loftH * (tB - 0.012f / loftH)), tRot,
-                    wChest * InterpArr(levels, su, tB) + 0.008f, 0.024f, dChest * InterpArr(levels, sv, tB) + 0.008f,
-                    new float[] { 0f, 1f }, new float[] { 1f, 1f }, new float[] { 1f, 1f }, sq);
-            }
-
-            // 前中缝拉链与银色拉头（贴正中表面）
-            float zSurf = dChest * InterpArr(levels, sv, 0.5f) * 0.5f + 0.004f;
-            Vector3 z0 = baseC + frontT * (dChest * InterpArr(levels, sv, 0.08f) * 0.5f + 0.004f) + upT * (loftH * 0.08f);
-            Vector3 z1 = baseC + frontT * (dChest * InterpArr(levels, sv, 0.50f) * 0.5f + 0.004f) + upT * (loftH * 0.50f);
-            Vector3 z2 = baseC + frontT * (dChest * InterpArr(levels, sv, 0.92f) * 0.5f + 0.004f) + upT * (loftH * 0.92f);
-            CurveTube(bBlkS, new List<Vector3> { z0, z1, z2 }, 0.0042f, 8);
-            RBox(bChrS, z1 + upT * 0.03f, rightT, upT, new Vector3(0.011f, 0.020f, 0.007f));
-
-            // 侧缝青蓝运动撞色嵌条
-            for (int side = -1; side <= 1; side += 2)
-            {
-                List<Vector3> sidePts = new List<Vector3>();
-                for (int k = 0; k <= 5; k++)
-                {
-                    float tt = 0.10f + k * 0.13f;
-                    float hw = wChest * InterpArr(levels, su, tt) * 0.5f + 0.003f;
-                    sidePts.Add(baseC + upT * (loftH * tt) + rightT * (side * hw) + frontT * 0.02f);
-                }
-                CurveTube(bAccS, sidePts, 0.0050f, 8);
+                float tt = 0.18f + bi * 0.20f;
+                float surf = dChest * InterpArr(levels, sv, tt) * 0.5f + 0.002f;
+                Vector3 bp = baseC + upT * (loftH * tt) + frontT * surf;
+                bChrS.Cyl(bp - frontT * 0.0015f, bp + frontT * 0.0025f, 0.0045f, 0.0045f, 8, true);
             }
             _lastPartTris["riderTorsoSuit"] += TotalTrisNow() - _t0;
         }

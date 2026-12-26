@@ -52,7 +52,7 @@ public static class NightLightingPbrPolish
             _glowMat.name = "Night_BakedGlow_SoftAdditivePool";
             _glowMat.mainTexture = _glowTex;
             if (_glowMat.HasProperty("_MainTex")) _glowMat.SetTexture("_MainTex", _glowTex);
-            Color warm = new Color(1f, 0.72f, 0.34f, 0.86f);
+            Color warm = new Color(1f, 0.78f, 0.46f, 0.36f);
             _glowMat.color = warm;
             _glowMat.renderQueue = 3000;
         }
@@ -100,7 +100,7 @@ public static class NightLightingPbrPolish
                     Vector3 wp = centerW + rightW * (side * 5.2f);
                     float gy = GroundYAt(wp.x, wp.z, refY);
                     pts.Add(new Vector3(wp.x, gy, wp.z));
-                    rads.Add(4.3f);
+                    rads.Add(3.4f);
                 }
             }
         }
@@ -136,7 +136,7 @@ public static class NightLightingPbrPolish
             }
             if (nearDup) continue;
             pts.Add(new Vector3(pos.x, gy, pos.z));
-            rads.Add(Mathf.Clamp((pos.y - gy) * 0.55f, 2.8f, 4.8f));
+            rads.Add(Mathf.Clamp((pos.y - gy) * 0.45f, 2.2f, 3.8f));
         }
 
         // 3) 主角当前位置周边（前后 -140~+160m）加密补光晕，确保当前路段地面光晕饱满
@@ -161,7 +161,7 @@ public static class NightLightingPbrPolish
                     if (!dup)
                     {
                         pts.Add(new Vector3(wp.x, GroundYAt(wp.x, wp.z, refY), wp.z));
-                        rads.Add(4.5f);
+                        rads.Add(3.5f);
                     }
                 }
             }

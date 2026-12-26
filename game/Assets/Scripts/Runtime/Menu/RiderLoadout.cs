@@ -163,7 +163,25 @@ public sealed class RiderLoadoutView : MonoBehaviour
         public Renderer renderer;
         public Material original;
         public Material work;
-        public int kind; // 0 paint, 1 top, 2 bottom
+        public int kind; // 1 top, 2 bottom, 3 helmet
+        public int materialIndex;
+    }
+    private static Texture2D _plainCottonTex;
+
+    private static Texture2D PlainCottonTex()
+    {
+        if (_plainCottonTex != null) return _plainCottonTex;
+        _plainCottonTex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
+        _plainCottonTex.wrapMode = TextureWrapMode.Repeat;
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++)
+            {
+                byte v = (byte)(246 + ((x * 7 + y * 13) % 5) - 2);
+                _plainCottonTex.SetPixel(x, y, new Color32(v, v, v, 255));
+            }
+        _plainCottonTex.Apply(false, false);
+        _plainCottonTex.hideFlags = HideFlags.HideAndDontSave;
+        return _plainCottonTex;
     }
 
     private readonly List<MatSlot> _slots = new List<MatSlot>();
@@ -174,6 +192,8 @@ public sealed class RiderLoadoutView : MonoBehaviour
     public int PaintSlots { get; private set; }
     public int TopSlots { get; private set; }
     public int BottomSlots { get; private set; }
+    public int HelmetSlots { get; private set; }
+    public Color AppliedHelmetColor { get; private set; }
     public bool HasPaint { get; private set; }
     public bool HasTop { get; private set; }
     public bool HasBottom { get; private set; }
@@ -191,8 +211,9 @@ public sealed class RiderLoadoutView : MonoBehaviour
     {
         // 场景重载后组件是在 sceneLoaded 回调里现场挂上的，Start 协程可能错过首帧；
         // 这里做幂等兜底：未套用或装扮变化时补一次 ApplyNow（车漆由 VehicleGarage 负责）。
-        string key = RiderLoadout.OutfitIndex.ToString();
-        if (_lastAppliedKey == key && LastStatus != "not-applied") return;
+        string key = RiderLoadout.OutfitIndex + "|" + PlayerPrefs.GetString("sv_vehicle_id_v1", "standard");
+        if (_lastAppliedKey == key && LastStatus != "not-applied" && _slots.Count > 0) return;
+        // 增强器外层衬衫在稍后帧才挂入 visualRoot：若槽位数变化自动重扫并套用
         ApplyNow();
     }
 
@@ -200,7 +221,8 @@ public sealed class RiderLoadoutView : MonoBehaviour
     {
         if (_rider == null) _rider = GetComponent<RiderController>();
         if (_rider == null) _rider = FindObjectOfType<RiderController>();
-        if (_slots.Count == 0) Collect();
+        // 外层增强衬衫可能在首帧后挂上：发现未登记的 Shirt 槽位时补扫一次（不会重复添加已登记槽）
+        if (_slots.Count == 0 || NeedsCollectRefresh()) Collect();
         if (_slots.Count == 0)
         {
             LastStatus = "no-materials";
@@ -210,8 +232,10 @@ public sealed class RiderLoadoutView : MonoBehaviour
         int oi = RiderLoadout.OutfitIndex;
         RiderLoadout.OutfitDef outfit = RiderLoadout.GetOutfit(oi);
         RiderLoadout.PaintDef legacyPaint = RiderLoadout.GetPaint(RiderLoadout.PaintIndex);
+        Color helmetCol = oi == 2 ? new Color(0.62f, 0.65f, 0.68f, 1f) : new Color(0.80f, 0.81f, 0.82f, 1f); // 浅灰头盔
 
         int changed = 0;
+        Dictionary<Renderer, Material[]> pending = new Dictionary<Renderer, Material[]>();
         for (int i = 0; i < _slots.Count; i++)
         {
             MatSlot slot = _slots[i];
@@ -222,20 +246,51 @@ public sealed class RiderLoadoutView : MonoBehaviour
                 slot.work.hideFlags = HideFlags.DontSave;
                 slot.work.name = slot.original.name + "_Loadout";
             }
-            if (slot.kind == 1)
+            Color target = slot.kind == 1 ? outfit.top : (slot.kind == 2 ? outfit.bottom : helmetCol);
+            SetColor(slot.work, target);
+            // 去掉衬衫/裤子贴图里的格纹底纹，改细棉麻微纹，白衬衫才真正是干净白衬衫。
+            if (slot.kind == 1 || slot.kind == 2)
             {
-                SetColor(slot.work, outfit.top);
+                Texture2D cotton = PlainCottonTex();
+                if (slot.work.HasProperty("_BaseMap")) slot.work.SetTexture("_BaseMap", cotton);
+                if (slot.work.HasProperty("_MainTex")) slot.work.SetTexture("_MainTex", cotton);
             }
-            else
+            if (slot.kind == 3 && slot.work.HasProperty("_Smoothness")) slot.work.SetFloat("_Smoothness", 0.32f);
+
+            Material[] arr;
+            if (!pending.TryGetValue(slot.renderer, out arr))
             {
-                SetColor(slot.work, outfit.bottom);
+                arr = slot.renderer.sharedMaterials;
+                if (arr == null || arr.Length == 0) arr = new[] { slot.original };
+                else arr = (Material[])arr.Clone();
+                pending[slot.renderer] = arr;
             }
-            if (slot.renderer.sharedMaterial != slot.work)
+            if (slot.materialIndex >= 0 && slot.materialIndex < arr.Length && arr[slot.materialIndex] != slot.work)
             {
-                slot.renderer.sharedMaterial = slot.work;
+                arr[slot.materialIndex] = slot.work;
                 changed++;
             }
         }
+        foreach (KeyValuePair<Renderer, Material[]> kv in pending)
+        {
+            bool diff = false;
+            Material[] cur = kv.Key.sharedMaterials;
+            for (int k = 0; k < kv.Value.Length; k++) if (cur == null || k >= cur.Length || cur[k] != kv.Value[k]) { diff = true; break; }
+            if (diff) kv.Key.sharedMaterials = kv.Value;
+        }
+
+        // 非外卖载具不背白色餐箱：按当前已应用/已存载具强制对齐双层 Delivery_Box 状态。
+        string vid = PlayerPrefs.GetString("sv_vehicle_id_v1", "standard");
+        VehicleCatalogData cat = VehicleCatalog.Load();
+        bool wantBox = VehicleAppearance.LastDeliveryBoxApplied ? VehicleAppearance.LastAppliedDeliveryBox : (vid != "standard" && vid != "light" && vid != "longrange");
+        if (cat != null && cat.vehicles != null)
+        {
+            int vi = VehicleCatalog.IndexOfId(cat, vid);
+            if (vi >= 0) wantBox = cat.vehicles[vi].deliveryBox;
+        }
+        Transform rootT = _rider != null && _rider.visualRoot != null ? _rider.visualRoot : transform;
+        VehicleAppearance.SetDeliveryBoxActive(rootT, wantBox);
+        if (!wantBox) VehicleAppearance.SetDeliveryBoxActive(rootT, false);
 
         PaintSlots = 0;
         HasPaint = false;
@@ -244,15 +299,17 @@ public sealed class RiderLoadoutView : MonoBehaviour
         AppliedPaintColor = legacyPaint.color;
         AppliedTopColor = outfit.top;
         AppliedBottomColor = outfit.bottom;
-        _lastAppliedKey = oi.ToString();
-        LastStatus = "outfit=" + outfit.name + " (top=" + TopSlots + ") bottom=" + BottomSlots + " changed=" + changed;
+        AppliedHelmetColor = helmetCol;
+        _lastAppliedKey = oi + "|" + vid;
+        LastStatus = "outfit=" + outfit.name + " (top=" + TopSlots + ") bottom=" + BottomSlots + " helmet=" + HelmetSlots + " deliveryBox=" + wantBox + " changed=" + changed;
     }
 
     private void Collect()
     {
+        for (int i = 0; i < _slots.Count; i++)
+            if (_slots[i].work != null && _slots[i].work != _slots[i].original) Destroy(_slots[i].work);
         _slots.Clear();
-        PaintSlots = 0;
-        TopSlots = BottomSlots = 0;
+        PaintSlots = TopSlots = BottomSlots = HelmetSlots = 0;
         if (_rider == null) _rider = GetComponent<RiderController>();
         Transform root = _rider != null ? _rider.visualRoot : null;
         if (root == null && _rider != null) root = _rider.transform;
@@ -261,7 +318,8 @@ public sealed class RiderLoadoutView : MonoBehaviour
         for (int i = 0; i < rends.Length; i++)
         {
             Renderer r = rends[i];
-            if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+            if (r == null || r.gameObject == null) continue;
+            string goName = r.gameObject.name ?? "";
             Material[] mats = r.sharedMaterials;
             if (mats == null) continue;
             for (int m = 0; m < mats.Length; m++)
@@ -269,32 +327,57 @@ public sealed class RiderLoadoutView : MonoBehaviour
                 Material mat = mats[m];
                 if (mat == null) continue;
                 string mn = mat.name ?? "";
+                string baseMn = mn.EndsWith("_Loadout", StringComparison.Ordinal) ? mn.Substring(0, mn.Length - 8) : mn;
                 int kind = -1;
-                // 只接管骑手上衣/裤子；电鸡车身（EBDetail_Body / M0Art_Paint_*）留给 VehicleAppearance，
-                // 不能在这里克隆材质改名（会让 VehicleAppearance.IsBodyMaterial 识别不到车身）。
-                if (mn.IndexOf("Topmat", StringComparison.OrdinalIgnoreCase) >= 0)
+                // 2026-12-26 修复：EB_电鸡精细 prefab 的节点叫 Rider_Shirt / Rider_Pants / Rider_Helmet，
+                // 旧版只认 Topmat/Bottommat 导致白衬衫完全没套上！现同时认节点名与材质名，且绝不动电鸡车身材质。
+                if (goName == "Rider_Shirt" || baseMn.IndexOf("Topmat", StringComparison.OrdinalIgnoreCase) >= 0
+                    || baseMn.IndexOf("Shirt", StringComparison.OrdinalIgnoreCase) >= 0
+                    || baseMn.IndexOf("OfficeShirt", StringComparison.OrdinalIgnoreCase) >= 0)
                     kind = 1;
-                else if (mn.IndexOf("Bottommat", StringComparison.OrdinalIgnoreCase) >= 0)
+                else if (goName == "Rider_Pants" || baseMn.IndexOf("Bottommat", StringComparison.OrdinalIgnoreCase) >= 0
+                    || baseMn.IndexOf("Pants", StringComparison.OrdinalIgnoreCase) >= 0)
                     kind = 2;
+                else if (goName == "Rider_Helmet" || baseMn.IndexOf("Helmet", StringComparison.OrdinalIgnoreCase) >= 0)
+                    kind = 3;
                 if (kind < 0) continue;
-                if (mn.EndsWith("_Loadout", StringComparison.Ordinal))
-                {
-                    MatSlot existing = new MatSlot { renderer = r, original = mat, work = mat, kind = kind };
-                    _slots.Add(existing);
-                    CountKind(kind);
-                    continue;
-                }
-                _slots.Add(new MatSlot { renderer = r, original = mat, work = null, kind = kind });
+                // 头盔外罩/深色合并件如果与 Shirt/Pants 共享材质已由 goName 区分；同一 renderer 同一材质槽只记一次
+                bool dup = false;
+                for (int k = 0; k < _slots.Count; k++) if (_slots[k].renderer == r && _slots[k].materialIndex == m) { dup = true; break; }
+                if (dup) continue;
+                _slots.Add(new MatSlot { renderer = r, original = mat, work = null, kind = kind, materialIndex = m });
                 CountKind(kind);
             }
         }
+    }
+
+    private bool NeedsCollectRefresh()
+    {
+        Transform root = _rider != null && _rider.visualRoot != null ? _rider.visualRoot : null;
+        if (root == null) return false;
+        foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
+        {
+            if (r == null || r.gameObject.name != "Rider_Shirt") continue;
+            bool found = false;
+            for (int i = 0; i < _slots.Count; i++) if (_slots[i].renderer == r) { found = true; break; }
+            if (!found) return true;
+        }
+        foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
+        {
+            if (r == null || r.sharedMaterial == null || r.sharedMaterial.name.IndexOf("OfficeShirt", StringComparison.OrdinalIgnoreCase) < 0) continue;
+            bool found = false;
+            for (int i = 0; i < _slots.Count; i++) if (_slots[i].renderer == r) { found = true; break; }
+            if (!found) return true;
+        }
+        return false;
     }
 
     private void CountKind(int kind)
     {
         if (kind == 0) PaintSlots++;
         else if (kind == 1) TopSlots++;
-        else BottomSlots++;
+        else if (kind == 2) BottomSlots++;
+        else HelmetSlots++;
     }
 
     private static void SetColor(Material m, Color c)

@@ -1,0 +1,20 @@
+{
+  "probe": "RealismCommuteProbe",
+  "dllBuildUtc": "2026-12-26T17:26:55Z",
+  "screen": [1600,900],
+  "total": 10,
+  "passed": 10,
+  "pass": true,
+  "checks": [
+    {"name": "cityActiveWithRider", "ok": true, "detail": "waitSec=0.0"},
+    {"name": "bikeLaneSurfaceAtRiderFeetVisible", "ok": true, "detail": "topSurface=City_Mesh_bike@y=0.050(City_BikeLane,0.20/0.13/0.11) > City_Mesh_ground@y=-0.075(City_Ground_HD,1.00/1.00/1.00) | bikeVerts=444 active=True enabled=True yMin=0.050 mat=City_BikeLane col=RGBA(0.200, 0.130, 0.105, 1.000)"},
+    {"name": "mirrorMountsNearRealGrips", "ok": true, "detail": "distL=0.067m distR=0.067m stemCount=2 partTris=160"},
+    {"name": "commuterStandardNoDeliveryBox", "ok": true, "detail": "nodes=[Delivery_Box:False Delivery_Box:False]"},
+    {"name": "whiteShirtDarkPantsLightGreyHelmet", "ok": true, "detail": "topSlots=3 bottomSlots=2 helmSlots=2 shirtMat=(0.96,0.96,0.94) helmMat=(0.80,0.81,0.82) status=outfit=白衬衫 · 下班装 (top=3) bottom=2 helmet=2 deliveryBox=False changed=0"},
+    {"name": "outfitSwitchActuallyChangesMaterial", "ok": true, "detail": "shirt0=0.96 shirt2=0.22"},
+    {"name": "firstPersonCockpitRealHandlebarsAndMountedDash", "ok": true, "detail": "vrActive=True steerActive=True riderHidden=True dashVis=True dashVP=(0.50,0.19,z=0.40)"},
+    {"name": "shopModalSnugHeightNoBottomVoid", "ok": true, "detail": "opened=True panelH=563 bottomSlack=75.0px limit=85.0px touchMode=False keysCard=True"},
+    {"name": "eventCardOffCenterRiderAndBrakingZone", "ok": true, "detail": "panel=(23,163,495,420) xMaxFrac=0.32 choicesDrawn=2/2"},
+    {"name": "t05BusCrossingRealStageSpawnsAndCleans", "ok": true, "detail": "trig=True spawnedInView=True busVp=(0.43,0.72,23.2) crossersBefore=0 cleanedAfterChoice=True"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "officialP72SoakCheckWhole": false,
+  "note": "整体 false 仅因未在该隔离目录重跑 cinema/balanced 两项 10min soak",
+  "smoothRow": {
+    "durationSeconds": 605.9,
+    "exitReason": "killed-after-soak",
+    "roundsCompleted": 8,
+    "roundsOk": true,
+    "applyPinned": true,
+    "firstFrameTier": true,
+    "noDowngrade": true,
+    "aiLodLines": 2,
+    "errorLines": 0,
+    "perfLines": 200,
+    "steadyFpsMedian": 30.0,
+    "steadyDrawCallsMedian": 114,
+    "steadyTrianglesMedian": 207010,
+    "budget": {
+      "dc": 150,
+      "tri": 300000
+    },
+    "fpsOk": true,
+    "dcOk": true,
+    "triOk": true,
+    "withinBudget": true,
+    "memGrowthWS_MB": 5.2,
+    "memPeakWS_MB": 683.3,
+    "memSamples": 31,
+    "hudShot": 1095758,
+    "ok": true
+  }
+}

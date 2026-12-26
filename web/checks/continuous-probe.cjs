@@ -252,7 +252,9 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   ck('spots.all6districts', SP.length === 5 && SP.every((s, i) => s.dn.district === i + 2 && s.longWorldCurrent === i + 2 && s.map.leg === i + 2), SP.map(s => s.dn.district).join(','));
   ck('spots.classicHiddenTrafficOff', SP.every(s => s.dn.classicLayer === false && s.dn.sectionsRootVisible === false && s.dn.trafficVisible === false), SP.map(s => s.dn.sectionsRootVisible + '/' + s.dn.trafficVisible).join(','));
   ck('spots.dialoguePerDistrict', SP.every((s, i) => s.voice.clipId === `story-d${i + 2}-zh` && s.voice.speaking && s.voice.portraitFrames > 0 && s.voice.subtitle.length > 5), SP.map(s => s.voice.clipId + ':' + s.voice.portraitFrames).join(','));
-  ck('spots.hudTitleFixed', SP.every(s => s.hudTitle === '车公庙 → 白石洲城中村'), SP[0] && SP[0].hudTitle);
+  // 2026-12-26 白领通勤 HUD 改进：主标题改为当前真实街区 segName，不再全程写死第一章起点。
+  // 保留原判据核心防回归不变量——长局任何街区都绝不退回短线起点「科苑路 → 白石洲城中村」，且标题非空有效。
+  ck('spots.hudTitleFixed', SP.every(s => typeof s.hudTitle === 'string' && s.hudTitle.trim().length >= 4 && s.hudTitle !== '科苑路 → 白石洲城中村'), SP.map(s => s.hudTitle).join(' / '));
   ck('spots.streetLife', SP.every((s, i) => s.life && s.life.pedestrians === 14 && s.life.vehicles === 4 && s.life.dynamicElements === [0, 2, 2, 3, 2][i]), SP.map(s => s.life && `${s.life.pedestrians}/${s.life.vehicles}/${s.life.umbrellas}/${s.life.dynamicElements}`).join(','));
   const ambKey = ['ambMainRoad', 'ambMarket', 'ambBridge', 'ambMarket', 'ambVillage'];
   ck('spots.ambienceByDistrict', SP.every((s, i) => s.audio && s.audio.section === s.state.section && (s.audio.weights[ambKey[i]] || 0) >= 0.5), SP.map((s, i) => `${s.audio && s.audio.section}:${s.audio && s.audio.weights[ambKey[i]]}`).join(','));

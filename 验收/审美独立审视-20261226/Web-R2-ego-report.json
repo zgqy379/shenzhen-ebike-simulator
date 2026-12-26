@@ -1,0 +1,80 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "name": "web_t05_staging_spawns_bus_and_3_crossers",
+      "ok": true,
+      "detail": {
+        "info": {
+          "active": true,
+          "rootVisible": true,
+          "busWorldZ": -140,
+          "crosserCount": 3,
+          "crosserPositions": [
+            [
+              -6.33,
+              0.02,
+              -137.4
+            ],
+            [
+              -5.72,
+              0.02,
+              -135.9
+            ],
+            [
+              -7.36,
+              0.02,
+              -134.4
+            ]
+          ],
+          "lastSpawnCount": 1,
+          "trianglesApprox": 432
+        },
+        "evId": "T05"
+      }
+    },
+    {
+      "name": "web_t05_staging_cleans_up_after_choice",
+      "ok": true,
+      "detail": {
+        "active": false,
+        "rootVisible": false,
+        "busWorldZ": null,
+        "crosserCount": 0,
+        "crosserPositions": [
+          [
+            -5.81,
+            0.02,
+            -137.4
+          ],
+          [
+            -7.46,
+            0.02,
+            -135.9
+          ],
+          [
+            -7.4,
+            0.02,
+            -134.4
+          ]
+        ],
+        "lastSpawnCount": 1,
+        "trianglesApprox": 432
+      }
+    },
+    {
+      "name": "web_touch_default_ao_disabled_for_perf",
+      "ok": true,
+      "detail": {
+        "ao": false
+      }
+    },
+    {
+      "name": "web_touch_ao1_query_overrides_default_off",
+      "ok": true,
+      "detail": {
+        "ao": true
+      }
+    }
+  ]
+}

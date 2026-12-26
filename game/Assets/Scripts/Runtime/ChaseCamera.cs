@@ -56,6 +56,7 @@ public class ChaseCamera : MonoBehaviour
     private float _cinematicRemaining;
     private string _baseView = ModeChase;
     private bool _visualHidden;
+    private readonly System.Collections.Generic.List<GameObject> _fpHidden = new System.Collections.Generic.List<GameObject>();
 
     /// <summary>当前机位：chase / first / far / cine-side / cine-front。</summary>
     public string ViewMode { get; private set; } = ModeChase;
@@ -170,18 +171,50 @@ public class ChaseCamera : MonoBehaviour
         }
     }
 
+    private static bool IsFirstPersonRiderPart(string n)
+    {
+        return n == "Bone_Rider" || n == "Rider" || n == "RiderRig"
+            || n == "Rider_Shirt" || n == "Rider_Pants" || n == "Rider_Dark_Merged"
+            || n == "Rider_Skin" || n == "Rider_Helmet" || n.StartsWith("Antony", System.StringComparison.Ordinal);
+    }
+
+    private void RestoreFirstPersonParts()
+    {
+        for (int i = 0; i < _fpHidden.Count; i++)
+            if (_fpHidden[i] != null) _fpHidden[i].SetActive(true);
+        _fpHidden.Clear();
+    }
+
     private void ApplyVisualVisibility()
     {
         if (_rider == null) _rider = target != null ? target.GetComponent<RiderController>() : null;
         Transform vr = _rider != null ? _rider.visualRoot : null;
-        if (vr == null) return;
-        bool hide = ViewMode == ModeFirst;
-        if (vr.gameObject.activeSelf == hide) vr.gameObject.SetActive(!hide);
-        _visualHidden = hide;
+        // 2026-12-26 白领通勤第一人称：不再把整个 visualRoot（含车壳/车把/后视镜）关掉只留孤立仪表，
+        // 而是保留整车、只隐藏骑手身体/头盔网格，让车把、握把、后视镜和车头外壳自然进入下沿构图。
+        if (vr != null && !vr.gameObject.activeSelf) vr.gameObject.SetActive(true);
+        RestoreFirstPersonParts();
+        _visualHidden = false;
+        if (ViewMode == ModeFirst && vr != null)
+        {
+            Transform[] all = vr.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                Transform t = all[i];
+                if (t == null || t == vr || !IsFirstPersonRiderPart(t.name)) continue;
+                bool covered = false;
+                for (int j = 0; j < _fpHidden.Count; j++)
+                    if (_fpHidden[j] != null && t.IsChildOf(_fpHidden[j].transform)) { covered = true; break; }
+                if (covered) continue;
+                t.gameObject.SetActive(false);
+                _fpHidden.Add(t.gameObject);
+            }
+            _visualHidden = true;
+        }
     }
 
     private void RestoreVisualRoot()
     {
+        RestoreFirstPersonParts();
         if (!_visualHidden) return;
         _visualHidden = false;
         if (_rider == null && target != null) _rider = target.GetComponent<RiderController>();
@@ -252,20 +285,35 @@ public class ChaseCamera : MonoBehaviour
         switch (ViewMode)
         {
             case ModeFirst:
-                // 第一人称：车头上方略前，视野更近（Web city_main.js 同口径）。车壳隐藏，仅留 3D 仪表。
-                pos = tp + fwd * 0.14f + Vector3.up * (1.46f + bob);
-                lookAt = tp + fwd * 14f + Vector3.up * (1.26f + bob * 0.5f);
-                fov = 68f + speed01 * 8f;
+            {
+                // 白领真实通勤第一人称：视点从骑手眼位看向道路，让原车把、握把、后视镜、车头壳与车把仪表落在画面下 1/4。
+                Transform vr = _rider != null ? _rider.visualRoot : null;
+                Vector3 barW = tp + fwd * 0.47f + Vector3.up * 1.045f;
+                if (vr != null)
+                {
+                    Transform steer = FindDeepChild(vr, "Bone_Steer");
+                    Transform mRoot = (steer != null && steer.parent != null) ? steer.parent : vr;
+                    barW = mRoot.TransformPoint(new Vector3(0f, 1.045f, 0.47f));
+                }
+                Vector3 eye = barW - fwd * 0.34f + Vector3.up * (0.30f + bob * 0.6f);
+                Vector3 toBar = (barW - eye).normalized;
+                float barPitch = Mathf.Asin(Mathf.Clamp(-toBar.y, -1f, 1f));
+                float camPitch = Mathf.Max(0.04f, barPitch - 22f * Mathf.Deg2Rad);
+                Vector3 lookDir = yawRot * new Vector3(0f, -Mathf.Sin(camPitch), Mathf.Cos(camPitch));
+                pos = eye;
+                lookAt = eye + lookDir * 10f;
+                fov = 66f + speed01 * 5f;
                 break;
+            }
             case ModeFar:
                 pos = tp - fwd * (11.2f + speed01 * 0.8f) + right * 0.35f + Vector3.up * (4.8f + speed01 * 0.25f + bob);
                 lookAt = tp + fwd * 12f + Vector3.up * 0.95f;
                 fov = 55f + speed01 * 7f;
                 break;
             case ModeCineSide:
-                // 电影镜头 1：低机位侧向跟拍（≤3s，自动回追尾/原视角）
-                pos = tp + right * 5.4f - fwd * 2.4f + Vector3.up * (0.86f + bob * 0.5f);
-                lookAt = tp + fwd * 0.6f + Vector3.up * 1.02f;
+                // 电影镜头 1：路侧（人行道侧，护栏内侧）侧向跟拍，避免护栏横梁横切主角车轮；低绿篱顶仅 0.3m 不挡视线
+                pos = tp - right * 3.3f - fwd * 2.2f + Vector3.up * (1.22f + bob * 0.5f);
+                lookAt = tp + fwd * 0.5f + Vector3.up * 0.96f;
                 fov = 44f + speed01 * 2f;
                 break;
             case ModeCineFront:
@@ -286,5 +334,17 @@ public class ChaseCamera : MonoBehaviour
                 }
         }
         if (immediate && _camera != null) _camera.fieldOfView = fov;
+    }
+
+    private static Transform FindDeepChild(Transform root, string name)
+    {
+        if (root == null) return null;
+        foreach (Transform ch in root)
+        {
+            if (ch.name == name) return ch;
+            Transform r = FindDeepChild(ch, name);
+            if (r != null) return r;
+        }
+        return null;
     }
 }

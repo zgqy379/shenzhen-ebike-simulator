@@ -1,0 +1,28 @@
+{
+  "tag": "ci-lite-clean-1798300236",
+  "lite": true,
+  "evidenceRoot": "验收/M0/egolite-official-ci-lite-clean-1798300236",
+  "runs": [
+    {
+      "script": "play-smoke.cjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "wallSec": 138.4,
+      "processExitCodeAtEnd": 1
+    },
+    {
+      "script": "city-smoke.cjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "wallSec": 33,
+      "processExitCodeAtEnd": 1
+    },
+    {
+      "script": "continuous-probe.cjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallSec": 28.8
+    }
+  ],
+  "allPass": false
+}

@@ -42,7 +42,7 @@ const LOOKS = {
   rain: {
     label: '雨夜 21:10', time: '21:10', skyTop: 0x04071a, skyHor: 0x281d47, fog: 0x14122b, fogDensity: 0.0024,
     sun: 0x86a8f0, sunI: 0.45, sunPos: [-25, 55, 25], hemiSky: 0x435292, hemiGround: 0x40304a, hemiI: 1.42,
-    exposure: 1.18, emissive: 1.65, glow: 0.12, lamp: 3.2, head: 60, wet: 0.95, rain: 0.52, sign: 1.85, win: 1.2, reflect: 0.54, roadBright: 1.5, roadGlow: 0.4,
+    exposure: 1.10, emissive: 1.15, glow: 0.10, lamp: 2.8, head: 60, wet: 0.92, rain: 0.52, sign: 1.45, win: 0.78, reflect: 0.46, roadBright: 0.88, roadGlow: 0.16,
     bounceWarm: [0xffd0c0, 2.2], bounceCool: [0x80c0ff, 2.4], ssrOpacity: 0.92, cloud: 0.18, bloom: 0.88, brief: '雨夜'
   }
 };

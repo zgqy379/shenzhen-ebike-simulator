@@ -399,87 +399,111 @@ function drawPortrait(a, open, shape, frame, elapsed, ended) {
   const headBob = ended ? 0 : Math.sin(elapsed * 5.2) * (1 + open * 2.2);
   const blink = !ended && ((Math.floor(elapsed * 10) % 41) === 0);
   ctx.clearRect(0, 0, W, H);
-  // 背景圆 + 暖光
-  const bg = ctx.createRadialGradient(100, 96, 12, 100, 110, 130);
-  bg.addColorStop(0, 'rgba(255,255,255,0.10)');
-  bg.addColorStop(0.55, 'rgba(18,16,13,0.92)');
-  bg.addColorStop(1, 'rgba(8,8,7,0.98)');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = sp.color || '#f6b51d'; ctx.globalAlpha = 0.55; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(100, 104, 88, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
-  // 肩膀 / 衣服
-  ctx.fillStyle = sp.color || '#f6b51d';
-  ctx.beginPath(); ctx.moveTo(22, 220); ctx.quadraticCurveTo(32, 166, 74, 156); ctx.lineTo(126, 156); ctx.quadraticCurveTo(168, 166, 178, 220); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.22)';
-  ctx.beginPath(); ctx.moveTo(84, 160); ctx.lineTo(100, 188); ctx.lineTo(116, 160); ctx.closePath(); ctx.fill();
-  // 脖子
-  ctx.fillStyle = shade(sp.skin || '#e8b98a', -18);
-  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(86, 132 + headBob * 0.4, 28, 30, 8) : ctx.rect(86, 132, 28, 30); ctx.fill();
-  const cy = 98 + headBob;
-  // 后发
-  ctx.fillStyle = sp.hair || '#1f2937';
-  if (sp.style === 'bun' || sp.style === 'ponytail') {
-    ctx.beginPath(); ctx.arc(sp.style === 'bun' ? 100 : 146, sp.style === 'bun' ? 34 : 104 + headBob, sp.style === 'bun' ? 22 : 24, 0, Math.PI * 2); ctx.fill();
-  }
-  // 脸
-  ctx.fillStyle = sp.skin || '#e8b98a';
-  ctx.beginPath(); ctx.ellipse(100, cy + 2, 46, 52, 0, 0, Math.PI * 2); ctx.fill();
-  // 耳朵
-  ctx.beginPath(); ctx.ellipse(54, cy + 6, 7, 11, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(146, cy + 6, 7, 11, 0, 0, Math.PI * 2); ctx.fill();
-  // 前发 / 帽子
-  ctx.fillStyle = sp.hair || '#1f2937';
-  if (sp.style === 'cap' || sp.style === 'hat') {
-    ctx.beginPath(); ctx.ellipse(100, cy - 36, 50, 22, 0, Math.PI, 0); ctx.fill();
-    if (sp.style === 'hat') { ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.ellipse(100, cy - 38, 58, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(72, cy - 60, 56, 22); }
-    else { ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.ellipse(100, cy - 38, 50, 20, 0, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#1e293b'; ctx.fillRect(52, cy - 38, 96, 8); }
-  } else {
-    ctx.beginPath(); ctx.moveTo(54, cy - 6); ctx.quadraticCurveTo(60, cy - 62, 104, cy - 54); ctx.quadraticCurveTo(146, cy - 50, 146, cy - 2); ctx.quadraticCurveTo(122, cy - 28, 92, cy - 28); ctx.quadraticCurveTo(68, cy - 26, 54, cy - 6); ctx.fill();
-  }
-  // 眼睛
-  ctx.strokeStyle = '#1c1917'; ctx.fillStyle = '#1c1917'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-  if (blink) {
-    ctx.beginPath(); ctx.moveTo(74, cy - 2); ctx.lineTo(88, cy + 1); ctx.moveTo(112, cy + 1); ctx.lineTo(126, cy - 2); ctx.stroke();
-  } else {
-    ctx.beginPath(); ctx.arc(81, cy, 3.4, 0, Math.PI * 2); ctx.arc(119, cy, 3.4, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(72, cy - 12); ctx.quadraticCurveTo(81, cy - 17, 90, cy - 12); ctx.moveTo(110, cy - 12); ctx.quadraticCurveTo(119, cy - 17, 128, cy - 12); ctx.stroke();
-  }
-  // 眼镜（老陈）
-  if (a.speaker === 'chen') {
-    ctx.strokeStyle = '#111827'; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.arc(81, cy, 13, 0, Math.PI * 2); ctx.arc(119, cy, 13, 0, Math.PI * 2); ctx.moveTo(94, cy); ctx.lineTo(106, cy); ctx.stroke();
-  }
-  // 眉毛（随开口轻微抬起）
-  ctx.strokeStyle = shade(sp.hair || '#1f2937', 12); ctx.lineWidth = 3;
-  const browDy = -open * 2;
-  ctx.beginPath(); ctx.moveTo(70, cy - 20 + browDy); ctx.lineTo(90, cy - 23 + browDy); ctx.moveTo(110, cy - 23 + browDy); ctx.lineTo(130, cy - 20 + browDy); ctx.stroke();
-  // 嘴部：viseme 0 静息 / 1 张嘴 A / 2 圆唇 O / 3 扁唇 E,I；开口度驱动下颌
+  // 电影插画式半身像（低饱和暖灰/制服色系 + 暖橙轮廓光 + 虚化街窗底景）：去掉圆头豆豆眼贴纸感，嘴型仍由 viseme 驱动
   const mo = Math.max(0, Math.min(1, open));
-  const jaw = mo * 10;
-  ctx.fillStyle = '#7f1d1d';
-  const mx = 100, my = cy + 26;
-  if (mo < 0.08) {
-    ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3.2;
-    ctx.beginPath(); ctx.moveTo(mx - 13, my); ctx.quadraticCurveTo(mx, my + 4, mx + 13, my); ctx.stroke();
-  } else if (shape === 2) {
-    const rw = 8 + mo * 3, rh = 6 + jaw * 0.85;
-    ctx.beginPath(); ctx.ellipse(mx, my + 1, rw, rh, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.beginPath(); ctx.ellipse(mx, my + 1 + rh * 0.3, rw * 0.55, rh * 0.25, 0, 0, Math.PI * 2); ctx.fill();
-  } else if (shape === 3) {
-    const rw = 14 + mo * 6, rh = 3 + jaw * 0.55;
-    ctx.beginPath(); ctx.ellipse(mx, my + 1, rw, rh, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(mx - rw + 3, my - rh + 1, rw * 2 - 6, Math.max(2, rh * 0.45));
-  } else {
-    const rw = 11 + mo * 5, rh = 4 + jaw * 0.95;
-    ctx.beginPath(); ctx.ellipse(mx, my + 2, rw, rh, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.ellipse(mx, my + 2 + rh * 0.25, rw * 0.6, rh * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+  const jaw = mo * 9;
+  const skin = sp.skin || '#d8b08c';
+  const hair = sp.hair || '#262423';
+  const accent = sp.color || '#f6b51d';
+  ctx.clearRect(0, 0, W, H);
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#1d2228'); bg.addColorStop(0.6, '#141312'); bg.addColorStop(1, '#0d0c0b');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // 虚化街窗/店灯光斑底景（按角色说话人类型给冷暖环境微差）
+  for (let k = 0; k < 7; k++) {
+    const bx = 18 + ((k * 47 + a.speaker.length * 13) % 164), by = 22 + ((k * 61) % 130);
+    ctx.fillStyle = k % 2 === 0 ? 'rgba(246,181,29,0.055)' : 'rgba(130,180,210,0.045)';
+    ctx.beginPath(); ctx.arc(bx, by, 12 + (k % 3) * 7, 0, Math.PI * 2); ctx.fill();
   }
-  // 说话声波弧线
-  if (mo > 0.15) {
-    ctx.strokeStyle = sp.color || '#f6b51d'; ctx.globalAlpha = 0.45 + mo * 0.4; ctx.lineWidth = 2.5;
-    for (let k = 0; k < 2; k++) {
-      ctx.beginPath(); ctx.arc(160, cy + 26, 12 + k * 9 + mo * 5, -0.55, 0.55); ctx.stroke();
-    }
+  // 细画框与暖色轮廓线（取代圆环卡通底）
+  ctx.strokeStyle = 'rgba(242,236,224,0.14)'; ctx.lineWidth = 1.5; ctx.strokeRect(5, 5, W - 10, H - 10);
+  ctx.strokeStyle = accent; ctx.globalAlpha = 0.7; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(5, 46); ctx.lineTo(5, 5); ctx.lineTo(46, 5); ctx.stroke(); ctx.globalAlpha = 1;
+
+  const cx = 100, cy = 96 + headBob * 0.8;
+  // 肩膀与外套：衣服用低饱和版角色色（向深灰压 55%），不再整块荧光色
+  const coat = shade(accent, -36);
+  ctx.fillStyle = coat;
+  ctx.beginPath(); ctx.moveTo(18, 220); ctx.quadraticCurveTo(26, 168, 72, 154); ctx.lineTo(128, 154); ctx.quadraticCurveTo(174, 168, 182, 220); ctx.closePath(); ctx.fill();
+  // 衣领与内搭（白领衬衫白领口/围裙V领区分）
+  ctx.fillStyle = sp.style === 'cap' || a.speaker === 'me' ? '#e8e4dc' : 'rgba(20,18,16,0.78)';
+  ctx.beginPath(); ctx.moveTo(80, 154); ctx.lineTo(100, 190); ctx.lineTo(120, 154); ctx.lineTo(108, 156); ctx.lineTo(100, 172); ctx.lineTo(92, 156); ctx.closePath(); ctx.fill();
+  // 颈部与下颌投影
+  ctx.fillStyle = shade(skin, -26);
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(86, 128 + headBob * 0.3, 28, 32, 6) : ctx.rect(86, 128, 28, 32); ctx.fill();
+
+  // 后侧头发（发髻/马尾）
+  ctx.fillStyle = hair;
+  if (sp.style === 'bun') { ctx.beginPath(); ctx.arc(100, cy - 50, 20, 0, Math.PI * 2); ctx.fill(); }
+  else if (sp.style === 'ponytail') { ctx.beginPath(); ctx.ellipse(142, cy - 10, 18, 32, 0.25, 0, Math.PI * 2); ctx.fill(); }
+
+  // 头部：稍修长自然的椭圆脸型（不是圆球脸），左暖右冷柔和明暗面
+  ctx.fillStyle = shade(skin, -8);
+  ctx.beginPath(); ctx.ellipse(cx, cy + 4, 38, 47, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = skin;
+  ctx.beginPath(); ctx.ellipse(cx - 5, cy + 2, 33, 45, 0, 0, Math.PI * 2); ctx.fill();
+  // 耳廓
+  ctx.fillStyle = shade(skin, -14);
+  ctx.beginPath(); ctx.ellipse(62, cy + 6, 5.5, 10, -0.1, 0, Math.PI * 2); ctx.fill();
+
+  // 发型 / 头盔帽
+  ctx.fillStyle = hair;
+  if (sp.style === 'cap') {
+    ctx.fillStyle = '#3b424c'; ctx.beginPath(); ctx.ellipse(100, cy - 32, 42, 22, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#272d35'; ctx.fillRect(58, cy - 34, 84, 6);
+  } else if (sp.style === 'hat') {
+    ctx.fillStyle = '#b96f25'; ctx.beginPath(); ctx.ellipse(100, cy - 36, 50, 11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(68, cy - 62, 64, 26, 8) : ctx.rect(68, cy - 62, 64, 26); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.moveTo(61, cy - 2); ctx.quadraticCurveTo(60, cy - 52, 102, cy - 47); ctx.quadraticCurveTo(140, cy - 44, 139, cy - 2);
+    ctx.quadraticCurveTo(118, cy - 24, 92, cy - 24); ctx.quadraticCurveTo(72, cy - 22, 61, cy - 2); ctx.fill();
+  }
+
+  // 眉眼：细眼线与自然眉（不做大圆豆眼），眨眼线更柔和
+  ctx.strokeStyle = '#2a2421'; ctx.lineCap = 'round';
+  if (blink) {
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(76, cy - 1); ctx.lineTo(89, cy); ctx.moveTo(112, cy); ctx.lineTo(125, cy - 1); ctx.stroke();
+  } else {
+    ctx.lineWidth = 2.1;
+    ctx.beginPath(); ctx.moveTo(76, cy - 2); ctx.quadraticCurveTo(82, cy - 5, 89, cy - 2); ctx.moveTo(112, cy - 2); ctx.quadraticCurveTo(118, cy - 5, 125, cy - 2); ctx.stroke();
+    ctx.fillStyle = '#231f1d'; ctx.beginPath(); ctx.arc(83, cy - 1, 2.1, 0, Math.PI * 2); ctx.arc(118, cy - 1, 2.1, 0, Math.PI * 2); ctx.fill();
+  }
+  // 鼻影细线（增加面部立体感而非贴纸平面）
+  ctx.strokeStyle = 'rgba(90,56,36,0.35)'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(100, cy + 2); ctx.lineTo(97, cy + 14); ctx.lineTo(102, cy + 15); ctx.stroke();
+  if (a.speaker === 'chen') {
+    ctx.strokeStyle = '#1e242c'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(71, cy - 9, 24, 17, 5) : ctx.rect(71, cy - 9, 24, 17); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(106, cy - 9, 24, 17, 5) : ctx.rect(106, cy - 9, 24, 17); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(95, cy - 2); ctx.lineTo(106, cy - 2); ctx.stroke();
+  }
+  // 眉毛随开口微抬
+  ctx.strokeStyle = shade(hair, 8); ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(72, cy - 13 - open * 2); ctx.quadraticCurveTo(82, cy - 16 - open * 2, 91, cy - 13 - open * 2);
+  ctx.moveTo(110, cy - 13 - open * 2); ctx.quadraticCurveTo(119, cy - 16 - open * 2, 129, cy - 13 - open * 2); ctx.stroke();
+
+  // 嘴部与下颌：自然唇色与口型开合（viseme 1/2/3）
+  const mx = 100, my = cy + 27 + jaw * 0.25;
+  if (mo < 0.08) {
+    ctx.strokeStyle = '#7c4442'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(mx - 10, my); ctx.quadraticCurveTo(mx, my + 2.5, mx + 10, my); ctx.stroke();
+  } else {
+    const rw = shape === 2 ? 5.5 + mo * 2.5 : (shape === 3 ? 11 + mo * 3 : 8 + mo * 3.5);
+    const rh = shape === 2 ? 4 + jaw * 0.65 : (shape === 3 ? 2.5 + jaw * 0.45 : 3.5 + jaw * 0.72);
+    ctx.fillStyle = '#6d3534';
+    ctx.beginPath(); ctx.ellipse(mx, my + 1, rw, rh, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(245,236,226,0.55)'; ctx.fillRect(mx - rw * 0.72, my - rh + 1.5, rw * 1.44, Math.max(1.2, rh * 0.28));
+    // 下巴轻微下移增强说话动势
+    ctx.strokeStyle = 'rgba(110,70,50,0.28)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx - 14, cy + 42 + jaw * 0.35); ctx.quadraticCurveTo(cx, cy + 48 + jaw * 0.5, cx + 14, cy + 42 + jaw * 0.35); ctx.stroke();
+  }
+  // 右侧暖色轮廓光 + 克制的声波细线
+  ctx.strokeStyle = accent; ctx.globalAlpha = 0.38; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(cx, cy + 4, 38.5, 47.5, 0, -0.5, 0.55); ctx.stroke(); ctx.globalAlpha = 1;
+  if (mo > 0.18) {
+    ctx.strokeStyle = accent; ctx.globalAlpha = 0.35 + mo * 0.3; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(160, cy + 14); ctx.lineTo(160 + mo * 10, cy + 14); ctx.moveTo(162, cy + 22); ctx.lineTo(168 + mo * 14, cy + 22); ctx.stroke();
     ctx.globalAlpha = 1;
   }
   // 记录确实画过口型帧

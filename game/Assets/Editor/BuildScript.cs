@@ -79,7 +79,12 @@ public static class BuildScript
             try { PlayerSettings.SetApplicationIdentifier(g, AppId); }
             catch (Exception e) { Debug.LogWarning($"[BUILD] 设置 {g} 包名失败：{e.Message}"); }
         }
-        if (target == BuildTarget.Android) EditorUserBuildSettings.buildAppBundle = false;
+        if (target == BuildTarget.Android)
+        {
+            EditorUserBuildSettings.buildAppBundle = false;
+            // 折叠/展开满屏自适应：最终 resizeableActivity / tuanjie.allow-resizable-window / maxAspectRatio
+            // 由官方 IPostGenerateGradleAndroidProject 后处理脚本在生成 AndroidManifest.xml 后直接写入，确保不被模板覆盖。
+        }
         Debug.Log($"[BUILD] Player 设置：{PlayerSettings.companyName} / {PlayerSettings.productName} / {AppId}");
     }
 

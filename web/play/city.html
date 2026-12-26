@@ -57,7 +57,8 @@
   #ride-goal { color:var(--amber); }
 
   /* 底中：提示 */
-  #hint-bar { position:absolute; left:50%; bottom:calc(22px + var(--safe-b)); transform:translateX(-50%); font-size:11.5px; color:var(--dim); background:rgba(9,8,7,.6); border:1px solid var(--line); border-radius:2px; padding:6px 12px; white-space:nowrap; transition:opacity .25s; }
+  #hint-bar { position:absolute; left:auto; right:calc(22px + var(--safe-r)); bottom:calc(70px + var(--safe-b)); transform:none; max-width:480px; font-size:11px; line-height:1.55; color:var(--dim); background:rgba(9,8,7,.70); border:1px solid var(--line); border-radius:3px; padding:5px 10px; text-align:right; white-space:normal; transition:opacity .25s; }
+@media (max-width: 960px) { #hint-bar { display:none; } }
   #hint-bar b { color:var(--paper); font-family:var(--digit); font-weight:400; }
   body.keys-faded #hint-bar { opacity:0; }
   #top-actions { position:absolute; right:calc(22px + var(--safe-r)); bottom:calc(22px + var(--safe-b)); display:flex; gap:6px; pointer-events:auto; }

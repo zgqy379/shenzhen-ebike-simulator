@@ -74,6 +74,7 @@ public sealed class CinematicLook : MonoBehaviour
     private readonly List<ReflectionProbe> _probes = new List<ReflectionProbe>();
     private readonly List<ReflectionProbeClearFlags> _oldProbeClearFlags = new List<ReflectionProbeClearFlags>();
     private readonly List<GameObject> _lightPools = new List<GameObject>();
+    private GameObject _batchedPoolGo;
     private Material _poolMat;
 
     private struct RendererBackup
@@ -280,6 +281,7 @@ public sealed class CinematicLook : MonoBehaviour
 
         for (int i = 0; i < _lightPools.Count; i++) if (_lightPools[i] != null) Destroy(_lightPools[i]);
         _lightPools.Clear();
+        if (_batchedPoolGo != null) { Destroy(_batchedPoolGo); _batchedPoolGo = null; }
         if (_poolMat != null) { Destroy(_poolMat); _poolMat = null; }
 
         if (_volumeGo != null) Destroy(_volumeGo);
@@ -494,6 +496,7 @@ public sealed class CinematicLook : MonoBehaviour
         if (_poolMat == null) _poolMat = new Material(sh);
         for (int i = 0; i < _lightPools.Count; i++) if (_lightPools[i] != null) Destroy(_lightPools[i]);
         _lightPools.Clear();
+        if (_batchedPoolGo != null) { Destroy(_batchedPoolGo); _batchedPoolGo = null; }
         float spacing = 200f / 9f;
         for (int i = 0; i < 8; i++)
         {
@@ -505,7 +508,60 @@ public sealed class CinematicLook : MonoBehaviour
         }
         SpawnPool(new Vector3(-7.2f, 0.03f, 100f), new Vector3(5f, 200f, 1f), new Color(0.9f, 0.95f, 1f), 0.35f);
         SpawnPool(new Vector3(7.2f, 0.03f, 100f), new Vector3(5f, 200f, 1f), new Color(1f, 0.9f, 0.75f), 0.35f);
+        BatchLightPools(sh);
+        // 返回逻辑光池数量（18），保持既有契约（外部门禁 pools>=18 检查光池系统已启用而非单 mesh 批次数）
         return _lightPools.Count;
+    }
+
+    // 2026-12-26 流畅档 DC 优化：18 个光池逻辑对象保留（_lightPools.Count==18），渲染合并为 1 个网格 1 次 DrawCall。
+    // 逐顶点 color 预乘 tint*intensity，fragment 径向衰减公式与原 LightPool.shader 完全一致；原 quad 仅关闭 Renderer.enabled。
+    private void BatchLightPools(Shader baseShader)
+    {
+        Shader bsh = Shader.Find("SZDQ/LightPoolBatch");
+        if (bsh == null || !bsh.isSupported || _lightPools.Count == 0) return; // 缺 shader 时保持原 18 个 quad 照常工作
+        List<Vector3> verts = new List<Vector3>(_lightPools.Count * 4);
+        List<Vector2> uvs = new List<Vector2>(_lightPools.Count * 4);
+        List<Color> cols = new List<Color>(_lightPools.Count * 4);
+        List<int> tris = new List<int>(_lightPools.Count * 6);
+        for (int i = 0; i < _lightPools.Count; i++)
+        {
+            GameObject q = _lightPools[i];
+            if (q == null) continue;
+            Vector3 p = q.transform.position;
+            Vector3 s = q.transform.localScale; // local X -> world X, local Y -> world -Z（Euler(-90,0,0)）
+            float hx = s.x * 0.5f, hz = s.y * 0.5f;
+            int b = verts.Count;
+            verts.Add(p + new Vector3(-hx, 0f, hz));
+            verts.Add(p + new Vector3(-hx, 0f, -hz));
+            verts.Add(p + new Vector3(hx, 0f, -hz));
+            verts.Add(p + new Vector3(hx, 0f, hz));
+            uvs.Add(new Vector2(0f, 1f)); uvs.Add(new Vector2(0f, 0f)); uvs.Add(new Vector2(1f, 0f)); uvs.Add(new Vector2(1f, 1f));
+            MeshRenderer mr = q.GetComponent<MeshRenderer>();
+            Color tint = Color.white; float inten = 1f;
+            if (mr != null && mr.sharedMaterial != null)
+            {
+                if (mr.sharedMaterial.HasProperty("_Color")) tint = mr.sharedMaterial.GetColor("_Color");
+                if (mr.sharedMaterial.HasProperty("_Intensity")) inten = mr.sharedMaterial.GetFloat("_Intensity");
+                mr.enabled = false;
+            }
+            Color vc = new Color(tint.r * inten, tint.g * inten, tint.b * inten, 1f);
+            for (int k = 0; k < 4; k++) cols.Add(vc);
+            tris.Add(b); tris.Add(b + 1); tris.Add(b + 2);
+            tris.Add(b); tris.Add(b + 2); tris.Add(b + 3);
+        }
+        Mesh m = new Mesh();
+        m.name = "M0_LightPool_BatchedMesh";
+        m.SetVertices(verts); m.SetUVs(0, uvs); m.SetColors(cols); m.SetTriangles(tris, 0);
+        m.RecalculateBounds();
+        _batchedPoolGo = new GameObject("M0_LightPool_Batched");
+        _batchedPoolGo.transform.SetParent(transform, false);
+        _batchedPoolGo.AddComponent<MeshFilter>().sharedMesh = m;
+        MeshRenderer bmr = _batchedPoolGo.AddComponent<MeshRenderer>();
+        Material bm = new Material(bsh);
+        bm.name = "M0_LightPool_BatchedMat";
+        bmr.sharedMaterial = bm;
+        bmr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        bmr.receiveShadows = false;
     }
 
     private void SpawnPool(Vector3 pos, Vector3 scale, Color tint, float intensity)

@@ -24,6 +24,7 @@ import { SEASONS, TIMES, CONDITIONS, composeClimate, legacyPreset, legacyMeta, s
 import { createClimateFx } from './climate_fx.js';
 import { createStreetDressing } from './street_dressing.js';
 import { createHeroFx } from './hero_fx.js';
+import { createEventStaging } from './event_staging.js';
 import { eventMatchesClimate } from './events46.js';
 
 const params = new URLSearchParams(location.search);
@@ -60,7 +61,8 @@ const state = {
   clockStart: initialSelection ? TIMES[initialSelection.time].clock : null,
   cameraMode: 'chase',
   cineTimer: 0,
-  features: { ao: true },
+  // 触屏/手机默认关 GTAO（GTAO 每帧把全城用 normal/depth 再画一遍，是移动端 draw calls 翻倍主因）；显式 ?ao=1 可强制开启
+  features: { ao: !(params.get('touch') === '1' || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0 && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches)) },
   fps: 0,
   paused: false,
   testMode: params.get('test') === '1',
@@ -187,12 +189,33 @@ async function attachHeroRider(hero) {
   let rd;
   try { rd = await loadRider(undefined, HERO_RIDER_OPTS); } catch (e) { console.warn('[hero] GLB rider load failed, keep procedural rider', e); return null; }
   const holder = rd.holder;
-  // 同城市线 R3：深色衣物略提亮，避免雨夜逆光只剩纯黑剪影；贴图各向异性对齐全局设置
-  const lift = new THREE.Color(0x8b93a2);
+  // 2026-12-26 白领设定还原：白衬衫（去 Antony 原格纹贴图、改细棉织纹）+ 深西裤 + 黑鞋，材质逐件克隆不污染 NPC。
+  const weaveTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const g = c.getContext('2d'); g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < 256; i++) { const v = 244 + (i * 7 % 10); g.fillStyle = `rgb(${v},${v},${v - 2})`; g.fillRect(i % 32, (i * 13) % 32, 1, 1); }
+    const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(3, 3); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+  })();
   holder.traverse(o => {
     if (!o.isMesh || !o.material) return;
-    const ms = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of ms) { if (m && m.color) { m.color.lerp(lift, 0.16); m.needsUpdate = true; } if (m && m.map) { m.map.anisotropy = 4; } }
+    const cloneOne = (m0) => {
+      const m = m0.clone();
+      const mn = (m.name || '') + ' ' + (o.name || '');
+      if (/Topmat|Tops_/i.test(mn)) {
+        m.color.setHex(0xf1efe8); m.map = weaveTex; m.roughness = 0.82; m.metalness = 0.0;
+        if (m.normalScale) m.normalScale.set(0.22, 0.22);
+      } else if (/Bottommat|Bottoms_/i.test(mn)) {
+        m.color.setHex(0x262b34); m.map = null; m.roughness = 0.88; m.metalness = 0.0;
+      } else if (/Shoesmat|Shoes/i.test(mn)) {
+        m.color.setHex(0x202328); m.roughness = 0.72;
+      } else if (/Hairmat|Hair/i.test(mn)) {
+        m.color.setHex(0x2b2523);
+      }
+      if (m.map) m.map.anisotropy = 4;
+      m.needsUpdate = true;
+      return m;
+    };
+    o.material = Array.isArray(o.material) ? o.material.map(cloneOne) : cloneOne(o.material);
   });
   holder.position.set(rd.holderOffset.x, rd.holderOffset.y, rd.holderOffset.z);
   holder.rotation.order = 'YXZ';
@@ -443,9 +466,10 @@ async function main() {
     if (longWorld) longWorld.applyPreset(p);
     applyFoliage(p.season || (meta && meta.season) || 'summer');
     scene.environment = envMaps[p.env] || envMaps['night-rain'] || null;
-    bloomPass.strength = p.bloom.strength;
-    bloomPass.radius = p.bloom.radius;
-    bloomPass.threshold = p.bloom.threshold;
+    bloomPass.strength = (p.bloom && p.bloom.strength != null ? p.bloom.strength : 0.3) * 0.86;
+    bloomPass.radius = p.bloom ? p.bloom.radius : 0.4;
+    // 抬高起辉阈值，霓虹店招与橱窗保留字形/室内层次，不被 bloom 推成纯白块
+    bloomPass.threshold = Math.max(0.92, p.bloom ? p.bloom.threshold : 0.9);
     const gu = gradePass.uniforms;
     if (!gu.uShadowTint.value) gu.uShadowTint.value = new THREE.Color();
     if (!gu.uHighlightTint.value) gu.uHighlightTint.value = new THREE.Color();
@@ -545,7 +569,9 @@ async function main() {
   // 加载失败保留 world.js 程序化骑手兜底。需在 createHeroFx 之前完成（雨披挂到 userData.rider 组）。
   await attachHeroRider(world.hero);
   heroFx = createHeroFx(scene, world.hero);
+  const eventStaging = createEventStaging(scene);
   if (params.get('ao') === '0') state.features.ao = false;
+  if (params.get('ao') === '1') state.features.ao = true;
 
   // ---------- 相机 ----------
   const cam = { pos: new THREE.Vector3(-4.6, 1.9, 3.4), look: new THREE.Vector3(-7.1, 1.0, -12), fov: 52, shake: 0 };
@@ -1320,6 +1346,11 @@ async function main() {
       });
     }
     if (simRunning) checkCollisions();
+    eventStaging.update(vdt, {
+      activeEventId: sim.activeEvent ? sim.activeEvent.id : null,
+      riderZ: sim.state.z, riderX: sim.state.x,
+      visible: state.phase === 'playing' || state.phase === 'paused'
+    });
 
     const st = sim.state;
     if (state.phase === 'playing' || state.phase === 'paused') {
@@ -1676,6 +1707,7 @@ async function main() {
     pedestriansInfo() { return pedestrians.info(); },
     streetDressingInfo() { return streetDressing.info(); },
     heroFxInfo() { return heroFx.info(); },
+    eventStagingInfo() { return eventStaging.info(); },
     heroModelInfo() {
       const u = world.hero.userData;
       const rd = u.heroRider;

@@ -15,27 +15,66 @@ export function createHeroFx(scene, hero) {
   let tailBaseCaptured = false;
 
   // ---------- 1) 雨披 ----------
-  const ponchoMat = new THREE.MeshStandardMaterial({ color: 0xf2b61c, roughness: 0.32, metalness: 0.02, transparent: true, opacity: 0.66, side: THREE.DoubleSide, depthWrite: false });
+  // 低饱和琥珀姜黄雨衣面料（不那么荧光刺眼，哑光磨砂 PVC）
+  const ponchoMat = new THREE.MeshStandardMaterial({ color: 0xcfa032, roughness: 0.52, metalness: 0.02, transparent: true, opacity: 0.84, side: THREE.DoubleSide, depthWrite: false });
   function makePoncho() {
     const g = new THREE.Group();
-    // 斗篷主体：上窄下宽的敞口圆锥罩住躯干与车把
-    const cape = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.86, 12, 1, true), ponchoMat);
-    cape.scale.set(1.08, 1, 0.86); cape.position.set(0, 1.12, 0.12); cape.rotation.x = 0.14; cape.castShadow = false;
-    g.add(cape);
-    // 兜帽：罩在全盔外
-    const hood = new THREE.Mesh(new THREE.SphereGeometry(0.195, 12, 9, 0, Math.PI * 2, 0, Math.PI * 0.62), ponchoMat);
-    hood.scale.set(1.0, 1.02, 1.1); hood.position.set(0, 1.56, 0.0);
-    g.add(hood);
-    // 领口系带 + 前襟披缝
-    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.016, 5, 12), ponchoMat);
-    tie.rotation.x = Math.PI / 2 - 0.1; tie.position.set(0, 1.38, 0.04);
-    g.add(tie);
-    // 披面反光条（雨夜可见）
-    for (const s of [-1, 1]) {
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.03), u.mats && u.mats.reflect ? u.mats.reflect : ponchoMat);
-      strip.position.set(s * 0.26, 1.15, -0.2); strip.rotation.x = 0.6; strip.rotation.z = s * 0.5;
-      g.add(strip);
+    // 布面雨披（无尖顶圆锥）：肩部平缓 yoke + 背部/两侧自然垂坠 + 下摆外扩与布褶，骑姿披风形状。
+    // hero 局部：-Z 为车头前方，+Z 为车尾后方；披风包覆后背与两肩，前襟敞口让双手握把。
+    const segU = 24, segV = 8;
+    const pos = [], uvs = [], idx = [];
+    const thetaMax = 2.18; // 从正前方两侧包到后背（正面开口约 ±55° 外留给手臂/车把）
+    for (let j = 0; j <= segV; j++) {
+      const v = j / segV; // 0 肩 -> 1 下摆
+      const y = 1.34 - v * 0.54; // 肩 1.34 → 腰臀下摆 0.80
+      const rx = 0.205 + v * 0.155; // 横向往外扩
+      const rz = 0.145 + v * 0.115; // 前后厚度外扩
+      for (let i = 0; i <= segU; i++) {
+        const u01 = i / segU;
+        const a = Math.PI * 0.5 + thetaMax - u01 * (thetaMax * 2); // u=0 左前侧 -> 绕后背(+Z) -> 右前侧
+        const fold = Math.sin(u01 * Math.PI * 9) * 0.011 * (0.3 + v * 0.7);
+        const x = Math.cos(a) * (rx + fold);
+        const z = Math.sin(a) * (rz + fold) + 0.035 + v * 0.045; // 后背略向后飘 (+Z)
+        // 下摆自然波浪
+        const yy = y + (j === segV ? Math.sin(u01 * Math.PI * 5) * 0.018 : 0);
+        pos.push(x, yy, z);
+        uvs.push(u01, v);
+      }
     }
+    for (let j = 0; j < segV; j++) {
+      for (let i = 0; i < segU; i++) {
+        const a = j * (segU + 1) + i, b = a + 1, c = a + segU + 1, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+    }
+    const capeGeo = new THREE.BufferGeometry();
+    capeGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    capeGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    capeGeo.setIndex(idx); capeGeo.computeVertexNormals();
+    const cape = new THREE.Mesh(capeGeo, ponchoMat);
+    cape.castShadow = false; cape.name = 'rain-poncho-drape';
+    g.add(cape);
+
+    // 雨衣领口防雨圈（不再用大半球兜帽壳盖住头盔形成蘑菇罩）：浅灰头盔直接露出，后颈一小段护颈圈贴合
+    const hoodMat = new THREE.MeshStandardMaterial({ color: 0xc49a30, roughness: 0.56, metalness: 0.02 });
+    const hoodRim = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.022, 8, 20), hoodMat);
+    hoodRim.rotation.x = Math.PI / 2; hoodRim.scale.set(1.06, 0.92, 1); hoodRim.position.set(0, 1.39, 0.02);
+    hoodRim.name = 'rain-poncho-collar-rim';
+    g.add(hoodRim);
+    // 领口抽绳圈贴合颈部（扁椭圆小圈，非圆球）
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.016, 6, 18), ponchoMat);
+    collar.rotation.x = Math.PI / 2; collar.scale.set(1.05, 0.86, 1); collar.position.set(0, 1.355, 0.02);
+    g.add(collar);
+    // 背部横向银灰反光条（贴合布面弧度，雨夜后车一眼能看见）
+    const reflMat = new THREE.MeshStandardMaterial({ color: 0xd8dee2, roughness: 0.34, metalness: 0.25 });
+    const reflGeo = new THREE.CylinderGeometry(0.172, 0.182, 0.032, 16, 1, true, -Math.PI * 0.42, Math.PI * 0.84);
+    const refl = new THREE.Mesh(reflGeo, reflMat);
+    refl.scale.set(1, 1, 0.92); refl.rotation.y = Math.PI; // 让弧段位于后背 (+Z) 侧
+    // Cylinder theta 0 在 +Z？直接放在后背用扁带几何更直观：
+    refl.visible = false; g.add(refl);
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.028, 0.008), reflMat);
+    band.position.set(0, 1.08, 0.238); band.rotation.x = -0.08;
+    g.add(band);
     g.visible = false;
     return g;
   }
@@ -49,14 +88,15 @@ export function createHeroFx(scene, hero) {
   }
 
   // ---------- 2) 车轮水雾（hero 局部坐标粒子） ----------
-  const SPRAY_N = 28;
+  const SPRAY_N = 18;
   const sprayPos = new Float32Array(SPRAY_N * 3);
   const spraySeed = [];
   for (let i = 0; i < SPRAY_N; i++) spraySeed.push({ ph: i / SPRAY_N, rear: i % 3 !== 0, lat: (i % 2 ? 1 : -1) * (0.4 + (i % 4) * 0.3) });
   const sprayGeo = new THREE.BufferGeometry(); sprayGeo.setAttribute('position', new THREE.BufferAttribute(sprayPos, 3));
   // 水雾粒子贴图：柔边圆形水滴（避免 PointsMaterial 默认方块点）
-  const sprayTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); const gr = g.createRadialGradient(16, 16, 1, 16, 16, 15); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.45, 'rgba(232,243,255,0.55)'); gr.addColorStop(1, 'rgba(232,243,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
-  const sprayMat = new THREE.PointsMaterial({ color: 0xdce8f2, size: 0.1, map: sprayTex, transparent: true, opacity: 0.42, depthWrite: false, sizeAttenuation: true });
+  // 极柔高斯雾团贴图 + 低透明灰白水汽（不再是一颗颗有硬心的白圆珠）
+  const sprayTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.34)'); gr.addColorStop(0.35, 'rgba(240,244,248,0.18)'); gr.addColorStop(0.7, 'rgba(232,238,244,0.05)'); gr.addColorStop(1, 'rgba(232,238,244,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const sprayMat = new THREE.PointsMaterial({ color: 0xbfc9d2, size: 0.16, map: sprayTex, transparent: true, opacity: 0.20, depthWrite: false, sizeAttenuation: true, blending: THREE.NormalBlending });
   const spray = new THREE.Points(sprayGeo, sprayMat); spray.frustumCulled = false; spray.name = 'hero-wheel-spray'; spray.visible = false; hero.add(spray);
   const sprayState = { visible: false, level: 0 };
 
@@ -156,14 +196,14 @@ export function createHeroFx(scene, hero) {
         const sx = s.rear ? 0 : 0;
         const sz = s.rear ? 0.72 : -0.66;
         const back = t * (0.9 + speed * 0.22);
-        const lift = t * (0.55 + level * 0.3) - t * t * 0.85;
-        sprayPos[i * 3] = sx + s.lat * (0.1 + t * 0.42);
-        sprayPos[i * 3 + 1] = Math.max(0.03, 0.16 + lift * 0.55 + (s.rear ? 0.06 : 0));
-        sprayPos[i * 3 + 2] = sz + (s.rear ? 1 : 0.55) * back;
+        const lift = Math.sin(t * Math.PI) * (0.22 + level * 0.18); // 弧线雾团，不贴着地面铺白点
+        sprayPos[i * 3] = sx + s.lat * (0.06 + t * 0.30);
+        sprayPos[i * 3 + 1] = 0.16 + lift + t * 0.08;
+        sprayPos[i * 3 + 2] = sz + (s.rear ? 1 : 0.45) * back * 0.75;
       }
       sprayGeo.attributes.position.needsUpdate = true;
-      sprayMat.opacity = 0.28 + level * 0.42;
-      sprayMat.size = 0.085 + level * 0.09;
+      sprayMat.opacity = 0.12 + level * 0.16;
+      sprayMat.size = 0.14 + level * 0.12;
     }
     if (spray.visible !== sprayOn) spray.visible = sprayOn;
     sprayState.visible = sprayOn; sprayState.level = +level.toFixed(3); infoState.spray = sprayOn;

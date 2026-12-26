@@ -653,7 +653,7 @@ function makeGate(group, mats, opt) {
   for (let i = -2; i <= 2; i++) {
     if (i === 0) continue;
     const g = new THREE.SphereGeometry(0.38, 10, 8);
-    g.scale(1, 1.25, 1); g.translate(i * (span / 2.4), (opt.height ?? 8.2) - 2.0, z0 + 0.65); lanterns.push(g);
+    g.scale(1, 1.25, 1); g.translate(i * (span / 2.6), (opt.height ?? 8.2) - 3.2, z0 + 0.62); lanterns.push(g); // 挂在牌匾底边(5.8m)下方，绝不遮字
   }
   const lmat = new THREE.MeshBasicMaterial({ color: opt.lantern || 0xff5a3c, fog: true, toneMapped: false });
   lmat.userData.baseColor = 1; lmat.userData.kind = 'neon'; mats.basic.push(lmat);

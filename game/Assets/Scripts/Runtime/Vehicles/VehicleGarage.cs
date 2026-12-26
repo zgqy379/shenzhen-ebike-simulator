@@ -507,9 +507,10 @@ public sealed class VehicleGarage : MonoBehaviour
             camGo.transform.localRotation = Quaternion.LookRotation(new Vector3(0f, 0.80f, 0f) - camGo.transform.localPosition, Vector3.up);
             _previewCam = camGo.AddComponent<Camera>();
             _previewCam.clearFlags = CameraClearFlags.SolidColor;
-            _previewCam.backgroundColor = new Color(0.028f, 0.033f, 0.043f, 1f);
+            _previewCam.backgroundColor = new Color(0.115f, 0.128f, 0.148f, 1f); // 中灰蓝棚拍背景，深灰车身轮廓可读
             _previewCam.cullingMask = 1 << PreviewLayer;
-            _previewCam.fieldOfView = 27f;
+            _previewCam.fieldOfView = 32f;
+            _previewCam.aspect = 1200f / 660f;
             _previewCam.nearClipPlane = 0.1f;
             _previewCam.farClipPlane = 40f;
             _previewCam.allowHDR = true;
@@ -555,7 +556,8 @@ public sealed class VehicleGarage : MonoBehaviour
             Transform t = all[i];
             if (t == null || t == root) continue;
             string n = t.name;
-            if (n.IndexOf("Rider", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Helmet", StringComparison.OrdinalIgnoreCase) >= 0)
+            // 只隐藏骑手骨骼根与骑手部件，不误伤含 Rider 字样的车架/座垫零件
+            if (n == "Bone_Rider" || n == "Rider" || n.StartsWith("Rider_", StringComparison.Ordinal) || n == "Helmet")
             {
                 t.gameObject.SetActive(false);
             }
@@ -588,11 +590,38 @@ public sealed class VehicleGarage : MonoBehaviour
         VehicleAppearance.SetLayerRecursive(_previewClone, PreviewLayer);
         if (_previewCam != null)
         {
-            bool tall = e.kit == "canopy";
-            Vector3 pos = tall ? new Vector3(1.78f, 1.30f, 4.95f) : new Vector3(1.42f, 1.00f, 3.60f);
-            Vector3 target = tall ? new Vector3(0f, 1.02f, 0f) : new Vector3(0f, 0.80f, 0f);
-            _previewCam.transform.localPosition = pos;
-            _previewCam.transform.localRotation = Quaternion.LookRotation(target - pos, Vector3.up);
+            // 包围盒自适应取景：取预览体所有可见渲染器的真实包围盒 8 角点，精确算最小距离保证不裁顶/裁轮且留 16% 边距。
+            Bounds b = new Bounds(Vector3.zero, Vector3.one);
+            bool hasB = false;
+            Renderer[] prs = _previewClone.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < prs.Length; i++)
+            {
+                if (prs[i] == null || !prs[i].enabled || !prs[i].gameObject.activeInHierarchy) continue;
+                if (!hasB) { b = prs[i].bounds; hasB = true; } else b.Encapsulate(prs[i].bounds);
+            }
+            _previewCam.aspect = _previewRT != null ? (float)_previewRT.width / Mathf.Max(1, _previewRT.height) : (1200f / 660f);
+            Vector3 center = hasB ? b.center : new Vector3(0f, 0.8f, 0f);
+            Vector3 dir = new Vector3(1.30f, 0.58f, 2.05f).normalized; // 前侧 3/4 微俯视：同时看车把、前脸灯、侧壳与座尾
+            Vector3 camRight = Vector3.Cross(Vector3.up, dir).normalized;
+            Vector3 camUp = Vector3.Cross(dir, camRight).normalized;
+            float tanY = Mathf.Tan(_previewCam.fieldOfView * 0.5f * Mathf.Deg2Rad) * 0.88f;
+            float tanX = tanY * _previewCam.aspect;
+            float dist = 2.5f;
+            if (hasB)
+            {
+                for (int ci = 0; ci < 8; ci++)
+                {
+                    Vector3 corner = b.center + Vector3.Scale(b.extents, new Vector3((ci & 1) == 0 ? -1f : 1f, (ci & 2) == 0 ? -1f : 1f, (ci & 4) == 0 ? -1f : 1f));
+                    Vector3 q = corner - center;
+                    float qz = Vector3.Dot(q, dir);
+                    float needY = Mathf.Abs(Vector3.Dot(q, camUp)) / Mathf.Max(0.05f, tanY) + qz;
+                    float needX = Mathf.Abs(Vector3.Dot(q, camRight)) / Mathf.Max(0.05f, tanX) + qz;
+                    dist = Mathf.Max(dist, Mathf.Max(needY, needX));
+                }
+            }
+            Vector3 localCam = _stageRoot.transform.InverseTransformPoint(center + dir * dist);
+            _previewCam.transform.localPosition = localCam;
+            _previewCam.transform.localRotation = Quaternion.LookRotation(_stageRoot.transform.InverseTransformDirection(-dir), Vector3.up);
         }
     }
 
